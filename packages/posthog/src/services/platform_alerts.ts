@@ -903,6 +903,8 @@ export type PlatformAlertConfigurationAlertsList = Array<PlatformAlert>;
 export type PlatformAlertConfigurationLabelsMap = { [key: string]: string | undefined };
 /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
 export type PlatformAlertConfigurationAnnotationsMap = { [key: string]: string | undefined };
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -921,6 +923,8 @@ export interface UserBasic {
   id: number;
   uuid: string;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email: string;
@@ -2235,6 +2239,7 @@ function __c13(j: number): any {
           id: S.Number,
           uuid: S.String,
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.String,

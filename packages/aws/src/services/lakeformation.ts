@@ -124,6 +124,18 @@ export class ExpiredException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(410),
   ).pipe(C.withBadRequestError) {}
+export class FederationSourceException
+  extends /*@__PURE__*/ S.TaggedError<FederationSourceException>()("FederationSourceException", {
+    FederationSourceErrorCode: /*@__PURE__*/ S.optional(
+      /*@__PURE__*/ S.suspend(() => S.String).annotate({ identifier: "FederationSourceErrorCode" }),
+    ),
+    message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+  }) {}
+export class FederationSourceRetryableException
+  extends /*@__PURE__*/ S.TaggedError<FederationSourceRetryableException>()(
+    "FederationSourceRetryableException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+  ) {}
 export class GlueEncryptionException
   extends /*@__PURE__*/ S.TaggedError<GlueEncryptionException>()("GlueEncryptionException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -218,7 +230,7 @@ export class WorkUnitsNotReadyYetException
     /*@__PURE__*/ T.HttpError(420),
   ) {}
 export type CatalogIdString = string;
-export type AnyResourceSupportedTypes = "TABLE" | (string & {});
+export type AnyResourceSupportedTypes = "TABLE" | "ALL" | (string & {});
 export interface AnyResource {
   CatalogId?: string | undefined;
   ResourceType: AnyResourceSupportedTypes;
@@ -333,43 +345,27 @@ export type LFTagErrors = LFTagError[];
 export interface AddLFTagsToResourceResponse {
   Failures?: LFTagError[] | undefined;
 }
-export type SAMLAssertionString = string;
-export type IAMRoleArn = string;
-export type IAMSAMLProviderArn = string;
-export type CredentialTimeoutDurationSecondInteger = number;
-export interface AssumeDecoratedRoleWithSAMLRequest {
-  SAMLAssertion: string;
-  RoleArn: string;
-  PrincipalArn: string;
-  DurationSeconds?: number | undefined;
-}
-export type AccessKeyIdString = string;
-export type SecretAccessKeyString = string;
-export type SessionTokenString = string;
-export type ExpirationTimestamp = Date;
-export interface AssumeDecoratedRoleWithSAMLResponse {
-  AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
-  Expiration?: Date | undefined;
-}
 export type DataLakePrincipalString = string;
 export interface DataLakePrincipal {
   DataLakePrincipalIdentifier?: string | undefined;
 }
-export type ExpressionString = string;
-export interface Condition {
-  Expression?: string | undefined;
+export type ValueString = string;
+export type AnalyzeAccessGroupList = string[];
+export type ContextAttributeKey = string;
+export type ContextAttributeValue = string;
+export type ContextAttributeProviderType = "IAM" | "IDP" | (string & {});
+export interface ContextAttribute {
+  Key?: string | undefined;
+  Value?: string | undefined;
+  ProviderType?: ContextAttributeProviderType | undefined;
 }
-export interface AttachRLSPolicyRequest {
-  Name: string;
+export type ContextAttributesList = ContextAttribute[];
+export interface AnalyzeAccessRequest {
+  Principal: DataLakePrincipal;
+  Groups?: string[] | undefined;
+  ContextAttributes?: ContextAttribute[] | undefined;
   Resource: Resource;
-  Principal?: DataLakePrincipal | undefined;
-  Condition?: Condition | undefined;
-  SetDefault?: boolean | undefined;
 }
-export interface AttachRLSPolicyResponse {}
-export type Identifier = string;
 export type Permission =
   | "ALL"
   | "SELECT"
@@ -390,6 +386,81 @@ export type Permission =
   | "EXECUTE"
   | (string & {});
 export type PermissionList = Permission[];
+export type PredicateString = string;
+export interface AllRowsWildcard {}
+export interface RowFilter {
+  FilterExpression?: string | undefined;
+  AllRowsWildcard?: AllRowsWildcard | undefined;
+}
+export interface CellFilter {
+  ColumnName?: string | undefined;
+  RowFilterExpression?: string | undefined;
+}
+export type CellFilters = CellFilter[];
+export interface SelectActionDetails {
+  AuthorizedColumns?: string[] | undefined;
+  RowFilter?: RowFilter | undefined;
+  CellFilters?: CellFilter[] | undefined;
+}
+export type ExpressionString = string;
+export interface Condition {
+  Expression?: string | undefined;
+}
+export interface AccessContribution {
+  Principal?: DataLakePrincipal | undefined;
+  Resource?: Resource | undefined;
+  Actions?: Permission[] | undefined;
+  IssuingSource?: string | undefined;
+  Condition?: Condition | undefined;
+}
+export type AccessContributionList = AccessContribution[];
+export interface RLSContribution {
+  Principal?: DataLakePrincipal | undefined;
+  Resource?: Resource | undefined;
+  PolicyName?: string | undefined;
+  IssuingSource?: string | undefined;
+  Condition?: Condition | undefined;
+}
+export type RLSContributionList = RLSContribution[];
+export interface AccessDecision {
+  Principal?: DataLakePrincipal | undefined;
+  AuthorizedActions?: Permission[] | undefined;
+  SelectActionDetails?: SelectActionDetails | undefined;
+  ContributingGrants?: AccessContribution[] | undefined;
+  ContributingRLSPolicies?: RLSContribution[] | undefined;
+}
+export interface AnalyzeAccessResponse {
+  AccessDecision?: AccessDecision | undefined;
+}
+export type SAMLAssertionString = string;
+export type IAMRoleArn = string;
+export type IAMSAMLProviderArn = string;
+export type CredentialTimeoutDurationSecondInteger = number;
+export interface AssumeDecoratedRoleWithSAMLRequest {
+  SAMLAssertion: string;
+  RoleArn: string;
+  PrincipalArn: string;
+  DurationSeconds?: number | undefined;
+}
+export type AccessKeyIdString = string;
+export type SecretAccessKeyString = string;
+export type SessionTokenString = string;
+export type ExpirationTimestamp = Date;
+export interface AssumeDecoratedRoleWithSAMLResponse {
+  AccessKeyId?: string | undefined;
+  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
+  SessionToken?: string | redacted.Redacted<string> | undefined;
+  Expiration?: Date | undefined;
+}
+export interface AttachRLSPolicyRequest {
+  Name: string;
+  Resource: Resource;
+  Principal?: DataLakePrincipal | undefined;
+  Condition?: Condition | undefined;
+  SetDefault?: boolean | undefined;
+}
+export interface AttachRLSPolicyResponse {}
+export type Identifier = string;
 export interface BatchPermissionsRequestEntry {
   Id: string;
   Principal?: DataLakePrincipal | undefined;
@@ -434,12 +505,6 @@ export type TransactionStatus =
   | (string & {});
 export interface CommitTransactionResponse {
   TransactionStatus?: TransactionStatus | undefined;
-}
-export type PredicateString = string;
-export interface AllRowsWildcard {}
-export interface RowFilter {
-  FilterExpression?: string | undefined;
-  AllRowsWildcard?: AllRowsWildcard | undefined;
 }
 export type VersionString = string;
 export interface DataCellsFilter {
@@ -652,6 +717,11 @@ export type ParametersMapValue = string;
 export type ParametersMap = { [key: string]: string | undefined };
 export type TrustedResourceOwners = string[];
 export type AuthorizedSessionTagValueList = string[];
+export type IdpScopeList = DataLakePrincipal[];
+export interface IdpSettings {
+  Scope?: DataLakePrincipal[] | undefined;
+  UseIAMRoleGrants?: boolean | undefined;
+}
 export interface DataLakeSettings {
   DataLakeAdmins?: DataLakePrincipal[] | undefined;
   ReadOnlyAdmins?: DataLakePrincipal[] | undefined;
@@ -663,6 +733,7 @@ export interface DataLakeSettings {
   AllowFullTableExternalDataAccess?: boolean | undefined;
   ExternalDataFilteringAllowList?: DataLakePrincipal[] | undefined;
   AuthorizedSessionTagValueList?: string[] | undefined;
+  IdpSettings?: IdpSettings | undefined;
 }
 export interface GetDataLakeSettingsResponse {
   DataLakeSettings?: DataLakeSettings | undefined;
@@ -861,7 +932,6 @@ export interface GetTemporaryGlueFunctionCredentialsResponse {
   SessionToken?: string | undefined;
   Expiration?: Date | undefined;
 }
-export type ValueString = string;
 export type ValueStringList = string[];
 export interface PartitionValueList {
   Values: string[];
@@ -1309,6 +1379,15 @@ export type Result = string;
 export interface UpdateTableStorageOptimizerResponse {
   Result?: string | undefined;
 }
+export type FederationSourceErrorCode =
+  | "AccessDeniedException"
+  | "ThrottlingException"
+  | "InvalidInputException"
+  | "InvalidResponseException"
+  | "EntityNotFoundException"
+  | "OperationNotSupportedException"
+  | "InternalServiceException"
+  | (string & {});
 export type AddLFTagsToResourceError =
   | AccessDeniedException
   | ConcurrentModificationException
@@ -1327,7 +1406,7 @@ export const addLFTagsToResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddLFTagsToResourceRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<AddLFTagsToResourceResponse>,
+  output: __S(178, __c11, 2) as any as S.Schema<AddLFTagsToResourceResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -1342,6 +1421,45 @@ export const addLFTagsToResource: API.OperationMethod<
   operationName: "AddLFTagsToResource",
   telemetry: TELEMETRY,
   span: "AddLFTagsToResource",
+}));
+
+export type AnalyzeAccessError =
+  | AccessDeniedException
+  | EntityNotFoundException
+  | FederationSourceException
+  | FederationSourceRetryableException
+  | GlueEncryptionException
+  | InternalServiceException
+  | InvalidInputException
+  | OperationTimeoutException
+  | CommonErrors;
+/**
+ * Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it.
+ */
+export const analyzeAccess: API.OperationMethod<
+  AnalyzeAccessRequest & RegionInput,
+  AnalyzeAccessResponse,
+  AnalyzeAccessError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(194, __c12, 2) as any as S.Schema<AnalyzeAccessRequest>,
+  output: __S(203, __c12, 11) as any as S.Schema<AnalyzeAccessResponse>,
+  errors: [
+    AccessDeniedException,
+    EntityNotFoundException,
+    FederationSourceException,
+    FederationSourceRetryableException,
+    GlueEncryptionException,
+    InternalServiceException,
+    InvalidInputException,
+    OperationTimeoutException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AnalyzeAccess",
+  telemetry: TELEMETRY,
+  span: "AnalyzeAccess",
 }));
 
 export type AssumeDecoratedRoleWithSAMLError =
@@ -1375,8 +1493,8 @@ export const assumeDecoratedRoleWithSAML: API.OperationMethod<
   AssumeDecoratedRoleWithSAMLError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<AssumeDecoratedRoleWithSAMLRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<AssumeDecoratedRoleWithSAMLResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<AssumeDecoratedRoleWithSAMLRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<AssumeDecoratedRoleWithSAMLResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -1411,8 +1529,8 @@ export const attachRLSPolicy: API.OperationMethod<
   AttachRLSPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<AttachRLSPolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<AttachRLSPolicyResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<AttachRLSPolicyRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<AttachRLSPolicyResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -1444,8 +1562,8 @@ export const batchGrantPermissions: API.OperationMethod<
   BatchGrantPermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<BatchGrantPermissionsRequest>,
-  output: __S(148, __c18, 4) as any as S.Schema<BatchGrantPermissionsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<BatchGrantPermissionsRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<BatchGrantPermissionsResponse>,
   errors: [InvalidInputException, OperationTimeoutException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1468,8 +1586,8 @@ export const batchRevokePermissions: API.OperationMethod<
   BatchRevokePermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<BatchRevokePermissionsRequest>,
-  output: __S(148, __c18, 4) as any as S.Schema<BatchRevokePermissionsResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<BatchRevokePermissionsRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<BatchRevokePermissionsResponse>,
   errors: [InvalidInputException, OperationTimeoutException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1497,8 +1615,8 @@ export const cancelTransaction: API.OperationMethod<
   CancelTransactionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CancelTransactionRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CancelTransactionResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<CancelTransactionRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CancelTransactionResponse>,
   errors: [
     ConcurrentModificationException,
     EntityNotFoundException,
@@ -1533,8 +1651,8 @@ export const commitTransaction: API.OperationMethod<
   CommitTransactionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CommitTransactionRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<CommitTransactionResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<CommitTransactionRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<CommitTransactionResponse>,
   errors: [
     ConcurrentModificationException,
     EntityNotFoundException,
@@ -1569,8 +1687,8 @@ export const createDataCellsFilter: API.OperationMethod<
   CreateDataCellsFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<CreateDataCellsFilterRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateDataCellsFilterResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<CreateDataCellsFilterRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CreateDataCellsFilterResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -1606,13 +1724,13 @@ export const createLakeFormationIdentityCenterConfiguration: API.OperationMethod
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    200,
-    __c25,
+    432,
+    __c27,
     0,
   ) as any as S.Schema<CreateLakeFormationIdentityCenterConfigurationRequest>,
   output: __S(
-    201,
-    __c25,
+    433,
+    __c27,
     1,
   ) as any as S.Schema<CreateLakeFormationIdentityCenterConfigurationResponse>,
   errors: [
@@ -1650,8 +1768,8 @@ export const createLakeFormationOptIn: API.OperationMethod<
   CreateLakeFormationOptInError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateLakeFormationOptInRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateLakeFormationOptInResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<CreateLakeFormationOptInRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CreateLakeFormationOptInResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -1687,8 +1805,8 @@ export const createLFTag: API.OperationMethod<
   CreateLFTagError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<CreateLFTagRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateLFTagResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<CreateLFTagRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CreateLFTagResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -1730,8 +1848,8 @@ export const createLFTagExpression: API.OperationMethod<
   CreateLFTagExpressionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<CreateLFTagExpressionRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateLFTagExpressionResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateLFTagExpressionRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CreateLFTagExpressionResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -1766,8 +1884,8 @@ export const createRLSPolicy: API.OperationMethod<
   CreateRLSPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreateRLSPolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateRLSPolicyResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<CreateRLSPolicyRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CreateRLSPolicyResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -1801,8 +1919,8 @@ export const deleteDataCellsFilter: API.OperationMethod<
   DeleteDataCellsFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<DeleteDataCellsFilterRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteDataCellsFilterResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DeleteDataCellsFilterRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteDataCellsFilterResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -1836,12 +1954,12 @@ export const deleteLakeFormationIdentityCenterConfiguration: API.OperationMethod
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    272,
-    __c34,
+    576,
+    __c36,
     0,
   ) as any as S.Schema<DeleteLakeFormationIdentityCenterConfigurationRequest>,
   output: __S(
-    8,
+    16,
     __c1,
     0,
   ) as any as S.Schema<DeleteLakeFormationIdentityCenterConfigurationResponse>,
@@ -1879,8 +1997,8 @@ export const deleteLakeFormationOptIn: API.OperationMethod<
   DeleteLakeFormationOptInError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DeleteLakeFormationOptInRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteLakeFormationOptInResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DeleteLakeFormationOptInRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteLakeFormationOptInResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -1920,8 +2038,8 @@ export const deleteLFTag: API.OperationMethod<
   DeleteLFTagError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DeleteLFTagRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteLFTagResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<DeleteLFTagRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteLFTagResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -1954,8 +2072,8 @@ export const deleteLFTagExpression: API.OperationMethod<
   DeleteLFTagExpressionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeleteLFTagExpressionRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteLFTagExpressionResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DeleteLFTagExpressionRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteLFTagExpressionResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -1995,8 +2113,8 @@ export const deleteObjectsOnCancel: API.OperationMethod<
   DeleteObjectsOnCancelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(306, __c38, 2) as any as S.Schema<DeleteObjectsOnCancelRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteObjectsOnCancelResponse>,
+  input: __S(642, __c40, 2) as any as S.Schema<DeleteObjectsOnCancelRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteObjectsOnCancelResponse>,
   errors: [
     ConcurrentModificationException,
     EntityNotFoundException,
@@ -2032,8 +2150,8 @@ export const deleteRLSPolicy: API.OperationMethod<
   DeleteRLSPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<DeleteRLSPolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteRLSPolicyResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<DeleteRLSPolicyRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteRLSPolicyResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -2068,8 +2186,8 @@ export const deregisterResource: API.OperationMethod<
   DeregisterResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<DeregisterResourceRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeregisterResourceResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<DeregisterResourceRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeregisterResourceResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -2102,13 +2220,13 @@ export const describeLakeFormationIdentityCenterConfiguration: API.OperationMeth
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    328,
-    __c41,
+    688,
+    __c43,
     0,
   ) as any as S.Schema<DescribeLakeFormationIdentityCenterConfigurationRequest>,
   output: __S(
-    329,
-    __c41,
+    689,
+    __c43,
     1,
   ) as any as S.Schema<DescribeLakeFormationIdentityCenterConfigurationResponse>,
   errors: [
@@ -2141,8 +2259,8 @@ export const describeResource: API.OperationMethod<
   DescribeResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<DescribeResourceRequest>,
-  output: __S(337, __c42, 1) as any as S.Schema<DescribeResourceResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<DescribeResourceRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<DescribeResourceResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -2172,8 +2290,8 @@ export const describeTransaction: API.OperationMethod<
   DescribeTransactionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DescribeTransactionRequest>,
-  output: __S(353, __c44, 1) as any as S.Schema<DescribeTransactionResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<DescribeTransactionRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<DescribeTransactionResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -2205,8 +2323,8 @@ export const detachRLSPolicy: API.OperationMethod<
   DetachRLSPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DetachRLSPolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DetachRLSPolicyResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<DetachRLSPolicyRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DetachRLSPolicyResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -2243,8 +2361,8 @@ export const extendTransaction: API.OperationMethod<
   ExtendTransactionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<ExtendTransactionRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ExtendTransactionResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ExtendTransactionRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<ExtendTransactionResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -2278,8 +2396,8 @@ export const getDataCellsFilter: API.OperationMethod<
   GetDataCellsFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetDataCellsFilterRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<GetDataCellsFilterResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<GetDataCellsFilterRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<GetDataCellsFilterResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2309,8 +2427,8 @@ export const getDataLakePrincipal: API.OperationMethod<
   GetDataLakePrincipalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetDataLakePrincipalRequest>,
-  output: __S(393, __c49, 1) as any as S.Schema<GetDataLakePrincipalResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<GetDataLakePrincipalRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<GetDataLakePrincipalResponse>,
   errors: [AccessDeniedException, InternalServiceException, OperationTimeoutException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2334,8 +2452,8 @@ export const getDataLakeSettings: API.OperationMethod<
   GetDataLakeSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetDataLakeSettingsRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<GetDataLakeSettingsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<GetDataLakeSettingsRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<GetDataLakeSettingsResponse>,
   errors: [EntityNotFoundException, InternalServiceException, InvalidInputException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2362,8 +2480,8 @@ export const getEffectivePermissionsForPath: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetEffectivePermissionsForPathRequest>,
-  output: __S(425, __c53, 1) as any as S.Schema<GetEffectivePermissionsForPathResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<GetEffectivePermissionsForPathRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<GetEffectivePermissionsForPathResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -2406,8 +2524,8 @@ export const getGlueFunctionSessionContext: API.OperationMethod<
   GetGlueFunctionSessionContextError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<GetGlueFunctionSessionContextRequest>,
-  output: __S(441, __c55, 1) as any as S.Schema<GetGlueFunctionSessionContextResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<GetGlueFunctionSessionContextRequest>,
+  output: __S(913, __c57, 1) as any as S.Schema<GetGlueFunctionSessionContextResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2439,8 +2557,8 @@ export const getLFTag: API.OperationMethod<
   GetLFTagError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetLFTagRequest>,
-  output: __S(449, __c56, 1) as any as S.Schema<GetLFTagResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<GetLFTagRequest>,
+  output: __S(929, __c58, 1) as any as S.Schema<GetLFTagResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2472,8 +2590,8 @@ export const getLFTagExpression: API.OperationMethod<
   GetLFTagExpressionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<GetLFTagExpressionRequest>,
-  output: __S(464, __c58, 0) as any as S.Schema<GetLFTagExpressionResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<GetLFTagExpressionRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<GetLFTagExpressionResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2503,8 +2621,8 @@ export const getQueryState: API.OperationMethod<
   GetQueryStateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<GetQueryStateRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<GetQueryStateResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetQueryStateRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<GetQueryStateResponse>,
   errors: [AccessDeniedException, InternalServiceException, InvalidInputException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2532,8 +2650,8 @@ export const getQueryStatistics: API.OperationMethod<
   GetQueryStatisticsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<GetQueryStatisticsRequest>,
-  output: __S(483, __c60, 3) as any as S.Schema<GetQueryStatisticsResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetQueryStatisticsRequest>,
+  output: __S(995, __c62, 3) as any as S.Schema<GetQueryStatisticsResponse>,
   errors: [
     AccessDeniedException,
     ExpiredException,
@@ -2568,8 +2686,8 @@ export const getResourceLFTags: API.OperationMethod<
   GetResourceLFTagsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<GetResourceLFTagsRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<GetResourceLFTagsResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<GetResourceLFTagsRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<GetResourceLFTagsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2602,8 +2720,8 @@ export const getRLSPolicy: API.OperationMethod<
   GetRLSPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<GetRLSPolicyRequest>,
-  output: __S(505, __c63, 1) as any as S.Schema<GetRLSPolicyResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<GetRLSPolicyRequest>,
+  output: __S(1041, __c65, 1) as any as S.Schema<GetRLSPolicyResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2638,8 +2756,8 @@ export const getTableObjects: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<GetTableObjectsRequest>,
-  output: __S(525, __c65, 5) as any as S.Schema<GetTableObjectsResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<GetTableObjectsRequest>,
+  output: __S(1077, __c67, 5) as any as S.Schema<GetTableObjectsResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -2699,8 +2817,8 @@ export const getTemporaryDataLocationCredentials: API.OperationMethod<
   GetTemporaryDataLocationCredentialsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<GetTemporaryDataLocationCredentialsRequest>,
-  output: __S(529, __c66, 1) as any as S.Schema<GetTemporaryDataLocationCredentialsResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<GetTemporaryDataLocationCredentialsRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<GetTemporaryDataLocationCredentialsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2740,8 +2858,8 @@ export const getTemporaryGlueFunctionCredentials: API.OperationMethod<
   GetTemporaryGlueFunctionCredentialsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<GetTemporaryGlueFunctionCredentialsRequest>,
-  output: __S(545, __c68, 1) as any as S.Schema<GetTemporaryGlueFunctionCredentialsResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<GetTemporaryGlueFunctionCredentialsRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<GetTemporaryGlueFunctionCredentialsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2775,8 +2893,8 @@ export const getTemporaryGluePartitionCredentials: API.OperationMethod<
   GetTemporaryGluePartitionCredentialsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(553, __c69, 1) as any as S.Schema<GetTemporaryGluePartitionCredentialsRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetTemporaryGluePartitionCredentialsResponse>,
+  input: __S(1137, __c71, 1) as any as S.Schema<GetTemporaryGluePartitionCredentialsRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<GetTemporaryGluePartitionCredentialsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2812,8 +2930,8 @@ export const getTemporaryGlueTableCredentials: API.OperationMethod<
   GetTemporaryGlueTableCredentialsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(561, __c70, 1) as any as S.Schema<GetTemporaryGlueTableCredentialsRequest>,
-  output: __S(562, __c70, 2) as any as S.Schema<GetTemporaryGlueTableCredentialsResponse>,
+  input: __S(1153, __c72, 1) as any as S.Schema<GetTemporaryGlueTableCredentialsRequest>,
+  output: __S(1154, __c72, 2) as any as S.Schema<GetTemporaryGlueTableCredentialsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -2846,8 +2964,8 @@ export const getWorkUnitResults: API.OperationMethod<
   GetWorkUnitResultsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<GetWorkUnitResultsRequest>,
-  output: __S(569, __c71, 1) as any as S.Schema<GetWorkUnitResultsResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<GetWorkUnitResultsRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<GetWorkUnitResultsResponse>,
   errors: [
     AccessDeniedException,
     ExpiredException,
@@ -2881,8 +2999,8 @@ export const getWorkUnits: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   WorkUnitRange
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<GetWorkUnitsRequest>,
-  output: __S(579, __c72, 3) as any as S.Schema<GetWorkUnitsResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<GetWorkUnitsRequest>,
+  output: __S(1187, __c74, 3) as any as S.Schema<GetWorkUnitsResponse>,
   errors: [
     AccessDeniedException,
     ExpiredException,
@@ -2922,8 +3040,8 @@ export const grantPermissions: API.OperationMethod<
   GrantPermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<GrantPermissionsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<GrantPermissionsResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<GrantPermissionsRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<GrantPermissionsResponse>,
   errors: [
     ConcurrentModificationException,
     EntityNotFoundException,
@@ -2954,8 +3072,8 @@ export const listDataCellsFilter: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DataCellsFilter
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ListDataCellsFilterRequest>,
-  output: __S(594, __c74, 2) as any as S.Schema<ListDataCellsFilterResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ListDataCellsFilterRequest>,
+  output: __S(1218, __c76, 2) as any as S.Schema<ListDataCellsFilterResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -2994,8 +3112,8 @@ export const listLakeFormationOptIns: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ListLakeFormationOptInsRequest>,
-  output: __S(603, __c75, 3) as any as S.Schema<ListLakeFormationOptInsResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ListLakeFormationOptInsRequest>,
+  output: __S(1235, __c77, 3) as any as S.Schema<ListLakeFormationOptInsResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -3034,8 +3152,8 @@ export const listLFTagExpressions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LFTagExpression
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<ListLFTagExpressionsRequest>,
-  output: __S(610, __c76, 2) as any as S.Schema<ListLFTagExpressionsResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<ListLFTagExpressionsRequest>,
+  output: __S(1250, __c78, 2) as any as S.Schema<ListLFTagExpressionsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3074,8 +3192,8 @@ export const listLFTags: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LFTagPair
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ListLFTagsRequest>,
-  output: __S(617, __c77, 1) as any as S.Schema<ListLFTagsResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ListLFTagsRequest>,
+  output: __S(1265, __c79, 1) as any as S.Schema<ListLFTagsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3119,8 +3237,8 @@ export const listPermissions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<ListPermissionsRequest>,
-  output: __S(625, __c78, 1) as any as S.Schema<ListPermissionsResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<ListPermissionsRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<ListPermissionsResponse>,
   errors: [
     InternalServiceException,
     InvalidInputException,
@@ -3155,8 +3273,8 @@ export const listResources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(634, __c79, 2) as any as S.Schema<ListResourcesRequest>,
-  output: __S(636, __c79, 4) as any as S.Schema<ListResourcesResponse>,
+  input: __S(1298, __c81, 2) as any as S.Schema<ListResourcesRequest>,
+  output: __S(1300, __c81, 4) as any as S.Schema<ListResourcesResponse>,
   errors: [InternalServiceException, InvalidInputException, OperationTimeoutException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3188,8 +3306,8 @@ export const listRLSPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RLSPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<ListRLSPoliciesRequest>,
-  output: __S(642, __c80, 2) as any as S.Schema<ListRLSPoliciesResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<ListRLSPoliciesRequest>,
+  output: __S(1314, __c82, 2) as any as S.Schema<ListRLSPoliciesResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3228,8 +3346,8 @@ export const listRLSPolicyAttachments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RLSPolicyAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ListRLSPolicyAttachmentsRequest>,
-  output: __S(651, __c81, 3) as any as S.Schema<ListRLSPolicyAttachmentsResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<ListRLSPolicyAttachmentsRequest>,
+  output: __S(1331, __c83, 3) as any as S.Schema<ListRLSPolicyAttachmentsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3267,8 +3385,8 @@ export const listTableStorageOptimizers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<ListTableStorageOptimizersRequest>,
-  output: __S(659, __c82, 3) as any as S.Schema<ListTableStorageOptimizersResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<ListTableStorageOptimizersRequest>,
+  output: __S(1347, __c84, 3) as any as S.Schema<ListTableStorageOptimizersResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3305,8 +3423,8 @@ export const listTransactions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<ListTransactionsRequest>,
-  output: __S(666, __c83, 2) as any as S.Schema<ListTransactionsResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<ListTransactionsRequest>,
+  output: __S(1362, __c85, 2) as any as S.Schema<ListTransactionsResponse>,
   errors: [InternalServiceException, InvalidInputException, OperationTimeoutException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3337,8 +3455,8 @@ export const putDataLakeSettings: API.OperationMethod<
   PutDataLakeSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<PutDataLakeSettingsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<PutDataLakeSettingsResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<PutDataLakeSettingsRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<PutDataLakeSettingsResponse>,
   errors: [InternalServiceException, InvalidInputException, InvalidLakeFormationPrincipal],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3377,8 +3495,8 @@ export const registerResource: API.OperationMethod<
   RegisterResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<RegisterResourceRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<RegisterResourceResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<RegisterResourceRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<RegisterResourceResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -3414,8 +3532,8 @@ export const removeLFTagsFromResource: API.OperationMethod<
   RemoveLFTagsFromResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<RemoveLFTagsFromResourceRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<RemoveLFTagsFromResourceResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<RemoveLFTagsFromResourceRequest>,
+  output: __S(178, __c11, 2) as any as S.Schema<RemoveLFTagsFromResourceResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -3448,8 +3566,8 @@ export const revokePermissions: API.OperationMethod<
   RevokePermissionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<RevokePermissionsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<RevokePermissionsResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<RevokePermissionsRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<RevokePermissionsResponse>,
   errors: [
     ConcurrentModificationException,
     EntityNotFoundException,
@@ -3482,8 +3600,8 @@ export const searchDatabasesByLFTags: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TaggedDatabase
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<SearchDatabasesByLFTagsRequest>,
-  output: __S(707, __c88, 3) as any as S.Schema<SearchDatabasesByLFTagsResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<SearchDatabasesByLFTagsRequest>,
+  output: __S(1443, __c90, 3) as any as S.Schema<SearchDatabasesByLFTagsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3524,8 +3642,8 @@ export const searchTablesByLFTags: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TaggedTable
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<SearchTablesByLFTagsRequest>,
-  output: __S(715, __c89, 3) as any as S.Schema<SearchTablesByLFTagsResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<SearchTablesByLFTagsRequest>,
+  output: __S(1459, __c91, 3) as any as S.Schema<SearchTablesByLFTagsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3565,8 +3683,8 @@ export const startQueryPlanning: API.OperationMethod<
   StartQueryPlanningError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(721, __c90, 1) as any as S.Schema<StartQueryPlanningRequest>,
-  output: __S(722, __c90, 2) as any as S.Schema<StartQueryPlanningResponse>,
+  input: __S(1473, __c92, 1) as any as S.Schema<StartQueryPlanningRequest>,
+  output: __S(1474, __c92, 2) as any as S.Schema<StartQueryPlanningResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -3595,8 +3713,8 @@ export const startTransaction: API.OperationMethod<
   StartTransactionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<StartTransactionRequest>,
-  output: __S(729, __c91, 1) as any as S.Schema<StartTransactionResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<StartTransactionRequest>,
+  output: __S(1489, __c93, 1) as any as S.Schema<StartTransactionResponse>,
   errors: [InternalServiceException, OperationTimeoutException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3623,8 +3741,8 @@ export const updateDataCellsFilter: API.OperationMethod<
   UpdateDataCellsFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<UpdateDataCellsFilterRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateDataCellsFilterResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<UpdateDataCellsFilterRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateDataCellsFilterResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -3659,12 +3777,12 @@ export const updateLakeFormationIdentityCenterConfiguration: API.OperationMethod
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    744,
-    __c93,
+    1520,
+    __c95,
     0,
   ) as any as S.Schema<UpdateLakeFormationIdentityCenterConfigurationRequest>,
   output: __S(
-    8,
+    16,
     __c1,
     0,
   ) as any as S.Schema<UpdateLakeFormationIdentityCenterConfigurationResponse>,
@@ -3701,8 +3819,8 @@ export const updateLFTag: API.OperationMethod<
   UpdateLFTagError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<UpdateLFTagRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateLFTagResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<UpdateLFTagRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateLFTagResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -3737,8 +3855,8 @@ export const updateLFTagExpression: API.OperationMethod<
   UpdateLFTagExpressionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(760, __c95, 0) as any as S.Schema<UpdateLFTagExpressionRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateLFTagExpressionResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<UpdateLFTagExpressionRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateLFTagExpressionResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3770,8 +3888,8 @@ export const updateResource: API.OperationMethod<
   UpdateResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<UpdateResourceRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateResourceResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<UpdateResourceRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateResourceResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -3804,8 +3922,8 @@ export const updateRLSPolicy: API.OperationMethod<
   UpdateRLSPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c97, 0) as any as S.Schema<UpdateRLSPolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateRLSPolicyResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<UpdateRLSPolicyRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateRLSPolicyResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -3843,8 +3961,8 @@ export const updateTableObjects: API.OperationMethod<
   UpdateTableObjectsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(788, __c98, 4) as any as S.Schema<UpdateTableObjectsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateTableObjectsResponse>,
+  input: __S(1604, __c100, 4) as any as S.Schema<UpdateTableObjectsRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateTableObjectsResponse>,
   errors: [
     ConcurrentModificationException,
     EntityNotFoundException,
@@ -3879,8 +3997,8 @@ export const updateTableStorageOptimizer: API.OperationMethod<
   UpdateTableStorageOptimizerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(793, __c99, 1) as any as S.Schema<UpdateTableStorageOptimizerRequest>,
-  output: __S(794, __c99, 2) as any as S.Schema<UpdateTableStorageOptimizerResponse>,
+  input: __S(1617, __c101, 1) as any as S.Schema<UpdateTableStorageOptimizerRequest>,
+  output: __S(1618, __c101, 2) as any as S.Schema<UpdateTableStorageOptimizerResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -3902,8 +4020,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          Resource: __S(63, __c7, 7),
-          LFTags: __S(80, __c10, 0),
+          Resource: __S(119, __c7, 7),
+          LFTags: __S(160, __c10, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/AddLFTagsToResource" }),
@@ -3933,18 +4051,18 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ExcludedColumnNames: S.optional(__S(16, __c2, 0)) }),
+        S.Struct({ ExcludedColumnNames: S.optional(__S(32, __c2, 0)) }),
       ).annotate({ identifier: "ColumnWildcard" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ TagKey: S.String, TagValues: __S(16, __c2, 0) })).annotate({
+      return S.suspend(() => S.Struct({ TagKey: S.String, TagValues: __S(32, __c2, 0) })).annotate({
         identifier: "LFTag",
       });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(64, __c4, 0));
   }
 }
 function __c5(j: number): any {
@@ -3955,7 +4073,7 @@ function __c5(j: number): any {
           CatalogId: S.optional(S.String),
           DatabaseName: S.String,
           Name: S.optional(S.String),
-          TableWildcard: S.optional(__S(8, __c1, 0)),
+          TableWildcard: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "TableResource" });
   }
@@ -3967,7 +4085,7 @@ function __c6(j: number): any {
         S.Struct({
           CatalogId: S.optional(S.String),
           TagKey: S.String,
-          TagValues: __S(16, __c2, 0),
+          TagValues: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "LFTagKeyResource" });
   }
@@ -3988,8 +4106,8 @@ function __c7(j: number): any {
           CatalogId: S.optional(S.String),
           DatabaseName: S.String,
           Name: S.String,
-          ColumnNames: S.optional(__S(16, __c2, 0)),
-          ColumnWildcard: S.optional(__S(24, __c3, 0)),
+          ColumnNames: S.optional(__S(32, __c2, 0)),
+          ColumnWildcard: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "TableWithColumnsResource" });
     case 3:
@@ -4010,7 +4128,7 @@ function __c7(j: number): any {
         S.Struct({
           CatalogId: S.optional(S.String),
           ResourceType: S.String,
-          Expression: S.optional(__S(33, __c4, 1)),
+          Expression: S.optional(__S(65, __c4, 1)),
           ExpressionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LFTagPolicyResource" });
@@ -4020,24 +4138,24 @@ function __c7(j: number): any {
           CatalogId: S.optional(S.String),
           DatabaseName: S.String,
           Name: S.optional(S.String),
-          UserDefinedFunctionWildcard: S.optional(__S(8, __c1, 0)),
+          UserDefinedFunctionWildcard: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "UserDefinedFunctionResource" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          AnyResource: S.optional(__S(56, __c7, 0)),
-          Catalog: S.optional(__S(57, __c7, 1)),
-          Database: S.optional(__S(64, __c8, 0)),
-          Table: S.optional(__S(40, __c5, 0)),
-          TableWithColumns: S.optional(__S(58, __c7, 2)),
-          DataLocation: S.optional(__S(59, __c7, 3)),
-          DataCellsFilter: S.optional(__S(60, __c7, 4)),
-          LFTag: S.optional(__S(48, __c6, 0)),
-          LFTagPolicy: S.optional(__S(61, __c7, 5)),
-          LFTagExpression: S.optional(__S(64, __c8, 0)),
-          RLSPolicy: S.optional(__S(64, __c8, 0)),
-          UserDefinedFunction: S.optional(__S(62, __c7, 6)),
+          AnyResource: S.optional(__S(112, __c7, 0)),
+          Catalog: S.optional(__S(113, __c7, 1)),
+          Database: S.optional(__S(128, __c8, 0)),
+          Table: S.optional(__S(80, __c5, 0)),
+          TableWithColumns: S.optional(__S(114, __c7, 2)),
+          DataLocation: S.optional(__S(115, __c7, 3)),
+          DataCellsFilter: S.optional(__S(116, __c7, 4)),
+          LFTag: S.optional(__S(96, __c6, 0)),
+          LFTagPolicy: S.optional(__S(117, __c7, 5)),
+          LFTagExpression: S.optional(__S(128, __c8, 0)),
+          RLSPolicy: S.optional(__S(128, __c8, 0)),
+          UserDefinedFunction: S.optional(__S(118, __c7, 6)),
         }),
       ).annotate({ identifier: "Resource" });
   }
@@ -4061,24 +4179,134 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(96, __c6, 0));
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ LFTag: S.optional(__S(48, __c6, 0)), Error: S.optional(__S(72, __c9, 0)) }),
+        S.Struct({ LFTag: S.optional(__S(96, __c6, 0)), Error: S.optional(__S(144, __c9, 0)) }),
       ).annotate({ identifier: "LFTagError" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
-      return S.suspend(() => S.Struct({ Failures: S.optional(__S(89, __c11, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Failures: S.optional(__S(177, __c11, 1)) })).annotate({
         identifier: "AddLFTagsToResourceResponse",
       });
   }
 }
 function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.optional(S.String),
+          Value: S.optional(S.String),
+          ProviderType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContextAttribute" });
+    case 1:
+      return S.Array(__S(192, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Principal: __S(208, __c13, 0),
+          Groups: S.optional(__S(32, __c2, 0)),
+          ContextAttributes: S.optional(__S(193, __c12, 1)),
+          Resource: __S(119, __c7, 7),
+        }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/AnalyzeAccess" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AnalyzeAccessRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ ColumnName: S.optional(S.String), RowFilterExpression: S.optional(S.String) }),
+      ).annotate({ identifier: "CellFilter" });
+    case 4:
+      return S.Array(__S(195, __c12, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          AuthorizedColumns: S.optional(__S(32, __c2, 0)),
+          RowFilter: S.optional(__S(256, __c16, 0)),
+          CellFilters: S.optional(__S(196, __c12, 4)),
+        }),
+      ).annotate({ identifier: "SelectActionDetails" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          Principal: S.optional(__S(208, __c13, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          Actions: S.optional(__S(240, __c15, 0)),
+          IssuingSource: S.optional(S.String),
+          Condition: S.optional(__S(224, __c14, 0)),
+        }),
+      ).annotate({ identifier: "AccessContribution" });
+    case 7:
+      return S.Array(__S(198, __c12, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          Principal: S.optional(__S(208, __c13, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          PolicyName: S.optional(S.String),
+          IssuingSource: S.optional(S.String),
+          Condition: S.optional(__S(224, __c14, 0)),
+        }),
+      ).annotate({ identifier: "RLSContribution" });
+    case 9:
+      return S.Array(__S(200, __c12, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Principal: S.optional(__S(208, __c13, 0)),
+          AuthorizedActions: S.optional(__S(240, __c15, 0)),
+          SelectActionDetails: S.optional(__S(197, __c12, 5)),
+          ContributingGrants: S.optional(__S(199, __c12, 7)),
+          ContributingRLSPolicies: S.optional(__S(201, __c12, 9)),
+        }),
+      ).annotate({ identifier: "AccessDecision" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({ AccessDecision: S.optional(__S(202, __c12, 10)) }),
+      ).annotate({ identifier: "AnalyzeAccessResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ DataLakePrincipalIdentifier: S.optional(S.String) }),
+      ).annotate({ identifier: "DataLakePrincipal" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ Expression: S.optional(S.String) })).annotate({
+        identifier: "Condition",
+      });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FilterExpression: S.optional(S.String),
+          AllRowsWildcard: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RowFilter" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4100,7 +4328,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "AssumeDecoratedRoleWithSAMLRequest" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4113,15 +4341,15 @@ function __c13(j: number): any {
       ).annotate({ identifier: "AssumeDecoratedRoleWithSAMLResponse" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          Resource: __S(63, __c7, 7),
-          Principal: S.optional(__S(120, __c15, 0)),
-          Condition: S.optional(__S(128, __c16, 0)),
+          Resource: __S(119, __c7, 7),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Condition: S.optional(__S(224, __c14, 0)),
           SetDefault: S.optional(S.Boolean),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/AttachRLSPolicy" }), svc, auth, proto, ver, rules),
@@ -4129,27 +4357,11 @@ function __c14(j: number): any {
       ).annotate({ identifier: "AttachRLSPolicyRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ DataLakePrincipalIdentifier: S.optional(S.String) }),
-      ).annotate({ identifier: "DataLakePrincipal" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ Expression: S.optional(S.String) })).annotate({
-        identifier: "Condition",
-      });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ CatalogId: S.optional(S.String), Entries: __S(145, __c18, 1) }).pipe(
+        S.Struct({ CatalogId: S.optional(S.String), Entries: __S(337, __c21, 1) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/BatchGrantPermissions" }),
             svc,
@@ -4162,47 +4374,41 @@ function __c17(j: number): any {
       ).annotate({ identifier: "BatchGrantPermissionsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Id: S.String,
-          Principal: S.optional(__S(120, __c15, 0)),
-          Resource: S.optional(__S(63, __c7, 7)),
-          Permissions: S.optional(__S(152, __c19, 0)),
-          Condition: S.optional(__S(128, __c16, 0)),
-          PermissionsWithGrantOption: S.optional(__S(152, __c19, 0)),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          Permissions: S.optional(__S(240, __c15, 0)),
+          Condition: S.optional(__S(224, __c14, 0)),
+          PermissionsWithGrantOption: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "BatchPermissionsRequestEntry" });
     case 1:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(336, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          RequestEntry: S.optional(__S(144, __c18, 0)),
-          Error: S.optional(__S(72, __c9, 0)),
+          RequestEntry: S.optional(__S(336, __c21, 0)),
+          Error: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "BatchPermissionsFailureEntry" });
     case 3:
-      return S.Array(__S(146, __c18, 2));
+      return S.Array(__S(338, __c21, 2));
     case 4:
-      return S.suspend(() => S.Struct({ Failures: S.optional(__S(147, __c18, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ Failures: S.optional(__S(339, __c21, 3)) })).annotate({
         identifier: "BatchGrantPermissionsResponse",
       });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CatalogId: S.optional(S.String), Entries: __S(145, __c18, 1) }).pipe(
+        S.Struct({ CatalogId: S.optional(S.String), Entries: __S(337, __c21, 1) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/BatchRevokePermissions" }),
             svc,
@@ -4215,7 +4421,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "BatchRevokePermissionsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4232,7 +4438,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CancelTransactionRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4253,11 +4459,11 @@ function __c22(j: number): any {
       });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ TableData: __S(193, __c24, 1) }).pipe(
+        S.Struct({ TableData: __S(416, __c26, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateDataCellsFilter" }),
             svc,
@@ -4270,40 +4476,33 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateDataCellsFilterRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FilterExpression: S.optional(S.String),
-          AllRowsWildcard: S.optional(__S(8, __c1, 0)),
-        }),
-      ).annotate({ identifier: "RowFilter" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           TableCatalogId: S.String,
           DatabaseName: S.String,
           TableName: S.String,
           Name: S.String,
-          RowFilter: S.optional(__S(192, __c24, 0)),
-          ColumnNames: S.optional(__S(16, __c2, 0)),
-          ColumnWildcard: S.optional(__S(24, __c3, 0)),
+          RowFilter: S.optional(__S(256, __c16, 0)),
+          ColumnNames: S.optional(__S(32, __c2, 0)),
+          ColumnWildcard: S.optional(__S(48, __c3, 0)),
           VersionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataCellsFilter" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
           InstanceArn: S.optional(S.String),
-          ExternalFiltering: S.optional(__S(216, __c27, 0)),
-          ShareRecipients: S.optional(__S(208, __c26, 0)),
-          ServiceIntegrations: S.optional(__S(221, __c27, 5)),
+          ExternalFiltering: S.optional(__S(464, __c29, 0)),
+          ShareRecipients: S.optional(__S(448, __c28, 0)),
+          ServiceIntegrations: S.optional(__S(469, __c29, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateLakeFormationIdentityCenterConfiguration" }),
@@ -4321,40 +4520,40 @@ function __c25(j: number): any {
       });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(208, __c13, 0));
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Status: S.String, AuthorizedTargets: __S(16, __c2, 0) }),
+        S.Struct({ Status: S.String, AuthorizedTargets: __S(32, __c2, 0) }),
       ).annotate({ identifier: "ExternalFilteringConfiguration" });
     case 1:
       return S.suspend(() => S.Struct({ Authorization: S.String })).annotate({
         identifier: "RedshiftConnect",
       });
     case 2:
-      return S.Union([/*@__PURE__*/ S.Struct({ RedshiftConnect: __S(217, __c27, 1) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ RedshiftConnect: __S(465, __c29, 1) })]);
     case 3:
-      return S.Array(__S(218, __c27, 2));
+      return S.Array(__S(466, __c29, 2));
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ Redshift: __S(219, __c27, 3) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ Redshift: __S(467, __c29, 3) })]);
     case 5:
-      return S.Array(__S(220, __c27, 4));
+      return S.Array(__S(468, __c29, 4));
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Principal: __S(120, __c15, 0),
-          Resource: __S(63, __c7, 7),
-          Condition: S.optional(__S(128, __c16, 0)),
+          Principal: __S(208, __c13, 0),
+          Resource: __S(119, __c7, 7),
+          Condition: S.optional(__S(224, __c14, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateLakeFormationOptIn" }),
@@ -4368,21 +4567,21 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateLakeFormationOptInRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
           TagKey: S.String,
-          TagValues: __S(16, __c2, 0),
+          TagValues: __S(32, __c2, 0),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/CreateLFTag" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateLFTagRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4390,7 +4589,7 @@ function __c30(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           CatalogId: S.optional(S.String),
-          Expression: __S(33, __c4, 1),
+          Expression: __S(65, __c4, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateLFTagExpression" }),
@@ -4404,13 +4603,13 @@ function __c30(j: number): any {
       ).annotate({ identifier: "CreateLFTagExpressionRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          AttachmentColumns: __S(257, __c32, 1),
+          AttachmentColumns: __S(545, __c34, 1),
           FilterExpression: S.String,
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/CreateRLSPolicy" }), svc, auth, proto, ver, rules),
@@ -4418,17 +4617,17 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateRLSPolicyRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Name: S.String, Type: S.optional(S.String) })).annotate({
         identifier: "Column",
       });
     case 1:
-      return S.Array(__S(256, __c32, 0));
+      return S.Array(__S(544, __c34, 0));
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4450,7 +4649,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteDataCellsFilterRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4467,14 +4666,14 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteLakeFormationIdentityCenterConfigurationRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Principal: __S(120, __c15, 0),
-          Resource: __S(63, __c7, 7),
-          Condition: S.optional(__S(128, __c16, 0)),
+          Principal: __S(208, __c13, 0),
+          Resource: __S(119, __c7, 7),
+          Condition: S.optional(__S(224, __c14, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/DeleteLakeFormationOptIn" }),
@@ -4488,7 +4687,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteLakeFormationOptInRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4498,7 +4697,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteLFTagRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4515,14 +4714,14 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteLFTagExpressionRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Uri: S.String, ETag: S.optional(S.String) })).annotate({
         identifier: "VirtualObject",
       });
     case 1:
-      return S.Array(__S(304, __c38, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4530,7 +4729,7 @@ function __c38(j: number): any {
           DatabaseName: S.String,
           TableName: S.String,
           TransactionId: S.String,
-          Objects: __S(305, __c38, 1),
+          Objects: __S(641, __c40, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/DeleteObjectsOnCancel" }),
@@ -4544,7 +4743,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteObjectsOnCancelRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4554,7 +4753,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteRLSPolicyRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4571,7 +4770,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeregisterResourceRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4592,15 +4791,15 @@ function __c41(j: number): any {
           CatalogId: S.optional(S.String),
           InstanceArn: S.optional(S.String),
           ApplicationArn: S.optional(S.String),
-          ExternalFiltering: S.optional(__S(216, __c27, 0)),
-          ShareRecipients: S.optional(__S(208, __c26, 0)),
-          ServiceIntegrations: S.optional(__S(221, __c27, 5)),
+          ExternalFiltering: S.optional(__S(464, __c29, 0)),
+          ShareRecipients: S.optional(__S(448, __c28, 0)),
+          ServiceIntegrations: S.optional(__S(469, __c29, 5)),
           ResourceShare: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLakeFormationIdentityCenterConfigurationResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4609,12 +4808,12 @@ function __c42(j: number): any {
         ),
       ).annotate({ identifier: "DescribeResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ ResourceInfo: S.optional(__S(344, __c43, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ ResourceInfo: S.optional(__S(720, __c45, 0)) })).annotate({
         identifier: "DescribeResourceResponse",
       });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4631,7 +4830,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ResourceInfo" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4648,11 +4847,11 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DescribeTransactionRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TransactionDescription: S.optional(__S(360, __c45, 0)) }),
+        S.Struct({ TransactionDescription: S.optional(__S(752, __c47, 0)) }),
       ).annotate({ identifier: "DescribeTransactionResponse" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4665,15 +4864,15 @@ function __c45(j: number): any {
       ).annotate({ identifier: "TransactionDescription" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          Resource: __S(63, __c7, 7),
-          Principal: S.optional(__S(120, __c15, 0)),
-          Condition: S.optional(__S(128, __c16, 0)),
+          Resource: __S(119, __c7, 7),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Condition: S.optional(__S(224, __c14, 0)),
           RemoveDefault: S.optional(S.Boolean),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/DetachRLSPolicy" }), svc, auth, proto, ver, rules),
@@ -4681,7 +4880,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DetachRLSPolicyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4698,7 +4897,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ExtendTransactionRequest" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4720,11 +4919,11 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetDataCellsFilterRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ DataCellsFilter: S.optional(__S(193, __c24, 1)) }),
+        S.Struct({ DataCellsFilter: S.optional(__S(416, __c26, 0)) }),
       ).annotate({ identifier: "GetDataCellsFilterResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4745,7 +4944,7 @@ function __c49(j: number): any {
       });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4762,45 +4961,53 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetDataLakeSettingsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ DataLakeSettings: S.optional(__S(418, __c52, 2)) }),
+        S.Struct({ DataLakeSettings: S.optional(__S(867, __c54, 3)) }),
       ).annotate({ identifier: "GetDataLakeSettingsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Principal: S.optional(__S(120, __c15, 0)),
-          Permissions: S.optional(__S(152, __c19, 0)),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Permissions: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "PrincipalPermissions" });
     case 1:
-      return S.Array(__S(416, __c52, 0));
+      return S.Array(__S(864, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DataLakeAdmins: S.optional(__S(208, __c26, 0)),
-          ReadOnlyAdmins: S.optional(__S(208, __c26, 0)),
-          CreateDatabaseDefaultPermissions: S.optional(__S(417, __c52, 1)),
-          CreateTableDefaultPermissions: S.optional(__S(417, __c52, 1)),
-          Parameters: S.optional(__S(408, __c51, 0)),
-          TrustedResourceOwners: S.optional(__S(16, __c2, 0)),
+          Scope: S.optional(__S(448, __c28, 0)),
+          UseIAMRoleGrants: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "IdpSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DataLakeAdmins: S.optional(__S(448, __c28, 0)),
+          ReadOnlyAdmins: S.optional(__S(448, __c28, 0)),
+          CreateDatabaseDefaultPermissions: S.optional(__S(865, __c54, 1)),
+          CreateTableDefaultPermissions: S.optional(__S(865, __c54, 1)),
+          Parameters: S.optional(__S(848, __c53, 0)),
+          TrustedResourceOwners: S.optional(__S(32, __c2, 0)),
           AllowExternalDataFiltering: S.optional(S.Boolean),
           AllowFullTableExternalDataAccess: S.optional(S.Boolean),
-          ExternalDataFilteringAllowList: S.optional(__S(208, __c26, 0)),
-          AuthorizedSessionTagValueList: S.optional(__S(16, __c2, 0)),
+          ExternalDataFilteringAllowList: S.optional(__S(448, __c28, 0)),
+          AuthorizedSessionTagValueList: S.optional(__S(32, __c2, 0)),
+          IdpSettings: S.optional(__S(866, __c54, 2)),
         }),
       ).annotate({ identifier: "DataLakeSettings" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4822,39 +5029,39 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetEffectivePermissionsForPathRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Permissions: S.optional(__S(434, __c54, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Permissions: S.optional(__S(898, __c56, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetEffectivePermissionsForPathResponse" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ ResourceShare: S.optional(__S(16, __c2, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ ResourceShare: S.optional(__S(32, __c2, 0)) })).annotate({
         identifier: "DetailsMap",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Principal: S.optional(__S(120, __c15, 0)),
-          Resource: S.optional(__S(63, __c7, 7)),
-          Condition: S.optional(__S(128, __c16, 0)),
-          Permissions: S.optional(__S(152, __c19, 0)),
-          PermissionsWithGrantOption: S.optional(__S(152, __c19, 0)),
-          AdditionalDetails: S.optional(__S(432, __c54, 0)),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          Condition: S.optional(__S(224, __c14, 0)),
+          Permissions: S.optional(__S(240, __c15, 0)),
+          PermissionsWithGrantOption: S.optional(__S(240, __c15, 0)),
+          AdditionalDetails: S.optional(__S(896, __c56, 0)),
           LastUpdated: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrincipalResourcePermissions" });
     case 2:
-      return S.Array(__S(433, __c54, 1));
+      return S.Array(__S(897, __c56, 1));
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          UserDefinedFunctionArns: __S(16, __c2, 0),
+          UserDefinedFunctionArns: __S(32, __c2, 0),
           DurationSeconds: S.optional(S.Number),
         }).pipe(
           T.all(
@@ -4876,7 +5083,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetGlueFunctionSessionContextResponse" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4889,12 +5096,12 @@ function __c56(j: number): any {
         S.Struct({
           CatalogId: S.optional(S.String),
           TagKey: S.optional(S.String),
-          TagValues: S.optional(__S(16, __c2, 0)),
+          TagValues: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "GetLFTagResponse" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4911,7 +5118,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetLFTagExpressionRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4919,12 +5126,12 @@ function __c58(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           CatalogId: S.optional(S.String),
-          Expression: S.optional(__S(33, __c4, 1)),
+          Expression: S.optional(__S(65, __c4, 1)),
         }),
       ).annotate({ identifier: "GetLFTagExpressionResponse" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4938,7 +5145,7 @@ function __c59(j: number): any {
       });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4973,20 +5180,20 @@ function __c60(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ExecutionStatistics: S.optional(__S(481, __c60, 1)),
-          PlanningStatistics: S.optional(__S(482, __c60, 2)),
+          ExecutionStatistics: S.optional(__S(993, __c62, 1)),
+          PlanningStatistics: S.optional(__S(994, __c62, 2)),
           QuerySubmissionTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "GetQueryStatisticsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          Resource: __S(63, __c7, 7),
+          Resource: __S(119, __c7, 7),
           ShowAssignedLFTags: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -5002,24 +5209,24 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LFTagOnDatabase: S.optional(__S(80, __c10, 0)),
-          LFTagsOnTable: S.optional(__S(80, __c10, 0)),
-          LFTagsOnColumns: S.optional(__S(497, __c62, 1)),
+          LFTagOnDatabase: S.optional(__S(160, __c10, 0)),
+          LFTagsOnTable: S.optional(__S(160, __c10, 0)),
+          LFTagsOnColumns: S.optional(__S(1025, __c64, 1)),
         }),
       ).annotate({ identifier: "GetResourceLFTagsResponse" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Name: S.optional(S.String), LFTags: S.optional(__S(80, __c10, 0)) }),
+        S.Struct({ Name: S.optional(S.String), LFTags: S.optional(__S(160, __c10, 0)) }),
       ).annotate({ identifier: "ColumnLFTag" });
     case 1:
-      return S.Array(__S(496, __c62, 0));
+      return S.Array(__S(1024, __c64, 0));
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5028,19 +5235,19 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "GetRLSPolicyRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ RLSPolicy: S.optional(__S(512, __c64, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ RLSPolicy: S.optional(__S(1056, __c66, 0)) })).annotate({
         identifier: "GetRLSPolicyResponse",
       });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
           Name: S.optional(S.String),
-          AttachmentColumns: S.optional(__S(257, __c32, 1)),
+          AttachmentColumns: S.optional(__S(545, __c34, 1)),
           FilterExpression: S.optional(S.String),
           Status: S.optional(S.String),
           StatusReason: S.optional(S.String),
@@ -5048,7 +5255,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "RLSPolicy" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5074,30 +5281,30 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "TableObject" });
     case 2:
-      return S.Array(__S(521, __c65, 1));
+      return S.Array(__S(1073, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PartitionValues: S.optional(__S(16, __c2, 0)),
-          Objects: S.optional(__S(522, __c65, 2)),
+          PartitionValues: S.optional(__S(32, __c2, 0)),
+          Objects: S.optional(__S(1074, __c67, 2)),
         }),
       ).annotate({ identifier: "PartitionObjects" });
     case 4:
-      return S.Array(__S(523, __c65, 3));
+      return S.Array(__S(1075, __c67, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ Objects: S.optional(__S(524, __c65, 4)), NextToken: S.optional(S.String) }),
+        S.Struct({ Objects: S.optional(__S(1076, __c67, 4)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetTableObjectsResponse" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DurationSeconds: S.optional(S.Number),
-          AuditContext: S.optional(__S(536, __c67, 0)),
-          DataLocations: S.optional(__S(16, __c2, 0)),
+          AuditContext: S.optional(__S(1104, __c69, 0)),
+          DataLocations: S.optional(__S(32, __c2, 0)),
           CredentialsScope: S.optional(S.String),
         }).pipe(
           T.all(
@@ -5113,14 +5320,14 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(104, __c13, 0)),
-          AccessibleDataLocations: S.optional(__S(16, __c2, 0)),
+          Credentials: S.optional(__S(288, __c18, 0)),
+          AccessibleDataLocations: S.optional(__S(32, __c2, 0)),
           CredentialsScope: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTemporaryDataLocationCredentialsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AdditionalAuditContext: S.optional(S.String) })).annotate({
@@ -5128,13 +5335,13 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserDefinedFunctionArn: S.String,
-          AuditContext: S.optional(__S(536, __c67, 0)),
+          AuditContext: S.optional(__S(1104, __c69, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/GetTemporaryGlueFunctionCredentials" }),
@@ -5157,21 +5364,21 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetTemporaryGlueFunctionCredentialsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Values: __S(16, __c2, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Values: __S(32, __c2, 0) })).annotate({
         identifier: "PartitionValueList",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
           TableArn: S.String,
-          Partition: __S(552, __c69, 0),
-          Permissions: S.optional(__S(152, __c19, 0)),
+          Partition: __S(1136, __c71, 0),
+          Permissions: S.optional(__S(240, __c15, 0)),
           DurationSeconds: S.optional(S.Number),
-          AuditContext: S.optional(__S(536, __c67, 0)),
-          SupportedPermissionTypes: S.optional(__S(152, __c19, 0)),
+          AuditContext: S.optional(__S(1104, __c69, 0)),
+          SupportedPermissionTypes: S.optional(__S(240, __c15, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/GetTemporaryGluePartitionCredentials" }),
@@ -5185,7 +5392,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GetTemporaryGluePartitionCredentialsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5194,19 +5401,19 @@ function __c70(j: number): any {
           QueryStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ClusterId: S.optional(S.String),
           QueryAuthorizationId: S.optional(S.String),
-          AdditionalContext: S.optional(__S(408, __c51, 0)),
+          AdditionalContext: S.optional(__S(848, __c53, 0)),
         }),
       ).annotate({ identifier: "QuerySessionContext" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           TableArn: S.String,
-          Permissions: S.optional(__S(152, __c19, 0)),
+          Permissions: S.optional(__S(240, __c15, 0)),
           DurationSeconds: S.optional(S.Number),
-          AuditContext: S.optional(__S(536, __c67, 0)),
-          SupportedPermissionTypes: S.optional(__S(152, __c19, 0)),
+          AuditContext: S.optional(__S(1104, __c69, 0)),
+          SupportedPermissionTypes: S.optional(__S(240, __c15, 0)),
           S3Path: S.optional(S.String),
-          QuerySessionContext: S.optional(__S(560, __c70, 0)),
+          QuerySessionContext: S.optional(__S(1152, __c72, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/GetTemporaryGlueTableCredentials" }),
@@ -5225,12 +5432,12 @@ function __c70(j: number): any {
           SecretAccessKey: S.optional(SensitiveString),
           SessionToken: S.optional(SensitiveString),
           Expiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          VendedS3Path: S.optional(__S(16, __c2, 0)),
+          VendedS3Path: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "GetTemporaryGlueTableCredentialsResponse" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5251,7 +5458,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetWorkUnitResultsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5268,40 +5475,40 @@ function __c72(j: number): any {
         S.Struct({ WorkUnitIdMax: S.Number, WorkUnitIdMin: S.Number, WorkUnitToken: S.String }),
       ).annotate({ identifier: "WorkUnitRange" });
     case 2:
-      return S.Array(__S(577, __c72, 1));
+      return S.Array(__S(1185, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
           QueryId: S.String,
-          WorkUnitRanges: __S(578, __c72, 2),
+          WorkUnitRanges: __S(1186, __c74, 2),
         }),
       ).annotate({ identifier: "GetWorkUnitsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          Principal: __S(120, __c15, 0),
-          Resource: __S(63, __c7, 7),
-          Permissions: __S(152, __c19, 0),
-          Condition: S.optional(__S(128, __c16, 0)),
-          PermissionsWithGrantOption: S.optional(__S(152, __c19, 0)),
+          Principal: __S(208, __c13, 0),
+          Resource: __S(119, __c7, 7),
+          Permissions: __S(240, __c15, 0),
+          Condition: S.optional(__S(224, __c14, 0)),
+          PermissionsWithGrantOption: S.optional(__S(240, __c15, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/GrantPermissions" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GrantPermissionsRequest" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Table: S.optional(__S(40, __c5, 0)),
+          Table: S.optional(__S(80, __c5, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(
@@ -5316,23 +5523,23 @@ function __c74(j: number): any {
         ),
       ).annotate({ identifier: "ListDataCellsFilterRequest" });
     case 1:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DataCellsFilters: S.optional(__S(593, __c74, 1)),
+          DataCellsFilters: S.optional(__S(1217, __c76, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDataCellsFilterResponse" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Principal: S.optional(__S(120, __c15, 0)),
-          Resource: S.optional(__S(63, __c7, 7)),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
         }).pipe(
@@ -5349,25 +5556,25 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Resource: S.optional(__S(63, __c7, 7)),
-          Principal: S.optional(__S(120, __c15, 0)),
-          Condition: S.optional(__S(128, __c16, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Condition: S.optional(__S(224, __c14, 0)),
           LastModified: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "LakeFormationOptInsInfo" });
     case 2:
-      return S.Array(__S(601, __c75, 1));
+      return S.Array(__S(1233, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LakeFormationOptInsInfoList: S.optional(__S(602, __c75, 2)),
+          LakeFormationOptInsInfoList: S.optional(__S(1234, __c77, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLakeFormationOptInsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5387,17 +5594,17 @@ function __c76(j: number): any {
         ),
       ).annotate({ identifier: "ListLFTagExpressionsRequest" });
     case 1:
-      return S.Array(__S(464, __c58, 0));
+      return S.Array(__S(960, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          LFTagExpressions: S.optional(__S(609, __c76, 1)),
+          LFTagExpressions: S.optional(__S(1249, __c78, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLFTagExpressionsResponse" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5412,19 +5619,19 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ListLFTagsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ LFTags: S.optional(__S(80, __c10, 0)), NextToken: S.optional(S.String) }),
+        S.Struct({ LFTags: S.optional(__S(160, __c10, 0)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListLFTagsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          Principal: S.optional(__S(120, __c15, 0)),
+          Principal: S.optional(__S(208, __c13, 0)),
           ResourceType: S.optional(S.String),
-          Resource: S.optional(__S(63, __c7, 7)),
+          Resource: S.optional(__S(119, __c7, 7)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           IncludeRelated: S.optional(S.String),
@@ -5435,28 +5642,28 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PrincipalResourcePermissions: S.optional(__S(434, __c54, 2)),
+          PrincipalResourcePermissions: S.optional(__S(898, __c56, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPermissionsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Field: S.optional(S.String),
           ComparisonOperator: S.optional(S.String),
-          StringValueList: S.optional(__S(16, __c2, 0)),
+          StringValueList: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "FilterCondition" });
     case 1:
-      return S.Array(__S(632, __c79, 0));
+      return S.Array(__S(1296, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          FilterConditionList: S.optional(__S(633, __c79, 1)),
+          FilterConditionList: S.optional(__S(1297, __c81, 1)),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
         }).pipe(
@@ -5464,17 +5671,17 @@ function __c79(j: number): any {
         ),
       ).annotate({ identifier: "ListResourcesRequest" });
     case 3:
-      return S.Array(__S(344, __c43, 0));
+      return S.Array(__S(720, __c45, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ResourceInfoList: S.optional(__S(635, __c79, 3)),
+          ResourceInfoList: S.optional(__S(1299, __c81, 3)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5483,20 +5690,20 @@ function __c80(j: number): any {
         ),
       ).annotate({ identifier: "ListRLSPoliciesRequest" });
     case 1:
-      return S.Array(__S(512, __c64, 0));
+      return S.Array(__S(1056, __c66, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ RLSPolicies: S.optional(__S(641, __c80, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ RLSPolicies: S.optional(__S(1313, __c82, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListRLSPoliciesResponse" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Resource: S.optional(__S(63, __c7, 7)),
-          Principal: S.optional(__S(120, __c15, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          Principal: S.optional(__S(208, __c13, 0)),
           PolicyName: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
@@ -5516,24 +5723,24 @@ function __c81(j: number): any {
         S.Struct({
           CatalogId: S.optional(S.String),
           PolicyName: S.optional(S.String),
-          Principal: S.optional(__S(120, __c15, 0)),
-          Resource: S.optional(__S(63, __c7, 7)),
-          Condition: S.optional(__S(128, __c16, 0)),
+          Principal: S.optional(__S(208, __c13, 0)),
+          Resource: S.optional(__S(119, __c7, 7)),
+          Condition: S.optional(__S(224, __c14, 0)),
           DefaultRLSPolicy: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RLSPolicyAttachment" });
     case 2:
-      return S.Array(__S(649, __c81, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RLSPolicyAttachments: S.optional(__S(650, __c81, 2)),
+          RLSPolicyAttachments: S.optional(__S(1330, __c83, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRLSPolicyAttachmentsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5559,24 +5766,24 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           StorageOptimizerType: S.optional(S.String),
-          Config: S.optional(__S(408, __c51, 0)),
+          Config: S.optional(__S(848, __c53, 0)),
           ErrorMessage: S.optional(S.String),
           Warnings: S.optional(S.String),
           LastRunDetails: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageOptimizer" });
     case 2:
-      return S.Array(__S(657, __c82, 1));
+      return S.Array(__S(1345, __c84, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          StorageOptimizerList: S.optional(__S(658, __c82, 2)),
+          StorageOptimizerList: S.optional(__S(1346, __c84, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTableStorageOptimizersResponse" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5590,18 +5797,21 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "ListTransactionsRequest" });
     case 1:
-      return S.Array(__S(360, __c45, 0));
+      return S.Array(__S(752, __c47, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Transactions: S.optional(__S(665, __c83, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({
+          Transactions: S.optional(__S(1361, __c85, 1)),
+          NextToken: S.optional(S.String),
+        }),
       ).annotate({ identifier: "ListTransactionsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CatalogId: S.optional(S.String), DataLakeSettings: __S(418, __c52, 2) }).pipe(
+        S.Struct({ CatalogId: S.optional(S.String), DataLakeSettings: __S(867, __c54, 3) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/PutDataLakeSettings" }),
             svc,
@@ -5614,7 +5824,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "PutDataLakeSettingsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5632,14 +5842,14 @@ function __c85(j: number): any {
       ).annotate({ identifier: "RegisterResourceRequest" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          Resource: __S(63, __c7, 7),
-          LFTags: __S(80, __c10, 0),
+          Resource: __S(119, __c7, 7),
+          LFTags: __S(160, __c10, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/RemoveLFTagsFromResource" }),
@@ -5653,17 +5863,17 @@ function __c86(j: number): any {
       ).annotate({ identifier: "RemoveLFTagsFromResourceRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          Principal: __S(120, __c15, 0),
-          Resource: __S(63, __c7, 7),
-          Permissions: __S(152, __c19, 0),
-          Condition: S.optional(__S(128, __c16, 0)),
-          PermissionsWithGrantOption: S.optional(__S(152, __c19, 0)),
+          Principal: __S(208, __c13, 0),
+          Resource: __S(119, __c7, 7),
+          Permissions: __S(240, __c15, 0),
+          Condition: S.optional(__S(224, __c14, 0)),
+          PermissionsWithGrantOption: S.optional(__S(240, __c15, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/RevokePermissions" }),
@@ -5677,7 +5887,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "RevokePermissionsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5685,7 +5895,7 @@ function __c88(j: number): any {
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           CatalogId: S.optional(S.String),
-          Expression: __S(33, __c4, 1),
+          Expression: __S(65, __c4, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/SearchDatabasesByLFTags" }),
@@ -5699,17 +5909,23 @@ function __c88(j: number): any {
       ).annotate({ identifier: "SearchDatabasesByLFTagsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Database: S.optional(__S(64, __c8, 0)), LFTags: S.optional(__S(80, __c10, 0)) }),
+        S.Struct({
+          Database: S.optional(__S(128, __c8, 0)),
+          LFTags: S.optional(__S(160, __c10, 0)),
+        }),
       ).annotate({ identifier: "TaggedDatabase" });
     case 2:
-      return S.Array(__S(705, __c88, 1));
+      return S.Array(__S(1441, __c90, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), DatabaseList: S.optional(__S(706, __c88, 2)) }),
+        S.Struct({
+          NextToken: S.optional(S.String),
+          DatabaseList: S.optional(__S(1442, __c90, 2)),
+        }),
       ).annotate({ identifier: "SearchDatabasesByLFTagsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5717,7 +5933,7 @@ function __c89(j: number): any {
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           CatalogId: S.optional(S.String),
-          Expression: __S(33, __c4, 1),
+          Expression: __S(65, __c4, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/SearchTablesByLFTags" }),
@@ -5732,21 +5948,21 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Table: S.optional(__S(40, __c5, 0)),
-          LFTagOnDatabase: S.optional(__S(80, __c10, 0)),
-          LFTagsOnTable: S.optional(__S(80, __c10, 0)),
-          LFTagsOnColumns: S.optional(__S(497, __c62, 1)),
+          Table: S.optional(__S(80, __c5, 0)),
+          LFTagOnDatabase: S.optional(__S(160, __c10, 0)),
+          LFTagsOnTable: S.optional(__S(160, __c10, 0)),
+          LFTagsOnColumns: S.optional(__S(1025, __c64, 1)),
         }),
       ).annotate({ identifier: "TaggedTable" });
     case 2:
-      return S.Array(__S(713, __c89, 1));
+      return S.Array(__S(1457, __c91, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), TableList: S.optional(__S(714, __c89, 2)) }),
+        S.Struct({ NextToken: S.optional(S.String), TableList: S.optional(__S(1458, __c91, 2)) }),
       ).annotate({ identifier: "SearchTablesByLFTagsResponse" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5754,13 +5970,13 @@ function __c90(j: number): any {
           CatalogId: S.optional(S.String),
           DatabaseName: S.String,
           QueryAsOfTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          QueryParameters: S.optional(__S(408, __c51, 0)),
+          QueryParameters: S.optional(__S(848, __c53, 0)),
           TransactionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryPlanningContext" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ QueryPlanningContext: __S(720, __c90, 0), QueryString: SensitiveString }).pipe(
+        S.Struct({ QueryPlanningContext: __S(1472, __c92, 0), QueryString: SensitiveString }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/StartQueryPlanning" }),
             svc,
@@ -5777,7 +5993,7 @@ function __c90(j: number): any {
       });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5791,11 +6007,11 @@ function __c91(j: number): any {
       });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ TableData: __S(193, __c24, 1) }).pipe(
+        S.Struct({ TableData: __S(416, __c26, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateDataCellsFilter" }),
             svc,
@@ -5808,16 +6024,16 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateDataCellsFilterRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          ShareRecipients: S.optional(__S(208, __c26, 0)),
-          ServiceIntegrations: S.optional(__S(221, __c27, 5)),
+          ShareRecipients: S.optional(__S(448, __c28, 0)),
+          ServiceIntegrations: S.optional(__S(469, __c29, 5)),
           ApplicationStatus: S.optional(S.String),
-          ExternalFiltering: S.optional(__S(216, __c27, 0)),
+          ExternalFiltering: S.optional(__S(464, __c29, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateLakeFormationIdentityCenterConfiguration" }),
@@ -5831,22 +6047,22 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateLakeFormationIdentityCenterConfigurationRequest" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
           TagKey: S.String,
-          TagValuesToDelete: S.optional(__S(16, __c2, 0)),
-          TagValuesToAdd: S.optional(__S(16, __c2, 0)),
+          TagValuesToDelete: S.optional(__S(32, __c2, 0)),
+          TagValuesToAdd: S.optional(__S(32, __c2, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/UpdateLFTag" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateLFTagRequest" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5854,7 +6070,7 @@ function __c95(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           CatalogId: S.optional(S.String),
-          Expression: __S(33, __c4, 1),
+          Expression: __S(65, __c4, 1),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateLFTagExpression" }),
@@ -5868,7 +6084,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateLFTagExpressionRequest" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5884,7 +6100,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UpdateResourceRequest" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5894,7 +6110,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateRLSPolicyRequest" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5902,7 +6118,7 @@ function __c98(j: number): any {
           Uri: S.String,
           ETag: S.String,
           Size: S.Number,
-          PartitionValues: S.optional(__S(16, __c2, 0)),
+          PartitionValues: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "AddObjectInput" });
     case 1:
@@ -5910,18 +6126,18 @@ function __c98(j: number): any {
         S.Struct({
           Uri: S.String,
           ETag: S.optional(S.String),
-          PartitionValues: S.optional(__S(16, __c2, 0)),
+          PartitionValues: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "DeleteObjectInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AddObject: S.optional(__S(784, __c98, 0)),
-          DeleteObject: S.optional(__S(785, __c98, 1)),
+          AddObject: S.optional(__S(1600, __c100, 0)),
+          DeleteObject: S.optional(__S(1601, __c100, 1)),
         }),
       ).annotate({ identifier: "WriteOperation" });
     case 3:
-      return S.Array(__S(786, __c98, 2));
+      return S.Array(__S(1602, __c100, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5929,7 +6145,7 @@ function __c98(j: number): any {
           DatabaseName: S.String,
           TableName: S.String,
           TransactionId: S.optional(S.String),
-          WriteOperations: __S(787, __c98, 3),
+          WriteOperations: __S(1603, __c100, 3),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateTableObjects" }),
@@ -5943,17 +6159,17 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateTableObjectsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ __S(408, __c51, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(848, __c53, 0).pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
           DatabaseName: S.String,
           TableName: S.String,
-          StorageOptimizerConfig: __S(792, __c99, 0),
+          StorageOptimizerConfig: __S(1616, __c101, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateTableStorageOptimizer" }),

@@ -85,10 +85,10 @@ export class NotFound
 
 /** Request message for DeveloperKnowledge.AnswerQuery. */
 export interface AnswerQueryRequest {
-  /** Required. The query to answer. */
-  query?: string | undefined;
   /** Optional. Applies a strict filter to the search results used to ground the answer. The expression supports a subset of the syntax described at https://google.aip.dev/160. Supported fields for filtering: * `content_length_bytes` (INTEGER): The length of the `Document.content` field in bytes. * `data_source` (STRING): The source of the document, e.g. `docs.cloud.google.com`. See https://developers.google.com/knowledge/reference/corpus-reference for the complete list of data sources in the corpus. * `update_time` (TIMESTAMP): The timestamp of when the document was last meaningfully updated. A meaningful update is one that changes document's markdown content or metadata. * `uri` (STRING): The document URI, e.g. `https://docs.cloud.google.com/bigquery/docs/tables`. INTEGER fields support `=`, `<`, `<=`, `>`, and `>=` operators. STRING fields support `=` (equals) and `!=` (not equals) operators for **exact match** on the whole string. Partial match, prefix match, and regexp match are not supported. TIMESTAMP fields support `=`, `<`, `<=`, `>`, and `>=` operators. Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`. You can combine expressions using `AND`, `OR`, and `NOT` (or `-`) logical operators. `OR` has higher precedence than `AND`. Use parentheses for explicit precedence grouping. Examples: * Filter by `Document.content_length_bytes`: `content_length_bytes < 50000` * `data_source = "docs.cloud.google.com" OR data_source = "firebase.google.com"` * `data_source != "firebase.google.com"` * `update_time < "2024-01-01T00:00:00Z"` * `update_time >= "2025-01-22T00:00:00Z" AND (data_source = "developer.chrome.com" OR data_source = "web.dev")` * `uri = "https://docs.cloud.google.com/release-notes"` The `filter` string must not exceed 500 characters; values longer than 500 characters will result in an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
+  /** Required. The query to answer. */
+  query?: string | undefined;
 }
 export interface AnswerQueryV1alphaRequest extends AnswerQueryRequest {}
 export type DocumentViewEnum =
@@ -98,24 +98,24 @@ export type DocumentViewEnum =
   | "DOCUMENT_VIEW_CONTENT";
 /** A Document represents a page of documentation in the Developer Knowledge corpus, like the page at https://docs.cloud.google.com/storage/docs/creating-buckets. */
 export interface Document {
-  /** Output only. Provides the title of the document. */
-  title?: string | undefined;
   /** Output only. Represents the timestamp when the content or metadata of the document was last updated. */
   updateTime?: string | undefined;
-  /** Output only. Contains the full content of the document in Markdown format. */
-  content?: string | undefined;
-  /** Output only. Specifies the data source of the document. Example data source: `firebase.google.com` */
-  dataSource?: string | undefined;
-  /** Output only. Provides a description of the document. */
-  description?: string | undefined;
-  /** Output only. Specifies the DocumentView of the document. */
-  view?: DocumentViewEnum | undefined;
-  /** Identifier. Contains the resource name of the document. Format: `documents/{uri_without_scheme}` Example: `documents/docs.cloud.google.com/storage/docs/creating-buckets` */
-  name?: string | undefined;
-  /** Output only. The length of the `content` field in bytes. */
-  contentLengthBytes?: number | undefined;
   /** Output only. Provides the URI of the content, such as `https://docs.cloud.google.com/storage/docs/creating-buckets`. */
   uri?: string | undefined;
+  /** Output only. The length of the `content` field in bytes. */
+  contentLengthBytes?: number | undefined;
+  /** Output only. Provides a description of the document. */
+  description?: string | undefined;
+  /** Output only. Contains the full content of the document in Markdown format. */
+  content?: string | undefined;
+  /** Identifier. Contains the resource name of the document. Format: `documents/{uri_without_scheme}` Example: `documents/docs.cloud.google.com/storage/docs/creating-buckets` */
+  name?: string | undefined;
+  /** Output only. Provides the title of the document. */
+  title?: string | undefined;
+  /** Output only. Specifies the data source of the document. Example data source: `firebase.google.com` */
+  dataSource?: string | undefined;
+  /** Output only. Specifies the DocumentView of the document. */
+  view?: DocumentViewEnum | undefined;
 }
 /** A DocumentChunk represents a piece of content from a Document in the DeveloperKnowledge corpus. To fetch the entire document content, pass the `parent` to DeveloperKnowledge.GetDocument or DeveloperKnowledge.BatchGetDocuments. */
 export interface DocumentChunk {
@@ -149,12 +149,12 @@ export interface CitationSource {
 export type CitationSourceList = Array<CitationSource>;
 /** Citation info for a segment. */
 export interface AnswerCitation {
-  /** Output only. Indicates the start of the segment, measured in bytes (UTF-8 unicode), inclusive. If there are multi-byte characters, such as non-ASCII characters, the index measurement is longer than the string length. */
-  startIndex?: number | undefined;
   /** Output only. Contains citation sources for the attributed segment. */
   sources?: CitationSourceList | undefined;
   /** Output only. Indicates the end of the segment, measured in bytes (UTF-8 unicode), exclusive. If there are multi-byte characters, such as non-ASCII characters, the index measurement is longer than the string length. */
   endIndex?: number | undefined;
+  /** Output only. Indicates the start of the segment, measured in bytes (UTF-8 unicode), inclusive. If there are multi-byte characters, such as non-ASCII characters, the index measurement is longer than the string length. */
+  startIndex?: number | undefined;
 }
 export type AnswerCitationList = Array<AnswerCitation>;
 /** An answer to a query. */
@@ -171,17 +171,17 @@ export interface AnswerQueryResponse {
   /** The answer to the query. */
   answer?: Answer | undefined;
 }
+export type StringList = Array<string>;
 export type BatchGetDocumentsViewEnum =
   | "DOCUMENT_VIEW_UNSPECIFIED"
   | "DOCUMENT_VIEW_BASIC"
   | "DOCUMENT_VIEW_FULL"
   | "DOCUMENT_VIEW_CONTENT";
-export type StringList = Array<string>;
 export interface BatchGetDocumentsRequest {
-  /** Optional. Specifies the DocumentView of the document. If unspecified, DeveloperKnowledge.BatchGetDocuments defaults to `DOCUMENT_VIEW_CONTENT`. */
-  view?: BatchGetDocumentsViewEnum | (string & {}) | undefined;
   /** Required. Specifies the names of the documents to retrieve. A maximum of 20 documents can be retrieved in a batch. The documents are returned in the same order as the `names` in the request. Format: `documents/{uri_without_scheme}` Example: `documents/docs.cloud.google.com/storage/docs/creating-buckets` Each name must not exceed 500 characters; values longer than 500 characters will result in an `INVALID_ARGUMENT` error. */
   names?: StringList | undefined;
+  /** Optional. Specifies the DocumentView of the document. If unspecified, DeveloperKnowledge.BatchGetDocuments defaults to `DOCUMENT_VIEW_CONTENT`. */
+  view?: BatchGetDocumentsViewEnum | (string & {}) | undefined;
 }
 export type DocumentList = Array<Document>;
 /** Response message for DeveloperKnowledge.BatchGetDocuments. */
@@ -195,18 +195,18 @@ export type GetDocumentsViewEnum =
   | "DOCUMENT_VIEW_FULL"
   | "DOCUMENT_VIEW_CONTENT";
 export interface GetDocumentsRequest {
-  /** Required. Specifies the name of the document to retrieve. Format: `documents/{uri_without_scheme}` Example: `documents/docs.cloud.google.com/storage/docs/creating-buckets` The name must not exceed 500 characters; values longer than 500 characters will result in an `INVALID_ARGUMENT` error. */
-  name: string;
   /** Optional. Specifies the DocumentView of the document. If unspecified, DeveloperKnowledge.GetDocument defaults to `DOCUMENT_VIEW_CONTENT`. */
   view?: GetDocumentsViewEnum | (string & {}) | undefined;
+  /** Required. Specifies the name of the document to retrieve. Format: `documents/{uri_without_scheme}` Example: `documents/docs.cloud.google.com/storage/docs/creating-buckets` The name must not exceed 500 characters; values longer than 500 characters will result in an `INVALID_ARGUMENT` error. */
+  name: string;
 }
 export interface SearchDocumentChunksDocumentsRequest {
   /** Optional. Applies a strict filter to the search results. The expression supports a subset of the syntax described at https://google.aip.dev/160. While `SearchDocumentChunks` returns DocumentChunks, the filter is applied to `DocumentChunk.document` fields. Supported fields for filtering: * `content_length_bytes` (INTEGER): The length of the `Document.content` field in bytes. * `data_source` (STRING): The source of the document, e.g. `docs.cloud.google.com`. See https://developers.google.com/knowledge/reference/corpus-reference for the complete list of data sources in the corpus. * `update_time` (TIMESTAMP): The timestamp of when the document was last meaningfully updated. A meaningful update is one that changes document's markdown content or metadata. * `uri` (STRING): The document URI, e.g. `https://docs.cloud.google.com/bigquery/docs/tables`. INTEGER fields support `=`, `<`, `<=`, `>`, and `>=` operators. STRING fields support `=` (equals) and `!=` (not equals) operators for **exact match** on the whole string. Partial match, prefix match, and regexp match are not supported. TIMESTAMP fields support `=`, `<`, `<=`, `>`, and `>=` operators. Timestamps must be in RFC-3339 format, e.g., `"2025-01-01T00:00:00Z"`. Note: Field names must be in `snake_case` (e.g., `data_source`). Values on the right-hand side of filtering expressions must be string literals enclosed in double quotes (e.g., `"docs.cloud.google.com"`). You can combine expressions using `AND`, `OR`, and `NOT` (or `-`) logical operators. `OR` has higher precedence than `AND`. Use parentheses for explicit precedence grouping. Examples: * Filter by `Document.content_length_bytes`: `content_length_bytes < 50000` * `data_source = "docs.cloud.google.com" OR data_source = "firebase.google.com"` * `data_source != "firebase.google.com"` * `update_time < "2024-01-01T00:00:00Z"` * `update_time >= "2025-01-22T00:00:00Z" AND (data_source = "developer.chrome.com" OR data_source = "web.dev")` * `uri = "https://docs.cloud.google.com/release-notes"` The `filter` string must not exceed 500 characters; values longer than 500 characters will result in an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
-  /** Optional. Specifies the maximum number of results to return. The service may return fewer than this value. If unspecified, at most 5 results will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
   /** Optional. Contains a page token, received from a previous `SearchDocumentChunks` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Specifies the maximum number of results to return. The service may return fewer than this value. If unspecified, at most 5 results will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
   /** Required. Provides the raw query string provided by the user, such as "How to create a Cloud Storage bucket?". The query must not exceed 500 characters; values longer than 500 characters will result in an `INVALID_ARGUMENT` error. */
   query?: string | undefined;
 }
@@ -298,8 +298,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
           filter: S.optional(S.String),
+          query: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnswerQueryRequest" });
     case 1:
@@ -337,9 +337,9 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          startIndex: S.optional(S.Number),
           sources: S.optional(__S(6, __c0, 6)),
           endIndex: S.optional(S.Number),
+          startIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AnswerCitation" });
     case 8:
@@ -365,15 +365,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           updateTime: S.optional(S.String),
-          content: S.optional(S.String),
-          dataSource: S.optional(S.String),
-          description: S.optional(S.String),
-          view: S.optional(S.String),
-          name: S.optional(S.String),
-          contentLengthBytes: S.optional(S.Number),
           uri: S.optional(S.String),
+          contentLengthBytes: S.optional(S.Number),
+          description: S.optional(S.String),
+          content: S.optional(S.String),
+          name: S.optional(S.String),
+          title: S.optional(S.String),
+          dataSource: S.optional(S.String),
+          view: S.optional(S.String),
         }),
       ).annotate({ identifier: "Document" });
   }
@@ -399,8 +399,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           names: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -424,8 +424,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -442,8 +442,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

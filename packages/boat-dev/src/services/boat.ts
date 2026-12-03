@@ -1922,12 +1922,20 @@ export interface EventsStreamResponse {
   /** Every line of the event stream, in order. It ends after a `done`, `reconnect` or `error` frame. */
   items: EventStreamFrameList;
 }
+/** Variables for this command only. Not saved in the command history. Maximum 32 KB and 1,000 variables. */
+export type ExecuteSandboxCommandRequestEnvMap = { [key: string]: string | undefined };
 export interface ExecuteSandboxCommandRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
   command: string;
   /** Relative working directory inside the sandbox work directory. */
   cwd?: string | undefined;
+  /** Variables for this command only. Not saved in the command history. Maximum 32 KB and 1,000 variables. */
+  env?: ExecuteSandboxCommandRequestEnvMap | undefined;
+  /** Text that the command reads on its standard input. Not saved in the command history. Maximum 5 MB. */
+  stdin?: string | undefined;
+  /** Linux user that runs the command, for example root. Default: the sandbox user. */
+  user?: string | undefined;
   /** Command timeout in seconds. Values outside 1-600 are rejected with a 400 invalid_timeout error. */
   timeoutSeconds?: number | undefined;
   /** Start the command in the background and return a process id immediately instead of waiting for it to finish. Output goes to a log file on the sandbox; poll the status endpoint for it. */
@@ -6933,7 +6941,7 @@ function __c3(j: number): any {
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          stop: __S(3136, __c98, 0),
+          stop: __S(3168, __c99, 0),
         }),
       ).annotate({ identifier: "GetStopResponse" });
   }
@@ -7627,7 +7635,7 @@ function __c32(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           failFast: S.optional(S.Boolean),
           type: S.optional(S.String),
-          env: S.optional(__S(3168, __c99, 0)),
+          env: S.optional(__S(3072, __c96, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
           keepFiles: S.optional(S.Boolean),
@@ -7944,7 +7952,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          headers: S.optional(__S(3168, __c99, 0)),
+          headers: S.optional(__S(3072, __c96, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/telemetry", code: 200 })),
       ).annotate({ identifier: "SetTelemetryRequest" });
     case 1:
@@ -8198,7 +8206,7 @@ function __c62(j: number): any {
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          labels: S.optional(S.NullOr(__S(3168, __c99, 0))),
+          labels: S.optional(S.NullOr(__S(3072, __c96, 0))),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
           subdomain: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/sandboxes/{sandboxId}", code: 200 })),
@@ -8844,14 +8852,14 @@ function __c94(j: number): any {
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
           type: S.optional(S.String),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(__S(3168, __c99, 0)),
-          env: S.optional(__S(3168, __c99, 0)),
+          labels: S.optional(__S(3072, __c96, 0)),
+          env: S.optional(__S(3072, __c96, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
           keepFiles: S.optional(S.Boolean),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          network: S.optional(__S(3072, __c96, 0)),
+          network: S.optional(__S(3104, __c97, 0)),
           failFast: S.optional(S.Boolean),
           count: S.optional(S.Number),
           setupScript: S.optional(S.String),
@@ -8904,6 +8912,12 @@ function __c95(j: number): any {
 function __c96(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
@@ -8915,7 +8929,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "NetworkPolicyRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8933,7 +8947,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "SandboxNetwork" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8947,12 +8961,6 @@ function __c98(j: number): any {
           forced: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StopOperation" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
   }
 }
 function __c100(j: number): any {
@@ -8997,7 +9005,7 @@ function __c100(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           dataExpiredAt: S.optional(S.NullOr(S.String)),
           stoppedAt: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(3168, __c99, 0)),
+          labels: S.optional(__S(3072, __c96, 0)),
           health: S.optional(S.String),
           healthReason: S.optional(S.NullOr(S.String)),
           degradedSince: S.optional(S.NullOr(S.String)),
@@ -9020,7 +9028,7 @@ function __c100(j: number): any {
           desktopUrl: S.optional(S.NullOr(S.String)),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          network: S.optional(__S(3104, __c97, 0)),
+          network: S.optional(__S(3136, __c98, 0)),
           snapshotAvailable: S.optional(S.Boolean),
           snapshotCompletedAt: S.optional(S.NullOr(S.String)),
           snapshotVerifiedAt: S.optional(S.NullOr(S.String)),
@@ -9040,7 +9048,7 @@ function __c100(j: number): any {
           setupError: S.optional(S.NullOr(S.String)),
           environment: S.optional(S.NullOr(S.String)),
           environmentVersion: S.optional(S.NullOr(S.Number)),
-          stop: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          stop: S.optional(S.NullOr(__S(3168, __c99, 0))),
         }),
       ).annotate({ identifier: "Sandbox" });
   }
@@ -9639,6 +9647,9 @@ function __c136(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           command: S.String,
           cwd: S.optional(S.String),
+          env: S.optional(__S(3072, __c96, 0)),
+          stdin: S.optional(S.String),
+          user: S.optional(S.String),
           timeoutSeconds: S.optional(S.Number),
           detached: S.optional(S.Boolean),
           stream: S.optional(S.Boolean),
@@ -9714,11 +9725,11 @@ function __c138(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          labels: S.optional(__S(3168, __c99, 0)),
+          labels: S.optional(__S(3072, __c96, 0)),
           failFast: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          network: S.optional(__S(3072, __c96, 0)),
-          env: S.optional(__S(3168, __c99, 0)),
+          network: S.optional(__S(3104, __c97, 0)),
+          env: S.optional(__S(3072, __c96, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
           keepFiles: S.optional(S.Boolean),
@@ -9739,7 +9750,7 @@ function __c139(j: number): any {
           status: S.String,
           sandbox: S.optional(S.NullOr(__S(3204, __c100, 4))),
           forced: S.optional(S.Boolean),
-          operation: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          operation: S.optional(S.NullOr(__S(3168, __c99, 0))),
           statusUrl: S.optional(S.NullOr(S.String)),
           giftLimitNotice: S.optional(S.String),
           conversationId: S.optional(S.String),
@@ -10561,7 +10572,7 @@ function __c162(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          network: __S(3104, __c97, 0),
+          network: __S(3136, __c98, 0),
           sandbox: S.optional(__S(5184, __c162, 0)),
           access: S.optional(__S(5185, __c162, 1)),
         }),

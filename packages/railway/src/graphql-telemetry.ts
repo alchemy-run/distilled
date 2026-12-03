@@ -351,6 +351,7 @@ export const TELEMETRY: GraphQLTelemetry = {
     },
     "mutation.cloudAgentSleep": { id: [{ name: "railway.cloud_agent_id" }] },
     "mutation.cloudAgentTaskCancel": { taskId: [{ name: "railway.task_id" }] },
+    "mutation.cloudAgentTaskPublish": { taskId: [{ name: "railway.task_id" }] },
     "mutation.cloudAgentTaskRecover": {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
       sessionId: [{ name: "railway.session_id" }],

@@ -463,6 +463,7 @@ export interface DisplayApiSec {
   Response?: string | undefined;
   IsRiskAPI?: boolean | undefined;
   AggregationCount?: number | undefined;
+  LastCheckTime?: string | undefined;
 }
 export type DisplayApiSecList = Array<DisplayApiSec>;
 export interface DescribeApiSecsResponse {
@@ -3201,6 +3202,7 @@ function __c24(j: number): any {
           Response: S.optional(S.String),
           IsRiskAPI: S.optional(S.Boolean),
           AggregationCount: S.optional(S.Number),
+          LastCheckTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisplayApiSec" });
     case 2:

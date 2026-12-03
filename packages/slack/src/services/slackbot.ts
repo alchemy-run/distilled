@@ -25,6 +25,26 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** 1 to 20 canvas skill IDs. Each distinct ID is processed once, in the order it first appears. Successful items are not rolled back if other items fail. */
+export type AddSkillSetsItemRequestSkillIdsList = Array<string>;
+export interface AddSkillSetsItemRequest {
+  /** Skill set to add the skills to. */
+  skill_set_id: string;
+  /** 1 to 20 canvas skill IDs. Each distinct ID is processed once, in the order it first appears. Successful items are not rolled back if other items fail. */
+  skill_ids: AddSkillSetsItemRequestSkillIdsList;
+}
+export interface AddSkillSetsItemResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
+export interface AddSkillSetsLibraryRequest {
+  /** Skill set to add to the caller's library. */
+  skill_set_id: string;
+}
+export interface AddSkillSetsLibraryResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 export interface AddSkillsLibraryRequest {
   /** Skill to turn on for the caller. */
   skill_id: string;
@@ -161,11 +181,56 @@ export interface CreateSkillResponse {
   /** A Slackbot skill as returned by the slackbot.skills.* Web API methods. Fields with no value are null. */
   skill: CreateSkillResponseSkill;
 }
+export interface CreateSkillSetRequest {
+  /** Human-readable label, 1 to 255 characters. Not unique. */
+  display_name: string;
+  /** What the skill set is for. Max 2,000 characters. */
+  description?: string | undefined;
+}
+/** The caller's effective access to the skill set, as in files.info. */
+export type CreateSkillSetResponseSkillSetAccess = "read" | "write" | "owner";
+/** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+export interface CreateSkillSetResponseSkillSet {
+  /** Skill set ID: the file ID of the folder that holds the set. */
+  id: string;
+  /** Human-readable label. Not unique. */
+  display_name: string;
+  /** What the skill set is for. */
+  description: unknown;
+  /** The caller's effective access to the skill set, as in files.info. */
+  access: CreateSkillSetResponseSkillSetAccess;
+  /** Whether the skill set is in the caller's library. Doesn't imply access to every skill in the set. */
+  is_in_library: boolean;
+  /** Number of skills stored in the set, including skills the caller can't see. */
+  skill_count: number;
+  /** User ID of the skill set's creator. */
+  creator_id: unknown;
+  /** Unix timestamp when the skill set was created. */
+  date_created: unknown;
+  /** Unix timestamp when the skill set was last updated. */
+  date_updated: unknown;
+  /** Link to the skill set. */
+  permalink: string;
+}
+export interface CreateSkillSetResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+  skill_set: CreateSkillSetResponseSkillSet;
+}
 export interface DeleteSkillRequest {
   /** Skill to delete. */
   skill_id: string;
 }
 export interface DeleteSkillResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
+export interface DeleteSkillSetRequest {
+  /** Skill set to delete. */
+  skill_set_id: string;
+}
+export interface DeleteSkillSetResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
@@ -261,6 +326,71 @@ export interface ListSkillsResponse {
   /** Pagination metadata. An empty `next_cursor` means the last page. */
   response_metadata?: ListSkillsResponseResponseMetadata | undefined;
 }
+/** `library`: skill sets in the caller's library. `owned`: skill sets the caller created. `editable`: skill sets the caller can edit. `accessible`: skill sets the caller can view. */
+export type ListSkillSetsRequestFilter = "library" | "owned" | "editable" | "accessible";
+export interface ListSkillSetsRequest {
+  /** `library`: skill sets in the caller's library. `owned`: skill sets the caller created. `editable`: skill sets the caller can edit. `accessible`: skill sets the caller can view. */
+  filter?: ListSkillSetsRequestFilter | (string & {}) | undefined;
+  /** Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Must be used with the same `filter`. */
+  cursor?: string | undefined;
+  /** The maximum number of skill sets to return. Fewer may be returned even when more remain. */
+  limit?: number | undefined;
+}
+/** The caller's effective access to the skill set, as in files.info. */
+export type ListSkillSetsResponseSkillSetsItemAccess = "read" | "write" | "owner";
+/** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+export interface ListSkillSetsResponseSkillSetsItem {
+  /** Skill set ID: the file ID of the folder that holds the set. */
+  id: string;
+  /** Human-readable label. Not unique. */
+  display_name: string;
+  /** What the skill set is for. */
+  description: unknown;
+  /** The caller's effective access to the skill set, as in files.info. */
+  access: ListSkillSetsResponseSkillSetsItemAccess;
+  /** Whether the skill set is in the caller's library. Doesn't imply access to every skill in the set. */
+  is_in_library: boolean;
+  /** Number of skills stored in the set, including skills the caller can't see. */
+  skill_count: number;
+  /** User ID of the skill set's creator. */
+  creator_id: unknown;
+  /** Unix timestamp when the skill set was created. */
+  date_created: unknown;
+  /** Unix timestamp when the skill set was last updated. */
+  date_updated: unknown;
+  /** Link to the skill set. */
+  permalink: string;
+}
+export type ListSkillSetsResponseSkillSetsList = Array<ListSkillSetsResponseSkillSetsItem>;
+/** Pagination metadata. An empty `next_cursor` means the last page. */
+export type ListSkillSetsResponseResponseMetadata = ListSkillsResponseResponseMetadata;
+export interface ListSkillSetsResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  skill_sets: ListSkillSetsResponseSkillSetsList;
+  /** Pagination metadata. An empty `next_cursor` means the last page. */
+  response_metadata?: ListSkillsResponseResponseMetadata | undefined;
+}
+/** 1 to 20 skill IDs. Each distinct ID is processed once. Successful items are not rolled back if other items fail. */
+export type RemoveSkillSetsItemRequestSkillIdsList = Array<string>;
+export interface RemoveSkillSetsItemRequest {
+  /** Skill set to remove the skills from. */
+  skill_set_id: string;
+  /** 1 to 20 skill IDs. Each distinct ID is processed once. Successful items are not rolled back if other items fail. */
+  skill_ids: RemoveSkillSetsItemRequestSkillIdsList;
+}
+export interface RemoveSkillSetsItemResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
+export interface RemoveSkillSetsLibraryRequest {
+  /** Skill set to remove from the caller's library. */
+  skill_set_id: string;
+}
+export interface RemoveSkillSetsLibraryResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 export interface RemoveSkillsLibraryRequest {
   /** Skill to turn off for the caller. */
   skill_id: string;
@@ -268,6 +398,119 @@ export interface RemoveSkillsLibraryRequest {
 export interface RemoveSkillsLibraryResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
+}
+export interface SkillSetsInfoRequest {
+  /** Skill set to fetch. */
+  skill_set_id: string;
+}
+/** The caller's effective access to the skill set, as in files.info. */
+export type SkillSetsInfoResponseSkillSetAccess = "read" | "write" | "owner";
+/** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+export interface SkillSetsInfoResponseSkillSet {
+  /** Skill set ID: the file ID of the folder that holds the set. */
+  id: string;
+  /** Human-readable label. Not unique. */
+  display_name: string;
+  /** What the skill set is for. */
+  description: unknown;
+  /** The caller's effective access to the skill set, as in files.info. */
+  access: SkillSetsInfoResponseSkillSetAccess;
+  /** Whether the skill set is in the caller's library. Doesn't imply access to every skill in the set. */
+  is_in_library: boolean;
+  /** Number of skills stored in the set, including skills the caller can't see. */
+  skill_count: number;
+  /** User ID of the skill set's creator. */
+  creator_id: unknown;
+  /** Unix timestamp when the skill set was created. */
+  date_created: unknown;
+  /** Unix timestamp when the skill set was last updated. */
+  date_updated: unknown;
+  /** Link to the skill set. */
+  permalink: string;
+}
+/** Where the skill is defined. */
+export type SkillSetsInfoResponseItemsItemSkillType = "canvas" | "builtin";
+/** Enumerates the categories available for organizing AI skills. */
+export type SkillSetsInfoResponseItemsItemSkillCategory =
+  | "communication"
+  | "customer_support"
+  | "data_and_analytics"
+  | "engineering"
+  | "product_management"
+  | "productivity"
+  | "professional_development"
+  | "project_management"
+  | "sales"
+  | "system"
+  | "team_management"
+  | "other";
+/** Who in the workspace can view and share this skill. Derived from the highest ORG/WORKSPACE-level access grant on the underlying skill canvas: `invite_only` when no such grant exists (only the creator and explicitly invited members), `anyone_can_view` when a read or comment grant exists, `anyone_can_edit` when a write grant exists. */
+export type SkillSetsInfoResponseItemsItemSkillVisibility =
+  | "invite_only"
+  | "anyone_can_view"
+  | "anyone_can_edit";
+/** The caller's effective access to the skill. For canvas skills, the caller's access to the canvas, as in files.info. Built-in skills are always read. */
+export type SkillSetsInfoResponseItemsItemSkillAccess = "read" | "comment" | "write" | "owner";
+/** An app or MCP server a skill declares it needs. Listing a server does not grant access to it; normal OAuth and server permissions still apply when the skill runs. */
+export type SkillSetsInfoResponseItemsItemSkillMcpServersItem =
+  CreateSkillResponseSkillMcpServersItem;
+/** Apps and MCP servers the skill needs. */
+export type SkillSetsInfoResponseItemsItemSkillMcpServersList =
+  Array<CreateSkillResponseSkillMcpServersItem>;
+/** A Slackbot skill as returned by the slackbot.skills.* Web API methods. Fields with no value are null. */
+export interface SkillSetsInfoResponseItemsItemSkill {
+  /** Skill ID: a canvas file ID for canvas skills, or a `builtin:` reference for built-in skills. */
+  id: string;
+  /** Where the skill is defined. */
+  type: SkillSetsInfoResponseItemsItemSkillType;
+  /** Human-readable label. Not unique. */
+  display_name: string;
+  /** Reserved for a future machine-readable skill name. Always null. */
+  name: unknown;
+  /** When Slackbot should use the skill. */
+  description: unknown;
+  /** Skill category. */
+  category: SkillSetsInfoResponseItemsItemSkillCategory | null;
+  /** Example prompt. `{skill}` stands for the skill mention. */
+  example_prompt: unknown;
+  /** Markdown instructions. Only returned by slackbot.skills.info; null elsewhere. */
+  instructions: unknown;
+  /** Who in the organization can view the skill. Null for built-in skills. */
+  visibility: SkillSetsInfoResponseItemsItemSkillVisibility | null;
+  /** Whether the skill is published to the organization's catalog. */
+  is_official: boolean;
+  /** The caller's effective access to the skill. For canvas skills, the caller's access to the canvas, as in files.info. Built-in skills are always read. */
+  access: SkillSetsInfoResponseItemsItemSkillAccess;
+  /** Apps and MCP servers the skill needs. */
+  mcp_servers: SkillSetsInfoResponseItemsItemSkillMcpServersList;
+  /** Approximate number of runs. */
+  usage_count: unknown;
+  /** Approximate number of people who have the skill enabled. */
+  library_count: unknown;
+  /** User ID of the skill's creator. Null for built-in skills. */
+  creator_id: unknown;
+  /** Unix timestamp when the skill was created. */
+  date_created: unknown;
+  /** Unix timestamp when the skill was last updated. */
+  date_updated: unknown;
+  /** Link to the skill. */
+  permalink: string;
+}
+export interface SkillSetsInfoResponseItemsItem {
+  /** ID of the skill stored in the set. Kept even when the skill is unavailable. */
+  skill_id: string;
+  /** The skill's metadata, with `instructions` set to null. Null if the skill is unavailable to the caller or deleted. */
+  skill: SkillSetsInfoResponseItemsItemSkill | null;
+}
+/** The skills in the set, in display order. */
+export type SkillSetsInfoResponseItemsList = Array<SkillSetsInfoResponseItemsItem>;
+export interface SkillSetsInfoResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+  skill_set: SkillSetsInfoResponseSkillSet;
+  /** The skills in the set, in display order. */
+  items: SkillSetsInfoResponseItemsList;
 }
 export interface SkillsInfoRequest {
   /** Skill to fetch: a canvas file ID or a `builtin:` reference. */
@@ -452,15 +695,90 @@ export interface UpdateSkillResponse {
   /** A Slackbot skill as returned by the slackbot.skills.* Web API methods. Fields with no value are null. */
   skill: UpdateSkillResponseSkill;
 }
+export interface UpdateSkillSetRequest {
+  /** Skill set to change. */
+  skill_set_id: string;
+  /** Human-readable label, 1 to 255 characters. Not unique. */
+  display_name?: string | undefined;
+  /** What the skill set is for. Max 2,000 characters. Send an empty string to clear. */
+  description?: string | undefined;
+}
+/** The caller's effective access to the skill set, as in files.info. */
+export type UpdateSkillSetResponseSkillSetAccess = "read" | "write" | "owner";
+/** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+export interface UpdateSkillSetResponseSkillSet {
+  /** Skill set ID: the file ID of the folder that holds the set. */
+  id: string;
+  /** Human-readable label. Not unique. */
+  display_name: string;
+  /** What the skill set is for. */
+  description: unknown;
+  /** The caller's effective access to the skill set, as in files.info. */
+  access: UpdateSkillSetResponseSkillSetAccess;
+  /** Whether the skill set is in the caller's library. Doesn't imply access to every skill in the set. */
+  is_in_library: boolean;
+  /** Number of skills stored in the set, including skills the caller can't see. */
+  skill_count: number;
+  /** User ID of the skill set's creator. */
+  creator_id: unknown;
+  /** Unix timestamp when the skill set was created. */
+  date_created: unknown;
+  /** Unix timestamp when the skill set was last updated. */
+  date_updated: unknown;
+  /** Link to the skill set. */
+  permalink: string;
+}
+export interface UpdateSkillSetResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** A Slackbot skill set as returned by the slackbot.skillSets.* Web API methods. Fields with no value are null. */
+  skill_set: UpdateSkillSetResponseSkillSet;
+}
+export type AddSkillSetsItemError = SlackOpError;
+/** Adds skills to a Slackbot skill set. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets or can't edit this skill set. - `failed_for_some_skills` -- Some skills failed. `failed_skills` lists each distinct failed skill ID and its error: `skill_not_found`, `method_not_supported_for_skill_type`, `restricted_action`, `skill_set_full`, or `internal_error`. Skills that were added stay in the set. - `internal_error` -- A lookup or notification failed. Some skills may already have been added; retrying the same request is safe. See https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add */
+export const addSkillSetsItem: API.OperationMethod<
+  AddSkillSetsItemRequest,
+  AddSkillSetsItemResponse,
+  AddSkillSetsItemError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AddSkillSetsItemRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<AddSkillSetsItemResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddSkillSetsItem",
+}));
+
+export type AddSkillSetsLibraryError = SlackOpError;
+/** Adds a Slackbot skill set to the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets, or the skill set belongs to another organization. - `internal_error` -- The library couldn't be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add */
+export const addSkillSetsLibrary: API.OperationMethod<
+  AddSkillSetsLibraryRequest,
+  AddSkillSetsLibraryResponse,
+  AddSkillSetsLibraryError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<AddSkillSetsLibraryRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<AddSkillSetsLibraryResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddSkillSetsLibrary",
+}));
+
 export type AddSkillsLibraryError = SlackOpError;
-/** Turns a skill on in the caller's personal library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `restricted_action` -- The caller cannot use skills or cannot use this skill in their library. - `internal_error` -- The library could not be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.library.add */
+/** Turns a skill on in the caller's personal library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `restricted_action` -- The caller cannot use skills or cannot use this skill in their library. - `internal_error` -- The library could not be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.library.add */
 export const addSkillsLibrary: API.OperationMethod<
   AddSkillsLibraryRequest,
   AddSkillsLibraryResponse,
   AddSkillsLibraryError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<AddSkillsLibraryRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<AddSkillsLibraryRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<AddSkillsLibraryResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -471,15 +789,15 @@ export const addSkillsLibrary: API.OperationMethod<
 }));
 
 export type CreateSkillError = SlackOpError;
-/** Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_arguments` -- The arguments are invalid, for example both or neither of `instructions` and `canvas_id` were sent. - `canvas_not_found` -- The canvas doesn't exist or the caller can't see it. - `not_canvas_owner` -- Only the canvas owner can turn it into a skill. - `is_a_template` -- Canvas templates can't be turned into skills. - `already_a_skill` -- The canvas is already a skill. Use `slackbot.skills.update` to change it. - `category_inactive` -- `category` is a built-in category the org's admins turned off. Pick an active category or omit `category`. - `invalid_category` -- `category` isn't one of the skill categories. - `display_name_too_long` -- `display_name` is longer than 255 characters. - `description_too_long` -- `description` is longer than 400 characters. - `example_prompt_too_long` -- `example_prompt` is longer than 200 characters. - `instructions_too_large` -- `instructions` is larger than 500,000 bytes. - `too_many_mcp_servers` -- More apps were declared than the caller can enable at once. - `mcp_server_not_found` -- One or more declared apps don't exist or aren't available to the caller. `invalid_mcp_servers` lists them. - `restricted_action` -- The caller isn't allowed to author skills. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `canvas_disabled_user_team` -- Canvases are disabled for the caller's team. - `free_teams_cannot_create_standalone_canvases` -- Free teams can't create standalone canvases. - `canvas_editing_locked` -- Another edit to the canvas is in progress. Retry the request. - `canvas_creation_failed` -- The skill's canvas couldn't be created. - `internal_error` -- The skill couldn't be saved. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.create */
+/** Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_arguments` -- The arguments are invalid, for example both or neither of `instructions` and `canvas_id` were sent. - `canvas_not_found` -- The canvas doesn't exist or the caller can't see it. - `not_canvas_owner` -- Only the canvas owner can turn it into a skill. - `is_a_template` -- Canvas templates can't be turned into skills. - `already_a_skill` -- The canvas is already a skill. Use `slackbot.skills.update` to change it. - `category_inactive` -- `category` is a built-in category the org's admins turned off. Pick an active category or omit `category`. - `invalid_category` -- `category` isn't one of the skill categories. - `display_name_too_long` -- `display_name` is longer than 255 characters. - `description_too_long` -- `description` is longer than 400 characters. - `example_prompt_too_long` -- `example_prompt` is longer than 200 characters. - `instructions_too_large` -- `instructions` is larger than 500,000 bytes. - `too_many_mcp_servers` -- More apps were declared than the caller can enable at once. - `mcp_server_not_found` -- One or more declared apps don't exist or aren't available to the caller. `invalid_mcp_servers` lists them. - `restricted_action` -- The caller isn't allowed to author skills. - `canvas_disabled_user_team` -- Canvases are disabled for the caller's team. - `free_teams_cannot_create_standalone_canvases` -- Free teams can't create standalone canvases. - `canvas_editing_locked` -- Another edit to the canvas is in progress. Retry the request. - `canvas_creation_failed` -- The skill's canvas couldn't be created. - `internal_error` -- The skill couldn't be saved. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.create */
 export const createSkill: API.OperationMethod<
   CreateSkillRequest,
   CreateSkillResponse,
   CreateSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateSkillRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<CreateSkillResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<CreateSkillRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<CreateSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -488,15 +806,33 @@ export const createSkill: API.OperationMethod<
   span: "CreateSkill",
 }));
 
+export type CreateSkillSetError = SlackOpError;
+/** Creates an empty, private Slackbot skill set and attempts to add it to the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `display_name_required` -- `display_name` is empty or blank. - `display_name_too_long` -- `display_name` is longer than 255 characters. - `description_too_long` -- `description` is longer than 2,000 characters. - `skill_set_creation_failed` -- The skill set couldn't be created, or the caller couldn't be given access to it. The skill set may already exist, so retrying can create a duplicate. - `restricted_action` -- The caller isn't allowed to create skill sets. - `internal_error` -- A lookup failed before the skill set was created. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.create */
+export const createSkillSet: API.OperationMethod<
+  CreateSkillSetRequest,
+  CreateSkillSetResponse,
+  CreateSkillSetError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(60, __c15, 0) as any as S.Schema<CreateSkillSetRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<CreateSkillSetResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSkillSet",
+}));
+
 export type DeleteSkillError = SlackOpError;
-/** Deletes a Slackbot skill and its canvas, and removes it from every library, skill set, and the org catalog. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `method_not_supported_for_skill_type` -- Only canvas skills can be deleted. - `restricted_action` -- The caller isn't allowed to delete this skill. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `canvas_deleting_disabled` -- Deleting canvases is disabled for the caller's team. - `internal_error` -- The skill couldn't be deleted. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.delete */
+/** Deletes a Slackbot skill and its canvas, and removes it from every library, skill set, and the org catalog. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `method_not_supported_for_skill_type` -- Only canvas skills can be deleted. - `restricted_action` -- The caller isn't allowed to delete this skill. - `canvas_deleting_disabled` -- Deleting canvases is disabled for the caller's team. - `internal_error` -- The skill couldn't be deleted. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.delete */
 export const deleteSkill: API.OperationMethod<
   DeleteSkillRequest,
   DeleteSkillResponse,
   DeleteSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteSkillRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<DeleteSkillRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -506,8 +842,26 @@ export const deleteSkill: API.OperationMethod<
   span: "DeleteSkill",
 }));
 
+export type DeleteSkillSetError = SlackOpError;
+/** Deletes a Slackbot skill set. The skills in it, and their library entries, are kept. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets or isn't allowed to delete this skill set. - `skill_set_delete_failed` -- Deleting the skill set or cleaning up its references failed. The skill set may already be deleted, so retrying can return `skill_set_not_found`. - `internal_error` -- A lookup or write failed. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.delete */
+export const deleteSkillSet: API.OperationMethod<
+  DeleteSkillSetRequest,
+  DeleteSkillSetResponse,
+  DeleteSkillSetError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(76, __c19, 0) as any as S.Schema<DeleteSkillSetRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteSkillSetResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSkillSet",
+}));
+
 export type ListSkillsError = SlackOpError;
-/** Lists Slackbot skills from the caller's point of view. Instructions are not included. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `invalid_cursor` -- The cursor is malformed, expired, or was issued for a different filter or category. - `invalid_category` -- The category isn't one of the supported skill categories. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor. See https://docs.slack.dev/reference/methods/slackbot.skills.list */
+/** Lists Slackbot skills from the caller's point of view. Instructions are not included. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `invalid_cursor` -- The cursor is malformed, expired, or was issued for a different filter or category. - `invalid_category` -- The category isn't one of the supported skill categories. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor. See https://docs.slack.dev/reference/methods/slackbot.skills.list */
 export const listSkills: API.PaginatedOperationMethod<
   ListSkillsRequest,
   ListSkillsResponse,
@@ -516,8 +870,8 @@ export const listSkills: API.PaginatedOperationMethod<
   ListSkillsResponseSkillsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<ListSkillsRequest>,
-    output: __S(31, __c7, 3) as any as S.Schema<ListSkillsResponse>,
+    input: __S(80, __c20, 0) as any as S.Schema<ListSkillsRequest>,
+    output: __S(82, __c20, 2) as any as S.Schema<ListSkillsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -535,15 +889,80 @@ export const listSkills: API.PaginatedOperationMethod<
   slackPaginate,
 ) as any;
 
+export type ListSkillSetsError = SlackOpError;
+/** Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `invalid_cursor` -- The cursor is malformed, or was issued to a different caller, workspace, or filter. - `restricted_action` -- The caller isn't allowed to use skill sets. - `internal_error` -- A lookup failed. Retry the request with the same cursor. See https://docs.slack.dev/reference/methods/slackbot.skillSets.list */
+export const listSkillSets: API.PaginatedOperationMethod<
+  ListSkillSetsRequest,
+  ListSkillSetsResponse,
+  ListSkillSetsError,
+  SlackOpContext,
+  ListSkillSetsResponseSkillSetsItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(88, __c22, 0) as any as S.Schema<ListSkillSetsRequest>,
+    output: __S(90, __c22, 2) as any as S.Schema<ListSkillSetsResponse>,
+    errors: [],
+    serviceErrors: SlackServiceErrors,
+    protocol: SlackProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSkillSets",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "response_metadata.next_cursor",
+      items: "skill_sets",
+      pageSize: "limit",
+    } as const,
+  }),
+  slackPaginate,
+) as any;
+
+export type RemoveSkillSetsItemError = SlackOpError;
+/** Removes skills from a Slackbot skill set. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets or can't edit this skill set. - `failed_for_some_skills` -- Some skills couldn't be removed. `failed_skills` lists each distinct failed skill ID with the error `internal_error`. Skills that were removed stay removed, and retrying the same request is safe. - `internal_error` -- A lookup or notification failed. Some skills may already have been removed; retrying the same request is safe. See https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove */
+export const removeSkillSetsItem: API.OperationMethod<
+  RemoveSkillSetsItemRequest,
+  RemoveSkillSetsItemResponse,
+  RemoveSkillSetsItemError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(92, __c23, 0) as any as S.Schema<RemoveSkillSetsItemRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<RemoveSkillSetsItemResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveSkillSetsItem",
+}));
+
+export type RemoveSkillSetsLibraryError = SlackOpError;
+/** Removes a Slackbot skill set from the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets. - `internal_error` -- The library couldn't be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove */
+export const removeSkillSetsLibrary: API.OperationMethod<
+  RemoveSkillSetsLibraryRequest,
+  RemoveSkillSetsLibraryResponse,
+  RemoveSkillSetsLibraryError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<RemoveSkillSetsLibraryRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<RemoveSkillSetsLibraryResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveSkillSetsLibrary",
+}));
+
 export type RemoveSkillsLibraryError = SlackOpError;
-/** Turns a skill off in the caller's personal library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `restricted_action` -- The caller cannot use skills or cannot use this skill in their library. - `internal_error` -- The library could not be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.library.remove */
+/** Turns a skill off in the caller's personal library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `restricted_action` -- The caller cannot use skills or cannot use this skill in their library. - `internal_error` -- The library could not be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.library.remove */
 export const removeSkillsLibrary: API.OperationMethod<
   RemoveSkillsLibraryRequest,
   RemoveSkillsLibraryResponse,
   RemoveSkillsLibraryError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<RemoveSkillsLibraryRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<RemoveSkillsLibraryRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<RemoveSkillsLibraryResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -553,16 +972,34 @@ export const removeSkillsLibrary: API.OperationMethod<
   span: "RemoveSkillsLibrary",
 }));
 
+export type SkillSetsInfoError = SlackOpError;
+/** Returns one Slackbot skill set and the skills in it, in display order. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller isn't allowed to use skill sets. - `internal_error` -- A lookup failed. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.info */
+export const skillSetsInfo: API.OperationMethod<
+  SkillSetsInfoRequest,
+  SkillSetsInfoResponse,
+  SkillSetsInfoError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<SkillSetsInfoRequest>,
+  output: __S(27, __c6, 3) as any as S.Schema<SkillSetsInfoResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SkillSetsInfo",
+}));
+
 export type SkillsInfoError = SlackOpError;
-/** Returns one Slackbot skill, including its instructions. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- The skill's instructions couldn't be read. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.info */
+/** Returns one Slackbot skill, including its instructions. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- The skill's instructions couldn't be read. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.info */
 export const skillsInfo: API.OperationMethod<
   SkillsInfoRequest,
   SkillsInfoResponse,
   SkillsInfoError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<SkillsInfoRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<SkillsInfoResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<SkillsInfoRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<SkillsInfoResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -572,15 +1009,15 @@ export const skillsInfo: API.OperationMethod<
 }));
 
 export type UpdateSkillError = SlackOpError;
-/** Changes a Slackbot skill's instructions or metadata. Only the inputs you send are changed; a call that changes nothing succeeds without writing. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `method_not_supported_for_skill_type` -- Only canvas skills can be changed. - `restricted_action` -- The caller isn't allowed to change this skill. - `feature_not_enabled` -- The Skills API isn't enabled for this organization. - `canvas_editing_locked` -- Another edit to the skill is in progress. Retry the request. - `canvas_editing_failed` -- The skill's instructions or display name couldn't be saved. - `category_inactive` -- `category` is a built-in category the org's admins turned off. Pick an active category, resend the skill's current one, or omit `category`. - `invalid_category` -- `category` isn't one of the skill categories. - `display_name_too_long` -- `display_name` is longer than 255 characters. - `description_too_long` -- `description` is longer than 400 characters. - `example_prompt_too_long` -- `example_prompt` is longer than 200 characters. - `instructions_too_large` -- `instructions` is larger than 500,000 bytes. - `too_many_mcp_servers` -- More apps were declared than the caller can enable at once. - `mcp_server_not_found` -- One or more declared apps don't exist or aren't available to the caller. `invalid_mcp_servers` lists them. - `internal_error` -- The skill's metadata couldn't be saved. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.update */
+/** Changes a Slackbot skill's instructions or metadata. Only the inputs you send are changed; a call that changes nothing succeeds without writing. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_not_found` -- The skill doesn't exist or the caller can't see it. - `method_not_supported_for_skill_type` -- Only canvas skills can be changed. - `restricted_action` -- The caller isn't allowed to change this skill. - `canvas_editing_locked` -- Another edit to the skill is in progress. Retry the request. - `canvas_editing_failed` -- The skill's instructions or display name couldn't be saved. - `category_inactive` -- `category` is a built-in category the org's admins turned off. Pick an active category, resend the skill's current one, or omit `category`. - `invalid_category` -- `category` isn't one of the skill categories. - `display_name_too_long` -- `display_name` is longer than 255 characters. - `description_too_long` -- `description` is longer than 400 characters. - `example_prompt_too_long` -- `example_prompt` is longer than 200 characters. - `instructions_too_large` -- `instructions` is larger than 500,000 bytes. - `too_many_mcp_servers` -- More apps were declared than the caller can enable at once. - `mcp_server_not_found` -- One or more declared apps don't exist or aren't available to the caller. `invalid_mcp_servers` lists them. - `internal_error` -- The skill's metadata couldn't be saved. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skills.update */
 export const updateSkill: API.OperationMethod<
   UpdateSkillRequest,
   UpdateSkillResponse,
   UpdateSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<UpdateSkillRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<UpdateSkillResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateSkillRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<UpdateSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -589,15 +1026,34 @@ export const updateSkill: API.OperationMethod<
   span: "UpdateSkill",
 }));
 
+export type UpdateSkillSetError = SlackOpError;
+/** Changes a Slackbot skill set's display name or description. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets or can't edit this skill set. - `display_name_required` -- `display_name` is empty or blank. - `display_name_too_long` -- `display_name` is longer than 255 characters. - `description_too_long` -- `description` is longer than 2,000 characters. - `skill_set_update_failed` -- The change couldn't be saved, for example because of a conflicting edit. Read the current skill set before retrying. - `internal_error` -- A lookup or write failed. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.update */
+export const updateSkillSet: API.OperationMethod<
+  UpdateSkillSetRequest,
+  UpdateSkillSetResponse,
+  UpdateSkillSetError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<UpdateSkillSetRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<UpdateSkillSetResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSkillSet",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          skill_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.library.add", code: 200 })),
-      ).annotate({ identifier: "AddSkillsLibraryRequest" });
+          skill_set_id: S.String,
+          skill_ids: __S(8, __c2, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.items.add", code: 200 })),
+      ).annotate({ identifier: "AddSkillSetsItemRequest" });
   }
 }
 function __c1(j: number): any {
@@ -607,10 +1063,121 @@ function __c1(j: number): any {
         S.Struct({
           ok: S.Boolean,
         }),
-      ).annotate({ identifier: "AddSkillsLibraryResponse" });
+      ).annotate({ identifier: "AddSkillSetsItemResponse" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_set_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.library.add", code: 200 })),
+      ).annotate({ identifier: "AddSkillSetsLibraryRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_set_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.library.remove", code: 200 })),
+      ).annotate({ identifier: "RemoveSkillSetsLibraryRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.library.remove", code: 200 })),
+      ).annotate({ identifier: "RemoveSkillsLibraryRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_set_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.info", code: 200 })),
+      ).annotate({ identifier: "SkillSetsInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+          skill: S.NullOr(__S(58, __c14, 2)),
+        }),
+      ).annotate({ identifier: "SkillSetsInfoResponseItemsItem" });
+    case 2:
+      return S.Array(__S(25, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          skill_set: __S(68, __c17, 0),
+          items: __S(26, __c6, 2),
+        }),
+      ).annotate({ identifier: "SkillSetsInfoResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.info", code: 200 })),
+      ).annotate({ identifier: "SkillsInfoRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+          display_name: S.optional(S.String),
+          instructions: S.optional(S.String),
+          description: S.optional(S.String),
+          category: S.optional(S.String),
+          example_prompt: S.optional(S.String),
+          mcp_servers: S.optional(__S(53, __c13, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.update", code: 200 })),
+      ).annotate({ identifier: "UpdateSkillRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_set_id: S.String,
+          display_name: S.optional(S.String),
+          description: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.update", code: 200 })),
+      ).annotate({ identifier: "UpdateSkillSetRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.library.add", code: 200 })),
+      ).annotate({ identifier: "AddSkillsLibraryRequest" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -621,12 +1188,38 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           category: S.optional(S.String),
           example_prompt: S.optional(S.String),
-          mcp_servers: S.optional(__S(21, __c5, 1)),
+          mcp_servers: S.optional(__S(53, __c13, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.create", code: 200 })),
       ).annotate({ identifier: "CreateSkillRequest" });
   }
 }
-function __c3(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          skill: __S(58, __c14, 2),
+        }),
+      ).annotate({ identifier: "CreateSkillResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          service_type: S.String,
+          app_id: S.optional(S.String),
+          server_id: S.optional(S.String),
+          permission_namespace: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSkillRequestMcpServersItem" });
+    case 1:
+      return S.Array(__S(52, __c13, 0));
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -640,7 +1233,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CreateSkillResponseSkillMcpServersItem" });
     case 1:
-      return S.Array(__S(12, __c3, 0));
+      return S.Array(__S(56, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -655,7 +1248,7 @@ function __c3(j: number): any {
           visibility: S.NullOr(S.String),
           is_official: S.Boolean,
           access: S.String,
-          mcp_servers: __S(13, __c3, 1),
+          mcp_servers: __S(57, __c14, 1),
           usage_count: S.Unknown,
           library_count: S.Unknown,
           creator_id: S.Unknown,
@@ -666,33 +1259,48 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateSkillResponseSkill" });
   }
 }
-function __c4(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          display_name: S.String,
+          description: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.create", code: 200 })),
+      ).annotate({ identifier: "CreateSkillSetRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skill: __S(14, __c3, 2),
+          skill_set: __S(68, __c17, 0),
         }),
-      ).annotate({ identifier: "CreateSkillResponse" });
+      ).annotate({ identifier: "CreateSkillSetResponse" });
   }
 }
-function __c5(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          service_type: S.String,
-          app_id: S.optional(S.String),
-          server_id: S.optional(S.String),
-          permission_namespace: S.optional(S.String),
+          id: S.String,
+          display_name: S.String,
+          description: S.Unknown,
+          access: S.String,
+          is_in_library: S.Boolean,
+          skill_count: S.Number,
+          creator_id: S.Unknown,
+          date_created: S.Unknown,
+          date_updated: S.Unknown,
+          permalink: S.String,
         }),
-      ).annotate({ identifier: "CreateSkillRequestMcpServersItem" });
-    case 1:
-      return S.Array(__S(20, __c5, 0));
+      ).annotate({ identifier: "CreateSkillSetResponseSkillSet" });
   }
 }
-function __c6(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -702,7 +1310,17 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteSkillRequest" });
   }
 }
-function __c7(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_set_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteSkillSetRequest" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -714,57 +1332,58 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.list", code: 200 })),
       ).annotate({ identifier: "ListSkillsRequest" });
     case 1:
-      return S.Array(__S(14, __c3, 2));
+      return S.Array(__S(58, __c14, 2));
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          skills: __S(81, __c20, 1),
+          response_metadata: S.optional(__S(84, __c21, 0)),
+        }),
+      ).annotate({ identifier: "ListSkillsResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSkillsResponseResponseMetadata" });
-    case 3:
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(S.String),
+          cursor: S.optional(S.String),
+          limit: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.list", code: 200 })),
+      ).annotate({ identifier: "ListSkillSetsRequest" });
+    case 1:
+      return S.Array(__S(68, __c17, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skills: __S(29, __c7, 1),
-          response_metadata: S.optional(__S(30, __c7, 2)),
+          skill_sets: __S(89, __c22, 1),
+          response_metadata: S.optional(__S(84, __c21, 0)),
         }),
-      ).annotate({ identifier: "ListSkillsResponse" });
+      ).annotate({ identifier: "ListSkillSetsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          skill_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.library.remove", code: 200 })),
-      ).annotate({ identifier: "RemoveSkillsLibraryRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          skill_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.info", code: 200 })),
-      ).annotate({ identifier: "SkillsInfoRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          skill_id: S.String,
-          display_name: S.optional(S.String),
-          instructions: S.optional(S.String),
-          description: S.optional(S.String),
-          category: S.optional(S.String),
-          example_prompt: S.optional(S.String),
-          mcp_servers: S.optional(__S(21, __c5, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.update", code: 200 })),
-      ).annotate({ identifier: "UpdateSkillRequest" });
+          skill_set_id: S.String,
+          skill_ids: __S(8, __c2, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.items.remove", code: 200 })),
+      ).annotate({ identifier: "RemoveSkillSetsItemRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

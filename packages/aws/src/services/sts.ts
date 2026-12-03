@@ -226,6 +226,22 @@ export class InsufficientSessionLifetimeException
       /*@__PURE__*/ T.HttpError(400),
     ),
   ).pipe(C.withBadRequestError) {}
+export class InvalidAttestationDocumentException
+  extends /*@__PURE__*/ S.TaggedError<InvalidAttestationDocumentException>()(
+    "InvalidAttestationDocumentException",
+    {
+      message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.XmlName("Message")).pipe(
+        /*@__PURE__*/ T.ErrorMessage(),
+      ),
+      reason: /*@__PURE__*/ S.suspend(() => S.String).annotate({
+        identifier: "InvalidAttestationDocumentReason",
+      }),
+    },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({ code: "InvalidAttestationDocument", httpResponseCode: 400 }),
+      /*@__PURE__*/ T.HttpError(400),
+    ),
+  ).pipe(C.withBadRequestError) {}
 export class InvalidAuthorizationMessageException
   extends /*@__PURE__*/ S.TaggedError<InvalidAuthorizationMessageException>()(
     "InvalidAuthorizationMessageException",
@@ -265,6 +281,25 @@ export class InvalidSubjectCredentialsException
       /*@__PURE__*/ T.HttpError(400),
     ),
   ).pipe(C.withBadRequestError) {}
+export class InvalidWorkloadIdentityConfigurationException
+  extends /*@__PURE__*/ S.TaggedError<InvalidWorkloadIdentityConfigurationException>()(
+    "InvalidWorkloadIdentityConfigurationException",
+    {
+      message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.XmlName("Message")).pipe(
+        /*@__PURE__*/ T.ErrorMessage(),
+      ),
+      reason: /*@__PURE__*/ S.suspend(() => S.String).annotate({
+        identifier: "InvalidWorkloadIdentityConfigurationReason",
+      }),
+    },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({
+        code: "InvalidWorkloadIdentityConfiguration",
+        httpResponseCode: 400,
+      }),
+      /*@__PURE__*/ T.HttpError(400),
+    ),
+  ).pipe(C.withBadRequestError) {}
 export class JWTPayloadSizeExceededException
   extends /*@__PURE__*/ S.TaggedError<JWTPayloadSizeExceededException>()(
     "JWTPayloadSizeExceededException",
@@ -272,6 +307,18 @@ export class JWTPayloadSizeExceededException
     /*@__PURE__*/ T.all(
       /*@__PURE__*/ T.AwsQueryError({
         code: "JWTPayloadSizeExceededException",
+        httpResponseCode: 400,
+      }),
+      /*@__PURE__*/ T.HttpError(400),
+    ),
+  ).pipe(C.withBadRequestError) {}
+export class MalformedCertificateSigningRequestException
+  extends /*@__PURE__*/ S.TaggedError<MalformedCertificateSigningRequestException>()(
+    "MalformedCertificateSigningRequestException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({
+        code: "MalformedCertificateSigningRequestException",
         httpResponseCode: 400,
       }),
       /*@__PURE__*/ T.HttpError(400),
@@ -307,6 +354,18 @@ export class PackedPolicyTooLargeException
       /*@__PURE__*/ T.HttpError(400),
     ),
   ).pipe(C.withBadRequestError) {}
+export class RegionalSignerUnavailableException
+  extends /*@__PURE__*/ S.TaggedError<RegionalSignerUnavailableException>()(
+    "RegionalSignerUnavailableException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({
+        code: "RegionalSignerUnavailableException",
+        httpResponseCode: 404,
+      }),
+      /*@__PURE__*/ T.HttpError(404),
+    ),
+  ).pipe(C.withBadRequestError) {}
 export class RegionDisabledException
   extends /*@__PURE__*/ S.TaggedError<RegionDisabledException>()(
     "RegionDisabledException",
@@ -316,6 +375,19 @@ export class RegionDisabledException
       /*@__PURE__*/ T.HttpError(403),
     ),
   ).pipe(C.withAuthError) {}
+export class ResourceNotFoundException
+  extends /*@__PURE__*/ S.TaggedError<ResourceNotFoundException>()(
+    "ResourceNotFoundException",
+    {
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+      ResourceId: /*@__PURE__*/ S.optional(S.String),
+      ResourceType: /*@__PURE__*/ S.optional(S.String),
+    },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundException", httpResponseCode: 404 }),
+      /*@__PURE__*/ T.HttpError(404),
+    ),
+  ).pipe(C.withBadRequestError) {}
 export class SessionDurationEscalationException
   extends /*@__PURE__*/ S.TaggedError<SessionDurationEscalationException>()(
     "SessionDurationEscalationException",
@@ -328,6 +400,18 @@ export class SessionDurationEscalationException
       /*@__PURE__*/ T.HttpError(403),
     ),
   ).pipe(C.withAuthError) {}
+export class SignerNotConfiguredException
+  extends /*@__PURE__*/ S.TaggedError<SignerNotConfiguredException>()(
+    "SignerNotConfiguredException",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.all(
+      /*@__PURE__*/ T.AwsQueryError({
+        code: "SignerNotConfiguredException",
+        httpResponseCode: 404,
+      }),
+      /*@__PURE__*/ T.HttpError(404),
+    ),
+  ).pipe(C.withBadRequestError) {}
 export type ArnType = string;
 export type RoleSessionNameType = string;
 export interface PolicyDescriptorType {
@@ -507,6 +591,21 @@ export interface GetCallerIdentityResponse {
   Account?: string | undefined;
   Arn?: string | undefined;
 }
+export type CertificateSigningRequestType = string;
+export type WorkloadIdentityCertificateMaxDurationSecondsType = number;
+export interface GetCertificateRequest {
+  CertificateSigningRequest: string;
+  MaxDurationSeconds?: number | undefined;
+}
+export type CertificateBodyType = string;
+export type WorkloadIdentitySubjectType = string;
+export interface GetCertificateResponse {
+  Certificate?: string | undefined;
+  CertificateChain?: string | undefined;
+  NotBefore?: Date | undefined;
+  NotAfter?: Date | undefined;
+  Subject?: string | undefined;
+}
 export type TradeInTokenType = string | redacted.Redacted<string>;
 export interface GetDelegatedAccessTokenRequest {
   TradeInToken: string | redacted.Redacted<string>;
@@ -571,12 +670,26 @@ export interface GetSessionTokenResponse {
   SessionTokenUtilization?: number | undefined;
   SessionTokenSize?: number | undefined;
 }
+export interface GetTrustBundlesRequest {
+  ProviderArn: string;
+}
+export type TrustDomainType = string;
+export type TrustBundleDocumentType = string;
+export interface TrustBundleEntry {
+  TrustDomain: string;
+  Bundle: string;
+}
+export type TrustBundleListType = TrustBundleEntry[];
+export interface GetTrustBundlesResponse {
+  TrustBundles?: TrustBundleEntry[] | undefined;
+}
 export type WebIdentityTokenAudienceStringType = string;
 export type WebIdentityTokenAudienceListType = string[];
 export type WebIdentityTokenDurationSecondsType = number;
 export type JwtAlgorithmType = string;
 export type WebIdentityTokenScopeType = string;
 export type WebIdentityTokenSubjectModeType = "AWSIdentity" | "OriginIdentity" | (string & {});
+export type WebIdentityTokenTypeType = "AWSIdentity" | "JWT_SVID" | (string & {});
 export interface GetWebIdentityTokenRequest {
   Audience: string[];
   DurationSeconds?: number | undefined;
@@ -584,11 +697,31 @@ export interface GetWebIdentityTokenRequest {
   Scope?: string | undefined;
   SubjectMode?: WebIdentityTokenSubjectModeType | undefined;
   Tags?: Tag[] | undefined;
+  TokenType?: WebIdentityTokenTypeType | undefined;
 }
 export type WebIdentityTokenType = string | redacted.Redacted<string>;
 export interface GetWebIdentityTokenResponse {
   WebIdentityToken?: string | redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
+}
+export type WorkloadIdentityTemplateArnType = string;
+export type AttestationDocumentType = string;
+export type WorkloadIdentityContextDurationSecondsType = number;
+export type WorkloadIdentitySessionDurationSecondsType = number;
+export interface IssueWorkloadIdentityContextRequest {
+  WorkloadIdentityTemplateArn?: string | undefined;
+  AttestationDocument: string;
+  TargetRoleArn?: string | undefined;
+  DurationSeconds?: number | undefined;
+  SessionDurationSeconds?: number | undefined;
+}
+export type AssertionAudienceType = string;
+export interface IssueWorkloadIdentityContextResponse {
+  ProvidedContext: ProvidedContext;
+  Subject: string;
+  Audience?: string | undefined;
+  Expiration?: Date | undefined;
+  SessionExpiration?: Date | undefined;
 }
 export type ExpiredIdentityTokenMessage = string;
 export type InvalidContextAssertionMessage = string;
@@ -599,12 +732,36 @@ export type IdpRejectedClaimMessage = string;
 export type InvalidIdentityTokenMessage = string;
 export type IdpCommunicationErrorMessage = string;
 export type InvalidAuthorizationMessage = string;
+export type MalformedCertificateSigningRequestMessage = string;
+export type RegionalSignerUnavailableMessage = string;
+export type SignerNotConfiguredMessage = string;
 export type ExpiredTradeInTokenExceptionMessage = string;
 export type InsufficientSessionLifetimeMessage = string;
 export type InvalidSubjectCredentialsMessage = string;
+export type ResourceNotFoundMessage = string;
+export type ResourceIdType = string;
+export type ResourceTypeType = string;
 export type JWTPayloadSizeExceededException2 = string;
 export type OutboundWebIdentityFederationDisabledException2 = string;
 export type SessionDurationEscalationException2 = string;
+export type InvalidAttestationDocumentMessage = string;
+export type InvalidAttestationDocumentReason =
+  | "providerNotFound"
+  | "cannotParse"
+  | "duplicateKey"
+  | "invalidKey"
+  | "invalidValue"
+  | "tooLarge"
+  | "unexpectedAttestation"
+  | "unresolvedTemplateVariable"
+  | (string & {});
+export type InvalidWorkloadIdentityConfigurationMessage = string;
+export type InvalidWorkloadIdentityConfigurationReason =
+  | "unrenderableTemplate"
+  | "identifierTooLarge"
+  | "caseOnlyDuplicateTagKeys"
+  | "unsupportedTagKeyCharacters"
+  | (string & {});
 export type AssumeRoleError =
   | ExpiredTokenException
   | InvalidContextAssertionException
@@ -713,8 +870,8 @@ export const assumeRole: API.OperationMethod<
   AssumeRoleError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<AssumeRoleRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<AssumeRoleResponse>,
+  input: __S(2, __c0, 2) as any as S.Schema<AssumeRoleRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<AssumeRoleResponse>,
   errors: [
     ExpiredTokenException,
     InvalidContextAssertionException,
@@ -864,8 +1021,8 @@ export const assumeRoleWithSAML: API.OperationMethod<
   AssumeRoleWithSAMLError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<AssumeRoleWithSAMLRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<AssumeRoleWithSAMLResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<AssumeRoleWithSAMLRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<AssumeRoleWithSAMLResponse>,
   errors: [
     ExpiredTokenException,
     IDPRejectedClaimException,
@@ -1011,8 +1168,8 @@ export const assumeRoleWithWebIdentity: API.OperationMethod<
   AssumeRoleWithWebIdentityError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<AssumeRoleWithWebIdentityRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<AssumeRoleWithWebIdentityResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<AssumeRoleWithWebIdentityRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<AssumeRoleWithWebIdentityResponse>,
   errors: [
     ExpiredTokenException,
     IDPCommunicationErrorException,
@@ -1060,8 +1217,8 @@ export const assumeRoot: API.OperationMethod<
   AssumeRootError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<AssumeRootRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<AssumeRootResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<AssumeRootRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<AssumeRootResponse>,
   errors: [ExpiredTokenException, RegionDisabledException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1111,8 +1268,8 @@ export const decodeAuthorizationMessage: API.OperationMethod<
   DecodeAuthorizationMessageError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DecodeAuthorizationMessageRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<DecodeAuthorizationMessageResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<DecodeAuthorizationMessageRequest>,
+  output: __S(45, __c11, 1) as any as S.Schema<DecodeAuthorizationMessageResponse>,
   errors: [InvalidAuthorizationMessageException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1151,8 +1308,8 @@ export const getAccessKeyInfo: API.OperationMethod<
   GetAccessKeyInfoError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetAccessKeyInfoRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<GetAccessKeyInfoResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetAccessKeyInfoRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<GetAccessKeyInfoResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1180,8 +1337,8 @@ export const getCallerIdentity: API.OperationMethod<
   GetCallerIdentityError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetCallerIdentityRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<GetCallerIdentityResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetCallerIdentityRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<GetCallerIdentityResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1189,6 +1346,67 @@ export const getCallerIdentity: API.OperationMethod<
   operationName: "GetCallerIdentity",
   telemetry: TELEMETRY,
   span: "GetCallerIdentity",
+}));
+
+export type GetCertificateError =
+  | MalformedCertificateSigningRequestException
+  | RegionalSignerUnavailableException
+  | SignerNotConfiguredException
+  | CommonErrors;
+/**
+ * Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload identity
+ * of the calling session. Your workload can use the certificate to prove its identity to peers,
+ * for example in mutual TLS (mTLS). The X.509 signer of the workload identity provider that issued
+ * the workload identity of the session signs the certificate in the Amazon Web Services Region that you send
+ * the request to.
+ *
+ * You can call `GetCertificate` only with temporary credentials for a role session
+ * that has a workload identity, and the workload identity provider must use the SPIFFE naming
+ * scheme. You can't call it with long-term IAM user credentials or with federated user
+ * credentials from GetFederationToken. Amazon Web Services STS denies the request if the
+ * calling session doesn't have a workload identity. Amazon Web Services STS also denies the request if the
+ * workload identity template or provider of the session no longer exists.
+ *
+ * Amazon Web Services STS takes the identity in the certificate from the calling session, not from the
+ * request. Amazon Web Services STS uses only the public key from the certificate signing request (CSR) that
+ * you provide. The certificate chain in the response can include the root certificate authority
+ * (CA) certificate, so don't use it as a source of trust anchors. To verify certificates that
+ * Amazon Web Services STS issues, get trust anchors only from GetTrustBundles.
+ *
+ * To call `GetCertificate`, you must have permission for the
+ * `sts:GetCertificate` action. Because Amazon Web Services STS issues the certificate on your behalf,
+ * you must also have permission for the `acm-pca:IssueCertificate` and
+ * `acm-pca:GetCertificate` actions on the certificate authority (CA) that the signer
+ * of the workload identity provider uses.
+ *
+ * Amazon Web Services STS returns some errors from Amazon Web Services Private CA to you. If Amazon Web Services Private CA denies the
+ * request, the request fails with an access denied error. Check your permissions on the CA. If
+ * the account that owns the CA has exceeded its Amazon Web Services Private CA quota for issuing certificates,
+ * the request fails with a throttling error. Check the quotas for Amazon Web Services Private CA in that
+ * account.
+ *
+ * The `GetCertificate` API is not available on the STS global endpoint. Send
+ * requests to an STS endpoint in an Amazon Web Services Region.
+ */
+export const getCertificate: API.OperationMethod<
+  GetCertificateRequest & RegionInput,
+  GetCertificateResponse,
+  GetCertificateError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c14, 0) as any as S.Schema<GetCertificateRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<GetCertificateResponse>,
+  errors: [
+    MalformedCertificateSigningRequestException,
+    RegionalSignerUnavailableException,
+    SignerNotConfiguredException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetCertificate",
+  telemetry: TELEMETRY,
+  span: "GetCertificate",
 }));
 
 export type GetDelegatedAccessTokenError =
@@ -1208,8 +1426,8 @@ export const getDelegatedAccessToken: API.OperationMethod<
   GetDelegatedAccessTokenError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetDelegatedAccessTokenRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<GetDelegatedAccessTokenResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetDelegatedAccessTokenRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<GetDelegatedAccessTokenResponse>,
   errors: [ExpiredTradeInTokenException, PackedPolicyTooLargeException, RegionDisabledException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1324,8 +1542,8 @@ export const getFederationToken: API.OperationMethod<
   GetFederationTokenError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetFederationTokenRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<GetFederationTokenResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<GetFederationTokenRequest>,
+  output: __S(66, __c16, 2) as any as S.Schema<GetFederationTokenResponse>,
   errors: [
     MalformedPolicyDocumentException,
     PackedPolicyTooLargeException,
@@ -1373,8 +1591,8 @@ export const getScopedCredentials: API.OperationMethod<
   GetScopedCredentialsError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetScopedCredentialsRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<GetScopedCredentialsResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetScopedCredentialsRequest>,
+  output: __S(70, __c17, 2) as any as S.Schema<GetScopedCredentialsResponse>,
   errors: [
     InsufficientSessionLifetimeException,
     InvalidSubjectCredentialsException,
@@ -1455,8 +1673,8 @@ export const getSessionToken: API.OperationMethod<
   GetSessionTokenError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetSessionTokenRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<GetSessionTokenResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<GetSessionTokenRequest>,
+  output: __S(73, __c18, 1) as any as S.Schema<GetSessionTokenResponse>,
   errors: [RegionDisabledException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1466,10 +1684,55 @@ export const getSessionToken: API.OperationMethod<
   span: "GetSessionToken",
 }));
 
+export type GetTrustBundlesError = ResourceNotFoundException | CommonErrors;
+/**
+ * Returns the trust bundles for a workload identity provider. Relying parties use a trust
+ * bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider. For more
+ * information, see GetCertificate and
+ * GetWebIdentityToken.
+ *
+ * A trust bundle contains the public keys that the provider currently publishes. Amazon Web Services STS
+ * publishes the key of a new signer before the signer starts signing. After a signer stops
+ * signing, Amazon Web Services STS continues to publish its key for at least as long as any certificate or
+ * token that it signed is valid. Get the trust bundle again at the interval in its
+ * `spiffe_refresh_hint` value, and trust every key that it contains. If the provider
+ * has no signers, the trust bundle contains no keys.
+ *
+ * You can get the trust bundles for a provider that your account owns. For a provider that
+ * an organization owns, you can get its trust bundles from any account in that organization.
+ * If you specify a provider that doesn't exist or that is outside that scope, the request fails
+ * with `ResourceNotFoundException`.
+ *
+ * You can call `GetTrustBundles` with long-term or temporary credentials. You
+ * must have permission for the `sts:GetTrustBundles` action. The action doesn't
+ * support resource-level permissions.
+ *
+ * The `GetTrustBundles` API is not available on the STS global endpoint.
+ * Send requests to an STS endpoint in an Amazon Web Services Region.
+ */
+export const getTrustBundles: API.OperationMethod<
+  GetTrustBundlesRequest & RegionInput,
+  GetTrustBundlesResponse,
+  GetTrustBundlesError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(76, __c19, 0) as any as S.Schema<GetTrustBundlesRequest>,
+  output: __S(79, __c19, 3) as any as S.Schema<GetTrustBundlesResponse>,
+  errors: [ResourceNotFoundException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetTrustBundles",
+  telemetry: TELEMETRY,
+  span: "GetTrustBundles",
+}));
+
 export type GetWebIdentityTokenError =
   | JWTPayloadSizeExceededException
   | OutboundWebIdentityFederationDisabledException
+  | RegionalSignerUnavailableException
   | SessionDurationEscalationException
+  | SignerNotConfiguredException
   | CommonErrors;
 /**
  * Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set
@@ -1477,10 +1740,32 @@ export type GetWebIdentityTokenError =
  * calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery.
  * The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.
  *
- * The `sub` (subject) claim contains the identity that `SubjectMode` selects. Whichever
+ * For a token of type `AWSIdentity` (the default), the `sub` (subject) claim contains the
+ * identity that `SubjectMode` selects. Whichever
  * subject mode you use, the `principal_id` claim under the `https://sts.amazonaws.com/`
  * namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a
  * role session, this is the ARN of the role.
+ *
+ * If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a
+ * JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload
+ * identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the
+ * `sub` claim to the SPIFFE ID of the workload and the `iss` claim from the workload
+ * identity provider, and signs the token with the JWT signer of the provider.
+ *
+ * A JWT-SVID contains only the
+ * `sub`, `aud`, `iss`, `iat`, `exp`, and
+ * `jti` claims. You must specify exactly one audience for a JWT-SVID, and you can't specify
+ * `Tags`.
+ *
+ * The `iss` claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID
+ * Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify
+ * the token (relying parties) can verify a JWT-SVID through standard OIDC discovery from the `iss` value, in the same way as a
+ * token of type `AWSIdentity`. They can also verify it with the trust bundle that
+ * GetTrustBundles returns.
+ *
+ * `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you
+ * specify `TokenType`, with either value, you can't also specify `SubjectMode` or
+ * `Scope`.
  *
  * The `GetWebIdentityToken` API is not available on the STS Global endpoint.
  */
@@ -1490,12 +1775,14 @@ export const getWebIdentityToken: API.OperationMethod<
   GetWebIdentityTokenError,
   Creds | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(137, __c17, 1) as any as S.Schema<GetWebIdentityTokenRequest>,
-  output: __S(138, __c17, 2) as any as S.Schema<GetWebIdentityTokenResponse>,
+  input: __S(81, __c20, 1) as any as S.Schema<GetWebIdentityTokenRequest>,
+  output: __S(82, __c20, 2) as any as S.Schema<GetWebIdentityTokenResponse>,
   errors: [
     JWTPayloadSizeExceededException,
     OutboundWebIdentityFederationDisabledException,
+    RegionalSignerUnavailableException,
     SessionDurationEscalationException,
+    SignerNotConfiguredException,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1505,40 +1792,94 @@ export const getWebIdentityToken: API.OperationMethod<
   span: "GetWebIdentityToken",
 }));
 
+export type IssueWorkloadIdentityContextError =
+  | InvalidAttestationDocumentException
+  | InvalidWorkloadIdentityConfigurationException
+  | CommonErrors;
+/**
+ * Issues a workload identity context for a workload that an Amazon Web Services service runs for you.
+ * The service passes the context to AssumeRole in
+ * `ProvidedContexts` to get temporary security credentials for the workload. The
+ * resulting role session has the workload identity. If the workload identity provider uses the
+ * SPIFFE naming scheme, your workload can then call GetCertificate, or
+ * GetWebIdentityToken with a `TokenType` of
+ * `JWT_SVID`.
+ *
+ * Amazon Web Services services that run workloads call this operation with their own service
+ * credentials. You don't call it yourself. The service describes the workload in an
+ * attestation document, and names a workload identity template in
+ * `WorkloadIdentityTemplateArn`. Amazon Web Services STS builds the identity of the workload
+ * from the template and the attested values.
+ *
+ * The service must also name the account and the resource that it acts for, which
+ * Amazon Web Services STS makes available as the `aws:SourceAccount` and
+ * `aws:SourceArn` condition keys. For a template that an account owns, the
+ * source account must be that account. For one that an organization owns, the source account
+ * must be a member of that organization.
+ *
+ * Amazon Web Services STS issues the context only if the template has an attestation policy, and that
+ * policy allows the calling service to issue it for the attested values. The attestation
+ * policy sees each attested value as a condition key whose name begins with
+ * `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the request, or the
+ * template doesn't exist, the request fails with `AccessDenied`.
+ *
+ * A context can be redeemed only by the service that requested it, with the same source
+ * account and source ARN, only for the role in `TargetRoleArn`, and only until
+ * `Expiration`. The role session that `AssumeRole` returns ends no later
+ * than `SessionExpiration`. The trust policy of the role must allow the
+ * `sts:AssumeRole` action for the calling service.
+ *
+ * The `IssueWorkloadIdentityContext` API is not available on the STS global
+ * endpoint or in every partition. Send requests to an STS endpoint in an Amazon Web Services Region
+ * where the API is available.
+ */
+export const issueWorkloadIdentityContext: API.OperationMethod<
+  IssueWorkloadIdentityContextRequest & RegionInput,
+  IssueWorkloadIdentityContextResponse,
+  IssueWorkloadIdentityContextError,
+  Creds | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(84, __c21, 0) as any as S.Schema<IssueWorkloadIdentityContextRequest>,
+  output: __S(85, __c21, 1) as any as S.Schema<IssueWorkloadIdentityContextResponse>,
+  errors: [InvalidAttestationDocumentException, InvalidWorkloadIdentityConfigurationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "IssueWorkloadIdentityContext",
+  telemetry: TELEMETRY,
+  span: "IssueWorkloadIdentityContext",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.suspend(() =>
-        S.Struct({ ProviderArn: S.optional(S.String), ContextAssertion: S.optional(S.String) }),
-      ).annotate({ identifier: "ProvidedContext" });
+      return S.Array(__S(24, __c6, 0));
     case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           RoleArn: S.String,
           RoleSessionName: S.String,
-          PolicyArns: S.optional(__S(32, __c4, 0)),
+          PolicyArns: S.optional(__S(16, __c4, 0)),
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
-          Tags: S.optional(__S(41, __c5, 1)),
+          Tags: S.optional(__S(21, __c5, 1)),
           TransitiveTagKeys: S.optional(__S(0, __c0, 0)),
           ExternalId: S.optional(S.String),
           SerialNumber: S.optional(S.String),
           TokenCode: S.optional(S.String),
           SourceIdentity: S.optional(S.String),
-          ProvidedContexts: S.optional(__S(2, __c0, 2)),
+          ProvidedContexts: S.optional(__S(1, __c0, 1)),
           MinimumSessionTokenSize: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AssumeRoleRequest" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
-          AssumedRoleUser: S.optional(__S(8, __c1, 0)),
+          Credentials: S.optional(__S(8, __c2, 0)),
+          AssumedRoleUser: S.optional(__S(4, __c1, 0)),
           PackedPolicySize: S.optional(S.Number),
           SourceIdentity: S.optional(S.String),
           SessionTokenUtilization: S.optional(S.Number),
@@ -1579,7 +1920,7 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(12, __c3, 0));
   }
 }
 function __c5(j: number): any {
@@ -1589,10 +1930,18 @@ function __c5(j: number): any {
         identifier: "Tag",
       });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(20, __c5, 0));
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ProviderArn: S.optional(S.String), ContextAssertion: S.optional(S.String) }),
+      ).annotate({ identifier: "ProvidedContext" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1600,7 +1949,7 @@ function __c6(j: number): any {
           RoleArn: S.String,
           PrincipalArn: S.String,
           SAMLAssertion: SensitiveString,
-          PolicyArns: S.optional(__S(32, __c4, 0)),
+          PolicyArns: S.optional(__S(16, __c4, 0)),
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
@@ -1609,8 +1958,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
-          AssumedRoleUser: S.optional(__S(8, __c1, 0)),
+          Credentials: S.optional(__S(8, __c2, 0)),
+          AssumedRoleUser: S.optional(__S(4, __c1, 0)),
           PackedPolicySize: S.optional(S.Number),
           Subject: S.optional(S.String),
           SubjectType: S.optional(S.String),
@@ -1620,12 +1969,12 @@ function __c6(j: number): any {
           SourceIdentity: S.optional(S.String),
           SessionTokenUtilization: S.optional(S.Number),
           SessionTokenSize: S.optional(S.Number),
-          TrustedIdentityPropagationContext: S.optional(__S(59, __c7, 3)),
+          TrustedIdentityPropagationContext: S.optional(__S(35, __c8, 3)),
         }).pipe(ns),
       ).annotate({ identifier: "AssumeRoleWithSAMLResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1639,19 +1988,19 @@ function __c7(j: number): any {
     case 1:
       return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 2:
-      return S.suspend(() => S.Struct({ IdentityProvider: S.optional(__S(57, __c7, 1)) })).annotate(
+      return S.suspend(() => S.Struct({ IdentityProvider: S.optional(__S(33, __c8, 1)) })).annotate(
         { identifier: "TransactionContext" },
       );
     case 3:
       return S.suspend(() =>
         S.Struct({
-          OriginIdentity: S.optional(__S(56, __c7, 0)),
-          TransactionContext: S.optional(__S(58, __c7, 2)),
+          OriginIdentity: S.optional(__S(32, __c8, 0)),
+          TransactionContext: S.optional(__S(34, __c8, 2)),
         }),
       ).annotate({ identifier: "TrustedIdentityPropagationContext" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1660,7 +2009,7 @@ function __c8(j: number): any {
           RoleSessionName: S.String,
           WebIdentityToken: SensitiveString,
           ProviderId: S.optional(S.String),
-          PolicyArns: S.optional(__S(32, __c4, 0)),
+          PolicyArns: S.optional(__S(16, __c4, 0)),
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
@@ -1669,27 +2018,27 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
+          Credentials: S.optional(__S(8, __c2, 0)),
           SubjectFromWebIdentityToken: S.optional(S.String),
-          AssumedRoleUser: S.optional(__S(8, __c1, 0)),
+          AssumedRoleUser: S.optional(__S(4, __c1, 0)),
           PackedPolicySize: S.optional(S.Number),
           Provider: S.optional(S.String),
           Audience: S.optional(S.String),
           SourceIdentity: S.optional(S.String),
           SessionTokenUtilization: S.optional(S.Number),
           SessionTokenSize: S.optional(S.Number),
-          TrustedIdentityPropagationContext: S.optional(__S(59, __c7, 3)),
+          TrustedIdentityPropagationContext: S.optional(__S(35, __c8, 3)),
         }).pipe(ns),
       ).annotate({ identifier: "AssumeRoleWithWebIdentityResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TargetPrincipal: S.String,
-          TaskPolicyArn: __S(24, __c3, 0),
+          TaskPolicyArn: __S(12, __c3, 0),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -1697,7 +2046,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
+          Credentials: S.optional(__S(8, __c2, 0)),
           SourceIdentity: S.optional(S.String),
           SessionTokenUtilization: S.optional(S.Number),
           SessionTokenSize: S.optional(S.Number),
@@ -1705,7 +2054,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "AssumeRootResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1719,7 +2068,7 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1733,7 +2082,7 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1751,7 +2100,28 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetCallerIdentityResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertificateSigningRequest: S.String,
+          MaxDurationSeconds: S.optional(S.Number),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "GetCertificateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Certificate: S.optional(S.String),
+          CertificateChain: S.optional(S.String),
+          NotBefore: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          NotAfter: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          Subject: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "GetCertificateResponse" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1762,23 +2132,23 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
+          Credentials: S.optional(__S(8, __c2, 0)),
           PackedPolicySize: S.optional(S.Number),
           AssumedPrincipal: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "GetDelegatedAccessTokenResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Policy: S.optional(S.String),
-          PolicyArns: S.optional(__S(32, __c4, 0)),
+          PolicyArns: S.optional(__S(16, __c4, 0)),
           DurationSeconds: S.optional(S.Number),
-          Tags: S.optional(__S(41, __c5, 1)),
+          Tags: S.optional(__S(21, __c5, 1)),
           MinimumSessionTokenSize: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetFederationTokenRequest" });
@@ -1789,8 +2159,8 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
-          FederatedUser: S.optional(__S(113, __c14, 1)),
+          Credentials: S.optional(__S(8, __c2, 0)),
+          FederatedUser: S.optional(__S(65, __c16, 1)),
           PackedPolicySize: S.optional(S.Number),
           SessionTokenUtilization: S.optional(S.Number),
           SessionTokenSize: S.optional(S.Number),
@@ -1798,7 +2168,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetFederationTokenResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1816,8 +2186,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
-          SessionInfo: S.optional(__S(121, __c15, 1)),
+          Credentials: S.optional(__S(8, __c2, 0)),
+          SessionInfo: S.optional(__S(69, __c17, 1)),
           SessionTokenUtilization: S.optional(S.Number),
           SessionTokenSize: S.optional(S.Number),
           ScopedPoliciesCount: S.optional(S.Number),
@@ -1826,7 +2196,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetScopedCredentialsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1840,26 +2210,47 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(__S(16, __c2, 0)),
+          Credentials: S.optional(__S(8, __c2, 0)),
           SessionTokenUtilization: S.optional(S.Number),
           SessionTokenSize: S.optional(S.Number),
         }).pipe(ns),
       ).annotate({ identifier: "GetSessionTokenResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ProviderArn: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetTrustBundlesRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ TrustDomain: S.String, Bundle: S.String })).annotate({
+        identifier: "TrustBundleEntry",
+      });
+    case 2:
+      return S.Array(__S(77, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ TrustBundles: S.optional(__S(78, __c19, 2)) }).pipe(ns),
+      ).annotate({ identifier: "GetTrustBundlesResponse" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Audience: __S(136, __c17, 0),
+          Audience: __S(80, __c20, 0),
           DurationSeconds: S.optional(S.Number),
           SigningAlgorithm: S.String,
           Scope: S.optional(S.String),
           SubjectMode: S.optional(S.String),
-          Tags: S.optional(__S(41, __c5, 1)),
+          Tags: S.optional(__S(21, __c5, 1)),
+          TokenType: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetWebIdentityTokenRequest" });
     case 2:
@@ -1869,6 +2260,30 @@ function __c17(j: number): any {
           Expiration: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }).pipe(ns),
       ).annotate({ identifier: "GetWebIdentityTokenResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WorkloadIdentityTemplateArn: S.optional(S.String),
+          AttestationDocument: S.String,
+          TargetRoleArn: S.optional(S.String),
+          DurationSeconds: S.optional(S.Number),
+          SessionDurationSeconds: S.optional(S.Number),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "IssueWorkloadIdentityContextRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ProvidedContext: __S(24, __c6, 0),
+          Subject: S.String,
+          Audience: S.optional(S.String),
+          Expiration: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          SessionExpiration: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+        }).pipe(ns),
+      ).annotate({ identifier: "IssueWorkloadIdentityContextResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

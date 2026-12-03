@@ -205,6 +205,8 @@ export interface CreateCohortRequest {
   /** Person UUIDs to add to a new static cohort. */
   _create_static_person_ids?: CreateCohortRequestCreateStaticPersonIdsList | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -222,6 +224,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -640,6 +644,24 @@ export interface CohortUsedInEnvironmentsBlock {
   /** True when more environments exist beyond the truncation cap */
   has_more: boolean;
 }
+export interface CohortUsedInExperiment {
+  /** Experiment database ID */
+  id: number;
+  /** Experiment display name; falls back to 'Unnamed' when empty */
+  name: string;
+}
+/** Experiments that filter on this cohort and that the caller can view, capped at 100 results */
+export type CohortUsedInExperimentsBlockResultsList = Array<CohortUsedInExperiment>;
+export interface CohortUsedInExperimentsBlock {
+  /** Experiments that filter on this cohort and that the caller can view, capped at 100 results */
+  results: CohortUsedInExperimentsBlockResultsList;
+  /** Total number of experiments filtering on this cohort that the caller can view, before truncation */
+  total: number;
+  /** Number of experiments filtering on this cohort that the caller cannot view. They prevent the cohort from being deleted but never appear in results or total */
+  hidden: number;
+  /** True when more experiments exist beyond the truncation cap */
+  has_more: boolean;
+}
 export interface CohortUsedInResponse {
   /** Feature flags (active and inactive, excluding soft-deleted) that reference this cohort in their targeting conditions, with truncation metadata */
   feature_flags: CohortUsedInFlagsBlock;
@@ -651,6 +673,8 @@ export interface CohortUsedInResponse {
   test_account_filters: CohortUsedInEnvironmentsBlock;
   /** Active workflows that trigger on this cohort or branch on its membership. While any exist, the cohort cannot be deleted or edited in a way that stops it updating in real time. */
   workflows: CohortUsedInWorkflowsBlock;
+  /** Experiments that are not archived or deleted and whose exposure criteria, metrics or linked shared metrics filter on this cohort. While any exist, the cohort cannot be deleted. */
+  experiments: CohortUsedInExperimentsBlock;
 }
 export type ListCohortsRequestType = "dynamic" | "static";
 export interface ListCohortsRequest {
@@ -1273,6 +1297,7 @@ function __c5(j: number): any {
           cohorts: __S(89, __c5, 9),
           test_account_filters: __S(90, __c5, 10),
           workflows: __S(34, __c2, 2),
+          experiments: __S(89, __c5, 9),
         }),
       ).annotate({ identifier: "CohortUsedInResponse" });
   }
@@ -1467,6 +1492,7 @@ function __c16(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

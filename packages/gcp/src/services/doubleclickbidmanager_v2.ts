@@ -97,7 +97,75 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+/** Report parameter options. */
+export interface Options {
+  /** Whether to include data for audience lists specifically targeted by filtered line items or insertion orders. Requires the use of `FILTER_INSERTION_ORDER` or `FILTER_LINE_ITEM` filters. */
+  includeOnlyTargetedUserLists?: boolean | undefined;
+}
 export type StringList = Array<string>;
+/** Represents a single filter rule. */
+export interface FilterPair {
+  /** The type of value to filter by. Defined by a [Filter](/bid-manager/reference/rest/v2/filters-metrics#filters) value. */
+  type?: string | undefined;
+  /** The identifying value to filter by, such as a relevant resource ID. */
+  value?: string | undefined;
+}
+export type FilterPairList = Array<FilterPair>;
+export type ParametersTypeEnum =
+  | "REPORT_TYPE_UNSPECIFIED"
+  | "STANDARD"
+  | "INVENTORY_AVAILABILITY"
+  | "AUDIENCE_COMPOSITION"
+  | "FLOODLIGHT"
+  | "YOUTUBE"
+  | "GRP"
+  | "YOUTUBE_PROGRAMMATIC_GUARANTEED"
+  | "REACH"
+  | "UNIQUE_REACH_AUDIENCE"
+  | "FULL_PATH"
+  | "PATH_ATTRIBUTION";
+/** Parameters of a generated report. */
+export interface Parameters {
+  /** Additional report parameter options. */
+  options?: Options | undefined;
+  /** Dimensions by which to segment and group the data. Defined by [Filter](/bid-manager/reference/rest/v2/filters-metrics#filters) values. */
+  groupBys?: StringList | undefined;
+  /** Filters to limit the scope of reported data. */
+  filters?: FilterPairList | undefined;
+  /** The type of the report. The type of the report determines the dimesions, filters, and metrics that can be used. */
+  type?: ParametersTypeEnum | (string & {}) | undefined;
+  /** Metrics to define the data populating the report. Defined by [Metric](/bid-manager/reference/rest/v2/filters-metrics#metrics) values. */
+  metrics?: StringList | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Doubleclickbidmanager_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+}
+export type QueryScheduleFrequencyEnum =
+  | "FREQUENCY_UNSPECIFIED"
+  | "ONE_TIME"
+  | "DAILY"
+  | "WEEKLY"
+  | "SEMI_MONTHLY"
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "YEARLY";
+/** Settings on when and how frequently to run a query. */
+export interface QuerySchedule {
+  /** The date on which to end the scheduled runs. This field is required if frequency is not set to `ONE_TIME`. Otherwise, it will be ignored. */
+  endDate?: Doubleclickbidmanager_Date | undefined;
+  /** How frequently to run the query. If set to `ONE_TIME`, the query will only be run when queries.run is called. */
+  frequency?: QueryScheduleFrequencyEnum | (string & {}) | undefined;
+  /** The date on which to begin the scheduled runs. This field is required if frequency is not set to `ONE_TIME`. Otherwise, it will be ignored. */
+  startDate?: Doubleclickbidmanager_Date | undefined;
+  /** The canonical code for the timezone the query schedule is based on. Scheduled runs are usually conducted in the morning of a given day. Defaults to `America/New_York`. */
+  nextRunTimezoneCode?: string | undefined;
+}
 export type QueryMetadataFormatEnum = "FORMAT_UNSPECIFIED" | "CSV" | "XLSX";
 export type DataRangeRangeEnum =
   | "RANGE_UNSPECIFIED"
@@ -119,15 +187,6 @@ export type DataRangeRangeEnum =
   | "ALL_TIME"
   | "LAST_14_DAYS"
   | "LAST_60_DAYS";
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Doubleclickbidmanager_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-}
 /** The date range to be reported on. */
 export interface DataRange {
   /** The preset date range to be reported on. If `CUSTOM_DATES` is assigned to this field, fields custom_start_date and custom_end_date must be set to specify the custom date range. */
@@ -139,86 +198,27 @@ export interface DataRange {
 }
 /** The metadata of the query. */
 export interface QueryMetadata {
-  /** List of additional email addresses with which to share the query. If send_notification is `true`, these email addresses will receive a notification when a report generated by the query is ready. If these email addresses are connected to Display & Video 360 users, the query will be available to them in the Display & Video 360 interface. */
-  shareEmailAddress?: StringList | undefined;
   /** The format of the report generated by the query. */
   format?: QueryMetadataFormatEnum | (string & {}) | undefined;
+  /** The date range the report generated by the query will report on. This date range will be defined by the time zone as used by the advertiser. */
+  dataRange?: DataRange | undefined;
   /** The display name of the query. This value will be used in the file name of reports generated by the query. */
   title?: string | undefined;
   /** Whether an email notification is sent to the query creator when a report generated by the query is ready. This value is `false` by default. */
   sendNotification?: boolean | undefined;
-  /** The date range the report generated by the query will report on. This date range will be defined by the time zone as used by the advertiser. */
-  dataRange?: DataRange | undefined;
-}
-/** Report parameter options. */
-export interface Options {
-  /** Whether to include data for audience lists specifically targeted by filtered line items or insertion orders. Requires the use of `FILTER_INSERTION_ORDER` or `FILTER_LINE_ITEM` filters. */
-  includeOnlyTargetedUserLists?: boolean | undefined;
-}
-export type ParametersTypeEnum =
-  | "REPORT_TYPE_UNSPECIFIED"
-  | "STANDARD"
-  | "INVENTORY_AVAILABILITY"
-  | "AUDIENCE_COMPOSITION"
-  | "FLOODLIGHT"
-  | "YOUTUBE"
-  | "GRP"
-  | "YOUTUBE_PROGRAMMATIC_GUARANTEED"
-  | "REACH"
-  | "UNIQUE_REACH_AUDIENCE"
-  | "FULL_PATH"
-  | "PATH_ATTRIBUTION";
-/** Represents a single filter rule. */
-export interface FilterPair {
-  /** The identifying value to filter by, such as a relevant resource ID. */
-  value?: string | undefined;
-  /** The type of value to filter by. Defined by a [Filter](/bid-manager/reference/rest/v2/filters-metrics#filters) value. */
-  type?: string | undefined;
-}
-export type FilterPairList = Array<FilterPair>;
-/** Parameters of a generated report. */
-export interface Parameters {
-  /** Additional report parameter options. */
-  options?: Options | undefined;
-  /** The type of the report. The type of the report determines the dimesions, filters, and metrics that can be used. */
-  type?: ParametersTypeEnum | (string & {}) | undefined;
-  /** Dimensions by which to segment and group the data. Defined by [Filter](/bid-manager/reference/rest/v2/filters-metrics#filters) values. */
-  groupBys?: StringList | undefined;
-  /** Filters to limit the scope of reported data. */
-  filters?: FilterPairList | undefined;
-  /** Metrics to define the data populating the report. Defined by [Metric](/bid-manager/reference/rest/v2/filters-metrics#metrics) values. */
-  metrics?: StringList | undefined;
-}
-export type QueryScheduleFrequencyEnum =
-  | "FREQUENCY_UNSPECIFIED"
-  | "ONE_TIME"
-  | "DAILY"
-  | "WEEKLY"
-  | "SEMI_MONTHLY"
-  | "MONTHLY"
-  | "QUARTERLY"
-  | "YEARLY";
-/** Settings on when and how frequently to run a query. */
-export interface QuerySchedule {
-  /** The canonical code for the timezone the query schedule is based on. Scheduled runs are usually conducted in the morning of a given day. Defaults to `America/New_York`. */
-  nextRunTimezoneCode?: string | undefined;
-  /** The date on which to end the scheduled runs. This field is required if frequency is not set to `ONE_TIME`. Otherwise, it will be ignored. */
-  endDate?: Doubleclickbidmanager_Date | undefined;
-  /** The date on which to begin the scheduled runs. This field is required if frequency is not set to `ONE_TIME`. Otherwise, it will be ignored. */
-  startDate?: Doubleclickbidmanager_Date | undefined;
-  /** How frequently to run the query. If set to `ONE_TIME`, the query will only be run when queries.run is called. */
-  frequency?: QueryScheduleFrequencyEnum | (string & {}) | undefined;
+  /** List of additional email addresses with which to share the query. If send_notification is `true`, these email addresses will receive a notification when a report generated by the query is ready. If these email addresses are connected to Display & Video 360 users, the query will be available to them in the Display & Video 360 interface. */
+  shareEmailAddress?: StringList | undefined;
 }
 /** A single query used to generate a report. */
 export interface Query {
-  /** Output only. The unique ID of the query. */
-  queryId?: string | undefined;
-  /** The metadata of the query. */
-  metadata?: QueryMetadata | undefined;
   /** The parameters of the report generated by the query. */
   params?: Parameters | undefined;
+  /** Output only. The unique ID of the query. */
+  queryId?: string | undefined;
   /** When and how often the query is scheduled to run. If the frequency field is set to `ONE_TIME`, the query will only run when queries.run is called. */
   schedule?: QuerySchedule | undefined;
+  /** The metadata of the query. */
+  metadata?: QueryMetadata | undefined;
 }
 export interface CreateQueriesRequest extends Query {}
 export interface DeleteQueriesRequest {
@@ -231,10 +231,32 @@ export interface GetQueriesRequest {
   queryId: string;
 }
 export interface GetQueriesReportsRequest {
-  /** Required. The ID of the query to retrieve. */
-  reportId: string;
   /** Required. The ID of the query that generated the report. */
   queryId: string;
+  /** Required. The ID of the query to retrieve. */
+  reportId: string;
+}
+export type ReportStatusFormatEnum = "FORMAT_UNSPECIFIED" | "CSV" | "XLSX";
+export type ReportStatusStateEnum = "STATE_UNSPECIFIED" | "QUEUED" | "RUNNING" | "DONE" | "FAILED";
+/** The status of a report. */
+export interface ReportStatus {
+  /** The format of the generated report file. */
+  format?: ReportStatusFormatEnum | undefined;
+  /** Output only. The state of the report generation. */
+  state?: ReportStatusStateEnum | undefined;
+  /** Output only. The timestamp of when report generation finished successfully or in failure. This field will not be set unless state is `DONE` or `FAILED`. */
+  finishTime?: string | undefined;
+}
+/** The metadata of a report. */
+export interface ReportMetadata {
+  /** Output only. The location of the generated report file in Google Cloud Storage. This field will be absent if status.state is not `DONE`. */
+  googleCloudStoragePath?: string | undefined;
+  /** The end date of the report data date range. */
+  reportDataEndDate?: Doubleclickbidmanager_Date | undefined;
+  /** The start date of the report data date range. */
+  reportDataStartDate?: Doubleclickbidmanager_Date | undefined;
+  /** The status of the report. */
+  status?: ReportStatus | undefined;
 }
 /** Identifying information of a report. */
 export interface ReportKey {
@@ -243,44 +265,22 @@ export interface ReportKey {
   /** Output only. The unique ID of the query that generated the report. */
   queryId?: string | undefined;
 }
-export type ReportStatusFormatEnum = "FORMAT_UNSPECIFIED" | "CSV" | "XLSX";
-export type ReportStatusStateEnum = "STATE_UNSPECIFIED" | "QUEUED" | "RUNNING" | "DONE" | "FAILED";
-/** The status of a report. */
-export interface ReportStatus {
-  /** The format of the generated report file. */
-  format?: ReportStatusFormatEnum | undefined;
-  /** Output only. The timestamp of when report generation finished successfully or in failure. This field will not be set unless state is `DONE` or `FAILED`. */
-  finishTime?: string | undefined;
-  /** Output only. The state of the report generation. */
-  state?: ReportStatusStateEnum | undefined;
-}
-/** The metadata of a report. */
-export interface ReportMetadata {
-  /** The start date of the report data date range. */
-  reportDataStartDate?: Doubleclickbidmanager_Date | undefined;
-  /** The status of the report. */
-  status?: ReportStatus | undefined;
-  /** Output only. The location of the generated report file in Google Cloud Storage. This field will be absent if status.state is not `DONE`. */
-  googleCloudStoragePath?: string | undefined;
-  /** The end date of the report data date range. */
-  reportDataEndDate?: Doubleclickbidmanager_Date | undefined;
-}
 /** A single report generated by its parent report. */
 export interface Report {
-  /** The key information identifying the report. */
-  key?: ReportKey | undefined;
   /** The metadata of the report. */
   metadata?: ReportMetadata | undefined;
+  /** The key information identifying the report. */
+  key?: ReportKey | undefined;
   /** The parameters of the report. */
   params?: Parameters | undefined;
 }
 export interface ListQueriesRequest {
-  /** Field to sort the list by. Accepts the following values: * `queryId` (default) * `metadata.title` The default sorting order is ascending. To specify descending order for a field, add the suffix `desc` to the field name. For example, `queryId desc`. */
-  orderBy?: string | undefined;
   /** A token identifying which page of results the server should return. Typically, this is the value of nextPageToken, returned from the previous call to the `queries.list` method. If unspecified, the first page of results is returned. */
   pageToken?: string | undefined;
   /** Maximum number of results per page. Must be between `1` and `100`. Defaults to `100` if unspecified. */
   pageSize?: number | undefined;
+  /** Field to sort the list by. Accepts the following values: * `queryId` (default) * `metadata.title` The default sorting order is ascending. To specify descending order for a field, add the suffix `desc` to the field name. For example, `queryId desc`. */
+  orderBy?: string | undefined;
 }
 export type QueryList = Array<Query>;
 export interface ListQueriesResponse {
@@ -290,21 +290,21 @@ export interface ListQueriesResponse {
   queries?: QueryList | undefined;
 }
 export interface ListQueriesReportsRequest {
-  /** Required. The ID of the query that generated the reports. */
-  queryId: string;
   /** Field to sort the list by. Accepts the following values: * `key.reportId` (default) The default sorting order is ascending. To specify descending order for a field, add the suffix `desc` to the field name. For example, `key.reportId desc`. */
   orderBy?: string | undefined;
   /** Maximum number of results per page. Must be between `1` and `100`. Defaults to `100` if unspecified. */
   pageSize?: number | undefined;
   /** A token identifying which page of results the server should return. Typically, this is the value of nextPageToken returned from the previous call to the `queries.reports.list` method. If unspecified, the first page of results is returned. */
   pageToken?: string | undefined;
+  /** Required. The ID of the query that generated the reports. */
+  queryId: string;
 }
 export type ReportList = Array<Report>;
 export interface ListReportsResponse {
-  /** The list of reports. This field will be absent if empty. */
-  reports?: ReportList | undefined;
   /** A token to retrieve the next page of results. Pass this value in the page_token field in the subsequent call to `queries.reports.list` method to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of reports. This field will be absent if empty. */
+  reports?: ReportList | undefined;
 }
 /** Details specifying how to run a query. */
 export interface RunQueryRequest {
@@ -471,10 +471,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          queryId: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          queryId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -488,8 +488,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reports: S.optional(__S(1, __c0, 1)),
           nextPageToken: S.optional(S.String),
+          reports: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "ListReportsResponse" });
   }
@@ -537,40 +537,40 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          year: S.optional(S.Number),
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Doubleclickbidmanager_Date" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           includeOnlyTargetedUserLists: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Options" });
-    case 3:
+    case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           type: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilterPair" });
+    case 3:
+      return S.Array(__S(26, __c3, 2));
     case 4:
-      return S.Array(__S(27, __c3, 3));
+      return S.suspend(() =>
+        S.Struct({
+          options: S.optional(__S(24, __c3, 0)),
+          groupBys: S.optional(__S(25, __c3, 1)),
+          filters: S.optional(__S(27, __c3, 3)),
+          type: S.optional(S.String),
+          metrics: S.optional(__S(25, __c3, 1)),
+        }),
+      ).annotate({ identifier: "Parameters" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(26, __c3, 2)),
-          type: S.optional(S.String),
-          groupBys: S.optional(__S(24, __c3, 0)),
-          filters: S.optional(__S(28, __c3, 4)),
-          metrics: S.optional(__S(24, __c3, 0)),
+          year: S.optional(S.Number),
+          month: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Parameters" });
+      ).annotate({ identifier: "Doubleclickbidmanager_Date" });
   }
 }
 function __c4(j: number): any {
@@ -578,29 +578,29 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          shareEmailAddress: S.optional(__S(24, __c3, 0)),
-          format: S.optional(S.String),
-          title: S.optional(S.String),
-          sendNotification: S.optional(S.Boolean),
-          dataRange: S.optional(__S(40, __c5, 0)),
+          endDate: S.optional(__S(29, __c3, 5)),
+          frequency: S.optional(S.String),
+          startDate: S.optional(__S(29, __c3, 5)),
+          nextRunTimezoneCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "QueryMetadata" });
+      ).annotate({ identifier: "QuerySchedule" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextRunTimezoneCode: S.optional(S.String),
-          endDate: S.optional(__S(25, __c3, 1)),
-          startDate: S.optional(__S(25, __c3, 1)),
-          frequency: S.optional(S.String),
+          format: S.optional(S.String),
+          dataRange: S.optional(__S(40, __c5, 0)),
+          title: S.optional(S.String),
+          sendNotification: S.optional(S.Boolean),
+          shareEmailAddress: S.optional(__S(25, __c3, 1)),
         }),
-      ).annotate({ identifier: "QuerySchedule" });
+      ).annotate({ identifier: "QueryMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          params: S.optional(__S(28, __c3, 4)),
           queryId: S.optional(S.String),
-          metadata: S.optional(__S(32, __c4, 0)),
-          params: S.optional(__S(29, __c3, 5)),
-          schedule: S.optional(__S(33, __c4, 1)),
+          schedule: S.optional(__S(32, __c4, 0)),
+          metadata: S.optional(__S(33, __c4, 1)),
         }),
       ).annotate({ identifier: "Query" });
   }
@@ -611,8 +611,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           range: S.optional(S.String),
-          customStartDate: S.optional(__S(25, __c3, 1)),
-          customEndDate: S.optional(__S(25, __c3, 1)),
+          customStartDate: S.optional(__S(29, __c3, 5)),
+          customEndDate: S.optional(__S(29, __c3, 5)),
         }),
       ).annotate({ identifier: "DataRange" });
   }
@@ -656,8 +656,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reportId: S.String.pipe(T.Label()),
           queryId: S.String.pipe(T.Label()),
+          reportId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -673,33 +673,33 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          format: S.optional(S.String),
+          state: S.optional(S.String),
+          finishTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReportStatus" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          googleCloudStoragePath: S.optional(S.String),
+          reportDataEndDate: S.optional(__S(29, __c3, 5)),
+          reportDataStartDate: S.optional(__S(29, __c3, 5)),
+          status: S.optional(__S(72, __c9, 0)),
+        }),
+      ).annotate({ identifier: "ReportMetadata" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           reportId: S.optional(S.String),
           queryId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportKey" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String),
-          finishTime: S.optional(S.String),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReportStatus" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          reportDataStartDate: S.optional(__S(25, __c3, 1)),
-          status: S.optional(__S(73, __c9, 1)),
-          googleCloudStoragePath: S.optional(S.String),
-          reportDataEndDate: S.optional(__S(25, __c3, 1)),
-        }),
-      ).annotate({ identifier: "ReportMetadata" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(__S(72, __c9, 0)),
-          metadata: S.optional(__S(74, __c9, 2)),
-          params: S.optional(__S(29, __c3, 5)),
+          metadata: S.optional(__S(73, __c9, 1)),
+          key: S.optional(__S(74, __c9, 2)),
+          params: S.optional(__S(28, __c3, 4)),
         }),
       ).annotate({ identifier: "Report" });
   }
@@ -709,9 +709,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

@@ -145,12 +145,14 @@ export interface ListApiKeysRequest {
   /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
   cursor?: string | undefined;
 }
+/** List of results. */
 export type ListApiKeysResponseResultList = Array<ApiKey>;
 export interface ListApiKeysResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListApiKeysResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;

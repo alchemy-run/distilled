@@ -70,10 +70,21 @@ export interface DeleteRedirectsRequest {
   /** The redirects to delete. The source of the redirect is used to match the redirect to delete. */
   redirects: DeleteRedirectsRequestRedirectsList;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export interface DeleteRedirectsResponseBodyCase0VersionCreator {
+  /** The ID of the creator. */
+  id: string;
+  /** The display name of the creator, when available. Only set when listing versions. */
+  name?: string | undefined;
+  /** The type of the creator. */
+  type: string;
+}
 export interface DeleteRedirectsResponseBodyCase0Version {
   /** The staging link for previewing redirects in this version. */
   alias?: string | undefined;
   createdBy: string;
+  /** Who created the version. Unset on versions created before it was recorded. */
+  creator?: DeleteRedirectsResponseBodyCase0VersionCreator | undefined;
   /** The unique identifier for the version. */
   id: string;
   /** Whether this version is currently live in production. */
@@ -92,11 +103,17 @@ export interface DeleteRedirectsResponseBodyCase0 {
   alias?: string | undefined;
   version: DeleteRedirectsResponseBodyCase0Version;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export type DeleteRedirectsResponseBodyCase1VersionCreator =
+  DeleteRedirectsResponseBodyCase0VersionCreator;
 export type DeleteRedirectsResponseBodyCase1Version = DeleteRedirectsResponseBodyCase0Version;
 export interface DeleteRedirectsResponseBodyCase1 {
   alias: unknown | null;
   version: DeleteRedirectsResponseBodyCase0Version;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export type DeleteRedirectsResponseBodyCase2VersionCreator =
+  DeleteRedirectsResponseBodyCase0VersionCreator;
 export type DeleteRedirectsResponseBodyCase2Version = DeleteRedirectsResponseBodyCase0Version;
 export interface DeleteRedirectsResponseBodyCase2 {
   alias: string | null;
@@ -129,6 +146,8 @@ export interface EditRedirectRequest {
   /** If true, restores the redirect from the latest production version to staging. */
   restore?: boolean | undefined;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export type EditRedirectResponseVersionCreator = DeleteRedirectsResponseBodyCase0VersionCreator;
 export type EditRedirectResponseVersion = DeleteRedirectsResponseBodyCase0Version;
 export interface EditRedirectResponse {
   alias: string | null;
@@ -170,6 +189,9 @@ export interface GetRedirectsResponseBodyCase1RedirectsItem {
 }
 export type GetRedirectsResponseBodyCase1RedirectsList =
   Array<GetRedirectsResponseBodyCase1RedirectsItem>;
+/** Who created the version. Unset on versions created before it was recorded. */
+export type GetRedirectsResponseBodyCase1VersionCreator =
+  DeleteRedirectsResponseBodyCase0VersionCreator;
 export type GetRedirectsResponseBodyCase1Version = DeleteRedirectsResponseBodyCase0Version;
 export interface GetRedirectsResponseBodyCase1 {
   pagination: GetRedirectsResponseBodyCase1Pagination;
@@ -180,6 +202,9 @@ export type GetRedirectsResponseBodyCase2Pagination = GetRedirectsResponseBodyCa
 export type GetRedirectsResponseBodyCase2RedirectsItem = GetRedirectsResponseBodyCase1RedirectsItem;
 export type GetRedirectsResponseBodyCase2RedirectsList =
   Array<GetRedirectsResponseBodyCase1RedirectsItem>;
+/** Who created the version. Unset on versions created before it was recorded. */
+export type GetRedirectsResponseBodyCase2VersionCreator =
+  DeleteRedirectsResponseBodyCase0VersionCreator;
 export type GetRedirectsResponseBodyCase2Version = DeleteRedirectsResponseBodyCase0Version;
 export interface GetRedirectsResponseBodyCase2 {
   pagination: GetRedirectsResponseBodyCase1Pagination;
@@ -198,6 +223,8 @@ export interface GetVersionsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export type GetVersionsResponseVersionsItemCreator = DeleteRedirectsResponseBodyCase0VersionCreator;
 export type GetVersionsResponseVersionsItem = DeleteRedirectsResponseBodyCase0Version;
 export type GetVersionsResponseVersionsList = Array<DeleteRedirectsResponseBodyCase0Version>;
 export interface GetVersionsResponse {
@@ -217,6 +244,8 @@ export interface RestoreRedirectsRequest {
 }
 export type RestoreRedirectsResponseFailedToRestoreList = Array<string>;
 export type RestoreRedirectsResponseRestoredList = Array<string>;
+/** Who created the version. Unset on versions created before it was recorded. */
+export type RestoreRedirectsResponseVersionCreator = DeleteRedirectsResponseBodyCase0VersionCreator;
 export type RestoreRedirectsResponseVersion = DeleteRedirectsResponseBodyCase0Version;
 export interface RestoreRedirectsResponse {
   failedToRestore: RestoreRedirectsResponseFailedToRestoreList;
@@ -244,6 +273,8 @@ export interface StageRedirectsRequest {
   name?: string | undefined;
   redirects?: StageRedirectsRequestRedirectsList | undefined;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export type StageRedirectsResponseVersionCreator = DeleteRedirectsResponseBodyCase0VersionCreator;
 export type StageRedirectsResponseVersion = DeleteRedirectsResponseBodyCase0Version;
 export interface StageRedirectsResponse {
   alias: string | null;
@@ -260,6 +291,8 @@ export interface UpdateVersionRequest {
   action: UpdateVersionRequestAction | (string & {});
   name?: string | undefined;
 }
+/** Who created the version. Unset on versions created before it was recorded. */
+export type UpdateVersionResponseVersionCreator = DeleteRedirectsResponseBodyCase0VersionCreator;
 export type UpdateVersionResponseVersion = DeleteRedirectsResponseBodyCase0Version;
 export interface UpdateVersionResponse {
   version: DeleteRedirectsResponseBodyCase0Version;
@@ -447,8 +480,17 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase0VersionCreator" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           alias: S.optional(S.String),
           createdBy: S.String,
+          creator: S.optional(__S(12, __c3, 0)),
           id: S.String,
           isLive: S.optional(S.Boolean),
           isStaging: S.optional(S.Boolean),
@@ -466,7 +508,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alias: S.NullOr(S.String),
-          version: __S(12, __c3, 0),
+          version: __S(13, __c3, 1),
         }),
       ).annotate({ identifier: "DeleteRedirectsResponseBodyCase2" });
   }
@@ -505,7 +547,7 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/bulk-redirects/versions", code: 200 })),
       ).annotate({ identifier: "GetVersionsRequest" });
     case 1:
-      return S.Array(__S(12, __c3, 0));
+      return S.Array(__S(13, __c3, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -531,7 +573,7 @@ function __c7(j: number): any {
         S.Struct({
           failedToRestore: __S(4, __c1, 0),
           restored: __S(4, __c1, 0),
-          version: __S(12, __c3, 0),
+          version: __S(13, __c3, 1),
         }),
       ).annotate({ identifier: "RestoreRedirectsResponse" });
   }
@@ -581,7 +623,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: __S(12, __c3, 0),
+          version: __S(13, __c3, 1),
         }),
       ).annotate({ identifier: "UpdateVersionResponse" });
   }

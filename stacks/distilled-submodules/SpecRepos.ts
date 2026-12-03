@@ -53,6 +53,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "axiom" },
   { package: "azure" },
   { package: "bitbucket" },
+  // Lexicon files from bluesky-social/atproto and bluesky-social/bsky.
+  { package: "bluesky" },
   { package: "boat-dev" },
   { package: "boxd" },
   { package: "browserbase" },
@@ -99,10 +101,16 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "jira" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
+  { package: "line" },
   { package: "linear" },
+  // Markdown of the learn.microsoft.com/linkedin pages.
+  { package: "linkedin" },
   { package: "mailchimp" },
   { package: "meilisearch" },
   { package: "mercury" },
+  { package: "meta-business" },
+  // Markdown twins of the developers.facebook.com/documentation/threads pages.
+  { package: "meta-threads" },
   { package: "metabase" },
   { package: "microsoft-graph" },
   { package: "mongodb-atlas" },
@@ -110,6 +118,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "modrinth" },
   { package: "mollie" },
   { package: "mux" },
+  { package: "n8n" },
   { package: "namespacelabs" },
   { package: "neon" },
   { package: "netbird" },
@@ -121,6 +130,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "opensearch" },
   { package: "ovh" },
   { package: "paypal" },
+  { package: "pinterest" },
   { package: "plaid" },
   { package: "planetscale" },
   { package: "polar" },
@@ -162,6 +172,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
+  { package: "tiktok-business" },
   { package: "tinybird" },
   { package: "trigger-dev" },
   { package: "turbopuffer" },
@@ -172,10 +183,16 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "unkey" },
   { package: "vanta" },
   { package: "vercel" },
+  // WeChat publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the Official Account API reference pages, in Chinese
+  // and in English.
+  { package: "wechat", mirror: "wechat-official-account" },
   { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },
+  { package: "x" },
   { package: "xata" },
+  { package: "yandex-cloud" },
   { package: "zendesk" },
   { package: "zerossl" },
 ];

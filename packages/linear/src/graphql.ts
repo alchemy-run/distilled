@@ -1473,7 +1473,7 @@ export interface DependencyPackageInput {
   readonly version: string;
 }
 
-/** The metadata and optional Markdown body for a new document. Choose exactly one container: a project, issue, or release. The document's UUID identifies its metadata, while a separate DocumentContent record holds its body. */
+/** The metadata and optional Markdown body for a new document. Choose exactly one container: a project, team, issue, or release. To create a page (sub-document) under another document, set parentDocumentId instead. The document's UUID identifies its metadata, while a separate DocumentContent record holds its body. */
 export interface DocumentCreateInput {
   readonly id?: string | null | undefined;
   readonly title: string;
@@ -1481,12 +1481,17 @@ export interface DocumentCreateInput {
   readonly color?: string | null | undefined;
   readonly content?: string | null | undefined;
   readonly projectId?: string | null | undefined;
+  readonly teamId?: string | null | undefined;
   readonly issueId?: string | null | undefined;
   readonly releaseId?: string | null | undefined;
+  readonly parentDocumentId?: string | null | undefined;
+  readonly subDocumentSortOrder?: number | null | undefined;
   readonly lastAppliedTemplateId?: string | null | undefined;
   readonly ownerId?: string | null | undefined;
   readonly sortOrder?: number | null | undefined;
   readonly personalUserId?: string | null | undefined;
+  readonly createdAt?: string | null | undefined;
+  readonly updatedAt?: string | null | undefined;
 }
 
 /** Document creation date sorting options. */
@@ -1551,8 +1556,11 @@ export interface DocumentUpdateInput {
   readonly color?: string | null | undefined;
   readonly content?: string | null | undefined;
   readonly projectId?: string | null | undefined;
+  readonly teamId?: string | null | undefined;
   readonly issueId?: string | null | undefined;
   readonly releaseId?: string | null | undefined;
+  readonly parentDocumentId?: string | null | undefined;
+  readonly subDocumentSortOrder?: number | null | undefined;
   readonly lastAppliedTemplateId?: string | null | undefined;
   readonly ownerId?: string | null | undefined;
   readonly hiddenAt?: string | null | undefined;
@@ -6337,12 +6345,15 @@ export interface Document {
   readonly issue: Issue | null;
   readonly lastAppliedTemplate: Template | null;
   readonly owner: User | null;
+  readonly parentDocument: Document | null;
   readonly personalUser: User | null;
   readonly project: Project | null;
   readonly release: Release | null;
   readonly slugId: string;
   readonly sortOrder: number;
+  readonly subDocumentSortOrder: number | null;
   readonly subscribers: ReadonlyArray<User>;
+  readonly team: Team | null;
   readonly title: string;
   readonly trashed: boolean | null;
   readonly updatedAt: string;
@@ -6504,12 +6515,15 @@ export interface DocumentSearchResult {
   readonly lastAppliedTemplate: Template | null;
   readonly metadata: unknown;
   readonly owner: User | null;
+  readonly parentDocument: Document | null;
   readonly personalUser: User | null;
   readonly project: Project | null;
   readonly release: Release | null;
   readonly slugId: string;
   readonly sortOrder: number;
+  readonly subDocumentSortOrder: number | null;
   readonly subscribers: ReadonlyArray<User>;
+  readonly team: Team | null;
   readonly title: string;
   readonly trashed: boolean | null;
   readonly updatedAt: string;
@@ -10887,6 +10901,7 @@ export interface ViewPreferencesValues {
   readonly releasePipelineFieldType: boolean | null;
   readonly releasePipelineGrouping: string | null;
   readonly releasePipelinesViewOrdering: string | null;
+  readonly reviewFieldAgentActivity: boolean | null;
   readonly reviewFieldAvatar: boolean | null;
   readonly reviewFieldChecks: boolean | null;
   readonly reviewFieldGithubTeam: boolean | null;
@@ -15031,11 +15046,13 @@ const DocumentFields: TypeMeta["fields"] = {
   issue: objectField("issue", Issue),
   lastAppliedTemplate: objectField("lastAppliedTemplate", Template),
   owner: objectField("owner", User),
+  parentDocument: objectField("parentDocument", Document),
   personalUser: objectField("personalUser", User),
   project: objectField("project", Project),
   release: objectField("release", Release),
   slugId: scalarField("slugId"),
   sortOrder: scalarField("sortOrder"),
+  subDocumentSortOrder: scalarField("subDocumentSortOrder"),
   subscribers: connectionField("subscribers", User, {
     filter: "UserFilter",
     includeDisabled: "Boolean",
@@ -15046,6 +15063,7 @@ const DocumentFields: TypeMeta["fields"] = {
     includeArchived: "Boolean",
     orderBy: "PaginationOrderBy",
   }),
+  team: objectField("team", Team),
   title: scalarField("title"),
   trashed: scalarField("trashed"),
   updatedAt: scalarField("updatedAt"),
@@ -15186,11 +15204,13 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
   lastAppliedTemplate: objectField("lastAppliedTemplate", Template),
   metadata: scalarField("metadata"),
   owner: objectField("owner", User),
+  parentDocument: objectField("parentDocument", Document),
   personalUser: objectField("personalUser", User),
   project: objectField("project", Project),
   release: objectField("release", Release),
   slugId: scalarField("slugId"),
   sortOrder: scalarField("sortOrder"),
+  subDocumentSortOrder: scalarField("subDocumentSortOrder"),
   subscribers: connectionField("subscribers", User, {
     filter: "UserFilter",
     includeDisabled: "Boolean",
@@ -15201,6 +15221,7 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
     includeArchived: "Boolean",
     orderBy: "PaginationOrderBy",
   }),
+  team: objectField("team", Team),
   title: scalarField("title"),
   trashed: scalarField("trashed"),
   updatedAt: scalarField("updatedAt"),
@@ -19712,6 +19733,7 @@ const ViewPreferencesValuesFields: TypeMeta["fields"] = {
   releasePipelineFieldType: scalarField("releasePipelineFieldType"),
   releasePipelineGrouping: scalarField("releasePipelineGrouping"),
   releasePipelinesViewOrdering: scalarField("releasePipelinesViewOrdering"),
+  reviewFieldAgentActivity: scalarField("reviewFieldAgentActivity"),
   reviewFieldAvatar: scalarField("reviewFieldAvatar"),
   reviewFieldChecks: scalarField("reviewFieldChecks"),
   reviewFieldGithubTeam: scalarField("reviewFieldGithubTeam"),

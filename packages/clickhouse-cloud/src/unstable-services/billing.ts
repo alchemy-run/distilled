@@ -102,6 +102,52 @@ export interface InferenceUsageCost {
   /** List of AI inference usage cost records, one per day, provider and model. Empty when the organization has no usage. */
   costs?: InferenceUsageCostCostsList | undefined;
 }
+export interface GetObservabilityUsageCostRequest {
+  /** ID of the requested organization. */
+  organizationId: string;
+  /** Start date for the report, e.g. 2024-12-19. */
+  from_date: string;
+  /** End date (inclusive) for the report, e.g. 2024-12-20. This date cannot be more than 30 days after from_date (for a maximum queried period of 31 days). */
+  to_date: string;
+}
+export interface ObservabilityUsageCostMetric {
+  /** Signal the usage is for: `logs`, `traces`, `metrics` or `sessionReplays`. New values can appear. */
+  metric?: string | undefined;
+  /** Unit the `usage` is measured in: `GB` for logs, traces and session replays; `datapointMillions` for metrics. New values can appear. */
+  unit?: string | undefined;
+  /** Amount of usage, measured in `unit`. For example, 1.5 with unit `GB` means 1.5 GB ingested. */
+  usage?: number | undefined;
+  /** Average price per unit in ClickHouse Credits (CHCs): `totalCHC` divided by `usage`. It is an average because the price can change within a day. Zero when there was no usage. */
+  unitPriceCHC?: number | undefined;
+  /** Cost of this signal in ClickHouse Credits (CHCs). */
+  totalCHC?: number | undefined;
+}
+/** Usage and cost for each signal that has usage. The costs add up to `totalCHC`. */
+export type ObservabilityUsageCostRecordMetricsList = Array<ObservabilityUsageCostMetric>;
+export interface ObservabilityUsageCostRecord {
+  /** Date of the usage. ISO-8601 date, based on the UTC timezone. */
+  date?: string | undefined;
+  /** Unique ID of the ClickStack service. */
+  entityId?: string | undefined;
+  /** Name of the ClickStack service. */
+  entityName?: string | undefined;
+  /** Cloud provider in which the ClickStack service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values. */
+  cloudProvider?: string | undefined;
+  /** Usage and cost for each signal that has usage. The costs add up to `totalCHC`. */
+  metrics?: ObservabilityUsageCostRecordMetricsList | undefined;
+  /** Total cost of usage in ClickHouse Credits (CHCs) for this service. */
+  totalCHC?: number | undefined;
+  /** When true, the record is immutable. Unlocked records are subject to change until locked. */
+  locked?: boolean | undefined;
+}
+/** List of daily, per-service observability (ClickStack) usage cost records. */
+export type ObservabilityUsageCostCostsList = Array<ObservabilityUsageCostRecord>;
+export interface ObservabilityUsageCost {
+  /** Grand total cost of usage in ClickHouse Credits (CHCs). */
+  grandTotalCHC?: number | undefined;
+  /** List of daily, per-service observability (ClickStack) usage cost records. */
+  costs?: ObservabilityUsageCostCostsList | undefined;
+}
 export type GetCreditBalancesError = ClickHouseCloudOpError;
 /** Get organization active credit balances **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the active credit balances for the organization, each with its own balance ID, type and remaining credits, along with the total remaining credits across all of them. A balance is active when it has started, has not expired, and has credits remaining. Balances are ordered by expiration date, soonest first. The list is always present and is empty when the organization has no active balances. */
 export const getCreditBalances: API.OperationMethod<
@@ -136,6 +182,24 @@ export const getInferenceUsageCost: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInferenceUsageCost",
+}));
+
+export type GetObservabilityUsageCostError = ClickHouseCloudOpError;
+/** Get organization observability (ClickStack) usage costs **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service observability (ClickStack) usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone. */
+export const getObservabilityUsageCost: API.OperationMethod<
+  GetObservabilityUsageCostRequest,
+  ObservabilityUsageCost,
+  GetObservabilityUsageCostError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<GetObservabilityUsageCostRequest>,
+  output: __S(21, __c2, 5) as any as S.Schema<ObservabilityUsageCost>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetObservabilityUsageCost",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -224,6 +288,57 @@ function __c1(j: number): any {
           costs: S.optional(__S(12, __c1, 4)),
         }),
       ).annotate({ identifier: "InferenceUsageCost" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          from_date: S.String.pipe(T.Query()),
+          to_date: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/observabilityUsageCost",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetObservabilityUsageCostRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          metric: S.optional(S.String),
+          unit: S.optional(S.String),
+          usage: S.optional(S.Number),
+          unitPriceCHC: S.optional(S.Number),
+          totalCHC: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ObservabilityUsageCostMetric" });
+    case 2:
+      return S.Array(__S(17, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String),
+          entityId: S.optional(S.String),
+          entityName: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
+          metrics: S.optional(__S(18, __c2, 2)),
+          totalCHC: S.optional(S.Number),
+          locked: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ObservabilityUsageCostRecord" });
+    case 4:
+      return S.Array(__S(19, __c2, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          grandTotalCHC: S.optional(S.Number),
+          costs: S.optional(__S(20, __c2, 4)),
+        }),
+      ).annotate({ identifier: "ObservabilityUsageCost" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

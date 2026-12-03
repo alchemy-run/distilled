@@ -7050,6 +7050,7 @@ export interface ProcessImageRequest {
   ImageTask?: ImageTaskInput | undefined;
   ScheduleId?: number | undefined;
   AddOnParameter?: AddOnParameter | undefined;
+  TaskNotifyConfig?: TaskNotifyConfig | undefined;
   StdExtInfo?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -7263,6 +7264,7 @@ export interface StopStreamPackageLinearAssemblyChannelResponse {
   RequestId?: string | undefined;
 }
 export interface SubmitHunyuan3DTaskRequest {
+  ModelVersion?: string | undefined;
   Prompt?: string | undefined;
   ImageUrl?: string | undefined;
   MultiViewImages?: ViewImageList | undefined;
@@ -17888,6 +17890,7 @@ function __c156(j: number): any {
           ImageTask: S.optional(__S(6020, __c188, 4)),
           ScheduleId: S.optional(S.Number),
           AddOnParameter: S.optional(__S(4997, __c156, 5)),
+          TaskNotifyConfig: S.optional(__S(6305, __c197, 1)),
           StdExtInfo: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "mps", version: "2019-06-12", action: "ProcessImage" })),
@@ -18236,6 +18239,7 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ModelVersion: S.optional(S.String),
           Prompt: S.optional(S.String),
           ImageUrl: S.optional(S.String),
           MultiViewImages: S.optional(__S(5121, __c160, 1)),

@@ -63,6 +63,9 @@ runGeneratorCli({
   smithyDir: ".generated-specs",
   manualSpecsDir: "manual-specs",
   patchesDir: false,
+  // Operations AWS marks `smithy.api#unstable` (previews) go to their own
+  // module of the same name, imported from `@distilled.cloud/aws/unstable/*`.
+  unstableOutDir: "src/unstable-services",
 
   // Modules are named after the service's PUBLIC sdkId, not the directory
   // Amazon files it under: `amazon-s3` → `s3.ts`, so callers write

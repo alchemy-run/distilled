@@ -1,0 +1,127 @@
+# @distilled.cloud/meta-business
+
+Effect-native SDK for Meta's [Graph API](https://developers.facebook.com/docs/graph-api)
+on `graph.facebook.com`, generated from the node specs that Meta's own
+Business SDKs are generated from,
+[`facebook/facebook-business-sdk-codegen`](https://github.com/facebook/facebook-business-sdk-codegen)
+(`api_specs/specs`). It has 1,546 operations on 399 Graph API nodes: the
+Marketing API (ad accounts, campaigns, ad sets, ads, creatives, audiences,
+insights, pixels and the Conversions API, lead forms, catalogs), Pages
+(feed, photos, videos, comments, ratings, insights, Messenger's
+`messages`, `conversations` and `messenger_profile`), Instagram business
+accounts (`IGUser`, `IGMedia`, comments, insights) and Business Manager.
+
+The node specs do not describe Threads (`graph.threads.net`) or Instagram
+Login (`graph.instagram.com`), so this SDK does not cover them.
+
+## Installation
+
+```bash
+npm install @distilled.cloud/meta-business effect
+```
+
+## Quick start
+
+```ts
+import { Effect, Layer, Stream } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as MetaBusiness from "@distilled.cloud/meta-business";
+
+// An ad account ID carries the `act_` prefix.
+const ad_account_id = "act_1234567890";
+
+const program = Effect.gen(function* () {
+  // Every page of the account's active campaigns.
+  const campaigns = yield* MetaBusiness.listAdAccountCampaigns
+    .items({
+      ad_account_id,
+      fields: ["id", "name", "status", "daily_budget"],
+      effective_status: ["ACTIVE"],
+      limit: 100,
+    })
+    .pipe(Stream.runCollect);
+
+  // Last 7 days of spend per campaign. Objects and lists in a GET's query
+  // (`time_range`, `breakdowns`) are sent JSON-encoded, as the Graph API reads them.
+  const insights = yield* MetaBusiness.listAdAccountInsights({
+    ad_account_id,
+    level: "campaign",
+    date_preset: "last_7d",
+    breakdowns: ["age"],
+    fields: ["campaign_id", "campaign_name", "spend", "impressions"],
+  });
+
+  // Create a paused campaign, then pause it again by ID.
+  const { id } = yield* MetaBusiness.createAdAccountCampaigns({
+    ad_account_id,
+    name: "Effect launch",
+    objective: "OUTCOME_TRAFFIC",
+    special_ad_categories: [],
+    status: "PAUSED",
+  });
+  yield* MetaBusiness.updateCampaign({ campaign_id: id!, status: "PAUSED" });
+
+  // Typed failures: an unknown campaign is a BadRequest (Graph error code 100).
+  const missing = yield* MetaBusiness.getCampaign({ campaign_id: "0" }).pipe(
+    Effect.map(() => false),
+    Effect.catchTag("BadRequest", () => Effect.succeed(true)),
+  );
+
+  return { campaigns: campaigns.length, rows: insights.data?.length, created: id, missing };
+});
+
+const MetaLive = Layer.mergeAll(FetchHttpClient.layer, MetaBusiness.CredentialsFromEnv);
+
+program.pipe(Effect.provide(MetaLive), Effect.runPromise);
+```
+
+## Auth
+
+`META_BUSINESS_ACCESS_TOKEN` is sent as `Authorization: Bearer`. Use a user,
+Page or system user access token with the permissions the call needs
+(`ads_read`, `ads_management`, `pages_manage_posts`, `instagram_basic`,
+`instagram_content_publish`, …). Optional variables:
+
+- `META_BUSINESS_API_VERSION`: the Graph API version every path starts with.
+  The default is `v27.0`, the version of Meta's Business SDKs generated from
+  the same specs.
+- `META_BUSINESS_API_BASE_URL`: the default is `https://graph.facebook.com`.
+
+`MetaBusiness.fromAccessToken({ accessToken: Redacted.make(token), apiVersion })`
+builds the same layer from values.
+
+## Operations
+
+Each Graph API node gets these operations, named from the node and the edge:
+
+| Call | Operation |
+| --- | --- |
+| `GET /{campaign_id}` | `getCampaign` |
+| `POST /{campaign_id}` | `updateCampaign` (returns `{ success }`) |
+| `DELETE /{campaign_id}` | `deleteCampaign` (returns `{ success }`) |
+| `GET /{ad_account_id}/campaigns` | `listAdAccountCampaigns` (paginated) |
+| `POST /{ad_account_id}/campaigns` | `createAdAccountCampaigns` |
+| `DELETE /{ad_account_id}/adlabels` | `deleteAdAccountAdlabels` |
+
+Every GET takes `fields`. The Graph API returns only the fields you ask for,
+so every field of a returned node is optional. `/me` is the `User` node:
+`listUserAccounts({ user_id: "me" })` lists the Pages you manage.
+
+## Pagination
+
+Graph API lists take `limit` and `after`, and return `paging.cursors.after`
+and, while another page exists, `paging.next`. Every `list*` operation has
+`.pages()` and `.items()`.
+
+## Errors
+
+Failures carry the Graph API `error.code` as `code` and its message as
+`message`, mapped by HTTP status onto `BadRequest`, `Unauthorized`,
+`Forbidden`, `NotFound`, `TooManyRequests` and the 5xx classes.
+
+## Uploads
+
+Params that the specs type as `file` (`source` on `createAdAccountAdvideos`,
+for example) make the call a multipart form; pass a `File` or `Blob`. Meta's
+SDKs send video uploads to `graph-video.facebook.com`; this SDK sends them to
+the configured base URL. For large videos, pass `file_url` instead.

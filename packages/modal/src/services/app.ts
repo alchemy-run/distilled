@@ -382,6 +382,7 @@ export interface FunctionHandleMetadata {
   appId: string;
   /** The base Function ID for a variant, or the Function's own ID otherwise. */
   baseFunctionId: string;
+  regionalBlobsEnabled: boolean;
 }
 export interface MountHandleMetadata {
   contentChecksumSha256Hex: string;
@@ -2011,6 +2012,7 @@ function __c30(j: number): any {
           supportedOutputFormats: __S(967, __c30, 7),
           appId: S.String,
           baseFunctionId: S.String,
+          regionalBlobsEnabled: S.Boolean,
         }),
       ).annotate({ identifier: "FunctionHandleMetadata" });
     case 9:

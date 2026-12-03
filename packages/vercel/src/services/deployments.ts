@@ -273,6 +273,8 @@ export type CancelDeploymentResponseCreatorType =
 export interface CancelDeploymentResponseCreator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: CancelDeploymentResponseCreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -1112,7 +1114,7 @@ export interface CancelDeploymentResponseProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CancelDeploymentResponseReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -1121,7 +1123,7 @@ export type CancelDeploymentResponseReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type CancelDeploymentResponseReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type CancelDeploymentResponseRegionsList = Array<string>;
@@ -1567,7 +1569,9 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   /** Bindings to services in the same deployment. */
   bindings?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonBindingsList | undefined;
   command?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonCommandList | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonInstancesMap | undefined;
   /** A Kubernetes-style HTTP liveness probe. */
@@ -1577,7 +1581,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -1914,7 +1918,9 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   /** Bindings to services in the same deployment. */
   bindings?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonBindingsList | undefined;
   command?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonCommandList | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonInstancesMap | undefined;
   /** A Kubernetes-style HTTP liveness probe. */
@@ -1924,7 +1930,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -2360,6 +2366,17 @@ export interface CancelDeploymentResponseServicesItemCase1HeadersItem {
 }
 export type CancelDeploymentResponseServicesItemCase1HeadersList =
   Array<CancelDeploymentResponseServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type CancelDeploymentResponseServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type CancelDeploymentResponseServicesItemCase1ProxyMatcher =
+  | string
+  | CancelDeploymentResponseServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface CancelDeploymentResponseServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: CancelDeploymentResponseServicesItemCase1ProxyMatcher | undefined;
+}
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemHasItemCase0Type = "host";
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemHasItemCase0ValueCase1Eq =
@@ -3041,9 +3058,13 @@ export interface CancelDeploymentResponseServicesItemCase1 {
   functions?: CancelDeploymentResponseServicesItemCase1FunctionsMap | undefined;
   headers?: CancelDeploymentResponseServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: CancelDeploymentResponseServicesItemCase1Proxy | undefined;
   redirects?: CancelDeploymentResponseServicesItemCase1RedirectsList | undefined;
   rewrites?: CancelDeploymentResponseServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -3189,10 +3210,10 @@ export interface CancelDeploymentResponse {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CancelDeploymentResponseReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: CancelDeploymentResponseReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: CancelDeploymentResponseRegionsList;
@@ -3211,7 +3232,6 @@ export interface CancelDeploymentResponse {
   target?: CancelDeploymentResponseTarget | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CancelDeploymentResponseType;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -3531,7 +3551,7 @@ export type CreateDeploymentResponseBodyCase0AliasList = Array<string>;
 export type CreateDeploymentResponseBodyCase0AliasError = CancelDeploymentResponseAliasError;
 export type CreateDeploymentResponseBodyCase0AliasWarning = CancelDeploymentResponseAliasWarning;
 export type CreateDeploymentResponseBodyCase0Duration = CancelDeploymentResponseDuration;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CreateDeploymentResponseBodyCase0ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -3554,7 +3574,7 @@ export interface CreateDeploymentResponseBodyCase0 {
   errorMessage?: string | null | undefined;
   /** A string holding the unique ID of the deployment */
   id: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CreateDeploymentResponseBodyCase0ReadyState;
   /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
   target?: CreateDeploymentResponseBodyCase0Target | null | undefined;
@@ -3726,6 +3746,8 @@ export type CreateDeploymentResponseBodyCase1CreatorType =
 export interface CreateDeploymentResponseBodyCase1Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: CreateDeploymentResponseBodyCase1CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -4507,7 +4529,7 @@ export interface CreateDeploymentResponseBodyCase1ProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CreateDeploymentResponseBodyCase1ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -4516,7 +4538,7 @@ export type CreateDeploymentResponseBodyCase1ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type CreateDeploymentResponseBodyCase1ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type CreateDeploymentResponseBodyCase1RegionsList = Array<string>;
@@ -5011,7 +5033,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   command?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonInstancesMap
@@ -5027,7 +5051,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   resources?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -5373,7 +5397,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   command?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonInstancesMap
@@ -5389,7 +5415,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   resources?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -5851,6 +5877,17 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersItem {
 }
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher =
+  | string
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher | undefined;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0Type =
   "host";
@@ -6583,9 +6620,13 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1 {
   functions?: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap | undefined;
   headers?: CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: CreateDeploymentResponseBodyCase1ServicesItemCase1Proxy | undefined;
   redirects?: CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsList | undefined;
   rewrites?: CreateDeploymentResponseBodyCase1ServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -6728,10 +6769,10 @@ export interface CreateDeploymentResponseBodyCase1 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CreateDeploymentResponseBodyCase1ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: CreateDeploymentResponseBodyCase1ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: CreateDeploymentResponseBodyCase1RegionsList;
@@ -6750,7 +6791,6 @@ export interface CreateDeploymentResponseBodyCase1 {
   target?: CreateDeploymentResponseBodyCase1Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CreateDeploymentResponseBodyCase1Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -6800,7 +6840,7 @@ export type GetDeploymentResponseBodyCase0AliasList = Array<string>;
 export type GetDeploymentResponseBodyCase0AliasError = CancelDeploymentResponseAliasError;
 export type GetDeploymentResponseBodyCase0AliasWarning = CancelDeploymentResponseAliasWarning;
 export type GetDeploymentResponseBodyCase0Duration = CancelDeploymentResponseDuration;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase0ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -6823,7 +6863,7 @@ export interface GetDeploymentResponseBodyCase0 {
   errorMessage?: string | null | undefined;
   /** A string holding the unique ID of the deployment */
   id: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase0ReadyState;
   /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
   target?: GetDeploymentResponseBodyCase0Target | null | undefined;
@@ -6994,6 +7034,8 @@ export type GetDeploymentResponseBodyCase1CreatorType =
 export interface GetDeploymentResponseBodyCase1Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: GetDeploymentResponseBodyCase1CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -7768,7 +7810,7 @@ export interface GetDeploymentResponseBodyCase1ProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase1ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -7777,7 +7819,7 @@ export type GetDeploymentResponseBodyCase1ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentResponseBodyCase1ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type GetDeploymentResponseBodyCase1RegionsList = Array<string>;
@@ -8254,7 +8296,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   command?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonInstancesMap
@@ -8270,7 +8314,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   resources?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -8608,7 +8652,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   command?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonInstancesMap
@@ -8624,7 +8670,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   resources?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -9080,6 +9126,17 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1HeadersItem {
 }
 export type GetDeploymentResponseBodyCase1ServicesItemCase1HeadersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher =
+  | string
+  | GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher | undefined;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0Type = "host";
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0ValueCase1Eq =
@@ -9801,9 +9858,13 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1 {
   functions?: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap | undefined;
   headers?: GetDeploymentResponseBodyCase1ServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: GetDeploymentResponseBodyCase1ServicesItemCase1Proxy | undefined;
   redirects?: GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsList | undefined;
   rewrites?: GetDeploymentResponseBodyCase1ServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -9945,10 +10006,10 @@ export interface GetDeploymentResponseBodyCase1 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase1ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentResponseBodyCase1ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: GetDeploymentResponseBodyCase1RegionsList;
@@ -9967,7 +10028,6 @@ export interface GetDeploymentResponseBodyCase1 {
   target?: GetDeploymentResponseBodyCase1Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyCase1Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -10003,6 +10063,8 @@ export type GetDeploymentResponseBodyCase2CreatorType =
 export interface GetDeploymentResponseBodyCase2Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: GetDeploymentResponseBodyCase2CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -10374,7 +10436,7 @@ export type GetDeploymentResponseBodyCase2OomReport = "out-of-memory";
 export type GetDeploymentResponseBodyCase2PassiveRegionsList = Array<string>;
 /** The public project information associated with the deployment. */
 export type GetDeploymentResponseBodyCase2Project = CancelDeploymentResponseProject;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase2ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -10383,7 +10445,7 @@ export type GetDeploymentResponseBodyCase2ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentResponseBodyCase2ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type GetDeploymentResponseBodyCase2RegionsList = Array<string>;
@@ -10479,10 +10541,10 @@ export interface GetDeploymentResponseBodyCase2 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase2ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentResponseBodyCase2ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: GetDeploymentResponseBodyCase2RegionsList;
@@ -10495,7 +10557,6 @@ export interface GetDeploymentResponseBodyCase2 {
   target?: GetDeploymentResponseBodyCase2Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyCase2Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -10796,6 +10857,8 @@ export interface GetDeploymentsRequest {
   to?: number | undefined;
   /** Filter out deployments based on users who have created the deployment. */
   users?: string | undefined;
+  /** Filter out deployments based on their creators. */
+  creators?: string | undefined;
   /** Get Deployments created after this JavaScript timestamp. */
   since?: number | undefined;
   /** Get Deployments created before this JavaScript timestamp. */
@@ -10804,9 +10867,9 @@ export interface GetDeploymentsRequest {
   state?: string | undefined;
   /** Filter deployments based on their rollback candidacy */
   rollbackCandidate?: boolean | undefined;
-  /** Filter deployments based on the branch name */
+  /** Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`. */
   branch?: string | undefined;
-  /** Filter deployments based on the SHA */
+  /** Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`. */
   sha?: string | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -10889,6 +10952,8 @@ export interface GetDeploymentsResponseDeploymentsItemCreator {
   githubLogin?: string | undefined;
   /** The GitLab login of the user. */
   gitlabLogin?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded). */
   type?: GetDeploymentsResponseDeploymentsItemCreatorType | undefined;
   /** Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`. */
@@ -10901,6 +10966,236 @@ export interface GetDeploymentsResponseDeploymentsItemCustomEnvironment {
   id: string;
   slug?: string | undefined;
 }
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase0RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase0Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase0 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase0RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase0Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase1Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase1 {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase1Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase2RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase2Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase2 {
+  host: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase2RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase2Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase3Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase3 {
+  host: string;
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase3Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase4RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase4Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase4 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase4RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase4Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase5Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase5 {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase5Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase6ProjectId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase6Type = "gitlab";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase6 {
+  prId?: number | null | undefined;
+  projectId: GetDeploymentsResponseDeploymentsItemGitSourceCase6ProjectId;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase6Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase7Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase7 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoUuid: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase7Type;
+  workspaceUuid?: string | undefined;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase8Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase8 {
+  owner: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  slug: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase8Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadataAuthor =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadataCommitter =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadata =
+  CancelDeploymentResponseGitSourceCase9CommitMetadata;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9Type = "vercel";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase9 {
+  commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
+  org?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  repoId: string;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase9Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase10Type = "cursor-origin";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase10 {
+  /** Owner (namespace) slug. */
+  owner?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Origin repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase10Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase11Type = "custom";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase11 {
+  gitUrl: string;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase11Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase12Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase12 {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase12Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase13Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase13 {
+  host: string;
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase13Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase14Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase14 {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase14Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase15Type = "gitlab";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase15 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase15Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase16Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase16 {
+  owner?: string | undefined;
+  ref: string;
+  repoUuid: string;
+  sha: string;
+  slug?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase16Type;
+  workspaceUuid: string;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadataAuthor =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadataCommitter =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadata =
+  CancelDeploymentResponseGitSourceCase9CommitMetadata;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17Type = "vercel";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase17 {
+  commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
+  org: string;
+  ref: string;
+  repo: string;
+  repoId?: string | undefined;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase17Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18Type = "cursor-origin";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase18 {
+  owner: string;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase18Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSource =
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase0
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase1
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase2
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase3
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase4
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase5
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase6
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase7
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase8
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase9
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase10
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase11
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase12
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase13
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase14
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase15
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase16
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase17
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase18;
 /** Current provisioning state */
 export type GetDeploymentsResponseDeploymentsItemManualProvisioningState =
   | "COMPLETE"
@@ -11069,6 +11364,7 @@ export interface GetDeploymentsResponseDeploymentsItemProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentsResponseDeploymentsItemReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -11078,7 +11374,7 @@ export type GetDeploymentsResponseDeploymentsItemReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentsResponseDeploymentsItemReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The NSNB decision code for the seat block. TODO: We should consolidate block types. */
 export type GetDeploymentsResponseDeploymentsItemSeatBlockBlockCode =
@@ -11126,6 +11422,8 @@ export type GetDeploymentsResponseDeploymentsItemState =
   | "READY";
 /** On which environment has the deployment been deployed to. */
 export type GetDeploymentsResponseDeploymentsItemTarget = "production" | "staging";
+/** The team the deployment belongs to. */
+export type GetDeploymentsResponseDeploymentsItemTeam = CancelDeploymentResponseTeam;
 /** The type of the deployment. */
 export type GetDeploymentsResponseDeploymentsItemType = "LAMBDAS";
 export interface GetDeploymentsResponseDeploymentsItem {
@@ -11163,6 +11461,9 @@ export interface GetDeploymentsResponseDeploymentsItem {
   errorMessage?: string | null | undefined;
   /** The expiration configured by the project retention policy */
   expiration?: number | undefined;
+  gitSource?: GetDeploymentsResponseDeploymentsItemGitSource | undefined;
+  /** The unique identifier of the deployment. Same value as `uid`. */
+  id: string;
   /** Vercel URL to inspect the deployment. */
   inspectorUrl: string | null;
   /** Deployment can be used for instant rollback */
@@ -11174,6 +11475,8 @@ export interface GetDeploymentsResponseDeploymentsItem {
   name: string;
   /** Indicates if the deployment encountered an out-of-memory error. */
   oomReport?: GetDeploymentsResponseDeploymentsItemOomReport | undefined;
+  /** The unique ID of the user or team the deployment belongs to. */
+  ownerId: string;
   /** The ID of Secure Compute network used for this deployment's passive functions */
   passiveConnectConfigurationId?: string | undefined;
   /** Metadata about the source platform that triggered the deployment. */
@@ -11187,8 +11490,9 @@ export interface GetDeploymentsResponseDeploymentsItem {
   proposedExpiration?: number | undefined;
   /** Timestamp of when the deployment got ready. */
   ready?: number | undefined;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentsResponseDeploymentsItemReadyState;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentsResponseDeploymentsItemReadySubstate | undefined;
   /** NSNB Blocked metadata */
   seatBlock?: GetDeploymentsResponseDeploymentsItemSeatBlock | undefined;
@@ -11200,9 +11504,11 @@ export interface GetDeploymentsResponseDeploymentsItem {
   state?: GetDeploymentsResponseDeploymentsItemState | undefined;
   /** On which environment has the deployment been deployed to. */
   target?: GetDeploymentsResponseDeploymentsItemTarget | null | undefined;
+  /** The team the deployment belongs to. */
+  team: CancelDeploymentResponseTeam;
   /** The type of the deployment. */
   type: GetDeploymentsResponseDeploymentsItemType;
-  /** The unique identifier of the deployment. */
+  /** The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID. */
   uid: string;
   /** Timestamp of when the deployment was undeleted. */
   undeleted?: number | undefined;
@@ -11355,7 +11661,7 @@ export const cancelDeployment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CancelDeploymentRequest>,
-  output: __S(264, __c8, 8) as any as S.Schema<CancelDeploymentResponse>,
+  output: __S(263, __c8, 7) as any as S.Schema<CancelDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -11466,7 +11772,7 @@ export type GetDeploymentsError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** List deployments List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. */
+/** List deployments List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`. */
 export const getDeployments: API.OperationMethod<
   GetDeploymentsRequest,
   GetDeploymentsResponse,
@@ -11604,6 +11910,7 @@ function __c3(j: number): any {
           target: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.Number.pipe(T.Query())),
           users: S.optional(S.String.pipe(T.Query())),
+          creators: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
@@ -11637,6 +11944,7 @@ function __c3(j: number): any {
           email: S.optional(S.String),
           githubLogin: S.optional(S.String),
           gitlabLogin: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.String,
           username: S.optional(S.String),
@@ -11710,12 +12018,15 @@ function __c3(j: number): any {
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.NullOr(S.String)),
           expiration: S.optional(S.Number),
+          gitSource: S.optional(S.Unknown),
+          id: S.String,
           inspectorUrl: S.NullOr(S.String),
           isRollbackCandidate: S.optional(S.NullOr(S.Boolean)),
           manualProvisioning: S.optional(__S(294, __c9, 6)),
           meta: S.optional(__S(320, __c10, 0)),
           name: S.String,
           oomReport: S.optional(S.String),
+          ownerId: S.String,
           passiveConnectConfigurationId: S.optional(S.String),
           platform: S.optional(__S(298, __c9, 10)),
           prebuilt: S.optional(S.Boolean),
@@ -11730,6 +12041,7 @@ function __c3(j: number): any {
           source: S.optional(S.String),
           state: S.optional(S.String),
           target: S.optional(S.NullOr(S.String)),
+          team: __S(302, __c9, 14),
           type: S.String,
           uid: S.String,
           undeleted: S.optional(S.Number),
@@ -11923,6 +12235,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           avatar: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.String,
           username: S.optional(S.String),
@@ -12117,15 +12430,6 @@ function __c8(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          avatar: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-          slug: S.String,
-        }),
-      ).annotate({ identifier: "CancelDeploymentResponseTeam" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           alias: S.optional(__S(288, __c9, 0)),
           aliasAssigned: S.Boolean,
           aliasAssignedAt: S.optional(S.NullOr(S.Unknown)),
@@ -12212,8 +12516,7 @@ function __c8(j: number): any {
           source: S.optional(S.String),
           status: S.String,
           target: S.optional(S.NullOr(S.String)),
-          team: S.optional(__S(263, __c8, 7)),
-          ttyBuildLogs: S.optional(S.Boolean),
+          team: S.optional(__S(302, __c9, 14)),
           type: S.String,
           undeletedAt: S.optional(S.Number),
           url: S.String,
@@ -12329,6 +12632,15 @@ function __c9(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettingsWebAnalytics" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseTeam" });
   }
 }
 function __c10(j: number): any {

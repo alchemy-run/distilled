@@ -47,9 +47,11 @@ export type CreateWorkflowImportRequestSnippetsMap = { [key: string]: string | u
 export type CreateWorkflowImportRequestSegmentCohortsMap = { [key: string]: number | undefined };
 /** Customer.io layout id to the layout's `body`, from `GET /v1/environments/{environment_id}/layouts/{layout_id}`. An email whose template names a `layout_id` is wrapped in that layout at `{{ content }}`. */
 export type CreateWorkflowImportRequestLayoutsMap = { [key: string]: string | undefined };
+/** The sender identity's id, which templates name in `from_identity_id`. */
+export type CustomerioSenderIdentityId = string | number;
 export interface CustomerioSenderIdentity {
   /** The sender identity's id, which templates name in `from_identity_id`. */
-  id: string;
+  id: CustomerioSenderIdentityId;
   /** The address the sender sends from. */
   email: string;
   /** The sender's display name. */
@@ -57,9 +59,11 @@ export interface CustomerioSenderIdentity {
 }
 /** Customer.io sender identities, from `GET /v1/environments/{environment_id}/identities?type=email`. Each email gets the PostHog sender with the same address. */
 export type CreateWorkflowImportRequestSenderIdentitiesList = Array<CustomerioSenderIdentity>;
+/** The segment's id. */
+export type CustomerioSegmentId = string | number;
 export interface CustomerioSegment {
   /** The segment's id. */
-  id: string;
+  id: CustomerioSegmentId;
   /** The segment's name. */
   name: string;
   /** The segment's type: `dynamic`, or `static` for a hand-made list. */
@@ -235,7 +239,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.Unknown,
           email: S.String,
           name: S.optional(S.String),
         }),
@@ -245,7 +249,7 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.Unknown,
           name: S.String,
           type: S.String,
           conditions: S.optional(S.Unknown),

@@ -69,6 +69,15 @@ export interface ApplyPathLifecyclePolicyResponse {
   CheckResults?: CheckResultList | null | undefined;
   RequestId?: string | undefined;
 }
+export interface BindAccessCertRequest {
+  CertId: string;
+  FileSystemId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface BindAccessCertResponse {
+  RequestId?: string | undefined;
+}
 export interface BindAutoSnapshotPolicyRequest {
   AutoSnapshotPolicyId: string;
   FileSystemIds: string;
@@ -132,6 +141,7 @@ export interface CreateCfsFileSystemRequest {
   MountIP?: string | undefined;
   FsName?: string | undefined;
   Encrypted?: boolean | undefined;
+  KmsKeyId?: string | undefined;
   ResourceTags?: TagInfoList | undefined;
   ClientToken?: string | undefined;
   CcnId?: string | undefined;
@@ -295,6 +305,15 @@ export interface CreateMigrationTaskResponse {
   TaskId?: string | undefined;
   RequestId?: string | undefined;
 }
+export interface DeleteAccessCertRequest {
+  CertId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteAccessCertResponse {
+  CertId?: string | undefined;
+  RequestId?: string | undefined;
+}
 export interface DeleteAutoDeletePolicyRequest {
   FileSystemId: string;
   PolicyId: string;
@@ -394,6 +413,38 @@ export interface DeleteUserQuotaRequest {
   region?: string | undefined;
 }
 export interface DeleteUserQuotaResponse {
+  RequestId?: string | undefined;
+}
+export interface DescribeAccessCertsRequest {
+  CertDesc?: string | undefined;
+  CertIds?: StringList | undefined;
+  Offset?: number | undefined;
+  Limit?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CFSCertBindFileSystems {
+  FileSystemId?: string | null | undefined;
+  Status?: string | null | undefined;
+  CreateTime?: string | null | undefined;
+  UpdateTime?: string | null | undefined;
+}
+export type CFSCertBindFileSystemsList = Array<CFSCertBindFileSystems>;
+export interface CFSCerts {
+  CertId?: string | null | undefined;
+  CertDesc?: string | null | undefined;
+  Status?: string | null | undefined;
+  OperatorUin?: string | null | undefined;
+  CertHash?: string | null | undefined;
+  CreateTime?: string | null | undefined;
+  UpdateTime?: string | null | undefined;
+  BindFileSystems?: CFSCertBindFileSystemsList | null | undefined;
+  Type?: string | undefined;
+}
+export type CFSCertsList = Array<CFSCerts>;
+export interface DescribeAccessCertsResponse {
+  Certs?: CFSCertsList | undefined;
+  TotalCount?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeAutoDeletePoliciesRequest {
@@ -982,6 +1033,17 @@ export interface DoDirectoryOperationResponse {
   Result?: number | undefined;
   RequestId?: string | undefined;
 }
+export interface DownloadAccessCertRequest {
+  CertId: string;
+  AccessMode?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DownloadAccessCertResponse {
+  CertData?: string | undefined;
+  CertId?: string | undefined;
+  RequestId?: string | undefined;
+}
 export interface ModifyAutoDeletePolicyRequest {
   FileSystemId: string;
   PolicyId: string;
@@ -1129,6 +1191,15 @@ export interface StopMigrationTaskResponse {
   Status?: number | undefined;
   RequestId?: string | undefined;
 }
+export interface UnbindAccessCertRequest {
+  CertId: string;
+  FileSystemId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UnbindAccessCertResponse {
+  RequestId?: string | undefined;
+}
 export interface UnbindAutoSnapshotPolicyRequest {
   FileSystemIds: string;
   AutoSnapshotPolicyId: string;
@@ -1137,6 +1208,15 @@ export interface UnbindAutoSnapshotPolicyRequest {
 }
 export interface UnbindAutoSnapshotPolicyResponse {
   AutoSnapshotPolicyId?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface UpdateAccessCertRequest {
+  CertId: string;
+  CertDesc: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UpdateAccessCertResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateAutoSnapshotPolicyRequest {
@@ -1256,6 +1336,23 @@ export const applyPathLifecyclePolicy: API.OperationMethod<
   span: "ApplyPathLifecyclePolicy",
 }));
 
+export type BindAccessCertError = TencentCloudOpError;
+export const bindAccessCert: API.OperationMethod<
+  BindAccessCertRequest,
+  BindAccessCertResponse,
+  BindAccessCertError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<BindAccessCertRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<BindAccessCertResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BindAccessCert",
+}));
+
 export type BindAutoSnapshotPolicyError = TencentCloudOpError;
 export const bindAutoSnapshotPolicy: API.OperationMethod<
   BindAutoSnapshotPolicyRequest,
@@ -1263,8 +1360,8 @@ export const bindAutoSnapshotPolicy: API.OperationMethod<
   BindAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<BindAutoSnapshotPolicyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<BindAutoSnapshotPolicyResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<BindAutoSnapshotPolicyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<BindAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1280,8 +1377,8 @@ export const createAccessCert: API.OperationMethod<
   CreateAccessCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateAccessCertRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<CreateAccessCertResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<CreateAccessCertRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<CreateAccessCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1297,8 +1394,8 @@ export const createAutoDeletePolicy: API.OperationMethod<
   CreateAutoDeletePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<CreateAutoDeletePolicyRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<CreateAutoDeletePolicyResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<CreateAutoDeletePolicyRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<CreateAutoDeletePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1314,8 +1411,8 @@ export const createAutoSnapshotPolicy: API.OperationMethod<
   CreateAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateAutoSnapshotPolicyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreateAutoSnapshotPolicyResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<CreateAutoSnapshotPolicyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<CreateAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1331,8 +1428,8 @@ export const createCfsFileSystem: API.OperationMethod<
   CreateCfsFileSystemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<CreateCfsFileSystemRequest>,
-  output: __S(897, __c56, 1) as any as S.Schema<CreateCfsFileSystemResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<CreateCfsFileSystemRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<CreateCfsFileSystemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1348,8 +1445,8 @@ export const createCfsPGroup: API.OperationMethod<
   CreateCfsPGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<CreateCfsPGroupRequest>,
-  output: __S(1073, __c67, 1) as any as S.Schema<CreateCfsPGroupResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateCfsPGroupRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<CreateCfsPGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1365,8 +1462,8 @@ export const createCfsRule: API.OperationMethod<
   CreateCfsRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<CreateCfsRuleRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<CreateCfsRuleResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<CreateCfsRuleRequest>,
+  output: __S(1361, __c85, 1) as any as S.Schema<CreateCfsRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1382,8 +1479,8 @@ export const createCfsSnapshot: API.OperationMethod<
   CreateCfsSnapshotError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<CreateCfsSnapshotRequest>,
-  output: __S(1248, __c78, 0) as any as S.Schema<CreateCfsSnapshotResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateCfsSnapshotRequest>,
+  output: __S(1392, __c87, 0) as any as S.Schema<CreateCfsSnapshotResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1399,8 +1496,8 @@ export const createDataFlow: API.OperationMethod<
   CreateDataFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<CreateDataFlowRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<CreateDataFlowResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreateDataFlowRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<CreateDataFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1416,8 +1513,8 @@ export const createDataRetrieval: API.OperationMethod<
   CreateDataRetrievalError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateDataRetrievalRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<CreateDataRetrievalResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<CreateDataRetrievalRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<CreateDataRetrievalResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1433,8 +1530,8 @@ export const createLifecycleDataTask: API.OperationMethod<
   CreateLifecycleDataTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateLifecycleDataTaskRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<CreateLifecycleDataTaskResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<CreateLifecycleDataTaskRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<CreateLifecycleDataTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1450,8 +1547,8 @@ export const createLifecyclePolicy: API.OperationMethod<
   CreateLifecyclePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<CreateLifecyclePolicyRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<CreateLifecyclePolicyResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<CreateLifecyclePolicyRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<CreateLifecyclePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1467,8 +1564,8 @@ export const createLifecyclePolicyDownloadTask: API.OperationMethod<
   CreateLifecyclePolicyDownloadTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateLifecyclePolicyDownloadTaskRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<CreateLifecyclePolicyDownloadTaskResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<CreateLifecyclePolicyDownloadTaskRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<CreateLifecyclePolicyDownloadTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1484,14 +1581,31 @@ export const createMigrationTask: API.OperationMethod<
   CreateMigrationTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CreateMigrationTaskRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<CreateMigrationTaskResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<CreateMigrationTaskRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<CreateMigrationTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateMigrationTask",
+}));
+
+export type DeleteAccessCertError = TencentCloudOpError;
+export const deleteAccessCert: API.OperationMethod<
+  DeleteAccessCertRequest,
+  DeleteAccessCertResponse,
+  DeleteAccessCertError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteAccessCertRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<DeleteAccessCertResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAccessCert",
 }));
 
 export type DeleteAutoDeletePolicyError = TencentCloudOpError;
@@ -1501,8 +1615,8 @@ export const deleteAutoDeletePolicy: API.OperationMethod<
   DeleteAutoDeletePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteAutoDeletePolicyRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteAutoDeletePolicyResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteAutoDeletePolicyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteAutoDeletePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1518,8 +1632,8 @@ export const deleteAutoSnapshotPolicy: API.OperationMethod<
   DeleteAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteAutoSnapshotPolicyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<DeleteAutoSnapshotPolicyResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteAutoSnapshotPolicyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeleteAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1535,8 +1649,8 @@ export const deleteCfsFileSystem: API.OperationMethod<
   DeleteCfsFileSystemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteCfsFileSystemRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteCfsFileSystemResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteCfsFileSystemRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteCfsFileSystemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1552,8 +1666,8 @@ export const deleteCfsPGroup: API.OperationMethod<
   DeleteCfsPGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteCfsPGroupRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<DeleteCfsPGroupResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteCfsPGroupRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<DeleteCfsPGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1569,8 +1683,8 @@ export const deleteCfsRule: API.OperationMethod<
   DeleteCfsRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteCfsRuleRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<DeleteCfsRuleResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteCfsRuleRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<DeleteCfsRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1586,8 +1700,8 @@ export const deleteCfsSnapshot: API.OperationMethod<
   DeleteCfsSnapshotError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DeleteCfsSnapshotRequest>,
-  output: __S(1248, __c78, 0) as any as S.Schema<DeleteCfsSnapshotResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteCfsSnapshotRequest>,
+  output: __S(1392, __c87, 0) as any as S.Schema<DeleteCfsSnapshotResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1603,8 +1717,8 @@ export const deleteDataFlow: API.OperationMethod<
   DeleteDataFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteDataFlowRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteDataFlowResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteDataFlowRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteDataFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1620,8 +1734,8 @@ export const deleteDataRetrieval: API.OperationMethod<
   DeleteDataRetrievalError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DeleteDataRetrievalRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteDataRetrievalResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteDataRetrievalRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteDataRetrievalResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1637,8 +1751,8 @@ export const deleteLifecyclePolicy: API.OperationMethod<
   DeleteLifecyclePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteLifecyclePolicyRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteLifecyclePolicyResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteLifecyclePolicyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteLifecyclePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1654,8 +1768,8 @@ export const deleteMigrationTask: API.OperationMethod<
   DeleteMigrationTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteMigrationTaskRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteMigrationTaskResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteMigrationTaskRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteMigrationTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1671,14 +1785,31 @@ export const deleteUserQuota: API.OperationMethod<
   DeleteUserQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteUserQuotaRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<DeleteUserQuotaResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteUserQuotaRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteUserQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteUserQuota",
+}));
+
+export type DescribeAccessCertsError = TencentCloudOpError;
+export const describeAccessCerts: API.OperationMethod<
+  DescribeAccessCertsRequest,
+  DescribeAccessCertsResponse,
+  DescribeAccessCertsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c28, 0) as any as S.Schema<DescribeAccessCertsRequest>,
+  output: __S(453, __c28, 5) as any as S.Schema<DescribeAccessCertsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeAccessCerts",
 }));
 
 export type DescribeAutoDeletePoliciesError = TencentCloudOpError;
@@ -1688,8 +1819,8 @@ export const describeAutoDeletePolicies: API.OperationMethod<
   DescribeAutoDeletePoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DescribeAutoDeletePoliciesRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<DescribeAutoDeletePoliciesResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DescribeAutoDeletePoliciesRequest>,
+  output: __S(467, __c29, 3) as any as S.Schema<DescribeAutoDeletePoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1705,8 +1836,8 @@ export const describeAutoSnapshotPolicies: API.OperationMethod<
   DescribeAutoSnapshotPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DescribeAutoSnapshotPoliciesRequest>,
-  output: __S(421, __c26, 5) as any as S.Schema<DescribeAutoSnapshotPoliciesResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DescribeAutoSnapshotPoliciesRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<DescribeAutoSnapshotPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1722,8 +1853,8 @@ export const describeAvailableZoneInfo: API.OperationMethod<
   DescribeAvailableZoneInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DescribeAvailableZoneInfoRequest>,
-  output: __S(457, __c28, 9) as any as S.Schema<DescribeAvailableZoneInfoResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DescribeAvailableZoneInfoRequest>,
+  output: __S(553, __c34, 9) as any as S.Schema<DescribeAvailableZoneInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1739,8 +1870,8 @@ export const describeBucketList: API.OperationMethod<
   DescribeBucketListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DescribeBucketListRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<DescribeBucketListResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DescribeBucketListRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<DescribeBucketListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1756,8 +1887,8 @@ export const describeCfsFileSystemClients: API.OperationMethod<
   DescribeCfsFileSystemClientsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DescribeCfsFileSystemClientsRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<DescribeCfsFileSystemClientsResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DescribeCfsFileSystemClientsRequest>,
+  output: __S(579, __c36, 3) as any as S.Schema<DescribeCfsFileSystemClientsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1773,8 +1904,8 @@ export const describeCfsFileSystems: API.OperationMethod<
   DescribeCfsFileSystemsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DescribeCfsFileSystemsRequest>,
-  output: __S(536, __c33, 8) as any as S.Schema<DescribeCfsFileSystemsResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DescribeCfsFileSystemsRequest>,
+  output: __S(600, __c37, 8) as any as S.Schema<DescribeCfsFileSystemsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1790,8 +1921,8 @@ export const describeCfsPGroups: API.OperationMethod<
   DescribeCfsPGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DescribeCfsPGroupsRequest>,
-  output: __S(547, __c34, 3) as any as S.Schema<DescribeCfsPGroupsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<DescribeCfsPGroupsRequest>,
+  output: __S(611, __c38, 3) as any as S.Schema<DescribeCfsPGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1807,8 +1938,8 @@ export const describeCfsRules: API.OperationMethod<
   DescribeCfsRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DescribeCfsRulesRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<DescribeCfsRulesResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DescribeCfsRulesRequest>,
+  output: __S(642, __c40, 2) as any as S.Schema<DescribeCfsRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1824,8 +1955,8 @@ export const describeCfsServiceStatus: API.OperationMethod<
   DescribeCfsServiceStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<DescribeCfsServiceStatusRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<DescribeCfsServiceStatusResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<DescribeCfsServiceStatusRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DescribeCfsServiceStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1841,8 +1972,8 @@ export const describeCfsSnapshotOverview: API.OperationMethod<
   DescribeCfsSnapshotOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<DescribeCfsSnapshotOverviewRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<DescribeCfsSnapshotOverviewResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<DescribeCfsSnapshotOverviewRequest>,
+  output: __S(691, __c43, 3) as any as S.Schema<DescribeCfsSnapshotOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1858,8 +1989,8 @@ export const describeCfsSnapshots: API.OperationMethod<
   DescribeCfsSnapshotsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<DescribeCfsSnapshotsRequest>,
-  output: __S(643, __c40, 3) as any as S.Schema<DescribeCfsSnapshotsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<DescribeCfsSnapshotsRequest>,
+  output: __S(707, __c44, 3) as any as S.Schema<DescribeCfsSnapshotsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1875,8 +2006,8 @@ export const describeDataFlow: API.OperationMethod<
   DescribeDataFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DescribeDataFlowRequest>,
-  output: __S(659, __c41, 3) as any as S.Schema<DescribeDataFlowResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<DescribeDataFlowRequest>,
+  output: __S(755, __c47, 3) as any as S.Schema<DescribeDataFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1892,8 +2023,8 @@ export const describeDataRetrieval: API.OperationMethod<
   DescribeDataRetrievalError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<DescribeDataRetrievalRequest>,
-  output: __S(675, __c42, 3) as any as S.Schema<DescribeDataRetrievalResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<DescribeDataRetrievalRequest>,
+  output: __S(771, __c48, 3) as any as S.Schema<DescribeDataRetrievalResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1909,8 +2040,8 @@ export const describeDataRetrievalTask: API.OperationMethod<
   DescribeDataRetrievalTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<DescribeDataRetrievalTaskRequest>,
-  output: __S(691, __c43, 3) as any as S.Schema<DescribeDataRetrievalTaskResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<DescribeDataRetrievalTaskRequest>,
+  output: __S(787, __c49, 3) as any as S.Schema<DescribeDataRetrievalTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1926,8 +2057,8 @@ export const describeLifecycleDataTask: API.OperationMethod<
   DescribeLifecycleDataTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<DescribeLifecycleDataTaskRequest>,
-  output: __S(739, __c46, 3) as any as S.Schema<DescribeLifecycleDataTaskResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<DescribeLifecycleDataTaskRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<DescribeLifecycleDataTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1943,8 +2074,8 @@ export const describeLifecyclePolicies: API.OperationMethod<
   DescribeLifecyclePoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DescribeLifecyclePoliciesRequest>,
-  output: __S(755, __c47, 3) as any as S.Schema<DescribeLifecyclePoliciesResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<DescribeLifecyclePoliciesRequest>,
+  output: __S(819, __c51, 3) as any as S.Schema<DescribeLifecyclePoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1960,8 +2091,8 @@ export const describeMigrationTasks: API.OperationMethod<
   DescribeMigrationTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<DescribeMigrationTasksRequest>,
-  output: __S(771, __c48, 3) as any as S.Schema<DescribeMigrationTasksResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<DescribeMigrationTasksRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<DescribeMigrationTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1977,8 +2108,8 @@ export const describeMountTargets: API.OperationMethod<
   DescribeMountTargetsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<DescribeMountTargetsRequest>,
-  output: __S(787, __c49, 3) as any as S.Schema<DescribeMountTargetsResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<DescribeMountTargetsRequest>,
+  output: __S(851, __c53, 3) as any as S.Schema<DescribeMountTargetsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1994,8 +2125,8 @@ export const describeSnapshotOperationLogs: API.OperationMethod<
   DescribeSnapshotOperationLogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<DescribeSnapshotOperationLogsRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<DescribeSnapshotOperationLogsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<DescribeSnapshotOperationLogsRequest>,
+  output: __S(867, __c54, 3) as any as S.Schema<DescribeSnapshotOperationLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2011,8 +2142,8 @@ export const describeUserQuota: API.OperationMethod<
   DescribeUserQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DescribeUserQuotaRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<DescribeUserQuotaResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<DescribeUserQuotaRequest>,
+  output: __S(883, __c55, 3) as any as S.Schema<DescribeUserQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2028,14 +2159,31 @@ export const doDirectoryOperation: API.OperationMethod<
   DoDirectoryOperationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<DoDirectoryOperationRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<DoDirectoryOperationResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<DoDirectoryOperationRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<DoDirectoryOperationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DoDirectoryOperation",
+}));
+
+export type DownloadAccessCertError = TencentCloudOpError;
+export const downloadAccessCert: API.OperationMethod<
+  DownloadAccessCertRequest,
+  DownloadAccessCertResponse,
+  DownloadAccessCertError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(944, __c59, 0) as any as S.Schema<DownloadAccessCertRequest>,
+  output: __S(945, __c59, 1) as any as S.Schema<DownloadAccessCertResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DownloadAccessCert",
 }));
 
 export type ModifyAutoDeletePolicyError = TencentCloudOpError;
@@ -2045,8 +2193,8 @@ export const modifyAutoDeletePolicy: API.OperationMethod<
   ModifyAutoDeletePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ModifyAutoDeletePolicyRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<ModifyAutoDeletePolicyResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ModifyAutoDeletePolicyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<ModifyAutoDeletePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2062,8 +2210,8 @@ export const modifyDataFlow: API.OperationMethod<
   ModifyDataFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ModifyDataFlowRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<ModifyDataFlowResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ModifyDataFlowRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<ModifyDataFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2079,8 +2227,8 @@ export const modifyDataRetrieval: API.OperationMethod<
   ModifyDataRetrievalError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ModifyDataRetrievalRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<ModifyDataRetrievalResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ModifyDataRetrievalRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<ModifyDataRetrievalResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2096,8 +2244,8 @@ export const modifyFileSystemAutoScaleUpRule: API.OperationMethod<
   ModifyFileSystemAutoScaleUpRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ModifyFileSystemAutoScaleUpRuleRequest>,
-  output: __S(913, __c57, 1) as any as S.Schema<ModifyFileSystemAutoScaleUpRuleResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ModifyFileSystemAutoScaleUpRuleRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<ModifyFileSystemAutoScaleUpRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2113,8 +2261,8 @@ export const modifyLifecyclePolicy: API.OperationMethod<
   ModifyLifecyclePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ModifyLifecyclePolicyRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<ModifyLifecyclePolicyResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<ModifyLifecyclePolicyRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<ModifyLifecyclePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2130,8 +2278,8 @@ export const overrideCfsRules: API.OperationMethod<
   OverrideCfsRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(946, __c59, 2) as any as S.Schema<OverrideCfsRulesRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<OverrideCfsRulesResponse>,
+  input: __S(1042, __c65, 2) as any as S.Schema<OverrideCfsRulesRequest>,
+  output: __S(642, __c40, 2) as any as S.Schema<OverrideCfsRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2147,8 +2295,8 @@ export const runDataRetrievalTask: API.OperationMethod<
   RunDataRetrievalTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<RunDataRetrievalTaskRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<RunDataRetrievalTaskResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<RunDataRetrievalTaskRequest>,
+  output: __S(1057, __c66, 1) as any as S.Schema<RunDataRetrievalTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2164,8 +2312,8 @@ export const scaleUpFileSystem: API.OperationMethod<
   ScaleUpFileSystemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ScaleUpFileSystemRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<ScaleUpFileSystemResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ScaleUpFileSystemRequest>,
+  output: __S(1073, __c67, 1) as any as S.Schema<ScaleUpFileSystemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2181,8 +2329,8 @@ export const setUserQuota: API.OperationMethod<
   SetUserQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<SetUserQuotaRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<SetUserQuotaResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<SetUserQuotaRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<SetUserQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2198,8 +2346,8 @@ export const signUpCfsService: API.OperationMethod<
   SignUpCfsServiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<SignUpCfsServiceRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<SignUpCfsServiceResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SignUpCfsServiceRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<SignUpCfsServiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2215,8 +2363,8 @@ export const stopLifecycleDataTask: API.OperationMethod<
   StopLifecycleDataTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<StopLifecycleDataTaskRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<StopLifecycleDataTaskResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<StopLifecycleDataTaskRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<StopLifecycleDataTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2232,14 +2380,31 @@ export const stopMigrationTask: API.OperationMethod<
   StopMigrationTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<StopMigrationTaskRequest>,
-  output: __S(1041, __c65, 1) as any as S.Schema<StopMigrationTaskResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<StopMigrationTaskRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<StopMigrationTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopMigrationTask",
+}));
+
+export type UnbindAccessCertError = TencentCloudOpError;
+export const unbindAccessCert: API.OperationMethod<
+  UnbindAccessCertRequest,
+  UnbindAccessCertResponse,
+  UnbindAccessCertError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1168, __c73, 0) as any as S.Schema<UnbindAccessCertRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UnbindAccessCertResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnbindAccessCert",
 }));
 
 export type UnbindAutoSnapshotPolicyError = TencentCloudOpError;
@@ -2249,14 +2414,31 @@ export const unbindAutoSnapshotPolicy: API.OperationMethod<
   UnbindAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<UnbindAutoSnapshotPolicyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UnbindAutoSnapshotPolicyResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<UnbindAutoSnapshotPolicyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<UnbindAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnbindAutoSnapshotPolicy",
+}));
+
+export type UpdateAccessCertError = TencentCloudOpError;
+export const updateAccessCert: API.OperationMethod<
+  UpdateAccessCertRequest,
+  UpdateAccessCertResponse,
+  UpdateAccessCertError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1200, __c75, 0) as any as S.Schema<UpdateAccessCertRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UpdateAccessCertResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAccessCert",
 }));
 
 export type UpdateAutoSnapshotPolicyError = TencentCloudOpError;
@@ -2266,8 +2448,8 @@ export const updateAutoSnapshotPolicy: API.OperationMethod<
   UpdateAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<UpdateAutoSnapshotPolicyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateAutoSnapshotPolicyResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<UpdateAutoSnapshotPolicyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<UpdateAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2283,8 +2465,8 @@ export const updateCfsFileSystemName: API.OperationMethod<
   UpdateCfsFileSystemNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<UpdateCfsFileSystemNameRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<UpdateCfsFileSystemNameResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<UpdateCfsFileSystemNameRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<UpdateCfsFileSystemNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2300,8 +2482,8 @@ export const updateCfsFileSystemPGroup: API.OperationMethod<
   UpdateCfsFileSystemPGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<UpdateCfsFileSystemPGroupRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<UpdateCfsFileSystemPGroupResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<UpdateCfsFileSystemPGroupRequest>,
+  output: __S(1249, __c78, 1) as any as S.Schema<UpdateCfsFileSystemPGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2317,8 +2499,8 @@ export const updateCfsFileSystemSizeLimit: API.OperationMethod<
   UpdateCfsFileSystemSizeLimitError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<UpdateCfsFileSystemSizeLimitRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<UpdateCfsFileSystemSizeLimitResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<UpdateCfsFileSystemSizeLimitRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UpdateCfsFileSystemSizeLimitResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2334,8 +2516,8 @@ export const updateCfsPGroup: API.OperationMethod<
   UpdateCfsPGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<UpdateCfsPGroupRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<UpdateCfsPGroupResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<UpdateCfsPGroupRequest>,
+  output: __S(1297, __c81, 1) as any as S.Schema<UpdateCfsPGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2351,8 +2533,8 @@ export const updateCfsRule: API.OperationMethod<
   UpdateCfsRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<UpdateCfsRuleRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<UpdateCfsRuleResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<UpdateCfsRuleRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<UpdateCfsRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2368,8 +2550,8 @@ export const updateCfsSnapshotAttribute: API.OperationMethod<
   UpdateCfsSnapshotAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<UpdateCfsSnapshotAttributeRequest>,
-  output: __S(1248, __c78, 0) as any as S.Schema<UpdateCfsSnapshotAttributeResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<UpdateCfsSnapshotAttributeRequest>,
+  output: __S(1392, __c87, 0) as any as S.Schema<UpdateCfsSnapshotAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2385,8 +2567,8 @@ export const updateFileSystemBandwidthLimit: API.OperationMethod<
   UpdateFileSystemBandwidthLimitError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<UpdateFileSystemBandwidthLimitRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<UpdateFileSystemBandwidthLimitResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<UpdateFileSystemBandwidthLimitRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UpdateFileSystemBandwidthLimitResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2472,13 +2654,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AutoSnapshotPolicyId: S.String,
-          FileSystemIds: S.String,
+          CertId: S.String,
+          FileSystemId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cfs", version: "2019-07-19", action: "BindAutoSnapshotPolicy" }),
-        ),
-      ).annotate({ identifier: "BindAutoSnapshotPolicyRequest" });
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "BindAccessCert" })),
+      ).annotate({ identifier: "BindAccessCertRequest" });
   }
 }
 function __c4(j: number): any {
@@ -2486,13 +2666,46 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AutoSnapshotPolicyId: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BindAutoSnapshotPolicyResponse" });
+      ).annotate({ identifier: "BindAccessCertResponse" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FileSystemId: S.String,
+          SourceStorageType: S.String,
+          SourceStorageAddress: S.String,
+          SourcePath: S.String,
+          TargetPath: S.String,
+          SecretId: S.String,
+          SecretKey: S.String.pipe(T.SensitiveValue({})),
+          DataFlowName: S.optional(S.String),
+          AutoRefresh: S.optional(S.Number),
+          UserKafkaTopic: S.optional(S.String),
+          ServerAddr: S.optional(S.String),
+          UserName: S.optional(S.String),
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateDataFlow" })),
+      ).annotate({ identifier: "CreateDataFlowRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DataFlowId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDataFlowResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2516,7 +2729,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateDataRetrievalResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2535,7 +2748,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateLifecycleDataTaskRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2546,7 +2759,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateLifecycleDataTaskResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2560,7 +2773,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateLifecyclePolicyRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2571,7 +2784,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateLifecyclePolicyResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2596,7 +2809,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateLifecyclePolicyDownloadTaskResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2622,7 +2835,18 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateMigrationTaskRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "DeleteAccessCert" })),
+      ).annotate({ identifier: "DeleteAccessCertRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2636,17 +2860,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteAutoDeletePolicyRequest" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteAutoDeletePolicyResponse" });
-  }
-}
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2659,7 +2873,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteAutoSnapshotPolicyRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2670,7 +2884,32 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteCfsFileSystemRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AutoSnapshotPolicyId: S.String,
+          FileSystemIds: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cfs", version: "2019-07-19", action: "BindAutoSnapshotPolicy" }),
+        ),
+      ).annotate({ identifier: "BindAutoSnapshotPolicyRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AutoSnapshotPolicyId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BindAutoSnapshotPolicyResponse" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2689,7 +2928,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteCfsPGroupResponse" });
   }
 }
-function __c17(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2709,38 +2948,19 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteCfsRuleResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CertDesc: S.String,
-          Type: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateAccessCert" })),
-      ).annotate({ identifier: "CreateAccessCertRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CertId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAccessCertResponse" });
-  }
-}
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SnapshotId: S.optional(S.String),
-          SnapshotIds: S.optional(__S(496, __c31, 0)),
+          SnapshotIds: S.optional(__S(736, __c46, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "DeleteCfsSnapshot" })),
       ).annotate({ identifier: "DeleteCfsSnapshotRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2752,7 +2972,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteDataFlowRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2763,7 +2983,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteDataRetrievalRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2776,7 +2996,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteLifecyclePolicyRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2787,7 +3007,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteMigrationTaskRequest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2801,7 +3021,56 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteUserQuotaRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertDesc: S.optional(S.String),
+          CertIds: S.optional(__S(736, __c46, 0)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "DescribeAccessCerts" })),
+      ).annotate({ identifier: "DescribeAccessCertsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FileSystemId: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.String)),
+          CreateTime: S.optional(S.NullOr(S.String)),
+          UpdateTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CFSCertBindFileSystems" });
+    case 2:
+      return S.Array(__S(449, __c28, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          CertId: S.optional(S.NullOr(S.String)),
+          CertDesc: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.String)),
+          OperatorUin: S.optional(S.NullOr(S.String)),
+          CertHash: S.optional(S.NullOr(S.String)),
+          CreateTime: S.optional(S.NullOr(S.String)),
+          UpdateTime: S.optional(S.NullOr(S.String)),
+          BindFileSystems: S.optional(S.NullOr(__S(450, __c28, 2))),
+          Type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CFSCerts" });
+    case 4:
+      return S.Array(__S(451, __c28, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Certs: S.optional(__S(452, __c28, 4)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAccessCertsResponse" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2820,7 +3089,7 @@ function __c25(j: number): any {
           PolicyId: S.optional(S.String),
           FileSystemId: S.optional(S.String),
           PolicyName: S.optional(S.String),
-          Paths: S.optional(__S(496, __c31, 0)),
+          Paths: S.optional(__S(736, __c46, 0)),
           Status: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
@@ -2829,18 +3098,41 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "AutoDeletePolicy" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
+      return S.Array(__S(465, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Policies: S.optional(__S(402, __c25, 2)),
+          Policies: S.optional(__S(466, __c29, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAutoDeletePoliciesResponse" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertDesc: S.String,
+          Type: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateAccessCert" })),
+      ).annotate({ identifier: "CreateAccessCertRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAccessCertResponse" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2848,7 +3140,7 @@ function __c26(j: number): any {
           AutoSnapshotPolicyId: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           Order: S.optional(S.String),
           OrderField: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2873,7 +3165,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "FileSystemByPolicy" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2889,39 +3181,39 @@ function __c26(j: number): any {
           AppId: S.optional(S.Number),
           AliveDays: S.optional(S.Number),
           RegionName: S.optional(S.String),
-          FileSystems: S.optional(__S(418, __c26, 2)),
+          FileSystems: S.optional(__S(514, __c32, 2)),
           DayOfMonth: S.optional(S.NullOr(S.String)),
           IntervalDays: S.optional(S.NullOr(S.Number)),
           CrossRegionsAliveDays: S.optional(S.Number),
-          Tags: S.optional(__S(721, __c45, 1)),
+          Tags: S.optional(__S(929, __c58, 1)),
         }),
       ).annotate({ identifier: "AutoSnapshotPolicyInfo" });
     case 4:
-      return S.Array(__S(419, __c26, 3));
+      return S.Array(__S(515, __c32, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AutoSnapshotPolicies: S.optional(__S(420, __c26, 4)),
+          AutoSnapshotPolicies: S.optional(__S(516, __c32, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAutoSnapshotPoliciesResponse" });
   }
 }
-function __c27(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Values: __S(496, __c31, 0),
+          Values: __S(736, __c46, 0),
           Name: S.String,
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(528, __c33, 0));
   }
 }
-function __c28(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2939,52 +3231,52 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "AvailableProtoStatus" });
     case 2:
-      return S.Array(__S(449, __c28, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Protocols: S.optional(__S(450, __c28, 2)),
+          Protocols: S.optional(__S(546, __c34, 2)),
           Type: S.optional(S.String),
           Prepayment: S.optional(S.Boolean),
           Version: S.optional(S.String),
         }),
       ).annotate({ identifier: "AvailableType" });
     case 4:
-      return S.Array(__S(451, __c28, 3));
+      return S.Array(__S(547, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           Zone: S.optional(S.String),
           ZoneId: S.optional(S.Number),
           ZoneCnName: S.optional(S.String),
-          Types: S.optional(__S(452, __c28, 4)),
+          Types: S.optional(__S(548, __c34, 4)),
           ZoneName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AvailableZone" });
     case 6:
-      return S.Array(__S(453, __c28, 5));
+      return S.Array(__S(549, __c34, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           Region: S.optional(S.String),
           RegionName: S.optional(S.String),
           RegionStatus: S.optional(S.String),
-          Zones: S.optional(__S(454, __c28, 6)),
+          Zones: S.optional(__S(550, __c34, 6)),
           RegionCnName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AvailableRegion" });
     case 8:
-      return S.Array(__S(455, __c28, 7));
+      return S.Array(__S(551, __c34, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          RegionZones: S.optional(__S(456, __c28, 8)),
+          RegionZones: S.optional(__S(552, __c34, 8)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAvailableZoneInfoResponse" });
   }
 }
-function __c29(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3003,46 +3295,18 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "BucketInfo" });
     case 2:
-      return S.Array(__S(465, __c29, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BucketList: S.optional(__S(466, __c29, 2)),
+          BucketList: S.optional(__S(562, __c35, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBucketListResponse" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FileSystemId: S.String,
-          PolicyName: S.String,
-          Paths: __S(496, __c31, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cfs", version: "2019-07-19", action: "CreateAutoDeletePolicy" }),
-        ),
-      ).annotate({ identifier: "CreateAutoDeletePolicyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          PolicyId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAutoDeletePolicyResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3071,18 +3335,18 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "FileSystemClient" });
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClientList: S.optional(__S(514, __c32, 2)),
+          ClientList: S.optional(__S(578, __c36, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCfsFileSystemClientsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3093,8 +3357,8 @@ function __c33(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           CreationToken: S.optional(S.String),
-          Filters: S.optional(__S(433, __c27, 1)),
-          Tags: S.optional(__S(721, __c45, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
+          Tags: S.optional(__S(929, __c58, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cfs", version: "2019-07-19", action: "DescribeCfsFileSystems" }),
@@ -3130,7 +3394,7 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ExstraPerformanceInfo" });
     case 5:
-      return S.Array(__S(532, __c33, 4));
+      return S.Array(__S(596, __c37, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3146,7 +3410,7 @@ function __c33(j: number): any {
           StorageType: S.optional(S.String),
           StorageResourcePkg: S.optional(S.String),
           BandwidthResourcePkg: S.optional(S.String),
-          PGroup: S.optional(__S(529, __c33, 1)),
+          PGroup: S.optional(__S(593, __c37, 1)),
           FsName: S.optional(S.String),
           Encrypted: S.optional(S.Boolean),
           KmsKeyId: S.optional(S.String),
@@ -3155,12 +3419,12 @@ function __c33(j: number): any {
           AutoSnapshotPolicyId: S.optional(S.String),
           SnapStatus: S.optional(S.String),
           Capacity: S.optional(S.Number),
-          Tags: S.optional(__S(721, __c45, 1)),
+          Tags: S.optional(__S(929, __c58, 1)),
           TieringState: S.optional(S.String),
-          TieringDetail: S.optional(__S(530, __c33, 2)),
-          AutoScaleUpRule: S.optional(__S(531, __c33, 3)),
+          TieringDetail: S.optional(__S(594, __c37, 2)),
+          AutoScaleUpRule: S.optional(__S(595, __c37, 3)),
           Version: S.optional(S.String),
-          ExstraPerformanceInfo: S.optional(S.NullOr(__S(533, __c33, 5))),
+          ExstraPerformanceInfo: S.optional(S.NullOr(__S(597, __c37, 5))),
           MetaType: S.optional(S.String),
           Scenario: S.optional(S.String),
           FullDeleteCapacityUsage: S.optional(S.Number),
@@ -3169,18 +3433,18 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "FileSystemInfo" });
     case 7:
-      return S.Array(__S(534, __c33, 6));
+      return S.Array(__S(598, __c37, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          FileSystems: S.optional(__S(535, __c33, 7)),
+          FileSystems: S.optional(__S(599, __c37, 7)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCfsFileSystemsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3199,17 +3463,17 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "PGroupInfo" });
     case 2:
-      return S.Array(__S(545, __c34, 1));
+      return S.Array(__S(609, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PGroupList: S.optional(__S(546, __c34, 2)),
+          PGroupList: S.optional(__S(610, __c38, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCfsPGroupsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3220,7 +3484,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DescribeCfsRulesRequest" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3233,17 +3497,17 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "PGroupRuleInfo" });
     case 1:
-      return S.Array(__S(576, __c36, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          RuleList: S.optional(__S(577, __c36, 1)),
+          RuleList: S.optional(__S(641, __c40, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCfsRulesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3255,7 +3519,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DescribeCfsServiceStatusRequest" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3266,7 +3530,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DescribeCfsServiceStatusResponse" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3289,17 +3553,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotStatistics" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          StatisticsList: S.optional(__S(626, __c39, 2)),
+          StatisticsList: S.optional(__S(690, __c43, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCfsSnapshotOverviewResponse" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3308,7 +3572,7 @@ function __c40(j: number): any {
           SnapshotId: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           OrderField: S.optional(S.String),
           Order: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3331,26 +3595,54 @@ function __c40(j: number): any {
           AppId: S.optional(S.Number),
           DeleteTime: S.optional(S.String),
           FsName: S.optional(S.String),
-          Tags: S.optional(__S(721, __c45, 1)),
+          Tags: S.optional(__S(929, __c58, 1)),
           SnapshotType: S.optional(S.NullOr(S.String)),
           SnapshotTime: S.optional(S.NullOr(S.String)),
           FinishTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotInfo" });
     case 2:
-      return S.Array(__S(641, __c40, 1));
+      return S.Array(__S(705, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Snapshots: S.optional(__S(642, __c40, 2)),
+          Snapshots: S.optional(__S(706, __c44, 2)),
           TotalSize: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCfsSnapshotsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FileSystemId: S.String,
+          PolicyName: S.String,
+          Paths: __S(736, __c46, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cfs", version: "2019-07-19", action: "CreateAutoDeletePolicy" }),
+        ),
+      ).annotate({ identifier: "CreateAutoDeletePolicyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          PolicyId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAutoDeletePolicyResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3384,25 +3676,25 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "DataFlowInfo" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(753, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DataFlows: S.optional(__S(658, __c41, 2)),
+          DataFlows: S.optional(__S(754, __c47, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDataFlowResponse" });
   }
 }
-function __c42(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cfs", version: "2019-07-19", action: "DescribeDataRetrieval" }),
@@ -3424,18 +3716,18 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "DataRetrievalInfo" });
     case 2:
-      return S.Array(__S(673, __c42, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DataRetrievals: S.optional(__S(674, __c42, 2)),
+          DataRetrievals: S.optional(__S(770, __c48, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDataRetrievalResponse" });
   }
 }
-function __c43(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3445,7 +3737,7 @@ function __c43(j: number): any {
           DataRetrievalId: S.String,
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cfs", version: "2019-07-19", action: "DescribeDataRetrievalTask" }),
@@ -3469,50 +3761,18 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "DataRetrievalTaskInfo" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(785, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DataRetrievalTasks: S.optional(__S(690, __c43, 2)),
+          DataRetrievalTasks: S.optional(__S(786, __c49, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDataRetrievalTaskResponse" });
   }
 }
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Hour: S.String,
-          PolicyName: S.optional(S.String),
-          DayOfWeek: S.optional(S.String),
-          AliveDays: S.optional(S.Number),
-          DayOfMonth: S.optional(S.String),
-          IntervalDays: S.optional(S.Number),
-          ResourceTags: S.optional(__S(721, __c45, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cfs", version: "2019-07-19", action: "CreateAutoSnapshotPolicy" }),
-        ),
-      ).annotate({ identifier: "CreateAutoSnapshotPolicyRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TagKey: S.String,
-          TagValue: S.String,
-        }),
-      ).annotate({ identifier: "TagInfo" });
-    case 1:
-      return S.Array(__S(720, __c45, 0));
-  }
-}
-function __c46(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3522,7 +3782,7 @@ function __c46(j: number): any {
           TaskId: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           CfsVersion: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3555,18 +3815,18 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "LifecycleDataTaskInfo" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(801, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LifecycleDataTask: S.optional(__S(738, __c46, 2)),
+          LifecycleDataTask: S.optional(__S(802, __c50, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLifecycleDataTaskResponse" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3592,27 +3852,27 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "LifecyclePolicy" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(817, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           TotalCount: S.optional(S.Number),
-          LifecyclePolicies: S.optional(__S(754, __c47, 2)),
+          LifecyclePolicies: S.optional(__S(818, __c51, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLifecyclePoliciesResponse" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cfs", version: "2019-07-19", action: "DescribeMigrationTasks" }),
@@ -3651,18 +3911,18 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "MigrationTaskInfo" });
     case 2:
-      return S.Array(__S(769, __c48, 1));
+      return S.Array(__S(833, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          MigrationTasks: S.optional(__S(770, __c48, 2)),
+          MigrationTasks: S.optional(__S(834, __c52, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMigrationTasksResponse" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3688,23 +3948,23 @@ function __c49(j: number): any {
           SubnetName: S.optional(S.String),
           CcnID: S.optional(S.String),
           CidrBlock: S.optional(S.String),
-          ServerList: S.optional(__S(496, __c31, 0)),
+          ServerList: S.optional(__S(736, __c46, 0)),
           ServerListTruncated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MountInfo" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MountTargets: S.optional(__S(786, __c49, 2)),
+          MountTargets: S.optional(__S(850, __c53, 2)),
           NumberOfMountTargets: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMountTargetsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3732,24 +3992,24 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotOperateLog" });
     case 2:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           SnapshotId: S.optional(S.String),
-          SnapshotOperates: S.optional(__S(802, __c50, 2)),
+          SnapshotOperates: S.optional(__S(866, __c54, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSnapshotOperationLogsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String,
-          Filters: S.optional(__S(433, __c27, 1)),
+          Filters: S.optional(__S(529, __c33, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3770,18 +4030,18 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "UserQuota" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(881, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          UserQuotaInfo: S.optional(__S(818, __c51, 2)),
+          UserQuotaInfo: S.optional(__S(882, __c55, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUserQuotaResponse" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3805,14 +4065,66 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DoDirectoryOperationResponse" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Hour: S.String,
+          PolicyName: S.optional(S.String),
+          DayOfWeek: S.optional(S.String),
+          AliveDays: S.optional(S.Number),
+          DayOfMonth: S.optional(S.String),
+          IntervalDays: S.optional(S.Number),
+          ResourceTags: S.optional(__S(929, __c58, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cfs", version: "2019-07-19", action: "CreateAutoSnapshotPolicy" }),
+        ),
+      ).annotate({ identifier: "CreateAutoSnapshotPolicyRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TagKey: S.String,
+          TagValue: S.String,
+        }),
+      ).annotate({ identifier: "TagInfo" });
+    case 1:
+      return S.Array(__S(928, __c58, 0));
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertId: S.String,
+          AccessMode: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "DownloadAccessCert" })),
+      ).annotate({ identifier: "DownloadAccessCertRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CertData: S.optional(S.String),
+          CertId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DownloadAccessCertResponse" });
+  }
+}
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String,
           PolicyId: S.String,
-          Paths: S.optional(__S(496, __c31, 0)),
+          Paths: S.optional(__S(736, __c46, 0)),
           PolicyName: S.optional(S.String),
           Status: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3822,7 +4134,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ModifyAutoDeletePolicyRequest" });
   }
 }
-function __c54(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3842,7 +4154,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ModifyDataFlowRequest" });
   }
 }
-function __c55(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3859,52 +4171,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ModifyDataRetrievalRequest" });
   }
 }
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Zone: S.String,
-          NetInterface: S.String,
-          PGroupId: S.String,
-          Protocol: S.optional(S.String),
-          StorageType: S.optional(S.String),
-          VpcId: S.optional(S.String),
-          SubnetId: S.optional(S.String),
-          MountIP: S.optional(S.String),
-          FsName: S.optional(S.String),
-          Encrypted: S.optional(S.Boolean),
-          ResourceTags: S.optional(__S(721, __c45, 1)),
-          ClientToken: S.optional(S.String),
-          CcnId: S.optional(S.String),
-          CidrBlock: S.optional(S.String),
-          Capacity: S.optional(S.Number),
-          SnapshotId: S.optional(S.String),
-          AutoSnapshotPolicyId: S.optional(S.String),
-          EnableAutoScaleUp: S.optional(S.Boolean),
-          CfsVersion: S.optional(S.String),
-          MetaType: S.optional(S.String),
-          Scenario: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsFileSystem" })),
-      ).annotate({ identifier: "CreateCfsFileSystemRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CreationTime: S.optional(S.String),
-          CreationToken: S.optional(S.String),
-          FileSystemId: S.optional(S.String),
-          LifeCycleState: S.optional(S.String),
-          SizeByte: S.optional(S.Number),
-          ZoneId: S.optional(S.Number),
-          FsName: S.optional(S.String),
-          Encrypted: S.optional(S.Boolean),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCfsFileSystemResponse" });
-  }
-}
-function __c57(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3934,7 +4201,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ModifyFileSystemAutoScaleUpRuleResponse" });
   }
 }
-function __c58(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3949,7 +4216,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ModifyLifecyclePolicyRequest" });
   }
 }
-function __c59(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3961,18 +4228,18 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "InputPermissionGroupRules" });
     case 1:
-      return S.Array(__S(944, __c59, 0));
+      return S.Array(__S(1040, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           PermissionGroupId: S.String,
-          RuleList: __S(945, __c59, 1),
+          RuleList: __S(1041, __c65, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "OverrideCfsRules" })),
       ).annotate({ identifier: "OverrideCfsRulesRequest" });
   }
 }
-function __c60(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3992,7 +4259,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "RunDataRetrievalTaskResponse" });
   }
 }
-function __c61(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4012,7 +4279,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ScaleUpFileSystemResponse" });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4035,7 +4302,53 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SetUserQuotaResponse" });
   }
 }
-function __c63(j: number): any {
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Zone: S.String,
+          NetInterface: S.String,
+          PGroupId: S.String,
+          Protocol: S.optional(S.String),
+          StorageType: S.optional(S.String),
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+          MountIP: S.optional(S.String),
+          FsName: S.optional(S.String),
+          Encrypted: S.optional(S.Boolean),
+          KmsKeyId: S.optional(S.String),
+          ResourceTags: S.optional(__S(929, __c58, 1)),
+          ClientToken: S.optional(S.String),
+          CcnId: S.optional(S.String),
+          CidrBlock: S.optional(S.String),
+          Capacity: S.optional(S.Number),
+          SnapshotId: S.optional(S.String),
+          AutoSnapshotPolicyId: S.optional(S.String),
+          EnableAutoScaleUp: S.optional(S.Boolean),
+          CfsVersion: S.optional(S.String),
+          MetaType: S.optional(S.String),
+          Scenario: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsFileSystem" })),
+      ).annotate({ identifier: "CreateCfsFileSystemRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CreationTime: S.optional(S.String),
+          CreationToken: S.optional(S.String),
+          FileSystemId: S.optional(S.String),
+          LifeCycleState: S.optional(S.String),
+          SizeByte: S.optional(S.Number),
+          ZoneId: S.optional(S.Number),
+          FsName: S.optional(S.String),
+          Encrypted: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCfsFileSystemResponse" });
+  }
+}
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4045,7 +4358,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "SignUpCfsServiceRequest" });
   }
 }
-function __c64(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4058,7 +4371,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "StopLifecycleDataTaskRequest" });
   }
 }
-function __c65(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4077,7 +4390,19 @@ function __c65(j: number): any {
       ).annotate({ identifier: "StopMigrationTaskResponse" });
   }
 }
-function __c66(j: number): any {
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CertId: S.String,
+          FileSystemId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "UnbindAccessCert" })),
+      ).annotate({ identifier: "UnbindAccessCertRequest" });
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4091,30 +4416,19 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UnbindAutoSnapshotPolicyRequest" });
   }
 }
-function __c67(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: S.String,
-          DescInfo: S.optional(S.String),
+          CertId: S.String,
+          CertDesc: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsPGroup" })),
-      ).annotate({ identifier: "CreateCfsPGroupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          PGroupId: S.optional(S.String),
-          Name: S.optional(S.String),
-          DescInfo: S.optional(S.String),
-          BindCfsNum: S.optional(S.Number),
-          CDate: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCfsPGroupResponse" });
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "UpdateAccessCert" })),
+      ).annotate({ identifier: "UpdateAccessCertRequest" });
   }
 }
-function __c68(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4134,7 +4448,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "UpdateAutoSnapshotPolicyRequest" });
   }
 }
-function __c69(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4157,7 +4471,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateCfsFileSystemNameResponse" });
   }
 }
-function __c70(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4179,7 +4493,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateCfsFileSystemPGroupResponse" });
   }
 }
-function __c71(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4197,7 +4511,30 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateCfsFileSystemSizeLimitRequest" });
   }
 }
-function __c72(j: number): any {
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          DescInfo: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsPGroup" })),
+      ).annotate({ identifier: "CreateCfsPGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          PGroupId: S.optional(S.String),
+          Name: S.optional(S.String),
+          DescInfo: S.optional(S.String),
+          BindCfsNum: S.optional(S.Number),
+          CDate: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCfsPGroupResponse" });
+  }
+}
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4219,7 +4556,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UpdateCfsPGroupResponse" });
   }
 }
-function __c73(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4247,7 +4584,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateCfsRuleResponse" });
   }
 }
-function __c74(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4262,7 +4599,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UpdateCfsSnapshotAttributeRequest" });
   }
 }
-function __c75(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4280,7 +4617,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "UpdateFileSystemBandwidthLimitRequest" });
   }
 }
-function __c76(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4307,20 +4644,20 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateCfsRuleResponse" });
   }
 }
-function __c77(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String,
           SnapshotName: S.optional(S.String),
-          ResourceTags: S.optional(__S(721, __c45, 1)),
+          ResourceTags: S.optional(__S(929, __c58, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsSnapshot" })),
       ).annotate({ identifier: "CreateCfsSnapshotRequest" });
   }
 }
-function __c78(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4329,40 +4666,6 @@ function __c78(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCfsSnapshotResponse" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FileSystemId: S.String,
-          SourceStorageType: S.String,
-          SourceStorageAddress: S.String,
-          SourcePath: S.String,
-          TargetPath: S.String,
-          SecretId: S.String,
-          SecretKey: S.String.pipe(T.SensitiveValue({})),
-          DataFlowName: S.optional(S.String),
-          AutoRefresh: S.optional(S.Number),
-          UserKafkaTopic: S.optional(S.String),
-          ServerAddr: S.optional(S.String),
-          UserName: S.optional(S.String),
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateDataFlow" })),
-      ).annotate({ identifier: "CreateDataFlowRequest" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DataFlowId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDataFlowResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

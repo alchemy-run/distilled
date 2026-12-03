@@ -344,7 +344,7 @@ export interface CreateTransferResponseBodyCase0Origin {
   /** Whether the profile is a business account or a user. */
   object: CreateTransferResponseBodyCase0OriginObject;
 }
-/** Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
+/** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
 export type CreateTransferResponseBodyCase0Status = "processing" | "succeeded" | "failed";
 /** A transfer between Whop accounts or users. */
 export interface CreateTransferResponseBodyCase0 {
@@ -372,7 +372,7 @@ export interface CreateTransferResponseBodyCase0 {
   object: CreateTransferResponseBodyCase0Object;
   /** Business account or user sending the transfer. */
   origin: CreateTransferResponseBodyCase0Origin | null;
-  /** Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
+  /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
   status: CreateTransferResponseBodyCase0Status;
   /** Recorded time of the current transition. Null when the historical transition time is unknown. */
   status_changed_at: string | null;
@@ -542,7 +542,7 @@ export interface GetTransferResponseOrigin {
   /** Whether the profile is a business account or a user. */
   object: GetTransferResponseOriginObject;
 }
-/** Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
+/** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
 export type GetTransferResponseStatus = "processing" | "succeeded" | "failed";
 export interface GetTransferResponse {
   /** Amount credited to the recipient. Null while the transfer has not succeeded. */
@@ -569,7 +569,7 @@ export interface GetTransferResponse {
   object: GetTransferResponseObject;
   /** Business account or user sending the transfer. */
   origin: GetTransferResponseOrigin | null;
-  /** Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
+  /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
   status: GetTransferResponseStatus;
   /** Recorded time of the current transition. Null when the historical transition time is unknown. */
   status_changed_at: string | null;
@@ -632,7 +632,7 @@ export interface ListTransferResponseDataItemOrigin {
   /** Whether the profile is a business account or a user. */
   object: ListTransferResponseDataItemOriginObject;
 }
-/** Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
+/** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
 export type ListTransferResponseDataItemStatus = "processing" | "succeeded" | "failed";
 /** A transfer between Whop accounts or users. */
 export interface ListTransferResponseDataItem {
@@ -660,7 +660,7 @@ export interface ListTransferResponseDataItem {
   object: ListTransferResponseDataItemObject;
   /** Business account or user sending the transfer. */
   origin: ListTransferResponseDataItemOrigin | null;
-  /** Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
+  /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
   status: ListTransferResponseDataItemStatus;
   /** Recorded time of the current transition. Null when the historical transition time is unknown. */
   status_changed_at: string | null;

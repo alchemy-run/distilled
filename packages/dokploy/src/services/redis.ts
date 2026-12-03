@@ -236,6 +236,11 @@ export interface UpdateRedisRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateRedisRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateRedisRequestLogDriverSwarmOptionsMap = { [key: string]: string | undefined };
+export interface UpdateRedisRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateRedisRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateRedisRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -257,6 +262,7 @@ export interface UpdateRedisRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   externalPort?: number | null | undefined;
   createdAt?: string | undefined;
   applicationStatus?: UpdateRedisRequestApplicationStatus | (string & {}) | undefined;
@@ -270,6 +276,7 @@ export interface UpdateRedisRequest {
   networkSwarm?: UpdateRedisRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateRedisRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateRedisRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateRedisRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   networkIds?: UpdateRedisRequestNetworkIdsList | null | undefined;
@@ -576,7 +583,7 @@ export const updateRedis: API.OperationMethod<
   UpdateRedisError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(309, __c9, 21) as any as S.Schema<UpdateRedisRequest>,
+  input: __S(310, __c9, 22) as any as S.Schema<UpdateRedisRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<UpdateRedisResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -821,14 +828,21 @@ function __c9(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "UpdateRedisRequestLogDriverSwarm" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Soft: S.Number,
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateRedisRequestUlimitsSwarmItem" });
-    case 20:
-      return S.Array(__S(307, __c9, 19));
     case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           redisId: S.String,
@@ -844,6 +858,7 @@ function __c9(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           externalPort: S.optional(S.NullOr(S.Number)),
           createdAt: S.optional(S.String),
           applicationStatus: S.optional(S.String),
@@ -857,7 +872,8 @@ function __c9(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(303, __c9, 15))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(306, __c9, 18))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(308, __c9, 20))),
+          logDriverSwarm: S.optional(S.NullOr(__S(307, __c9, 19))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(309, __c9, 21))),
           replicas: S.optional(S.Number),
           networkIds: S.optional(S.NullOr(__S(288, __c9, 0))),
           detachDokployNetwork: S.optional(S.Boolean),

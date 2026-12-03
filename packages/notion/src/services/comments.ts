@@ -56,7 +56,7 @@ export type CreateCommentRequestDisplayName =
   | CreateCommentRequestDisplayNameCase0
   | CreateCommentRequestDisplayNameCase1
   | CreateCommentRequestDisplayNameCase2;
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type CreateCommentRequestMarkdownVersion = "v1" | "v2";
 export interface CreateCommentRequestParentCase0 {
   /** The ID of the parent page (with or without dashes), for example, 195de9221179449fab8075a27c979105 */
@@ -241,7 +241,7 @@ export interface CreateCommentRequest {
   attachments?: CreateCommentRequestAttachmentsList | undefined;
   /** Display name for the comment. */
   display_name?: CreateCommentRequestDisplayName | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreateCommentRequestMarkdownVersion | (string & {}) | undefined;
   /** The parent of the comment. This can be a page or a block. */
   parent?: CreateCommentRequestParent | undefined;
@@ -603,13 +603,13 @@ export interface ListCommentsResponse {
   comment: unknown;
   request_status?: RequestStatusResponse | undefined;
 }
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type UpdateCommentRequestMarkdownVersion = "v1" | "v2";
 /** An array of rich text objects that represent the updated content of the comment. */
 export type UpdateCommentRequestRichTextList = Array<RichTextItemRequest>;
 export interface UpdateCommentRequest {
   comment_id: string;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: UpdateCommentRequestMarkdownVersion | (string & {}) | undefined;
   /** An array of rich text objects that represent the updated content of the comment. */
   rich_text?: UpdateCommentRequestRichTextList | undefined;

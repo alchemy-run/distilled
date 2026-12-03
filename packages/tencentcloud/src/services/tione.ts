@@ -77,6 +77,7 @@ export interface CosPathInfo {
   Bucket: string | null;
   Region: string | null;
   Paths: StringList | null;
+  MountParams?: string | undefined;
 }
 export interface Tag {
   TagKey: string | null;
@@ -4503,6 +4504,7 @@ function __c3(j: number): any {
           Bucket: S.NullOr(S.String),
           Region: S.NullOr(S.String),
           Paths: S.NullOr(__S(160, __c5, 0)),
+          MountParams: S.optional(S.String),
         }),
       ).annotate({ identifier: "CosPathInfo" });
   }
