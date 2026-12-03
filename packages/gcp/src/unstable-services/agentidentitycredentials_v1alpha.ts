@@ -98,8 +98,6 @@ export type GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsReques
 export interface GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsRequest {
   /** Optional. The desired downstream OAuth scopes to request for the exchanged token. */
   scopes?: StringList | undefined;
-  /** Required. The incoming identity or assertion token to be exchanged. */
-  sourceCredential?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The token binding parameters to be applied to downstream tokens and embedded into the ID-JAG assertion. */
   tokenBinding?: GoogleCloudAgentidentitycredentialsV1alpha_TokenBinding | undefined;
   /** Optional. The desired target token type to be returned from the exchange. If unspecified, defaults to the token type configured on the AuthProvider. */
@@ -107,6 +105,8 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsR
     | GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsRequestTargetTokenTypeEnum
     | (string & {})
     | undefined;
+  /** Required. The incoming identity or assertion token to be exchanged. */
+  sourceCredential?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ExchangeProjectsLocationsAuthProvidersCredentialsRequest extends GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsRequest {
   /** Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` */
@@ -114,21 +114,21 @@ export interface ExchangeProjectsLocationsAuthProvidersCredentialsRequest extend
 }
 /** Response message for `ExchangeCredentials` containing the resulting credentials. */
 export interface GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsResponse {
-  /** Optional. The expiration time of the exchanged access token. */
-  expireTime?: string | undefined;
-  /** The scopes actually associated with the retrieved token. */
-  scopes?: StringList | undefined;
   /** Optional. The time when the token was acquired. */
   acquireTime?: string | undefined;
   /** The user-consented workforce access token resulting from the exchange. */
   token?: string | Redacted.Redacted<string> | undefined;
+  /** The scopes actually associated with the retrieved token. */
+  scopes?: StringList | undefined;
+  /** Optional. The expiration time of the exchanged access token. */
+  expireTime?: string | undefined;
 }
 /** Request message for `FinalizeCredentials`. */
 export interface GoogleCloudAgentidentitycredentialsV1alpha_FinalizeCredentialsRequest {
-  /** Required. The encrypted state passed back from the consent flow. */
-  userIdValidationState?: string | undefined;
   /** Required. The same `consent_nonce` value that was provided during retrieval in the [UriConsentRequired](https://cloud.google.com/iam/docs/reference/agentidentitycredentials/rest/v1/projects.locations.authProviders.credentials/retrieve#UriConsentRequired) metadata. */
   consentNonce?: string | undefined;
+  /** Required. The encrypted state passed back from the consent flow. */
+  userIdValidationState?: string | undefined;
   /** Required. The identity of the end user. */
   userId?: string | undefined;
 }
@@ -140,14 +140,14 @@ export interface FinalizeProjectsLocationsAuthProvidersCredentialsRequest extend
 export interface GoogleCloudAgentidentitycredentialsV1alpha_FinalizeCredentialsResponse {}
 /** Request message for `RetrieveCredentials`. */
 export interface GoogleCloudAgentidentitycredentialsV1alpha_RetrieveCredentialsRequest {
-  /** Optional. The URI to redirect the user to after consent is completed. This field is required for auth providers using the 3-legged OAuth flow. For other auth provider types, this field is unused but not rejected. */
-  continueUri?: string | undefined;
   /** Required. The identity of the end user. */
   userId?: string | undefined;
-  /** Optional. Input only. Set this field only if the previous token was expired or invalid. This value must be the full, previously returned token string. Setting this field triggers a refresh of the access token with a stored refresh token, if possible, or a new consent flow. */
-  forceRefreshToken?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The OAuth scopes required for this access. */
   scopes?: StringList | undefined;
+  /** Optional. The URI to redirect the user to after consent is completed. This field is required for auth providers using the 3-legged OAuth flow. For other auth provider types, this field is unused but not rejected. */
+  continueUri?: string | undefined;
+  /** Optional. Input only. Set this field only if the previous token was expired or invalid. This value must be the full, previously returned token string. Setting this field triggers a refresh of the access token with a stored refresh token, if possible, or a new consent flow. */
+  forceRefreshToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetProjectsLocationsAuthProvidersCredentialsRequest extends GoogleCloudAgentidentitycredentialsV1alpha_RetrieveCredentialsRequest {
   /** Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` */
@@ -162,6 +162,11 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_UriConsentRequired {
   /** Output only. A one-time, randomly generated value that validates the entire consent flow is handled by a single user, avoiding CSRF attacks. It must be submitted with the `FinalizeCredentials` request to complete the OAuth exchange. This will always be present. Implemented per [RFC 6819 Section 5.3.5](https://www.rfc-editor.org/rfc/rfc6819#section-5.3.5). */
   consentNonce?: string | undefined;
 }
+/** Indicates that the credential retrieval is pending. The caller should retry the `RetrieveCredentials` request after some time. */
+export interface GoogleCloudAgentidentitycredentialsV1alpha_Pending {}
+/** Indicates the user has rejected the permission delegation or canceled the request. */
+export type GoogleCloudAgentidentitycredentialsV1alpha_ConsentRejected =
+  GoogleCloudAgentidentitycredentialsV1alpha_Pending;
 /** Message indicating successful retrieval of credentials. */
 export interface GoogleCloudAgentidentitycredentialsV1alpha_Success {
   /** The HTTP header name where the token should be placed. */
@@ -173,21 +178,16 @@ export interface GoogleCloudAgentidentitycredentialsV1alpha_Success {
   /** The expiration time of the token. This does not guarantee that the token will be valid until this time, since the token could be revoked earlier. There could also be clock skew between the auth provider and the client so it may expire slightly earlier. If not set, the token might be permanent or it may be that the service does not (or cannot) know when it will expire. */
   expireTime?: string | undefined;
 }
-/** Indicates the user has rejected the permission delegation or canceled the request. */
-export interface GoogleCloudAgentidentitycredentialsV1alpha_ConsentRejected {}
-/** Indicates that the credential retrieval is pending. The caller should retry the `RetrieveCredentials` request after some time. */
-export type GoogleCloudAgentidentitycredentialsV1alpha_Pending =
-  GoogleCloudAgentidentitycredentialsV1alpha_ConsentRejected;
 /** Response message for `RetrieveCredentials`. Contains the access tokens and related artifacts. */
 export interface GoogleCloudAgentidentitycredentialsV1alpha_RetrieveCredentialsResponse {
   /** Message indicating URI-based consent is required. */
   uriConsentRequired?: GoogleCloudAgentidentitycredentialsV1alpha_UriConsentRequired | undefined;
+  /** Message indicating credential retrieval is pending. */
+  pending?: GoogleCloudAgentidentitycredentialsV1alpha_Pending | undefined;
+  /** Message indicating consent was rejected. */
+  consentRejected?: GoogleCloudAgentidentitycredentialsV1alpha_Pending | undefined;
   /** Message indicating credentials were successfully retrieved. */
   success?: GoogleCloudAgentidentitycredentialsV1alpha_Success | undefined;
-  /** Message indicating consent was rejected. */
-  consentRejected?: GoogleCloudAgentidentitycredentialsV1alpha_ConsentRejected | undefined;
-  /** Message indicating credential retrieval is pending. */
-  pending?: GoogleCloudAgentidentitycredentialsV1alpha_ConsentRejected | undefined;
 }
 export type ExchangeProjectsLocationsAuthProvidersCredentialsError =
   | NotFound
@@ -291,9 +291,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scopes: S.optional(__S(8, __c1, 0)),
-          sourceCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tokenBinding: S.optional(__S(0, __c0, 0)),
           targetTokenType: S.optional(S.String),
+          sourceCredential: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({
         identifier: "GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsRequest",
@@ -316,10 +316,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
-          scopes: S.optional(__S(8, __c1, 0)),
           acquireTime: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          scopes: S.optional(__S(8, __c1, 0)),
+          expireTime: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudAgentidentitycredentialsV1alpha_ExchangeCredentialsResponse",
@@ -337,8 +337,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userIdValidationState: S.optional(S.String),
           consentNonce: S.optional(S.String),
+          userIdValidationState: S.optional(S.String),
           userId: S.optional(S.String),
         }),
       ).annotate({
@@ -374,10 +374,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continueUri: S.optional(S.String),
           userId: S.optional(S.String),
-          forceRefreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scopes: S.optional(__S(8, __c1, 0)),
+          continueUri: S.optional(S.String),
+          forceRefreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({
         identifier: "GoogleCloudAgentidentitycredentialsV1alpha_RetrieveCredentialsRequest",
@@ -418,9 +418,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uriConsentRequired: S.optional(__S(34, __c4, 2)),
-          success: S.optional(__S(35, __c4, 3)),
-          consentRejected: S.optional(__S(24, __c3, 0)),
           pending: S.optional(__S(24, __c3, 0)),
+          consentRejected: S.optional(__S(24, __c3, 0)),
+          success: S.optional(__S(35, __c4, 3)),
         }),
       ).annotate({
         identifier: "GoogleCloudAgentidentitycredentialsV1alpha_RetrieveCredentialsResponse",

@@ -1326,13 +1326,14 @@ export interface ConfigInfoEncodedExperimental {
   media_blob?: boolean | undefined;
   artifacts?: boolean | undefined;
   console_watches?: boolean | undefined;
-  recommended_api?: boolean | undefined;
+  model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
   codemode_agents?: boolean | undefined;
   machines?: boolean | undefined;
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   opencode_api?: boolean | undefined;
+  mcp_resilience?: boolean | undefined;
   mcp_skills?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
@@ -5130,7 +5131,7 @@ export const sessionBackground: API.OperationMethod<
 }));
 
 export type SessionCommandError = BadRequest | NotFound | OpencodeOpError;
-/** Run command Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes. An archived session is unarchived. */
+/** Run command Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes. */
 export const sessionCommand: API.OperationMethod<
   SessionCommandRequest,
   SessionCommandResponse,
@@ -5220,7 +5221,7 @@ export const sessionInterrupt: API.OperationMethod<
 }));
 
 export type SessionPromptError = BadRequest | NotFound | Conflict | OpencodeOpError;
-/** Send message Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message. An archived session is unarchived. */
+/** Send message Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message. */
 export const sessionPrompt: API.OperationMethod<
   SessionPromptRequest,
   SessionPromptResponse,
@@ -5256,7 +5257,7 @@ export const sessionRevertStage: API.OperationMethod<
 }));
 
 export type SessionShellError = BadRequest | NotFound | OpencodeOpError;
-/** Run shell command Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after. An archived session is unarchived. */
+/** Run shell command Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after. */
 export const sessionShell: API.OperationMethod<
   SessionShellRequest,
   SessionShellResponse,

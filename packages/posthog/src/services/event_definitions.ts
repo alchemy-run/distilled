@@ -78,6 +78,8 @@ export interface CreateEventDefinitionRequest {
   post_to_slack?: boolean | undefined;
   default_columns?: CreateEventDefinitionRequestDefaultColumnsList | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -96,6 +98,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -106,6 +110,22 @@ export interface UserBasic {
 export type EnterpriseEventDefinitionTagsList = Array<unknown>;
 export type EnterpriseEventDefinitionDefaultColumnsList = Array<string>;
 export type EnterpriseEventDefinitionMediaPreviewUrlsList = Array<string>;
+export interface QueryUsageDay {
+  /** Day in the project's timezone. */
+  date: string;
+  /** Query executions on this day. */
+  count: number;
+}
+/** Query executions per day for the last 30 days, oldest first. The last day is today and is still in progress. */
+export type QueryUsageDailyList = Array<QueryUsageDay>;
+export interface QueryUsage {
+  /** Query executions that referenced this definition in the last 30 days, including cached insight views. The window starts at midnight 29 days ago in the project's timezone and includes today. */
+  total: number;
+  /** Query executions in the 30 days before that window, up to the same time of day as now. Null on list responses, and when usage tracking did not cover that whole period. */
+  previous_total: number | null;
+  /** Query executions per day for the last 30 days, oldest first. The last day is today and is still in progress. */
+  daily: QueryUsageDailyList;
+}
 /** Serializer mixin that handles tags for objects. */
 export interface EnterpriseEventDefinition {
   id?: string | undefined;
@@ -135,6 +155,8 @@ export interface EnterpriseEventDefinition {
   post_to_slack?: boolean | undefined;
   default_columns?: EnterpriseEventDefinitionDefaultColumnsList | undefined;
   media_preview_urls?: EnterpriseEventDefinitionMediaPreviewUrlsList | undefined;
+  /** How often queries used this definition in the last 30 days. Only computed when the request passes `include=query_usage`, and null when it doesn't or when the counts could not be loaded in time. */
+  query_usage: QueryUsage | null;
 }
 /** List of event definition UUIDs to update. */
 export type EventDefinitionsBulkUpdateHiddenCreateRequestIdsList = Array<string>;
@@ -227,12 +249,20 @@ export interface EventDefinitionRecord {
   last_calculated_at?: string | undefined;
   created_by?: UserBasic | null | undefined;
   post_to_slack?: boolean | undefined;
+  /** How often queries used this definition in the last 30 days. Only computed when the request passes `include=query_usage`, and null when it doesn't or when the counts could not be loaded in time. */
+  query_usage: QueryUsage | null;
 }
+export type GetEventDefinitionRequestIncludeItem = "query_usage";
+export type GetEventDefinitionRequestIncludeList = Array<
+  GetEventDefinitionRequestIncludeItem | (string & {})
+>;
 export interface GetEventDefinitionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this event definition. */
   id: string;
+  /** Extra data to compute for each definition. `query_usage` adds how often queries used the definition in the last 30 days. Pass values as repeated or comma-separated parameters. */
+  include?: GetEventDefinitionRequestIncludeList | undefined;
 }
 export interface GetEventDefinitionsByNameRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -300,6 +330,10 @@ export interface GetEventDefinitionsTypescriptRequest {
   sdk?: GetEventDefinitionsTypescriptRequestSdk | (string & {}) | undefined;
 }
 export type ListEventDefinitionsRequestEventType = "event" | "event_custom" | "event_posthog";
+export type ListEventDefinitionsRequestIncludeItem = "query_usage";
+export type ListEventDefinitionsRequestIncludeList = Array<
+  ListEventDefinitionsRequestIncludeItem | (string & {})
+>;
 export type ListEventDefinitionsRequestNamesList = Array<string>;
 export type ListEventDefinitionsRequestOrderingItem =
   | "-created_at"
@@ -328,6 +362,8 @@ export interface ListEventDefinitionsRequest {
   excluded_properties?: string | undefined;
   /** When true, find similar event names only if the filtered search has no matches. */
   fuzzy_search?: boolean | undefined;
+  /** Extra data to compute for each definition. `query_usage` adds how often queries used the definition in the last 30 days. Pass values as repeated or comma-separated parameters. */
+  include?: ListEventDefinitionsRequestIncludeList | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** Return exact matches for these event names. Pass names as repeated or comma-separated values. */
@@ -399,8 +435,8 @@ export const createEventDefinition: API.OperationMethod<
   CreateEventDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<CreateEventDefinitionRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateEventDefinitionRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -417,8 +453,8 @@ export const eventDefinitionsBulkUpdateHiddenCreate: API.OperationMethod<
   EventDefinitionsBulkUpdateHiddenCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<EventDefinitionsBulkUpdateHiddenCreateRequest>,
-  output: __S(51, __c12, 3) as any as S.Schema<EventDefinitionBulkUpdateHiddenResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<EventDefinitionsBulkUpdateHiddenCreateRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<EventDefinitionBulkUpdateHiddenResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -435,8 +471,8 @@ export const eventDefinitionsBulkUpdateVerifiedCreate: API.OperationMethod<
   EventDefinitionsBulkUpdateVerifiedCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<EventDefinitionsBulkUpdateVerifiedCreateRequest>,
-  output: __S(59, __c14, 3) as any as S.Schema<EventDefinitionBulkUpdateVerifiedResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<EventDefinitionsBulkUpdateVerifiedCreateRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<EventDefinitionBulkUpdateVerifiedResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -452,8 +488,8 @@ export const eventDefinitionsDestroy: API.OperationMethod<
   EventDefinitionsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<EventDefinitionsDestroyRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<EventDefinitionsDestroyResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<EventDefinitionsDestroyRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<EventDefinitionsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -470,8 +506,8 @@ export const eventDefinitionsStopIngestingCreate: API.OperationMethod<
   EventDefinitionsStopIngestingCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<EventDefinitionsStopIngestingCreateRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<EventDefinitionRecord>,
+  input: __S(128, __c16, 0) as any as S.Schema<EventDefinitionsStopIngestingCreateRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<EventDefinitionRecord>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -487,8 +523,8 @@ export const getEventDefinition: API.OperationMethod<
   GetEventDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetEventDefinitionRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetEventDefinitionRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -505,8 +541,8 @@ export const getEventDefinitionsByName: API.OperationMethod<
   GetEventDefinitionsByNameError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetEventDefinitionsByNameRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<EventDefinitionRecord>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetEventDefinitionsByNameRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<EventDefinitionRecord>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -523,7 +559,7 @@ export const getEventDefinitionsGolang: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetEventDefinitionsGolangRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GeneratedGolangDefinitions>,
+  output: __S(8, __c1, 0) as any as S.Schema<GeneratedGolangDefinitions>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -540,8 +576,8 @@ export const getEventDefinitionsPrimaryProperty: API.OperationMethod<
   GetEventDefinitionsPrimaryPropertyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetEventDefinitionsPrimaryPropertyRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<PrimaryPropertiesResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetEventDefinitionsPrimaryPropertyRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<PrimaryPropertiesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -557,8 +593,8 @@ export const getEventDefinitionsPython: API.OperationMethod<
   GetEventDefinitionsPythonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetEventDefinitionsPythonRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetEventDefinitionsPythonRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -574,8 +610,8 @@ export const getEventDefinitionsTypescript: API.OperationMethod<
   GetEventDefinitionsTypescriptError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetEventDefinitionsTypescriptRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetEventDefinitionsTypescriptRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<GeneratedDefinitions>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -592,8 +628,8 @@ export const listEventDefinitions: API.OperationMethod<
   ListEventDefinitionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21, __c5, 1) as any as S.Schema<ListEventDefinitionsRequest>,
-  output: __S(23, __c5, 3) as any as S.Schema<PaginatedEnterpriseEventDefinitionList>,
+  input: __S(40, __c5, 0) as any as S.Schema<ListEventDefinitionsRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<PaginatedEnterpriseEventDefinitionList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -609,8 +645,8 @@ export const updateEventDefinition: API.OperationMethod<
   UpdateEventDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateEventDefinitionRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateEventDefinitionRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -626,8 +662,8 @@ export const updateEventDefinitionsPartial: API.OperationMethod<
   UpdateEventDefinitionsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<UpdateEventDefinitionsPartialRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateEventDefinitionsPartialRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<EnterpriseEventDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -674,7 +710,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          names: S.optional(__S(36, __c9, 0).pipe(T.Query())),
+          names: S.optional(__S(72, __c9, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -688,7 +724,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primary_properties: __S(9, __c2, 1),
+          primary_properties: __S(17, __c2, 1),
         }),
       ).annotate({ identifier: "PrimaryPropertiesResponse" });
   }
@@ -729,8 +765,6 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
@@ -739,10 +773,11 @@ function __c5(j: number): any {
           exclude_stale: S.optional(S.Boolean.pipe(T.Query())),
           excluded_properties: S.optional(S.String.pipe(T.Query())),
           fuzzy_search: S.optional(S.Boolean.pipe(T.Query())),
+          include: S.optional(__S(152, __c19, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          names: S.optional(__S(36, __c9, 0).pipe(T.Query())),
+          names: S.optional(__S(72, __c9, 0).pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          ordering: S.optional(__S(20, __c5, 0).pipe(T.Query())),
+          ordering: S.optional(__S(152, __c19, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           tags: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query())),
@@ -754,15 +789,15 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListEventDefinitionsRequest" });
+    case 1:
+      return S.Array(__S(88, __c11, 0));
     case 2:
-      return S.Array(__S(44, __c11, 0));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(22, __c5, 2)),
+          results: S.optional(__S(41, __c5, 1)),
           count_is_capped: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PaginatedEnterpriseEventDefinitionList" });
@@ -778,13 +813,13 @@ function __c6(j: number): any {
           name: S.optional(S.String),
           owner: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(40, __c10, 0)),
+          tags: S.optional(__S(80, __c10, 0)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(36, __c9, 0)),
+          default_columns: S.optional(__S(72, __c9, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -805,13 +840,13 @@ function __c7(j: number): any {
           name: S.optional(S.String),
           owner: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(40, __c10, 0)),
+          tags: S.optional(__S(80, __c10, 0)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(36, __c9, 0)),
+          default_columns: S.optional(__S(72, __c9, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -831,13 +866,13 @@ function __c8(j: number): any {
           name: S.optional(S.String),
           owner: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(40, __c10, 0)),
+          tags: S.optional(__S(80, __c10, 0)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(36, __c9, 0)),
+          default_columns: S.optional(__S(72, __c9, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -866,14 +901,32 @@ function __c10(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(41, __c10, 1))),
+          hedgehog_config: S.optional(S.NullOr(__S(81, __c10, 1))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "QueryUsageDay" });
+    case 4:
+      return S.Array(__S(83, __c10, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.Number,
+          previous_total: S.NullOr(S.Number),
+          daily: __S(84, __c10, 4),
+        }),
+      ).annotate({ identifier: "QueryUsage" });
   }
 }
 function __c11(j: number): any {
@@ -883,17 +936,17 @@ function __c11(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          owner: S.optional(S.NullOr(__S(42, __c10, 2))),
+          owner: S.optional(S.NullOr(__S(82, __c10, 2))),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(40, __c10, 0)),
+          tags: S.optional(__S(80, __c10, 0)),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
-          updated_by: S.optional(S.NullOr(__S(42, __c10, 2))),
+          updated_by: S.optional(S.NullOr(__S(82, __c10, 2))),
           last_seen_at: S.optional(S.NullOr(S.String)),
           last_updated_at: S.optional(S.String),
           verified: S.optional(S.Boolean),
           verified_at: S.optional(S.NullOr(S.String)),
-          verified_by: S.optional(S.NullOr(__S(42, __c10, 2))),
+          verified_by: S.optional(S.NullOr(__S(82, __c10, 2))),
           hidden: S.optional(S.NullOr(S.Boolean)),
           scheduled_deletion_at: S.NullOr(S.String),
           enforcement_mode: S.optional(S.String),
@@ -902,10 +955,11 @@ function __c11(j: number): any {
           action_id: S.optional(S.Number),
           is_calculating: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(42, __c10, 2))),
+          created_by: S.optional(S.NullOr(__S(82, __c10, 2))),
           post_to_slack: S.optional(S.Boolean),
-          default_columns: S.optional(__S(36, __c9, 0)),
-          media_preview_urls: S.optional(__S(36, __c9, 0)),
+          default_columns: S.optional(__S(72, __c9, 0)),
+          media_preview_urls: S.optional(__S(72, __c9, 0)),
+          query_usage: S.NullOr(__S(85, __c10, 5)),
         }),
       ).annotate({ identifier: "EnterpriseEventDefinition" });
   }
@@ -916,7 +970,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(36, __c9, 0),
+          ids: __S(72, __c9, 0),
           hidden: S.Boolean,
         }).pipe(
           T.Http({
@@ -934,12 +988,12 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateHiddenItem" });
     case 2:
-      return S.Array(__S(49, __c12, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          updated: __S(50, __c12, 2),
-          skipped: __S(53, __c13, 1),
+          updated: __S(98, __c12, 2),
+          skipped: __S(105, __c13, 1),
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateHiddenResponse" });
   }
@@ -954,7 +1008,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsUUIDError" });
     case 1:
-      return S.Array(__S(52, __c13, 0));
+      return S.Array(__S(104, __c13, 0));
   }
 }
 function __c14(j: number): any {
@@ -963,7 +1017,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(36, __c9, 0),
+          ids: __S(72, __c9, 0),
           verified: S.Boolean,
         }).pipe(
           T.Http({
@@ -981,12 +1035,12 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateVerifiedItem" });
     case 2:
-      return S.Array(__S(57, __c14, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          updated: __S(58, __c14, 2),
-          skipped: __S(53, __c13, 1),
+          updated: __S(114, __c14, 2),
+          skipped: __S(105, __c13, 1),
         }),
       ).annotate({ identifier: "EventDefinitionBulkUpdateVerifiedResponse" });
   }
@@ -1039,15 +1093,16 @@ function __c17(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           last_seen_at: S.optional(S.NullOr(S.String)),
           last_updated_at: S.optional(S.String),
-          tags: S.optional(__S(40, __c10, 0)),
+          tags: S.optional(__S(80, __c10, 0)),
           enforcement_mode: S.optional(S.String),
           primary_property: S.optional(S.NullOr(S.String)),
           is_action: S.optional(S.Boolean),
           action_id: S.optional(S.Number),
           is_calculating: S.optional(S.Boolean),
           last_calculated_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(42, __c10, 2))),
+          created_by: S.optional(S.NullOr(__S(82, __c10, 2))),
           post_to_slack: S.optional(S.Boolean),
+          query_usage: S.NullOr(__S(85, __c10, 5)),
         }),
       ).annotate({ identifier: "EventDefinitionRecord" });
   }
@@ -1059,6 +1114,7 @@ function __c18(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          include: S.optional(__S(152, __c19, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1070,6 +1126,12 @@ function __c18(j: number): any {
   }
 }
 function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

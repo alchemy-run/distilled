@@ -344,7 +344,7 @@ export type GetFinancialReportResponseRowsItemGrouping =
   | "transfers"
   | "wallets_and_balance"
   | "withdrawals";
-/** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. */
+/** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
 export type GetFinancialReportResponseRowsItemLineCategory =
   | "accelerated_settlement_fee"
   | "account_settlement"
@@ -421,6 +421,7 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "connected_account_negative_balance"
   | "cross_border_percentage_fee"
   | "crypto"
+  | "currency_conversion"
   | "currency_conversion_incoming"
   | "currency_conversion_outgoing"
   | "dispute_alert_fee"
@@ -705,7 +706,7 @@ export interface GetFinancialReportResponseRowsItem {
   amount: number;
   /** The family the row's `line_category` rolls up into. Balance summary rows are always `balance`. */
   grouping: GetFinancialReportResponseRowsItemGrouping;
-  /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. */
+  /** The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin. */
   line_category: GetFinancialReportResponseRowsItemLineCategory;
   line_count?: number | null | undefined;
   /** Start of the time bucket this row covers, truncated to `group_by`. */
@@ -1220,6 +1221,7 @@ export type LedgerActivityLineType =
   | "account_settlement"
   | "currency_conversion_outgoing"
   | "currency_conversion_incoming"
+  | "currency_conversion"
   | "balance_reservation"
   | "balance_reservation_hold"
   | "balance_reservation_reversal"

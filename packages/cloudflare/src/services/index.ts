@@ -9,6 +9,7 @@ export * as ai_search from "./ai_search.ts";
 export * as ai_security from "./ai_security.ts";
 export * as ai from "./ai.ts";
 export * as alerting from "./alerting.ts";
+export * as analytics_engine from "./analytics_engine.ts";
 export * as analytics_query from "./analytics_query.ts";
 export * as api_gateway from "./api_gateway.ts";
 export * as argo from "./argo.ts";

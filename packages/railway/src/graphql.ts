@@ -111,7 +111,10 @@ export class RailwayOperationInProgress extends S.TaggedError<RailwayOperationIn
 const RailwayOperationInProgressSpec: ErrorSpec<RailwayOperationInProgress> = errorSpec(
   RailwayOperationInProgress,
   "RailwayOperationInProgress",
-  [{ code: "INTERNAL_SERVER_ERROR", messageIncludes: "operation is already in progress" }],
+  [
+    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "operation is already in progress" },
+    { messageIncludes: "an operation is already in progress" },
+  ],
   { retryable: true },
 );
 
@@ -326,7 +329,6 @@ export type AccessGroupSource = "MANUAL";
 export type ActiveFeatureFlag =
   | "AGENT_BYOK"
   | "AGENT_BYOK_FIREWORKS"
-  | "AGENT_FORK_TASKS"
   | "CHAT_SANDBOX"
   | "CLEARANCE"
   | "CLOUD_AGENTS"
@@ -335,8 +337,6 @@ export type ActiveFeatureFlag =
   | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
-  | "DATABASE_AGENT_TOOLS"
-  | "HA_FOR_MONGO"
   | "MAGIC_CONFIG"
   | "MANAGED_DATABASE_EDIT_WARNING"
   | "MANAGED_DATABASE_SETUP"
@@ -378,6 +378,8 @@ export type ActivePlatformFlag =
   | "DEV_STUDIO_ANON_PROVISIONS"
   | "DOMAIN_RECONCILE_KILLSWITCH"
   | "EMAIL_FORWARDING_KILLSWITCH"
+  | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
+  | "EMAIL_LOGIN_UNANSWERED_PAUSE"
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
@@ -433,10 +435,13 @@ export type ActiveProjectFeatureFlag =
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
   | "TRACING_AUTO_INSTRUMENTATION"
+  | "VERIFIERS"
   | "VM_CRON"
   | "VM_NEW_SERVICES"
+  | "VM_PRE_DEPLOY"
   | "VM_VOLUMES"
   | "VOLUME_AUTO_GROW"
+  | "VULN_PATCH_VOLUME_GROW"
   | "WEBSITES";
 
 export type ActiveServiceFeatureFlag =
@@ -517,6 +522,8 @@ export type CloudAgentTaskInteractionAction =
   | "DENY";
 
 export type CloudAgentTaskMode = "FOLLOW_UP" | "PROMPT" | "STEER";
+
+export type CloudAgentTaskPublishStatus = "FAILED" | "OFFERED" | "PUBLISHED" | "PUBLISHING";
 
 export type CloudAgentTaskStatus =
   | "AWAITING_INPUT"
@@ -765,6 +772,8 @@ export type PlatformFeatureFlag =
   | "DEV_STUDIO_ANON_PROVISIONS"
   | "DOMAIN_RECONCILE_KILLSWITCH"
   | "EMAIL_FORWARDING_KILLSWITCH"
+  | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
+  | "EMAIL_LOGIN_UNANSWERED_PAUSE"
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
@@ -1411,7 +1420,6 @@ export interface FeatureFlagToggleInput {
   readonly flag:
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -1420,8 +1428,6 @@ export interface FeatureFlagToggleInput {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -1607,10 +1613,13 @@ export interface ProjectFeatureFlagToggleInput {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VERIFIERS"
     | "VM_CRON"
     | "VM_NEW_SERVICES"
+    | "VM_PRE_DEPLOY"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
+    | "VULN_PATCH_VOLUME_GROW"
     | "WEBSITES";
   readonly projectId: string;
 }
@@ -2713,6 +2722,17 @@ export interface CloudAgentTaskProgress {
   readonly updatedAt: string;
 }
 
+/** The agent's offer to publish its workspace as a GitHub repository and a Railway service, and how its publish went. */
+export interface CloudAgentTaskPublish {
+  readonly error: string | null;
+  readonly name: string | null;
+  readonly private: boolean;
+  readonly repo: string | null;
+  readonly serviceId: string | null;
+  readonly serviceName: string | null;
+  readonly status: "FAILED" | "OFFERED" | "PUBLISHED" | "PUBLISHING";
+}
+
 export interface CloudAgentTaskRespondResult {
   readonly outcome: string;
   readonly taskId: string;
@@ -2728,6 +2748,7 @@ export interface CloudAgentTaskResult {
   readonly model: string | null;
   readonly pendingInteractions: ReadonlyArray<CloudAgentTaskInteraction>;
   readonly progress: CloudAgentTaskProgress | null;
+  readonly publish: CloudAgentTaskPublish | null;
   readonly reasoningEffort: string | null;
   readonly sessionId: string;
   readonly sessionState: string | null;
@@ -4068,6 +4089,8 @@ export interface PlatformFeatureFlagStatus {
     | "DEV_STUDIO_ANON_PROVISIONS"
     | "DOMAIN_RECONCILE_KILLSWITCH"
     | "EMAIL_FORWARDING_KILLSWITCH"
+    | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
+    | "EMAIL_LOGIN_UNANSWERED_PAUSE"
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
@@ -4285,10 +4308,13 @@ export interface Project {
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
+    | "VERIFIERS"
     | "VM_CRON"
     | "VM_NEW_SERVICES"
+    | "VM_PRE_DEPLOY"
     | "VM_VOLUMES"
     | "VOLUME_AUTO_GROW"
+    | "VULN_PATCH_VOLUME_GROW"
     | "WEBSITES"
   >;
   readonly focusedPrEnvironments: boolean;
@@ -5354,7 +5380,6 @@ export interface TeamMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -5363,8 +5388,6 @@ export interface TeamMember {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -5611,7 +5634,6 @@ export interface User {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -5620,8 +5642,6 @@ export interface User {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -5674,6 +5694,8 @@ export interface User {
     | "DEV_STUDIO_ANON_PROVISIONS"
     | "DOMAIN_RECONCILE_KILLSWITCH"
     | "EMAIL_FORWARDING_KILLSWITCH"
+    | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
+    | "EMAIL_LOGIN_UNANSWERED_PAUSE"
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ_SIMULATE"
@@ -6022,7 +6044,6 @@ export interface WorkspaceMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
     | "CHAT_SANDBOX"
     | "CLEARANCE"
     | "CLOUD_AGENTS"
@@ -6031,8 +6052,6 @@ export interface WorkspaceMember {
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
     | "MAGIC_CONFIG"
     | "MANAGED_DATABASE_EDIT_WARNING"
     | "MANAGED_DATABASE_SETUP"
@@ -6405,6 +6424,12 @@ export const CloudAgentTaskProgress: TypeMeta = {
   name: "CloudAgentTaskProgress",
   get fields() {
     return CloudAgentTaskProgressFields;
+  },
+};
+export const CloudAgentTaskPublish: TypeMeta = {
+  name: "CloudAgentTaskPublish",
+  get fields() {
+    return CloudAgentTaskPublishFields;
   },
 };
 export const CloudAgentTaskRespondResult: TypeMeta = {
@@ -8914,6 +8939,16 @@ const CloudAgentTaskProgressFields: TypeMeta["fields"] = {
   updatedAt: scalarField("updatedAt"),
 };
 
+const CloudAgentTaskPublishFields: TypeMeta["fields"] = {
+  error: scalarField("error"),
+  name: scalarField("name"),
+  private: scalarField("private"),
+  repo: scalarField("repo"),
+  serviceId: scalarField("serviceId"),
+  serviceName: scalarField("serviceName"),
+  status: scalarField("status"),
+};
+
 const CloudAgentTaskRespondResultFields: TypeMeta["fields"] = {
   outcome: scalarField("outcome"),
   taskId: scalarField("taskId"),
@@ -8929,6 +8964,7 @@ const CloudAgentTaskResultFields: TypeMeta["fields"] = {
   model: scalarField("model"),
   pendingInteractions: listField("pendingInteractions", CloudAgentTaskInteraction),
   progress: objectField("progress", CloudAgentTaskProgress),
+  publish: objectField("publish", CloudAgentTaskPublish),
   reasoningEffort: scalarField("reasoningEffort"),
   sessionId: scalarField("sessionId"),
   sessionState: scalarField("sessionState"),
@@ -14404,6 +14440,7 @@ export const Railway = {
   cloudAgentFork: (args: {
     readonly id: string;
     readonly name?: string | null | undefined;
+    readonly prompt?: string | null | undefined;
     readonly sessionId?: string | null | undefined;
     readonly variables?: unknown | null | undefined;
   }): Query<CloudAgent, RailwayGlobalError> =>
@@ -14412,7 +14449,7 @@ export const Railway = {
       "cloudAgentFork",
       CloudAgent,
       args,
-      { id: "ID!", name: "String", sessionId: "String", variables: "JSON" },
+      { id: "ID!", name: "String", prompt: "String", sessionId: "String", variables: "JSON" },
       globalErrors,
     ),
   cloudAgentHarnessToken: (args: {
@@ -14488,6 +14525,17 @@ export const Railway = {
       { input: "CloudAgentTaskDispatchInput!" },
       globalErrors,
     ),
+  cloudAgentTaskPublish: (args: {
+    readonly taskId: string;
+  }): Query<CloudAgentTaskPublish, RailwayGlobalError> =>
+    root(
+      "mutation",
+      "cloudAgentTaskPublish",
+      CloudAgentTaskPublish,
+      args,
+      { taskId: "String!" },
+      globalErrors,
+    ),
   cloudAgentTaskRecover: (args: {
     readonly cloudAgentId: string;
     readonly sessionId: string;
@@ -14528,9 +14576,10 @@ export const Railway = {
     ),
   customDomainDelete: (args: {
     readonly id: string;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
     rootLeaf("mutation", "customDomainDelete", false, args, { id: "String!" }, [
       RailwayNotFoundSpec,
+      RailwayOperationInProgressSpec,
       ...globalErrors,
     ]),
   customDomainIssueCertificate: (args: {

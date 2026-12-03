@@ -184,7 +184,16 @@ export class UsageLimitNotFound
   ) {}
 
 /** The Datadog deployment locations, used to construct URLs */
-export type DatadogSiteLocation = "US1" | "US3" | "US5" | "EU" | "US1_FED" | "AP1";
+export type DatadogSiteLocation =
+  | "US1"
+  | "US3"
+  | "US5"
+  | "EU"
+  | "US1_FED"
+  | "US2_FED"
+  | "AP1"
+  | "AP2"
+  | "UK1";
 /** Optional comma-separated list of tags. These are sent to Datadog in each log event via the `ddtags` field. */
 export type CreateLogStreamArgsCase0DdTagsList = Array<string>;
 export type LogTopic =

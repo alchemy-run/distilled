@@ -301,13 +301,6 @@ export type ClickPipePostObjectStorageSourceCompression =
   | "LZMA"
   | "zstd"
   | "auto";
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipePostObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePostObjectStorageSource {
   /** Type of the ObjectStorage source. */
   type?: ClickPipePostObjectStorageSourceType | (string & {}) | undefined;
@@ -329,12 +322,8 @@ export interface ClickPipePostObjectStorageSource {
   skipInitialLoad?: boolean | null | undefined;
   /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
   startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?:
-    | ClickPipePostObjectStorageSourceAuthentication
-    | (string & {})
-    | null
-    | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */

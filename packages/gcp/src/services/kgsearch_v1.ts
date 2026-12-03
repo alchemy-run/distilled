@@ -60,8 +60,6 @@ export type StringList = Array<string>;
 export interface SearchEntitiesRequest {
   /** Limits the number of entities to be returned. */
   limit?: number | undefined;
-  /** The literal query string for search. */
-  query?: string | undefined;
   /** The list of language codes (defined in ISO 693) to run the query with, e.g. 'en'. */
   languages?: StringList | undefined;
   /** The list of entity id to be used for search instead of query string. To specify multiple ids in the HTTP request, repeat the parameter in the URL as in ...?ids=A&ids=B */
@@ -72,14 +70,16 @@ export interface SearchEntitiesRequest {
   types?: StringList | undefined;
   /** Enables indenting of json results. */
   indent?: boolean | undefined;
+  /** The literal query string for search. */
+  query?: string | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** Response message includes the context and a list of matching results which contain the detail of associated entities. */
 export interface SearchResponse {
-  /** The local context applicable for the response. See more details at http://www.w3.org/TR/json-ld/#context-definitions. */
-  "@context"?: unknown | undefined;
   /** The item list of search results. */
   itemListElement?: DocumentList | undefined;
+  /** The local context applicable for the response. See more details at http://www.w3.org/TR/json-ld/#context-definitions. */
+  "@context"?: unknown | undefined;
   /** The schema type of top-level JSON-LD object, e.g. ItemList. */
   "@type"?: unknown | undefined;
 }
@@ -110,12 +110,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
           languages: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           ids: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           prefix: S.optional(S.Boolean.pipe(T.Query())),
           types: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           indent: S.optional(S.Boolean.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -129,8 +129,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          "@context": S.optional(S.Unknown),
           itemListElement: S.optional(__S(2, __c0, 2)),
+          "@context": S.optional(S.Unknown),
           "@type": S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SearchResponse" });

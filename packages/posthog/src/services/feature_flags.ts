@@ -341,6 +341,8 @@ export interface CreateFeatureFlagRequest {
   bucketing_identifier?: BucketingIdentifierEnum | (string & {}) | null | undefined;
 }
 export type FeatureFlagOutputFiltersMap = { [key: string]: unknown | undefined };
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -359,6 +361,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -374,6 +378,8 @@ export interface FeatureFlagExperimentSetMetadata {
   name: string;
   /** Whether the experiment is currently running (started and not yet stopped). A running experiment blocks deletion of the linked flag. */
   is_running: boolean;
+  /** The experiment rule of the flag that this experiment runs on, for a flag with rules. A rule runs one experiment. */
+  feature_flag_rule_id: string | null;
 }
 export type FeatureFlagOutputExperimentSetMetadataList = Array<FeatureFlagExperimentSetMetadata>;
 export type FeatureFlagOutputSurveysMap = { [key: string]: unknown | undefined };
@@ -425,7 +431,7 @@ export interface FeatureFlagOutput {
   last_called_at?: string | null | undefined;
   /** Check if any team gates session recording on this flag, by linked flag or trigger group. */
   is_used_in_replay_settings?: boolean | undefined;
-  /** Whether this flag can back an experiment: multivariate with 2 to 20 variants. */
+  /** Whether this flag can back an experiment: multivariate with 2 to 20 variants, or, for a flag with rules, an experiment rule with 2 to 20 variants. */
   is_eligible_for_experiment?: boolean | undefined;
 }
 export interface CreateFeatureFlagsAnalyzeCodeRequest {
@@ -1284,7 +1290,7 @@ export interface ListFeatureFlagsRequest {
   created_by_id?: string | undefined;
   /** Pass `true` to list only soft-deleted flags, which can be restored, archived or not. When omitted, deleted flags are excluded. */
   deleted?: boolean | undefined;
-  /** When 'true', only return flags that can back an experiment: multivariate with 2-20 variants. Any other value is ignored. */
+  /** When 'true', only return flags that can back an experiment: multivariate with 2-20 variants, or, for a flag with rules, an experiment rule with 2-20 variants. Any other value is ignored. */
   eligible_for_experiment?:
     | ListFeatureFlagsRequestEligibleForExperiment
     | (string & {})
@@ -3131,6 +3137,7 @@ function __c38(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
@@ -3149,6 +3156,7 @@ function __c39(j: number): any {
           id: S.Number,
           name: S.String,
           is_running: S.Boolean,
+          feature_flag_rule_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "FeatureFlagExperimentSetMetadata" });
     case 1:

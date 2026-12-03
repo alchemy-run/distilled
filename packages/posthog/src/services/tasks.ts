@@ -683,6 +683,8 @@ export interface CreateTasksRepoRoutingRuleRequest {
   /** Target repository as owner/repo, e.g. 'posthog/posthog.com'. */
   repository: string;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -701,6 +703,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -1543,8 +1547,8 @@ export interface SlackThreadContextRepoResearch {
   sandbox_url: string | null;
   /** Absolute URL to the research task detail page (carries `?ph_debug=true`). */
   task_view_url: string;
-  /** Presigned S3 URL for the research run's JSONL log transcript (valid ~1 hour). */
-  log_url: string | null;
+  /** Absolute URL to the run log API for the research run, which returns its JSONL log transcript. Null when the research run row is gone. */
+  log_entries_url: string | null;
 }
 /** One TaskRun and its associated Temporal workflow handles. */
 export interface SlackThreadContextRun {
@@ -1572,8 +1576,8 @@ export interface SlackThreadContextRun {
   mention_workflow_url: string | null;
   /** Absolute URL to the task detail page focused on this run. */
   task_view_url: string;
-  /** Presigned S3 URL for the run's full JSONL log transcript (valid ~1 hour). */
-  log_url: string | null;
+  /** Absolute URL to the run log API for this run. It returns the run's JSONL log transcript, preceded by the logs of any runs it resumed from. */
+  log_entries_url: string;
   /** The discovery-agent sandbox that picked this run's repo, when the mention was ambiguous. */
   repo_research: SlackThreadContextRepoResearch | null;
   /** Absolute URL to the TaskRun row in Django admin (includes a log download action). */
@@ -2914,7 +2918,7 @@ export const getTasksReview: API.OperationMethod<
 }));
 
 export type GetTasksSlackThreadContextError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Resolve a Slack thread to its task, runs, and Temporal workflows PostHog-internal debug tool. Resolves a Slack permalink to the linked task, its runs, the task-processing and mention-dispatch Temporal workflow ids/URLs, and presigned log URLs. */
+/** Resolve a Slack thread to its task, runs, and Temporal workflows PostHog-internal debug tool. Resolves a Slack permalink to the linked task, its runs, the task-processing and mention-dispatch Temporal workflow ids/URLs, and run log API URLs. */
 export const getTasksSlackThreadContext: API.OperationMethod<
   GetTasksSlackThreadContextRequest,
   SlackThreadContextResponse,
@@ -3571,6 +3575,7 @@ function __c10(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
@@ -4249,7 +4254,7 @@ function __c34(j: number): any {
           task_processing_workflow_url: S.NullOr(S.String),
           sandbox_url: S.NullOr(S.String),
           task_view_url: S.String,
-          log_url: S.NullOr(S.String),
+          log_entries_url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SlackThreadContextRepoResearch" });
     case 4:
@@ -4267,7 +4272,7 @@ function __c34(j: number): any {
           mention_workflow_id: S.NullOr(S.String),
           mention_workflow_url: S.NullOr(S.String),
           task_view_url: S.String,
-          log_url: S.NullOr(S.String),
+          log_entries_url: S.String,
           repo_research: S.NullOr(__S(275, __c34, 3)),
           admin_url: S.String,
         }),

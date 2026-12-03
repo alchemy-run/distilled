@@ -253,7 +253,7 @@ export interface CreateProjectRequestEnvironmentVariablesItem {
 /** Collection of ENV Variables the Project will use */
 export type CreateProjectRequestEnvironmentVariablesList =
   Array<CreateProjectRequestEnvironmentVariablesItem>;
-/** The framework that is being used for this project. When `null` is used no framework is selected */
+/** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
 export type CreateProjectRequestFramework =
   | "container"
   | "blitzjs"
@@ -510,7 +510,7 @@ export interface CreateProjectRequest {
   devCommand?: string | null | undefined;
   /** Collection of ENV Variables the Project will use */
   environmentVariables?: CreateProjectRequestEnvironmentVariablesList | undefined;
-  /** The framework that is being used for this project. When `null` is used no framework is selected */
+  /** The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
   framework?: CreateProjectRequestFramework | (string & {}) | undefined;
   /** The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed */
   gitRepository?: CreateProjectRequestGitRepository | undefined;
@@ -1965,6 +1965,8 @@ export type CreateProjectResponsePermissionsCiInvocationsList = Array<ACLAction>
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsCodeOwnersList = Array<ACLAction>;
@@ -2604,6 +2606,8 @@ export interface CreateProjectResponsePermissions {
   ciInvocations?: CreateProjectResponsePermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: CreateProjectResponsePermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: CreateProjectResponsePermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: CreateProjectResponsePermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -5950,6 +5954,8 @@ export type DeleteProjectAvatarResponsePermissionsCiInvocationsList = Array<ACLA
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsCodeOwnersList = Array<ACLAction>;
@@ -6618,6 +6624,8 @@ export interface DeleteProjectAvatarResponsePermissions {
   ciInvocations?: DeleteProjectAvatarResponsePermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: DeleteProjectAvatarResponsePermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: DeleteProjectAvatarResponsePermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: DeleteProjectAvatarResponsePermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -10281,6 +10289,8 @@ export type GetProjectResponsePermissionsCiInvocationsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsCodeOwnersList = Array<ACLAction>;
@@ -10913,6 +10923,8 @@ export interface GetProjectResponsePermissions {
   ciInvocations?: GetProjectResponsePermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: GetProjectResponsePermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: GetProjectResponsePermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: GetProjectResponsePermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -17992,6 +18004,8 @@ export type GetProjectsResponseBodyCase2ProjectsItemPermissionsCiInvocationsList
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsCodeOwnersList = Array<ACLAction>;
@@ -18838,6 +18852,8 @@ export interface GetProjectsResponseBodyCase2ProjectsItemPermissions {
   ciInvocations?: GetProjectsResponseBodyCase2ProjectsItemPermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: GetProjectsResponseBodyCase2ProjectsItemPermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: GetProjectsResponseBodyCase2ProjectsItemPermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: GetProjectsResponseBodyCase2ProjectsItemPermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -22836,6 +22852,8 @@ export type UpdateMicrofrontendsResponsePermissionsCiInvocationsList = Array<ACL
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsCodeOwnersList = Array<ACLAction>;
@@ -23513,6 +23531,8 @@ export interface UpdateMicrofrontendsResponsePermissions {
   ciInvocations?: UpdateMicrofrontendsResponsePermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: UpdateMicrofrontendsResponsePermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: UpdateMicrofrontendsResponsePermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: UpdateMicrofrontendsResponsePermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -25111,7 +25131,7 @@ export interface UpdateMicrofrontendsResponse {
   vercelFlags?: CreateProjectResponseVercelFlags | undefined;
   webAnalytics?: CreateProjectResponseWebAnalytics | undefined;
 }
-/** The framework that is being used for this project. When `null` is used no framework is selected */
+/** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
 export type UpdateProjectRequestFramework =
   | "container"
   | "blitzjs"
@@ -25653,7 +25673,7 @@ export interface UpdateProjectRequest {
   /** The dev command for this project. When `null` is used this value will be automatically detected */
   devCommand?: string | null | undefined;
   directoryListing?: boolean | undefined;
-  /** The framework that is being used for this project. When `null` is used no framework is selected */
+  /** The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework. */
   framework?: UpdateProjectRequestFramework | (string & {}) | null | undefined;
   /** Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed */
   gitForkProtection?: boolean | undefined;
@@ -27063,6 +27083,8 @@ export type UpdateProjectResponsePermissionsCiInvocationsList = Array<ACLAction>
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsCodeOwnersList = Array<ACLAction>;
@@ -27702,6 +27724,8 @@ export interface UpdateProjectResponsePermissions {
   ciInvocations?: UpdateProjectResponsePermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: UpdateProjectResponsePermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: UpdateProjectResponsePermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: UpdateProjectResponsePermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -30696,6 +30720,8 @@ export type UploadProjectAvatarResponsePermissionsCiInvocationsList = Array<ACLA
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsCiRepositoryList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsCodeChecksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsCodeOwnersList = Array<ACLAction>;
@@ -31364,6 +31390,8 @@ export interface UploadProjectAvatarResponsePermissions {
   ciInvocations?: UploadProjectAvatarResponsePermissionsCiInvocationsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: UploadProjectAvatarResponsePermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?: UploadProjectAvatarResponsePermissionsCiRepositoryList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: UploadProjectAvatarResponsePermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -33427,7 +33455,7 @@ export type RequestPromoteError =
   | Conflict
   | UnprocessableEntity
   | VercelOpError;
-/** Point production traffic to a given deployment Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint. */
+/** Point production traffic to a given deployment Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment. */
 export const requestPromote: API.OperationMethod<
   RequestPromoteRequest,
   RequestPromoteResponse,
@@ -37906,6 +37934,7 @@ function __c47(j: number): any {
           cacheArtifactUsageEvent: S.optional(__S(1408, __c44, 0)),
           ciInvocations: S.optional(__S(1408, __c44, 0)),
           ciLogs: S.optional(__S(1408, __c44, 0)),
+          ciRepository: S.optional(__S(1408, __c44, 0)),
           codeChecks: S.optional(__S(1408, __c44, 0)),
           codeOwners: S.optional(__S(1408, __c44, 0)),
           concurrentBuilds: S.optional(__S(1408, __c44, 0)),

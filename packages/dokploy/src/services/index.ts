@@ -6,6 +6,7 @@ export * as auditLog from "./audit_log.ts";
 export * as backup from "./backup.ts";
 export * as bitbucket from "./bitbucket.ts";
 export * as certificates from "./certificates.ts";
+export * as cloudServer from "./cloud_server.ts";
 export * as cluster from "./cluster.ts";
 export * as compose from "./compose.ts";
 export * as customRole from "./custom_role.ts";

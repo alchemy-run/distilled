@@ -1045,6 +1045,8 @@ export interface CollectFinVoiceCallByExternalIdRequest {
 export type AiCallResponseCallTranscriptList = Array<unknown>;
 /** Array of intent classifications for the call */
 export type AiCallResponseIntentList = Array<unknown>;
+/** The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied. */
+export type AiCallResponseData = unknown | string;
 /** Response containing information about a Fin Voice call */
 export interface AiCallResponse {
   /** The unique identifier for the external reference */
@@ -1067,8 +1069,8 @@ export interface AiCallResponse {
   call_summary?: string | undefined;
   /** Array of intent classifications for the call */
   intent?: AiCallResponseIntentList | undefined;
-  /** The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied. */
-  data?: unknown | undefined;
+  /** The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied. */
+  data?: AiCallResponseData | undefined;
 }
 export interface CollectFinVoiceCallByIdRequest {
   /** The external reference ID */
@@ -7952,6 +7954,8 @@ export interface RedactConversationRequest2 {
 }
 /** Source of the call. Can be "five9", "zoom_phone", or defaults to "aws_connect" */
 export type RegisterFinVoiceCallRequestSource = "five9" | "zoom_phone" | "aws_connect";
+/** Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses. */
+export type RegisterFinVoiceCallRequestData = unknown | string;
 export interface RegisterFinVoiceCallRequest {
   /** Phone number in E.164 format for the call */
   phone_number: string;
@@ -7959,8 +7963,8 @@ export interface RegisterFinVoiceCallRequest {
   call_id: string;
   /** Source of the call. Can be "five9", "zoom_phone", or defaults to "aws_connect" */
   source?: RegisterFinVoiceCallRequestSource | (string & {}) | undefined;
-  /** Additional metadata about the call */
-  data?: unknown | null | undefined;
+  /** Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses. */
+  data?: RegisterFinVoiceCallRequestData | undefined;
 }
 export type ContactReplyIntercomUserIdRequestMessageType = "comment";
 export type ContactReplyIntercomUserIdRequestType = "user";
@@ -13090,7 +13094,11 @@ export const redactConversation: API.OperationMethod<
   span: "RedactConversation",
 }));
 
-export type RegisterFinVoiceCallError = BadRequest | Conflict | IntercomOpError;
+export type RegisterFinVoiceCallError =
+  | BadRequest
+  | Conflict
+  | UnprocessableEntity
+  | IntercomOpError;
 /** Register a Fin Voice call Register a Fin Voice call with Intercom. This endpoint creates an external reference that links an external call identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default) - Five9 - Zoom Phone */
 export const registerFinVoiceCall: API.OperationMethod<
   RegisterFinVoiceCallRequest,
@@ -13100,7 +13108,7 @@ export const registerFinVoiceCall: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4992, __c156, 0) as any as S.Schema<RegisterFinVoiceCallRequest>,
   output: __S(4896, __c153, 0) as any as S.Schema<AiCallResponse>,
-  errors: [BadRequest, Conflict],
+  errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
   retry: Retry.Retry,
@@ -17162,7 +17170,7 @@ function __c156(j: number): any {
           phone_number: S.String,
           call_id: S.String,
           source: S.optional(S.String),
-          data: S.optional(S.NullOr(S.Unknown)),
+          data: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/fin_voice/register", code: 200 })),
       ).annotate({ identifier: "RegisterFinVoiceCallRequest" });
   }

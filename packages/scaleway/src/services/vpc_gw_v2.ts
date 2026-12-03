@@ -61,6 +61,7 @@ export type CreateGatewayRequestZone =
   | "pl-waw-3";
 /** Tags for the gateway. */
 export type CreateGatewayRequestTagsList = Array<string>;
+export type GatewayRoutingType = "unknown_routing_type" | "local" | "vpc";
 export interface CreateGatewayRequest {
   /** The zone you want to target */
   zone?: CreateGatewayRequestZone | (string & {}) | undefined;
@@ -80,6 +81,8 @@ export interface CreateGatewayRequest {
   enable_bastion?: boolean | undefined;
   /** Port of the SSH bastion. */
   bastion_port?: number | null | undefined;
+  /** Routing method from resources in the VPC to the gateway. */
+  routing_type?: GatewayRoutingType | (string & {}) | undefined;
 }
 export type GatewayStatus =
   | "unknown_status"
@@ -197,6 +200,8 @@ export interface Gateway {
   is_legacy?: boolean | undefined;
   /** Ranges of IP addresses allowed to connect to the gateway's SSH bastion. (IP network) */
   bastion_allowed_ips?: GatewayBastionAllowedIpsList | undefined;
+  /** Routing method from resources in the VPC to the gateway. */
+  routing_type?: GatewayRoutingType | undefined;
   /** Zone of the gateway. */
   zone?: string | undefined;
 }
@@ -1420,6 +1425,7 @@ function __c3(j: number): any {
           enable_smtp: S.optional(S.Boolean),
           enable_bastion: S.optional(S.Boolean),
           bastion_port: S.optional(S.NullOr(S.Number)),
+          routing_type: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1503,6 +1509,7 @@ function __c7(j: number): any {
           smtp_enabled: S.optional(S.Boolean),
           is_legacy: S.optional(S.Boolean),
           bastion_allowed_ips: S.optional(__S(4, __c1, 0)),
+          routing_type: S.optional(S.String),
           zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "Gateway" });

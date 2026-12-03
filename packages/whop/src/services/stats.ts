@@ -294,7 +294,7 @@ export interface GetMetricTimeSeriesRequest {
   event_count_lte?: number | undefined;
   /** Read a referral metric for a business instead of the caller: the referrals its team members made, past members included, for example biz_AbC123. Requires company:basic:read on that business and cannot be combined with user_id. Available on metrics that list referring_account_id. */
   referring_account_id?: string | undefined;
-  /** Read a partner metric for one team lead and everyone under them in today's org chart, for example user_AbC123. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id. */
+  /** Read a partner metric for a team lead and everyone under them in today's org chart, for example user_AbC123. Comma-separate up to 20 leads to read their teams together: a team inside another listed team counts once, and in an organization each team's earnings count at its own lead's share. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id. */
   team_lead_id?: string | undefined;
   /** On partner_reps, all counts the period's roster, earning counts those who earned in the period, and not_earning counts the roster minus them. On the other partner metrics, earning keeps the figures of the people partner_reps counts as earning over the whole range and not_earning keeps the figures of everyone else; those need referring_account_id or a global query. Defaults to all. Available on metrics that list activity. */
   activity?: GetMetricTimeSeriesRequestActivity | (string & {}) | undefined;
@@ -506,7 +506,13 @@ export type GetPlatformTrendsReportRequestBreakdownBy =
   | "industry_type"
   | "product_category"
   | "account_country"
-  | "customer_country";
+  | "customer_country"
+  | "order_value_band"
+  | "customer_age_band"
+  | "owner_age_band"
+  | "business_age_band"
+  | "products_per_business_band"
+  | "payments_per_customer_band";
 export type GetPlatformTrendsReportRequestOrder =
   | "gross_revenue"
   | "businesses"
@@ -520,7 +526,16 @@ export type GetPlatformTrendsReportRequestOrder =
   | "new_customers"
   | "avg_business_age"
   | "avg_owner_age"
-  | "avg_customer_age";
+  | "avg_customer_age"
+  | "p10_gross_revenue"
+  | "p25_gross_revenue"
+  | "p75_gross_revenue"
+  | "p90_gross_revenue"
+  | "whop_index"
+  | "checkouts"
+  | "payment_started"
+  | "completed_checkouts"
+  | "checkout_conversion";
 export type GetPlatformTrendsReportRequestDirection = "asc" | "desc";
 export type GetPlatformTrendsReportRequestMode = "global" | "public";
 export interface GetPlatformTrendsReportRequest {
@@ -591,13 +606,28 @@ export interface GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCo
   /** The value's display name. */
   name: string;
 }
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemBusinessAgeBand =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
 export type GetPlatformTrendsReportResponseDataReportsItemRowsItemBusinessType =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemCustomerAgeBand =
   GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
 export type GetPlatformTrendsReportResponseDataReportsItemRowsItemCustomerCountry =
   GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
 export type GetPlatformTrendsReportResponseDataReportsItemRowsItemIndustryType =
   GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
+/** Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows. */
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemIndustryTypeGroup =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemOrderValueBand =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemOwnerAgeBand =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemPaymentsPerCustomerBand =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
 export type GetPlatformTrendsReportResponseDataReportsItemRowsItemProductCategory =
+  GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
+export type GetPlatformTrendsReportResponseDataReportsItemRowsItemProductsPerBusinessBand =
   GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry;
 export interface GetPlatformTrendsReportResponseDataReportsItemRowsItem {
   account_country?:
@@ -612,12 +642,26 @@ export interface GetPlatformTrendsReportResponseDataReportsItemRowsItem {
   avg_customer_age?: number | null | undefined;
   /** Average age in years of those businesses' owners. */
   avg_owner_age?: number | null | undefined;
+  business_age_band?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
   business_type?:
     | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
     | null
     | undefined;
   /** Businesses with a paid payment. */
   businesses?: number | null | undefined;
+  /** Completed checkouts over checkouts, as a fraction. */
+  checkout_conversion?: number | null | undefined;
+  /** Checkout sessions opened in the window, by the industry of the business selling. */
+  checkouts?: number | null | undefined;
+  /** Of those checkouts, the ones that completed. */
+  completed_checkouts?: number | null | undefined;
+  customer_age_band?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
   customer_country?:
     | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
     | null
@@ -630,22 +674,55 @@ export interface GetPlatformTrendsReportResponseDataReportsItemRowsItem {
     | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
     | null
     | undefined;
+  /** Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows. */
+  industry_type_group?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
   /** The median paid volume per business that sold. */
   median_gross_revenue?: Money | null | undefined;
   /** Businesses created in the window that also sold in it. */
   new_businesses?: number | null | undefined;
   /** Customers who joined Whop in the window and paid in it. A customer who pays in two groups counts in both. */
   new_customers?: number | null | undefined;
+  order_value_band?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
+  owner_age_band?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
+  /** The 10th percentile of paid volume per business that sold. */
+  p10_gross_revenue?: Money | null | undefined;
+  /** The 25th percentile of paid volume per business that sold. */
+  p25_gross_revenue?: Money | null | undefined;
+  /** The 75th percentile of paid volume per business that sold. */
+  p75_gross_revenue?: Money | null | undefined;
+  /** The 90th percentile of paid volume per business that sold. */
+  p90_gross_revenue?: Money | null | undefined;
+  /** Of those checkouts, the ones where a payment was submitted. */
+  payment_started?: number | null | undefined;
   /** Paid payments. */
   payments?: number | null | undefined;
+  payments_per_customer_band?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
   product_category?:
     | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
     | null
     | undefined;
   /** Products with a paid payment. */
   products?: number | null | undefined;
+  products_per_business_band?:
+    | GetPlatformTrendsReportResponseDataReportsItemRowsItemAccountCountry
+    | null
+    | undefined;
   /** Share of customers who paid more than once, as a fraction. */
   repeat_rate?: number | null | undefined;
+  /** Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers. */
+  whop_index?: number | null | undefined;
 }
 /** The page of rows. Only the requested columns are present. */
 export type GetPlatformTrendsReportResponseDataReportsItemRowsList =
@@ -808,7 +885,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type GetMetricTimeSeriesError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Retrieve Metric Time Series Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric is public and requires no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`. */
+/** Retrieve Metric Time Series Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public` reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`. */
 export const getMetricTimeSeries: API.OperationMethod<
   GetMetricTimeSeriesRequest,
   GetMetricTimeSeriesResponse,
@@ -843,8 +920,8 @@ export const getPartnerRevenueLinesReport: API.OperationMethod<
   span: "GetPartnerRevenueLinesReport",
 }));
 
-export type GetPlatformTrendsReportError = BadRequest | Forbidden | WhopOpError;
-/** Retrieve Platform Trends Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no `account_id`. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP. */
+export type GetPlatformTrendsReportError = BadRequest | WhopOpError;
+/** Retrieve Platform Trends Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no `account_id`. Public mode requires no authentication. */
 export const getPlatformTrendsReport: API.OperationMethod<
   GetPlatformTrendsReportRequest,
   GetPlatformTrendsReportResponse,
@@ -853,7 +930,7 @@ export const getPlatformTrendsReport: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetPlatformTrendsReportRequest>,
   output: __S(89, __c5, 9) as any as S.Schema<GetPlatformTrendsReportResponse>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -1260,19 +1337,35 @@ function __c5(j: number): any {
           avg_business_age: S.optional(S.NullOr(S.Number)),
           avg_customer_age: S.optional(S.NullOr(S.Number)),
           avg_owner_age: S.optional(S.NullOr(S.Number)),
+          business_age_band: S.optional(S.NullOr(__S(65, __c4, 1))),
           business_type: S.optional(S.NullOr(__S(65, __c4, 1))),
           businesses: S.optional(S.NullOr(S.Number)),
+          checkout_conversion: S.optional(S.NullOr(S.Number)),
+          checkouts: S.optional(S.NullOr(S.Number)),
+          completed_checkouts: S.optional(S.NullOr(S.Number)),
+          customer_age_band: S.optional(S.NullOr(__S(65, __c4, 1))),
           customer_country: S.optional(S.NullOr(__S(65, __c4, 1))),
           customers: S.optional(S.NullOr(S.Number)),
           gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
           industry_type: S.optional(S.NullOr(__S(65, __c4, 1))),
+          industry_type_group: S.optional(S.NullOr(__S(65, __c4, 1))),
           median_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
           new_businesses: S.optional(S.NullOr(S.Number)),
           new_customers: S.optional(S.NullOr(S.Number)),
+          order_value_band: S.optional(S.NullOr(__S(65, __c4, 1))),
+          owner_age_band: S.optional(S.NullOr(__S(65, __c4, 1))),
+          p10_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
+          p25_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
+          p75_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
+          p90_gross_revenue: S.optional(S.NullOr(__S(64, __c4, 0))),
+          payment_started: S.optional(S.NullOr(S.Number)),
           payments: S.optional(S.NullOr(S.Number)),
+          payments_per_customer_band: S.optional(S.NullOr(__S(65, __c4, 1))),
           product_category: S.optional(S.NullOr(__S(65, __c4, 1))),
           products: S.optional(S.NullOr(S.Number)),
+          products_per_business_band: S.optional(S.NullOr(__S(65, __c4, 1))),
           repeat_rate: S.optional(S.NullOr(S.Number)),
+          whop_index: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GetPlatformTrendsReportResponseDataReportsItemRowsItem" });
     case 4:

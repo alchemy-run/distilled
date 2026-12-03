@@ -810,6 +810,7 @@ export interface TopicRulePayload {
 export interface CreateTopicRuleRequest {
   RuleName: string;
   TopicRulePayload: TopicRulePayload;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2606,6 +2607,7 @@ export interface TopicRule {
   Description?: string | undefined;
   Actions?: string | undefined;
   RuleDisabled?: boolean | undefined;
+  InstanceId?: string | undefined;
 }
 export interface CamTag {
   TagKey?: string | undefined;
@@ -3232,6 +3234,7 @@ export interface GetStudioProductListResponse {
 export interface GetTopicRuleListRequest {
   PageNum: number;
   PageSize: number;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3240,6 +3243,7 @@ export interface TopicRuleInfo {
   Description?: string | undefined;
   CreatedAt?: number | undefined;
   RuleDisabled?: boolean | undefined;
+  InstanceId?: string | undefined;
 }
 export type TopicRuleInfoList = Array<TopicRuleInfo>;
 export interface GetTopicRuleListResponse {
@@ -4362,6 +4366,7 @@ export interface SearchStudioProductResponse {
 }
 export interface SearchTopicRuleRequest {
   RuleName: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -10419,6 +10424,7 @@ function __c53(j: number): any {
           Description: S.optional(S.String),
           Actions: S.optional(S.String),
           RuleDisabled: S.optional(S.Boolean),
+          InstanceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TopicRule" });
     case 2:
@@ -11729,6 +11735,7 @@ function __c103(j: number): any {
         S.Struct({
           PageNum: S.Number,
           PageSize: S.Number,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "GetTopicRuleList" }),
@@ -11745,6 +11752,7 @@ function __c104(j: number): any {
           Description: S.optional(S.String),
           CreatedAt: S.optional(S.Number),
           RuleDisabled: S.optional(S.Boolean),
+          InstanceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TopicRuleInfo" });
     case 1:
@@ -13927,6 +13935,7 @@ function __c191(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RuleName: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "SearchTopicRule" }),
@@ -14900,6 +14909,7 @@ function __c238(j: number): any {
         S.Struct({
           RuleName: S.String,
           TopicRulePayload: __S(3824, __c239, 0),
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "CreateTopicRule" }),

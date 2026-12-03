@@ -1,0 +1,25 @@
+{
+  "description": "Fill `X-Line-Retry-Key` once per call, the same on every retry. LINE runs a request that carries a retry key once, however often it is sent, and answers a repeat with 409 (https://developers.line.biz/en/docs/messaging-api/retrying-api-request/): \"API requests without X-Line-Retry-Key can never be retried\", and \"At all times, specify the retry key, X-Line-Retry-Key, in the request header when you send a message using the APIs that support retry keys. The retry key shall be a hexadecimal UUID\". Those APIs are push, multicast, narrowcast and broadcast, the four operations that declare the header. Core fills a missing idempotency token with `crypto.randomUUID()`; a key the caller passes wins.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#PushMessageRequest/members/xLineRetryKey/traits/smithy.api#idempotencyToken",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#MulticastRequest/members/xLineRetryKey/traits/smithy.api#idempotencyToken",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#NarrowcastRequest/members/xLineRetryKey/traits/smithy.api#idempotencyToken",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.line.messaging#BroadcastRequest/members/xLineRetryKey/traits/smithy.api#idempotencyToken",
+      "value": {}
+    }
+  ]
+}

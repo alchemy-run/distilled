@@ -473,7 +473,7 @@ export interface CreateMeetingNotePageRequestCalendarEvent {
   /** ID of the event, as returned in eventId by Notion MCP's notion-calendar-list-events. */
   event_id: string;
 }
-/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+/** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type CreateMeetingNotePageRequestMarkdownVersion = "v1" | "v2";
 export interface CreateMeetingNotePageRequest {
   /** Page or data source to create the meeting note in. Defaults to the user's meeting notes database, which is created if they don't have one. Not accepted with calendar_event. */
@@ -484,7 +484,7 @@ export interface CreateMeetingNotePageRequest {
   markdown?: string | undefined;
   /** Calendar event to get or create the meeting note for. The meeting note is filed and titled like the event's other meeting notes. Add content to it afterwards. */
   calendar_event?: CreateMeetingNotePageRequestCalendarEvent | undefined;
-  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on current Notion-Versions. The next Notion-Version rejects `v1` with a `400` `validation_error`. */
+  /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreateMeetingNotePageRequestMarkdownVersion | (string & {}) | undefined;
 }
 /** Title of the meeting note as rich text. */

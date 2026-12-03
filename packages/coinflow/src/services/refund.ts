@@ -543,6 +543,7 @@ export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
   info?: unknown | undefined;
   createdAt: string;
+  name?: string | undefined;
   recipient: string;
 }
 export type IMerchantStringSettlementAddressesRecipientAddressesList =
@@ -1534,6 +1535,8 @@ export interface RainCompanyCardsSettings {
   pendingTopUps?: RainCompanyCardsSettingsPendingTopUpsList | undefined;
   processedSpendTxnIds?: RainCompanyCardsSettingsProcessedSpendTxnIdsList | undefined;
   livenessInquiries?: RainCompanyCardsSettingsLivenessInquiriesList | undefined;
+  /** Overrides the global CoinflowSpendRewardsRateBps for this merchant. */
+  rewardsRateBps?: number | undefined;
 }
 export type PayPalProcessor = "mock" | "paypal";
 export interface PayPalSettings {
@@ -2305,6 +2308,8 @@ export interface IMerchantString {
   bankSettlementOptions?: MerchantBankSettlementOptions | undefined;
   allowAttestedKyc?: boolean | undefined;
   attestedKycSsnNotRequired?: boolean | undefined;
+  /** Attested KYC registrations must carry overallResult and kycEvidence, and the end user's ID front must already be uploaded. */
+  attestedKycEvidenceRequired?: boolean | undefined;
   allowAccountSharing?: boolean | undefined;
   personaKycShareTokenTemplate?: string | undefined;
   /** Per-country Persona inquiry templates that replace the platform default template for this merchant's users from that country. */
@@ -4007,6 +4012,8 @@ export interface IMerchantMongooseTypesObjectId {
   bankSettlementOptions?: MerchantBankSettlementOptions | undefined;
   allowAttestedKyc?: boolean | undefined;
   attestedKycSsnNotRequired?: boolean | undefined;
+  /** Attested KYC registrations must carry overallResult and kycEvidence, and the end user's ID front must already be uploaded. */
+  attestedKycEvidenceRequired?: boolean | undefined;
   allowAccountSharing?: boolean | undefined;
   personaKycShareTokenTemplate?: string | undefined;
   /** Per-country Persona inquiry templates that replace the platform default template for this merchant's users from that country. */

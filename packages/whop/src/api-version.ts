@@ -9,4 +9,4 @@
  *
  * @see https://docs.whop.com/developer/api/versioning
  */
-export const API_VERSION_DATE = "2026-11-25";
+export const API_VERSION_DATE = "2026-11-30";

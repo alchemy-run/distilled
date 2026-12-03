@@ -129,6 +129,8 @@ export interface CreateAutomationStepRequest {
 /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
 export type AutomationStepActionType = "wait" | "email" | "message";
 export type AutomationStepIssuesList = Array<string>;
+/** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
+export type AutomationStepPurpose = "transactional" | "marketing";
 /** Always `email_address`. */
 export type AutomationStepEmailAddressSenderType = "email_address";
 export interface AutomationStepEmailAddressSender {
@@ -169,6 +171,8 @@ export interface AutomationStep {
   key: number;
   /** ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls. */
   previous_step_id: string | null;
+  /** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
+  purpose: AutomationStepPurpose | null;
   /** The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender. */
   sender: AutomationStepSender | null;
   /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
@@ -444,6 +448,7 @@ function __c2(j: number): any {
           issues: __S(8, __c2, 0),
           key: S.Number,
           previous_step_id: S.NullOr(S.String),
+          purpose: S.NullOr(S.String),
           sender: S.NullOr(S.Unknown),
           source_code: S.NullOr(S.String),
           updated_at: S.String,

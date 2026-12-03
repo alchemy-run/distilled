@@ -406,6 +406,18 @@ export type CreateVerificationResponseRequestedInformationItemErrorsList =
   Array<CreateVerificationResponseRequestedInformationItemErrorsItem>;
 /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
 export type CreateVerificationResponseRequestedInformationItemOptionsList = Array<string>;
+/** How likely review is to accept the answer. `low` means review will probably refuse it. */
+export type CreateVerificationResponseRequestedInformationItemPrescreenApprovalLikelihood =
+  | "low"
+  | "medium"
+  | "high";
+/** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+export interface CreateVerificationResponseRequestedInformationItemPrescreen {
+  /** How likely review is to accept the answer. `low` means review will probably refuse it. */
+  approval_likelihood: CreateVerificationResponseRequestedInformationItemPrescreenApprovalLikelihood;
+  /** Why the answer got this likelihood, and what to change before you submit it. */
+  description: string;
+}
 /** Optional native input format for a text response. */
 export type CreateVerificationResponseRequestedInformationItemResponseType =
   | "yes_no"
@@ -498,6 +510,8 @@ export interface CreateVerificationResponseRequestedInformationItem {
   optional?: boolean | undefined;
   /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
   options?: CreateVerificationResponseRequestedInformationItemOptionsList | undefined;
+  /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+  prescreen?: CreateVerificationResponseRequestedInformationItemPrescreen | undefined;
   /** What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`. */
   requirement: string;
   /** Optional native input format for a text response. */
@@ -718,6 +732,18 @@ export type GetVerificationResponseRequestedInformationItemErrorsList =
   Array<CreateVerificationResponseRequestedInformationItemErrorsItem>;
 /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
 export type GetVerificationResponseRequestedInformationItemOptionsList = Array<string>;
+/** How likely review is to accept the answer. `low` means review will probably refuse it. */
+export type GetVerificationResponseRequestedInformationItemPrescreenApprovalLikelihood =
+  | "low"
+  | "medium"
+  | "high";
+/** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+export interface GetVerificationResponseRequestedInformationItemPrescreen {
+  /** How likely review is to accept the answer. `low` means review will probably refuse it. */
+  approval_likelihood: GetVerificationResponseRequestedInformationItemPrescreenApprovalLikelihood;
+  /** Why the answer got this likelihood, and what to change before you submit it. */
+  description: string;
+}
 /** Optional native input format for a text response. */
 export type GetVerificationResponseRequestedInformationItemResponseType =
   | "yes_no"
@@ -756,6 +782,8 @@ export interface GetVerificationResponseRequestedInformationItem {
   optional?: boolean | undefined;
   /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
   options?: GetVerificationResponseRequestedInformationItemOptionsList | undefined;
+  /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+  prescreen?: GetVerificationResponseRequestedInformationItemPrescreen | undefined;
   /** What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`. */
   requirement: string;
   /** Optional native input format for a text response. */
@@ -979,6 +1007,18 @@ export type ListVerificationsResponseDataItemRequestedInformationItemErrorsList 
   Array<CreateVerificationResponseRequestedInformationItemErrorsItem>;
 /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
 export type ListVerificationsResponseDataItemRequestedInformationItemOptionsList = Array<string>;
+/** How likely review is to accept the answer. `low` means review will probably refuse it. */
+export type ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood =
+  | "low"
+  | "medium"
+  | "high";
+/** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+export interface ListVerificationsResponseDataItemRequestedInformationItemPrescreen {
+  /** How likely review is to accept the answer. `low` means review will probably refuse it. */
+  approval_likelihood: ListVerificationsResponseDataItemRequestedInformationItemPrescreenApprovalLikelihood;
+  /** Why the answer got this likelihood, and what to change before you submit it. */
+  description: string;
+}
 /** Optional native input format for a text response. */
 export type ListVerificationsResponseDataItemRequestedInformationItemResponseType =
   | "yes_no"
@@ -1020,6 +1060,8 @@ export interface ListVerificationsResponseDataItemRequestedInformationItem {
   optional?: boolean | undefined;
   /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
   options?: ListVerificationsResponseDataItemRequestedInformationItemOptionsList | undefined;
+  /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+  prescreen?: ListVerificationsResponseDataItemRequestedInformationItemPrescreen | undefined;
   /** What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`. */
   requirement: string;
   /** Optional native input format for a text response. */
@@ -1214,6 +1256,8 @@ export interface UpdateVerificationRequestBodyCase0 {
   personal_address?: CreateVerificationRequestBodyCase0Address | undefined;
   /** Phone number of the person, with country code. */
   phone?: string | undefined;
+  /** When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored. */
+  prescreen?: boolean | undefined;
   /** Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`. */
   requested_information?: UpdateVerificationRequestBodyCase0RequestedInformationList | undefined;
   /** The government-issued ID number of the person being verified -- the individual for a KYC verification, or the business representative for a KYB verification -- as appropriate for their country. Examples are a Social Security Number (SSN) in the US, or a Social Insurance Number in Canada. */
@@ -1353,6 +1397,8 @@ export interface UpdateVerificationRequestBodyCase1 {
   phone?: string | undefined;
   /** State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing. */
   place_of_incorporation?: string | undefined;
+  /** When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored. */
+  prescreen?: boolean | undefined;
   /** Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing. */
   registration_number?: string | undefined;
   /** Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`. */
@@ -1460,6 +1506,18 @@ export type UpdateVerificationResponseRequestedInformationItemErrorsList =
   Array<CreateVerificationResponseRequestedInformationItemErrorsItem>;
 /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
 export type UpdateVerificationResponseRequestedInformationItemOptionsList = Array<string>;
+/** How likely review is to accept the answer. `low` means review will probably refuse it. */
+export type UpdateVerificationResponseRequestedInformationItemPrescreenApprovalLikelihood =
+  | "low"
+  | "medium"
+  | "high";
+/** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+export interface UpdateVerificationResponseRequestedInformationItemPrescreen {
+  /** How likely review is to accept the answer. `low` means review will probably refuse it. */
+  approval_likelihood: UpdateVerificationResponseRequestedInformationItemPrescreenApprovalLikelihood;
+  /** Why the answer got this likelihood, and what to change before you submit it. */
+  description: string;
+}
 /** Optional native input format for a text response. */
 export type UpdateVerificationResponseRequestedInformationItemResponseType =
   | "yes_no"
@@ -1498,6 +1556,8 @@ export interface UpdateVerificationResponseRequestedInformationItem {
   optional?: boolean | undefined;
   /** The values `value` may take on a `select` item. On an `id_document` item these are the ID types accepted, and the chosen one decides which `documents` slots to send. Absent when the item has no choice to make. */
   options?: UpdateVerificationResponseRequestedInformationItemOptionsList | undefined;
+  /** How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`. */
+  prescreen?: UpdateVerificationResponseRequestedInformationItemPrescreen | undefined;
   /** What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`. */
   requirement: string;
   /** Optional native input format for a text response. */
@@ -1622,7 +1682,7 @@ export const createVerification: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<CreateVerificationRequest>,
-  output: __S(81, __c2, 17) as any as S.Schema<CreateVerificationResponse>,
+  output: __S(82, __c2, 18) as any as S.Schema<CreateVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1663,7 +1723,7 @@ export const getVerification: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetVerificationRequest>,
-  output: __S(81, __c2, 17) as any as S.Schema<GetVerificationResponse>,
+  output: __S(82, __c2, 18) as any as S.Schema<GetVerificationResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1711,7 +1771,7 @@ export const updateVerification: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<UpdateVerificationRequest>,
-  output: __S(81, __c2, 17) as any as S.Schema<UpdateVerificationResponse>,
+  output: __S(82, __c2, 18) as any as S.Schema<UpdateVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1818,13 +1878,20 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          approval_likelihood: S.String,
+          description: S.String,
+        }),
+      ).annotate({ identifier: "CreateVerificationResponseRequestedInformationItemPrescreen" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           part_number: S.Number,
           url: S.String,
         }),
       ).annotate({ identifier: "FileMultipartUrl" });
-    case 11:
-      return S.Array(__S(74, __c2, 10));
     case 12:
+      return S.Array(__S(75, __c2, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           blurhash: S.NullOr(S.String),
@@ -1836,7 +1903,7 @@ function __c2(j: number): any {
           id: S.String,
           multipart_chunk_size: S.optional(S.NullOr(S.Number)),
           multipart_upload_id: S.optional(S.NullOr(S.String)),
-          multipart_upload_urls: S.optional(S.NullOr(__S(75, __c2, 11))),
+          multipart_upload_urls: S.optional(S.NullOr(__S(76, __c2, 12))),
           object: S.String,
           optimized_url: S.NullOr(S.String),
           removed_by_moderation: S.Boolean,
@@ -1850,9 +1917,9 @@ function __c2(j: number): any {
           width: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "File" });
-    case 13:
-      return S.Array(__S(76, __c2, 12));
     case 14:
+      return S.Array(__S(77, __c2, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           action_url: S.optional(S.String),
@@ -1865,26 +1932,27 @@ function __c2(j: number): any {
           label: S.String,
           optional: S.optional(S.Boolean),
           options: S.optional(__S(65, __c2, 1)),
+          prescreen: S.optional(__S(74, __c2, 10)),
           requirement: S.String,
           response_type: S.optional(S.String),
           selection_mode: S.optional(S.String),
-          supporting_documents: S.optional(__S(77, __c2, 13)),
+          supporting_documents: S.optional(__S(78, __c2, 14)),
           supporting_files_explanation_allowed: S.optional(S.Boolean),
           supporting_files_required: S.optional(S.Boolean),
           supporting_files_visible_for: S.optional(__S(65, __c2, 1)),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateVerificationResponseRequestedInformationItem" });
-    case 15:
-      return S.Array(__S(78, __c2, 14));
     case 16:
+      return S.Array(__S(79, __c2, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           capture: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "CreateVerificationResponseSelfie" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           account_ids: __S(65, __c2, 1),
@@ -1905,9 +1973,9 @@ function __c2(j: number): any {
           phone: S.optional(S.NullOr(S.String)),
           place_of_incorporation: S.optional(S.NullOr(S.String)),
           registration_number: S.optional(S.NullOr(S.String)),
-          requested_information: S.optional(__S(79, __c2, 15)),
+          requested_information: S.optional(__S(80, __c2, 16)),
           required_documents: S.optional(__S(69, __c2, 5)),
-          selfie: S.optional(S.NullOr(__S(80, __c2, 16))),
+          selfie: S.optional(S.NullOr(__S(81, __c2, 17))),
           session_url: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           updated_at: S.optional(S.String),
@@ -1966,7 +2034,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/verifications", code: 200 })),
       ).annotate({ identifier: "ListVerificationsRequest" });
     case 1:
-      return S.Array(__S(81, __c2, 17));
+      return S.Array(__S(82, __c2, 18));
     case 2:
       return S.suspend(() =>
         S.Struct({

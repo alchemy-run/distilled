@@ -91,7 +91,10 @@ const TELEMETRY = {
 export class AccessDeniedException
   extends /*@__PURE__*/ S.TaggedError<AccessDeniedException>()(
     "AccessDeniedException",
-    { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()),
+      errorCode: /*@__PURE__*/ S.optional(S.String),
+    },
     /*@__PURE__*/ T.HttpError(403),
   ).pipe(C.withAuthError) {}
 export class ConflictException
@@ -159,8 +162,384 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type DomainId = string;
 export type SpaceId = string;
+export type SloId = string;
+export type SloReportIdList = string[];
+export interface SloReportBurnRateInput {
+  windowMinutes?: number | undefined;
+}
+export interface BatchGetOmniSloReportInput {
+  spaceId: string;
+  sloIds: string[];
+  burnRate?: SloReportBurnRateInput | undefined;
+}
+export type SloState = "OK" | "WARNING" | "CRITICAL" | "NODATA" | (string & {});
+export type SloNoDataReason = string;
+export interface SloReportState {
+  value: SloState;
+  noDataReason?: string | undefined;
+  transitionedAt?: Date | undefined;
+}
+export interface SloReportBurnRate {
+  windowMinutes: number;
+  value?: number | undefined;
+  estimatedExhaustionTime?: Date | undefined;
+}
+export interface SloReport {
+  sloId: string;
+  state: SloReportState;
+  measuredAt: Date;
+  attainment?: number | undefined;
+  errorBudgetConsumedRatio?: number | undefined;
+  burnRate?: SloReportBurnRate | undefined;
+}
+export type SloReportList = SloReport[];
+export type SloReportErrorCode = "NOT_FOUND" | (string & {});
+export interface SloReportError {
+  sloId: string;
+  errorCode: SloReportErrorCode;
+  message: string;
+}
+export type SloReportErrorList = SloReportError[];
+export interface BatchGetOmniSloReportOutput {
+  reports: SloReport[];
+  errors: SloReportError[];
+}
+export type ExperimentId = string;
+export type ExperimentRunId = string;
+export interface CompleteExperimentRunInput {
+  experimentId: string;
+  runId: string;
+}
+export type ExperimentRunSource = "REPORTED" | "HOSTED" | (string & {});
+export type ExperimentRunStatus =
+  | "RUNNING"
+  | "STOPPING"
+  | "COMPLETED"
+  | "DID_NOT_FINISH"
+  | (string & {});
+export type ExperimentRunStatusReason =
+  | "STOPPED"
+  | "RUNNER_FAILED"
+  | "RESULTS_WRITE_DENIED"
+  | "INTERNAL_ERROR"
+  | "RESULTS_WRITE_FAILED"
+  | (string & {});
+export type DetailText = string | redacted.Redacted<string>;
+export type ProducerKind = "SDK" | "CUSTOM" | (string & {});
+export interface ExperimentProducer {
+  kind: ProducerKind;
+  name: string;
+  version?: string | undefined;
+  externalId?: string | undefined;
+}
+export type RequestTemplate = string | redacted.Redacted<string>;
+export interface AgentCoreRuntimeTarget {
+  endpointArn: string;
+  requestTemplate?: string | redacted.Redacted<string> | undefined;
+  version?: string | undefined;
+}
+export interface HttpsEndpointTarget {
+  url?: string | undefined;
+  version?: string | undefined;
+}
+export interface CustomTarget {
+  version?: string | undefined;
+  endpoint?: string | undefined;
+}
+export type TargetConfig =
+  | { agentCoreRuntime: AgentCoreRuntimeTarget; httpsEndpoint?: undefined; custom?: undefined }
+  | { agentCoreRuntime?: undefined; httpsEndpoint: HttpsEndpointTarget; custom?: undefined }
+  | { agentCoreRuntime?: undefined; httpsEndpoint?: undefined; custom: CustomTarget };
+export interface LatestPassedFilter {
+  endpointArn?: string | undefined;
+}
+export type ControlSource =
+  | { target: TargetConfig; runId?: undefined; latestPassed?: undefined }
+  | { target?: undefined; runId: string; latestPassed?: undefined }
+  | { target?: undefined; runId?: undefined; latestPassed: LatestPassedFilter };
+export type RunRole = "TARGET" | "CONTROL" | (string & {});
+export type DatasetSourceType = "AGENTCORE" | "FILE" | "OTHER" | (string & {});
+export interface ExperimentRunDataset {
+  source: DatasetSourceType;
+  id?: string | undefined;
+  name?: string | undefined;
+  version?: string | undefined;
+  caseCount?: number | undefined;
+  contentHash?: string | undefined;
+}
+export type EvaluatorIdentifier = string;
+export type RatingScale = "NUMERIC" | "CATEGORICAL" | (string & {});
+export type ScoreDirection = "HIGHER_IS_BETTER" | "LOWER_IS_BETTER" | (string & {});
+export interface ExperimentEvaluator {
+  evaluatorId: string;
+  ratingScale?: RatingScale | undefined;
+  scoreDirection?: ScoreDirection | undefined;
+}
+export type ExperimentEvaluatorList = ExperimentEvaluator[];
+export type RuleSource = "FILE" | "INLINE" | (string & {});
+export type EvaluatorLabel = string | redacted.Redacted<string>;
+export type PassLabelList = (string | redacted.Redacted<string>)[];
+export type RuleThreshold =
+  | { minScore: number; maxScore?: undefined; passLabels?: undefined }
+  | { minScore?: undefined; maxScore: number; passLabels?: undefined }
+  | {
+      minScore?: undefined;
+      maxScore?: undefined;
+      passLabels: (string | redacted.Redacted<string>)[];
+    };
+export interface EvaluatorCriterion {
+  evaluatorId: string;
+  threshold: RuleThreshold;
+}
+export type CaseCriterion = { evaluator: EvaluatorCriterion };
+export type CaseCriterionList = CaseCriterion[];
+export interface EvaluatorRef {
+  evaluatorId: string;
+}
+export type RunMetric =
+  | {
+      passRate: Record<string, never>;
+      notScoredRate?: undefined;
+      evaluatorAverage?: undefined;
+      regressedCases?: undefined;
+      fixedCases?: undefined;
+      regressedScores?: undefined;
+      unpairedCaseRate?: undefined;
+    }
+  | {
+      passRate?: undefined;
+      notScoredRate: Record<string, never>;
+      evaluatorAverage?: undefined;
+      regressedCases?: undefined;
+      fixedCases?: undefined;
+      regressedScores?: undefined;
+      unpairedCaseRate?: undefined;
+    }
+  | {
+      passRate?: undefined;
+      notScoredRate?: undefined;
+      evaluatorAverage: EvaluatorRef;
+      regressedCases?: undefined;
+      fixedCases?: undefined;
+      regressedScores?: undefined;
+      unpairedCaseRate?: undefined;
+    }
+  | {
+      passRate?: undefined;
+      notScoredRate?: undefined;
+      evaluatorAverage?: undefined;
+      regressedCases: Record<string, never>;
+      fixedCases?: undefined;
+      regressedScores?: undefined;
+      unpairedCaseRate?: undefined;
+    }
+  | {
+      passRate?: undefined;
+      notScoredRate?: undefined;
+      evaluatorAverage?: undefined;
+      regressedCases?: undefined;
+      fixedCases: Record<string, never>;
+      regressedScores?: undefined;
+      unpairedCaseRate?: undefined;
+    }
+  | {
+      passRate?: undefined;
+      notScoredRate?: undefined;
+      evaluatorAverage?: undefined;
+      regressedCases?: undefined;
+      fixedCases?: undefined;
+      regressedScores: Record<string, never>;
+      unpairedCaseRate?: undefined;
+    }
+  | {
+      passRate?: undefined;
+      notScoredRate?: undefined;
+      evaluatorAverage?: undefined;
+      regressedCases?: undefined;
+      fixedCases?: undefined;
+      regressedScores?: undefined;
+      unpairedCaseRate: Record<string, never>;
+    };
+export type DeltaMode = "ABSOLUTE" | "RATIO" | (string & {});
+export interface ControlBound {
+  minDelta: number;
+  mode: DeltaMode;
+}
+export type GateBound =
+  | { min: number; max?: undefined; vsControl?: undefined }
+  | { min?: undefined; max: number; vsControl?: undefined }
+  | { min?: undefined; max?: undefined; vsControl: ControlBound };
+export interface RunGate {
+  metric: RunMetric;
+  bound?: GateBound | undefined;
+}
+export type RunGateList = RunGate[];
+export interface ExperimentRule {
+  source: RuleSource;
+  name?: string | undefined;
+  caseCriteria?: CaseCriterion[] | undefined;
+  gates: RunGate[];
+  contentHash?: string | undefined;
+}
+export type RunMetadataValue = string | redacted.Redacted<string>;
+export type RunMetadataMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type Description = string | redacted.Redacted<string>;
+export type TraceStatsStatus = "PENDING" | "AVAILABLE" | "UNAVAILABLE" | (string & {});
+export type TraceStatsStatusReason =
+  | "NO_TRACES"
+  | "SPANS_NOT_FOUND"
+  | "ACCESS_DENIED"
+  | "SCAN_LIMIT"
+  | "QUERY_FAILED"
+  | "INTERNAL_ERROR"
+  | (string & {});
+export type TraceAttributeName = "MODEL" | "TOOL_NAME" | "SYSTEM_INSTRUCTIONS" | (string & {});
+export interface TraceAttributeValue {
+  value: string;
+  cases: number;
+}
+export type TraceAttributeValueList = TraceAttributeValue[];
+export interface TraceAttributeStats {
+  name: TraceAttributeName;
+  version: number;
+  distinct: number;
+  valuesHash: string;
+  values: TraceAttributeValue[];
+}
+export type TraceAttributeStatsList = TraceAttributeStats[];
+export type TraceMetricName =
+  | "MODEL_CALLS"
+  | "TOOL_CALLS"
+  | "INPUT_TOKENS"
+  | "OUTPUT_TOKENS"
+  | "TURN_LATENCY_MS"
+  | "FAILED"
+  | (string & {});
+export interface TraceMetricStats {
+  name: TraceMetricName;
+  version: number;
+  count: number;
+  mean?: number | undefined;
+  p50?: number | undefined;
+  p90?: number | undefined;
+}
+export type TraceMetricStatsList = TraceMetricStats[];
+export interface RunTraceStats {
+  status: TraceStatsStatus;
+  statusReason?: TraceStatsStatusReason | undefined;
+  casesRead?: number | undefined;
+  sampled?: boolean | undefined;
+  casesWithSpans?: number | undefined;
+  attributes?: TraceAttributeStats[] | undefined;
+  metrics?: TraceMetricStats[] | undefined;
+  computedAt?: Date | undefined;
+}
+export interface BatchEvaluationProgress {
+  batchEvaluationArn?: string | undefined;
+  totalSessions?: number | undefined;
+  sessionsCompleted?: number | undefined;
+  sessionsInProgress?: number | undefined;
+  sessionsFailed?: number | undefined;
+  sessionsIgnored?: number | undefined;
+}
+export interface ExperimentCaseSummary {
+  casesTotal?: number | undefined;
+  casesReported?: number | undefined;
+  casesDone?: number | undefined;
+  passed?: number | undefined;
+  failed?: number | undefined;
+  completed?: number | undefined;
+  targetError?: number | undefined;
+  timedOut?: number | undefined;
+  notScored?: number | undefined;
+  notRun?: number | undefined;
+  passRate?: number | undefined;
+  notScoredRate?: number | undefined;
+}
+export type LabelCountMap = { [key: string]: number | undefined };
+export interface EvaluatorMetric {
+  evaluatorId: string;
+  average?: number | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  labelCounts?: { [key: string]: number | undefined } | undefined;
+  scoredCount?: number | undefined;
+  passedCount?: number | undefined;
+}
+export type EvaluatorMetricList = EvaluatorMetric[];
+export type Verdict = "PASSED" | "FAILED" | "DID_NOT_FINISH" | (string & {});
+export type VerdictReasonCode =
+  | "PASSED"
+  | "NOT_SCORED_RATE_ABOVE_MAX"
+  | "PASS_RATE_BELOW_MIN"
+  | "AVERAGE_BELOW_MIN"
+  | "AVERAGE_ABOVE_MAX"
+  | "STOPPED"
+  | "RUNNER_FAILED"
+  | "RESULTS_WRITE_DENIED"
+  | "INTERNAL_ERROR"
+  | "BELOW_CONTROL"
+  | "REGRESSED_CASES_ABOVE_MAX"
+  | "FIXED_CASES_BELOW_MIN"
+  | "UNPAIRED_CASE_RATE_ABOVE_MAX"
+  | "SCORE_REGRESSED"
+  | "CONTROL_DID_NOT_FINISH"
+  | "RESULTS_WRITE_FAILED"
+  | (string & {});
+export interface EvaluatorCount {
+  evaluatorId: string;
+  count: number;
+}
+export type EvaluatorCountList = EvaluatorCount[];
+export interface VerdictCheck {
+  metric: RunMetric;
+  bound?: GateBound | undefined;
+  observed?: number | undefined;
+  controlObserved?: number | undefined;
+  delta?: number | undefined;
+  passed: boolean;
+  decisive: boolean;
+  observedByEvaluator?: EvaluatorCount[] | undefined;
+}
+export type VerdictCheckList = VerdictCheck[];
+export interface ExperimentRunDetails {
+  experimentId: string;
+  runId: string;
+  source: ExperimentRunSource;
+  status: ExperimentRunStatus;
+  statusReason?: ExperimentRunStatusReason | undefined;
+  statusDetail?: string | redacted.Redacted<string> | undefined;
+  producer?: ExperimentProducer | undefined;
+  producerPrincipal: string;
+  target: TargetConfig;
+  control?: ControlSource | undefined;
+  controlRunId?: string | undefined;
+  role: RunRole;
+  targetRunId?: string | undefined;
+  dataset?: ExperimentRunDataset | undefined;
+  evaluators?: ExperimentEvaluator[] | undefined;
+  rule?: ExperimentRule | undefined;
+  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+  traceStats?: RunTraceStats | undefined;
+  batchEvaluation?: BatchEvaluationProgress | undefined;
+  summary?: ExperimentCaseSummary | undefined;
+  metrics?: EvaluatorMetric[] | undefined;
+  caseRecordsWritten?: number | undefined;
+  verdict?: Verdict | undefined;
+  verdictReasonCode?: VerdictReasonCode | undefined;
+  verdictReason?: string | undefined;
+  checks?: VerdictCheck[] | undefined;
+  createdAt: Date;
+  startedAt?: Date | undefined;
+  completedAt?: Date | undefined;
+  updatedAt: Date;
+}
+export interface CompleteExperimentRunOutput {
+  run: ExperimentRunDetails;
+}
+export type DomainId = string;
 export type AccessGrantPrincipalType =
   | "IDC_USER"
   | "IDC_GROUP"
@@ -170,6 +549,7 @@ export type AccessGrantPrincipalType =
   | "ACCESS_PROFILE"
   | "ALERT"
   | "AGENT"
+  | "SLO"
   | (string & {});
 export type PrincipalId = string;
 export interface AccessGrantPrincipalAttribute {
@@ -310,12 +690,38 @@ export interface TelemetryRule {
   evaluation?: AlertEvaluation | undefined;
   noData?: NoData | undefined;
 }
-export type Rule = { telemetryRule: TelemetryRule };
+export interface SloBurnRateCondition {
+  windowMinutes: number;
+  shortWindowMinutes?: number | undefined;
+  warningThreshold?: number | undefined;
+  criticalThreshold?: number | undefined;
+}
+export interface SloErrorBudgetCondition {
+  warningThreshold?: number | undefined;
+  criticalThreshold?: number | undefined;
+}
+export type SloAlertCondition =
+  | { burnRate: SloBurnRateCondition; errorBudget?: undefined }
+  | { burnRate?: undefined; errorBudget: SloErrorBudgetCondition };
+export interface SloRule {
+  sloId?: string | undefined;
+  condition?: SloAlertCondition | undefined;
+  evaluation?: AlertEvaluation | undefined;
+  noData?: NoData | undefined;
+}
+export type Rule =
+  | { telemetryRule: TelemetryRule; sloRule?: undefined }
+  | { telemetryRule?: undefined; sloRule: SloRule };
 export type AlertStateList = AlertState[];
 export interface NotificationTrigger {
   stateValues?: AlertState[] | undefined;
 }
-export type NotificationTargetType = "sns" | "slack" | "pagerduty" | (string & {});
+export type NotificationTargetType =
+  | "sns"
+  | "slack"
+  | "pagerduty"
+  | "investigation"
+  | (string & {});
 export type NotificationTargetMetadata = { [key: string]: string | undefined };
 export interface NotificationTarget {
   type: NotificationTargetType;
@@ -375,8 +781,12 @@ export interface CreateAlertOutput {
 export type IdentityProvider = "IAM" | "IDC" | (string & {});
 export type IdentityProviderList = IdentityProvider[];
 export type IdentityCenterInstanceArn = string;
+export interface IdentityCenterCrossRegionConfiguration {
+  enabled: boolean;
+}
 export interface IdentityCenterConfiguration {
   identityCenterInstanceArn?: string | undefined;
+  crossRegionConfiguration?: IdentityCenterCrossRegionConfiguration | undefined;
 }
 export interface IdentityProviderConfiguration {
   identityCenterConfiguration?: IdentityCenterConfiguration | undefined;
@@ -472,12 +882,99 @@ export interface OrganizationDomain {
 export interface CreateDomainForOrganizationOutput {
   organizationDomain: OrganizationDomain;
 }
+export type ExperimentName = string;
+export interface AgentCoreRuntimeDefinition {
+  runtimeArn: string;
+}
+export interface HttpsEndpointDefinition {
+  baseUrl: string;
+}
+export type TargetDefinition =
+  | { agentCoreRuntime: AgentCoreRuntimeDefinition; httpsEndpoint?: undefined; custom?: undefined }
+  | { agentCoreRuntime?: undefined; httpsEndpoint: HttpsEndpointDefinition; custom?: undefined }
+  | { agentCoreRuntime?: undefined; httpsEndpoint?: undefined; custom: Record<string, never> };
+export interface ExperimentTarget {
+  name?: string | undefined;
+  serviceName: string;
+  environment: string;
+  definition: TargetDefinition;
+}
+export type ExperimentType = "DATASET" | (string & {});
+export type ExecutionRoleArn = string;
+export type LogGroupName = string;
+export type TraceLogGroupList = string[];
+export interface DatasetExperimentConfig {
+  executionRoleArn: string;
+  resultsLogGroup: string;
+  traceLogGroups?: string[] | undefined;
+  collectTraceStats?: boolean | undefined;
+}
+export type ExperimentConfig = { dataset: DatasetExperimentConfig };
+export interface CreateExperimentInput {
+  clientToken?: string | undefined;
+  name?: string | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+  target: ExperimentTarget;
+  experimentType: ExperimentType;
+  experimentConfig: ExperimentConfig;
+  tags?: { [key: string]: string | undefined } | undefined;
+}
+export type ExperimentArn = string;
+export interface ExperimentRunSummary {
+  runId: string;
+  source: ExperimentRunSource;
+  status: ExperimentRunStatus;
+  statusReason?: ExperimentRunStatusReason | undefined;
+  producerKind?: ProducerKind | undefined;
+  targetVersion?: string | undefined;
+  datasetSource?: DatasetSourceType | undefined;
+  datasetId?: string | undefined;
+  datasetName?: string | undefined;
+  datasetVersion?: string | undefined;
+  ruleName?: string | undefined;
+  ruleContentHash?: string | undefined;
+  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+  traceStats?: RunTraceStats | undefined;
+  verdict?: Verdict | undefined;
+  verdictReasonCode?: VerdictReasonCode | undefined;
+  verdictReason?: string | undefined;
+  passRate?: number | undefined;
+  controlPassRate?: number | undefined;
+  role: RunRole;
+  controlRunId?: string | undefined;
+  casesTotal?: number | undefined;
+  passed?: number | undefined;
+  createdAt: Date;
+  completedAt?: Date | undefined;
+}
+export interface ExperimentDetails {
+  experimentId: string;
+  experimentArn: string;
+  name?: string | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+  target: ExperimentTarget;
+  experimentType: ExperimentType;
+  experimentConfig: ExperimentConfig;
+  runCount: number;
+  targetRunCount: number;
+  latestRun?: ExperimentRunSummary | undefined;
+  baselineRunId?: string | undefined;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export interface CreateExperimentOutput {
+  experiment: ExperimentDetails;
+}
 export type IntegrationType =
   | "AWS_CONFIG_SLREC"
   | "AWS_CONFIG_AZURE_SLREC"
+  | "GITHUB"
   | "SLACK"
   | "EXTERNAL_AGENT"
   | "AWS_INTEGRATION"
+  | "PAGERDUTY"
+  | "GITHUB_ENTERPRISE"
   | (string & {});
 export interface OAuthCodeCredential {
   authCode: string;
@@ -547,6 +1044,24 @@ export interface Integration {
 export interface CreateIntegrationOutput {
   integration: Integration;
 }
+export type LookupName = string;
+export type LookupDescription = string;
+export type LookupBody = string | redacted.Redacted<string>;
+export type LookupQueryId = string;
+export type KmsKeyArn = string;
+export interface CreateLookupRequest {
+  name: string;
+  description?: string | undefined;
+  body?: string | redacted.Redacted<string> | undefined;
+  queryId?: string | undefined;
+  kmsKeyArn?: string | undefined;
+  tags?: { [key: string]: string | undefined } | undefined;
+  clientToken?: string | undefined;
+}
+export interface CreateLookupResponse {
+  arn: string;
+  createdAt: Date;
+}
 export interface CreateOmniDashboardInput {
   spaceId: string;
   name: string;
@@ -570,6 +1085,105 @@ export interface OmniDashboard {
 export interface CreateOmniDashboardOutput {
   omniDashboard: OmniDashboard;
 }
+export type SloName = string;
+export type SloDescription = string;
+export type SloServiceAttributeValue = string;
+export interface SloServiceAttributes {
+  serviceName: string;
+  serviceNamespace?: string | undefined;
+  cloudProvider?: string | undefined;
+  cloudAccountId?: string | undefined;
+  cloudRegion?: string | undefined;
+  deploymentEnvironmentName?: string | undefined;
+}
+export interface SliEvents {
+  bad?: AlertRuleQuery | undefined;
+  good?: AlertRuleQuery | undefined;
+  total: AlertRuleQuery;
+}
+export interface SliPeriodCondition {
+  comparator: Comparator;
+  threshold: number;
+}
+export interface SliPeriods {
+  periodMinutes?: number | undefined;
+  query: AlertRuleQuery;
+  good?: SliPeriodCondition | undefined;
+  bad?: SliPeriodCondition | undefined;
+}
+export type Sli =
+  | { events: SliEvents; periods?: undefined }
+  | { events?: undefined; periods: SliPeriods };
+export interface SloRollingWindow {
+  days: number;
+}
+export type SloCalendarUnit = "WEEK" | "MONTH" | (string & {});
+export type SloWeekDay =
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY"
+  | (string & {});
+export interface SloCalendarWindow {
+  unit: SloCalendarUnit;
+  weekStartDay?: SloWeekDay | undefined;
+  timeZone?: string | undefined;
+}
+export type SloTimeWindow =
+  | { rolling: SloRollingWindow; calendar?: undefined }
+  | { rolling?: undefined; calendar: SloCalendarWindow };
+export interface SloObjective {
+  target: number;
+  warningBudgetConsumedRatio?: number | undefined;
+  timeWindow: SloTimeWindow;
+}
+export interface CreateOmniSloInput {
+  spaceId: string;
+  name: string;
+  description?: string | undefined;
+  serviceAttributes: SloServiceAttributes;
+  sli: Sli;
+  objective: SloObjective;
+  tags?: { [key: string]: string | undefined } | undefined;
+  clientToken?: string | undefined;
+}
+export type SloBudgetUnit = "EVENTS" | "PERIODS" | (string & {});
+export interface SloErrorBudget {
+  unit: SloBudgetUnit;
+  total?: number | undefined;
+  consumed?: number | undefined;
+}
+export interface SloStateTransitionMeasurement {
+  attainment?: number | undefined;
+  errorBudgetConsumedRatio?: number | undefined;
+  errorBudget?: SloErrorBudget | undefined;
+}
+export interface SloStateInfo {
+  value: SloState;
+  noDataReason?: string | undefined;
+  transitionedAt?: Date | undefined;
+  stateTransitionMeasurement?: SloStateTransitionMeasurement | undefined;
+}
+export interface OmniSlo {
+  name: string;
+  sloId: string;
+  description?: string | undefined;
+  accountId: string;
+  spaceId: string;
+  serviceAttributes?: SloServiceAttributes | undefined;
+  sli: Sli;
+  objective: SloObjective;
+  revision: number;
+  state?: SloStateInfo | undefined;
+  updatedAt: Date;
+  sloArn: string;
+}
+export interface CreateOmniSloOutput {
+  slo: OmniSlo;
+}
 export interface CreateOneTimeDeepLinkCodeInput {
   domainId: string;
   ttlSeconds?: number | undefined;
@@ -582,8 +1196,46 @@ export interface CreateOneTimeDeepLinkCodeOutput {
   deepLinkUrl: string | redacted.Redacted<string>;
   expiresAt: Date;
 }
+export type SpaceDataAccessRoleManagedPolicy =
+  | "MODEL_INFERENCE"
+  | "DEVOPS_AGENT"
+  | "AWS_INTEGRATION"
+  | (string & {});
+export type SpaceDataAccessRoleManagedPolicyList = SpaceDataAccessRoleManagedPolicy[];
+export interface SpaceDataAccessRoleConfiguration {
+  includePolicies?: SpaceDataAccessRoleManagedPolicy[] | undefined;
+}
+export interface AgentCoreEvaluationRoleConfiguration {}
+export interface CreateProvisioningRolesForOrganizationInput {
+  domainId: string;
+  targetAccountId: string;
+  spaceDataAccessRoleConfiguration?: SpaceDataAccessRoleConfiguration | undefined;
+  agentCoreEvaluationRoleConfiguration?: AgentCoreEvaluationRoleConfiguration | undefined;
+  clientToken?: string | undefined;
+}
+export interface ProvisioningRole {
+  arn: string;
+}
+export interface SpaceDataAccessRole {
+  arn: string;
+}
+export interface DatasetIntegrationRole {
+  arn: string;
+}
+export interface AgentCoreEvaluationRole {
+  arn: string;
+}
+export interface CreateProvisioningRolesForOrganizationOutput {
+  provisioningRole: ProvisioningRole;
+  spaceDataAccessRole: SpaceDataAccessRole;
+  datasetIntegrationRole: DatasetIntegrationRole;
+  agentCoreEvaluationRole?: AgentCoreEvaluationRole | undefined;
+}
+export type RegionName = string;
+export interface SpaceIdentityCenterConfiguration {
+  region: string;
+}
 export type EncryptionStrategy = "AWS_OWNED" | "CUSTOMER_MANAGED" | (string & {});
-export type KmsKeyArn = string;
 export interface EncryptionConfiguration {
   encryptionStrategy: EncryptionStrategy;
   kmsKeyArn?: string | undefined;
@@ -591,6 +1243,7 @@ export interface EncryptionConfiguration {
 export interface CreateSpaceInput {
   name: string;
   domainId: string;
+  identityCenterConfiguration?: SpaceIdentityCenterConfiguration | undefined;
   dataAccessRoleArn: string;
   agentCoreEvaluationRoleArn?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
@@ -604,6 +1257,7 @@ export interface Space {
   spaceArn: string;
   domainArn?: string | undefined;
   region: string;
+  identityCenterConfiguration?: SpaceIdentityCenterConfiguration | undefined;
   ownerAccountId: string;
   dataAccessRoleArn: string;
   createdAt: Date;
@@ -662,6 +1316,15 @@ export interface DeleteDomainForOrganizationInput {
   domainId: string;
 }
 export interface DeleteDomainForOrganizationOutput {}
+export interface DeleteExperimentInput {
+  experimentId: string;
+}
+export interface DeleteExperimentOutput {}
+export interface DeleteExperimentRunInput {
+  experimentId: string;
+  runId: string;
+}
+export interface DeleteExperimentRunOutput {}
 export type IntegrationIdentifier =
   | { integrationId: string; integrationArn?: undefined; integrationName?: undefined }
   | { integrationId?: undefined; integrationArn: string; integrationName?: undefined }
@@ -670,11 +1333,22 @@ export interface DeleteIntegrationInput {
   identifier: IntegrationIdentifier;
 }
 export interface DeleteIntegrationOutput {}
+export type LookupIdentifier = string;
+export interface DeleteLookupRequest {
+  identifier: string;
+}
+export interface DeleteLookupResponse {}
 export interface DeleteOmniDashboardInput {
   spaceId: string;
   dashboardId: string;
 }
 export interface DeleteOmniDashboardOutput {}
+export interface DeleteOmniSloInput {
+  spaceId: string;
+  sloId: string;
+  force?: boolean | undefined;
+}
+export interface DeleteOmniSloOutput {}
 export interface DeleteSpaceInput {
   spaceId: string;
 }
@@ -794,7 +1468,14 @@ export type OperationIdentifierSets = { [key: string]: string | undefined }[];
 export type OperationDetails = {
   [key: string]: { [key: string]: string | undefined }[] | undefined;
 };
-export type Signal = "LOGS" | "METRICS" | "TRACES" | "CONFIG" | "UNKNOWN" | (string & {});
+export type Signal =
+  | "LOGS"
+  | "METRICS"
+  | "TRACES"
+  | "CONFIG"
+  | "UNKNOWN"
+  | "PROFILES"
+  | (string & {});
 export type SignalSet = Signal[];
 export type MetadataAttributeMap = { [key: string]: string | undefined };
 export interface MetricSemantics {
@@ -803,6 +1484,7 @@ export interface MetricSemantics {
 }
 export type MetricAggregationTemporality = "delta" | "cumulative" | (string & {});
 export type MetricMonotonicity = "monotonic" | "non_monotonic" | (string & {});
+export type MetricOperationList = string[];
 export interface MetricMetadata {
   name?: string | undefined;
   preferredStat?: string | undefined;
@@ -811,6 +1493,7 @@ export interface MetricMetadata {
   semantics?: MetricSemantics | undefined;
   aggregationTemporality?: MetricAggregationTemporality | undefined;
   monotonicity?: MetricMonotonicity | undefined;
+  operations?: string[] | undefined;
 }
 export type MetricMetadataList = MetricMetadata[];
 export interface NodeSemantics {
@@ -830,11 +1513,19 @@ export interface TraceMetadata {
   attributes?: { [key: string]: string | undefined } | undefined;
 }
 export type TraceMetadataList = TraceMetadata[];
+export type ProfileMetadataAttributeName = string;
+export type ProfileMetadataAttributeValue = string;
+export type ProfileMetadataAttributeMap = { [key: string]: string | undefined };
+export interface ProfileMetadata {
+  attributes?: { [key: string]: string | undefined } | undefined;
+}
+export type ProfileMetadataList = ProfileMetadata[];
 export interface Metadata {
   metrics?: MetricMetadata[] | undefined;
   semantics?: NodeSemantics | undefined;
   logs?: LogMetadata[] | undefined;
   traces?: TraceMetadata[] | undefined;
+  profiles?: ProfileMetadata[] | undefined;
 }
 export interface EdgeTrafficStats {
   bytes?: number | undefined;
@@ -910,6 +1601,19 @@ export interface GetDomainForOrganizationInput {
 export interface GetDomainForOrganizationOutput {
   organizationDomain: OrganizationDomain;
 }
+export interface GetExperimentInput {
+  experimentId: string;
+}
+export interface GetExperimentOutput {
+  experiment: ExperimentDetails;
+}
+export interface GetExperimentRunInput {
+  experimentId: string;
+  runId: string;
+}
+export interface GetExperimentRunOutput {
+  run: ExperimentRunDetails;
+}
 export interface GetIntegrationInput {
   identifier: IntegrationIdentifier;
 }
@@ -918,11 +1622,61 @@ export interface GetIntegrationOutput {
 }
 export interface GetIntelligenceConfigurationInput {}
 export type IntelligenceKmsKeyArn = string;
+export type IntelligenceNotificationTargetType = "sns" | "slack" | "pagerduty" | (string & {});
+export type IntelligenceNotificationTargetMetadata = { [key: string]: string | undefined };
+export interface IntelligenceNotificationTarget {
+  type: IntelligenceNotificationTargetType;
+  arn: string;
+  metadata?: { [key: string]: string | undefined } | undefined;
+}
+export type IntelligenceNotificationServiceName = string;
+export type IntelligenceNotificationServiceNameList = string[];
+export type ObservationSeverity = "LOW" | "MEDIUM" | "HIGH" | (string & {});
+export interface IntelligenceNotificationFilter {
+  services?: string[] | undefined;
+  minimumSeverity?: ObservationSeverity | undefined;
+}
+export interface IntelligenceNotificationTargetEntry {
+  targetId?: string | undefined;
+  target: IntelligenceNotificationTarget;
+  filter?: IntelligenceNotificationFilter | undefined;
+}
+export type IntelligenceNotificationTargetList = IntelligenceNotificationTargetEntry[];
+export interface AutoInvestigationEntry {
+  integrationArn: string;
+  minimumSeverity?: ObservationSeverity | undefined;
+}
+export type AutoInvestigationEntryList = AutoInvestigationEntry[];
 export interface GetIntelligenceConfigurationOutput {
   accountId: string;
+  intelligenceEnabled?: boolean | undefined;
   kmsKeyArn?: string | undefined;
   updatedAt: Date;
   createdAt: Date;
+  notificationTargets?: IntelligenceNotificationTargetEntry[] | undefined;
+  autoInvestigations?: AutoInvestigationEntry[] | undefined;
+}
+export interface GetLookupRequest {
+  identifier: string;
+}
+export type LookupColumnName = string;
+export type LookupColumnList = string[];
+export interface GetLookupResponse {
+  name: string;
+  arn: string;
+  description?: string | undefined;
+  columns: string[];
+  rowCount: number;
+  sizeBytes: number;
+  kmsKeyArn?: string | undefined;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export interface GetLookupDataRequest {
+  identifier: string;
+}
+export interface GetLookupDataResponse {
+  rows: string | redacted.Redacted<string>;
 }
 export interface GetOmniDashboardInput {
   spaceId: string;
@@ -930,6 +1684,13 @@ export interface GetOmniDashboardInput {
 }
 export interface GetOmniDashboardOutput {
   omniDashboard: OmniDashboard;
+}
+export interface GetOmniSloInput {
+  spaceId: string;
+  sloId: string;
+}
+export interface GetOmniSloOutput {
+  slo: OmniSlo;
 }
 export interface GetSpaceInput {
   spaceId: string;
@@ -942,7 +1703,7 @@ export interface SpaceCredentialRequestContext {
   domainId?: string | undefined;
   targetAccountId?: string | undefined;
 }
-export type OrganizationCredentialType = "SPACE_OPERATION" | (string & {});
+export type OrganizationCredentialType = "SPACE_OPERATION" | "PROVISIONING" | (string & {});
 export interface GetSpaceCredentialsForOrganizationInput {
   context: SpaceCredentialRequestContext;
   credentialType: OrganizationCredentialType;
@@ -1055,12 +1816,14 @@ export interface ListAccessProfilesOutput {
 }
 export type AlertNameFilterList = string[];
 export type AlertIdFilterList = string[];
+export type SloIdFilterList = string[];
 export interface AlertFilterCriteria {
   names?: string[] | undefined;
   namePrefix?: string | undefined;
   ids?: string[] | undefined;
   stateValue?: AlertState[] | undefined;
   notificationsEnabled?: boolean | undefined;
+  sloIds?: string[] | undefined;
 }
 export type AlertSortField = "NAME" | "STATE" | (string & {});
 export type AlertSortOrder = "ASC" | "DESC" | (string & {});
@@ -1076,6 +1839,7 @@ export interface AlertSummary {
   name: string;
   alertId?: string | undefined;
   spaceId?: string | undefined;
+  sloId?: string | undefined;
   profileId?: string | undefined;
   notificationStatus?: NotificationStatus | undefined;
   state: AlertStateInfo;
@@ -1131,6 +1895,42 @@ export interface ListDomainsOutput {
   items: DomainSummary[];
   nextToken?: string | undefined;
 }
+export interface ListExperimentRunsInput {
+  experimentId: string;
+  maxResults?: number | undefined;
+  nextToken?: string | undefined;
+}
+export type ExperimentRunSummaryList = ExperimentRunSummary[];
+export interface ListExperimentRunsOutput {
+  items: ExperimentRunSummary[];
+  nextToken?: string | undefined;
+}
+export interface ListExperimentsInput {
+  maxResults?: number | undefined;
+  nextToken?: string | undefined;
+  experimentType?: ExperimentType | undefined;
+  targetServiceName?: string | undefined;
+  createdAfter?: Date | undefined;
+  createdBefore?: Date | undefined;
+}
+export interface ExperimentSummary {
+  experimentId: string;
+  experimentArn: string;
+  name?: string | undefined;
+  target: ExperimentTarget;
+  experimentType: ExperimentType;
+  experimentConfig: ExperimentConfig;
+  runCount: number;
+  targetRunCount: number;
+  latestRun?: ExperimentRunSummary | undefined;
+  baselineRunId?: string | undefined;
+  createdAt: Date;
+}
+export type ExperimentSummaryList = ExperimentSummary[];
+export interface ListExperimentsOutput {
+  items: ExperimentSummary[];
+  nextToken?: string | undefined;
+}
 export interface ListIntegrationsInput {
   integrationType?: IntegrationType | undefined;
   status?: IntegrationStatus | undefined;
@@ -1141,6 +1941,25 @@ export interface ListIntegrationsInput {
 export type IntegrationList = Integration[];
 export interface ListIntegrationsOutput {
   items: Integration[];
+  nextToken?: string | undefined;
+}
+export interface ListLookupsRequest {
+  maxResults?: number | undefined;
+  nextToken?: string | undefined;
+}
+export interface LookupSummary {
+  name: string;
+  arn: string;
+  description?: string | undefined;
+  columns: string[];
+  rowCount: number;
+  sizeBytes: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export type LookupSummaryList = LookupSummary[];
+export interface ListLookupsResponse {
+  items: LookupSummary[];
   nextToken?: string | undefined;
 }
 export interface ListOmniDashboardsInput {
@@ -1162,6 +1981,39 @@ export interface OmniDashboardSummary {
 export type OmniDashboardSummaryList = OmniDashboardSummary[];
 export interface ListOmniDashboardsOutput {
   items: OmniDashboardSummary[];
+  nextToken?: string | undefined;
+}
+export type SloNameFilterList = string[];
+export type SloStateList = SloState[];
+export interface SloFilterCriteria {
+  namePrefix?: string | undefined;
+  names?: string[] | undefined;
+  ids?: string[] | undefined;
+  stateValue?: SloState[] | undefined;
+}
+export type SloSortField = "NAME" | "STATE" | (string & {});
+export type SloSortOrder = "ASC" | "DESC" | (string & {});
+export interface ListOmniSlosInput {
+  spaceId: string;
+  filterCriteria?: SloFilterCriteria | undefined;
+  sortBy?: SloSortField | undefined;
+  sortOrder?: SloSortOrder | undefined;
+  nextToken?: string | undefined;
+  maxResults?: number | undefined;
+}
+export interface OmniSloSummary {
+  name: string;
+  sloId: string;
+  spaceId: string;
+  serviceAttributes?: SloServiceAttributes | undefined;
+  objective?: SloObjective | undefined;
+  state?: SloStateInfo | undefined;
+  updatedAt: Date;
+  sloArn: string;
+}
+export type OmniSloSummaryList = OmniSloSummary[];
+export interface ListOmniSlosOutput {
+  items: OmniSloSummary[];
   nextToken?: string | undefined;
 }
 export interface ListSpacesInput {
@@ -1243,16 +2095,116 @@ export interface ListViewsResponse {
   items: ViewSummary[];
   nextToken?: string | undefined;
 }
+export interface ReportedRunInfo {
+  producer: ExperimentProducer;
+  rule?: ExperimentRule | undefined;
+  control?: ControlSource | undefined;
+  evaluators?: ExperimentEvaluator[] | undefined;
+  target?: TargetConfig | undefined;
+  dataset: ExperimentRunDataset;
+  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+  startedAt?: Date | undefined;
+}
+export type CaseId = string;
+export type CaseExecutionStatus =
+  | "COMPLETED"
+  | "TARGET_ERROR"
+  | "TIMED_OUT"
+  | "NOT_RUN"
+  | (string & {});
+export type CaseStatusReason =
+  | "TARGET_INVOKE_ERROR"
+  | "TARGET_RESPONSE_INVALID"
+  | "TURN_TIME_LIMIT"
+  | "RUN_STOPPED"
+  | "SCORING_THROTTLED"
+  | "SCORING_ERROR"
+  | "EVALUATOR_ERROR"
+  | "SPANS_MISSING"
+  | (string & {});
+export type ExperimentTraceId = string;
+export type CaseText = string | redacted.Redacted<string>;
+export type TruncatedField = "input" | "output" | (string & {});
+export type TruncatedFieldList = TruncatedField[];
+export interface CaseTurn {
+  traceId?: string | undefined;
+  input?: string | redacted.Redacted<string> | undefined;
+  output?: string | redacted.Redacted<string> | undefined;
+  truncated?: TruncatedField[] | undefined;
+}
+export type CaseTurnList = CaseTurn[];
+export type ScoringErrorCode =
+  | "SCORING_THROTTLED"
+  | "SCORING_ERROR"
+  | "EVALUATOR_ERROR"
+  | "SPANS_MISSING"
+  | (string & {});
+export interface ScoringError {
+  code: ScoringErrorCode;
+}
+export interface CaseEvaluatorResult {
+  evaluatorId: string;
+  score?: number | undefined;
+  label?: string | redacted.Redacted<string> | undefined;
+  explanation?: string | redacted.Redacted<string> | undefined;
+  explanationTruncated?: boolean | undefined;
+  error?: ScoringError | undefined;
+}
+export type CaseEvaluatorResultList = CaseEvaluatorResult[];
+export interface ExperimentCaseResult {
+  caseId: string;
+  sessionId?: string | undefined;
+  executionStatus: CaseExecutionStatus;
+  statusReason?: CaseStatusReason | undefined;
+  turns?: CaseTurn[] | undefined;
+  evaluators?: CaseEvaluatorResult[] | undefined;
+}
+export type ExperimentCaseResultList = ExperimentCaseResult[];
+export interface PutExperimentRunResultsInput {
+  experimentId: string;
+  runId: string;
+  clientToken?: string | undefined;
+  run?: ReportedRunInfo | undefined;
+  results: ExperimentCaseResult[];
+}
+export type CaseStatus =
+  | "PASSED"
+  | "FAILED"
+  | "COMPLETED"
+  | "TARGET_ERROR"
+  | "TIMED_OUT"
+  | "NOT_SCORED"
+  | "NOT_RUN"
+  | (string & {});
+export interface CaseWriteResult {
+  caseId: string;
+  status: CaseStatus;
+  statusReason?: CaseStatusReason | undefined;
+}
+export type CaseWriteResultList = CaseWriteResult[];
+export interface PutExperimentRunResultsOutput {
+  experimentId: string;
+  runId: string;
+  caseWrites: CaseWriteResult[];
+  runCreated: boolean;
+}
 export interface PutIntelligenceConfigurationInput {
+  intelligenceEnabled?: boolean | undefined;
   kmsKeyArn?: string | undefined;
   removeKmsKey?: boolean | undefined;
   clientToken?: string | undefined;
+  notificationTargets?: IntelligenceNotificationTargetEntry[] | undefined;
+  autoInvestigations?: AutoInvestigationEntry[] | undefined;
 }
 export interface PutIntelligenceConfigurationOutput {
   accountId: string;
+  intelligenceEnabled?: boolean | undefined;
   kmsKeyArn?: string | undefined;
   updatedAt: Date;
   createdAt: Date;
+  notificationTargets?: IntelligenceNotificationTargetEntry[] | undefined;
+  autoInvestigations?: AutoInvestigationEntry[] | undefined;
 }
 export type SearchPrincipalsNextToken = string;
 export interface SearchPrincipalsInput {
@@ -1274,6 +2226,20 @@ export interface SearchPrincipalsOutput {
   results: PrincipalSearchResult[];
   nextToken?: string | undefined;
 }
+export interface StartExperimentRunInput {
+  experimentId: string;
+  clientToken?: string | undefined;
+  rule?: ExperimentRule | undefined;
+  evaluators: ExperimentEvaluator[];
+  target: TargetConfig;
+  dataset: ExperimentRunDataset;
+  control?: ControlSource | undefined;
+  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+}
+export interface StartExperimentRunOutput {
+  run: ExperimentRunDetails;
+}
 export interface StartTelemetryQueryRequest {
   queryString: string;
   sessionId: string;
@@ -1287,6 +2253,14 @@ export interface StartTelemetryQuerySessionRequest {
 }
 export interface StartTelemetryQuerySessionResponse {
   sessionId: string;
+}
+export interface StopExperimentRunInput {
+  experimentId: string;
+  runId: string;
+  detail?: string | redacted.Redacted<string> | undefined;
+}
+export interface StopExperimentRunOutput {
+  run: ExperimentRunDetails;
 }
 export interface StopTelemetryQueryRequest {
   queryId: string;
@@ -1334,6 +2308,17 @@ export interface UpdateDomainForOrganizationInput {
 export interface UpdateDomainForOrganizationOutput {
   organizationDomain: OrganizationDomain;
 }
+export type ExperimentRunIdOrEmpty = string;
+export interface UpdateExperimentInput {
+  experimentId: string;
+  name?: string | undefined;
+  description?: string | redacted.Redacted<string> | undefined;
+  experimentConfig?: ExperimentConfig | undefined;
+  baselineRunId?: string | undefined;
+}
+export interface UpdateExperimentOutput {
+  experiment: ExperimentDetails;
+}
 export interface UpdateIntegrationInput {
   identifier: IntegrationIdentifier;
   credential?: IntegrationCredential | undefined;
@@ -1342,6 +2327,17 @@ export interface UpdateIntegrationInput {
 }
 export interface UpdateIntegrationOutput {
   integration?: Integration | undefined;
+}
+export interface UpdateLookupRequest {
+  identifier: string;
+  description?: string | undefined;
+  body?: string | redacted.Redacted<string> | undefined;
+  queryId?: string | undefined;
+  kmsKeyArn?: string | undefined;
+}
+export interface UpdateLookupResponse {
+  arn: string;
+  updatedAt: Date;
 }
 export interface UpdateOmniDashboardInput {
   spaceId: string;
@@ -1353,8 +2349,19 @@ export interface UpdateOmniDashboardInput {
 export interface UpdateOmniDashboardOutput {
   omniDashboard: OmniDashboard;
 }
+export interface UpdateOmniSloInput {
+  spaceId: string;
+  sloId: string;
+  name?: string | undefined;
+  description?: string | undefined;
+  serviceAttributes?: SloServiceAttributes | undefined;
+  sli?: Sli | undefined;
+  objective?: SloObjective | undefined;
+}
+export interface UpdateOmniSloOutput {}
 export interface UpdateSpaceInput {
   spaceId: string;
+  identityCenterConfiguration?: SpaceIdentityCenterConfiguration | undefined;
   name?: string | undefined;
   agentCoreEvaluationRoleArn?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
@@ -1376,6 +2383,89 @@ export interface UpdateViewResponse {
   updatedAt: Date;
   arn: string;
 }
+export type BatchGetOmniSloReportError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Returns the current measurements of up to 50 SLOs in one space: state,
+ * attainment, error budget consumed, burn rate over one recent window, and the
+ * estimated time the budget runs out.
+ *
+ * GetOmniSlo and ListOmniSlos report the measurement taken when the state last
+ * changed; this operation reports it as of now. Each requested SLO appears exactly
+ * once, in reports or in errors. An SLO that does not exist in the space is a
+ * NOT_FOUND entry in errors, not a failure of the call.
+ */
+export const batchGetOmniSloReport: API.OperationMethod<
+  BatchGetOmniSloReportInput & RegionInput,
+  BatchGetOmniSloReportOutput,
+  BatchGetOmniSloReportError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3297, __c103, 1) as any as S.Schema<BatchGetOmniSloReportInput>,
+  output: __S(3304, __c103, 8) as any as S.Schema<BatchGetOmniSloReportOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "BatchGetOmniSloReport",
+  telemetry: TELEMETRY,
+  span: "BatchGetOmniSloReport",
+}));
+
+export type CompleteExperimentRunError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Completes a run that is reported from the caller's code.
+ *
+ * Call this after reporting the run's cases with PutExperimentRunResults. The run's status
+ * becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict.
+ * Cases that were never reported count as not run. The run record is written to the run's log
+ * stream in the experiment's results log group.
+ *
+ * After the run ends, PutExperimentRunResults calls for it fail with a ConflictException
+ * (RUN_TERMINAL).
+ */
+export const completeExperimentRun: API.OperationMethod<
+  CompleteExperimentRunInput & RegionInput,
+  CompleteExperimentRunOutput,
+  CompleteExperimentRunError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3680, __c115, 0) as any as S.Schema<CompleteExperimentRunInput>,
+  output: __S(3818, __c119, 10) as any as S.Schema<CompleteExperimentRunOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CompleteExperimentRun",
+  telemetry: TELEMETRY,
+  span: "CompleteExperimentRun",
+}));
+
 export type CreateAccessGrantError =
   | AccessDeniedException
   | ConflictException
@@ -1399,8 +2489,8 @@ export const createAccessGrant: API.OperationMethod<
   CreateAccessGrantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<CreateAccessGrantInput>,
-  output: __S(2665, __c83, 9) as any as S.Schema<CreateAccessGrantOutput>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateAccessGrantInput>,
+  output: __S(137, __c4, 9) as any as S.Schema<CreateAccessGrantOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1439,8 +2529,8 @@ export const createAccessProfile: API.OperationMethod<
   CreateAccessProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<CreateAccessProfileInput>,
-  output: __S(2753, __c86, 1) as any as S.Schema<CreateAccessProfileOutput>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateAccessProfileInput>,
+  output: __S(193, __c6, 1) as any as S.Schema<CreateAccessProfileOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1479,8 +2569,8 @@ export const createAlert: API.OperationMethod<
   CreateAlertError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateAlertInput>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateAlertOutput>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateAlertInput>,
+  output: __S(225, __c7, 1) as any as S.Schema<CreateAlertOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1518,8 +2608,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateDomainInput>,
-  output: __S(193, __c6, 1) as any as S.Schema<CreateDomainOutput>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateDomainInput>,
+  output: __S(481, __c15, 1) as any as S.Schema<CreateDomainOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1555,8 +2645,8 @@ export const createDomainAccessGrantForOrganization: API.OperationMethod<
   CreateDomainAccessGrantForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<CreateDomainAccessGrantForOrganizationInput>,
-  output: __S(257, __c8, 1) as any as S.Schema<CreateDomainAccessGrantForOrganizationOutput>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateDomainAccessGrantForOrganizationInput>,
+  output: __S(545, __c17, 1) as any as S.Schema<CreateDomainAccessGrantForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1591,8 +2681,8 @@ export const createDomainForOrganization: API.OperationMethod<
   CreateDomainForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateDomainForOrganizationInput>,
-  output: __S(321, __c10, 1) as any as S.Schema<CreateDomainForOrganizationOutput>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateDomainForOrganizationInput>,
+  output: __S(609, __c19, 1) as any as S.Schema<CreateDomainForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1606,6 +2696,48 @@ export const createDomainForOrganization: API.OperationMethod<
   operationName: "CreateDomainForOrganization",
   telemetry: TELEMETRY,
   span: "CreateDomainForOrganization",
+}));
+
+export type CreateExperimentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates an experiment.
+ *
+ * An experiment defines the target its runs are tested against and the configuration for its type; each run
+ * specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration
+ * can be changed later, but the target and type cannot.
+ *
+ * Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to
+ * modify it, and DeleteExperiment to remove it.
+ */
+export const createExperiment: API.OperationMethod<
+  CreateExperimentInput & RegionInput,
+  CreateExperimentOutput,
+  CreateExperimentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<CreateExperimentInput>,
+  output: __S(737, __c23, 1) as any as S.Schema<CreateExperimentOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateExperiment",
+  telemetry: TELEMETRY,
+  span: "CreateExperiment",
 }));
 
 export type CreateIntegrationError =
@@ -1627,8 +2759,8 @@ export const createIntegration: API.OperationMethod<
   CreateIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateIntegrationInput>,
-  output: __S(384, __c12, 0) as any as S.Schema<CreateIntegrationOutput>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateIntegrationInput>,
+  output: __S(800, __c25, 0) as any as S.Schema<CreateIntegrationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1643,6 +2775,45 @@ export const createIntegration: API.OperationMethod<
   operationName: "CreateIntegration",
   telemetry: TELEMETRY,
   span: "CreateIntegration",
+}));
+
+export type CreateLookupError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates a lookup table from CSV content.
+ *
+ * A lookup table is a named set of rows that telemetry queries can join
+ * against. Every column is stored as a string. Lookup table names must be
+ * unique within the account and Region.
+ */
+export const createLookup: API.OperationMethod<
+  CreateLookupRequest & RegionInput,
+  CreateLookupResponse,
+  CreateLookupError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<CreateLookupRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<CreateLookupResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateLookup",
+  telemetry: TELEMETRY,
+  span: "CreateLookup",
 }));
 
 export type CreateOmniDashboardError =
@@ -1666,8 +2837,8 @@ export const createOmniDashboard: API.OperationMethod<
   CreateOmniDashboardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateOmniDashboardInput>,
-  output: __S(513, __c16, 1) as any as S.Schema<CreateOmniDashboardOutput>,
+  input: __S(928, __c29, 0) as any as S.Schema<CreateOmniDashboardInput>,
+  output: __S(961, __c30, 1) as any as S.Schema<CreateOmniDashboardOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1683,6 +2854,45 @@ export const createOmniDashboard: API.OperationMethod<
   operationName: "CreateOmniDashboard",
   telemetry: TELEMETRY,
   span: "CreateOmniDashboard",
+}));
+
+export type CreateOmniSloError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates a service level objective (SLO) within a space.
+ *
+ * The SLO measures a service against a reliability target over a time window.
+ */
+export const createOmniSlo: API.OperationMethod<
+  CreateOmniSloInput & RegionInput,
+  CreateOmniSloOutput,
+  CreateOmniSloError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c31, 0) as any as S.Schema<CreateOmniSloInput>,
+  output: __S(1025, __c32, 1) as any as S.Schema<CreateOmniSloOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateOmniSlo",
+  telemetry: TELEMETRY,
+  span: "CreateOmniSlo",
 }));
 
 export type CreateOneTimeDeepLinkCodeError =
@@ -1704,8 +2914,8 @@ export const createOneTimeDeepLinkCode: API.OperationMethod<
   CreateOneTimeDeepLinkCodeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateOneTimeDeepLinkCodeInput>,
-  output: __S(545, __c17, 1) as any as S.Schema<CreateOneTimeDeepLinkCodeOutput>,
+  input: __S(1152, __c36, 0) as any as S.Schema<CreateOneTimeDeepLinkCodeInput>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateOneTimeDeepLinkCodeOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1719,6 +2929,58 @@ export const createOneTimeDeepLinkCode: API.OperationMethod<
   operationName: "CreateOneTimeDeepLinkCode",
   telemetry: TELEMETRY,
   span: "CreateOneTimeDeepLinkCode",
+}));
+
+export type CreateProvisioningRolesForOrganizationError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Creates the IAM roles that an organization member account needs before a
+ * space can be set up in it: the provisioning role, the space data access role,
+ * and the dataset integration role. It also creates an AgentCore evaluation role
+ * when `agentCoreEvaluationRoleConfiguration` is set.
+ * The provisioning role is reused when it already exists in the target account.
+ * The other roles are created once per `clientToken`: retrying with the same
+ * token and input returns the same roles.
+ *
+ * The caller must be the organization's management account or a delegated
+ * administrator with an access grant on the organization domain. The target
+ * account must be an active member of the same organization as the domain, and
+ * must not be the management account.
+ *
+ * Fails with ServiceQuotaExceededException when the target member account
+ * already has the maximum number of roles of a type the call creates, or has
+ * reached an IAM quota.
+ */
+export const createProvisioningRolesForOrganization: API.OperationMethod<
+  CreateProvisioningRolesForOrganizationInput & RegionInput,
+  CreateProvisioningRolesForOrganizationOutput,
+  CreateProvisioningRolesForOrganizationError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1185, __c37, 1) as any as S.Schema<CreateProvisioningRolesForOrganizationInput>,
+  output: __S(1187, __c37, 3) as any as S.Schema<CreateProvisioningRolesForOrganizationOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateProvisioningRolesForOrganization",
+  telemetry: TELEMETRY,
+  span: "CreateProvisioningRolesForOrganization",
 }));
 
 export type CreateSpaceError =
@@ -1742,8 +3004,8 @@ export const createSpace: API.OperationMethod<
   CreateSpaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreateSpaceInput>,
-  output: __S(610, __c19, 2) as any as S.Schema<CreateSpaceOutput>,
+  input: __S(1248, __c39, 0) as any as S.Schema<CreateSpaceInput>,
+  output: __S(1283, __c40, 3) as any as S.Schema<CreateSpaceOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1782,8 +3044,8 @@ export const createView: API.OperationMethod<
   CreateViewError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateViewRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<CreateViewResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<CreateViewRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<CreateViewResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1817,8 +3079,8 @@ export const deleteAccessGrant: API.OperationMethod<
   DeleteAccessGrantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeleteAccessGrantInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteAccessGrantOutput>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteAccessGrantInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAccessGrantOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1852,8 +3114,8 @@ export const deleteAccessProfile: API.OperationMethod<
   DeleteAccessProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteAccessProfileInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteAccessProfileOutput>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DeleteAccessProfileInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAccessProfileOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1886,8 +3148,8 @@ export const deleteAlert: API.OperationMethod<
   DeleteAlertError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteAlertInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteAlertOutput>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteAlertInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAlertOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1921,8 +3183,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteDomainInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteDomainOutput>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteDomainInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteDomainOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1957,8 +3219,8 @@ export const deleteDomainAccessGrantForOrganization: API.OperationMethod<
   DeleteDomainAccessGrantForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteDomainAccessGrantForOrganizationInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteDomainAccessGrantForOrganizationOutput>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteDomainAccessGrantForOrganizationInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteDomainAccessGrantForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1993,8 +3255,8 @@ export const deleteDomainForOrganization: API.OperationMethod<
   DeleteDomainForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteDomainForOrganizationInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteDomainForOrganizationOutput>,
+  input: __S(1536, __c48, 0) as any as S.Schema<DeleteDomainForOrganizationInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteDomainForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2008,6 +3270,93 @@ export const deleteDomainForOrganization: API.OperationMethod<
   operationName: "DeleteDomainForOrganization",
   telemetry: TELEMETRY,
   span: "DeleteDomainForOrganization",
+}));
+
+export type DeleteExperimentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes an experiment and its runs.
+ *
+ * The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a
+ * ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not
+ * exist or was already deleted succeeds.
+ *
+ * A large experiment can take more than one call: while the delete is still in progress, the call fails with a
+ * ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
+ */
+export const deleteExperiment: API.OperationMethod<
+  DeleteExperimentInput & RegionInput,
+  DeleteExperimentOutput,
+  DeleteExperimentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1568, __c49, 0) as any as S.Schema<DeleteExperimentInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteExperimentOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteExperiment",
+  telemetry: TELEMETRY,
+  span: "DeleteExperiment",
+}));
+
+export type DeleteExperimentRunError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes a run that has ended.
+ *
+ * Also deletes the run's stored results and cases, and the live control run of a target run.
+ * Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are
+ * kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a
+ * ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted
+ * succeeds, but the experiment must exist.
+ *
+ * Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or
+ * complete it first. Also fails with RUN_REFERENCED for a live control run while its target run
+ * exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more
+ * than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call
+ * continues it.
+ */
+export const deleteExperimentRun: API.OperationMethod<
+  DeleteExperimentRunInput & RegionInput,
+  DeleteExperimentRunOutput,
+  DeleteExperimentRunError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1600, __c50, 0) as any as S.Schema<DeleteExperimentRunInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteExperimentRunOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteExperimentRun",
+  telemetry: TELEMETRY,
+  span: "DeleteExperimentRun",
 }));
 
 export type DeleteIntegrationError =
@@ -2025,8 +3374,8 @@ export const deleteIntegration: API.OperationMethod<
   DeleteIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteIntegrationInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteIntegrationOutput>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteIntegrationInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteIntegrationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2039,6 +3388,41 @@ export const deleteIntegration: API.OperationMethod<
   operationName: "DeleteIntegration",
   telemetry: TELEMETRY,
   span: "DeleteIntegration",
+}));
+
+export type DeleteLookupError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes the specified lookup table.
+ *
+ * Queries that join against the lookup table fail after it is deleted.
+ */
+export const deleteLookup: API.OperationMethod<
+  DeleteLookupRequest & RegionInput,
+  DeleteLookupResponse,
+  DeleteLookupError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1696, __c53, 0) as any as S.Schema<DeleteLookupRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteLookupResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteLookup",
+  telemetry: TELEMETRY,
+  span: "DeleteLookup",
 }));
 
 export type DeleteOmniDashboardError =
@@ -2057,8 +3441,8 @@ export const deleteOmniDashboard: API.OperationMethod<
   DeleteOmniDashboardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteOmniDashboardInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteOmniDashboardOutput>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DeleteOmniDashboardInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteOmniDashboardOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2072,6 +3456,49 @@ export const deleteOmniDashboard: API.OperationMethod<
   operationName: "DeleteOmniDashboard",
   telemetry: TELEMETRY,
   span: "DeleteOmniDashboard",
+}));
+
+export type DeleteOmniSloError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes an SLO by its identifier and stops its evaluation.
+ *
+ * Idempotent: deleting an SLO that has already been removed succeeds without
+ * error.
+ *
+ * An SLO that alerts reference is refused with a ConflictException
+ * (conflictType RESOURCE_IN_USE) unless force is true. The error does not name
+ * the alerts; ListAlerts with filterCriteria.sloIds lists them. With force, the
+ * alerts are not changed: the SLO's metrics stop being published, so they
+ * report their noData state (NODATA by default) until they are deleted or
+ * pointed at another SLO.
+ */
+export const deleteOmniSlo: API.OperationMethod<
+  DeleteOmniSloInput & RegionInput,
+  DeleteOmniSloOutput,
+  DeleteOmniSloError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1760, __c55, 0) as any as S.Schema<DeleteOmniSloInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteOmniSloOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteOmniSlo",
+  telemetry: TELEMETRY,
+  span: "DeleteOmniSlo",
 }));
 
 export type DeleteSpaceError =
@@ -2090,8 +3517,8 @@ export const deleteSpace: API.OperationMethod<
   DeleteSpaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteSpaceInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteSpaceOutput>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DeleteSpaceInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteSpaceOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2126,8 +3553,8 @@ export const deleteView: API.OperationMethod<
   DeleteViewError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteViewRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<DeleteViewResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DeleteViewRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteViewResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2159,8 +3586,8 @@ export const getAccessGrant: API.OperationMethod<
   GetAccessGrantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetAccessGrantInput>,
-  output: __S(2665, __c83, 9) as any as S.Schema<GetAccessGrantOutput>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetAccessGrantInput>,
+  output: __S(137, __c4, 9) as any as S.Schema<GetAccessGrantOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2195,8 +3622,8 @@ export const getAccessProfile: API.OperationMethod<
   GetAccessProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetAccessProfileInput>,
-  output: __S(2753, __c86, 1) as any as S.Schema<GetAccessProfileOutput>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetAccessProfileInput>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetAccessProfileOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2230,8 +3657,8 @@ export const getAlert: API.OperationMethod<
   GetAlertError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetAlertInput>,
-  output: __S(1153, __c36, 1) as any as S.Schema<GetAlertOutput>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetAlertInput>,
+  output: __S(1921, __c60, 1) as any as S.Schema<GetAlertOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2269,8 +3696,8 @@ export const getContextGraph: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Node
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1188, __c37, 4) as any as S.Schema<GetContextGraphInput>,
-  output: __S(1204, __c37, 20) as any as S.Schema<GetContextGraphOutput>,
+  input: __S(1956, __c61, 4) as any as S.Schema<GetContextGraphInput>,
+  output: __S(1972, __c61, 20) as any as S.Schema<GetContextGraphOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2307,8 +3734,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetDomainInput>,
-  output: __S(193, __c6, 1) as any as S.Schema<GetDomainOutput>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetDomainInput>,
+  output: __S(481, __c15, 1) as any as S.Schema<GetDomainOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2340,8 +3767,8 @@ export const getDomainAccessGrantForOrganization: API.OperationMethod<
   GetDomainAccessGrantForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetDomainAccessGrantForOrganizationInput>,
-  output: __S(257, __c8, 1) as any as S.Schema<GetDomainAccessGrantForOrganizationOutput>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetDomainAccessGrantForOrganizationInput>,
+  output: __S(545, __c17, 1) as any as S.Schema<GetDomainAccessGrantForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2373,8 +3800,8 @@ export const getDomainForOrganization: API.OperationMethod<
   GetDomainForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetDomainForOrganizationInput>,
-  output: __S(321, __c10, 1) as any as S.Schema<GetDomainForOrganizationOutput>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetDomainForOrganizationInput>,
+  output: __S(609, __c19, 1) as any as S.Schema<GetDomainForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2388,6 +3815,80 @@ export const getDomainForOrganization: API.OperationMethod<
   operationName: "GetDomainForOrganization",
   telemetry: TELEMETRY,
   span: "GetDomainForOrganization",
+}));
+
+export type GetExperimentError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Retrieves the details of an experiment by ID.
+ *
+ * The response includes the experiment's target, type, configuration, run count, latest run, and baseline run.
+ * To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate
+ * experiments.
+ */
+export const getExperiment: API.OperationMethod<
+  GetExperimentInput & RegionInput,
+  GetExperimentOutput,
+  GetExperimentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2112, __c66, 0) as any as S.Schema<GetExperimentInput>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetExperimentOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetExperiment",
+  telemetry: TELEMETRY,
+  span: "GetExperiment",
+}));
+
+export type GetExperimentRunError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Retrieves the details of a run.
+ *
+ * The response includes the run's status, progress, case summary, evaluator metrics and, when it
+ * has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch
+ * evaluation's progress.
+ */
+export const getExperimentRun: API.OperationMethod<
+  GetExperimentRunInput & RegionInput,
+  GetExperimentRunOutput,
+  GetExperimentRunError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2144, __c67, 0) as any as S.Schema<GetExperimentRunInput>,
+  output: __S(3818, __c119, 10) as any as S.Schema<GetExperimentRunOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetExperimentRun",
+  telemetry: TELEMETRY,
+  span: "GetExperimentRun",
 }));
 
 export type GetIntegrationError =
@@ -2407,8 +3908,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetIntegrationInput>,
-  output: __S(384, __c12, 0) as any as S.Schema<GetIntegrationOutput>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetIntegrationInput>,
+  output: __S(800, __c25, 0) as any as S.Schema<GetIntegrationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2431,9 +3932,10 @@ export type GetIntelligenceConfigurationError =
   | ValidationException
   | CommonErrors;
 /**
- * Retrieves the intelligence configuration for the calling account.
- * Account is identified via FAS (caller identity).
- * Returns the default configuration if none exists yet.
+ * Retrieves the intelligence configuration for the calling account in the current Region. The
+ * account is the account of the caller's credentials; the request does not name it. If the
+ * account has no configuration yet, the response is the default configuration, with
+ * intelligenceEnabled set to false.
  */
 export const getIntelligenceConfiguration: API.OperationMethod<
   GetIntelligenceConfigurationInput & RegionInput,
@@ -2441,8 +3943,8 @@ export const getIntelligenceConfiguration: API.OperationMethod<
   GetIntelligenceConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetIntelligenceConfigurationInput>,
-  output: __S(1408, __c44, 0) as any as S.Schema<GetIntelligenceConfigurationOutput>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetIntelligenceConfigurationInput>,
+  output: __S(2245, __c70, 5) as any as S.Schema<GetIntelligenceConfigurationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2455,6 +3957,72 @@ export const getIntelligenceConfiguration: API.OperationMethod<
   operationName: "GetIntelligenceConfiguration",
   telemetry: TELEMETRY,
   span: "GetIntelligenceConfiguration",
+}));
+
+export type GetLookupError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Returns the metadata of the specified lookup table.
+ */
+export const getLookup: API.OperationMethod<
+  GetLookupRequest & RegionInput,
+  GetLookupResponse,
+  GetLookupError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2272, __c71, 0) as any as S.Schema<GetLookupRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<GetLookupResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetLookup",
+  telemetry: TELEMETRY,
+  span: "GetLookup",
+}));
+
+export type GetLookupDataError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Returns the content of the specified lookup table as CSV.
+ */
+export const getLookupData: API.OperationMethod<
+  GetLookupDataRequest & RegionInput,
+  GetLookupDataResponse,
+  GetLookupDataError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2304, __c72, 0) as any as S.Schema<GetLookupDataRequest>,
+  output: __S(2305, __c72, 1) as any as S.Schema<GetLookupDataResponse>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetLookupData",
+  telemetry: TELEMETRY,
+  span: "GetLookupData",
 }));
 
 export type GetOmniDashboardError =
@@ -2473,8 +4041,8 @@ export const getOmniDashboard: API.OperationMethod<
   GetOmniDashboardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetOmniDashboardInput>,
-  output: __S(513, __c16, 1) as any as S.Schema<GetOmniDashboardOutput>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetOmniDashboardInput>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetOmniDashboardOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2488,6 +4056,43 @@ export const getOmniDashboard: API.OperationMethod<
   operationName: "GetOmniDashboard",
   telemetry: TELEMETRY,
   span: "GetOmniDashboard",
+}));
+
+export type GetOmniSloError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Retrieves a single service level objective (SLO) by its identifier, including
+ * its definition and its current state.
+ *
+ * The state reports the measurement taken when the state last changed, not a
+ * live figure. Use ListOmniSlos to enumerate the SLOs in a space.
+ */
+export const getOmniSlo: API.OperationMethod<
+  GetOmniSloInput & RegionInput,
+  GetOmniSloOutput,
+  GetOmniSloError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2368, __c74, 0) as any as S.Schema<GetOmniSloInput>,
+  output: __S(1025, __c32, 1) as any as S.Schema<GetOmniSloOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetOmniSlo",
+  telemetry: TELEMETRY,
+  span: "GetOmniSlo",
 }));
 
 export type GetSpaceError =
@@ -2506,8 +4111,8 @@ export const getSpace: API.OperationMethod<
   GetSpaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetSpaceInput>,
-  output: __S(610, __c19, 2) as any as S.Schema<GetSpaceOutput>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetSpaceInput>,
+  output: __S(1283, __c40, 3) as any as S.Schema<GetSpaceOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2545,8 +4150,8 @@ export const getSpaceCredentialsForOrganization: API.OperationMethod<
   GetSpaceCredentialsForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1505, __c47, 1) as any as S.Schema<GetSpaceCredentialsForOrganizationInput>,
-  output: __S(1537, __c48, 1) as any as S.Schema<GetSpaceCredentialsForOrganizationOutput>,
+  input: __S(2433, __c76, 1) as any as S.Schema<GetSpaceCredentialsForOrganizationInput>,
+  output: __S(2465, __c77, 1) as any as S.Schema<GetSpaceCredentialsForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2584,8 +4189,8 @@ export const getSpaceDataAccess: API.OperationMethod<
   GetSpaceDataAccessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1570, __c49, 2) as any as S.Schema<GetSpaceDataAccessInput>,
-  output: __S(1537, __c48, 1) as any as S.Schema<GetSpaceDataAccessOutput>,
+  input: __S(2498, __c78, 2) as any as S.Schema<GetSpaceDataAccessInput>,
+  output: __S(2465, __c77, 1) as any as S.Schema<GetSpaceDataAccessOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2619,8 +4224,8 @@ export const getTelemetryQueryResults: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   { [key: string]: string | undefined }
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetTelemetryQueryResultsRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<GetTelemetryQueryResultsResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetTelemetryQueryResultsRequest>,
+  output: __S(2531, __c79, 3) as any as S.Schema<GetTelemetryQueryResultsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2657,8 +4262,8 @@ export const getView: API.OperationMethod<
   GetViewError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetViewRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<GetViewResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetViewRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<GetViewResponse>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -2692,8 +4297,8 @@ export const listAccessGrants: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AccessGrantSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ListAccessGrantsInput>,
-  output: __S(1667, __c52, 3) as any as S.Schema<ListAccessGrantsOutput>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ListAccessGrantsInput>,
+  output: __S(2595, __c81, 3) as any as S.Schema<ListAccessGrantsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2732,8 +4337,8 @@ export const listAccessProfiles: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AccessProfileSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListAccessProfilesInput>,
-  output: __S(1699, __c53, 3) as any as S.Schema<ListAccessProfilesOutput>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ListAccessProfilesInput>,
+  output: __S(2627, __c82, 3) as any as S.Schema<ListAccessProfilesOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2775,8 +4380,8 @@ export const listAlerts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AlertSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1729, __c54, 1) as any as S.Schema<ListAlertsInput>,
-  output: __S(1732, __c54, 4) as any as S.Schema<ListAlertsOutput>,
+  input: __S(2657, __c83, 1) as any as S.Schema<ListAlertsInput>,
+  output: __S(2660, __c83, 4) as any as S.Schema<ListAlertsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2818,8 +4423,8 @@ export const listDomainAccessGrantsForOrganization: API.PaginatedOperationMethod
   Credentials | HttpClient.HttpClient,
   OrganizationAccessGrantSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListDomainAccessGrantsForOrganizationInput>,
-  output: __S(1763, __c55, 3) as any as S.Schema<ListDomainAccessGrantsForOrganizationOutput>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ListDomainAccessGrantsForOrganizationInput>,
+  output: __S(2691, __c84, 3) as any as S.Schema<ListDomainAccessGrantsForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2858,8 +4463,8 @@ export const listDomains: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DomainSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListDomainsInput>,
-  output: __S(1795, __c56, 3) as any as S.Schema<ListDomainsOutput>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListDomainsInput>,
+  output: __S(2723, __c85, 3) as any as S.Schema<ListDomainsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2880,6 +4485,91 @@ export const listDomains: API.PaginatedOperationMethod<
   span: "ListDomains",
 })) as any;
 
+export type ListExperimentRunsError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the runs of an experiment.
+ *
+ * Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's
+ * full details.
+ */
+export const listExperimentRuns: API.PaginatedOperationMethod<
+  ListExperimentRunsInput & RegionInput,
+  ListExperimentRunsOutput,
+  ListExperimentRunsError,
+  Credentials | HttpClient.HttpClient,
+  ExperimentRunSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(2752, __c86, 0) as any as S.Schema<ListExperimentRunsInput>,
+  output: __S(2754, __c86, 2) as any as S.Schema<ListExperimentRunsOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListExperimentRuns",
+  pagination: {
+    inputToken: "nextToken",
+    outputToken: "nextToken",
+    items: "items",
+    pageSize: "maxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListExperimentRuns",
+})) as any;
+
+export type ListExperimentsError =
+  | AccessDeniedException
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the experiments in the caller's account.
+ *
+ * Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service
+ * name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment
+ * to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
+ */
+export const listExperiments: API.PaginatedOperationMethod<
+  ListExperimentsInput & RegionInput,
+  ListExperimentsOutput,
+  ListExperimentsError,
+  Credentials | HttpClient.HttpClient,
+  ExperimentSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(2784, __c87, 0) as any as S.Schema<ListExperimentsInput>,
+  output: __S(2787, __c87, 3) as any as S.Schema<ListExperimentsOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListExperiments",
+  pagination: {
+    inputToken: "nextToken",
+    outputToken: "nextToken",
+    items: "items",
+    pageSize: "maxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListExperiments",
+})) as any;
+
 export type ListIntegrationsError =
   | AccessDeniedException
   | InternalServerException
@@ -2897,8 +4587,8 @@ export const listIntegrations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Integration
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListIntegrationsInput>,
-  output: __S(1826, __c57, 2) as any as S.Schema<ListIntegrationsOutput>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ListIntegrationsInput>,
+  output: __S(2818, __c88, 2) as any as S.Schema<ListIntegrationsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2919,6 +4609,40 @@ export const listIntegrations: API.PaginatedOperationMethod<
   span: "ListIntegrations",
 })) as any;
 
+export type ListLookupsError =
+  | InternalServerException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the lookup tables in the caller's account and Region.
+ *
+ * Returns a summary for each table. Content is not included.
+ */
+export const listLookups: API.PaginatedOperationMethod<
+  ListLookupsRequest & RegionInput,
+  ListLookupsResponse,
+  ListLookupsError,
+  Credentials | HttpClient.HttpClient,
+  LookupSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(2848, __c89, 0) as any as S.Schema<ListLookupsRequest>,
+  output: __S(2851, __c89, 3) as any as S.Schema<ListLookupsResponse>,
+  errors: [InternalServerException, ThrottlingException, ValidationException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListLookups",
+  pagination: {
+    inputToken: "nextToken",
+    outputToken: "nextToken",
+    items: "items",
+    pageSize: "maxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListLookups",
+})) as any;
+
 export type ListOmniDashboardsError =
   | AccessDeniedException
   | InternalServerException
@@ -2936,8 +4660,8 @@ export const listOmniDashboards: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OmniDashboardSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListOmniDashboardsInput>,
-  output: __S(1859, __c58, 3) as any as S.Schema<ListOmniDashboardsOutput>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListOmniDashboardsInput>,
+  output: __S(2883, __c90, 3) as any as S.Schema<ListOmniDashboardsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2959,6 +4683,49 @@ export const listOmniDashboards: API.PaginatedOperationMethod<
   span: "ListOmniDashboards",
 })) as any;
 
+export type ListOmniSlosError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the SLOs in a space, with their current state, optionally filtered and
+ * sorted, with pagination.
+ *
+ * Each item reports the measurement taken when its state last changed.
+ */
+export const listOmniSlos: API.PaginatedOperationMethod<
+  ListOmniSlosInput & RegionInput,
+  ListOmniSlosOutput,
+  ListOmniSlosError,
+  Credentials | HttpClient.HttpClient,
+  OmniSloSummary
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(2913, __c91, 1) as any as S.Schema<ListOmniSlosInput>,
+  output: __S(2916, __c91, 4) as any as S.Schema<ListOmniSlosOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListOmniSlos",
+  pagination: {
+    inputToken: "nextToken",
+    outputToken: "nextToken",
+    items: "items",
+    pageSize: "maxResults",
+  } as const,
+  telemetry: TELEMETRY,
+  span: "ListOmniSlos",
+})) as any;
+
 export type ListSpacesError =
   | AccessDeniedException
   | InternalServerException
@@ -2976,8 +4743,8 @@ export const listSpaces: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SpaceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListSpacesInput>,
-  output: __S(1922, __c60, 2) as any as S.Schema<ListSpacesOutput>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ListSpacesInput>,
+  output: __S(2978, __c93, 2) as any as S.Schema<ListSpacesOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3016,8 +4783,8 @@ export const listSpacesForOrganization: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SpaceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListSpacesForOrganizationInput>,
-  output: __S(1922, __c60, 2) as any as S.Schema<ListSpacesForOrganizationOutput>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ListSpacesForOrganizationInput>,
+  output: __S(2978, __c93, 2) as any as S.Schema<ListSpacesForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3060,8 +4827,8 @@ export const listTelemetryFields: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Field
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ListTelemetryFieldsRequest>,
-  output: __S(1987, __c62, 3) as any as S.Schema<ListTelemetryFieldsResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ListTelemetryFieldsRequest>,
+  output: __S(3043, __c95, 3) as any as S.Schema<ListTelemetryFieldsResponse>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -3094,8 +4861,8 @@ export const listTelemetryQuerySessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SessionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<ListTelemetryQuerySessionsRequest>,
-  output: __S(2019, __c63, 3) as any as S.Schema<ListTelemetryQuerySessionsResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ListTelemetryQuerySessionsRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<ListTelemetryQuerySessionsResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3129,8 +4896,8 @@ export const listViews: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ViewSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<ListViewsRequest>,
-  output: __S(2051, __c64, 3) as any as S.Schema<ListViewsResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListViewsRequest>,
+  output: __S(3107, __c97, 3) as any as S.Schema<ListViewsResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3146,15 +4913,89 @@ export const listViews: API.PaginatedOperationMethod<
   span: "ListViews",
 })) as any;
 
+export type PutExperimentRunResultsError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Reports a batch of scored cases for a run.
+ *
+ * Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25
+ * cases. The first call with a new runId creates the run and must include the run block. Repeat
+ * the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a
+ * ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId
+ * of a deleted run.
+ *
+ * The batch is atomic: an invalid item fails the whole request with a ValidationException that
+ * names the item and field (for example, results[3].caseId), and nothing is written. A request is
+ * at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with
+ * a ValidationException, and a larger request is rejected before it reaches the API.
+ */
+export const putExperimentRunResults: API.OperationMethod<
+  PutExperimentRunResultsInput & RegionInput,
+  PutExperimentRunResultsOutput,
+  PutExperimentRunResultsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3144, __c98, 8) as any as S.Schema<PutExperimentRunResultsInput>,
+  output: __S(3147, __c98, 11) as any as S.Schema<PutExperimentRunResultsOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "PutExperimentRunResults",
+  telemetry: TELEMETRY,
+  span: "PutExperimentRunResults",
+}));
+
 export type PutIntelligenceConfigurationError =
   | AccessDeniedException
+  | ConflictException
   | InternalServerException
   | ThrottlingException
   | ValidationException
   | CommonErrors;
 /**
- * Creates or updates the intelligence configuration for the calling account.
- * Account is identified via FAS (caller identity).
+ * Creates or updates the intelligence configuration for the calling account in the current
+ * Region. The account is the account of the caller's credentials; the request does not name it.
+ * Set intelligenceEnabled to true to enable Observations, or to false to disable
+ * it. A request that sets no setting fails with ValidationException. Each setting that the
+ * request sends replaces the stored value, and each setting that it omits stays unchanged.
+ * An automatic-investigation entry for the stored integration sent without minimumSeverity
+ * keeps the stored minimumSeverity.
+ *
+ * The service does not check whether the configuration changed after the caller last read it.
+ * The request carries no version, so a request based on an earlier
+ * GetIntelligenceConfiguration response replaces any change saved after that read, and no
+ * error is returned. One exception is a notification target sent with a targetId that is
+ * no longer stored, for example because another save removed it, which fails with
+ * ValidationException. ConflictException means only that another update was saved while this
+ * request was being processed, after the service read the configuration for this request and
+ * before it saved the result. The service checks for such a change to the notification targets
+ * when the request carries notificationTargets, to the automatic-investigation entries when it
+ * carries autoInvestigations, and to the KMS key when it sets a new key or removes the key. A
+ * request that adds a notification target or changes its filter also fails with
+ * ConflictException if Observations is turned off while the request is being processed. Other
+ * updates saved while the request is being processed can also cause ConflictException. When
+ * the request fails with ConflictException, nothing is saved. To lower the chance of
+ * replacing another caller's change, call GetIntelligenceConfiguration right before saving,
+ * and omit each setting that you do not mean to change.
+ *
+ * The service does not use clientToken to recognize a retry, so a retried request is processed
+ * again like a new one (see clientToken).
  */
 export const putIntelligenceConfiguration: API.OperationMethod<
   PutIntelligenceConfigurationInput & RegionInput,
@@ -3162,10 +5003,11 @@ export const putIntelligenceConfiguration: API.OperationMethod<
   PutIntelligenceConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<PutIntelligenceConfigurationInput>,
-  output: __S(1408, __c44, 0) as any as S.Schema<PutIntelligenceConfigurationOutput>,
+  input: __S(3168, __c99, 0) as any as S.Schema<PutIntelligenceConfigurationInput>,
+  output: __S(2245, __c70, 5) as any as S.Schema<PutIntelligenceConfigurationOutput>,
   errors: [
     AccessDeniedException,
+    ConflictException,
     InternalServerException,
     ThrottlingException,
     ValidationException,
@@ -3199,8 +5041,8 @@ export const searchPrincipals: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PrincipalSearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<SearchPrincipalsInput>,
-  output: __S(2115, __c66, 3) as any as S.Schema<SearchPrincipalsOutput>,
+  input: __S(3200, __c100, 0) as any as S.Schema<SearchPrincipalsInput>,
+  output: __S(3203, __c100, 3) as any as S.Schema<SearchPrincipalsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3222,6 +5064,51 @@ export const searchPrincipals: API.PaginatedOperationMethod<
   span: "SearchPrincipals",
 })) as any;
 
+export type StartExperimentRunError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ServiceQuotaExceededException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Starts a hosted run of an experiment.
+ *
+ * The service runs the dataset's cases against the given version of the experiment's target with
+ * an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run
+ * starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use
+ * GetExperimentRun to check the run's progress.
+ *
+ * When the run has a rule, it gets a verdict when it ends. A target control starts a second, live
+ * control run alongside this one.
+ */
+export const startExperimentRun: API.OperationMethod<
+  StartExperimentRunInput & RegionInput,
+  StartExperimentRunOutput,
+  StartExperimentRunError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3232, __c101, 0) as any as S.Schema<StartExperimentRunInput>,
+  output: __S(3818, __c119, 10) as any as S.Schema<StartExperimentRunOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ServiceQuotaExceededException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "StartExperimentRun",
+  telemetry: TELEMETRY,
+  span: "StartExperimentRun",
+}));
+
 export type StartTelemetryQueryError =
   | AccessDeniedException
   | InternalServerException
@@ -3241,8 +5128,8 @@ export const startTelemetryQuery: API.OperationMethod<
   StartTelemetryQueryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<StartTelemetryQueryRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<StartTelemetryQueryResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<StartTelemetryQueryRequest>,
+  output: __S(3265, __c102, 1) as any as S.Schema<StartTelemetryQueryResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3277,8 +5164,8 @@ export const startTelemetryQuerySession: API.OperationMethod<
   StartTelemetryQuerySessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<StartTelemetryQuerySessionRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<StartTelemetryQuerySessionResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<StartTelemetryQuerySessionRequest>,
+  output: __S(3361, __c105, 1) as any as S.Schema<StartTelemetryQuerySessionResponse>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -3292,6 +5179,48 @@ export const startTelemetryQuerySession: API.OperationMethod<
   operationName: "StartTelemetryQuerySession",
   telemetry: TELEMETRY,
   span: "StartTelemetryQuerySession",
+}));
+
+export type StopExperimentRunError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Stops a run.
+ *
+ * Applies to runs reported from the caller's code and to hosted runs. The run ends as
+ * DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation
+ * has stopped. Stopping a run that is STOPPING or has ended returns its current state.
+ *
+ * Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing
+ * the run; retry CompleteExperimentRun instead.
+ */
+export const stopExperimentRun: API.OperationMethod<
+  StopExperimentRunInput & RegionInput,
+  StopExperimentRunOutput,
+  StopExperimentRunError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3392, __c106, 0) as any as S.Schema<StopExperimentRunInput>,
+  output: __S(3818, __c119, 10) as any as S.Schema<StopExperimentRunOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "StopExperimentRun",
+  telemetry: TELEMETRY,
+  span: "StopExperimentRun",
 }));
 
 export type StopTelemetryQueryError =
@@ -3310,8 +5239,8 @@ export const stopTelemetryQuery: API.OperationMethod<
   StopTelemetryQueryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<StopTelemetryQueryRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<StopTelemetryQueryResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<StopTelemetryQueryRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<StopTelemetryQueryResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3345,8 +5274,8 @@ export const stopTelemetryQuerySession: API.OperationMethod<
   StopTelemetryQuerySessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<StopTelemetryQuerySessionRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<StopTelemetryQuerySessionResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<StopTelemetryQuerySessionRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<StopTelemetryQuerySessionResponse>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -3381,8 +5310,8 @@ export const updateAccessProfile: API.OperationMethod<
   UpdateAccessProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<UpdateAccessProfileInput>,
-  output: __S(2753, __c86, 1) as any as S.Schema<UpdateAccessProfileOutput>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdateAccessProfileInput>,
+  output: __S(193, __c6, 1) as any as S.Schema<UpdateAccessProfileOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3419,8 +5348,8 @@ export const updateAlert: API.OperationMethod<
   UpdateAlertError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<UpdateAlertInput>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateAlertOutput>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdateAlertInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<UpdateAlertOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3458,8 +5387,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<UpdateDomainInput>,
-  output: __S(193, __c6, 1) as any as S.Schema<UpdateDomainOutput>,
+  input: __S(3552, __c111, 0) as any as S.Schema<UpdateDomainInput>,
+  output: __S(481, __c15, 1) as any as S.Schema<UpdateDomainOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3498,8 +5427,8 @@ export const updateDomainForOrganization: API.OperationMethod<
   UpdateDomainForOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<UpdateDomainForOrganizationInput>,
-  output: __S(321, __c10, 1) as any as S.Schema<UpdateDomainForOrganizationOutput>,
+  input: __S(3584, __c112, 0) as any as S.Schema<UpdateDomainForOrganizationInput>,
+  output: __S(609, __c19, 1) as any as S.Schema<UpdateDomainForOrganizationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3514,6 +5443,47 @@ export const updateDomainForOrganization: API.OperationMethod<
   operationName: "UpdateDomainForOrganization",
   telemetry: TELEMETRY,
   span: "UpdateDomainForOrganization",
+}));
+
+export type UpdateExperimentError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Updates an experiment.
+ *
+ * Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of
+ * name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed.
+ *
+ * Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to
+ * the name, description, or baseline run are always allowed.
+ */
+export const updateExperiment: API.OperationMethod<
+  UpdateExperimentInput & RegionInput,
+  UpdateExperimentOutput,
+  UpdateExperimentError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3616, __c113, 0) as any as S.Schema<UpdateExperimentInput>,
+  output: __S(737, __c23, 1) as any as S.Schema<UpdateExperimentOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateExperiment",
+  telemetry: TELEMETRY,
+  span: "UpdateExperiment",
 }));
 
 export type UpdateIntegrationError =
@@ -3533,8 +5503,8 @@ export const updateIntegration: API.OperationMethod<
   UpdateIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<UpdateIntegrationInput>,
-  output: __S(2401, __c75, 1) as any as S.Schema<UpdateIntegrationOutput>,
+  input: __S(3648, __c114, 0) as any as S.Schema<UpdateIntegrationInput>,
+  output: __S(3649, __c114, 1) as any as S.Schema<UpdateIntegrationOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3548,6 +5518,44 @@ export const updateIntegration: API.OperationMethod<
   operationName: "UpdateIntegration",
   telemetry: TELEMETRY,
   span: "UpdateIntegration",
+}));
+
+export type UpdateLookupError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Replaces a lookup table's content, its description, or both.
+ *
+ * Only the fields you provide are changed. Replacing the content replaces
+ * every row: there is no partial row update.
+ */
+export const updateLookup: API.OperationMethod<
+  UpdateLookupRequest & RegionInput,
+  UpdateLookupResponse,
+  UpdateLookupError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3840, __c120, 0) as any as S.Schema<UpdateLookupRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<UpdateLookupResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateLookup",
+  telemetry: TELEMETRY,
+  span: "UpdateLookup",
 }));
 
 export type UpdateOmniDashboardError =
@@ -3570,8 +5578,8 @@ export const updateOmniDashboard: API.OperationMethod<
   UpdateOmniDashboardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<UpdateOmniDashboardInput>,
-  output: __S(513, __c16, 1) as any as S.Schema<UpdateOmniDashboardOutput>,
+  input: __S(3872, __c121, 0) as any as S.Schema<UpdateOmniDashboardInput>,
+  output: __S(961, __c30, 1) as any as S.Schema<UpdateOmniDashboardOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3587,6 +5595,45 @@ export const updateOmniDashboard: API.OperationMethod<
   operationName: "UpdateOmniDashboard",
   telemetry: TELEMETRY,
   span: "UpdateOmniDashboard",
+}));
+
+export type UpdateOmniSloError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Updates an existing SLO.
+ *
+ * Omitted members are left unchanged, and a member that is present replaces that
+ * block whole, so read the SLO, change it, and write it back. Changing the SLI
+ * starts a new revision, which restarts the window totals.
+ */
+export const updateOmniSlo: API.OperationMethod<
+  UpdateOmniSloInput & RegionInput,
+  UpdateOmniSloOutput,
+  UpdateOmniSloError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3904, __c122, 0) as any as S.Schema<UpdateOmniSloInput>,
+  output: __S(1216, __c38, 0) as any as S.Schema<UpdateOmniSloOutput>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateOmniSlo",
+  telemetry: TELEMETRY,
+  span: "UpdateOmniSlo",
 }));
 
 export type UpdateSpaceError =
@@ -3609,8 +5656,8 @@ export const updateSpace: API.OperationMethod<
   UpdateSpaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<UpdateSpaceInput>,
-  output: __S(610, __c19, 2) as any as S.Schema<UpdateSpaceOutput>,
+  input: __S(3936, __c123, 0) as any as S.Schema<UpdateSpaceInput>,
+  output: __S(1283, __c40, 3) as any as S.Schema<UpdateSpaceOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3648,8 +5695,8 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<UpdateViewRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<UpdateViewResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<UpdateViewRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<UpdateViewResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3672,24 +5719,173 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          domainId: S.String,
+          spaceId: S.String,
+          name: S.String,
+          principal: __S(98, __c3, 2),
+          permission: S.String,
+          scopedActions: S.optional(__S(135, __c4, 7)),
+          tags: S.optional(__S(32, __c1, 0)),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAccessGrantInput" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ key: S.String, value: S.String })).annotate({
+        identifier: "AccessGrantPrincipalAttribute",
+      });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          principalType: S.String,
+          principalId: S.optional(S.String),
+          principalAttributes: S.optional(__S(97, __c3, 1)),
+        }),
+      ).annotate({ identifier: "AccessGrantPrincipal" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ field: S.String, operator: S.String, values: __S(3328, __c104, 0) }),
+      ).annotate({ identifier: "RowScope" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+    case 2:
+      return S.Array(__S(129, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          resourceType: S.String,
+          resourceArns: S.optional(__S(3328, __c104, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+          signalTypes: S.optional(__S(64, __c2, 0)),
+          rowScopeGroups: S.optional(__S(130, __c4, 2)),
+        }),
+      ).annotate({ identifier: "ResourceScope" });
+    case 4:
+      return S.Array(__S(131, __c4, 3));
+    case 5:
+      return S.Record(S.String, /*@__PURE__*/ __S(3328, __c104, 0).pipe(S.optional));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(3328, __c104, 0),
+          resources: S.optional(__S(132, __c4, 4)),
+          contextConditions: S.optional(__S(133, __c4, 5)),
+        }),
+      ).annotate({ identifier: "ScopedActions" });
+    case 7:
+      return S.Array(__S(134, __c4, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          grantId: S.String,
+          grantArn: S.String,
+          name: S.optional(S.String),
+          accountId: S.String,
+          domainId: S.String,
+          principal: __S(98, __c3, 2),
+          permission: S.String,
+          grantType: S.String,
+          createdBy: S.String,
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          spaceId: S.String,
+          scopedActions: S.optional(__S(135, __c4, 7)),
+        }),
+      ).annotate({ identifier: "AccessGrant" });
+    case 9:
+      return S.suspend(() => S.Struct({ accessGrant: __S(136, __c4, 8) })).annotate({
+        identifier: "CreateAccessGrantOutput",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spaceId: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          tags: S.optional(__S(32, __c1, 0)),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAccessProfileInput" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          profileId: S.String,
+          spaceId: S.String,
+          arn: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          assumeStatus: S.optional(S.String),
+          profileType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessProfile" });
+    case 1:
+      return S.suspend(() => S.Struct({ accessProfile: __S(192, __c6, 0) })).annotate({
+        identifier: "CreateAccessProfileOutput",
+      });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           spaceId: S.String,
           profileId: S.String,
           name: S.String,
           description: S.optional(S.String),
-          rule: __S(101, __c3, 5),
+          rule: __S(392, __c12, 8),
           notificationsEnabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2688, __c84, 0)),
-          notificationRules: S.optional(__S(105, __c3, 9)),
+          tags: S.optional(__S(32, __c1, 0)),
+          notificationRules: S.optional(__S(395, __c12, 11)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAlertInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ alertArn: S.optional(S.String), alert: __S(32, __c1, 0) }),
+        S.Struct({ alertArn: S.optional(S.String), alert: __S(288, __c9, 0) }),
       ).annotate({ identifier: "CreateAlertOutput" });
   }
 }
-function __c1(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ language: S.String, expression: S.String })).annotate({
+        identifier: "AlertRuleQuery",
+      });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3700,10 +5896,10 @@ function __c1(j: number): any {
           accountId: S.String,
           spaceId: S.optional(S.String),
           profileId: S.optional(S.String),
-          rule: __S(101, __c3, 5),
+          rule: __S(392, __c12, 8),
           notificationStatus: S.optional(S.String),
-          state: S.optional(__S(66, __c2, 2)),
-          notificationRules: S.optional(__S(105, __c3, 9)),
+          state: S.optional(__S(354, __c11, 2)),
+          notificationRules: S.optional(__S(395, __c12, 11)),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           alertArn: S.String,
@@ -3711,7 +5907,15 @@ function __c1(j: number): any {
       ).annotate({ identifier: "Alert" });
   }
 }
-function __c2(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ type: S.String, arn: S.String, metadata: S.optional(__S(32, __c1, 0)) }),
+      ).annotate({ identifier: "NotificationTarget" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3726,19 +5930,15 @@ function __c2(j: number): any {
         S.Struct({
           value: S.String,
           transitionedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          contributorSummary: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(65, __c2, 1)),
+          contributorSummary: S.optional(__S(352, __c11, 0)),
+          data: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "AlertStateInfo" });
   }
 }
-function __c3(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ language: S.String, expression: S.String })).annotate({
-        identifier: "AlertRuleQuery",
-      });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           thresholdMode: S.optional(S.String),
@@ -3748,7 +5948,7 @@ function __c3(j: number): any {
           criticalThreshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AlertCondition" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           intervalSeconds: S.Number,
@@ -3756,62 +5956,98 @@ function __c3(j: number): any {
           recoveryDurationSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AlertEvaluation" });
-    case 3:
+    case 2:
       return S.suspend(() => S.Struct({ treatAs: S.String })).annotate({ identifier: "NoData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(__S(256, __c8, 0)),
+          condition: S.optional(__S(384, __c12, 0)),
+          evaluation: S.optional(__S(385, __c12, 1)),
+          noData: S.optional(__S(386, __c12, 2)),
+        }),
+      ).annotate({ identifier: "TelemetryRule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(__S(96, __c3, 0)),
-          condition: S.optional(__S(97, __c3, 1)),
-          evaluation: S.optional(__S(98, __c3, 2)),
-          noData: S.optional(__S(99, __c3, 3)),
+          windowMinutes: S.Number,
+          shortWindowMinutes: S.optional(S.Number),
+          warningThreshold: S.optional(S.Number),
+          criticalThreshold: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "TelemetryRule" });
+      ).annotate({ identifier: "SloBurnRateCondition" });
     case 5:
-      return S.Union([/*@__PURE__*/ S.Struct({ telemetryRule: __S(100, __c3, 4) })]);
+      return S.suspend(() =>
+        S.Struct({
+          warningThreshold: S.optional(S.Number),
+          criticalThreshold: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SloErrorBudgetCondition" });
     case 6:
-      return S.suspend(() => S.Struct({ stateValues: S.optional(__S(2560, __c80, 0)) })).annotate({
-        identifier: "NotificationTrigger",
-      });
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ burnRate: __S(388, __c12, 4) }),
+        /*@__PURE__*/ S.Struct({ errorBudget: __S(389, __c12, 5) }),
+      ]);
     case 7:
       return S.suspend(() =>
-        S.Struct({ type: S.String, arn: S.String, metadata: S.optional(__S(2688, __c84, 0)) }),
-      ).annotate({ identifier: "NotificationTarget" });
+        S.Struct({
+          sloId: S.optional(S.String),
+          condition: S.optional(__S(390, __c12, 6)),
+          evaluation: S.optional(__S(385, __c12, 1)),
+          noData: S.optional(__S(386, __c12, 2)),
+        }),
+      ).annotate({ identifier: "SloRule" });
     case 8:
-      return S.suspend(() =>
-        S.Struct({ trigger: __S(102, __c3, 6), target: __S(103, __c3, 7) }),
-      ).annotate({ identifier: "NotificationRule" });
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ telemetryRule: __S(387, __c12, 3) }),
+        /*@__PURE__*/ S.Struct({ sloRule: __S(391, __c12, 7) }),
+      ]);
     case 9:
-      return S.Array(__S(104, __c3, 8));
+      return S.suspend(() => S.Struct({ stateValues: S.optional(__S(64, __c2, 0)) })).annotate({
+        identifier: "NotificationTrigger",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({ trigger: __S(393, __c12, 9), target: __S(320, __c10, 0) }),
+      ).annotate({ identifier: "NotificationRule" });
+    case 11:
+      return S.Array(__S(394, __c12, 10));
   }
 }
-function __c4(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          identityProviders: __S(2560, __c80, 0),
-          identityProviderConfiguration: S.optional(__S(161, __c5, 1)),
-          tags: S.optional(__S(2688, __c84, 0)),
+          identityProviders: __S(64, __c2, 0),
+          identityProviderConfiguration: S.optional(__S(450, __c14, 2)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDomainInput" });
   }
 }
-function __c5(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({ identityCenterInstanceArn: S.optional(S.String) }),
-      ).annotate({ identifier: "IdentityCenterConfiguration" });
+      return S.suspend(() => S.Struct({ enabled: S.Boolean })).annotate({
+        identifier: "IdentityCenterCrossRegionConfiguration",
+      });
     case 1:
       return S.suspend(() =>
-        S.Struct({ identityCenterConfiguration: S.optional(__S(160, __c5, 0)) }),
+        S.Struct({
+          identityCenterInstanceArn: S.optional(S.String),
+          crossRegionConfiguration: S.optional(__S(448, __c14, 0)),
+        }),
+      ).annotate({ identifier: "IdentityCenterConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ identityCenterConfiguration: S.optional(__S(449, __c14, 1)) }),
       ).annotate({ identifier: "IdentityProviderConfiguration" });
   }
 }
-function __c6(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3819,10 +6055,10 @@ function __c6(j: number): any {
           domainId: S.String,
           domainArn: S.String,
           name: S.optional(S.String),
-          identityProviders: __S(2560, __c80, 0),
-          identityProviderConfiguration: S.optional(__S(161, __c5, 1)),
+          identityProviders: __S(64, __c2, 0),
+          identityProviderConfiguration: S.optional(__S(450, __c14, 2)),
           domainEndpointUrl: S.String,
-          customEndpointUrls: S.optional(__S(2592, __c81, 0)),
+          customEndpointUrls: S.optional(__S(3328, __c104, 0)),
           identityCenterApplicationArn: S.optional(S.String),
           region: S.String,
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -3831,27 +6067,27 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "Domain" });
     case 1:
-      return S.suspend(() => S.Struct({ domain: __S(192, __c6, 0) })).annotate({
+      return S.suspend(() => S.Struct({ domain: __S(480, __c15, 0) })).annotate({
         identifier: "CreateDomainOutput",
       });
   }
 }
-function __c7(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
           name: S.String,
-          principal: __S(2626, __c82, 2),
+          principal: __S(98, __c3, 2),
           permission: S.String,
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDomainAccessGrantForOrganizationInput" });
   }
 }
-function __c8(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3860,7 +6096,7 @@ function __c8(j: number): any {
           grantArn: S.String,
           name: S.optional(S.String),
           domainId: S.String,
-          principal: __S(2626, __c82, 2),
+          principal: __S(98, __c3, 2),
           permission: S.String,
           grantType: S.String,
           createdBy: S.String,
@@ -3869,27 +6105,27 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationAccessGrant" });
     case 1:
-      return S.suspend(() => S.Struct({ accessGrant: __S(256, __c8, 0) })).annotate({
+      return S.suspend(() => S.Struct({ accessGrant: __S(544, __c17, 0) })).annotate({
         identifier: "CreateDomainAccessGrantForOrganizationOutput",
       });
   }
 }
-function __c9(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          identityProviders: __S(2560, __c80, 0),
-          identityProviderConfiguration: S.optional(__S(161, __c5, 1)),
+          identityProviders: __S(64, __c2, 0),
+          identityProviderConfiguration: S.optional(__S(450, __c14, 2)),
           domainAccessRoleArn: S.String,
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDomainForOrganizationInput" });
   }
 }
-function __c10(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,11 +6134,11 @@ function __c10(j: number): any {
           domainArn: S.String,
           name: S.optional(S.String),
           domainEndpointUrl: S.String,
-          customEndpointUrls: S.optional(__S(2592, __c81, 0)),
+          customEndpointUrls: S.optional(__S(3328, __c104, 0)),
           organizationId: S.String,
           ownerAccountId: S.String,
-          identityProviders: __S(2560, __c80, 0),
-          identityProviderConfiguration: S.optional(__S(161, __c5, 1)),
+          identityProviders: __S(64, __c2, 0),
+          identityProviderConfiguration: S.optional(__S(450, __c14, 2)),
           identityCenterApplicationArn: S.optional(S.String),
           region: S.String,
           status: S.String,
@@ -3912,36 +6148,151 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationDomain" });
     case 1:
-      return S.suspend(() => S.Struct({ organizationDomain: __S(320, __c10, 0) })).annotate({
+      return S.suspend(() => S.Struct({ organizationDomain: __S(608, __c19, 0) })).annotate({
         identifier: "CreateDomainForOrganizationOutput",
       });
   }
 }
-function __c11(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          name: S.optional(S.String),
+          description: S.optional(SensitiveString),
+          target: __S(707, __c22, 3),
+          experimentType: S.String,
+          experimentConfig: __S(709, __c22, 5),
+          tags: S.optional(__S(32, __c1, 0)),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateExperimentInput" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runId: S.String,
+          source: S.String,
+          status: S.String,
+          statusReason: S.optional(S.String),
+          producerKind: S.optional(S.String),
+          targetVersion: S.optional(S.String),
+          datasetSource: S.optional(S.String),
+          datasetId: S.optional(S.String),
+          datasetName: S.optional(S.String),
+          datasetVersion: S.optional(S.String),
+          ruleName: S.optional(S.String),
+          ruleContentHash: S.optional(S.String),
+          metadata: S.optional(__S(3712, __c116, 0)),
+          description: S.optional(SensitiveString),
+          traceStats: S.optional(__S(3750, __c117, 6)),
+          verdict: S.optional(S.String),
+          verdictReasonCode: S.optional(S.String),
+          verdictReason: S.optional(S.String),
+          passRate: S.optional(S.Number),
+          controlPassRate: S.optional(S.Number),
+          role: S.String,
+          controlRunId: S.optional(S.String),
+          casesTotal: S.optional(S.Number),
+          passed: S.optional(S.Number),
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          completedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "ExperimentRunSummary" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ runtimeArn: S.String })).annotate({
+        identifier: "AgentCoreRuntimeDefinition",
+      });
+    case 1:
+      return S.suspend(() => S.Struct({ baseUrl: S.String })).annotate({
+        identifier: "HttpsEndpointDefinition",
+      });
+    case 2:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ agentCoreRuntime: __S(704, __c22, 0) }),
+        /*@__PURE__*/ S.Struct({ httpsEndpoint: __S(705, __c22, 1) }),
+        /*@__PURE__*/ S.Struct({ custom: /*@__PURE__*/ S.Struct({}) }),
+      ]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          serviceName: S.String,
+          environment: S.String,
+          definition: __S(706, __c22, 2),
+        }),
+      ).annotate({ identifier: "ExperimentTarget" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          executionRoleArn: S.String,
+          resultsLogGroup: S.String,
+          traceLogGroups: S.optional(__S(3328, __c104, 0)),
+          collectTraceStats: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DatasetExperimentConfig" });
+    case 5:
+      return S.Union([/*@__PURE__*/ S.Struct({ dataset: __S(708, __c22, 4) })]);
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          experimentArn: S.String,
+          name: S.optional(S.String),
+          description: S.optional(SensitiveString),
+          target: __S(707, __c22, 3),
+          experimentType: S.String,
+          experimentConfig: __S(709, __c22, 5),
+          runCount: S.Number,
+          targetRunCount: S.Number,
+          latestRun: S.optional(__S(672, __c21, 0)),
+          baselineRunId: S.optional(S.String),
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "ExperimentDetails" });
+    case 1:
+      return S.suspend(() => S.Struct({ experiment: __S(736, __c23, 0) })).annotate({
+        identifier: "CreateExperimentOutput",
+      });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           integrationType: S.String,
           name: S.String,
-          credential: S.optional(__S(451, __c14, 3)),
-          integrationAttributes: S.optional(__S(2688, __c84, 0)),
+          credential: S.optional(__S(867, __c27, 3)),
+          integrationAttributes: S.optional(__S(32, __c1, 0)),
           roleArn: S.optional(S.String),
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIntegrationInput" });
   }
 }
-function __c12(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ integration: __S(416, __c13, 0) })).annotate({
+      return S.suspend(() => S.Struct({ integration: __S(832, __c26, 0) })).annotate({
         identifier: "CreateIntegrationOutput",
       });
   }
 }
-function __c13(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3954,7 +6305,7 @@ function __c13(j: number): any {
           authType: S.optional(S.String),
           credentialArn: S.optional(S.String),
           roleArn: S.optional(S.String),
-          integrationAttributes: S.optional(__S(2688, __c84, 0)),
+          integrationAttributes: S.optional(__S(32, __c1, 0)),
           authorizationUrl: S.optional(S.String),
           errorMessage: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -3964,7 +6315,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "Integration" });
   }
 }
-function __c14(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ authCode: S.String })).annotate({
@@ -3984,13 +6335,33 @@ function __c14(j: number): any {
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ oauthCodeCredential: __S(448, __c14, 0) }),
-        /*@__PURE__*/ S.Struct({ oauthClientCredential: __S(449, __c14, 1) }),
-        /*@__PURE__*/ S.Struct({ apiKeyCredential: __S(450, __c14, 2) }),
+        /*@__PURE__*/ S.Struct({ oauthCodeCredential: __S(864, __c27, 0) }),
+        /*@__PURE__*/ S.Struct({ oauthClientCredential: __S(865, __c27, 1) }),
+        /*@__PURE__*/ S.Struct({ apiKeyCredential: __S(866, __c27, 2) }),
       ]);
   }
 }
-function __c15(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          body: S.optional(SensitiveString),
+          queryId: S.optional(S.String),
+          kmsKeyArn: S.optional(S.String),
+          tags: S.optional(__S(32, __c1, 0)),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateLookupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ arn: S.String, createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")) }),
+      ).annotate({ identifier: "CreateLookupResponse" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3999,13 +6370,13 @@ function __c15(j: number): any {
           name: S.String,
           body: S.String,
           description: S.optional(S.String),
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateOmniDashboardInput" });
   }
 }
-function __c16(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4016,18 +6387,155 @@ function __c16(j: number): any {
           body: S.String,
           createdBy: S.String,
           description: S.optional(S.String),
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "OmniDashboard" });
     case 1:
-      return S.suspend(() => S.Struct({ omniDashboard: __S(512, __c16, 0) })).annotate({
+      return S.suspend(() => S.Struct({ omniDashboard: __S(960, __c30, 0) })).annotate({
         identifier: "CreateOmniDashboardOutput",
       });
   }
 }
-function __c17(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spaceId: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          serviceAttributes: __S(1088, __c34, 0),
+          sli: __S(1123, __c35, 3),
+          objective: __S(1092, __c34, 4),
+          tags: S.optional(__S(32, __c1, 0)),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateOmniSloInput" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          sloId: S.String,
+          description: S.optional(S.String),
+          accountId: S.String,
+          spaceId: S.String,
+          serviceAttributes: S.optional(__S(1088, __c34, 0)),
+          sli: __S(1123, __c35, 3),
+          objective: __S(1092, __c34, 4),
+          revision: S.Number,
+          state: S.optional(__S(1058, __c33, 2)),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          sloArn: S.String,
+        }),
+      ).annotate({ identifier: "OmniSlo" });
+    case 1:
+      return S.suspend(() => S.Struct({ slo: __S(1024, __c32, 0) })).annotate({
+        identifier: "CreateOmniSloOutput",
+      });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ unit: S.String, total: S.optional(S.Number), consumed: S.optional(S.Number) }),
+      ).annotate({ identifier: "SloErrorBudget" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attainment: S.optional(S.Number),
+          errorBudgetConsumedRatio: S.optional(S.Number),
+          errorBudget: S.optional(__S(1056, __c33, 0)),
+        }),
+      ).annotate({ identifier: "SloStateTransitionMeasurement" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          noDataReason: S.optional(S.String),
+          transitionedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          stateTransitionMeasurement: S.optional(__S(1057, __c33, 1)),
+        }),
+      ).annotate({ identifier: "SloStateInfo" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceName: S.String,
+          serviceNamespace: S.optional(S.String),
+          cloudProvider: S.optional(S.String),
+          cloudAccountId: S.optional(S.String),
+          cloudRegion: S.optional(S.String),
+          deploymentEnvironmentName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SloServiceAttributes" });
+    case 1:
+      return S.suspend(() => S.Struct({ days: S.Number })).annotate({
+        identifier: "SloRollingWindow",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.String,
+          weekStartDay: S.optional(S.String),
+          timeZone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SloCalendarWindow" });
+    case 3:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ rolling: __S(1089, __c34, 1) }),
+        /*@__PURE__*/ S.Struct({ calendar: __S(1090, __c34, 2) }),
+      ]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.Number,
+          warningBudgetConsumedRatio: S.optional(S.Number),
+          timeWindow: __S(1091, __c34, 3),
+        }),
+      ).annotate({ identifier: "SloObjective" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bad: S.optional(__S(256, __c8, 0)),
+          good: S.optional(__S(256, __c8, 0)),
+          total: __S(256, __c8, 0),
+        }),
+      ).annotate({ identifier: "SliEvents" });
+    case 1:
+      return S.suspend(() => S.Struct({ comparator: S.String, threshold: S.Number })).annotate({
+        identifier: "SliPeriodCondition",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          periodMinutes: S.optional(S.Number),
+          query: __S(256, __c8, 0),
+          good: S.optional(__S(1121, __c35, 1)),
+          bad: S.optional(__S(1121, __c35, 1)),
+        }),
+      ).annotate({ identifier: "SliPeriods" });
+    case 3:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ events: __S(1120, __c35, 0) }),
+        /*@__PURE__*/ S.Struct({ periods: __S(1122, __c35, 2) }),
+      ]);
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4047,29 +6555,73 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateOneTimeDeepLinkCodeOutput" });
   }
 }
-function __c18(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ includePolicies: S.optional(__S(64, __c2, 0)) })).annotate({
+        identifier: "SpaceDataAccessRoleConfiguration",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          domainId: S.String,
+          targetAccountId: S.String,
+          spaceDataAccessRoleConfiguration: S.optional(__S(1184, __c37, 0)),
+          agentCoreEvaluationRoleConfiguration: S.optional(__S(1216, __c38, 0)),
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateProvisioningRolesForOrganizationInput" });
+    case 2:
+      return S.suspend(() => S.Struct({ arn: S.String })).annotate({
+        identifier: "ProvisioningRole",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          provisioningRole: __S(1186, __c37, 2),
+          spaceDataAccessRole: __S(1186, __c37, 2),
+          datasetIntegrationRole: __S(1186, __c37, 2),
+          agentCoreEvaluationRole: S.optional(__S(1186, __c37, 2)),
+        }),
+      ).annotate({ identifier: "CreateProvisioningRolesForOrganizationOutput" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AgentCoreEvaluationRoleConfiguration",
+      });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           domainId: S.String,
+          identityCenterConfiguration: S.optional(__S(1280, __c40, 0)),
           dataAccessRoleArn: S.String,
           agentCoreEvaluationRoleArn: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(608, __c19, 0)),
-          tags: S.optional(__S(2688, __c84, 0)),
+          encryptionConfiguration: S.optional(__S(1281, __c40, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateSpaceInput" });
   }
 }
-function __c19(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ region: S.String })).annotate({
+        identifier: "SpaceIdentityCenterConfiguration",
+      });
+    case 1:
       return S.suspend(() =>
         S.Struct({ encryptionStrategy: S.String, kmsKeyArn: S.optional(S.String) }),
       ).annotate({ identifier: "EncryptionConfiguration" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           spaceId: S.String,
@@ -4077,6 +6629,7 @@ function __c19(j: number): any {
           spaceArn: S.String,
           domainArn: S.optional(S.String),
           region: S.String,
+          identityCenterConfiguration: S.optional(__S(1280, __c40, 0)),
           ownerAccountId: S.String,
           dataAccessRoleArn: S.String,
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -4084,16 +6637,16 @@ function __c19(j: number): any {
           agentCoreEvaluationRoleArn: S.optional(S.String),
           status: S.String,
           statusReason: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(608, __c19, 0)),
+          encryptionConfiguration: S.optional(__S(1281, __c40, 1)),
         }),
       ).annotate({ identifier: "Space" });
-    case 2:
-      return S.suspend(() => S.Struct({ space: __S(609, __c19, 1) })).annotate({
+    case 3:
+      return S.suspend(() => S.Struct({ space: __S(1282, __c40, 2) })).annotate({
         identifier: "CreateSpaceOutput",
       });
   }
 }
-function __c20(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4101,13 +6654,13 @@ function __c20(j: number): any {
           name: S.String,
           definition: S.String,
           description: S.optional(S.String),
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateViewRequest" });
   }
 }
-function __c21(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4123,7 +6676,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateViewResponse" });
   }
 }
-function __c22(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4133,13 +6686,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteAccessGrantInput" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAccessGrantOutput" });
-  }
-}
-function __c24(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4149,7 +6696,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteAccessProfileInput" });
   }
 }
-function __c25(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4159,7 +6706,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteAlertInput" });
   }
 }
-function __c26(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4169,7 +6716,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteDomainInput" });
   }
 }
-function __c27(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4179,7 +6726,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteDomainAccessGrantForOrganizationInput" });
   }
 }
-function __c28(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4189,17 +6736,37 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteDomainForOrganizationInput" });
   }
 }
-function __c29(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ identifier: __S(960, __c30, 0) }).pipe(
+        S.Struct({ experimentId: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteExperimentInput" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ experimentId: S.String, runId: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteExperimentRunInput" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ identifier: __S(1664, __c52, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "DeleteIntegrationInput" });
   }
 }
-function __c30(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -4209,7 +6776,17 @@ function __c30(j: number): any {
       ]);
   }
 }
-function __c31(j: number): any {
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ identifier: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteLookupRequest" });
+  }
+}
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4219,7 +6796,17 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteOmniDashboardInput" });
   }
 }
-function __c32(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ spaceId: S.String, sloId: S.String, force: S.optional(S.Boolean) }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DeleteOmniSloInput" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4229,7 +6816,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteSpaceInput" });
   }
 }
-function __c33(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4239,7 +6826,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteViewRequest" });
   }
 }
-function __c34(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4249,7 +6836,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetAccessGrantInput" });
   }
 }
-function __c35(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4259,7 +6846,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetAccessProfileInput" });
   }
 }
-function __c36(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4268,34 +6855,34 @@ function __c36(j: number): any {
         ),
       ).annotate({ identifier: "GetAlertInput" });
     case 1:
-      return S.suspend(() => S.Struct({ alert: __S(32, __c1, 0) })).annotate({
+      return S.suspend(() => S.Struct({ alert: __S(288, __c9, 0) })).annotate({
         identifier: "GetAlertOutput",
       });
   }
 }
-function __c37(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ key: S.String, values: S.optional(__S(2592, __c81, 0)) }),
+        S.Struct({ key: S.String, values: S.optional(__S(3328, __c104, 0)) }),
       ).annotate({ identifier: "KeyFilter" });
     case 1:
-      return S.Array(__S(1184, __c37, 0));
+      return S.Array(__S(1952, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nodeId: S.optional(S.String),
           nodeType: S.optional(S.String),
           name: S.optional(S.String),
-          tags: S.optional(__S(1185, __c37, 1)),
-          telemetryAttributes: S.optional(__S(1185, __c37, 1)),
-          region: S.optional(__S(2592, __c81, 0)),
-          cloudProvider: S.optional(__S(2592, __c81, 0)),
-          sourceAccountId: S.optional(__S(2592, __c81, 0)),
-          namespace: S.optional(__S(2592, __c81, 0)),
-          category: S.optional(__S(2560, __c80, 0)),
-          stage: S.optional(__S(2592, __c81, 0)),
-          sources: S.optional(__S(2560, __c80, 0)),
+          tags: S.optional(__S(1953, __c61, 1)),
+          telemetryAttributes: S.optional(__S(1953, __c61, 1)),
+          region: S.optional(__S(3328, __c104, 0)),
+          cloudProvider: S.optional(__S(3328, __c104, 0)),
+          sourceAccountId: S.optional(__S(3328, __c104, 0)),
+          namespace: S.optional(__S(3328, __c104, 0)),
+          category: S.optional(__S(64, __c2, 0)),
+          stage: S.optional(__S(3328, __c104, 0)),
+          sources: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "NodeFilters" });
     case 3:
@@ -4305,16 +6892,16 @@ function __c37(j: number): any {
           from: S.optional(S.String),
           to: S.optional(S.String),
           edgeType: S.optional(S.String),
-          operations: S.optional(__S(2592, __c81, 0)),
-          telemetryAttributes: S.optional(__S(1185, __c37, 1)),
-          sources: S.optional(__S(2560, __c80, 0)),
+          operations: S.optional(__S(3328, __c104, 0)),
+          telemetryAttributes: S.optional(__S(1953, __c61, 1)),
+          sources: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "EdgeFilters" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          nodeFilters: S.optional(__S(1186, __c37, 2)),
-          edgeFilters: S.optional(__S(1187, __c37, 3)),
+          nodeFilters: S.optional(__S(1954, __c61, 2)),
+          edgeFilters: S.optional(__S(1955, __c61, 3)),
           startTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           endTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           depth: S.optional(S.Number),
@@ -4336,7 +6923,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "NodeProperties" });
     case 6:
-      return S.Record(S.String, /*@__PURE__*/ __S(1216, __c38, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(1984, __c62, 0).pipe(S.optional));
     case 7:
       return S.suspend(() =>
         S.Struct({ description: S.optional(S.String), unit: S.optional(S.String) }),
@@ -4347,14 +6934,15 @@ function __c37(j: number): any {
           name: S.optional(S.String),
           preferredStat: S.optional(S.String),
           metricType: S.optional(S.String),
-          attributes: S.optional(__S(2688, __c84, 0)),
-          semantics: S.optional(__S(1191, __c37, 7)),
+          attributes: S.optional(__S(32, __c1, 0)),
+          semantics: S.optional(__S(1959, __c61, 7)),
           aggregationTemporality: S.optional(S.String),
           monotonicity: S.optional(S.String),
+          operations: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "MetricMetadata" });
     case 9:
-      return S.Array(__S(1192, __c37, 8));
+      return S.Array(__S(1960, __c61, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -4366,18 +6954,19 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "NodeSemantics" });
     case 11:
-      return S.suspend(() => S.Struct({ attributes: S.optional(__S(2688, __c84, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ attributes: S.optional(__S(32, __c1, 0)) })).annotate({
         identifier: "LogMetadata",
       });
     case 12:
-      return S.Array(__S(1195, __c37, 11));
+      return S.Array(__S(1963, __c61, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(1193, __c37, 9)),
-          semantics: S.optional(__S(1194, __c37, 10)),
-          logs: S.optional(__S(1196, __c37, 12)),
-          traces: S.optional(__S(1196, __c37, 12)),
+          metrics: S.optional(__S(1961, __c61, 9)),
+          semantics: S.optional(__S(1962, __c61, 10)),
+          logs: S.optional(__S(1964, __c61, 12)),
+          traces: S.optional(__S(1964, __c61, 12)),
+          profiles: S.optional(__S(1964, __c61, 12)),
         }),
       ).annotate({ identifier: "Metadata" });
     case 14:
@@ -4401,7 +6990,7 @@ function __c37(j: number): any {
           httpStatusCode: S.optional(S.String),
           httpMethod: S.optional(S.String),
           serviceInitiated: S.optional(S.Boolean),
-          trafficStats: S.optional(__S(1198, __c37, 14)),
+          trafficStats: S.optional(__S(1966, __c61, 14)),
         }),
       ).annotate({ identifier: "EdgeProperties" });
     case 16:
@@ -4411,52 +7000,52 @@ function __c37(j: number): any {
           from: S.optional(S.String),
           to: S.optional(S.String),
           edgeType: S.optional(S.String),
-          operations: S.optional(__S(2592, __c81, 0)),
-          edgeProperties: S.optional(__S(1199, __c37, 15)),
-          telemetryAttributes: S.optional(__S(2688, __c84, 0)),
-          signalTypes: S.optional(__S(2560, __c80, 0)),
-          sources: S.optional(__S(2560, __c80, 0)),
-          metadata: S.optional(__S(1197, __c37, 13)),
+          operations: S.optional(__S(3328, __c104, 0)),
+          edgeProperties: S.optional(__S(1967, __c61, 15)),
+          telemetryAttributes: S.optional(__S(32, __c1, 0)),
+          signalTypes: S.optional(__S(64, __c2, 0)),
+          sources: S.optional(__S(64, __c2, 0)),
+          metadata: S.optional(__S(1965, __c61, 13)),
           firstObservedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastObservedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "Edge" });
     case 17:
-      return S.Array(__S(1200, __c37, 16));
+      return S.Array(__S(1968, __c61, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           nodeId: S.optional(S.String),
           nodeType: S.optional(S.String),
           name: S.optional(S.String),
-          alternateNames: S.optional(__S(2592, __c81, 0)),
-          tags: S.optional(__S(2688, __c84, 0)),
-          nodeProperties: S.optional(__S(1189, __c37, 5)),
-          telemetryAttributes: S.optional(__S(2688, __c84, 0)),
-          operationDetails: S.optional(__S(1190, __c37, 6)),
-          signalTypes: S.optional(__S(2560, __c80, 0)),
-          sources: S.optional(__S(2560, __c80, 0)),
-          metadata: S.optional(__S(1197, __c37, 13)),
+          alternateNames: S.optional(__S(3328, __c104, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+          nodeProperties: S.optional(__S(1957, __c61, 5)),
+          telemetryAttributes: S.optional(__S(32, __c1, 0)),
+          operationDetails: S.optional(__S(1958, __c61, 6)),
+          signalTypes: S.optional(__S(64, __c2, 0)),
+          sources: S.optional(__S(64, __c2, 0)),
+          metadata: S.optional(__S(1965, __c61, 13)),
           firstObservedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastObservedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          edges: S.optional(__S(1201, __c37, 17)),
+          edges: S.optional(__S(1969, __c61, 17)),
         }),
       ).annotate({ identifier: "Node" });
     case 19:
-      return S.Array(__S(1202, __c37, 18));
+      return S.Array(__S(1970, __c61, 18));
     case 20:
       return S.suspend(() =>
-        S.Struct({ nodes: __S(1203, __c37, 19), nextToken: S.optional(S.String) }),
+        S.Struct({ nodes: __S(1971, __c61, 19), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetContextGraphOutput" });
   }
 }
-function __c38(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2688, __c84, 0));
+      return S.Array(__S(32, __c1, 0));
   }
 }
-function __c39(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4466,7 +7055,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetDomainInput" });
   }
 }
-function __c40(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4476,7 +7065,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetDomainAccessGrantForOrganizationInput" });
   }
 }
-function __c41(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,17 +7075,37 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetDomainForOrganizationInput" });
   }
 }
-function __c42(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ identifier: __S(960, __c30, 0) }).pipe(
+        S.Struct({ experimentId: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetExperimentInput" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ experimentId: S.String, runId: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetExperimentRunInput" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ identifier: __S(1664, __c52, 0) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetIntegrationInput" });
   }
 }
-function __c43(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4506,20 +7115,84 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetIntelligenceConfigurationInput" });
   }
 }
-function __c44(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          services: S.optional(__S(3328, __c104, 0)),
+          minimumSeverity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IntelligenceNotificationFilter" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          targetId: S.optional(S.String),
+          target: __S(320, __c10, 0),
+          filter: S.optional(__S(2240, __c70, 0)),
+        }),
+      ).annotate({ identifier: "IntelligenceNotificationTargetEntry" });
+    case 2:
+      return S.Array(__S(2241, __c70, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ integrationArn: S.String, minimumSeverity: S.optional(S.String) }),
+      ).annotate({ identifier: "AutoInvestigationEntry" });
+    case 4:
+      return S.Array(__S(2243, __c70, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String,
+          intelligenceEnabled: S.optional(S.Boolean),
           kmsKeyArn: S.optional(S.String),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          notificationTargets: S.optional(__S(2242, __c70, 2)),
+          autoInvestigations: S.optional(__S(2244, __c70, 4)),
         }),
       ).annotate({ identifier: "GetIntelligenceConfigurationOutput" });
   }
 }
-function __c45(j: number): any {
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ identifier: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetLookupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          arn: S.String,
+          description: S.optional(S.String),
+          columns: __S(3328, __c104, 0),
+          rowCount: S.Number,
+          sizeBytes: S.Number,
+          kmsKeyArn: S.optional(S.String),
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "GetLookupResponse" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ identifier: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetLookupDataRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ rows: SensitiveString })).annotate({
+        identifier: "GetLookupDataResponse",
+      });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4529,7 +7202,17 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetOmniDashboardInput" });
   }
 }
-function __c46(j: number): any {
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ spaceId: S.String, sloId: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "GetOmniSloInput" });
+  }
+}
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4539,7 +7222,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetSpaceInput" });
   }
 }
-function __c47(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4551,13 +7234,13 @@ function __c47(j: number): any {
       ).annotate({ identifier: "SpaceCredentialRequestContext" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ context: __S(1504, __c47, 0), credentialType: S.String }).pipe(
+        S.Struct({ context: __S(2432, __c76, 0), credentialType: S.String }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetSpaceCredentialsForOrganizationInput" });
   }
 }
-function __c48(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4569,31 +7252,31 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "AwsCredentials" });
     case 1:
-      return S.suspend(() => S.Struct({ credentials: __S(1536, __c48, 0) })).annotate({
+      return S.suspend(() => S.Struct({ credentials: __S(2464, __c77, 0) })).annotate({
         identifier: "GetSpaceCredentialsForOrganizationOutput",
       });
   }
 }
-function __c49(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ actions: __S(2592, __c81, 0) })).annotate({
+      return S.suspend(() => S.Struct({ actions: __S(3328, __c104, 0) })).annotate({
         identifier: "DataAccessTarget",
       });
     case 1:
-      return S.Array(__S(1568, __c49, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           spaceId: S.String,
-          targetScopes: __S(1569, __c49, 1),
+          targetScopes: __S(2497, __c78, 1),
           durationSeconds: S.optional(S.Number),
-          auditContext: S.optional(__S(2688, __c84, 0)),
+          auditContext: S.optional(__S(32, __c1, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetSpaceDataAccessInput" });
   }
 }
-function __c50(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4614,21 +7297,21 @@ function __c50(j: number): any {
           percentComplete: S.optional(S.Number),
           recordsScanned: S.optional(S.Number),
           recordsMatched: S.optional(S.Number),
-          partialResults: S.optional(__S(1601, __c50, 1)),
+          partialResults: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "QueryStatistics" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          rows: S.optional(__S(1216, __c38, 0)),
+          rows: S.optional(__S(1984, __c62, 0)),
           nextToken: S.optional(S.String),
-          statistics: S.optional(__S(1602, __c50, 2)),
+          statistics: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "GetTelemetryQueryResultsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4638,7 +7321,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetViewRequest" });
   }
 }
-function __c52(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4659,21 +7342,21 @@ function __c52(j: number): any {
           grantArn: S.String,
           name: S.optional(S.String),
           domainId: S.String,
-          principal: __S(2626, __c82, 2),
+          principal: __S(98, __c3, 2),
           permission: S.String,
           grantType: S.String,
           spaceId: S.String,
         }),
       ).annotate({ identifier: "AccessGrantSummary" });
     case 2:
-      return S.Array(__S(1665, __c52, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1666, __c52, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2594, __c81, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAccessGrantsOutput" });
   }
 }
-function __c53(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4694,30 +7377,31 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "AccessProfileSummary" });
     case 2:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1698, __c53, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2626, __c82, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAccessProfilesOutput" });
   }
 }
-function __c54(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(2592, __c81, 0)),
+          names: S.optional(__S(3328, __c104, 0)),
           namePrefix: S.optional(S.String),
-          ids: S.optional(__S(2592, __c81, 0)),
-          stateValue: S.optional(__S(2560, __c80, 0)),
+          ids: S.optional(__S(3328, __c104, 0)),
+          stateValue: S.optional(__S(64, __c2, 0)),
           notificationsEnabled: S.optional(S.Boolean),
+          sloIds: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "AlertFilterCriteria" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           spaceId: S.String,
-          filterCriteria: S.optional(__S(1728, __c54, 0)),
+          filterCriteria: S.optional(__S(2656, __c83, 0)),
           sortBy: S.optional(S.String),
           sortOrder: S.optional(S.String),
           nextToken: S.optional(S.String),
@@ -4730,23 +7414,24 @@ function __c54(j: number): any {
           name: S.String,
           alertId: S.optional(S.String),
           spaceId: S.optional(S.String),
+          sloId: S.optional(S.String),
           profileId: S.optional(S.String),
           notificationStatus: S.optional(S.String),
-          state: __S(66, __c2, 2),
+          state: __S(354, __c11, 2),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           alertArn: S.String,
         }),
       ).annotate({ identifier: "AlertSummary" });
     case 3:
-      return S.Array(__S(1730, __c54, 2));
+      return S.Array(__S(2658, __c83, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ items: __S(1731, __c54, 3), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2659, __c83, 3), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAlertsOutput" });
   }
 }
-function __c55(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4766,7 +7451,7 @@ function __c55(j: number): any {
           grantArn: S.String,
           name: S.optional(S.String),
           domainId: S.String,
-          principal: __S(2626, __c82, 2),
+          principal: __S(98, __c3, 2),
           permission: S.String,
           grantType: S.String,
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -4774,14 +7459,14 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationAccessGrantSummary" });
     case 2:
-      return S.Array(__S(1761, __c55, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1762, __c55, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2690, __c84, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDomainAccessGrantsForOrganizationOutput" });
   }
 }
-function __c56(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4803,14 +7488,69 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "DomainSummary" });
     case 2:
-      return S.Array(__S(1793, __c56, 1));
+      return S.Array(__S(2721, __c85, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1794, __c56, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2722, __c85, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDomainsOutput" });
   }
 }
-function __c57(j: number): any {
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          maxResults: S.optional(S.Number),
+          nextToken: S.optional(S.String),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListExperimentRunsInput" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ items: __S(2753, __c86, 1), nextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListExperimentRunsOutput" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          maxResults: S.optional(S.Number),
+          nextToken: S.optional(S.String),
+          experimentType: S.optional(S.String),
+          targetServiceName: S.optional(S.String),
+          createdAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          createdBefore: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListExperimentsInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          experimentArn: S.String,
+          name: S.optional(S.String),
+          target: __S(707, __c22, 3),
+          experimentType: S.String,
+          experimentConfig: __S(709, __c22, 5),
+          runCount: S.Number,
+          targetRunCount: S.Number,
+          latestRun: S.optional(__S(672, __c21, 0)),
+          baselineRunId: S.optional(S.String),
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "ExperimentSummary" });
+    case 2:
+      return S.Array(__S(2785, __c87, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ items: __S(2786, __c87, 2), nextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListExperimentsOutput" });
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4823,14 +7563,43 @@ function __c57(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListIntegrationsInput" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(832, __c26, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ items: __S(1825, __c57, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2817, __c88, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListIntegrationsOutput" });
   }
 }
-function __c58(j: number): any {
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ maxResults: S.optional(S.Number), nextToken: S.optional(S.String) }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ListLookupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          arn: S.String,
+          description: S.optional(S.String),
+          columns: __S(3328, __c104, 0),
+          rowCount: S.Number,
+          sizeBytes: S.Number,
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "LookupSummary" });
+    case 2:
+      return S.Array(__S(2849, __c89, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ items: __S(2850, __c89, 2), nextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListLookupsResponse" });
+  }
+}
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4849,20 +7618,63 @@ function __c58(j: number): any {
           name: S.String,
           createdBy: S.String,
           description: S.optional(S.String),
-          tags: S.optional(__S(2688, __c84, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "OmniDashboardSummary" });
     case 2:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1858, __c58, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2882, __c90, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListOmniDashboardsOutput" });
   }
 }
-function __c59(j: number): any {
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namePrefix: S.optional(S.String),
+          names: S.optional(__S(3328, __c104, 0)),
+          ids: S.optional(__S(3328, __c104, 0)),
+          stateValue: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "SloFilterCriteria" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          spaceId: S.String,
+          filterCriteria: S.optional(__S(2912, __c91, 0)),
+          sortBy: S.optional(S.String),
+          sortOrder: S.optional(S.String),
+          nextToken: S.optional(S.String),
+          maxResults: S.optional(S.Number),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListOmniSlosInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          sloId: S.String,
+          spaceId: S.String,
+          serviceAttributes: S.optional(__S(1088, __c34, 0)),
+          objective: S.optional(__S(1092, __c34, 4)),
+          state: S.optional(__S(1058, __c33, 2)),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          sloArn: S.String,
+        }),
+      ).annotate({ identifier: "OmniSloSummary" });
+    case 3:
+      return S.Array(__S(2914, __c91, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ items: __S(2915, __c91, 3), nextToken: S.optional(S.String) }),
+      ).annotate({ identifier: "ListOmniSlosOutput" });
+  }
+}
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4874,7 +7686,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ListSpacesInput" });
   }
 }
-function __c60(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4892,14 +7704,14 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "SpaceSummary" });
     case 1:
-      return S.Array(__S(1920, __c60, 0));
+      return S.Array(__S(2976, __c93, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ items: __S(1921, __c60, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2977, __c93, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSpacesOutput" });
   }
 }
-function __c61(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4909,7 +7721,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ListSpacesForOrganizationInput" });
   }
 }
-function __c62(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4926,23 +7738,23 @@ function __c62(j: number): any {
         S.Struct({
           name: S.String,
           children: S.optional(
-            S.suspend(() => __S(1986, __c62, 2)).annotate({ identifier: "FieldList" }),
+            S.suspend(() => __S(3042, __c95, 2)).annotate({ identifier: "FieldList" }),
           ),
         }),
       ).annotate({ identifier: "Field" });
     case 2:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<Field> => __S(1985, __c62, 1)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<Field> => __S(3041, __c95, 1)).annotate({
           identifier: "Field",
         }),
       );
     case 3:
       return S.suspend(() =>
-        S.Struct({ fields: __S(1986, __c62, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ fields: __S(3042, __c95, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTelemetryFieldsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4960,14 +7772,14 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "SessionSummary" });
     case 2:
-      return S.Array(__S(2017, __c63, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ sessions: __S(2018, __c63, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ sessions: __S(3074, __c96, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTelemetryQuerySessionsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4988,26 +7800,111 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ViewSummary" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(2050, __c64, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(3106, __c97, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListViewsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          producer: __S(3776, __c118, 0),
+          rule: S.optional(__S(3797, __c118, 21)),
+          control: S.optional(__S(3782, __c118, 6)),
+          evaluators: S.optional(__S(3785, __c118, 9)),
+          target: S.optional(__S(3780, __c118, 4)),
+          dataset: __S(3783, __c118, 7),
+          metadata: S.optional(__S(3712, __c116, 0)),
+          description: S.optional(SensitiveString),
+          startedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "ReportedRunInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          traceId: S.optional(S.String),
+          input: S.optional(SensitiveString),
+          output: S.optional(SensitiveString),
+          truncated: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "CaseTurn" });
+    case 2:
+      return S.Array(__S(3137, __c98, 1));
+    case 3:
+      return S.suspend(() => S.Struct({ code: S.String })).annotate({ identifier: "ScoringError" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          evaluatorId: S.String,
+          score: S.optional(S.Number),
+          label: S.optional(SensitiveString),
+          explanation: S.optional(SensitiveString),
+          explanationTruncated: S.optional(S.Boolean),
+          error: S.optional(__S(3139, __c98, 3)),
+        }),
+      ).annotate({ identifier: "CaseEvaluatorResult" });
+    case 5:
+      return S.Array(__S(3140, __c98, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          caseId: S.String,
+          sessionId: S.optional(S.String),
+          executionStatus: S.String,
+          statusReason: S.optional(S.String),
+          turns: S.optional(__S(3138, __c98, 2)),
+          evaluators: S.optional(__S(3141, __c98, 5)),
+        }),
+      ).annotate({ identifier: "ExperimentCaseResult" });
+    case 7:
+      return S.Array(__S(3142, __c98, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          runId: S.String,
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          run: S.optional(__S(3136, __c98, 0)),
+          results: __S(3143, __c98, 7),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "PutExperimentRunResultsInput" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({ caseId: S.String, status: S.String, statusReason: S.optional(S.String) }),
+      ).annotate({ identifier: "CaseWriteResult" });
+    case 10:
+      return S.Array(__S(3145, __c98, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          runId: S.String,
+          caseWrites: __S(3146, __c98, 10),
+          runCreated: S.Boolean,
+        }),
+      ).annotate({ identifier: "PutExperimentRunResultsOutput" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          intelligenceEnabled: S.optional(S.Boolean),
           kmsKeyArn: S.optional(S.String),
           removeKmsKey: S.optional(S.Boolean),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          notificationTargets: S.optional(__S(2242, __c70, 2)),
+          autoInvestigations: S.optional(__S(2244, __c70, 4)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "PutIntelligenceConfigurationInput" });
   }
 }
-function __c66(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5029,14 +7926,32 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "PrincipalSearchResult" });
     case 2:
-      return S.Array(__S(2113, __c66, 1));
+      return S.Array(__S(3201, __c100, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ results: __S(2114, __c66, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ results: __S(3202, __c100, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "SearchPrincipalsOutput" });
   }
 }
-function __c67(j: number): any {
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          rule: S.optional(__S(3797, __c118, 21)),
+          evaluators: __S(3785, __c118, 9),
+          target: __S(3780, __c118, 4),
+          dataset: __S(3783, __c118, 7),
+          control: S.optional(__S(3782, __c118, 6)),
+          metadata: S.optional(__S(3712, __c116, 0)),
+          description: S.optional(SensitiveString),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "StartExperimentRunInput" });
+  }
+}
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5050,7 +7965,68 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ windowMinutes: S.optional(S.Number) })).annotate({
+        identifier: "SloReportBurnRateInput",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          spaceId: S.String,
+          sloIds: __S(3328, __c104, 0),
+          burnRate: S.optional(__S(3296, __c103, 0)),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "BatchGetOmniSloReportInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          noDataReason: S.optional(S.String),
+          transitionedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "SloReportState" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          windowMinutes: S.Number,
+          value: S.optional(S.Number),
+          estimatedExhaustionTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "SloReportBurnRate" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sloId: S.String,
+          state: __S(3298, __c103, 2),
+          measuredAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          attainment: S.optional(S.Number),
+          errorBudgetConsumedRatio: S.optional(S.Number),
+          burnRate: S.optional(__S(3299, __c103, 3)),
+        }),
+      ).annotate({ identifier: "SloReport" });
+    case 5:
+      return S.Array(__S(3300, __c103, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({ sloId: S.String, errorCode: S.String, message: S.String }),
+      ).annotate({ identifier: "SloReportError" });
+    case 7:
+      return S.Array(__S(3302, __c103, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({ reports: __S(3301, __c103, 5), errors: __S(3303, __c103, 7) }),
+      ).annotate({ identifier: "BatchGetOmniSloReportOutput" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5064,7 +8040,19 @@ function __c68(j: number): any {
       });
   }
 }
-function __c69(j: number): any {
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          runId: S.String,
+          detail: S.optional(SensitiveString),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "StopExperimentRunInput" });
+  }
+}
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5074,7 +8062,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "StopTelemetryQueryRequest" });
   }
 }
-function __c70(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5084,7 +8072,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "StopTelemetryQuerySessionRequest" });
   }
 }
-function __c71(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5097,7 +8085,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateAccessProfileInput" });
   }
 }
-function __c72(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5107,57 +8095,384 @@ function __c72(j: number): any {
           profileId: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          rule: S.optional(__S(101, __c3, 5)),
+          rule: S.optional(__S(392, __c12, 8)),
           notificationsEnabled: S.optional(S.Boolean),
-          notificationRules: S.optional(__S(105, __c3, 9)),
+          notificationRules: S.optional(__S(395, __c12, 11)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateAlertInput" });
   }
 }
-function __c73(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
           name: S.optional(S.String),
-          identityProviders: S.optional(__S(2560, __c80, 0)),
-          identityProviderConfiguration: S.optional(__S(161, __c5, 1)),
+          identityProviders: S.optional(__S(64, __c2, 0)),
+          identityProviderConfiguration: S.optional(__S(450, __c14, 2)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDomainInput" });
   }
 }
-function __c74(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
           name: S.optional(S.String),
-          identityProviders: S.optional(__S(2560, __c80, 0)),
-          identityProviderConfiguration: S.optional(__S(161, __c5, 1)),
+          identityProviders: S.optional(__S(64, __c2, 0)),
+          identityProviderConfiguration: S.optional(__S(450, __c14, 2)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDomainForOrganizationInput" });
   }
 }
-function __c75(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identifier: __S(960, __c30, 0),
-          credential: S.optional(__S(451, __c14, 3)),
-          integrationAttributes: S.optional(__S(2688, __c84, 0)),
+          experimentId: S.String,
+          name: S.optional(S.String),
+          description: S.optional(SensitiveString),
+          experimentConfig: S.optional(__S(709, __c22, 5)),
+          baselineRunId: S.optional(S.String),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateExperimentInput" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: __S(1664, __c52, 0),
+          credential: S.optional(__S(867, __c27, 3)),
+          integrationAttributes: S.optional(__S(32, __c1, 0)),
           roleArn: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateIntegrationInput" });
     case 1:
-      return S.suspend(() => S.Struct({ integration: S.optional(__S(416, __c13, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ integration: S.optional(__S(832, __c26, 0)) })).annotate({
         identifier: "UpdateIntegrationOutput",
       });
   }
 }
-function __c76(j: number): any {
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ experimentId: S.String, runId: S.String }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "CompleteExperimentRunInput" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ value: S.String, cases: S.Number })).annotate({
+        identifier: "TraceAttributeValue",
+      });
+    case 1:
+      return S.Array(__S(3744, __c117, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          version: S.Number,
+          distinct: S.Number,
+          valuesHash: S.String,
+          values: __S(3745, __c117, 1),
+        }),
+      ).annotate({ identifier: "TraceAttributeStats" });
+    case 3:
+      return S.Array(__S(3746, __c117, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          version: S.Number,
+          count: S.Number,
+          mean: S.optional(S.Number),
+          p50: S.optional(S.Number),
+          p90: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TraceMetricStats" });
+    case 5:
+      return S.Array(__S(3748, __c117, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          statusReason: S.optional(S.String),
+          casesRead: S.optional(S.Number),
+          sampled: S.optional(S.Boolean),
+          casesWithSpans: S.optional(S.Number),
+          attributes: S.optional(__S(3747, __c117, 3)),
+          metrics: S.optional(__S(3749, __c117, 5)),
+          computedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "RunTraceStats" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          name: S.String,
+          version: S.optional(S.String),
+          externalId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExperimentProducer" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          endpointArn: S.String,
+          requestTemplate: S.optional(SensitiveString),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentCoreRuntimeTarget" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ url: S.optional(S.String), version: S.optional(S.String) }),
+      ).annotate({ identifier: "HttpsEndpointTarget" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ version: S.optional(S.String), endpoint: S.optional(S.String) }),
+      ).annotate({ identifier: "CustomTarget" });
+    case 4:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ agentCoreRuntime: __S(3777, __c118, 1) }),
+        /*@__PURE__*/ S.Struct({ httpsEndpoint: __S(3778, __c118, 2) }),
+        /*@__PURE__*/ S.Struct({ custom: __S(3779, __c118, 3) }),
+      ]);
+    case 5:
+      return S.suspend(() => S.Struct({ endpointArn: S.optional(S.String) })).annotate({
+        identifier: "LatestPassedFilter",
+      });
+    case 6:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ target: __S(3780, __c118, 4) }),
+        /*@__PURE__*/ S.Struct({ runId: S.String }),
+        /*@__PURE__*/ S.Struct({ latestPassed: __S(3781, __c118, 5) }),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          version: S.optional(S.String),
+          caseCount: S.optional(S.Number),
+          contentHash: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExperimentRunDataset" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          evaluatorId: S.String,
+          ratingScale: S.optional(S.String),
+          scoreDirection: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExperimentEvaluator" });
+    case 9:
+      return S.Array(__S(3784, __c118, 8));
+    case 10:
+      return S.Array(SensitiveString);
+    case 11:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ minScore: S.Number }),
+        /*@__PURE__*/ S.Struct({ maxScore: S.Number }),
+        /*@__PURE__*/ S.Struct({ passLabels: __S(3786, __c118, 10) }),
+      ]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({ evaluatorId: S.String, threshold: __S(3787, __c118, 11) }),
+      ).annotate({ identifier: "EvaluatorCriterion" });
+    case 13:
+      return S.Union([/*@__PURE__*/ S.Struct({ evaluator: __S(3788, __c118, 12) })]);
+    case 14:
+      return S.Array(__S(3789, __c118, 13));
+    case 15:
+      return S.suspend(() => S.Struct({ evaluatorId: S.String })).annotate({
+        identifier: "EvaluatorRef",
+      });
+    case 16:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ passRate: /*@__PURE__*/ S.Struct({}) }),
+        /*@__PURE__*/ S.Struct({ notScoredRate: /*@__PURE__*/ S.Struct({}) }),
+        /*@__PURE__*/ S.Struct({ evaluatorAverage: __S(3791, __c118, 15) }),
+        /*@__PURE__*/ S.Struct({ regressedCases: /*@__PURE__*/ S.Struct({}) }),
+        /*@__PURE__*/ S.Struct({ fixedCases: /*@__PURE__*/ S.Struct({}) }),
+        /*@__PURE__*/ S.Struct({ regressedScores: /*@__PURE__*/ S.Struct({}) }),
+        /*@__PURE__*/ S.Struct({ unpairedCaseRate: /*@__PURE__*/ S.Struct({}) }),
+      ]);
+    case 17:
+      return S.suspend(() => S.Struct({ minDelta: S.Number, mode: S.String })).annotate({
+        identifier: "ControlBound",
+      });
+    case 18:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ min: S.Number }),
+        /*@__PURE__*/ S.Struct({ max: S.Number }),
+        /*@__PURE__*/ S.Struct({ vsControl: __S(3793, __c118, 17) }),
+      ]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({ metric: __S(3792, __c118, 16), bound: S.optional(__S(3794, __c118, 18)) }),
+      ).annotate({ identifier: "RunGate" });
+    case 20:
+      return S.Array(__S(3795, __c118, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          name: S.optional(S.String),
+          caseCriteria: S.optional(__S(3790, __c118, 14)),
+          gates: __S(3796, __c118, 20),
+          contentHash: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExperimentRule" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          batchEvaluationArn: S.optional(S.String),
+          totalSessions: S.optional(S.Number),
+          sessionsCompleted: S.optional(S.Number),
+          sessionsInProgress: S.optional(S.Number),
+          sessionsFailed: S.optional(S.Number),
+          sessionsIgnored: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BatchEvaluationProgress" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          casesTotal: S.optional(S.Number),
+          casesReported: S.optional(S.Number),
+          casesDone: S.optional(S.Number),
+          passed: S.optional(S.Number),
+          failed: S.optional(S.Number),
+          completed: S.optional(S.Number),
+          targetError: S.optional(S.Number),
+          timedOut: S.optional(S.Number),
+          notScored: S.optional(S.Number),
+          notRun: S.optional(S.Number),
+          passRate: S.optional(S.Number),
+          notScoredRate: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ExperimentCaseSummary" });
+    case 2:
+      return S.Record(S.String, /*@__PURE__*/ S.Number.pipe(S.optional));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          evaluatorId: S.String,
+          average: S.optional(S.Number),
+          min: S.optional(S.Number),
+          max: S.optional(S.Number),
+          labelCounts: S.optional(__S(3810, __c119, 2)),
+          scoredCount: S.optional(S.Number),
+          passedCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EvaluatorMetric" });
+    case 4:
+      return S.Array(__S(3811, __c119, 3));
+    case 5:
+      return S.suspend(() => S.Struct({ evaluatorId: S.String, count: S.Number })).annotate({
+        identifier: "EvaluatorCount",
+      });
+    case 6:
+      return S.Array(__S(3813, __c119, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          metric: __S(3792, __c118, 16),
+          bound: S.optional(__S(3794, __c118, 18)),
+          observed: S.optional(S.Number),
+          controlObserved: S.optional(S.Number),
+          delta: S.optional(S.Number),
+          passed: S.Boolean,
+          decisive: S.Boolean,
+          observedByEvaluator: S.optional(__S(3814, __c119, 6)),
+        }),
+      ).annotate({ identifier: "VerdictCheck" });
+    case 8:
+      return S.Array(__S(3815, __c119, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          experimentId: S.String,
+          runId: S.String,
+          source: S.String,
+          status: S.String,
+          statusReason: S.optional(S.String),
+          statusDetail: S.optional(SensitiveString),
+          producer: S.optional(__S(3776, __c118, 0)),
+          producerPrincipal: S.String,
+          target: __S(3780, __c118, 4),
+          control: S.optional(__S(3782, __c118, 6)),
+          controlRunId: S.optional(S.String),
+          role: S.String,
+          targetRunId: S.optional(S.String),
+          dataset: S.optional(__S(3783, __c118, 7)),
+          evaluators: S.optional(__S(3785, __c118, 9)),
+          rule: S.optional(__S(3797, __c118, 21)),
+          metadata: S.optional(__S(3712, __c116, 0)),
+          description: S.optional(SensitiveString),
+          traceStats: S.optional(__S(3750, __c117, 6)),
+          batchEvaluation: S.optional(__S(3808, __c119, 0)),
+          summary: S.optional(__S(3809, __c119, 1)),
+          metrics: S.optional(__S(3812, __c119, 4)),
+          caseRecordsWritten: S.optional(S.Number),
+          verdict: S.optional(S.String),
+          verdictReasonCode: S.optional(S.String),
+          verdictReason: S.optional(S.String),
+          checks: S.optional(__S(3816, __c119, 8)),
+          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          startedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          completedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "ExperimentRunDetails" });
+    case 10:
+      return S.suspend(() => S.Struct({ run: __S(3817, __c119, 9) })).annotate({
+        identifier: "CompleteExperimentRunOutput",
+      });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.String,
+          description: S.optional(S.String),
+          body: S.optional(SensitiveString),
+          queryId: S.optional(S.String),
+          kmsKeyArn: S.optional(S.String),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateLookupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ arn: S.String, updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")) }),
+      ).annotate({ identifier: "UpdateLookupResponse" });
+  }
+}
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,20 +8486,37 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UpdateOmniDashboardInput" });
   }
 }
-function __c77(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           spaceId: S.String,
+          sloId: S.String,
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          serviceAttributes: S.optional(__S(1088, __c34, 0)),
+          sli: S.optional(__S(1123, __c35, 3)),
+          objective: S.optional(__S(1092, __c34, 4)),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateOmniSloInput" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spaceId: S.String,
+          identityCenterConfiguration: S.optional(__S(1280, __c40, 0)),
           name: S.optional(S.String),
           agentCoreEvaluationRoleArn: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(608, __c19, 0)),
+          encryptionConfiguration: S.optional(__S(1281, __c40, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateSpaceInput" });
   }
 }
-function __c78(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5194,153 +8526,6 @@ function __c78(j: number): any {
           description: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateViewRequest" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domainId: S.String,
-          spaceId: S.String,
-          name: S.String,
-          principal: __S(2626, __c82, 2),
-          permission: S.String,
-          scopedActions: S.optional(__S(2663, __c83, 7)),
-          tags: S.optional(__S(2688, __c84, 0)),
-          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateAccessGrantInput" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ key: S.String, value: S.String })).annotate({
-        identifier: "AccessGrantPrincipalAttribute",
-      });
-    case 1:
-      return S.Array(__S(2624, __c82, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          principalType: S.String,
-          principalId: S.optional(S.String),
-          principalAttributes: S.optional(__S(2625, __c82, 1)),
-        }),
-      ).annotate({ identifier: "AccessGrantPrincipal" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ field: S.String, operator: S.String, values: __S(2592, __c81, 0) }),
-      ).annotate({ identifier: "RowScope" });
-    case 1:
-      return S.Array(__S(2656, __c83, 0));
-    case 2:
-      return S.Array(__S(2657, __c83, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          resourceType: S.String,
-          resourceArns: S.optional(__S(2592, __c81, 0)),
-          tags: S.optional(__S(2688, __c84, 0)),
-          signalTypes: S.optional(__S(2560, __c80, 0)),
-          rowScopeGroups: S.optional(__S(2658, __c83, 2)),
-        }),
-      ).annotate({ identifier: "ResourceScope" });
-    case 4:
-      return S.Array(__S(2659, __c83, 3));
-    case 5:
-      return S.Record(S.String, /*@__PURE__*/ __S(2592, __c81, 0).pipe(S.optional));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          actions: __S(2592, __c81, 0),
-          resources: S.optional(__S(2660, __c83, 4)),
-          contextConditions: S.optional(__S(2661, __c83, 5)),
-        }),
-      ).annotate({ identifier: "ScopedActions" });
-    case 7:
-      return S.Array(__S(2662, __c83, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          grantId: S.String,
-          grantArn: S.String,
-          name: S.optional(S.String),
-          accountId: S.String,
-          domainId: S.String,
-          principal: __S(2626, __c82, 2),
-          permission: S.String,
-          grantType: S.String,
-          createdBy: S.String,
-          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          spaceId: S.String,
-          scopedActions: S.optional(__S(2663, __c83, 7)),
-        }),
-      ).annotate({ identifier: "AccessGrant" });
-    case 9:
-      return S.suspend(() => S.Struct({ accessGrant: __S(2664, __c83, 8) })).annotate({
-        identifier: "CreateAccessGrantOutput",
-      });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          spaceId: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          tags: S.optional(__S(2688, __c84, 0)),
-          clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateAccessProfileInput" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          profileId: S.String,
-          spaceId: S.String,
-          arn: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          assumeStatus: S.optional(S.String),
-          profileType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessProfile" });
-    case 1:
-      return S.suspend(() => S.Struct({ accessProfile: __S(2752, __c86, 0) })).annotate({
-        identifier: "CreateAccessProfileOutput",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

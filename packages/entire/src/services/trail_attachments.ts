@@ -229,7 +229,7 @@ export const getChangeAttachment: API.OperationMethod<
 }));
 
 export type GetProjectTrailAttachmentError = EntireOpError;
-/** Serve a ready project Trail attachment */
+/** Serve a ready project Trail attachment Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const getProjectTrailAttachment: API.OperationMethod<
   GetProjectTrailAttachmentRequest,
   GetProjectTrailAttachmentResponse,
@@ -283,7 +283,7 @@ export const listChangeAttachments: API.OperationMethod<
 }));
 
 export type ListProjectTrailAttachmentsError = EntireOpError;
-/** List project Trail attachments */
+/** List project Trail attachments Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const listProjectTrailAttachments: API.OperationMethod<
   ListProjectTrailAttachmentsRequest,
   ProjectAttachmentListOutputBody,

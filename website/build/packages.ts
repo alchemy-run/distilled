@@ -61,6 +61,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "stackit",
       "scaleway",
       "tencentcloud",
+      "yandex-cloud",
     ],
   ],
   [
@@ -166,9 +167,16 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "slack",
       "discord",
       "telegram",
+      "bluesky",
       "twitch",
+      "x",
+      "meta-threads",
+      "linkedin",
+      "pinterest",
+      "line",
       "resend",
       "whatsapp",
+      "wechat",
       "intercom",
       "zendesk",
       "customerio",
@@ -188,6 +196,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "temporal",
       "inngest",
       "trigger-dev",
+      "n8n",
       "huggingface",
       "anthropic",
       "typesafe-ai",
@@ -197,16 +206,38 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
   ],
   [
     "Business & analytics",
-    ["google-workspace", "notion", "squarespace", "porkbun", "metabase", "apache-superset"],
+    [
+      "google-workspace",
+      "notion",
+      "squarespace",
+      "porkbun",
+      "metabase",
+      "apache-superset",
+      "meta-business",
+      "tiktok-business",
+    ],
   ],
 ];
 
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
   mux: "video streaming live hls playback analytics",
+  n8n: "workflow automation executions credentials data tables low-code",
   telegram: "bot api messaging chat groups channels forum topics",
+  bluesky: "at protocol atproto xrpc lexicon social posts feeds chat",
   twitch: "helix live streaming chat eventsub clips moderation",
+  x: "twitter tweets posts social media direct messages",
+  pinterest: "pins boards social media ads analytics catalogs",
   whatsapp: "meta messaging cloud api business templates chat",
+  line: "messaging api bot chat official account rich menu liff audiences insight",
+  wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
+  "meta-business":
+    "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
+  "meta-threads": "threads social posts replies publishing graph api instagram",
+  linkedin:
+    "social posts pages organizations community management marketing ads campaigns analytics rest.li",
+  "tiktok-business":
+    "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   neon: "postgres serverless",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",
@@ -309,6 +340,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   "apache-superset": "bi dashboards",
   modrinth: "minecraft mods",
   tailscale: "vpn wireguard tailnet zero trust",
+  "yandex-cloud": "yandex cloud compute vpc kubernetes postgresql serverless",
   netbird: "vpn wireguard zero trust mesh",
   unifi:
     "ubiquiti unifi network protect innerspace mobility site manager carrier fabric wifi cameras switches access points firewall vlan hotspot",

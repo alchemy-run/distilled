@@ -89,14 +89,14 @@ export interface BorrowShelvesBooksRequest {
 }
 /** A single book in the library. */
 export interface GoogleExampleLibraryagentV1Book {
-  /** The title of the book. */
-  title?: string | undefined;
-  /** The name of the book author. */
-  author?: string | undefined;
-  /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
-  name?: string | undefined;
   /** Value indicating whether the book has been read. */
   read?: boolean | undefined;
+  /** The name of the book author. */
+  author?: string | undefined;
+  /** The title of the book. */
+  title?: string | undefined;
+  /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
+  name?: string | undefined;
 }
 export interface GetShelvesRequest {
   /** Required. The name of the shelf to retrieve. */
@@ -281,10 +281,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          author: S.optional(S.String),
-          name: S.optional(S.String),
           read: S.optional(S.Boolean),
+          author: S.optional(S.String),
+          title: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Book" });
   }

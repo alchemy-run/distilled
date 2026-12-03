@@ -390,6 +390,13 @@ export interface UpdateApplicationRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateApplicationRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateApplicationRequestLogDriverSwarmOptionsMap = {
+  [key: string]: string | undefined;
+};
+export interface UpdateApplicationRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateApplicationRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateApplicationRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -436,6 +443,7 @@ export interface UpdateApplicationRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   title?: string | null | undefined;
   enabled?: boolean | null | undefined;
   subtitle?: string | null | undefined;
@@ -489,6 +497,7 @@ export interface UpdateApplicationRequest {
   networkSwarm?: UpdateApplicationRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateApplicationRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateApplicationRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateApplicationRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   applicationStatus?: UpdateApplicationRequestApplicationStatus | (string & {}) | undefined;
@@ -1071,7 +1080,7 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(884, __c27, 20) as any as S.Schema<UpdateApplicationRequest>,
+  input: __S(885, __c27, 21) as any as S.Schema<UpdateApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UpdateApplicationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1573,14 +1582,21 @@ function __c27(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(876, __c27, 12)),
+        }),
+      ).annotate({ identifier: "UpdateApplicationRequestLogDriverSwarm" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Soft: S.Number,
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateApplicationRequestUlimitsSwarmItem" });
-    case 19:
-      return S.Array(__S(882, __c27, 18));
     case 20:
+      return S.Array(__S(883, __c27, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String,
@@ -1609,6 +1625,7 @@ function __c27(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
           subtitle: S.optional(S.NullOr(S.String)),
@@ -1662,7 +1679,8 @@ function __c27(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(878, __c27, 14))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(881, __c27, 17))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(883, __c27, 19))),
+          logDriverSwarm: S.optional(S.NullOr(__S(882, __c27, 18))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(884, __c27, 20))),
           replicas: S.optional(S.Number),
           applicationStatus: S.optional(S.String),
           buildType: S.optional(S.String),

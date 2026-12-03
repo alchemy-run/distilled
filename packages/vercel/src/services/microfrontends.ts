@@ -1933,6 +1933,9 @@ export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsCiInvocations
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsCiLogsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsCiRepositoryList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsCodeChecksList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -2846,6 +2849,10 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemPermissions {
     | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   ciLogs?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsCiLogsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  ciRepository?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsCiRepositoryList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   codeChecks?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsCodeChecksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -5682,6 +5689,7 @@ function __c6(j: number): any {
           cacheArtifactUsageEvent: S.optional(__S(192, __c6, 0)),
           ciInvocations: S.optional(__S(192, __c6, 0)),
           ciLogs: S.optional(__S(192, __c6, 0)),
+          ciRepository: S.optional(__S(192, __c6, 0)),
           codeChecks: S.optional(__S(192, __c6, 0)),
           codeOwners: S.optional(__S(192, __c6, 0)),
           concurrentBuilds: S.optional(__S(192, __c6, 0)),

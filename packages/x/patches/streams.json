@@ -1,0 +1,590 @@
+{
+  "description": "Stream X's streaming endpoints. Each of these GETs holds the connection open and writes one JSON object per line, separated by `\\r\\n`, with a blank `\\r\\n` keep-alive line about every 20 seconds (https://docs.x.com/x-api/fundamentals/consuming-streaming-data, https://docs.x.com/x-api/posts/filtered-stream/integrate/consuming-streaming-data). The spec documents the 200 body as one application/json object, the schema of one line, so a plain call waited for a body that never ends. Mark each operation server-streaming with that schema as its output's items, so it generates as API.makeStreaming: `.stream(input)` emits each message as X writes it, framed as newline-delimited JSON (core/ndjson skips the blank keep-alive lines).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x#ActivityStreamFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#ActivityStreamResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#ActivityStreamOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#ActivityStreamFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#ActivityStream/output/target",
+      "value": "com.x#ActivityStreamOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#ActivityStream/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesComplianceFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamLikesComplianceResponse2"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesComplianceOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamLikesComplianceFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamLikesCompliance/output/target",
+      "value": "com.x#StreamLikesComplianceOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesCompliance/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesFirehoseFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamLikesFirehoseResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesFirehoseOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamLikesFirehoseFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamLikesFirehose/output/target",
+      "value": "com.x#StreamLikesFirehoseOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesFirehose/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesSample10FrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamLikesSample10Response"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesSample10Output",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamLikesSample10FrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamLikesSample10/output/target",
+      "value": "com.x#StreamLikesSample10Output"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLikesSample10/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsComplianceFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsComplianceResponse2"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsComplianceOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsComplianceFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsCompliance/output/target",
+      "value": "com.x#StreamPostsComplianceOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsCompliance/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsFirehoseResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsFirehoseFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsFirehose/output/target",
+      "value": "com.x#StreamPostsFirehoseOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehose/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseEnFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsFirehoseEnResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseEnOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsFirehoseEnFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsFirehoseEn/output/target",
+      "value": "com.x#StreamPostsFirehoseEnOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseEn/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseJaFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsFirehoseJaResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseJaOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsFirehoseJaFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsFirehoseJa/output/target",
+      "value": "com.x#StreamPostsFirehoseJaOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseJa/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseKoFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsFirehoseKoResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseKoOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsFirehoseKoFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsFirehoseKo/output/target",
+      "value": "com.x#StreamPostsFirehoseKoOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehoseKo/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehosePtFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsFirehosePtResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehosePtOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsFirehosePtFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsFirehosePt/output/target",
+      "value": "com.x#StreamPostsFirehosePtOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFirehosePt/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLabelsComplianceFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamLabelsComplianceResponse2"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLabelsComplianceOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamLabelsComplianceFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamLabelsCompliance/output/target",
+      "value": "com.x#StreamLabelsComplianceOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamLabelsCompliance/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsSampleFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsSampleResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsSampleOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsSampleFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsSample/output/target",
+      "value": "com.x#StreamPostsSampleOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsSample/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsSample10FrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsSample10Response"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsSample10Output",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsSample10FrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPostsSample10/output/target",
+      "value": "com.x#StreamPostsSample10Output"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsSample10/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamPostsResponse"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPostsOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamPostsFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamPosts/output/target",
+      "value": "com.x#StreamPostsOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamPosts/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamUsersComplianceFrameList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x#StreamUsersComplianceResponse2"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamUsersComplianceOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.x#StreamUsersComplianceFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every message of the stream, in order. The connection stays open until the caller stops reading or X closes it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x#StreamUsersCompliance/output/target",
+      "value": "com.x#StreamUsersComplianceOutput"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x#StreamUsersCompliance/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    }
+  ]
+}

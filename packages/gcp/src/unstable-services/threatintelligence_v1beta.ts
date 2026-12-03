@@ -92,86 +92,269 @@ export interface BenignProjectsAlertsRequest {
   /** Request body */
   body?: MarkAlertAsBenignRequest | undefined;
 }
+/** Tracks basic CRUD facts. */
+export interface Audit {
+  /** Output only. Time of creation or last update. */
+  updateTime?: string | undefined;
+  /** Output only. Agent that created or updated the record, could be a UserId or a JobId. */
+  creator?: string | undefined;
+  /** Output only. Time of creation. */
+  createTime?: string | undefined;
+  /** Output only. Agent that last updated the record, could be a UserId or a JobId. */
+  updater?: string | undefined;
+}
+export type AlertTagsItemEnum =
+  | "ALERT_TAG_UNSPECIFIED"
+  | "ALERT_TAG_PASSWORD_LENGTH_UNDER_8"
+  | "ALERT_TAG_PASSWORD_LENGTH_8_TO_11"
+  | "ALERT_TAG_PASSWORD_LENGTH_12_PLUS"
+  | "ALERT_TAG_PASSWORD_HAS_LOWERCASE"
+  | "ALERT_TAG_PASSWORD_HAS_UPPERCASE"
+  | "ALERT_TAG_PASSWORD_HAS_NUMBER"
+  | "ALERT_TAG_PASSWORD_HAS_SPECIAL"
+  | "ALERT_TAG_MATCH_LOGIN_EMAIL_DOMAIN"
+  | "ALERT_TAG_MATCH_SERVICE_DOMAIN";
+export type AlertTagsItemEnumList = Array<AlertTagsItemEnum>;
+export type SeverityAnalysisSeverityLevelEnum =
+  | "SEVERITY_LEVEL_UNSPECIFIED"
+  | "SEVERITY_LEVEL_LOW"
+  | "SEVERITY_LEVEL_MEDIUM"
+  | "SEVERITY_LEVEL_HIGH";
+export type SeverityAnalysisConfidenceEnum =
+  | "CONFIDENCE_LEVEL_UNSPECIFIED"
+  | "CONFIDENCE_LEVEL_LOW"
+  | "CONFIDENCE_LEVEL_MEDIUM"
+  | "CONFIDENCE_LEVEL_HIGH";
+/** Structured severity analysis for a threat. */
+export interface SeverityAnalysis {
+  /** The level of severity. */
+  severityLevel?: SeverityAnalysisSeverityLevelEnum | undefined;
+  /** The level of confidence in the given verdict. */
+  confidence?: SeverityAnalysisConfidenceEnum | undefined;
+  /** Human-readable explanation from the model, detailing why a particular result is considered to have a certain severity. */
+  reasoning?: string | undefined;
+}
+export type AlertStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "NEW"
+  | "READ"
+  | "TRIAGED"
+  | "ESCALATED"
+  | "RESOLVED"
+  | "DUPLICATE"
+  | "FALSE_POSITIVE"
+  | "NOT_ACTIONABLE"
+  | "BENIGN"
+  | "TRACKED_EXTERNALLY";
 export type StringList = Array<string>;
-export type AssociationTypeEnum =
-  | "THREAT_INTEL_OBJECT_TYPE_UNSPECIFIED"
-  | "THREAT_INTEL_OBJECT_TYPE_THREAT_ACTOR"
-  | "THREAT_INTEL_OBJECT_TYPE_MALWARE"
-  | "THREAT_INTEL_OBJECT_TYPE_REPORT"
-  | "THREAT_INTEL_OBJECT_TYPE_CAMPAIGN"
-  | "THREAT_INTEL_OBJECT_TYPE_IOC_COLLECTION"
-  | "THREAT_INTEL_OBJECT_TYPE_SOFTWARE_AND_TOOLKITS"
-  | "THREAT_INTEL_OBJECT_TYPE_VULNERABILITY";
-/** Represents an association with a vulnerability. */
-export interface Association {
-  /** Required. The ID of the association. */
-  id?: string | undefined;
-  /** Required. The type of the association. */
-  type?: AssociationTypeEnum | undefined;
+export type PriorityAnalysisPriorityLevelEnum =
+  | "PRIORITY_LEVEL_UNSPECIFIED"
+  | "PRIORITY_LEVEL_LOW"
+  | "PRIORITY_LEVEL_MEDIUM"
+  | "PRIORITY_LEVEL_HIGH"
+  | "PRIORITY_LEVEL_CRITICAL";
+export type PriorityAnalysisConfidenceEnum =
+  | "CONFIDENCE_LEVEL_UNSPECIFIED"
+  | "CONFIDENCE_LEVEL_LOW"
+  | "CONFIDENCE_LEVEL_MEDIUM"
+  | "CONFIDENCE_LEVEL_HIGH";
+/** Structured priority analysis for a threat. */
+export interface PriorityAnalysis {
+  /** The level of Priority. */
+  priorityLevel?: PriorityAnalysisPriorityLevelEnum | undefined;
+  /** Human-readable explanation from the model, detailing why a particular result is considered to have a certain priority. */
+  reasoning?: string | undefined;
+  /** The level of confidence in the given verdict. */
+  confidence?: PriorityAnalysisConfidenceEnum | undefined;
 }
-export type AssociationList = Array<Association>;
-export type VulnerabilityMatchRiskRatingEnum =
-  | "RISK_RATING_UNSPECIFIED"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH"
-  | "CRITICAL"
-  | "UNRATED";
-export type PublicExploitExploitGradeEnum =
-  | "EXPLOIT_GRADE_UNSPECIFIED"
-  | "UNEVALUATED"
-  | "PROOF_OF_CONCEPT"
-  | "NON_WEAPONIZED"
-  | "WEAPONIZED"
-  | "SCANNER"
-  | "FAKE";
-export type PublicExploitExploitReliabilityEnum =
-  | "EXPLOIT_RELIABILITY_UNSPECIFIED"
-  | "UNREVIEWED"
-  | "REVIEWED"
-  | "TESTED";
-/** Contains details about a public exploit. */
-export interface PublicExploit {
-  /** Optional. The size of the exploit. */
-  sizeBytes?: string | undefined;
-  /** Required. The name of the exploit. Ex: "Magentounauth.php.txt". */
-  exploitName?: string | undefined;
-  /** Optional. The URI of the exploit. */
-  uri?: string | undefined;
-  /** Optional. The grade of the exploit. Ex: "non-weaponized". */
-  exploitGrade?: PublicExploitExploitGradeEnum | undefined;
-  /** Optional. The reliability of the exploit. Ex: "Unreviewed". */
-  exploitReliability?: PublicExploitExploitReliabilityEnum | undefined;
-  /** Optional. The release time of the exploit. */
-  releaseTime?: string | undefined;
+/** Detailed communication context metadata for documents originating from deep and dark web communication channels. */
+export interface CommunicationContext {
+  /** Optional. Conversation thread identifier. */
+  threadId?: string | undefined;
+  /** Optional. Message or post identifier on the originating platform. */
+  messageId?: string | undefined;
+  /** Optional. Channel path (e.g. forum path or sub-channel). */
+  channelPath?: string | undefined;
+  /** Optional. Name of the communication channel. */
+  channelName?: string | undefined;
+  /** Optional. URL of the communication channel. */
+  channelUrl?: string | undefined;
+  /** Optional. Service from the collection event origin (e.g. forum or chat service name). */
+  serviceName?: string | undefined;
+  /** Optional. Description of the communication channel. */
+  channelDescription?: string | undefined;
 }
-export type PublicExploitList = Array<PublicExploit>;
-export type VulnerabilityMatchExploitationStateEnum =
-  | "EXPLOITATION_STATE_UNSPECIFIED"
-  | "EXPLOITATION_STATE_NO_KNOWN"
-  | "EXPLOITATION_STATE_REPORTED"
-  | "EXPLOITATION_STATE_SUSPECTED"
-  | "EXPLOITATION_STATE_CONFIRMED"
-  | "EXPLOITATION_STATE_WIDESPREAD";
-/** Contains details about a product fix. */
-export interface ProductFix {
-  /** Required. The source ID of the fix. Ex: "APPSEC-1420". */
-  sourceId?: string | undefined;
-  /** Required. The name of the fix. Ex: "Magento". */
-  displayName?: string | undefined;
-  /** Optional. The URI of the fix. */
-  uri?: string | undefined;
-  /** Optional. The published time of the fix. */
-  publishTime?: string | undefined;
+/** Replaces the raw string ID to hold associated metadata. */
+export interface DiscoveryDocument {
+  /** Optional. Detailed communication context metadata for documents originating from deep and dark web communication channels. */
+  communicationContext?: CommunicationContext | undefined;
+  /** Output only. The classification/type of the document (e.g. `COMMUNICATION`, `DDW_COMMUNICATION`, `message`). */
+  documentType?: string | undefined;
+  /** Output only. The identifier of the discovery document. */
+  documentId?: string | undefined;
 }
-export type ProductFixList = Array<ProductFix>;
-export type VulnerabilityMatchPriorityEnum =
-  | "PRIORITY_UNSPECIFIED"
-  | "P0"
-  | "P1"
-  | "P2"
-  | "P3"
-  | "P4";
+export type DiscoveryDocumentList = Array<DiscoveryDocument>;
+/** Captures the specific details of InitialAccessBroker (IAB) alert. */
+export interface InitialAccessBrokerAlertDetail {
+  /** Required. The severity of the Initial Access Broker (IAB) alert. Allowed values are: * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL` */
+  severity?: string | undefined;
+  /** Optional. Deprecated: Use `discovery_documents` instead. Array of ids to accommodate multiple discovery documents. */
+  discoveryDocumentIds?: StringList | undefined;
+  /** Output only. New structured metadata payload. */
+  discoveryDocuments?: DiscoveryDocumentList | undefined;
+}
+/** Details regarding the SSL certificate configuration. */
+export interface CertificateDetails {
+  /** Optional. The SSL certificate issuer. */
+  issuer?: string | undefined;
+  /** Optional. The SSL subject alternative names. */
+  subjectAlternativeNames?: StringList | undefined;
+}
+/** Core infrastructure observations associated with the URL or Domain. */
+export interface Infrastructure {
+  /** Optional. SSL certificate details. */
+  certificateDetails?: CertificateDetails | undefined;
+  /** Optional. The raw URL response string. */
+  urlResponse?: string | undefined;
+}
+/** Related entities and domains observed for the target. */
+export interface Relationships {
+  /** Optional. Related URLs associated with the domain. */
+  relatedUrls?: StringList | undefined;
+  /** Optional. Sibling domains sharing the same IP address. */
+  siblingDomains?: StringList | undefined;
+  /** Optional. Subdomains associated with the target domain or URL. */
+  subdomains?: StringList | undefined;
+}
+/** Details specific to a monitored domain. */
+export interface DomainMonitoringDomainDetails {
+  /** Required. The domain name to match against. */
+  domain?: string | undefined;
+}
+/** The DNS record of the domain. */
+export interface DomainMonitoringDnsRecord {
+  /** Optional. The region code associated with the resolved IP. Use ISO 3166-1 alpha-2 codes. */
+  ipRegionCode?: string | undefined;
+  /** Optional. The region code of the ASN. Use ISO 3166-1 alpha-2 codes. */
+  asnRegionCode?: string | undefined;
+  /** Optional. The ASN hosting the domain. */
+  asnHosting?: string | undefined;
+  /** Optional. The value of the DNS record. */
+  recordData?: string | undefined;
+  /** Optional. The type of the DNS record. */
+  type?: string | undefined;
+  /** Optional. The TTL of the DNS record. */
+  ttl?: number | undefined;
+  /** Optional. The resolved IP address. */
+  resolvedIp?: string | undefined;
+}
+export type DomainMonitoringDnsRecordList = Array<DomainMonitoringDnsRecord>;
+/** The DNS details of the domain. */
+export interface DomainMonitoringDnsDetails {
+  /** Optional. The DNS records of the domain. */
+  dnsRecords?: DomainMonitoringDnsRecordList | undefined;
+  /** Optional. The time the DNS details were retrieved. */
+  retrievalTime?: string | undefined;
+}
+/** Threat attribution information (actor, campaign, etc.). */
+export interface ThreatAttributionDetails {
+  /** Optional. The threat collections detected. */
+  collections?: StringList | undefined;
+  /** Optional. The threat actors associated with the target. */
+  actors?: StringList | undefined;
+  /** Optional. The malware associated with the threat. */
+  malware?: StringList | undefined;
+}
+/** Details specific to a monitored URL. */
+export interface DomainMonitoringUrlDetails {
+  /** Required. The URL to match against. */
+  url?: string | undefined;
+}
+/** The whois details of the domain. */
+export interface DomainMonitoringWhoIsDetails {
+  /** Optional. The whois details of the domain. */
+  whois?: string | undefined;
+  /** Optional. The time the whois details were retrieved. */
+  retrievalTime?: string | undefined;
+}
+export type DomainMonitoringGtiDetailsVerdictEnum =
+  | "DOMAIN_MONITORING_GTI_VERDICT_UNSPECIFIED"
+  | "DOMAIN_MONITORING_GTI_VERDICT_BENIGN"
+  | "DOMAIN_MONITORING_GTI_VERDICT_UNDETECTED"
+  | "DOMAIN_MONITORING_GTI_VERDICT_SUSPICIOUS"
+  | "DOMAIN_MONITORING_GTI_VERDICT_MALICIOUS"
+  | "DOMAIN_MONITORING_GTI_VERDICT_UNKNOWN";
+/** Details about the detection vendors. */
+export interface AVDetections {
+  /** Optional. Number of vendors that detected the threat. */
+  detectedVendorCount?: number | undefined;
+  /** Optional. Total number of vendors. */
+  totalVendorCount?: number | undefined;
+}
+/** The GTI details of the domain. */
+export interface DomainMonitoringGtiDetails {
+  /** Optional. The GTI link for the domain. */
+  gtiDomainUri?: string | undefined;
+  /** Optional. The GTI score of the domain. The threat score is a number between 0 and 100. */
+  gtiScore?: number | undefined;
+  /** Output only. The verdict of the domain. */
+  verdict?: DomainMonitoringGtiDetailsVerdictEnum | undefined;
+  /** Optional. The permutation technique used for the domain (e.g., dictionary, homoglyph). */
+  domainPermutation?: string | undefined;
+  /** Optional. Detection counts across vendor feeds. */
+  avDetections?: AVDetections | undefined;
+  /** Optional. The threat classification of the domain, obtained from the domain report (e.g. DomainMonitoring). */
+  threatClassification?: string | undefined;
+}
+/** Extracted WHOIS and DNS registration details of the domain. */
+export interface DnsRegistrationDetails {
+  /** Optional. The registrar where the domain was registered (e.g., NameCheap). */
+  registrar?: string | undefined;
+  /** Optional. Indicates whether private registration is enabled on the WHOIS record. */
+  privateRegistration?: boolean | undefined;
+  /** Optional. The specific timestamp when the domain registration was created. */
+  registrationTime?: string | undefined;
+  /** Optional. The specific timestamp when the current domain registration expires. */
+  expireTime?: string | undefined;
+  /** Optional. The country code of the registrant (e.g., US). Use ISO 3166-1 alpha-2 codes */
+  registrantCountry?: string | undefined;
+}
+/** A detailed object for a Domain or URL alert. */
+export interface DomainMonitoringAlertDetail {
+  /** The protected brand name that triggered the alert. */
+  protectedBrand?: string | undefined;
+  /** Optional. The infrastructure of the domain or URL. */
+  infrastructure?: Infrastructure | undefined;
+  /** Optional. The relationships of the domain or URL. */
+  relationships?: Relationships | undefined;
+  /** Details specific to a monitored domain. */
+  domainDetails?: DomainMonitoringDomainDetails | undefined;
+  /** Optional. The DNS details of the domain or URL. */
+  dnsDetails?: DomainMonitoringDnsDetails | undefined;
+  /** Optional. The threat attribution details of the domain or URL. */
+  threatAttributionDetails?: ThreatAttributionDetails | undefined;
+  /** Details specific to a monitored URL. */
+  urlDetails?: DomainMonitoringUrlDetails | undefined;
+  /** Optional. The matched domain. */
+  matchedDomain?: string | undefined;
+  /** Optional. The whois details of the domain or URL. */
+  whoisDetails?: DomainMonitoringWhoIsDetails | undefined;
+  /** Optional. The GTI details of the domain or URL. */
+  gtiDetails?: DomainMonitoringGtiDetails | undefined;
+  /** Optional. Extracted WHOIS and DNS registration details. */
+  registrationDetails?: DnsRegistrationDetails | undefined;
+  /** The protected domain that triggered the alert. */
+  protectedDomain?: DomainMonitoringDomainDetails | undefined;
+}
+/** Captures the specific details of InsiderThreat alert. */
+export interface InsiderThreatAlertDetail {
+  /** Output only. New structured metadata payload. */
+  discoveryDocuments?: DiscoveryDocumentList | undefined;
+  /** Required. The severity of the Insider Threat alert. Allowed values are: * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL` */
+  severity?: string | undefined;
+  /** Optional. Deprecated: Use `discovery_documents` instead. Array of ids to accommodate multiple discovery documents. */
+  discoveryDocumentIds?: StringList | undefined;
+}
 export type VulnerabilityMatchExploitationVectorsItemEnum =
   | "EXPLOITATION_VECTOR_UNSPECIFIED"
   | "ADMINISTRATIVE_INTERFACE"
@@ -193,6 +376,13 @@ export type VulnerabilityMatchExploitationVectorsItemEnum =
   | "WIFI_ACCESS";
 export type VulnerabilityMatchExploitationVectorsItemEnumList =
   Array<VulnerabilityMatchExploitationVectorsItemEnum>;
+export type VulnerabilityMatchExploitationStateEnum =
+  | "EXPLOITATION_STATE_UNSPECIFIED"
+  | "EXPLOITATION_STATE_NO_KNOWN"
+  | "EXPLOITATION_STATE_REPORTED"
+  | "EXPLOITATION_STATE_SUSPECTED"
+  | "EXPLOITATION_STATE_CONFIRMED"
+  | "EXPLOITATION_STATE_WIDESPREAD";
 export type VulnerabilityMatchExploitationConsequencesItemEnum =
   | "EXPLOITATION_CONSEQUENCE_UNSPECIFIED"
   | "CODE_EXECUTION"
@@ -209,260 +399,154 @@ export type VulnerabilityMatchExploitationConsequencesItemEnum =
   | "SPOOFING";
 export type VulnerabilityMatchExploitationConsequencesItemEnumList =
   Array<VulnerabilityMatchExploitationConsequencesItemEnum>;
+export type VulnerabilityMatchRiskRatingEnum =
+  | "RISK_RATING_UNSPECIFIED"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "CRITICAL"
+  | "UNRATED";
+export type AssociationTypeEnum =
+  | "THREAT_INTEL_OBJECT_TYPE_UNSPECIFIED"
+  | "THREAT_INTEL_OBJECT_TYPE_THREAT_ACTOR"
+  | "THREAT_INTEL_OBJECT_TYPE_MALWARE"
+  | "THREAT_INTEL_OBJECT_TYPE_REPORT"
+  | "THREAT_INTEL_OBJECT_TYPE_CAMPAIGN"
+  | "THREAT_INTEL_OBJECT_TYPE_IOC_COLLECTION"
+  | "THREAT_INTEL_OBJECT_TYPE_SOFTWARE_AND_TOOLKITS"
+  | "THREAT_INTEL_OBJECT_TYPE_VULNERABILITY";
+/** Represents an association with a vulnerability. */
+export interface Association {
+  /** Required. The ID of the association. */
+  id?: string | undefined;
+  /** Required. The type of the association. */
+  type?: AssociationTypeEnum | undefined;
+}
+export type AssociationList = Array<Association>;
+export type PublicExploitExploitGradeEnum =
+  | "EXPLOIT_GRADE_UNSPECIFIED"
+  | "UNEVALUATED"
+  | "PROOF_OF_CONCEPT"
+  | "NON_WEAPONIZED"
+  | "WEAPONIZED"
+  | "SCANNER"
+  | "FAKE";
+export type PublicExploitExploitReliabilityEnum =
+  | "EXPLOIT_RELIABILITY_UNSPECIFIED"
+  | "UNREVIEWED"
+  | "REVIEWED"
+  | "TESTED";
+/** Contains details about a public exploit. */
+export interface PublicExploit {
+  /** Optional. The release time of the exploit. */
+  releaseTime?: string | undefined;
+  /** Optional. The size of the exploit. */
+  sizeBytes?: string | undefined;
+  /** Optional. The grade of the exploit. Ex: "non-weaponized". */
+  exploitGrade?: PublicExploitExploitGradeEnum | undefined;
+  /** Optional. The reliability of the exploit. Ex: "Unreviewed". */
+  exploitReliability?: PublicExploitExploitReliabilityEnum | undefined;
+  /** Optional. The URI of the exploit. */
+  uri?: string | undefined;
+  /** Required. The name of the exploit. Ex: "Magentounauth.php.txt". */
+  exploitName?: string | undefined;
+}
+export type PublicExploitList = Array<PublicExploit>;
+/** Contains details about a product fix. */
+export interface ProductFix {
+  /** Optional. The URI of the fix. */
+  uri?: string | undefined;
+  /** Optional. The published time of the fix. */
+  publishTime?: string | undefined;
+  /** Required. The name of the fix. Ex: "Magento". */
+  displayName?: string | undefined;
+  /** Required. The source ID of the fix. Ex: "APPSEC-1420". */
+  sourceId?: string | undefined;
+}
+export type ProductFixList = Array<ProductFix>;
+export type VulnerabilityMatchPriorityEnum =
+  | "PRIORITY_UNSPECIFIED"
+  | "P0"
+  | "P1"
+  | "P2"
+  | "P3"
+  | "P4";
 /** Contains details about a vulnerability match. */
 export interface VulnerabilityMatch {
-  /** Required. A description of the vulnerability. */
-  description?: string | undefined;
-  /** Optional. The EPSS score, representing the probability of exploitation. Example: 0.87. */
-  epssScore?: number | undefined;
-  /** Optional. Associated threat actors, malware, etc. This is embedded as a snapshot because the details of the association at the time of the vulnerability match are important for context and reporting. */
-  associations?: AssociationList | undefined;
-  /** Required. The risk rating of the vulnerability. */
-  riskRating?: VulnerabilityMatchRiskRatingEnum | undefined;
-  /** Optional. List of public exploits. */
-  publicExploits?: PublicExploitList | undefined;
-  /** Required. The exploitation state of the vulnerability. */
-  exploitationState?: VulnerabilityMatchExploitationStateEnum | undefined;
-  /** Required. The collection ID of the vulnerability. Ex: "vulnerability--cve-2025-9876". */
-  collectionId?: string | undefined;
-  /** Optional. List of product fixes for the vulnerability. */
-  productFixes?: ProductFixList | undefined;
-  /** Output only. Whether a publicly available exploit exists. */
-  publiclyAvailableExploit?: boolean | undefined;
-  /** Required. The CVSS score of the vulnerability. Evaluates to CVSS v3 when available with a fallback to v2 and v4. Example: 6.4. */
-  cvss3Score?: number | undefined;
-  /** Optional. The disclosure time of the vulnerability. */
-  disclosureTime?: string | undefined;
-  /** Optional. The priority level of the vulnerability data. Ex: "P1". */
-  priority?: VulnerabilityMatchPriorityEnum | undefined;
   /** Optional. List of exploitation vectors for the vulnerability. */
   exploitationVectors?: VulnerabilityMatchExploitationVectorsItemEnumList | undefined;
-  /** Required. All technologies affected by the vulnerability, using the vendor and product names of its affected products, optionally followed by a version. Ex: `Apache Struts 2.2.3`. */
-  technologies?: StringList | undefined;
-  /** Optional. The entries from the configured watchlist that triggered the match, exactly as written in `TechnologyWatchListConfig.technologies`. Ex: `apache http_server 2.4.54`. */
-  matchedTechnologies?: StringList | undefined;
-  /** Required. The CVE ID of the vulnerability. Ex: "CVE-2025-9876". See https://www.cve.org/ for more information. */
-  cveId?: string | undefined;
+  /** Output only. Whether a publicly available exploit exists. */
+  publiclyAvailableExploit?: boolean | undefined;
+  /** Required. The exploitation state of the vulnerability. */
+  exploitationState?: VulnerabilityMatchExploitationStateEnum | undefined;
   /** Optional. List of exploitation consequences for the vulnerability. */
   exploitationConsequences?: VulnerabilityMatchExploitationConsequencesItemEnumList | undefined;
+  /** Required. All technologies affected by the vulnerability, using the vendor and product names of its affected products, optionally followed by a version. Ex: `Apache Struts 2.2.3`. */
+  technologies?: StringList | undefined;
+  /** Optional. The EPSS score, representing the probability of exploitation. Example: 0.87. */
+  epssScore?: number | undefined;
+  /** Required. The risk rating of the vulnerability. */
+  riskRating?: VulnerabilityMatchRiskRatingEnum | undefined;
+  /** Required. A description of the vulnerability. */
+  description?: string | undefined;
+  /** Optional. The disclosure time of the vulnerability. */
+  disclosureTime?: string | undefined;
+  /** Optional. Associated threat actors, malware, etc. This is embedded as a snapshot because the details of the association at the time of the vulnerability match are important for context and reporting. */
+  associations?: AssociationList | undefined;
+  /** Required. The CVSS score of the vulnerability. Evaluates to CVSS v3 when available with a fallback to v2 and v4. Example: 6.4. */
+  cvss3Score?: number | undefined;
+  /** Optional. List of public exploits. */
+  publicExploits?: PublicExploitList | undefined;
+  /** Optional. List of product fixes for the vulnerability. */
+  productFixes?: ProductFixList | undefined;
+  /** Optional. The priority level of the vulnerability data. Ex: "P1". */
+  priority?: VulnerabilityMatchPriorityEnum | undefined;
+  /** Optional. The entries from the configured watchlist that triggered the match, exactly as written in `TechnologyWatchListConfig.technologies`. Ex: `apache http_server 2.4.54`. */
+  matchedTechnologies?: StringList | undefined;
+  /** Required. The collection ID of the vulnerability. Ex: "vulnerability--cve-2025-9876". */
+  collectionId?: string | undefined;
+  /** Required. The CVE ID of the vulnerability. Ex: "CVE-2025-9876". See https://www.cve.org/ for more information. */
+  cveId?: string | undefined;
 }
 /** Contains details for a technology watchlist alert. */
 export interface TargetTechnologyAlertDetail {
   /** Optional. The vulnerability match details. */
   vulnerabilityMatch?: VulnerabilityMatch | undefined;
 }
-/** Detailed communication context metadata for documents originating from deep and dark web communication channels. */
-export interface CommunicationContext {
-  /** Optional. URL of the communication channel. */
-  channelUrl?: string | undefined;
-  /** Optional. Channel path (e.g. forum path or sub-channel). */
-  channelPath?: string | undefined;
-  /** Optional. Message or post identifier on the originating platform. */
-  messageId?: string | undefined;
-  /** Optional. Conversation thread identifier. */
-  threadId?: string | undefined;
-  /** Optional. Service from the collection event origin (e.g. forum or chat service name). */
-  serviceName?: string | undefined;
-  /** Optional. Name of the communication channel. */
-  channelName?: string | undefined;
-  /** Optional. Description of the communication channel. */
-  channelDescription?: string | undefined;
-}
-/** Replaces the raw string ID to hold associated metadata. */
-export interface DiscoveryDocument {
-  /** Optional. Detailed communication context metadata for documents originating from deep and dark web communication channels. */
-  communicationContext?: CommunicationContext | undefined;
-  /** Output only. The classification/type of the document (e.g. `COMMUNICATION`, `DDW_COMMUNICATION`, `message`). */
-  documentType?: string | undefined;
-  /** Output only. The identifier of the discovery document. */
-  documentId?: string | undefined;
-}
-export type DiscoveryDocumentList = Array<DiscoveryDocument>;
-/** Captures the specific details of InsiderThreat alert. */
-export interface InsiderThreatAlertDetail {
-  /** Required. The severity of the Insider Threat alert. Allowed values are: * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL` */
-  severity?: string | undefined;
-  /** Output only. New structured metadata payload. */
-  discoveryDocuments?: DiscoveryDocumentList | undefined;
-  /** Optional. Deprecated: Use `discovery_documents` instead. Array of ids to accommodate multiple discovery documents. */
-  discoveryDocumentIds?: StringList | undefined;
-}
-/** Captures the specific details of InitialAccessBroker (IAB) alert. */
-export interface InitialAccessBrokerAlertDetail {
-  /** Optional. Deprecated: Use `discovery_documents` instead. Array of ids to accommodate multiple discovery documents. */
-  discoveryDocumentIds?: StringList | undefined;
-  /** Required. The severity of the Initial Access Broker (IAB) alert. Allowed values are: * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL` */
-  severity?: string | undefined;
-  /** Output only. New structured metadata payload. */
-  discoveryDocuments?: DiscoveryDocumentList | undefined;
-}
-/** Details specific to a monitored domain. */
-export interface DomainMonitoringDomainDetails {
-  /** Required. The domain name to match against. */
-  domain?: string | undefined;
-}
-/** Details about the detection vendors. */
-export interface AVDetections {
-  /** Optional. Number of vendors that detected the threat. */
-  detectedVendorCount?: number | undefined;
-  /** Optional. Total number of vendors. */
-  totalVendorCount?: number | undefined;
-}
-export type DomainMonitoringGtiDetailsVerdictEnum =
-  | "DOMAIN_MONITORING_GTI_VERDICT_UNSPECIFIED"
-  | "DOMAIN_MONITORING_GTI_VERDICT_BENIGN"
-  | "DOMAIN_MONITORING_GTI_VERDICT_UNDETECTED"
-  | "DOMAIN_MONITORING_GTI_VERDICT_SUSPICIOUS"
-  | "DOMAIN_MONITORING_GTI_VERDICT_MALICIOUS"
-  | "DOMAIN_MONITORING_GTI_VERDICT_UNKNOWN";
-/** The GTI details of the domain. */
-export interface DomainMonitoringGtiDetails {
-  /** Optional. The threat classification of the domain, obtained from the domain report (e.g. DomainMonitoring). */
-  threatClassification?: string | undefined;
-  /** Optional. Detection counts across vendor feeds. */
-  avDetections?: AVDetections | undefined;
-  /** Optional. The GTI link for the domain. */
-  gtiDomainUri?: string | undefined;
-  /** Optional. The permutation technique used for the domain (e.g., dictionary, homoglyph). */
-  domainPermutation?: string | undefined;
-  /** Output only. The verdict of the domain. */
-  verdict?: DomainMonitoringGtiDetailsVerdictEnum | undefined;
-  /** Optional. The GTI score of the domain. The threat score is a number between 0 and 100. */
-  gtiScore?: number | undefined;
-}
-/** Threat attribution information (actor, campaign, etc.). */
-export interface ThreatAttributionDetails {
-  /** Optional. The malware associated with the threat. */
-  malware?: StringList | undefined;
-  /** Optional. The threat actors associated with the target. */
-  actors?: StringList | undefined;
-  /** Optional. The threat collections detected. */
-  collections?: StringList | undefined;
-}
-/** The whois details of the domain. */
-export interface DomainMonitoringWhoIsDetails {
-  /** Optional. The whois details of the domain. */
-  whois?: string | undefined;
-  /** Optional. The time the whois details were retrieved. */
-  retrievalTime?: string | undefined;
-}
-/** Related entities and domains observed for the target. */
-export interface Relationships {
-  /** Optional. Related URLs associated with the domain. */
-  relatedUrls?: StringList | undefined;
-  /** Optional. Subdomains associated with the target domain or URL. */
-  subdomains?: StringList | undefined;
-  /** Optional. Sibling domains sharing the same IP address. */
-  siblingDomains?: StringList | undefined;
-}
-/** Details regarding the SSL certificate configuration. */
-export interface CertificateDetails {
-  /** Optional. The SSL certificate issuer. */
-  issuer?: string | undefined;
-  /** Optional. The SSL subject alternative names. */
-  subjectAlternativeNames?: StringList | undefined;
-}
-/** Core infrastructure observations associated with the URL or Domain. */
-export interface Infrastructure {
-  /** Optional. SSL certificate details. */
-  certificateDetails?: CertificateDetails | undefined;
-  /** Optional. The raw URL response string. */
-  urlResponse?: string | undefined;
-}
-/** Details specific to a monitored URL. */
-export interface DomainMonitoringUrlDetails {
-  /** Required. The URL to match against. */
-  url?: string | undefined;
-}
-/** Extracted WHOIS and DNS registration details of the domain. */
-export interface DnsRegistrationDetails {
-  /** Optional. The specific timestamp when the current domain registration expires. */
-  expireTime?: string | undefined;
-  /** Optional. The specific timestamp when the domain registration was created. */
-  registrationTime?: string | undefined;
-  /** Optional. Indicates whether private registration is enabled on the WHOIS record. */
-  privateRegistration?: boolean | undefined;
-  /** Optional. The registrar where the domain was registered (e.g., NameCheap). */
-  registrar?: string | undefined;
-  /** Optional. The country code of the registrant (e.g., US). Use ISO 3166-1 alpha-2 codes */
-  registrantCountry?: string | undefined;
-}
-/** The DNS record of the domain. */
-export interface DomainMonitoringDnsRecord {
-  /** Optional. The resolved IP address. */
-  resolvedIp?: string | undefined;
-  /** Optional. The region code associated with the resolved IP. Use ISO 3166-1 alpha-2 codes. */
-  ipRegionCode?: string | undefined;
-  /** Optional. The type of the DNS record. */
-  type?: string | undefined;
-  /** Optional. The ASN hosting the domain. */
-  asnHosting?: string | undefined;
-  /** Optional. The region code of the ASN. Use ISO 3166-1 alpha-2 codes. */
-  asnRegionCode?: string | undefined;
-  /** Optional. The TTL of the DNS record. */
-  ttl?: number | undefined;
-  /** Optional. The value of the DNS record. */
-  recordData?: string | undefined;
-}
-export type DomainMonitoringDnsRecordList = Array<DomainMonitoringDnsRecord>;
-/** The DNS details of the domain. */
-export interface DomainMonitoringDnsDetails {
-  /** Optional. The DNS records of the domain. */
-  dnsRecords?: DomainMonitoringDnsRecordList | undefined;
-  /** Optional. The time the DNS details were retrieved. */
-  retrievalTime?: string | undefined;
-}
-/** A detailed object for a Domain or URL alert. */
-export interface DomainMonitoringAlertDetail {
-  /** The protected domain that triggered the alert. */
-  protectedDomain?: DomainMonitoringDomainDetails | undefined;
-  /** Optional. The GTI details of the domain or URL. */
-  gtiDetails?: DomainMonitoringGtiDetails | undefined;
-  /** Optional. The threat attribution details of the domain or URL. */
-  threatAttributionDetails?: ThreatAttributionDetails | undefined;
-  /** Details specific to a monitored domain. */
-  domainDetails?: DomainMonitoringDomainDetails | undefined;
-  /** Optional. The whois details of the domain or URL. */
-  whoisDetails?: DomainMonitoringWhoIsDetails | undefined;
-  /** Optional. The relationships of the domain or URL. */
-  relationships?: Relationships | undefined;
-  /** The protected brand name that triggered the alert. */
-  protectedBrand?: string | undefined;
-  /** Optional. The infrastructure of the domain or URL. */
-  infrastructure?: Infrastructure | undefined;
-  /** Optional. The matched domain. */
-  matchedDomain?: string | undefined;
-  /** Details specific to a monitored URL. */
-  urlDetails?: DomainMonitoringUrlDetails | undefined;
-  /** Optional. Extracted WHOIS and DNS registration details. */
-  registrationDetails?: DnsRegistrationDetails | undefined;
-  /** Optional. The DNS details of the domain or URL. */
-  dnsDetails?: DomainMonitoringDnsDetails | undefined;
-}
 /** Captures the specific details of Data Leak alert. */
 export interface DataLeakAlertDetail {
-  /** Output only. New structured metadata payload. */
-  discoveryDocuments?: DiscoveryDocumentList | undefined;
   /** Optional. Deprecated: Use `discovery_documents` instead. Array of ids to accommodate multiple discovery documents. */
   discoveryDocumentIds?: StringList | undefined;
   /** Required. The severity of the Data Leak alert. Allowed values are: * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL` */
   severity?: string | undefined;
+  /** Output only. New structured metadata payload. */
+  discoveryDocuments?: DiscoveryDocumentList | undefined;
 }
 /** Container for different types of alert details. */
 export interface AlertDetail {
-  /** Output only. Name of the detail type. Will be set by the server during creation to the name of the field that is set in the detail union. */
-  detailType?: string | undefined;
-  /** Technology Watchlist alert detail type. */
-  targetTechnology?: TargetTechnologyAlertDetail | undefined;
-  /** Insider Threat alert detail type. */
-  insiderThreat?: InsiderThreatAlertDetail | undefined;
   /** Initial Access Broker alert detail type. */
   initialAccessBroker?: InitialAccessBrokerAlertDetail | undefined;
+  /** Output only. Name of the detail type. Will be set by the server during creation to the name of the field that is set in the detail union. */
+  detailType?: string | undefined;
   /** Domain Monitoring alert detail type. */
   domainMonitoring?: DomainMonitoringAlertDetail | undefined;
+  /** Insider Threat alert detail type. */
+  insiderThreat?: InsiderThreatAlertDetail | undefined;
+  /** Technology Watchlist alert detail type. */
+  targetTechnology?: TargetTechnologyAlertDetail | undefined;
   /** Data Leak alert detail type. */
   dataLeak?: DataLeakAlertDetail | undefined;
 }
+export type RelevanceAnalysisRelevanceLevelEnum =
+  | "RELEVANCE_LEVEL_UNSPECIFIED"
+  | "RELEVANCE_LEVEL_LOW"
+  | "RELEVANCE_LEVEL_MEDIUM"
+  | "RELEVANCE_LEVEL_HIGH";
+export type RelevanceAnalysisConfidenceEnum =
+  | "CONFIDENCE_LEVEL_UNSPECIFIED"
+  | "CONFIDENCE_LEVEL_LOW"
+  | "CONFIDENCE_LEVEL_MEDIUM"
+  | "CONFIDENCE_LEVEL_HIGH";
 /** Details the evidence used to determine the relevance verdict. */
 export interface Evidence {
   /** A list of semantic themes or concepts found to be common, related, or aligned between the sources, supporting the verdict. */
@@ -470,139 +554,55 @@ export interface Evidence {
   /** A list of semantic themes or descriptions unique to one source or semantically distant. */
   distinctThemes?: StringList | undefined;
 }
-export type RelevanceAnalysisConfidenceEnum =
-  | "CONFIDENCE_LEVEL_UNSPECIFIED"
-  | "CONFIDENCE_LEVEL_LOW"
-  | "CONFIDENCE_LEVEL_MEDIUM"
-  | "CONFIDENCE_LEVEL_HIGH";
-export type RelevanceAnalysisRelevanceLevelEnum =
-  | "RELEVANCE_LEVEL_UNSPECIFIED"
-  | "RELEVANCE_LEVEL_LOW"
-  | "RELEVANCE_LEVEL_MEDIUM"
-  | "RELEVANCE_LEVEL_HIGH";
 /** Structured relevance analysis for a threat. */
 export interface RelevanceAnalysis {
   /** Indicates whether the threat is considered relevant. */
   relevant?: boolean | undefined;
-  /** Evidence supporting the verdict, including matched and unmatched items. */
-  evidence?: Evidence | undefined;
-  /** The level of confidence in the given verdict. */
-  confidence?: RelevanceAnalysisConfidenceEnum | undefined;
   /** The level of relevance. */
   relevanceLevel?: RelevanceAnalysisRelevanceLevelEnum | undefined;
   /** Human-readable explanation from the matcher, detailing why a particular result is considered relevant or not relevant. */
   reasoning?: string | undefined;
-}
-/** Tracks basic CRUD facts. */
-export interface Audit {
-  /** Output only. Time of creation or last update. */
-  updateTime?: string | undefined;
-  /** Output only. Time of creation. */
-  createTime?: string | undefined;
-  /** Output only. Agent that created or updated the record, could be a UserId or a JobId. */
-  creator?: string | undefined;
-  /** Output only. Agent that last updated the record, could be a UserId or a JobId. */
-  updater?: string | undefined;
-}
-export type SeverityAnalysisConfidenceEnum =
-  | "CONFIDENCE_LEVEL_UNSPECIFIED"
-  | "CONFIDENCE_LEVEL_LOW"
-  | "CONFIDENCE_LEVEL_MEDIUM"
-  | "CONFIDENCE_LEVEL_HIGH";
-export type SeverityAnalysisSeverityLevelEnum =
-  | "SEVERITY_LEVEL_UNSPECIFIED"
-  | "SEVERITY_LEVEL_LOW"
-  | "SEVERITY_LEVEL_MEDIUM"
-  | "SEVERITY_LEVEL_HIGH";
-/** Structured severity analysis for a threat. */
-export interface SeverityAnalysis {
   /** The level of confidence in the given verdict. */
-  confidence?: SeverityAnalysisConfidenceEnum | undefined;
-  /** Human-readable explanation from the model, detailing why a particular result is considered to have a certain severity. */
-  reasoning?: string | undefined;
-  /** The level of severity. */
-  severityLevel?: SeverityAnalysisSeverityLevelEnum | undefined;
+  confidence?: RelevanceAnalysisConfidenceEnum | undefined;
+  /** Evidence supporting the verdict, including matched and unmatched items. */
+  evidence?: Evidence | undefined;
 }
-export type PriorityAnalysisConfidenceEnum =
-  | "CONFIDENCE_LEVEL_UNSPECIFIED"
-  | "CONFIDENCE_LEVEL_LOW"
-  | "CONFIDENCE_LEVEL_MEDIUM"
-  | "CONFIDENCE_LEVEL_HIGH";
-export type PriorityAnalysisPriorityLevelEnum =
-  | "PRIORITY_LEVEL_UNSPECIFIED"
-  | "PRIORITY_LEVEL_LOW"
-  | "PRIORITY_LEVEL_MEDIUM"
-  | "PRIORITY_LEVEL_HIGH"
-  | "PRIORITY_LEVEL_CRITICAL";
-/** Structured priority analysis for a threat. */
-export interface PriorityAnalysis {
-  /** The level of confidence in the given verdict. */
-  confidence?: PriorityAnalysisConfidenceEnum | undefined;
-  /** Human-readable explanation from the model, detailing why a particular result is considered to have a certain priority. */
-  reasoning?: string | undefined;
-  /** The level of Priority. */
-  priorityLevel?: PriorityAnalysisPriorityLevelEnum | undefined;
-}
-export type AlertTagsItemEnum =
-  | "ALERT_TAG_UNSPECIFIED"
-  | "ALERT_TAG_PASSWORD_LENGTH_UNDER_8"
-  | "ALERT_TAG_PASSWORD_LENGTH_8_TO_11"
-  | "ALERT_TAG_PASSWORD_LENGTH_12_PLUS"
-  | "ALERT_TAG_PASSWORD_HAS_LOWERCASE"
-  | "ALERT_TAG_PASSWORD_HAS_UPPERCASE"
-  | "ALERT_TAG_PASSWORD_HAS_NUMBER"
-  | "ALERT_TAG_PASSWORD_HAS_SPECIAL"
-  | "ALERT_TAG_MATCH_LOGIN_EMAIL_DOMAIN"
-  | "ALERT_TAG_MATCH_SERVICE_DOMAIN";
-export type AlertTagsItemEnumList = Array<AlertTagsItemEnum>;
-export type AlertStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "NEW"
-  | "READ"
-  | "TRIAGED"
-  | "ESCALATED"
-  | "RESOLVED"
-  | "DUPLICATE"
-  | "FALSE_POSITIVE"
-  | "NOT_ACTIONABLE"
-  | "BENIGN"
-  | "TRACKED_EXTERNALLY";
 /** Stateful object representing a group of Findings. Key feature to an Alert is that it expresses the user's intent towards the findings of that group, even those that haven't occurred yet. */
 export interface Alert {
-  /** Output only. The number of findings associated with this alert. */
-  findingCount?: string | undefined;
-  /** Output only. alert name of the alert this alert is a duplicate of. Format: projects/{project}/alerts/{alert} */
-  duplicateOf?: string | undefined;
-  /** Optional. If included when updating an alert, this should be set to the current etag of the alert. If the etags do not match, the update will be rejected and an ABORTED error will be returned. */
-  etag?: string | undefined;
-  /** Output only. Findings that are covered by this alert. */
-  findings?: StringList | undefined;
-  /** Output only. The resource names of the Configurations bound to this alert. Format: projects/{project}/configurations/{configuration} */
-  configurations?: StringList | undefined;
-  /** Output only. alert names of the alerts that are duplicates of this alert. Format: projects/{project}/alerts/{alert} */
-  duplicatedBy?: StringList | undefined;
-  /** Output only. Details object for the alert, not all alerts will have a details object. */
-  detail?: AlertDetail | undefined;
-  /** Output only. High-Precision Relevance Analysis verdict for the alert. */
-  relevanceAnalysis?: RelevanceAnalysis | undefined;
-  /** Output only. External ID for the alert. This is used internally to provide protection against out of order updates. */
-  externalId?: string | undefined;
   /** Output only. Audit information for the alert. */
   audit?: Audit | undefined;
+  /** Output only. System taxonomy tags associated with this alert. */
+  tags?: AlertTagsItemEnumList | undefined;
   /** Output only. High-Precision Severity Analysis for the alert. */
   severityAnalysis?: SeverityAnalysis | undefined;
   /** Optional. AI summary of the alert. */
   aiSummary?: string | undefined;
-  /** Identifier. Server generated name for the alert. format is projects/{project}/alerts/{alert} */
-  name?: string | undefined;
-  /** Output only. High-Precision Priority Analysis for the alert. */
-  priorityAnalysis?: PriorityAnalysis | undefined;
-  /** Output only. System taxonomy tags associated with this alert. */
-  tags?: AlertTagsItemEnumList | undefined;
-  /** Output only. A short title for the alert. */
-  displayName?: string | undefined;
+  /** Optional. If included when updating an alert, this should be set to the current etag of the alert. If the etags do not match, the update will be rejected and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** Output only. alert name of the alert this alert is a duplicate of. Format: projects/{project}/alerts/{alert} */
+  duplicateOf?: string | undefined;
+  /** Output only. The number of findings associated with this alert. */
+  findingCount?: string | undefined;
   /** Output only. State of the alert. */
   state?: AlertStateEnum | undefined;
+  /** Output only. Findings that are covered by this alert. */
+  findings?: StringList | undefined;
+  /** Output only. High-Precision Priority Analysis for the alert. */
+  priorityAnalysis?: PriorityAnalysis | undefined;
+  /** Output only. The resource names of the Configurations bound to this alert. Format: projects/{project}/configurations/{configuration} */
+  configurations?: StringList | undefined;
+  /** Output only. Details object for the alert, not all alerts will have a details object. */
+  detail?: AlertDetail | undefined;
+  /** Identifier. Server generated name for the alert. format is projects/{project}/alerts/{alert} */
+  name?: string | undefined;
+  /** Output only. External ID for the alert. This is used internally to provide protection against out of order updates. */
+  externalId?: string | undefined;
+  /** Output only. High-Precision Relevance Analysis verdict for the alert. */
+  relevanceAnalysis?: RelevanceAnalysis | undefined;
+  /** Output only. alert names of the alerts that are duplicates of this alert. Format: projects/{project}/alerts/{alert} */
+  duplicatedBy?: StringList | undefined;
+  /** Output only. A short title for the alert. */
+  displayName?: string | undefined;
 }
 /** Request message for MarkAlertAsDuplicate. */
 export interface MarkAlertAsDuplicateRequest {
@@ -629,16 +629,16 @@ export interface FacetCount {
 export type FacetCountList = Array<FacetCount>;
 /** Facet represents a sub element of a resource for filtering. The results from this method are used to populate the filterable facets in the UI. */
 export interface Facet {
-  /** Name of the facet. This is also the string that needs to be used in the filtering expression. */
-  facet?: string | undefined;
   /** Max value of the facet stringified based on type. Will be populated and formatted the same as min_value. */
   maxValue?: string | undefined;
   /** Min value of the facet stringified based on type. This is only populated for facets that have a clear ordering, for types like enum it will be left empty. Timestamps will be formatted using RFC3339. */
   minValue?: string | undefined;
-  /** Total number of records that contain this facet with ANY value. */
-  totalCount?: string | undefined;
+  /** Name of the facet. This is also the string that needs to be used in the filtering expression. */
+  facet?: string | undefined;
   /** The type of the facet. Options include "string", "int", "float", "bool", "enum", "timestamp", "user" and are useful to show the right sort of UI controls when building a AIP-160 style filtering string. */
   facetType?: string | undefined;
+  /** Total number of records that contain this facet with ANY value. */
+  totalCount?: string | undefined;
   /** List of counts for the facet (if categorical). */
   facetCounts?: FacetCountList | undefined;
 }
@@ -666,10 +666,10 @@ export interface FalsePositiveProjectsAlertsRequest {
 }
 /** Request message for GenerateOrgProfileConfiguration. */
 export interface GenerateOrgProfileConfigurationRequest {
-  /** Required. The domain of the organization to generate the profile for. */
-  domain?: string | undefined;
   /** Required. The display name of the organization to generate the profile for. */
   displayName?: string | undefined;
+  /** Required. The domain of the organization to generate the profile for. */
+  domain?: string | undefined;
 }
 export interface GenerateOrgProfileProjectsRequest extends GenerateOrgProfileConfigurationRequest {
   /** Required. The name of the project to generate the profile for. Format: projects/{project} */
@@ -688,16 +688,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export interface GetPasswordProjectsAlertsRequest {
   /** Required. Name of the alert to get password for. Format: projects/{project}/alerts/{alert} */
@@ -725,228 +725,46 @@ export interface AlertDocumentTranslation {
 }
 /** A document that is associated with an alert. */
 export interface AlertDocument {
-  /** Output only. URI of the intel item from the source. */
-  sourceUri?: string | undefined;
-  /** Output only. The author of the document. */
-  author?: string | undefined;
-  /** Output only. Time when GTI received the intel. */
-  ingestTime?: string | undefined;
-  /** Output only. The timestamp of the original external publication of the document. */
-  createTime?: string | undefined;
-  /** Output only. Time when the intel was last updated by the source. */
-  sourceUpdateTime?: string | undefined;
-  /** Output only. AI summary of the document. */
-  aiSummary?: string | undefined;
-  /** Output only. Source of the intel item, e.g. DarkMarket. */
-  source?: string | undefined;
-  /** Output only. The title of the document, if available. */
-  title?: string | undefined;
-  /** Output only. The language code of the document. */
-  languageCode?: string | undefined;
   /** Identifier. Server generated name for the alert document. format is projects/{project}/alerts/{alert}/documents/{document} */
   name?: string | undefined;
-  /** Output only. Platform identifiers of the message, thread and channel. */
-  communicationContext?: CommunicationContext | undefined;
-  /** Output only. Time when the origin source collected the intel. */
-  collectionTime?: string | undefined;
+  /** Output only. URI of the intel item from the source. */
+  sourceUri?: string | undefined;
+  /** Output only. The title of the document, if available. */
+  title?: string | undefined;
+  /** Output only. Time when GTI received the intel. */
+  ingestTime?: string | undefined;
+  /** Output only. AI summary of the document. */
+  aiSummary?: string | undefined;
   /** Output only. The translation of the document, if available. */
   translation?: AlertDocumentTranslation | undefined;
+  /** Output only. Time when the origin source collected the intel. */
+  collectionTime?: string | undefined;
+  /** Output only. Time when the intel was last updated by the source. */
+  sourceUpdateTime?: string | undefined;
+  /** Output only. The timestamp of the original external publication of the document. */
+  createTime?: string | undefined;
+  /** Output only. The author of the document. */
+  author?: string | undefined;
+  /** Output only. Source of the intel item, e.g. DarkMarket. */
+  source?: string | undefined;
+  /** Output only. The language code of the document. */
+  languageCode?: string | undefined;
   /** Output only. The content of the document. */
   content?: string | undefined;
+  /** Output only. Platform identifiers of the message, thread and channel. */
+  communicationContext?: CommunicationContext | undefined;
 }
 export interface GetProjectsConfigurationsRequest {
   /** Required. Name of the configuration to get. Format: vaults/{vault}/configurations/{configuration} */
   name: string;
 }
-export type ConfigurationStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED" | "DEPRECATED";
-/** A Domain Monitoring "domain" */
-export interface DomainMonitoringDomain {
-  /** The domain name to match against. */
-  domain?: string | undefined;
-}
-export type DomainMonitoringDomainList = Array<DomainMonitoringDomain>;
-/** Any account-level configuration options will go here. */
-export interface DomainMonitoringConfig {
-  /** The domains to use as "seeds" for Suspicious Domain Monitoring. */
-  domains?: DomainMonitoringDomainList | undefined;
-}
-/** Location information for the customer profile. */
-export interface CustomerProfileLocation {
-  /** Optional. The type of location. */
-  facilityType?: string | undefined;
-  /** Optional. The citation ids for the location. */
-  citationIds?: StringList | undefined;
-  /** Required. The address of the location. */
-  address?: string | undefined;
-  /** Required. The brand of the location. */
-  brand?: string | undefined;
-}
-export type CustomerProfileLocationList = Array<CustomerProfileLocation>;
-/** Security considerations for the customer profile. */
-export interface CustomerProfileSecurityConsiderations {
-  /** Optional. A series of considerations for the security of the organization, such as "high risk of compromise" or "vulnerable to cyberbullying". */
-  considerations?: StringList | undefined;
-  /** Optional. A note about the security considerations. */
-  note?: string | undefined;
-}
-/** Company information for the customer profile. */
-export interface CustomerProfileCompany {
-  /** Required. The name of the company. */
-  company?: string | undefined;
-  /** Optional. The citation ids for the company. */
-  citationIds?: StringList | undefined;
-}
-export type CustomerProfileCompanyList = Array<CustomerProfileCompany>;
-/** Citation information for the customer profile. */
-export interface CustomerProfileCitation {
-  /** The time the citation was retrieved. */
-  retrievalTime?: string | undefined;
-  /** Optional. The url of the citation. */
-  uri?: string | undefined;
-  /** Required. The name of the document the citation is from. */
-  document?: string | undefined;
-  /** Required. The source of the citation. */
-  source?: string | undefined;
-  /** Required. The citation id for the citation. Should be unique within the profile. */
-  citationId?: string | undefined;
-}
-export type CustomerProfileCitationList = Array<CustomerProfileCitation>;
-/** Product information for the customer profile. */
-export interface CustomerProfileProduct {
-  /** Optional. The citation ids for the product. */
-  citationIds?: StringList | undefined;
-  /** Required. The name of the product. */
-  product?: string | undefined;
-  /** Required. The brand of the product. */
-  brand?: string | undefined;
-}
-export type CustomerProfileProductList = Array<CustomerProfileProduct>;
-/** Brand information for the customer profile. */
-export interface CustomerProfileBrand {
-  /** Optional. The unique identifier for the brand. */
-  id?: string | undefined;
-  /** Required. The name of the brand. */
-  brand?: string | undefined;
-  /** Optional. The citation ids for the brand. */
-  citationIds?: StringList | undefined;
-}
-export type CustomerProfileBrandList = Array<CustomerProfileBrand>;
-/** Industry information for the customer profile. */
-export interface CustomerProfileIndustry {
-  /** Optional. The citation ids for the industry. */
-  citationIds?: StringList | undefined;
-  /** Required. The name of the industry. */
-  industry?: string | undefined;
-}
-export type CustomerProfileIndustryList = Array<CustomerProfileIndustry>;
-/** Person information for the customer profile. */
-export interface CustomerProfilePerson {
-  /** Required. The name of the person. */
-  name?: string | undefined;
-  /** Optional. The title of the person. */
-  title?: string | undefined;
-  /** Optional. The citation ids for the person. */
-  citationIds?: StringList | undefined;
-}
-export type CustomerProfilePersonList = Array<CustomerProfilePerson>;
-/** Technology information for the customer profile. */
-export interface CustomerProfileTechnology {
-  /** Optional. The citation ids for the technology. */
-  citationIds?: StringList | undefined;
-  /** Required. The name of the technology. */
-  technology?: string | undefined;
-}
-export type CustomerProfileTechnologyList = Array<CustomerProfileTechnology>;
-/** Contact information for the customer profile. */
-export interface CustomerProfileContactInfo {
-  /** The email address of the contact. */
-  email?: string | undefined;
-  /** The other contact information. */
-  other?: string | undefined;
-  /** Optional. The citation ids for the contact information. */
-  citationIds?: StringList | undefined;
-  /** The address of the contact. */
-  address?: string | undefined;
-  /** The phone number of the contact. */
-  phone?: string | undefined;
-  /** Optional. The name of the contact. */
-  label?: string | undefined;
-}
-export type CustomerProfileContactInfoList = Array<CustomerProfileContactInfo>;
-/** Web presence information for the customer profile. */
-export interface CustomerProfileWebPresence {
-  /** Optional. The citation ids for the web presence. */
-  citationIds?: StringList | undefined;
-  /** Required. The domain name of the web presence. */
-  domain?: string | undefined;
-}
-export type CustomerProfileWebPresenceList = Array<CustomerProfileWebPresence>;
-/** A string with citation ids. */
-export interface CustomerProfileCitedString {
-  /** Required. The value of the string. */
-  value?: string | undefined;
-  /** Optional. The citation ids for the string. */
-  citationIds?: StringList | undefined;
-}
-/** A summarized version of the customer profile. Generated by the backend. */
-export interface CustomerProfileSummary {
-  /** Optional. The entity type of the customer. */
-  entityType?: CustomerProfileCitedString | undefined;
-  /** Optional. A narrative summary of services. */
-  servicesSummary?: CustomerProfileCitedString | undefined;
-  /** Optional. The headquarters of the customer. */
-  headquarters?: CustomerProfileCitedString | undefined;
-  /** Optional. The industry the customer is in. */
-  industry?: CustomerProfileCitedString | undefined;
-  /** Optional. The primary website of the customer. */
-  primaryWebsite?: CustomerProfileCitedString | undefined;
-  /** Optional. The date the customer was founded. */
-  founded?: CustomerProfileCitedString | undefined;
-  /** Optional. The parent company of the customer. */
-  parentCompany?: CustomerProfileCitedString | undefined;
-  /** Optional. A narrative summary of key people. */
-  keyPeopleSummary?: CustomerProfileCitedString | undefined;
-  /** Optional. A narrative summary of brands. */
-  brands?: CustomerProfileCitedString | undefined;
-  /** Optional. The official name of the customer. */
-  title?: CustomerProfileCitedString | undefined;
-  /** Optional. A narrative summary of products. */
-  productsSummary?: CustomerProfileCitedString | undefined;
-  /** Optional. The area the customer serves. */
-  areaServed?: CustomerProfileCitedString | undefined;
-}
-/** CustomerProfileConfig is the configuration for the customer profile. */
-export interface CustomerProfileConfig {
-  /** Optional. Locations the organization is present or conducts business in. */
-  locations?: CustomerProfileLocationList | undefined;
-  /** Optional. Security considerations for the organization. */
-  securityConsiderations?: CustomerProfileSecurityConsiderations | undefined;
-  /** Optional. The parent companies of the organization. */
-  parentCompanies?: CustomerProfileCompanyList | undefined;
-  /** Optional. Citations for the organization profile. */
-  citations?: CustomerProfileCitationList | undefined;
-  /** Optional. A summary of the organization. */
-  orgSummary?: string | undefined;
-  /** Required. The name of the organization. */
-  org?: string | undefined;
-  /** Optional. Product information for the organization. */
-  products?: CustomerProfileProductList | undefined;
-  /** Optional. Brands associated with the organization. */
-  brands?: CustomerProfileBrandList | undefined;
-  /** Optional. The industries the organization is involved in. */
-  industries?: CustomerProfileIndustryList | undefined;
-  /** Optional. Executives of the organization. */
-  executives?: CustomerProfilePersonList | undefined;
-  /** Optional. Technologies associated with the organization. */
-  technologies?: CustomerProfileTechnologyList | undefined;
-  /** Optional. Contact information for the organization. */
-  contactInfo?: CustomerProfileContactInfoList | undefined;
-  /** Optional. Technology presence of the organization. */
-  technologyPresence?: string | undefined;
-  /** Optional. Web presence of the organization. */
-  webPresences?: CustomerProfileWebPresenceList | undefined;
-  /** Optional. A summarized version of the customer profile. */
-  summary?: CustomerProfileSummary | undefined;
+export type DocumentQueryQueryTypeEnum = "QUERY_TYPE_UNSPECIFIED" | "JSON" | "STRING";
+/** Represents a query to match documents. */
+export interface DocumentQuery {
+  /** Required. The query string. */
+  query?: string | undefined;
+  /** Required. The type of query. */
+  queryType?: DocumentQueryQueryTypeEnum | (string & {}) | undefined;
 }
 export type CustomThreatScenarioConfigScenarioTypeEnum =
   | "CUSTOM_THREAT_SCENARIO_TYPE_UNSPECIFIED"
@@ -961,67 +779,262 @@ export type CustomThreatScenarioConfigScenarioTypeEnum =
   | "CUSTOM_MONITOR";
 /** Legacy metadata associated with this scenario/monitor. */
 export interface LegacyMetadata {
-  /** Output only. Whether aggregation is enabled for alerts from this monitor. */
-  aggregationEnabled?: boolean | undefined;
-  /** Output only. Description of the legacy monitor. */
-  description?: string | undefined;
   /** Output only. ID of the tenant owning the monitor. */
   tenantId?: string | undefined;
+  /** Output only. ID of the template this monitor was created from. */
+  templateId?: string | undefined;
   /** Output only. User ID who created the monitor. */
   creatorUserId?: string | undefined;
   /** Output only. Version of the monitor configuration. */
   version?: number | undefined;
-  /** Output only. Reason why the monitor is disabled (if applicable). */
-  disabledReason?: string | undefined;
-  /** Output only. Deprecated: Whether email notifications are intermediate/immediate. This field will not be used as email notifications are handled through the GTI Mail Hub. */
-  emailNotificationImmediate?: boolean | undefined;
-  /** Output only. Code indicating why the monitor is disabled (if applicable). */
-  disabledCode?: string | undefined;
-  /** Output only. Time the legacy monitor was considered stale. */
-  staleTime?: string | undefined;
-  /** Output only. User ID who last updated the monitor. */
-  updaterUserId?: string | undefined;
-  /** Output only. Unique identifier of the legacy monitor. */
-  legacyMonitorId?: string | undefined;
-  /** Output only. ID of the template this monitor was created from. */
-  templateId?: string | undefined;
-  /** Output only. Name of the legacy monitor. */
-  displayName?: string | undefined;
-  /** Output only. Version of the condition schema. */
-  conditionVersion?: number | undefined;
   /** Output only. Deprecated: Whether email notifications are enabled. This field will not be used as email notifications are handled through the GTI Mail Hub. */
   emailNotificationEnabled?: boolean | undefined;
+  /** Output only. Deprecated: Whether email notifications are intermediate/immediate. This field will not be used as email notifications are handled through the GTI Mail Hub. */
+  emailNotificationImmediate?: boolean | undefined;
+  /** Output only. Reason why the monitor is disabled (if applicable). */
+  disabledReason?: string | undefined;
+  /** Output only. Version of the condition schema. */
+  conditionVersion?: number | undefined;
+  /** Output only. User ID who last updated the monitor. */
+  updaterUserId?: string | undefined;
+  /** Output only. Whether aggregation is enabled for alerts from this monitor. */
+  aggregationEnabled?: boolean | undefined;
   /** Output only. Similarity threshold for aggregation. */
   aggregationSimilarity?: number | undefined;
-}
-export type DocumentQueryQueryTypeEnum = "QUERY_TYPE_UNSPECIFIED" | "JSON" | "STRING";
-/** Represents a query to match documents. */
-export interface DocumentQuery {
-  /** Required. The type of query. */
-  queryType?: DocumentQueryQueryTypeEnum | (string & {}) | undefined;
-  /** Required. The query string. */
-  query?: string | undefined;
+  /** Output only. Description of the legacy monitor. */
+  description?: string | undefined;
+  /** Output only. Time the legacy monitor was considered stale. */
+  staleTime?: string | undefined;
+  /** Output only. Name of the legacy monitor. */
+  displayName?: string | undefined;
+  /** Output only. Unique identifier of the legacy monitor. */
+  legacyMonitorId?: string | undefined;
+  /** Output only. Code indicating why the monitor is disabled (if applicable). */
+  disabledCode?: string | undefined;
 }
 /** CustomThreatScenarioConfig represents a user-defined threat scenario configuration. */
 export interface CustomThreatScenarioConfig {
   /** Output only. The compiled Lucene query string. */
   compiledLuceneQuery?: string | undefined;
-  /** Optional. The custom threat scenario type used to create this configuration. */
-  scenarioType?: CustomThreatScenarioConfigScenarioTypeEnum | (string & {}) | undefined;
   /** Required. The condition driving the scenario, stored as a stringified JSON. This is used to query/filter documents. */
   documentCondition?: string | undefined;
-  /** Output only. Legacy metadata associated with this scenario/monitor. */
-  legacyMonitorMetadata?: LegacyMetadata | undefined;
   /** Optional. The query used to match documents. */
   documentQuery?: DocumentQuery | undefined;
+  /** Optional. The custom threat scenario type used to create this configuration. */
+  scenarioType?: CustomThreatScenarioConfigScenarioTypeEnum | (string & {}) | undefined;
+  /** Output only. Legacy metadata associated with this scenario/monitor. */
+  legacyMonitorMetadata?: LegacyMetadata | undefined;
 }
-export type TechnologyWatchListAlertThresholdPriorityMinimumEnum =
-  | "PRIORITY_UNSPECIFIED"
-  | "P0"
-  | "P1"
-  | "P2"
-  | "P3"
-  | "P4";
+export type DomainSettingStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "VERIFIED";
+/** Specific configuration for the Domain Monitoring feature. */
+export interface DomainMonitoringFeatureConfig {
+  /** Optional. Whether the Domain Monitoring feature is disabled for the domain. */
+  disabled?: boolean | undefined;
+}
+/** Feature settings and toggles for a single specific domain. */
+export interface DomainSetting {
+  /** Required. The domain name to match against. */
+  domain?: string | undefined;
+  /** Output only. The verification state of the domain. */
+  state?: DomainSettingStateEnum | (string & {}) | undefined;
+  /** Optional. If not present, Domain Monitoring is enabled. */
+  domainMonitoringConfig?: DomainMonitoringFeatureConfig | undefined;
+}
+export type DomainSettingList = Array<DomainSetting>;
+/** Configuration holding settings for one or more monitored domains. */
+export interface DomainConfiguration {
+  /** Optional. A list of settings for individual domains. */
+  domainSettings?: DomainSettingList | undefined;
+}
+/** A Domain Monitoring "domain" */
+export interface DomainMonitoringDomain {
+  /** The domain name to match against. */
+  domain?: string | undefined;
+}
+export type DomainMonitoringDomainList = Array<DomainMonitoringDomain>;
+/** Any account-level configuration options will go here. */
+export interface DomainMonitoringConfig {
+  /** The domains to use as "seeds" for Suspicious Domain Monitoring. */
+  domains?: DomainMonitoringDomainList | undefined;
+}
+/** Product information for the customer profile. */
+export interface CustomerProfileProduct {
+  /** Required. The name of the product. */
+  product?: string | undefined;
+  /** Optional. The citation ids for the product. */
+  citationIds?: StringList | undefined;
+  /** Required. The brand of the product. */
+  brand?: string | undefined;
+}
+export type CustomerProfileProductList = Array<CustomerProfileProduct>;
+/** Brand information for the customer profile. */
+export interface CustomerProfileBrand {
+  /** Required. The name of the brand. */
+  brand?: string | undefined;
+  /** Optional. The unique identifier for the brand. */
+  id?: string | undefined;
+  /** Optional. The citation ids for the brand. */
+  citationIds?: StringList | undefined;
+}
+export type CustomerProfileBrandList = Array<CustomerProfileBrand>;
+/** A string with citation ids. */
+export interface CustomerProfileCitedString {
+  /** Optional. The citation ids for the string. */
+  citationIds?: StringList | undefined;
+  /** Required. The value of the string. */
+  value?: string | undefined;
+}
+/** A summarized version of the customer profile. Generated by the backend. */
+export interface CustomerProfileSummary {
+  /** Optional. The primary website of the customer. */
+  primaryWebsite?: CustomerProfileCitedString | undefined;
+  /** Optional. The industry the customer is in. */
+  industry?: CustomerProfileCitedString | undefined;
+  /** Optional. A narrative summary of key people. */
+  keyPeopleSummary?: CustomerProfileCitedString | undefined;
+  /** Optional. A narrative summary of services. */
+  servicesSummary?: CustomerProfileCitedString | undefined;
+  /** Optional. The area the customer serves. */
+  areaServed?: CustomerProfileCitedString | undefined;
+  /** Optional. A narrative summary of brands. */
+  brands?: CustomerProfileCitedString | undefined;
+  /** Optional. The entity type of the customer. */
+  entityType?: CustomerProfileCitedString | undefined;
+  /** Optional. The official name of the customer. */
+  title?: CustomerProfileCitedString | undefined;
+  /** Optional. The date the customer was founded. */
+  founded?: CustomerProfileCitedString | undefined;
+  /** Optional. The headquarters of the customer. */
+  headquarters?: CustomerProfileCitedString | undefined;
+  /** Optional. The parent company of the customer. */
+  parentCompany?: CustomerProfileCitedString | undefined;
+  /** Optional. A narrative summary of products. */
+  productsSummary?: CustomerProfileCitedString | undefined;
+}
+/** Location information for the customer profile. */
+export interface CustomerProfileLocation {
+  /** Optional. The citation ids for the location. */
+  citationIds?: StringList | undefined;
+  /** Required. The address of the location. */
+  address?: string | undefined;
+  /** Required. The brand of the location. */
+  brand?: string | undefined;
+  /** Optional. The type of location. */
+  facilityType?: string | undefined;
+}
+export type CustomerProfileLocationList = Array<CustomerProfileLocation>;
+/** Person information for the customer profile. */
+export interface CustomerProfilePerson {
+  /** Required. The name of the person. */
+  name?: string | undefined;
+  /** Optional. The citation ids for the person. */
+  citationIds?: StringList | undefined;
+  /** Optional. The title of the person. */
+  title?: string | undefined;
+}
+export type CustomerProfilePersonList = Array<CustomerProfilePerson>;
+/** Technology information for the customer profile. */
+export interface CustomerProfileTechnology {
+  /** Required. The name of the technology. */
+  technology?: string | undefined;
+  /** Optional. The citation ids for the technology. */
+  citationIds?: StringList | undefined;
+}
+export type CustomerProfileTechnologyList = Array<CustomerProfileTechnology>;
+/** Citation information for the customer profile. */
+export interface CustomerProfileCitation {
+  /** Required. The name of the document the citation is from. */
+  document?: string | undefined;
+  /** Required. The citation id for the citation. Should be unique within the profile. */
+  citationId?: string | undefined;
+  /** The time the citation was retrieved. */
+  retrievalTime?: string | undefined;
+  /** Required. The source of the citation. */
+  source?: string | undefined;
+  /** Optional. The url of the citation. */
+  uri?: string | undefined;
+}
+export type CustomerProfileCitationList = Array<CustomerProfileCitation>;
+/** Web presence information for the customer profile. */
+export interface CustomerProfileWebPresence {
+  /** Required. The domain name of the web presence. */
+  domain?: string | undefined;
+  /** Optional. The citation ids for the web presence. */
+  citationIds?: StringList | undefined;
+}
+export type CustomerProfileWebPresenceList = Array<CustomerProfileWebPresence>;
+/** Company information for the customer profile. */
+export interface CustomerProfileCompany {
+  /** Required. The name of the company. */
+  company?: string | undefined;
+  /** Optional. The citation ids for the company. */
+  citationIds?: StringList | undefined;
+}
+export type CustomerProfileCompanyList = Array<CustomerProfileCompany>;
+/** Industry information for the customer profile. */
+export interface CustomerProfileIndustry {
+  /** Optional. The citation ids for the industry. */
+  citationIds?: StringList | undefined;
+  /** Required. The name of the industry. */
+  industry?: string | undefined;
+}
+export type CustomerProfileIndustryList = Array<CustomerProfileIndustry>;
+/** Contact information for the customer profile. */
+export interface CustomerProfileContactInfo {
+  /** The other contact information. */
+  other?: string | undefined;
+  /** Optional. The citation ids for the contact information. */
+  citationIds?: StringList | undefined;
+  /** Optional. The name of the contact. */
+  label?: string | undefined;
+  /** The address of the contact. */
+  address?: string | undefined;
+  /** The phone number of the contact. */
+  phone?: string | undefined;
+  /** The email address of the contact. */
+  email?: string | undefined;
+}
+export type CustomerProfileContactInfoList = Array<CustomerProfileContactInfo>;
+/** Security considerations for the customer profile. */
+export interface CustomerProfileSecurityConsiderations {
+  /** Optional. A series of considerations for the security of the organization, such as "high risk of compromise" or "vulnerable to cyberbullying". */
+  considerations?: StringList | undefined;
+  /** Optional. A note about the security considerations. */
+  note?: string | undefined;
+}
+/** CustomerProfileConfig is the configuration for the customer profile. */
+export interface CustomerProfileConfig {
+  /** Optional. Product information for the organization. */
+  products?: CustomerProfileProductList | undefined;
+  /** Optional. Brands associated with the organization. */
+  brands?: CustomerProfileBrandList | undefined;
+  /** Optional. A summarized version of the customer profile. */
+  summary?: CustomerProfileSummary | undefined;
+  /** Optional. Locations the organization is present or conducts business in. */
+  locations?: CustomerProfileLocationList | undefined;
+  /** Optional. Executives of the organization. */
+  executives?: CustomerProfilePersonList | undefined;
+  /** Optional. Technologies associated with the organization. */
+  technologies?: CustomerProfileTechnologyList | undefined;
+  /** Optional. Citations for the organization profile. */
+  citations?: CustomerProfileCitationList | undefined;
+  /** Required. The name of the organization. */
+  org?: string | undefined;
+  /** Optional. Web presence of the organization. */
+  webPresences?: CustomerProfileWebPresenceList | undefined;
+  /** Optional. A summary of the organization. */
+  orgSummary?: string | undefined;
+  /** Optional. Technology presence of the organization. */
+  technologyPresence?: string | undefined;
+  /** Optional. The parent companies of the organization. */
+  parentCompanies?: CustomerProfileCompanyList | undefined;
+  /** Optional. The industries the organization is involved in. */
+  industries?: CustomerProfileIndustryList | undefined;
+  /** Optional. Contact information for the organization. */
+  contactInfo?: CustomerProfileContactInfoList | undefined;
+  /** Optional. Security considerations for the organization. */
+  securityConsiderations?: CustomerProfileSecurityConsiderations | undefined;
+}
 export type TechnologyWatchListAlertThresholdRiskRatingMinimumEnum =
   | "RISK_RATING_UNSPECIFIED"
   | "LOW"
@@ -1039,128 +1052,79 @@ export type TechnologyWatchListAlertThresholdExploitationStatesItemEnum =
 export type TechnologyWatchListAlertThresholdExploitationStatesItemEnumList = Array<
   TechnologyWatchListAlertThresholdExploitationStatesItemEnum | (string & {})
 >;
+export type TechnologyWatchListAlertThresholdPriorityMinimumEnum =
+  | "PRIORITY_UNSPECIFIED"
+  | "P0"
+  | "P1"
+  | "P2"
+  | "P3"
+  | "P4";
 /** TechnologyWatchListAlertThreshold contains the thresholds for alerting. */
 export interface TechnologyWatchListAlertThreshold {
-  /** Optional. The minimum CVSS score for the alert. Evaluates to CVSS v3 when available with a fallback to v2 and v4. Ex: 7.0. Valid range is [0.0, 10.0]. */
-  cvssScoreMinimum?: number | undefined;
-  /** Optional. The minimum priority for the alert. */
-  priorityMinimum?:
-    | TechnologyWatchListAlertThresholdPriorityMinimumEnum
-    | (string & {})
-    | undefined;
   /** Optional. The minimum risk rating for the alert. */
   riskRatingMinimum?:
     | TechnologyWatchListAlertThresholdRiskRatingMinimumEnum
     | (string & {})
     | undefined;
-  /** Optional. The minimum epss score for the alert. Ex: 0.8. Valid range is [0.0, 1.0]. */
-  epssScoreMinimum?: number | undefined;
   /** Optional. The exploitation states of the alert. */
   exploitationStates?: TechnologyWatchListAlertThresholdExploitationStatesItemEnumList | undefined;
+  /** Optional. The minimum epss score for the alert. Ex: 0.8. Valid range is [0.0, 1.0]. */
+  epssScoreMinimum?: number | undefined;
+  /** Optional. The minimum priority for the alert. */
+  priorityMinimum?:
+    | TechnologyWatchListAlertThresholdPriorityMinimumEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The minimum CVSS score for the alert. Evaluates to CVSS v3 when available with a fallback to v2 and v4. Ex: 7.0. Valid range is [0.0, 10.0]. */
+  cvssScoreMinimum?: number | undefined;
 }
 /** TechnologyWatchListConfig is the configuration for the technology watchlist. */
 export interface TechnologyWatchListConfig {
-  /** Optional. List of technologies to watch, one per entry, in the form ` [version]`, using the vendor and product names from the Google Threat Intelligence products and fixes section. example: `microsoft outlook` `apache http_server 2.4.54` CPE strings such as `cpe:2.3:a:microsoft:outlook:*:*:*:*:*:*:*:*` are only parsed through the Google Threat Intelligence interface and are not available through the API. Send the vendor and product pair instead. */
-  technologies?: StringList | undefined;
   /** Optional. Alert thresholds to effectively reduce noise. */
   alertThreshold?: TechnologyWatchListAlertThreshold | undefined;
-}
-export type DomainSettingStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "VERIFIED";
-/** Specific configuration for the Domain Monitoring feature. */
-export interface DomainMonitoringFeatureConfig {
-  /** Optional. Whether the Domain Monitoring feature is disabled for the domain. */
-  disabled?: boolean | undefined;
-}
-/** Feature settings and toggles for a single specific domain. */
-export interface DomainSetting {
-  /** Output only. The verification state of the domain. */
-  state?: DomainSettingStateEnum | (string & {}) | undefined;
-  /** Required. The domain name to match against. */
-  domain?: string | undefined;
-  /** Optional. If not present, Domain Monitoring is enabled. */
-  domainMonitoringConfig?: DomainMonitoringFeatureConfig | undefined;
-}
-export type DomainSettingList = Array<DomainSetting>;
-/** Configuration holding settings for one or more monitored domains. */
-export interface DomainConfiguration {
-  /** Optional. A list of settings for individual domains. */
-  domainSettings?: DomainSettingList | undefined;
+  /** Optional. List of technologies to watch, one per entry, in the form ` [version]`, using the vendor and product names from the Google Threat Intelligence products and fixes section. example: `microsoft outlook` `apache http_server 2.4.54` CPE strings such as `cpe:2.3:a:microsoft:outlook:*:*:*:*:*:*:*:*` are only parsed through the Google Threat Intelligence interface and are not available through the API. Send the vendor and product pair instead. */
+  technologies?: StringList | undefined;
 }
 /** Wrapper class that contains the union struct for all the various configuration detail specific classes. */
 export interface ConfigurationDetail {
-  /** Domain Monitoring detail config. */
-  domainMonitoring?: DomainMonitoringConfig | undefined;
-  /** Customer Profile detail config. */
-  customerProfile?: CustomerProfileConfig | undefined;
   /** Custom Threat Scenario detail config. */
   customThreatScenario?: CustomThreatScenarioConfig | undefined;
-  /** Technology Watchlist detail config. */
-  technologyWatchlist?: TechnologyWatchListConfig | undefined;
   /** Domain Configuration detail config. */
   domainConfiguration?: DomainConfiguration | undefined;
   /** Output only. Name of the detail type. Will be set by the server during creation to the name of the field that is set in the detail union. */
   detailType?: string | undefined;
+  /** Domain Monitoring detail config. */
+  domainMonitoring?: DomainMonitoringConfig | undefined;
+  /** Customer Profile detail config. */
+  customerProfile?: CustomerProfileConfig | undefined;
+  /** Technology Watchlist detail config. */
+  technologyWatchlist?: TechnologyWatchListConfig | undefined;
 }
+export type ConfigurationStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED" | "DEPRECATED";
 /** A configuration represents a behavior an engine should follow when producing new findings. */
 export interface Configuration {
   /** Output only. Human readable name for the configuration. */
   displayName?: string | undefined;
-  /** Identifier. Server generated name for the configuration. format is projects/{project}/configurations/{configuration} */
-  name?: string | undefined;
-  /** Optional. A description of the configuration. */
-  description?: string | undefined;
-  /** Optional. A user-manipulatable version. Does not adhere to a specific format */
-  version?: string | undefined;
-  /** Output only. Audit information for the configuration. */
-  audit?: Audit | undefined;
   /** If included when updating a configuration, this should be set to the current etag of the configuration. If the etags do not match, the update will be rejected and an ABORTED error will be returned. */
   etag?: string | undefined;
-  /** Optional. State of the configuration. */
-  state?: ConfigurationStateEnum | (string & {}) | undefined;
-  /** Required. Name of the service that provides the configuration. */
-  provider?: string | undefined;
   /** Required. Domain specific details for the configuration. */
   detail?: ConfigurationDetail | undefined;
+  /** Optional. A user-manipulatable version. Does not adhere to a specific format */
+  version?: string | undefined;
+  /** Identifier. Server generated name for the configuration. format is projects/{project}/configurations/{configuration} */
+  name?: string | undefined;
+  /** Required. Name of the service that provides the configuration. */
+  provider?: string | undefined;
+  /** Output only. Audit information for the configuration. */
+  audit?: Audit | undefined;
+  /** Optional. A description of the configuration. */
+  description?: string | undefined;
+  /** Optional. State of the configuration. */
+  state?: ConfigurationStateEnum | (string & {}) | undefined;
 }
 export interface GetProjectsFindingsRequest {
   /** Required. Name of the finding to get. */
   name: string;
-}
-export type DataLeakFindingDetailSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH"
-  | "CRITICAL";
-/** A detail object for a Data Leak finding. */
-export interface DataLeakFindingDetail {
-  /** Required. The severity of the Data Leak finding. This indicates the potential impact of the threat. */
-  severity?: DataLeakFindingDetailSeverityEnum | undefined;
-  /** Required. Reference to the match score of the Data Leak finding. This is a float value greater than 0 and less than or equal to 1 calculated by the matching engine based on the similarity of the document and the user provided configurations. */
-  matchScore?: number | undefined;
-  /** Optional. Deprecated: Use `discovery_document` instead. The unique identifier of the document that triggered the Data Leak finding. This ID can be used to retrieve the content of the document for further analysis. */
-  documentId?: string | undefined;
-  /** Optional. The discovery document associated with the Data Leak finding. */
-  discoveryDocument?: DiscoveryDocument | undefined;
-}
-/** Contains details for a technology watchlist finding. */
-export type TargetTechnologyFindingDetail = TargetTechnologyAlertDetail;
-export type InitialAccessBrokerFindingDetailSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH"
-  | "CRITICAL";
-/** A detail object for an Initial Access Broker (IAB) finding. */
-export interface InitialAccessBrokerFindingDetail {
-  /** Required. The severity of the IAB finding. This indicates the potential impact of the threat. */
-  severity?: InitialAccessBrokerFindingDetailSeverityEnum | undefined;
-  /** Optional. The discovery document associated with the IAB finding. */
-  discoveryDocument?: DiscoveryDocument | undefined;
-  /** Required. Reference to the match score of the IAB finding. This is a float value between 0 and 1 calculated by the matching engine based on the similarity of the document and the user provided configurations. */
-  matchScore?: number | undefined;
-  /** Optional. Deprecated: Use `discovery_document` instead. The unique identifier of the document that triggered the IAB finding. This ID can be used to retrieve the content of the document for further analysis. */
-  documentId?: string | undefined;
 }
 export type InsiderThreatFindingDetailSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
@@ -1172,113 +1136,149 @@ export type InsiderThreatFindingDetailSeverityEnum =
 export interface InsiderThreatFindingDetail {
   /** Required. The severity of the InsiderThreat finding. This indicates the potential impact of the threat. */
   severity?: InsiderThreatFindingDetailSeverityEnum | undefined;
-  /** Required. Reference to the match score of the InsiderThreat finding. This is a float value greater than 0 and less than or equal to 1 calculated by the matching engine based on the similarity of the document and the user provided configurations. */
-  matchScore?: number | undefined;
-  /** Optional. Deprecated: Use `discovery_document` instead. The unique identifier of the document that triggered the InsiderThreat finding. This ID can be used to retrieve the content of the document for further analysis. */
-  documentId?: string | undefined;
   /** Optional. The discovery document associated with the Insider Threat finding. */
   discoveryDocument?: DiscoveryDocument | undefined;
+  /** Optional. Deprecated: Use `discovery_document` instead. The unique identifier of the document that triggered the InsiderThreat finding. This ID can be used to retrieve the content of the document for further analysis. */
+  documentId?: string | undefined;
+  /** Required. Reference to the match score of the InsiderThreat finding. This is a float value greater than 0 and less than or equal to 1 calculated by the matching engine based on the similarity of the document and the user provided configurations. */
+  matchScore?: number | undefined;
 }
 /** A detailed object for a Domain or URL finding. */
 export interface DomainMonitoringFindingDetail {
-  /** The protected domain that triggered the alert. */
-  protectedDomain?: DomainMonitoringDomainDetails | undefined;
-  /** Optional. The threat attribution details of the domain or URL. */
-  threatAttributionDetails?: ThreatAttributionDetails | undefined;
-  /** Details specific to a monitored domain. */
-  domainDetails?: DomainMonitoringDomainDetails | undefined;
+  /** Optional. The matched domain. */
+  matchedDomain?: string | undefined;
+  /** Optional. The GTI details of the domain or URL. */
+  gtiDetails?: DomainMonitoringGtiDetails | undefined;
+  /** Details specific to a monitored URL. */
+  urlDetails?: DomainMonitoringUrlDetails | undefined;
   /** Optional. The whois details of the domain or URL. */
   whoisDetails?: DomainMonitoringWhoIsDetails | undefined;
+  /** Optional. The DNS details of the domain or URL. */
+  dnsDetails?: DomainMonitoringDnsDetails | undefined;
   /** The protected brand name that triggered the alert. */
   protectedBrand?: string | undefined;
   /** Optional. The infrastructure of the domain or URL. */
   infrastructure?: Infrastructure | undefined;
-  /** Optional. The GTI details of the domain or URL. */
-  gtiDetails?: DomainMonitoringGtiDetails | undefined;
-  /** Optional. Extracted WHOIS and DNS registration details. */
-  registrationDetails?: DnsRegistrationDetails | undefined;
+  /** Optional. The threat attribution details of the domain or URL. */
+  threatAttributionDetails?: ThreatAttributionDetails | undefined;
+  /** Details specific to a monitored domain. */
+  domainDetails?: DomainMonitoringDomainDetails | undefined;
+  /** The protected domain that triggered the alert. */
+  protectedDomain?: DomainMonitoringDomainDetails | undefined;
   /** Optional. The relationships of the domain or URL. */
   relationships?: Relationships | undefined;
-  /** Optional. The DNS details of the domain or URL. */
-  dnsDetails?: DomainMonitoringDnsDetails | undefined;
-  /** Optional. The matched domain. */
-  matchedDomain?: string | undefined;
-  /** Details specific to a monitored URL. */
-  urlDetails?: DomainMonitoringUrlDetails | undefined;
+  /** Optional. Extracted WHOIS and DNS registration details. */
+  registrationDetails?: DnsRegistrationDetails | undefined;
 }
+export type DataLeakFindingDetailSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "CRITICAL";
+/** A detail object for a Data Leak finding. */
+export interface DataLeakFindingDetail {
+  /** Optional. Deprecated: Use `discovery_document` instead. The unique identifier of the document that triggered the Data Leak finding. This ID can be used to retrieve the content of the document for further analysis. */
+  documentId?: string | undefined;
+  /** Required. The severity of the Data Leak finding. This indicates the potential impact of the threat. */
+  severity?: DataLeakFindingDetailSeverityEnum | undefined;
+  /** Optional. The discovery document associated with the Data Leak finding. */
+  discoveryDocument?: DiscoveryDocument | undefined;
+  /** Required. Reference to the match score of the Data Leak finding. This is a float value greater than 0 and less than or equal to 1 calculated by the matching engine based on the similarity of the document and the user provided configurations. */
+  matchScore?: number | undefined;
+}
+export type InitialAccessBrokerFindingDetailSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "CRITICAL";
+/** A detail object for an Initial Access Broker (IAB) finding. */
+export interface InitialAccessBrokerFindingDetail {
+  /** Optional. The discovery document associated with the IAB finding. */
+  discoveryDocument?: DiscoveryDocument | undefined;
+  /** Required. Reference to the match score of the IAB finding. This is a float value between 0 and 1 calculated by the matching engine based on the similarity of the document and the user provided configurations. */
+  matchScore?: number | undefined;
+  /** Required. The severity of the IAB finding. This indicates the potential impact of the threat. */
+  severity?: InitialAccessBrokerFindingDetailSeverityEnum | undefined;
+  /** Optional. Deprecated: Use `discovery_document` instead. The unique identifier of the document that triggered the IAB finding. This ID can be used to retrieve the content of the document for further analysis. */
+  documentId?: string | undefined;
+}
+/** Contains details for a technology watchlist finding. */
+export type TargetTechnologyFindingDetail = TargetTechnologyAlertDetail;
 /** Wrapper class that contains the union struct for all the various findings detail specific classes. */
 export interface FindingDetail {
-  /** Data Leak finding detail type. */
-  dataLeak?: DataLeakFindingDetail | undefined;
-  /** Technology Watchlist finding detail type. */
-  targetTechnology?: TargetTechnologyAlertDetail | undefined;
-  /** Initial Access Broker finding detail type. */
-  initialAccessBroker?: InitialAccessBrokerFindingDetail | undefined;
-  /** Output only. Name of the detail type. Will be set by the server during creation to the name of the field that is set in the detail union. */
-  detailType?: string | undefined;
   /** Insider Threat finding detail type. */
   insiderThreat?: InsiderThreatFindingDetail | undefined;
   /** Domain Monitoring finding detail type. */
   domainMonitoring?: DomainMonitoringFindingDetail | undefined;
+  /** Output only. Name of the detail type. Will be set by the server during creation to the name of the field that is set in the detail union. */
+  detailType?: string | undefined;
+  /** Data Leak finding detail type. */
+  dataLeak?: DataLeakFindingDetail | undefined;
+  /** Initial Access Broker finding detail type. */
+  initialAccessBroker?: InitialAccessBrokerFindingDetail | undefined;
+  /** Technology Watchlist finding detail type. */
+  targetTechnology?: TargetTechnologyAlertDetail | undefined;
 }
 /** A 'stateless' and a point in time event that a check produced a result of interest. */
 export interface Finding {
-  /** Required. Logical source of this finding (name of the sub-engine). */
-  provider?: string | undefined;
+  /** Output only. When identical finding (same labels and same details) has re-occurred. */
+  reoccurrenceTimes?: StringList | undefined;
+  /** Output only. High-Precision Relevance Analysis verdict for the finding. */
+  relevanceAnalysis?: RelevanceAnalysis | undefined;
   /** Optional. Deprecated: Use the `severity_analysis` field instead. Base severity score from the finding source. */
   severity?: number | undefined;
-  /** Optional. AI summary of the finding. */
-  aiSummary?: string | undefined;
-  /** Output only. Audit data about the finding. */
-  audit?: Audit | undefined;
+  /** Required. Logical source of this finding (name of the sub-engine). */
+  provider?: string | undefined;
   /** Optional. Configuration names that are bound to this finding. */
   configurations?: StringList | undefined;
   /** Identifier. Server generated name for the finding (leave clear during creation). Format: projects/{project}/findings/{finding} */
   name?: string | undefined;
-  /** Output only. When identical finding (same labels and same details) has re-occurred. */
-  reoccurrenceTimes?: StringList | undefined;
-  /** Optional. Name of the alert that this finding is bound to. */
-  alert?: string | undefined;
   /** Output only. High-Precision Severity Analysis verdict for the finding. */
   severityAnalysis?: SeverityAnalysis | undefined;
-  /** Required. A short descriptive title for the finding <= 250 chars. EX: "Actor 'baddy' offering $1000 for credentials of 'goodguy'". */
-  displayName?: string | undefined;
-  /** Output only. High-Precision Relevance Analysis verdict for the finding. */
-  relevanceAnalysis?: RelevanceAnalysis | undefined;
+  /** Optional. AI summary of the finding. */
+  aiSummary?: string | undefined;
+  /** Optional. Name of the alert that this finding is bound to. */
+  alert?: string | undefined;
   /** Required. Holder of the domain specific details of the finding. */
   detail?: FindingDetail | undefined;
+  /** Required. A short descriptive title for the finding <= 250 chars. EX: "Actor 'baddy' offering $1000 for credentials of 'goodguy'". */
+  displayName?: string | undefined;
+  /** Output only. Audit data about the finding. */
+  audit?: Audit | undefined;
 }
 export interface ListProjectsAlertsRequest {
-  /** Optional. Filter criteria. Supported fields for filtering include: * `audit.create_time` * `audit.creator` * `audit.update_time` * `audit.updater` * `detail.data_leak.discovery_document_ids` * `detail.data_leak.severity` * `detail.detail_type` * `detail.initial_access_broker.discovery_document_ids` * `detail.initial_access_broker.severity` * `detail.insider_threat.discovery_document_ids` * `detail.insider_threat.severity` * `finding_count` * `priority_analysis.priority_level` * `relevance_analysis.confidence` * `relevance_analysis.relevance_level` * `relevance_analysis.relevant` * `severity_analysis.severity_level` * `state` Examples: * `detail.detail_type = "initial_access_broker"` * `detail.detail_type != "data_leak"` * `detail.insider_threat.severity = "HIGH"` * `audit.create_time >= "2026-04-03T00:00:00Z" AND audit.create_time < "2026-04-06T00:00:00Z"` * `state = "NEW" OR state = "TRIAGED"` * `severity_analysis.severity_level = "SEVERITY_LEVEL_CRITICAL"` */
-  filter?: string | undefined;
+  /** Optional. Page size. Default to 100 alerts per page. Maximum is 1000 alerts per page. */
+  pageSize?: number | undefined;
   /** Optional. Page token to retrieve the next page of results. */
   pageToken?: string | undefined;
   /** Optional. Order by criteria in the csv format: "field1, field2 desc" or "field1, field2" or "field1 asc, field2". If a field is specified without `asc` or `desc`, ascending order is used by default. Supported fields for ordering are identical to those supported for filtering. Examples: * `audit.create_time desc` * `audit.update_time asc` * `audit.create_time desc, severity_analysis.severity_level desc` */
   orderBy?: string | undefined;
-  /** Optional. Page size. Default to 100 alerts per page. Maximum is 1000 alerts per page. */
-  pageSize?: number | undefined;
+  /** Optional. Filter criteria. Supported fields for filtering include: * `audit.create_time` * `audit.creator` * `audit.update_time` * `audit.updater` * `detail.data_leak.discovery_document_ids` * `detail.data_leak.severity` * `detail.detail_type` * `detail.initial_access_broker.discovery_document_ids` * `detail.initial_access_broker.severity` * `detail.insider_threat.discovery_document_ids` * `detail.insider_threat.severity` * `finding_count` * `priority_analysis.priority_level` * `relevance_analysis.confidence` * `relevance_analysis.relevance_level` * `relevance_analysis.relevant` * `severity_analysis.severity_level` * `state` Examples: * `detail.detail_type = "initial_access_broker"` * `detail.detail_type != "data_leak"` * `detail.insider_threat.severity = "HIGH"` * `audit.create_time >= "2026-04-03T00:00:00Z" AND audit.create_time < "2026-04-06T00:00:00Z"` * `state = "NEW" OR state = "TRIAGED"` * `severity_analysis.severity_level = "SEVERITY_LEVEL_CRITICAL"` */
+  filter?: string | undefined;
   /** Required. Parent of the alerts. Format: projects/{project} */
   parent: string;
 }
 export type AlertList = Array<Alert>;
 /** Response message for ListAlerts. */
 export interface ListAlertsResponse {
-  /** Page token. */
-  nextPageToken?: string | undefined;
   /** List of alerts. */
   alerts?: AlertList | undefined;
+  /** Page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsConfigurationsRequest {
   /** Optional. Page token. */
   pageToken?: string | undefined;
-  /** Optional. Filter criteria. */
-  filter?: string | undefined;
   /** Optional. Page size. */
   pageSize?: number | undefined;
   /** Optional. Order by criteria in the csv format: "field1,field2 desc" or "field1,field2" or "field1 asc, field2". */
   orderBy?: string | undefined;
   /** Required. Parent of the configuration. Format: vaults/{vault} */
   parent: string;
+  /** Optional. Filter criteria. */
+  filter?: string | undefined;
 }
 export type ConfigurationList = Array<Configuration>;
 /** Response message for ListConfigurations. */
@@ -1289,25 +1289,25 @@ export interface ListConfigurationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsConfigurationsRevisionsRequest {
-  /** Optional. An AIP-160 filter string */
-  filter?: string | undefined;
-  /** Optional. Specify ordering of response */
-  orderBy?: string | undefined;
-  /** Optional. Page Size */
-  pageSize?: number | undefined;
   /** Required. The name of the Configuration to retrieve Revisions for */
   parent: string;
+  /** Optional. An AIP-160 filter string */
+  filter?: string | undefined;
+  /** Optional. Page Size */
+  pageSize?: number | undefined;
   /** Optional. A page token provided by the API */
   pageToken?: string | undefined;
+  /** Optional. Specify ordering of response */
+  orderBy?: string | undefined;
 }
 /** A ConfigurationRevision is a snapshot of a Configuration at a point in time. It is immutable. */
 export interface ConfigurationRevision {
+  /** Output only. The time the Revision was created */
+  createTime?: string | undefined;
   /** The snapshot of the configuration */
   snapshot?: Configuration | undefined;
   /** Identifier. The name of the ConfigurationRevision Format: projects//configurations//revisions/ */
   name?: string | undefined;
-  /** Output only. The time the Revision was created */
-  createTime?: string | undefined;
 }
 export type ConfigurationRevisionList = Array<ConfigurationRevision>;
 /** Response message for ListConfigurationRevisions. */
@@ -1318,6 +1318,8 @@ export interface ListConfigurationRevisionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsFindingsRequest {
+  /** Optional. Filter criteria. */
+  filter?: string | undefined;
   /** Optional. Order by criteria in the csv format: "field1,field2 desc" or "field1,field2" or "field1 asc, field2". */
   orderBy?: string | undefined;
   /** Required. Parent of the findings. */
@@ -1326,16 +1328,14 @@ export interface ListProjectsFindingsRequest {
   pageToken?: string | undefined;
   /** Optional. Page size. */
   pageSize?: number | undefined;
-  /** Optional. Filter criteria. */
-  filter?: string | undefined;
 }
 export type FindingList = Array<Finding>;
 /** Response message for ListFindings. */
 export interface ListFindingsResponse {
-  /** Page token. */
-  nextPageToken?: string | undefined;
   /** List of findings. */
   findings?: FindingList | undefined;
+  /** Page token. */
+  nextPageToken?: string | undefined;
 }
 /** Request message for MarkAlertAsNotActionable. */
 export type MarkAlertAsNotActionableRequest = MarkAlertAsBenignRequest;
@@ -1362,16 +1362,16 @@ export interface ResolveProjectsAlertsRequest {
   body?: MarkAlertAsBenignRequest | undefined;
 }
 export interface SearchProjectsFindingsRequest {
-  /** Optional. Page token. */
-  pageToken?: string | undefined;
-  /** Optional. Order by criteria in the csv format: "field1,field2 desc" or "field1,field2" or "field1 asc, field2". */
-  orderBy?: string | undefined;
-  /** Optional. Query on what findings will be returned. This supports the same filter criteria as FindingService.ListFindings as well as the following relationship query `has_alert`. Example: - `has_alert("name=\"projects/gti-12345/alerts/alert-12345\"")` */
-  query?: string | undefined;
-  /** Required. Parent of the findings. Format: vaults/{vault} */
-  parent: string;
   /** Optional. Page size. */
   pageSize?: number | undefined;
+  /** Required. Parent of the findings. Format: vaults/{vault} */
+  parent: string;
+  /** Optional. Order by criteria in the csv format: "field1,field2 desc" or "field1,field2" or "field1 asc, field2". */
+  orderBy?: string | undefined;
+  /** Optional. Page token. */
+  pageToken?: string | undefined;
+  /** Optional. Query on what findings will be returned. This supports the same filter criteria as FindingService.ListFindings as well as the following relationship query `has_alert`. Example: - `has_alert("name=\"projects/gti-12345/alerts/alert-12345\"")` */
+  query?: string | undefined;
 }
 /** Response message for SearchFindings. */
 export interface SearchFindingsResponse {
@@ -1611,7 +1611,7 @@ export const getProjectsFindings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetProjectsFindingsRequest>,
-  output: __S(228, __c7, 4) as any as S.Schema<Finding>,
+  output: __S(229, __c7, 5) as any as S.Schema<Finding>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1690,7 +1690,7 @@ export const listProjectsFindings: API.PaginatedOperationMethod<
   ListFindingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListProjectsFindingsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<ListFindingsResponse>,
+  output: __S(353, __c11, 1) as any as S.Schema<ListFindingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1769,7 +1769,7 @@ export const searchProjectsFindings: API.PaginatedOperationMethod<
   SearchFindingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<SearchProjectsFindingsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<SearchFindingsResponse>,
+  output: __S(513, __c16, 1) as any as S.Schema<SearchFindingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1906,20 +1906,20 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceUri: S.optional(S.String),
-          author: S.optional(S.String),
-          ingestTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          sourceUpdateTime: S.optional(S.String),
-          aiSummary: S.optional(S.String),
-          source: S.optional(S.String),
-          title: S.optional(S.String),
-          languageCode: S.optional(S.String),
           name: S.optional(S.String),
-          communicationContext: S.optional(__S(672, __c21, 0)),
-          collectionTime: S.optional(S.String),
+          sourceUri: S.optional(S.String),
+          title: S.optional(S.String),
+          ingestTime: S.optional(S.String),
+          aiSummary: S.optional(S.String),
           translation: S.optional(__S(65, __c2, 1)),
+          collectionTime: S.optional(S.String),
+          sourceUpdateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          author: S.optional(S.String),
+          source: S.optional(S.String),
+          languageCode: S.optional(S.String),
           content: S.optional(S.String),
+          communicationContext: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "AlertDocument" });
   }
@@ -1943,57 +1943,78 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(706, __c22, 2));
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(S.String),
+          queryType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DocumentQuery" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(128, __c4, 0)),
+          tenantId: S.optional(S.String),
+          templateId: S.optional(S.String),
+          creatorUserId: S.optional(S.String),
+          version: S.optional(S.Number),
+          emailNotificationEnabled: S.optional(S.Boolean),
+          emailNotificationImmediate: S.optional(S.Boolean),
+          disabledReason: S.optional(S.String),
+          conditionVersion: S.optional(S.Number),
+          updaterUserId: S.optional(S.String),
+          aggregationEnabled: S.optional(S.Boolean),
+          aggregationSimilarity: S.optional(S.Number),
+          description: S.optional(S.String),
+          staleTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          legacyMonitorId: S.optional(S.String),
+          disabledCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DomainMonitoringConfig" });
+      ).annotate({ identifier: "LegacyMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          facilityType: S.optional(S.String),
-          citationIds: S.optional(__S(704, __c22, 0)),
-          address: S.optional(S.String),
-          brand: S.optional(S.String),
+          compiledLuceneQuery: S.optional(S.String),
+          documentCondition: S.optional(S.String),
+          documentQuery: S.optional(__S(128, __c4, 0)),
+          scenarioType: S.optional(S.String),
+          legacyMonitorMetadata: S.optional(__S(129, __c4, 1)),
         }),
-      ).annotate({ identifier: "CustomerProfileLocation" });
+      ).annotate({ identifier: "CustomThreatScenarioConfig" });
     case 3:
-      return S.Array(__S(130, __c4, 2));
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DomainMonitoringFeatureConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          considerations: S.optional(__S(704, __c22, 0)),
-          note: S.optional(S.String),
+          domain: S.optional(S.String),
+          state: S.optional(S.String),
+          domainMonitoringConfig: S.optional(__S(131, __c4, 3)),
         }),
-      ).annotate({ identifier: "CustomerProfileSecurityConsiderations" });
+      ).annotate({ identifier: "DomainSetting" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          company: S.optional(S.String),
-          citationIds: S.optional(__S(704, __c22, 0)),
-        }),
-      ).annotate({ identifier: "CustomerProfileCompany" });
+      return S.Array(__S(132, __c4, 4));
     case 6:
-      return S.Array(__S(133, __c4, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          retrievalTime: S.optional(S.String),
-          uri: S.optional(S.String),
-          document: S.optional(S.String),
-          source: S.optional(S.String),
-          citationId: S.optional(S.String),
+          domainSettings: S.optional(__S(133, __c4, 5)),
         }),
-      ).annotate({ identifier: "CustomerProfileCitation" });
+      ).annotate({ identifier: "DomainConfiguration" });
+    case 7:
+      return S.Array(__S(707, __c22, 3));
     case 8:
-      return S.Array(__S(135, __c4, 7));
+      return S.suspend(() =>
+        S.Struct({
+          domains: S.optional(__S(135, __c4, 7)),
+        }),
+      ).annotate({ identifier: "DomainMonitoringConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          citationIds: S.optional(__S(704, __c22, 0)),
           product: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
           brand: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerProfileProduct" });
@@ -2002,9 +2023,9 @@ function __c4(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           brand: S.optional(S.String),
-          citationIds: S.optional(__S(704, __c22, 0)),
+          id: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
         }),
       ).annotate({ identifier: "CustomerProfileBrand" });
     case 12:
@@ -2012,158 +2033,116 @@ function __c4(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          citationIds: S.optional(__S(704, __c22, 0)),
-          industry: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CustomerProfileIndustry" });
+      ).annotate({ identifier: "CustomerProfileCitedString" });
     case 14:
-      return S.Array(__S(141, __c4, 13));
+      return S.suspend(() =>
+        S.Struct({
+          primaryWebsite: S.optional(__S(141, __c4, 13)),
+          industry: S.optional(__S(141, __c4, 13)),
+          keyPeopleSummary: S.optional(__S(141, __c4, 13)),
+          servicesSummary: S.optional(__S(141, __c4, 13)),
+          areaServed: S.optional(__S(141, __c4, 13)),
+          brands: S.optional(__S(141, __c4, 13)),
+          entityType: S.optional(__S(141, __c4, 13)),
+          title: S.optional(__S(141, __c4, 13)),
+          founded: S.optional(__S(141, __c4, 13)),
+          headquarters: S.optional(__S(141, __c4, 13)),
+          parentCompany: S.optional(__S(141, __c4, 13)),
+          productsSummary: S.optional(__S(141, __c4, 13)),
+        }),
+      ).annotate({ identifier: "CustomerProfileSummary" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          title: S.optional(S.String),
-          citationIds: S.optional(__S(704, __c22, 0)),
+          citationIds: S.optional(__S(706, __c22, 2)),
+          address: S.optional(S.String),
+          brand: S.optional(S.String),
+          facilityType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CustomerProfilePerson" });
+      ).annotate({ identifier: "CustomerProfileLocation" });
     case 16:
       return S.Array(__S(143, __c4, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          citationIds: S.optional(__S(704, __c22, 0)),
-          technology: S.optional(S.String),
+          name: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
+          title: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CustomerProfileTechnology" });
+      ).annotate({ identifier: "CustomerProfilePerson" });
     case 18:
       return S.Array(__S(145, __c4, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-          other: S.optional(S.String),
-          citationIds: S.optional(__S(704, __c22, 0)),
-          address: S.optional(S.String),
-          phone: S.optional(S.String),
-          label: S.optional(S.String),
+          technology: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "CustomerProfileContactInfo" });
+      ).annotate({ identifier: "CustomerProfileTechnology" });
     case 20:
       return S.Array(__S(147, __c4, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          citationIds: S.optional(__S(704, __c22, 0)),
-          domain: S.optional(S.String),
+          document: S.optional(S.String),
+          citationId: S.optional(S.String),
+          retrievalTime: S.optional(S.String),
+          source: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CustomerProfileWebPresence" });
+      ).annotate({ identifier: "CustomerProfileCitation" });
     case 22:
       return S.Array(__S(149, __c4, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          citationIds: S.optional(__S(704, __c22, 0)),
+          domain: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "CustomerProfileCitedString" });
+      ).annotate({ identifier: "CustomerProfileWebPresence" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          entityType: S.optional(__S(151, __c4, 23)),
-          servicesSummary: S.optional(__S(151, __c4, 23)),
-          headquarters: S.optional(__S(151, __c4, 23)),
-          industry: S.optional(__S(151, __c4, 23)),
-          primaryWebsite: S.optional(__S(151, __c4, 23)),
-          founded: S.optional(__S(151, __c4, 23)),
-          parentCompany: S.optional(__S(151, __c4, 23)),
-          keyPeopleSummary: S.optional(__S(151, __c4, 23)),
-          brands: S.optional(__S(151, __c4, 23)),
-          title: S.optional(__S(151, __c4, 23)),
-          productsSummary: S.optional(__S(151, __c4, 23)),
-          areaServed: S.optional(__S(151, __c4, 23)),
-        }),
-      ).annotate({ identifier: "CustomerProfileSummary" });
+      return S.Array(__S(151, __c4, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(131, __c4, 3)),
-          securityConsiderations: S.optional(__S(132, __c4, 4)),
-          parentCompanies: S.optional(__S(134, __c4, 6)),
-          citations: S.optional(__S(136, __c4, 8)),
-          orgSummary: S.optional(S.String),
-          org: S.optional(S.String),
-          products: S.optional(__S(138, __c4, 10)),
-          brands: S.optional(__S(140, __c4, 12)),
-          industries: S.optional(__S(142, __c4, 14)),
-          executives: S.optional(__S(144, __c4, 16)),
-          technologies: S.optional(__S(146, __c4, 18)),
-          contactInfo: S.optional(__S(148, __c4, 20)),
-          technologyPresence: S.optional(S.String),
-          webPresences: S.optional(__S(150, __c4, 22)),
-          summary: S.optional(__S(152, __c4, 24)),
+          company: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "CustomerProfileConfig" });
+      ).annotate({ identifier: "CustomerProfileCompany" });
     case 26:
-      return S.suspend(() =>
-        S.Struct({
-          aggregationEnabled: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          tenantId: S.optional(S.String),
-          creatorUserId: S.optional(S.String),
-          version: S.optional(S.Number),
-          disabledReason: S.optional(S.String),
-          emailNotificationImmediate: S.optional(S.Boolean),
-          disabledCode: S.optional(S.String),
-          staleTime: S.optional(S.String),
-          updaterUserId: S.optional(S.String),
-          legacyMonitorId: S.optional(S.String),
-          templateId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          conditionVersion: S.optional(S.Number),
-          emailNotificationEnabled: S.optional(S.Boolean),
-          aggregationSimilarity: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "LegacyMetadata" });
+      return S.Array(__S(153, __c4, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          queryType: S.optional(S.String),
-          query: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
+          industry: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DocumentQuery" });
+      ).annotate({ identifier: "CustomerProfileIndustry" });
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          compiledLuceneQuery: S.optional(S.String),
-          scenarioType: S.optional(S.String),
-          documentCondition: S.optional(S.String),
-          legacyMonitorMetadata: S.optional(__S(154, __c4, 26)),
-          documentQuery: S.optional(__S(155, __c4, 27)),
-        }),
-      ).annotate({ identifier: "CustomThreatScenarioConfig" });
+      return S.Array(__S(155, __c4, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          cvssScoreMinimum: S.optional(S.Number),
-          priorityMinimum: S.optional(S.String),
-          riskRatingMinimum: S.optional(S.String),
-          epssScoreMinimum: S.optional(S.Number),
-          exploitationStates: S.optional(__S(705, __c22, 1)),
+          other: S.optional(S.String),
+          citationIds: S.optional(__S(706, __c22, 2)),
+          label: S.optional(S.String),
+          address: S.optional(S.String),
+          phone: S.optional(S.String),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TechnologyWatchListAlertThreshold" });
+      ).annotate({ identifier: "CustomerProfileContactInfo" });
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          technologies: S.optional(__S(704, __c22, 0)),
-          alertThreshold: S.optional(__S(157, __c4, 29)),
-        }),
-      ).annotate({ identifier: "TechnologyWatchListConfig" });
+      return S.Array(__S(157, __c4, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
+          considerations: S.optional(__S(706, __c22, 2)),
+          note: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DomainMonitoringFeatureConfig" });
+      ).annotate({ identifier: "CustomerProfileSecurityConsiderations" });
   }
 }
 function __c5(j: number): any {
@@ -2171,42 +2150,63 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          domain: S.optional(S.String),
-          domainMonitoringConfig: S.optional(__S(159, __c4, 31)),
+          products: S.optional(__S(138, __c4, 10)),
+          brands: S.optional(__S(140, __c4, 12)),
+          summary: S.optional(__S(142, __c4, 14)),
+          locations: S.optional(__S(144, __c4, 16)),
+          executives: S.optional(__S(146, __c4, 18)),
+          technologies: S.optional(__S(148, __c4, 20)),
+          citations: S.optional(__S(150, __c4, 22)),
+          org: S.optional(S.String),
+          webPresences: S.optional(__S(152, __c4, 24)),
+          orgSummary: S.optional(S.String),
+          technologyPresence: S.optional(S.String),
+          parentCompanies: S.optional(__S(154, __c4, 26)),
+          industries: S.optional(__S(156, __c4, 28)),
+          contactInfo: S.optional(__S(158, __c4, 30)),
+          securityConsiderations: S.optional(__S(159, __c4, 31)),
         }),
-      ).annotate({ identifier: "DomainSetting" });
+      ).annotate({ identifier: "CustomerProfileConfig" });
     case 1:
-      return S.Array(__S(160, __c5, 0));
+      return S.suspend(() =>
+        S.Struct({
+          riskRatingMinimum: S.optional(S.String),
+          exploitationStates: S.optional(__S(705, __c22, 1)),
+          epssScoreMinimum: S.optional(S.Number),
+          priorityMinimum: S.optional(S.String),
+          cvssScoreMinimum: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TechnologyWatchListAlertThreshold" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domainSettings: S.optional(__S(161, __c5, 1)),
+          alertThreshold: S.optional(__S(161, __c5, 1)),
+          technologies: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "DomainConfiguration" });
+      ).annotate({ identifier: "TechnologyWatchListConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domainMonitoring: S.optional(__S(129, __c4, 1)),
-          customerProfile: S.optional(__S(153, __c4, 25)),
-          customThreatScenario: S.optional(__S(156, __c4, 28)),
-          technologyWatchlist: S.optional(__S(158, __c4, 30)),
-          domainConfiguration: S.optional(__S(162, __c5, 2)),
+          customThreatScenario: S.optional(__S(130, __c4, 2)),
+          domainConfiguration: S.optional(__S(134, __c4, 6)),
           detailType: S.optional(S.String),
+          domainMonitoring: S.optional(__S(136, __c4, 8)),
+          customerProfile: S.optional(__S(160, __c5, 0)),
+          technologyWatchlist: S.optional(__S(162, __c5, 2)),
         }),
       ).annotate({ identifier: "ConfigurationDetail" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          version: S.optional(S.String),
-          audit: S.optional(__S(707, __c22, 3)),
           etag: S.optional(S.String),
-          state: S.optional(S.String),
-          provider: S.optional(S.String),
           detail: S.optional(__S(163, __c5, 3)),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+          provider: S.optional(S.String),
+          audit: S.optional(__S(704, __c22, 0)),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Configuration" });
   }
@@ -2233,63 +2233,72 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           severity: S.optional(S.String),
-          matchScore: S.optional(S.Number),
+          discoveryDocument: S.optional(__S(737, __c23, 1)),
           documentId: S.optional(S.String),
-          discoveryDocument: S.optional(__S(744, __c23, 8)),
+          matchScore: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DataLeakFindingDetail" });
+      ).annotate({ identifier: "InsiderThreatFindingDetail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
-          discoveryDocument: S.optional(__S(744, __c23, 8)),
-          matchScore: S.optional(S.Number),
-          documentId: S.optional(S.String),
+          matchedDomain: S.optional(S.String),
+          gtiDetails: S.optional(__S(748, __c23, 12)),
+          urlDetails: S.optional(__S(745, __c23, 9)),
+          whoisDetails: S.optional(__S(746, __c23, 10)),
+          dnsDetails: S.optional(__S(743, __c23, 7)),
+          protectedBrand: S.optional(S.String),
+          infrastructure: S.optional(__S(739, __c23, 3)),
+          threatAttributionDetails: S.optional(__S(744, __c23, 8)),
+          domainDetails: S.optional(__S(707, __c22, 3)),
+          protectedDomain: S.optional(__S(707, __c22, 3)),
+          relationships: S.optional(__S(740, __c23, 4)),
+          registrationDetails: S.optional(__S(749, __c23, 13)),
         }),
-      ).annotate({ identifier: "InitialAccessBrokerFindingDetail" });
+      ).annotate({ identifier: "DomainMonitoringFindingDetail" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          protectedDomain: S.optional(__S(706, __c22, 2)),
-          threatAttributionDetails: S.optional(__S(747, __c23, 11)),
-          domainDetails: S.optional(__S(706, __c22, 2)),
-          whoisDetails: S.optional(__S(748, __c23, 12)),
-          protectedBrand: S.optional(S.String),
-          infrastructure: S.optional(__S(751, __c23, 15)),
-          gtiDetails: S.optional(__S(746, __c23, 10)),
-          registrationDetails: S.optional(__S(753, __c23, 17)),
-          relationships: S.optional(__S(749, __c23, 13)),
-          dnsDetails: S.optional(__S(756, __c23, 20)),
-          matchedDomain: S.optional(S.String),
-          urlDetails: S.optional(__S(752, __c23, 16)),
+          documentId: S.optional(S.String),
+          severity: S.optional(S.String),
+          discoveryDocument: S.optional(__S(737, __c23, 1)),
+          matchScore: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DomainMonitoringFindingDetail" });
+      ).annotate({ identifier: "DataLeakFindingDetail" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataLeak: S.optional(__S(224, __c7, 0)),
-          targetTechnology: S.optional(__S(743, __c23, 7)),
-          initialAccessBroker: S.optional(__S(225, __c7, 1)),
-          detailType: S.optional(S.String),
-          insiderThreat: S.optional(__S(224, __c7, 0)),
-          domainMonitoring: S.optional(__S(226, __c7, 2)),
+          discoveryDocument: S.optional(__S(737, __c23, 1)),
+          matchScore: S.optional(S.Number),
+          severity: S.optional(S.String),
+          documentId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FindingDetail" });
+      ).annotate({ identifier: "InitialAccessBrokerFindingDetail" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          provider: S.optional(S.String),
+          insiderThreat: S.optional(__S(224, __c7, 0)),
+          domainMonitoring: S.optional(__S(225, __c7, 1)),
+          detailType: S.optional(S.String),
+          dataLeak: S.optional(__S(226, __c7, 2)),
+          initialAccessBroker: S.optional(__S(227, __c7, 3)),
+          targetTechnology: S.optional(__S(757, __c23, 21)),
+        }),
+      ).annotate({ identifier: "FindingDetail" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          reoccurrenceTimes: S.optional(__S(706, __c22, 2)),
+          relevanceAnalysis: S.optional(__S(759, __c23, 23)),
           severity: S.optional(S.Number),
-          aiSummary: S.optional(S.String),
-          audit: S.optional(__S(707, __c22, 3)),
-          configurations: S.optional(__S(704, __c22, 0)),
+          provider: S.optional(S.String),
+          configurations: S.optional(__S(706, __c22, 2)),
           name: S.optional(S.String),
-          reoccurrenceTimes: S.optional(__S(704, __c22, 0)),
+          severityAnalysis: S.optional(__S(736, __c23, 0)),
+          aiSummary: S.optional(S.String),
           alert: S.optional(S.String),
-          severityAnalysis: S.optional(__S(759, __c23, 23)),
+          detail: S.optional(__S(228, __c7, 4)),
           displayName: S.optional(S.String),
-          relevanceAnalysis: S.optional(__S(758, __c23, 22)),
-          detail: S.optional(__S(227, __c7, 3)),
+          audit: S.optional(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "Finding" });
   }
@@ -2299,10 +2308,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2317,8 +2326,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           alerts: S.optional(__S(257, __c8, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAlertsResponse" });
   }
@@ -2329,10 +2338,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2357,11 +2366,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2373,9 +2382,9 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
           snapshot: S.optional(__S(164, __c5, 4)),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigurationRevision" });
     case 2:
@@ -2394,11 +2403,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2407,19 +2416,19 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsFindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          findings: S.optional(__S(384, __c12, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFindingsResponse" });
   }
 }
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(228, __c7, 4));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          findings: S.optional(__S(384, __c12, 0)),
-        }),
-      ).annotate({ identifier: "ListFindingsResponse" });
+      return S.Array(__S(229, __c7, 5));
   }
 }
 function __c13(j: number): any {
@@ -2478,11 +2487,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2491,6 +2500,13 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SearchProjectsFindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          findings: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "SearchFindingsResponse" });
   }
 }
 function __c17(j: number): any {
@@ -2575,12 +2591,12 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          channelUrl: S.optional(S.String),
-          channelPath: S.optional(S.String),
-          messageId: S.optional(S.String),
           threadId: S.optional(S.String),
-          serviceName: S.optional(S.String),
+          messageId: S.optional(S.String),
+          channelPath: S.optional(S.String),
           channelName: S.optional(S.String),
+          channelUrl: S.optional(S.String),
+          serviceName: S.optional(S.String),
           channelDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommunicationContext" });
@@ -2589,24 +2605,24 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          updateTime: S.optional(S.String),
+          creator: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updater: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Audit" });
     case 1:
       return S.Array(S.String);
     case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainMonitoringDomainDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          creator: S.optional(S.String),
-          updater: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Audit" });
   }
 }
 function __c23(j: number): any {
@@ -2614,65 +2630,12 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          severityLevel: S.optional(S.String),
+          confidence: S.optional(S.String),
+          reasoning: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Association" });
+      ).annotate({ identifier: "SeverityAnalysis" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sizeBytes: S.optional(S.String),
-          exploitName: S.optional(S.String),
-          uri: S.optional(S.String),
-          exploitGrade: S.optional(S.String),
-          exploitReliability: S.optional(S.String),
-          releaseTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PublicExploit" });
-    case 3:
-      return S.Array(__S(738, __c23, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          sourceId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          uri: S.optional(S.String),
-          publishTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProductFix" });
-    case 5:
-      return S.Array(__S(740, __c23, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          epssScore: S.optional(S.Number),
-          associations: S.optional(__S(737, __c23, 1)),
-          riskRating: S.optional(S.String),
-          publicExploits: S.optional(__S(739, __c23, 3)),
-          exploitationState: S.optional(S.String),
-          collectionId: S.optional(S.String),
-          productFixes: S.optional(__S(741, __c23, 5)),
-          publiclyAvailableExploit: S.optional(S.Boolean),
-          cvss3Score: S.optional(S.Number),
-          disclosureTime: S.optional(S.String),
-          priority: S.optional(S.String),
-          exploitationVectors: S.optional(__S(705, __c22, 1)),
-          technologies: S.optional(__S(704, __c22, 0)),
-          matchedTechnologies: S.optional(__S(704, __c22, 0)),
-          cveId: S.optional(S.String),
-          exploitationConsequences: S.optional(__S(705, __c22, 1)),
-        }),
-      ).annotate({ identifier: "VulnerabilityMatch" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          vulnerabilityMatch: S.optional(__S(742, __c23, 6)),
-        }),
-      ).annotate({ identifier: "TargetTechnologyAlertDetail" });
-    case 8:
       return S.suspend(() =>
         S.Struct({
           communicationContext: S.optional(__S(672, __c21, 0)),
@@ -2680,209 +2643,262 @@ function __c23(j: number): any {
           documentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiscoveryDocument" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          issuer: S.optional(S.String),
+          subjectAlternativeNames: S.optional(__S(706, __c22, 2)),
+        }),
+      ).annotate({ identifier: "CertificateDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          certificateDetails: S.optional(__S(738, __c23, 2)),
+          urlResponse: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Infrastructure" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          relatedUrls: S.optional(__S(706, __c22, 2)),
+          siblingDomains: S.optional(__S(706, __c22, 2)),
+          subdomains: S.optional(__S(706, __c22, 2)),
+        }),
+      ).annotate({ identifier: "Relationships" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ipRegionCode: S.optional(S.String),
+          asnRegionCode: S.optional(S.String),
+          asnHosting: S.optional(S.String),
+          recordData: S.optional(S.String),
+          type: S.optional(S.String),
+          ttl: S.optional(S.Number),
+          resolvedIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DomainMonitoringDnsRecord" });
+    case 6:
+      return S.Array(__S(741, __c23, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          dnsRecords: S.optional(__S(742, __c23, 6)),
+          retrievalTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DomainMonitoringDnsDetails" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          collections: S.optional(__S(706, __c22, 2)),
+          actors: S.optional(__S(706, __c22, 2)),
+          malware: S.optional(__S(706, __c22, 2)),
+        }),
+      ).annotate({ identifier: "ThreatAttributionDetails" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          detectedVendorCount: S.optional(S.Number),
-          totalVendorCount: S.optional(S.Number),
+          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AVDetections" });
+      ).annotate({ identifier: "DomainMonitoringUrlDetails" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          threatClassification: S.optional(S.String),
-          avDetections: S.optional(__S(745, __c23, 9)),
-          gtiDomainUri: S.optional(S.String),
-          domainPermutation: S.optional(S.String),
-          verdict: S.optional(S.String),
-          gtiScore: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DomainMonitoringGtiDetails" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          malware: S.optional(__S(704, __c22, 0)),
-          actors: S.optional(__S(704, __c22, 0)),
-          collections: S.optional(__S(704, __c22, 0)),
-        }),
-      ).annotate({ identifier: "ThreatAttributionDetails" });
-    case 12:
       return S.suspend(() =>
         S.Struct({
           whois: S.optional(S.String),
           retrievalTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainMonitoringWhoIsDetails" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          detectedVendorCount: S.optional(S.Number),
+          totalVendorCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AVDetections" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          gtiDomainUri: S.optional(S.String),
+          gtiScore: S.optional(S.Number),
+          verdict: S.optional(S.String),
+          domainPermutation: S.optional(S.String),
+          avDetections: S.optional(__S(747, __c23, 11)),
+          threatClassification: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DomainMonitoringGtiDetails" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          relatedUrls: S.optional(__S(704, __c22, 0)),
-          subdomains: S.optional(__S(704, __c22, 0)),
-          siblingDomains: S.optional(__S(704, __c22, 0)),
-        }),
-      ).annotate({ identifier: "Relationships" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          issuer: S.optional(S.String),
-          subjectAlternativeNames: S.optional(__S(704, __c22, 0)),
-        }),
-      ).annotate({ identifier: "CertificateDetails" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          certificateDetails: S.optional(__S(750, __c23, 14)),
-          urlResponse: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Infrastructure" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DomainMonitoringUrlDetails" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          expireTime: S.optional(S.String),
-          registrationTime: S.optional(S.String),
-          privateRegistration: S.optional(S.Boolean),
           registrar: S.optional(S.String),
+          privateRegistration: S.optional(S.Boolean),
+          registrationTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
           registrantCountry: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsRegistrationDetails" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Association" });
+    case 15:
+      return S.Array(__S(750, __c23, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          releaseTime: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
+          exploitGrade: S.optional(S.String),
+          exploitReliability: S.optional(S.String),
+          uri: S.optional(S.String),
+          exploitName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PublicExploit" });
+    case 17:
+      return S.Array(__S(752, __c23, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          resolvedIp: S.optional(S.String),
-          ipRegionCode: S.optional(S.String),
-          type: S.optional(S.String),
-          asnHosting: S.optional(S.String),
-          asnRegionCode: S.optional(S.String),
-          ttl: S.optional(S.Number),
-          recordData: S.optional(S.String),
+          uri: S.optional(S.String),
+          publishTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          sourceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DomainMonitoringDnsRecord" });
+      ).annotate({ identifier: "ProductFix" });
     case 19:
       return S.Array(__S(754, __c23, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          dnsRecords: S.optional(__S(755, __c23, 19)),
-          retrievalTime: S.optional(S.String),
+          exploitationVectors: S.optional(__S(705, __c22, 1)),
+          publiclyAvailableExploit: S.optional(S.Boolean),
+          exploitationState: S.optional(S.String),
+          exploitationConsequences: S.optional(__S(705, __c22, 1)),
+          technologies: S.optional(__S(706, __c22, 2)),
+          epssScore: S.optional(S.Number),
+          riskRating: S.optional(S.String),
+          description: S.optional(S.String),
+          disclosureTime: S.optional(S.String),
+          associations: S.optional(__S(751, __c23, 15)),
+          cvss3Score: S.optional(S.Number),
+          publicExploits: S.optional(__S(753, __c23, 17)),
+          productFixes: S.optional(__S(755, __c23, 19)),
+          priority: S.optional(S.String),
+          matchedTechnologies: S.optional(__S(706, __c22, 2)),
+          collectionId: S.optional(S.String),
+          cveId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DomainMonitoringDnsDetails" });
+      ).annotate({ identifier: "VulnerabilityMatch" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          commonThemes: S.optional(__S(704, __c22, 0)),
-          distinctThemes: S.optional(__S(704, __c22, 0)),
+          vulnerabilityMatch: S.optional(__S(756, __c23, 20)),
         }),
-      ).annotate({ identifier: "Evidence" });
+      ).annotate({ identifier: "TargetTechnologyAlertDetail" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          relevant: S.optional(S.Boolean),
-          evidence: S.optional(__S(757, __c23, 21)),
-          confidence: S.optional(S.String),
-          relevanceLevel: S.optional(S.String),
-          reasoning: S.optional(S.String),
+          commonThemes: S.optional(__S(706, __c22, 2)),
+          distinctThemes: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "RelevanceAnalysis" });
+      ).annotate({ identifier: "Evidence" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          confidence: S.optional(S.String),
+          relevant: S.optional(S.Boolean),
+          relevanceLevel: S.optional(S.String),
           reasoning: S.optional(S.String),
-          severityLevel: S.optional(S.String),
+          confidence: S.optional(S.String),
+          evidence: S.optional(__S(758, __c23, 22)),
         }),
-      ).annotate({ identifier: "SeverityAnalysis" });
+      ).annotate({ identifier: "RelevanceAnalysis" });
   }
 }
 function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(744, __c23, 8));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
-          discoveryDocuments: S.optional(__S(768, __c24, 0)),
-          discoveryDocumentIds: S.optional(__S(704, __c22, 0)),
+          priorityLevel: S.optional(S.String),
+          reasoning: S.optional(S.String),
+          confidence: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InsiderThreatAlertDetail" });
+      ).annotate({ identifier: "PriorityAnalysis" });
+    case 1:
+      return S.Array(__S(737, __c23, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          discoveryDocumentIds: S.optional(__S(704, __c22, 0)),
           severity: S.optional(S.String),
-          discoveryDocuments: S.optional(__S(768, __c24, 0)),
+          discoveryDocumentIds: S.optional(__S(706, __c22, 2)),
+          discoveryDocuments: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "InitialAccessBrokerAlertDetail" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          protectedDomain: S.optional(__S(706, __c22, 2)),
-          gtiDetails: S.optional(__S(746, __c23, 10)),
-          threatAttributionDetails: S.optional(__S(747, __c23, 11)),
-          domainDetails: S.optional(__S(706, __c22, 2)),
-          whoisDetails: S.optional(__S(748, __c23, 12)),
-          relationships: S.optional(__S(749, __c23, 13)),
           protectedBrand: S.optional(S.String),
-          infrastructure: S.optional(__S(751, __c23, 15)),
+          infrastructure: S.optional(__S(739, __c23, 3)),
+          relationships: S.optional(__S(740, __c23, 4)),
+          domainDetails: S.optional(__S(707, __c22, 3)),
+          dnsDetails: S.optional(__S(743, __c23, 7)),
+          threatAttributionDetails: S.optional(__S(744, __c23, 8)),
+          urlDetails: S.optional(__S(745, __c23, 9)),
           matchedDomain: S.optional(S.String),
-          urlDetails: S.optional(__S(752, __c23, 16)),
-          registrationDetails: S.optional(__S(753, __c23, 17)),
-          dnsDetails: S.optional(__S(756, __c23, 20)),
+          whoisDetails: S.optional(__S(746, __c23, 10)),
+          gtiDetails: S.optional(__S(748, __c23, 12)),
+          registrationDetails: S.optional(__S(749, __c23, 13)),
+          protectedDomain: S.optional(__S(707, __c22, 3)),
         }),
       ).annotate({ identifier: "DomainMonitoringAlertDetail" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          discoveryDocuments: S.optional(__S(768, __c24, 0)),
-          discoveryDocumentIds: S.optional(__S(704, __c22, 0)),
+          discoveryDocuments: S.optional(__S(769, __c24, 1)),
           severity: S.optional(S.String),
+          discoveryDocumentIds: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "DataLeakAlertDetail" });
+      ).annotate({ identifier: "InsiderThreatAlertDetail" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          detailType: S.optional(S.String),
-          targetTechnology: S.optional(__S(743, __c23, 7)),
-          insiderThreat: S.optional(__S(769, __c24, 1)),
-          initialAccessBroker: S.optional(__S(770, __c24, 2)),
-          domainMonitoring: S.optional(__S(771, __c24, 3)),
-          dataLeak: S.optional(__S(772, __c24, 4)),
+          discoveryDocumentIds: S.optional(__S(706, __c22, 2)),
+          severity: S.optional(S.String),
+          discoveryDocuments: S.optional(__S(769, __c24, 1)),
         }),
-      ).annotate({ identifier: "AlertDetail" });
+      ).annotate({ identifier: "DataLeakAlertDetail" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          confidence: S.optional(S.String),
-          reasoning: S.optional(S.String),
-          priorityLevel: S.optional(S.String),
+          initialAccessBroker: S.optional(__S(770, __c24, 2)),
+          detailType: S.optional(S.String),
+          domainMonitoring: S.optional(__S(771, __c24, 3)),
+          insiderThreat: S.optional(__S(772, __c24, 4)),
+          targetTechnology: S.optional(__S(757, __c23, 21)),
+          dataLeak: S.optional(__S(773, __c24, 5)),
         }),
-      ).annotate({ identifier: "PriorityAnalysis" });
+      ).annotate({ identifier: "AlertDetail" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          findingCount: S.optional(S.String),
-          duplicateOf: S.optional(S.String),
-          etag: S.optional(S.String),
-          findings: S.optional(__S(704, __c22, 0)),
-          configurations: S.optional(__S(704, __c22, 0)),
-          duplicatedBy: S.optional(__S(704, __c22, 0)),
-          detail: S.optional(__S(773, __c24, 5)),
-          relevanceAnalysis: S.optional(__S(758, __c23, 22)),
-          externalId: S.optional(S.String),
-          audit: S.optional(__S(707, __c22, 3)),
-          severityAnalysis: S.optional(__S(759, __c23, 23)),
-          aiSummary: S.optional(S.String),
-          name: S.optional(S.String),
-          priorityAnalysis: S.optional(__S(774, __c24, 6)),
+          audit: S.optional(__S(704, __c22, 0)),
           tags: S.optional(__S(705, __c22, 1)),
-          displayName: S.optional(S.String),
+          severityAnalysis: S.optional(__S(736, __c23, 0)),
+          aiSummary: S.optional(S.String),
+          etag: S.optional(S.String),
+          duplicateOf: S.optional(S.String),
+          findingCount: S.optional(S.String),
           state: S.optional(S.String),
+          findings: S.optional(__S(706, __c22, 2)),
+          priorityAnalysis: S.optional(__S(768, __c24, 0)),
+          configurations: S.optional(__S(706, __c22, 2)),
+          detail: S.optional(__S(774, __c24, 6)),
+          name: S.optional(S.String),
+          externalId: S.optional(S.String),
+          relevanceAnalysis: S.optional(__S(759, __c23, 23)),
+          duplicatedBy: S.optional(__S(706, __c22, 2)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Alert" });
   }
@@ -2945,11 +2961,11 @@ function __c27(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          facet: S.optional(S.String),
           maxValue: S.optional(S.String),
           minValue: S.optional(S.String),
-          totalCount: S.optional(S.String),
+          facet: S.optional(S.String),
           facetType: S.optional(S.String),
+          totalCount: S.optional(S.String),
           facetCounts: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "Facet" });
@@ -3002,8 +3018,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(S.String),
           displayName: S.optional(S.String),
+          domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateOrgProfileConfigurationRequest" });
     case 1:
@@ -3036,11 +3052,11 @@ function __c30(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
           error: S.optional(__S(964, __c30, 4)),
-          metadata: S.optional(__S(962, __c30, 2)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(962, __c30, 2)),
           response: S.optional(__S(962, __c30, 2)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
