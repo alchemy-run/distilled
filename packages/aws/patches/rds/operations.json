@@ -77,6 +77,13 @@
       "value": {
         "target": "com.amazonaws.rds#DBClusterDeletionProtected"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#CreateBranch/errors/-",
+      "value": {
+        "target": "com.amazonaws.rds#BranchSourceHasNoWriter"
+      }
     }
   ]
 }

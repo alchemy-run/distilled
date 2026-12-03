@@ -180,6 +180,15 @@ export class BranchQuotaExceededFault
       /*@__PURE__*/ T.HttpError(400),
     ),
   ).pipe(C.withBadRequestError) {}
+export class BranchSourceHasNoWriter
+  extends /*@__PURE__*/ S.TaggedError<BranchSourceHasNoWriter>()(
+    "BranchSourceHasNoWriter",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.SyntheticError({
+      from: "InvalidBranchSource",
+      message: { includes: "has no writer DB instance" },
+    }),
+  ) {}
 export class CertificateNotFoundFault
   extends /*@__PURE__*/ S.TaggedError<CertificateNotFoundFault>()(
     "CertificateNotFoundFault",
@@ -6917,6 +6926,7 @@ export type CreateBranchError =
   | InvalidBranchStateFault
   | InvalidDBClusterStateFault
   | InvalidVPCNetworkStateFault
+  | BranchSourceHasNoWriter
   | CommonErrors;
 /**
  * Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing.
@@ -6945,6 +6955,7 @@ export const createBranch: API.OperationMethod<
     InvalidBranchStateFault,
     InvalidDBClusterStateFault,
     InvalidVPCNetworkStateFault,
+    BranchSourceHasNoWriter,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,

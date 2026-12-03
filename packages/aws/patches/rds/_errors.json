@@ -138,6 +138,26 @@
       "op": "add",
       "path": "/shapes/com.amazonaws.rds#DBSubnetGroupQuotaExceededFault/traits/distilled.errors#categories",
       "value": ["QuotaError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchSourceHasNoWriter",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "aws.codegen#synthetic": {
+            "from": "InvalidBranchSource",
+            "message": {
+              "includes": "has no writer DB instance"
+            }
+          }
+        }
+      }
     }
   ]
 }
