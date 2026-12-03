@@ -18,7 +18,9 @@
               }
             }
           ],
-          "distilled.errors#categories": ["NotFoundError"]
+          "distilled.errors#categories": [
+            "NotFoundError"
+          ]
         }
       }
     },
@@ -39,7 +41,9 @@
               }
             }
           ],
-          "distilled.errors#categories": ["NotFoundError"]
+          "distilled.errors#categories": [
+            "NotFoundError"
+          ]
         }
       }
     },
@@ -60,7 +64,9 @@
               }
             }
           ],
-          "distilled.errors#categories": ["NotFoundError"]
+          "distilled.errors#categories": [
+            "NotFoundError"
+          ]
         }
       }
     },
@@ -79,9 +85,16 @@
               "body": {
                 "/error/code": "EnvironmentDefinitionNotFound"
               }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "EnvironmentDefinitionNotFound"
+              }
             }
           ],
-          "distilled.errors#categories": ["NotFoundError"]
+          "distilled.errors#categories": [
+            "NotFoundError"
+          ]
         }
       }
     },
@@ -99,6 +112,11 @@
             {
               "body": {
                 "/error/code": "InvalidPoolName"
+              }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "InvalidPoolName"
               }
             }
           ]
