@@ -773,7 +773,9 @@ export class ApiManagementServiceNotFound
 /**
  * Returned while an API Management service is activating, updating, or
  * being deleted: "The API Service {name} is transitioning at this time.
- * Please try the request again later." Retry after a delay.
+ * Please try the request again later.", or 400 "Invalid state transition
+ * from Activating to Terminating" for a delete during activation. Retry
+ * after a delay.
  */
 export class ApiManagementServiceTransitioning
   extends /*@__PURE__*/ Schema.TaggedError<ApiManagementServiceTransitioning>()(
@@ -1853,18 +1855,6 @@ export class IotOperationInProgress
 export class WebCapacityUnavailable
   extends /*@__PURE__*/ Schema.TaggedError<WebCapacityUnavailable>()(
     "WebCapacityUnavailable",
-    AzureErrorFields,
-  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
-
-/**
- * Microsoft.ApiManagement refuses to delete a service that is still
- * activating: 400 "Invalid state transition from Activating to Terminating".
- * A Consumption service usually activates in minutes; categorized as
- * throttling so deploy retries wait for it.
- */
-export class ApiManagementServiceTransitioning
-  extends /*@__PURE__*/ Schema.TaggedError<ApiManagementServiceTransitioning>()(
-    "ApiManagementServiceTransitioning",
     AzureErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
@@ -3512,7 +3502,6 @@ export type AzureApiError =
   | DataShareAccountCreationRetired
   | WebOperationInProgress
   | WebCapacityUnavailable
-  | ApiManagementServiceTransitioning
   | ContainerAppsOperationInProgress
   | CosmosDBOperationInProgress
   | IotOperationInProgress
