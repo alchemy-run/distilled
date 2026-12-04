@@ -127,6 +127,7 @@
       "types": "./lib/v2/services/*.d.ts",
       "bun": "./src/v2/services/*.ts",
       "worker": "./src/v2/services/*.ts",
+      "distilled-lazy": "./lib/v2/services.lazy/*.js",
       "default": "./lib/v2/services/*.js"
     },
     "./*": {
