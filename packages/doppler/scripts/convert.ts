@@ -3,7 +3,7 @@
  * convert — turn the Doppler OpenAPI spec into a Smithy 2.0 JSON model.
  *
  * Input:  specs/spec-mirror-doppler/specs/openapi.json  (spec submodule)
- *         patches/*.patch.json  (RFC-6902 patches to the OpenAPI document)
+ *         patches/*.patch.json  (Smithy model patches)
  * Output: .generated-specs/doppler.json
  *
  * The OpenAPI→Smithy converter lives in
@@ -21,8 +21,8 @@ await runOpenApiConvert({
       specPath: "specs/spec-mirror-doppler/specs/openapi.json",
     },
   ],
-  // OpenAPI-document patches (flat patches/*.patch.json). The smithy-model
-  // patch chain in generate.ts is disabled (`patchesDir: false`).
+  // Apply Smithy model patches before operation renaming. Generation uses
+  // this converted model without reapplying the patches.
   patchesDir: "patches",
   options: {
     namespace: "com.doppler.api",
