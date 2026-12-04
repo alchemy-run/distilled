@@ -93,120 +93,42 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringMap = { [key: string]: string | undefined };
-/** When set in a ComputeResourceConfig, indicates that on-demand (i.e., using the standard provisioning model) VM instances should be created. */
-export interface NewOnDemandInstancesConfig {
-  /** Required. Immutable. Name of the zone in which VM instances should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
-  zone?: string | undefined;
-  /** Required. Immutable. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g. `n2-standard-2`. */
-  machineType?: string | undefined;
-}
-export type NewSpotInstancesConfigTerminationActionEnum =
-  | "TERMINATION_ACTION_UNSPECIFIED"
-  | "STOP"
-  | "DELETE";
-/** When set in a ComputeResourceConfig, indicates that [spot VM](https://cloud.google.com/compute/docs/instances/spot) instances should be created. */
-export interface NewSpotInstancesConfig {
-  /** Required. Immutable. Name of the zone in which VM instances should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
-  zone?: string | undefined;
-  /** Required. Immutable. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g. `n2-standard-2`. */
-  machineType?: string | undefined;
-  /** Optional. Termination action for the instance. If not specified, Compute Engine sets the termination action to DELETE. */
-  terminationAction?: NewSpotInstancesConfigTerminationActionEnum | (string & {}) | undefined;
-}
-/** When set in a ComputeResourceConfig, indicates that VM instances should be created using [Flex Start](https://cloud.google.com/compute/docs/instances/provisioning-models). */
-export interface NewFlexStartInstancesConfig {
-  /** Required. Immutable. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g. `n2-standard-2`. */
-  machineType?: string | undefined;
-  /** Required. Immutable. Name of the zone in which VM instances should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
-  zone?: string | undefined;
-  /** Required. Immutable. Specifies the time limit for created instances. Instances will be terminated at the end of this duration. */
-  maxDuration?: string | undefined;
-}
-/** When set in a ComputeResourceConfig, indicates that VM instances should be created from a [reservation](https://cloud.google.com/compute/docs/instances/reservations-overview). */
-export interface NewReservedInstancesConfig {
-  /** Optional. Immutable. Name of the reservation from which VM instances should be created, in the format `projects/{project}/zones/{zone}/reservations/{reservation}`. */
-  reservation?: string | undefined;
-}
-/** Describes how a compute resource should be created at runtime. */
-export interface ComputeResourceConfig {
-  /** Optional. Immutable. If set, indicates that this resource should use on-demand VMs. */
-  newOnDemandInstances?: NewOnDemandInstancesConfig | undefined;
-  /** Optional. Immutable. If set, indicates that this resource should use spot VMs. */
-  newSpotInstances?: NewSpotInstancesConfig | undefined;
-  /** Optional. Immutable. If set, indicates that this resource should use flex-start VMs. */
-  newFlexStartInstances?: NewFlexStartInstancesConfig | undefined;
-  /** Optional. Immutable. If set, indicates that this resource should use reserved VMs. */
-  newReservedInstances?: NewReservedInstancesConfig | undefined;
-}
-/** A resource defining how virtual machines and accelerators should be provisioned for the cluster. */
-export interface ComputeResource {
-  /** Required. Immutable. Configuration for this compute resource, which describes how it should be created at runtime. */
-  config?: ComputeResourceConfig | undefined;
-}
-export type ComputeResourceMap = { [key: string]: ComputeResource | undefined };
-export type NewFilestoreConfigTierEnum = "TIER_UNSPECIFIED" | "ZONAL" | "REGIONAL";
-/** Message describing filestore configuration */
-export interface FileShareConfig {
-  /** Required. Filestore share location */
-  fileShare?: string | undefined;
-  /** Required. Size of the filestore in GB. Must be between 1024 and 102400, and must meet scalability requirements described at https://cloud.google.com/filestore/docs/service-tiers. */
-  capacityGb?: string | undefined;
-}
-export type FileShareConfigList = Array<FileShareConfig>;
-export type NewFilestoreConfigProtocolEnum = "PROTOCOL_UNSPECIFIED" | "NFSV3" | "NFSV41";
-/** When set in a StorageResourceConfig, indicates that a new [Filestore](https://cloud.google.com/filestore) instance should be created. */
-export interface NewFilestoreConfig {
-  /** Required. Immutable. Service tier to use for the instance. */
-  tier?: NewFilestoreConfigTierEnum | (string & {}) | undefined;
-  /** Optional. Immutable. Description of the instance. Maximum of 2048 characters. */
+/** When set in a NetworkResourceConfig, indicates that a new network should be created. */
+export interface NewNetworkConfig {
+  /** Optional. Immutable. Description of the network. Maximum of 2048 characters. */
   description?: string | undefined;
-  /** Required. Immutable. File system shares on the instance. Exactly one file share must be specified. */
-  fileShares?: FileShareConfigList | undefined;
-  /** Optional. Immutable. Access protocol to use for all file shares in the instance. Defaults to NFS V3 if not set. */
-  protocol?: NewFilestoreConfigProtocolEnum | (string & {}) | undefined;
-  /** Required. Immutable. Name of the Filestore instance to create, in the format `projects/{project}/locations/{location}/instances/{instance}`. */
-  filestore?: string | undefined;
+  /** Required. Immutable. Name of the network to create, in the format `projects/{project}/global/networks/{network}`. */
+  network?: string | undefined;
 }
-/** When set in a StorageResourceConfig, indicates that an existing [Google Cloud Storage](https://cloud.google.com/storage) bucket should be imported. */
-export interface ExistingBucketConfig {
-  /** Required. Immutable. Name of the Cloud Storage bucket to import. */
-  bucket?: string | undefined;
+/** When set in a NetworkResourceConfig, indicates that an existing network should be imported. */
+export interface ExistingNetworkConfig {
+  /** Required. Immutable. Particular subnetwork to use, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. */
+  subnetwork?: string | undefined;
+  /** Required. Immutable. Name of the network to import, in the format `projects/{project}/global/networks/{network}`. */
+  network?: string | undefined;
 }
-export type GcsAutoclassConfigTerminalStorageClassEnum =
-  | "TERMINAL_STORAGE_CLASS_UNSPECIFIED"
-  | "NEARLINE"
-  | "ARCHIVE";
-/** Message describing Google Cloud Storage autoclass configuration */
-export interface GcsAutoclassConfig {
-  /** Optional. Terminal storage class of the autoclass bucket */
-  terminalStorageClass?: GcsAutoclassConfigTerminalStorageClassEnum | (string & {}) | undefined;
-  /** Required. Enables Auto-class feature. */
-  enabled?: boolean | undefined;
+/** Describes how a network resource should be initialized. Each network resource can either be imported from an existing Google Cloud resource or initialized when the cluster is created. */
+export interface NetworkResourceConfig {
+  /** Optional. Immutable. If set, indicates that a new network should be created. */
+  newNetwork?: NewNetworkConfig | undefined;
+  /** Optional. Immutable. If set, indicates that an existing network should be imported. */
+  existingNetwork?: ExistingNetworkConfig | undefined;
 }
-export type NewBucketConfigStorageClassEnum =
-  | "STORAGE_CLASS_UNSPECIFIED"
-  | "STANDARD"
-  | "NEARLINE"
-  | "COLDLINE"
-  | "ARCHIVE"
-  | "RAPID";
-/** Message describing Google Cloud Storage hierarchical namespace configuration */
-export interface GcsHierarchicalNamespaceConfig {
-  /** Required. Enables hierarchical namespace setup for the bucket. */
-  enabled?: boolean | undefined;
+/** A reference to a [VPC network](https://cloud.google.com/vpc/docs/vpc) in Google Compute Engine. */
+export interface NetworkReference {
+  /** Output only. Name of the network, in the format `projects/{project}/global/networks/{network}`. */
+  network?: string | undefined;
+  /** Output only. Name of the particular subnetwork being used by the cluster, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. */
+  subnetwork?: string | undefined;
 }
-/** When set in a StorageResourceConfig, indicates that a new [Google Cloud Storage](https://cloud.google.com/storage) bucket should be created. */
-export interface NewBucketConfig {
-  /** Optional. Immutable. If set, indicates that the bucket should use [Autoclass](https://cloud.google.com/storage/docs/autoclass). */
-  autoclass?: GcsAutoclassConfig | undefined;
-  /** Optional. Immutable. If set, uses the provided storage class as the bucket's default storage class. */
-  storageClass?: NewBucketConfigStorageClassEnum | (string & {}) | undefined;
-  /** Required. Immutable. Name of the Cloud Storage bucket to create. */
-  bucket?: string | undefined;
-  /** Optional. Immutable. If set, indicates that the bucket should use [hierarchical namespaces](https://cloud.google.com/storage/docs/hns-overview). */
-  hierarchicalNamespace?: GcsHierarchicalNamespaceConfig | undefined;
+/** A resource representing a network that connects the various components of a cluster together. */
+export interface NetworkResource {
+  /** Immutable. Configuration for this network resource, which describes how it should be created or imported. This field only controls how the network resource is initially created or imported. Subsequent changes to the network resource should be made via the resource's API and will not be reflected in the configuration. */
+  config?: NetworkResourceConfig | undefined;
+  /** Output only. A reference to a network in Google Compute Engine. */
+  network?: NetworkReference | undefined;
 }
+export type NetworkResourceMap = { [key: string]: NetworkResource | undefined };
 /** When set in a StorageResourceConfig, indicates that an existing [Managed Lustre](https://cloud.google.com/products/managed-lustre) instance should be imported. */
 export interface ExistingLustreConfig {
   /** Required. Immutable. Name of the Managed Lustre instance to import, in the format `projects/{project}/locations/{location}/instances/{instance}` */
@@ -219,31 +141,93 @@ export interface ExistingFilestoreConfig {
 }
 /** When set in a StorageResourceConfig, indicates that a new [Managed Lustre](https://cloud.google.com/products/managed-lustre) instance should be created. */
 export interface NewLustreConfig {
-  /** Required. Immutable. Storage capacity of the instance in gibibytes (GiB). Allowed values are between 18000 and 7632000. */
-  capacityGb?: string | undefined;
-  /** Required. Immutable. Filesystem name for this instance. This name is used by client-side tools, including when mounting the instance. Must be 8 characters or less and can only contain letters and numbers. */
-  filesystem?: string | undefined;
   /** Required. Immutable. Name of the Managed Lustre instance to create, in the format `projects/{project}/locations/{location}/instances/{instance}` */
   lustre?: string | undefined;
-  /** Optional. Immutable. Throughput of the instance in MB/s/TiB. Valid values are 125, 250, 500, 1000. See [Performance tiers and maximum storage capacities](https://cloud.google.com/managed-lustre/docs/create-instance#performance-tiers) for more information. */
-  perUnitStorageThroughput?: string | undefined;
   /** Optional. Immutable. Description of the Managed Lustre instance. Maximum of 2048 characters. */
   description?: string | undefined;
+  /** Required. Immutable. Storage capacity of the instance in gibibytes (GiB). Allowed values are between 18000 and 7632000. */
+  capacityGb?: string | undefined;
+  /** Optional. Immutable. Throughput of the instance in MB/s/TiB. Valid values are 125, 250, 500, 1000. See [Performance tiers and maximum storage capacities](https://cloud.google.com/managed-lustre/docs/create-instance#performance-tiers) for more information. */
+  perUnitStorageThroughput?: string | undefined;
+  /** Required. Immutable. Filesystem name for this instance. This name is used by client-side tools, including when mounting the instance. Must be 8 characters or less and can only contain letters and numbers. */
+  filesystem?: string | undefined;
+}
+/** When set in a StorageResourceConfig, indicates that an existing [Google Cloud Storage](https://cloud.google.com/storage) bucket should be imported. */
+export interface ExistingBucketConfig {
+  /** Required. Immutable. Name of the Cloud Storage bucket to import. */
+  bucket?: string | undefined;
+}
+export type NewBucketConfigStorageClassEnum =
+  | "STORAGE_CLASS_UNSPECIFIED"
+  | "STANDARD"
+  | "NEARLINE"
+  | "COLDLINE"
+  | "ARCHIVE"
+  | "RAPID";
+export type GcsAutoclassConfigTerminalStorageClassEnum =
+  | "TERMINAL_STORAGE_CLASS_UNSPECIFIED"
+  | "NEARLINE"
+  | "ARCHIVE";
+/** Message describing Google Cloud Storage autoclass configuration */
+export interface GcsAutoclassConfig {
+  /** Optional. Terminal storage class of the autoclass bucket */
+  terminalStorageClass?: GcsAutoclassConfigTerminalStorageClassEnum | (string & {}) | undefined;
+  /** Required. Enables Auto-class feature. */
+  enabled?: boolean | undefined;
+}
+/** Message describing Google Cloud Storage hierarchical namespace configuration */
+export interface GcsHierarchicalNamespaceConfig {
+  /** Required. Enables hierarchical namespace setup for the bucket. */
+  enabled?: boolean | undefined;
+}
+/** When set in a StorageResourceConfig, indicates that a new [Google Cloud Storage](https://cloud.google.com/storage) bucket should be created. */
+export interface NewBucketConfig {
+  /** Optional. Immutable. If set, uses the provided storage class as the bucket's default storage class. */
+  storageClass?: NewBucketConfigStorageClassEnum | (string & {}) | undefined;
+  /** Optional. Immutable. If set, indicates that the bucket should use [Autoclass](https://cloud.google.com/storage/docs/autoclass). */
+  autoclass?: GcsAutoclassConfig | undefined;
+  /** Required. Immutable. Name of the Cloud Storage bucket to create. */
+  bucket?: string | undefined;
+  /** Optional. Immutable. If set, indicates that the bucket should use [hierarchical namespaces](https://cloud.google.com/storage/docs/hns-overview). */
+  hierarchicalNamespace?: GcsHierarchicalNamespaceConfig | undefined;
+}
+/** Message describing filestore configuration */
+export interface FileShareConfig {
+  /** Required. Size of the filestore in GB. Must be between 1024 and 102400, and must meet scalability requirements described at https://cloud.google.com/filestore/docs/service-tiers. */
+  capacityGb?: string | undefined;
+  /** Required. Filestore share location */
+  fileShare?: string | undefined;
+}
+export type FileShareConfigList = Array<FileShareConfig>;
+export type NewFilestoreConfigProtocolEnum = "PROTOCOL_UNSPECIFIED" | "NFSV3" | "NFSV41";
+export type NewFilestoreConfigTierEnum = "TIER_UNSPECIFIED" | "ZONAL" | "REGIONAL";
+/** When set in a StorageResourceConfig, indicates that a new [Filestore](https://cloud.google.com/filestore) instance should be created. */
+export interface NewFilestoreConfig {
+  /** Optional. Immutable. Description of the instance. Maximum of 2048 characters. */
+  description?: string | undefined;
+  /** Required. Immutable. File system shares on the instance. Exactly one file share must be specified. */
+  fileShares?: FileShareConfigList | undefined;
+  /** Optional. Immutable. Access protocol to use for all file shares in the instance. Defaults to NFS V3 if not set. */
+  protocol?: NewFilestoreConfigProtocolEnum | (string & {}) | undefined;
+  /** Required. Immutable. Name of the Filestore instance to create, in the format `projects/{project}/locations/{location}/instances/{instance}`. */
+  filestore?: string | undefined;
+  /** Required. Immutable. Service tier to use for the instance. */
+  tier?: NewFilestoreConfigTierEnum | (string & {}) | undefined;
 }
 /** Describes how a storage resource should be initialized. Each storage resource can either be imported from an existing Google Cloud resource or initialized when the cluster is created. */
 export interface StorageResourceConfig {
-  /** Optional. Immutable. If set, indicates that a new Filestore instance should be created. */
-  newFilestore?: NewFilestoreConfig | undefined;
-  /** Optional. Immutable. If set, indicates that an existing Cloud Storage bucket should be imported. */
-  existingBucket?: ExistingBucketConfig | undefined;
-  /** Optional. Immutable. If set, indicates that a new Cloud Storage bucket should be created. */
-  newBucket?: NewBucketConfig | undefined;
   /** Optional. Immutable. If set, indicates that an existing Managed Lustre instance should be imported. */
   existingLustre?: ExistingLustreConfig | undefined;
   /** Optional. Immutable. If set, indicates that an existing Filestore instance should be imported. */
   existingFilestore?: ExistingFilestoreConfig | undefined;
   /** Optional. Immutable. If set, indicates that a new Managed Lustre instance should be created. */
   newLustre?: NewLustreConfig | undefined;
+  /** Optional. Immutable. If set, indicates that an existing Cloud Storage bucket should be imported. */
+  existingBucket?: ExistingBucketConfig | undefined;
+  /** Optional. Immutable. If set, indicates that a new Cloud Storage bucket should be created. */
+  newBucket?: NewBucketConfig | undefined;
+  /** Optional. Immutable. If set, indicates that a new Filestore instance should be created. */
+  newFilestore?: NewFilestoreConfig | undefined;
 }
 /** A reference to a [Google Cloud Storage](https://cloud.google.com/storage) bucket. */
 export interface BucketReference {
@@ -272,51 +256,58 @@ export interface StorageResource {
   filestore?: FilestoreReference | undefined;
 }
 export type StorageResourceMap = { [key: string]: StorageResource | undefined };
-/** When set in a NetworkResourceConfig, indicates that a new network should be created. */
-export interface NewNetworkConfig {
-  /** Optional. Immutable. Description of the network. Maximum of 2048 characters. */
-  description?: string | undefined;
-  /** Required. Immutable. Name of the network to create, in the format `projects/{project}/global/networks/{network}`. */
-  network?: string | undefined;
+/** When set in a ComputeResourceConfig, indicates that on-demand (i.e., using the standard provisioning model) VM instances should be created. */
+export interface NewOnDemandInstancesConfig {
+  /** Required. Immutable. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g. `n2-standard-2`. */
+  machineType?: string | undefined;
+  /** Required. Immutable. Name of the zone in which VM instances should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
+  zone?: string | undefined;
 }
-/** When set in a NetworkResourceConfig, indicates that an existing network should be imported. */
-export interface ExistingNetworkConfig {
-  /** Required. Immutable. Particular subnetwork to use, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. */
-  subnetwork?: string | undefined;
-  /** Required. Immutable. Name of the network to import, in the format `projects/{project}/global/networks/{network}`. */
-  network?: string | undefined;
+export type NewSpotInstancesConfigTerminationActionEnum =
+  | "TERMINATION_ACTION_UNSPECIFIED"
+  | "STOP"
+  | "DELETE";
+/** When set in a ComputeResourceConfig, indicates that [spot VM](https://cloud.google.com/compute/docs/instances/spot) instances should be created. */
+export interface NewSpotInstancesConfig {
+  /** Optional. Termination action for the instance. If not specified, Compute Engine sets the termination action to DELETE. */
+  terminationAction?: NewSpotInstancesConfigTerminationActionEnum | (string & {}) | undefined;
+  /** Required. Immutable. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g. `n2-standard-2`. */
+  machineType?: string | undefined;
+  /** Required. Immutable. Name of the zone in which VM instances should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
+  zone?: string | undefined;
 }
-/** Describes how a network resource should be initialized. Each network resource can either be imported from an existing Google Cloud resource or initialized when the cluster is created. */
-export interface NetworkResourceConfig {
-  /** Optional. Immutable. If set, indicates that a new network should be created. */
-  newNetwork?: NewNetworkConfig | undefined;
-  /** Optional. Immutable. If set, indicates that an existing network should be imported. */
-  existingNetwork?: ExistingNetworkConfig | undefined;
+/** When set in a ComputeResourceConfig, indicates that VM instances should be created using [Flex Start](https://cloud.google.com/compute/docs/instances/provisioning-models). */
+export interface NewFlexStartInstancesConfig {
+  /** Required. Immutable. Name of the zone in which VM instances should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
+  zone?: string | undefined;
+  /** Required. Immutable. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g. `n2-standard-2`. */
+  machineType?: string | undefined;
+  /** Required. Immutable. Specifies the time limit for created instances. Instances will be terminated at the end of this duration. */
+  maxDuration?: string | undefined;
 }
-/** A reference to a [VPC network](https://cloud.google.com/vpc/docs/vpc) in Google Compute Engine. */
-export interface NetworkReference {
-  /** Output only. Name of the particular subnetwork being used by the cluster, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. */
-  subnetwork?: string | undefined;
-  /** Output only. Name of the network, in the format `projects/{project}/global/networks/{network}`. */
-  network?: string | undefined;
+/** When set in a ComputeResourceConfig, indicates that VM instances should be created from a [reservation](https://cloud.google.com/compute/docs/instances/reservations-overview). */
+export interface NewReservedInstancesConfig {
+  /** Optional. Immutable. Name of the reservation from which VM instances should be created, in the format `projects/{project}/zones/{zone}/reservations/{reservation}`. */
+  reservation?: string | undefined;
 }
-/** A resource representing a network that connects the various components of a cluster together. */
-export interface NetworkResource {
-  /** Immutable. Configuration for this network resource, which describes how it should be created or imported. This field only controls how the network resource is initially created or imported. Subsequent changes to the network resource should be made via the resource's API and will not be reflected in the configuration. */
-  config?: NetworkResourceConfig | undefined;
-  /** Output only. A reference to a network in Google Compute Engine. */
-  network?: NetworkReference | undefined;
+/** Describes how a compute resource should be created at runtime. */
+export interface ComputeResourceConfig {
+  /** Optional. Immutable. If set, indicates that this resource should use on-demand VMs. */
+  newOnDemandInstances?: NewOnDemandInstancesConfig | undefined;
+  /** Optional. Immutable. If set, indicates that this resource should use spot VMs. */
+  newSpotInstances?: NewSpotInstancesConfig | undefined;
+  /** Optional. Immutable. If set, indicates that this resource should use flex-start VMs. */
+  newFlexStartInstances?: NewFlexStartInstancesConfig | undefined;
+  /** Optional. Immutable. If set, indicates that this resource should use reserved VMs. */
+  newReservedInstances?: NewReservedInstancesConfig | undefined;
 }
-export type NetworkResourceMap = { [key: string]: NetworkResource | undefined };
+/** A resource defining how virtual machines and accelerators should be provisioned for the cluster. */
+export interface ComputeResource {
+  /** Required. Immutable. Configuration for this compute resource, which describes how it should be created at runtime. */
+  config?: ComputeResourceConfig | undefined;
+}
+export type ComputeResourceMap = { [key: string]: ComputeResource | undefined };
 export type StringList = Array<string>;
-/** Configuration for Slurm partitions in the cluster. Partitions are groups of nodesets, and are how clients specify where their workloads should be run. */
-export interface SlurmPartition {
-  /** Required. IDs of the nodesets that make up this partition. Values must match SlurmNodeSet.id. */
-  nodeSetIds?: StringList | undefined;
-  /** Required. ID of the partition, which is how users will identify it. Must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
-  id?: string | undefined;
-}
-export type SlurmPartitionList = Array<SlurmPartition>;
 /** Service account email and scopes */
 export interface ServiceAccount {
   /** Optional. Service account email */
@@ -324,12 +315,6 @@ export interface ServiceAccount {
   /** Optional. Service account scopes */
   scopes?: StringList | undefined;
 }
-/** Details about a Compute Engine [instance](https://cloud.google.com/compute/docs/instances). */
-export interface ComputeInstance {
-  /** Output only. Name of the VM instance, in the format `projects/{project}/zones/{zone}/instances/{instance}`. */
-  instance?: string | undefined;
-}
-export type ComputeInstanceList = Array<ComputeInstance>;
 /** A [Persistent disk](https://cloud.google.com/compute/docs/disks) used as the boot disk for a Compute Engine VM instance. */
 export interface BootDisk {
   /** Optional. [Persistent disk type](https://cloud.google.com/compute/docs/disks#disk-types), in the format `projects/{project}/zones/{zone}/diskTypes/{disk_type}`. */
@@ -339,78 +324,93 @@ export interface BootDisk {
 }
 /** Description of how a storage resource should be mounted on a VM instance. */
 export interface StorageConfig {
-  /** Required. A directory inside the VM instance's file system where the storage resource should be mounted (e.g., `/mnt/share`). */
-  localMount?: string | undefined;
   /** Required. ID of the storage resource to mount, which must match a key in the cluster's storage_resources. */
   id?: string | undefined;
+  /** Required. A directory inside the VM instance's file system where the storage resource should be mounted (e.g., `/mnt/share`). */
+  localMount?: string | undefined;
 }
 export type StorageConfigList = Array<StorageConfig>;
+export type StringMap = { [key: string]: string | undefined };
+/** Details about a Compute Engine [instance](https://cloud.google.com/compute/docs/instances). */
+export interface ComputeInstance {
+  /** Output only. Name of the VM instance, in the format `projects/{project}/zones/{zone}/instances/{instance}`. */
+  instance?: string | undefined;
+}
+export type ComputeInstanceList = Array<ComputeInstance>;
 /** Configuration for Slurm [login nodes](https://slurm.schedmd.com/quickstart_admin.html#login) in the cluster. Login nodes are Compute Engine VM instances that allow users to access the cluster over SSH. */
 export interface SlurmLoginNodes {
+  /** Optional. Service account to be used by login node instances. */
+  serviceAccount?: ServiceAccount | undefined;
+  /** Required. Name of the zone in which login nodes should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
+  zone?: string | undefined;
+  /** Optional. Boot disk for the login node. */
+  bootDisk?: BootDisk | undefined;
+  /** Optional. [Startup script](https://cloud.google.com/compute/docs/instances/startup-scripts/linux) to be run on each login node instance. Max 256KB. The script must complete within the system-defined default timeout of 5 minutes. For tasks that require more time, consider running them in the background using methods such as `&` or `nohup`. */
+  startupScript?: string | undefined;
+  /** Required. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use for login nodes, e.g. `n2-standard-2`. */
+  machineType?: string | undefined;
   /** Required. Number of login node instances to create. */
   count?: string | undefined;
   /** Optional. Whether [OS Login](https://cloud.google.com/compute/docs/oslogin) should be enabled on login node instances. */
   enableOsLogin?: boolean | undefined;
-  /** Optional. Whether login node instances should be assigned [external IP addresses](https://cloud.google.com/compute/docs/ip-addresses#externaladdresses). */
-  enablePublicIps?: boolean | undefined;
-  /** Optional. [Startup script](https://cloud.google.com/compute/docs/instances/startup-scripts/linux) to be run on each login node instance. Max 256KB. The script must complete within the system-defined default timeout of 5 minutes. For tasks that require more time, consider running them in the background using methods such as `&` or `nohup`. */
-  startupScript?: string | undefined;
-  /** Optional. [Labels](https://cloud.google.com/compute/docs/labeling-resources) that should be applied to each login node instance. */
-  labels?: StringMap | undefined;
-  /** Required. Name of the zone in which login nodes should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. */
-  zone?: string | undefined;
-  /** Optional. Service account to be used by login node instances. */
-  serviceAccount?: ServiceAccount | undefined;
-  /** Required. Name of the Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-resource) to use for login nodes, e.g. `n2-standard-2`. */
-  machineType?: string | undefined;
-  /** Output only. Information about the login node instances that were created in Compute Engine. */
-  instances?: ComputeInstanceList | undefined;
-  /** Optional. Boot disk for the login node. */
-  bootDisk?: BootDisk | undefined;
   /** Optional. How storage resources should be mounted on each login node. */
   storageConfigs?: StorageConfigList | undefined;
+  /** Optional. [Labels](https://cloud.google.com/compute/docs/labeling-resources) that should be applied to each login node instance. */
+  labels?: StringMap | undefined;
+  /** Optional. Whether login node instances should be assigned [external IP addresses](https://cloud.google.com/compute/docs/ip-addresses#externaladdresses). */
+  enablePublicIps?: boolean | undefined;
+  /** Output only. Information about the login node instances that were created in Compute Engine. */
+  instances?: ComputeInstanceList | undefined;
 }
 /** When set in a SlurmNodeSet, indicates that the nodeset should be backed by Compute Engine VM instances. */
 export interface ComputeInstanceSlurmNodeSet {
   /** Optional. [Labels](https://cloud.google.com/compute/docs/labeling-resources) that should be applied to each VM instance in the nodeset. */
   labels?: StringMap | undefined;
-  /** Optional. Boot disk for the compute instance */
-  bootDisk?: BootDisk | undefined;
   /** Optional. [Startup script](https://cloud.google.com/compute/docs/instances/startup-scripts/linux) to be run on each VM instance in the nodeset. Max 256KB. */
   startupScript?: string | undefined;
+  /** Optional. Boot disk for the compute instance */
+  bootDisk?: BootDisk | undefined;
 }
 /** Configuration for Slurm nodesets in the cluster. Nodesets are groups of compute nodes used by Slurm that are responsible for running workloads submitted to the cluster. */
 export interface SlurmNodeSet {
-  /** Optional. Controls how many additional nodes a cluster can bring online to handle workloads. Set this value to enable dynamic node creation and limit the number of additional nodes the cluster can bring online. Leave empty if you do not want the cluster to create nodes dynamically, and instead rely only on static nodes. */
-  maxDynamicNodeCount?: string | undefined;
-  /** Optional. Immutable. Service account to be used by instances in the nodeset. */
-  serviceAccount?: ServiceAccount | undefined;
-  /** Required. The ID for the nodeset, which allows it to be referenced by cluster partitions. The nodeset ID must start with a lowercase letter (`a`-`z`), use only lowercase letters or numbers, and contain up to 15 characters. For example, specify `nodeset001`. */
-  id?: string | undefined;
-  /** Optional. If set, indicates that the nodeset should be backed by Compute Engine instances. */
-  computeInstance?: ComputeInstanceSlurmNodeSet | undefined;
   /** Optional. Number of nodes to be statically created for this nodeset. The cluster will attempt to ensure that at least this many nodes exist at all times. */
   staticNodeCount?: string | undefined;
   /** Required. The ID of the compute resource on which this nodeset runs. Must match a key in the cluster's compute_resources. */
   computeId?: string | undefined;
   /** Optional. How storage resources should be mounted on each compute node. */
   storageConfigs?: StorageConfigList | undefined;
+  /** Optional. If set, indicates that the nodeset should be backed by Compute Engine instances. */
+  computeInstance?: ComputeInstanceSlurmNodeSet | undefined;
+  /** Optional. Immutable. Service account to be used by instances in the nodeset. */
+  serviceAccount?: ServiceAccount | undefined;
+  /** Optional. Controls how many additional nodes a cluster can bring online to handle workloads. Set this value to enable dynamic node creation and limit the number of additional nodes the cluster can bring online. Leave empty if you do not want the cluster to create nodes dynamically, and instead rely only on static nodes. */
+  maxDynamicNodeCount?: string | undefined;
+  /** Required. The ID for the nodeset, which allows it to be referenced by cluster partitions. The nodeset ID must start with a lowercase letter (`a`-`z`), use only lowercase letters or numbers, and contain up to 15 characters. For example, specify `nodeset001`. */
+  id?: string | undefined;
 }
 export type SlurmNodeSetList = Array<SlurmNodeSet>;
+/** Configuration for Slurm partitions in the cluster. Partitions are groups of nodesets, and are how clients specify where their workloads should be run. */
+export interface SlurmPartition {
+  /** Required. IDs of the nodesets that make up this partition. Values must match SlurmNodeSet.id. */
+  nodeSetIds?: StringList | undefined;
+  /** Required. ID of the partition, which is how users will identify it. Must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
+  id?: string | undefined;
+}
+export type SlurmPartitionList = Array<SlurmPartition>;
 /** When set in Orchestrator, indicates that the cluster should use [Slurm](https://slurm.schedmd.com/) as the orchestrator. */
 export interface SlurmOrchestrator {
-  /** Optional. Default partition to use for submitted jobs that do not explicitly specify a partition. Required if and only if there is more than one partition, in which case it must match the id of one of the partitions. */
-  defaultPartition?: string | undefined;
-  /** Optional. Configuration for the Slurm partitions in your cluster. Each partition can contain one or more nodesets, and you can submit separate jobs on each partition. If you don't specify at least one partition in your cluster, you can't submit jobs to the cluster. */
-  partitions?: SlurmPartitionList | undefined;
   /** Optional. Slurm [epilog scripts](https://slurm.schedmd.com/prolog_epilog.html), which will be executed by compute nodes whenever a node finishes running a job. Values must not be empty. */
   epilogBashScripts?: StringList | undefined;
   /** Required. Configuration for login nodes, which allow users to access the cluster over SSH. */
   loginNodes?: SlurmLoginNodes | undefined;
-  /** Optional. Slurm [prolog scripts](https://slurm.schedmd.com/prolog_epilog.html), which will be executed by compute nodes before a node begins running a new job. Values must not be empty. */
-  prologBashScripts?: StringList | undefined;
   /** Optional. Compute resource configuration for the Slurm nodesets in your cluster. If not specified, the cluster won't create any nodes. */
   nodeSets?: SlurmNodeSetList | undefined;
+  /** Optional. Slurm [prolog scripts](https://slurm.schedmd.com/prolog_epilog.html), which will be executed by compute nodes before a node begins running a new job. Values must not be empty. */
+  prologBashScripts?: StringList | undefined;
+  /** Optional. Default partition to use for submitted jobs that do not explicitly specify a partition. Required if and only if there is more than one partition, in which case it must match the id of one of the partitions. */
+  defaultPartition?: string | undefined;
+  /** Optional. Configuration for the Slurm partitions in your cluster. Each partition can contain one or more nodesets, and you can submit separate jobs on each partition. If you don't specify at least one partition in your cluster, you can't submit jobs to the cluster. */
+  partitions?: SlurmPartitionList | undefined;
 }
 /** The component responsible for scheduling and running workloads on the cluster as well as providing the user interface for interacting with the cluster at runtime. */
 export interface Orchestrator {
@@ -419,36 +419,36 @@ export interface Orchestrator {
 }
 /** A collection of virtual machines and connected resources forming a high-performance computing cluster capable of running large-scale, tightly coupled workloads. A cluster combines a set a compute resources that perform computations, storage resources that contain inputs and store outputs, an orchestrator that is responsible for assigning jobs to compute resources, and network resources that connect everything together. */
 export interface Cluster {
-  /** Optional. [Labels](https://cloud.google.com/compute/docs/labeling-resources) applied to the cluster. Labels can be used to organize clusters and to filter them in queries. */
-  labels?: StringMap | undefined;
-  /** Output only. Time that the cluster was originally created. */
-  createTime?: string | undefined;
-  /** Optional. Compute resources available to the cluster. Keys specify the ID of the compute resource by which it can be referenced elsewhere, and must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
-  computeResources?: ComputeResourceMap | undefined;
-  /** Optional. Storage resources available to the cluster. Keys specify the ID of the storage resource by which it can be referenced elsewhere, and must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
-  storageResources?: StorageResourceMap | undefined;
-  /** Optional. Network resources available to the cluster. Must contain exactly one value. Keys specify the ID of the network resource by which it can be referenced elsewhere, and must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
-  networkResources?: NetworkResourceMap | undefined;
-  /** Identifier. [Relative resource name](https://google.aip.dev/122) of the cluster, in the format `projects/{project}/locations/{location}/clusters/{cluster}`. */
-  name?: string | undefined;
-  /** Optional. A description for your cluster. You can use up to 2,048 characters. */
-  description?: string | undefined;
   /** Output only. The globally unique identifier for this Cluster. */
   uid?: string | undefined;
-  /** Optional. Orchestrator that is responsible for scheduling and running jobs on the cluster. */
-  orchestrator?: Orchestrator | undefined;
+  /** Identifier. [Relative resource name](https://google.aip.dev/122) of the cluster, in the format `projects/{project}/locations/{location}/clusters/{cluster}`. */
+  name?: string | undefined;
+  /** Optional. Network resources available to the cluster. Must contain exactly one value. Keys specify the ID of the network resource by which it can be referenced elsewhere, and must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
+  networkResources?: NetworkResourceMap | undefined;
+  /** Optional. Storage resources available to the cluster. Keys specify the ID of the storage resource by which it can be referenced elsewhere, and must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
+  storageResources?: StorageResourceMap | undefined;
+  /** Optional. A description for your cluster. You can use up to 2,048 characters. */
+  description?: string | undefined;
   /** Output only. Indicates whether changes to the cluster are currently in flight. If this is `true`, then the current state might not match the cluster's intended state. */
   reconciling?: boolean | undefined;
+  /** Optional. Compute resources available to the cluster. Keys specify the ID of the compute resource by which it can be referenced elsewhere, and must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case, alphanumeric, and at most 63 characters). */
+  computeResources?: ComputeResourceMap | undefined;
   /** Output only. Time that the cluster was most recently updated. */
   updateTime?: string | undefined;
+  /** Output only. Time that the cluster was originally created. */
+  createTime?: string | undefined;
+  /** Optional. Orchestrator that is responsible for scheduling and running jobs on the cluster. */
+  orchestrator?: Orchestrator | undefined;
+  /** Optional. [Labels](https://cloud.google.com/compute/docs/labeling-resources) applied to the cluster. Labels can be used to organize clusters and to filter them in queries. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsClustersRequest extends Cluster {
-  /** Optional. A unique identifier for this request. A random UUID is recommended. This request is idempotent if and only if `request_id` is provided. */
-  requestId?: string | undefined;
   /** Required. The ID of the cluster to create. The cluster ID must start with a lowercase letter (`a`-`z`), use only lowercase letters or numbers, and contain up to 10 characters. For example, specify `cluster001`. */
   clusterId?: string | undefined;
   /** Required. Parent location in which the cluster should be created, in the format `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. A unique identifier for this request. A random UUID is recommended. This request is idempotent if and only if `request_id` is provided. */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -463,16 +463,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsLocationsClustersRequest {
   /** Required. Name of the cluster to delete, in the format `projects/{project}/locations/{location}/clusters/{cluster}`. */
@@ -490,14 +490,14 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
 }
@@ -512,74 +512,74 @@ export interface GetProjectsLocationsOperationsRequest {
 export interface ListProjectsLocationsRequest {
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsClustersRequest {
+  /** Required. Parent location of the clusters to list, in the format `projects/{project}/locations/{location}`. */
+  parent: string;
   /** Optional. A page token received from a previous `ListClusters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClusters` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. How to order the resulting clusters. Must be one of the following strings: * `name` * `name desc` * `create_time` * `create_time desc` If not specified, clusters will be returned in an arbitrary order. */
   orderBy?: string | undefined;
   /** Optional. [Filter](https://google.aip.dev/160) to apply to the returned results. */
   filter?: string | undefined;
-  /** Required. Parent location of the clusters to list, in the format `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. Maximum number of clusters to return. The service may return fewer than this value. */
   pageSize?: number | undefined;
 }
 export type ClusterList = Array<Cluster>;
 /** Response message for ListClusters. */
 export interface ListClustersResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is absent, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Clusters in the specified location. */
   clusters?: ClusterList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is absent, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsClustersRequest extends Omit<Cluster, "name"> {
-  /** Optional. Mask specifying which fields in the cluster to update. All paths must be specified explicitly - wildcards are not supported. At least one path must be provided. */
-  updateMask?: string | undefined;
   /** Optional. A unique identifier for this request. A random UUID is recommended. This request is idempotent if and only if `request_id` is provided. */
   requestId?: string | undefined;
   /** Identifier. [Relative resource name](https://google.aip.dev/122) of the cluster, in the format `projects/{project}/locations/{location}/clusters/{cluster}`. */
   name: string;
+  /** Optional. Mask specifying which fields in the cluster to update. All paths must be specified explicitly - wildcards are not supported. At least one path must be provided. */
+  updateMask?: string | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -702,7 +702,7 @@ export const getProjectsLocationsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetProjectsLocationsClustersRequest>,
-  output: __S(423, __c13, 7) as any as S.Schema<Cluster>,
+  output: __S(424, __c13, 8) as any as S.Schema<Cluster>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -836,10 +836,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           extraLocationTypes: S.optional(__S(352, __c11, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -853,8 +853,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(33, __c1, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -864,10 +864,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -878,13 +878,13 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsClustersRequest" });
     case 1:
-      return S.Array(__S(423, __c13, 7));
+      return S.Array(__S(424, __c13, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(352, __c11, 0)),
-          nextPageToken: S.optional(S.String),
           clusters: S.optional(__S(65, __c2, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -894,11 +894,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -912,9 +912,9 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(352, __c11, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(97, __c3, 1)),
-          unreachable: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -924,11 +924,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(423, __c13, 7),
+          __S(424, __c13, 8),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -968,11 +968,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(423, __c13, 7),
+          __S(424, __c13, 8),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             clusterId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -999,11 +999,11 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(257, __c8, 1)),
-          response: S.optional(__S(288, __c9, 0)),
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(288, __c9, 0)),
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          error: S.optional(__S(257, __c8, 1)),
+          metadata: S.optional(__S(288, __c9, 0)),
+          response: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1031,283 +1031,290 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zone: S.optional(S.String),
-          machineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NewOnDemandInstancesConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String),
-          machineType: S.optional(S.String),
-          terminationAction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NewSpotInstancesConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          machineType: S.optional(S.String),
-          zone: S.optional(S.String),
-          maxDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NewFlexStartInstancesConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reservation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NewReservedInstancesConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          newOnDemandInstances: S.optional(__S(384, __c12, 0)),
-          newSpotInstances: S.optional(__S(385, __c12, 1)),
-          newFlexStartInstances: S.optional(__S(386, __c12, 2)),
-          newReservedInstances: S.optional(__S(387, __c12, 3)),
-        }),
-      ).annotate({ identifier: "ComputeResourceConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(__S(388, __c12, 4)),
-        }),
-      ).annotate({ identifier: "ComputeResource" });
-    case 6:
-      return S.Record(S.String, __S(389, __c12, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fileShare: S.optional(S.String),
-          capacityGb: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FileShareConfig" });
-    case 8:
-      return S.Array(__S(391, __c12, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          tier: S.optional(S.String),
-          description: S.optional(S.String),
-          fileShares: S.optional(__S(392, __c12, 8)),
-          protocol: S.optional(S.String),
-          filestore: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NewFilestoreConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExistingBucketConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          terminalStorageClass: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GcsAutoclassConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GcsHierarchicalNamespaceConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          autoclass: S.optional(__S(395, __c12, 11)),
-          storageClass: S.optional(S.String),
-          bucket: S.optional(S.String),
-          hierarchicalNamespace: S.optional(__S(396, __c12, 12)),
-        }),
-      ).annotate({ identifier: "NewBucketConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          lustre: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExistingLustreConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          filestore: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExistingFilestoreConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          capacityGb: S.optional(S.String),
-          filesystem: S.optional(S.String),
-          lustre: S.optional(S.String),
-          perUnitStorageThroughput: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NewLustreConfig" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          newFilestore: S.optional(__S(393, __c12, 9)),
-          existingBucket: S.optional(__S(394, __c12, 10)),
-          newBucket: S.optional(__S(397, __c12, 13)),
-          existingLustre: S.optional(__S(398, __c12, 14)),
-          existingFilestore: S.optional(__S(399, __c12, 15)),
-          newLustre: S.optional(__S(400, __c12, 16)),
-        }),
-      ).annotate({ identifier: "StorageResourceConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(__S(401, __c12, 17)),
-          bucket: S.optional(__S(394, __c12, 10)),
-          lustre: S.optional(__S(398, __c12, 14)),
-          filestore: S.optional(__S(399, __c12, 15)),
-        }),
-      ).annotate({ identifier: "StorageResource" });
-    case 19:
-      return S.Record(S.String, __S(402, __c12, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
           description: S.optional(S.String),
           network: S.optional(S.String),
         }),
       ).annotate({ identifier: "NewNetworkConfig" });
-    case 21:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           subnetwork: S.optional(S.String),
           network: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExistingNetworkConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          newNetwork: S.optional(__S(384, __c12, 0)),
+          existingNetwork: S.optional(__S(385, __c12, 1)),
+        }),
+      ).annotate({ identifier: "NetworkResourceConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          network: S.optional(S.String),
+          subnetwork: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkReference" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(__S(386, __c12, 2)),
+          network: S.optional(__S(387, __c12, 3)),
+        }),
+      ).annotate({ identifier: "NetworkResource" });
+    case 5:
+      return S.Record(S.String, __S(388, __c12, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          lustre: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExistingLustreConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          filestore: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExistingFilestoreConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          lustre: S.optional(S.String),
+          description: S.optional(S.String),
+          capacityGb: S.optional(S.String),
+          perUnitStorageThroughput: S.optional(S.String),
+          filesystem: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NewLustreConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExistingBucketConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          terminalStorageClass: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GcsAutoclassConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GcsHierarchicalNamespaceConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          storageClass: S.optional(S.String),
+          autoclass: S.optional(__S(394, __c12, 10)),
+          bucket: S.optional(S.String),
+          hierarchicalNamespace: S.optional(__S(395, __c12, 11)),
+        }),
+      ).annotate({ identifier: "NewBucketConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          capacityGb: S.optional(S.String),
+          fileShare: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FileShareConfig" });
+    case 14:
+      return S.Array(__S(397, __c12, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          fileShares: S.optional(__S(398, __c12, 14)),
+          protocol: S.optional(S.String),
+          filestore: S.optional(S.String),
+          tier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NewFilestoreConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          existingLustre: S.optional(__S(390, __c12, 6)),
+          existingFilestore: S.optional(__S(391, __c12, 7)),
+          newLustre: S.optional(__S(392, __c12, 8)),
+          existingBucket: S.optional(__S(393, __c12, 9)),
+          newBucket: S.optional(__S(396, __c12, 12)),
+          newFilestore: S.optional(__S(399, __c12, 15)),
+        }),
+      ).annotate({ identifier: "StorageResourceConfig" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(__S(400, __c12, 16)),
+          bucket: S.optional(__S(393, __c12, 9)),
+          lustre: S.optional(__S(390, __c12, 6)),
+          filestore: S.optional(__S(391, __c12, 7)),
+        }),
+      ).annotate({ identifier: "StorageResource" });
+    case 18:
+      return S.Record(S.String, __S(401, __c12, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          machineType: S.optional(S.String),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NewOnDemandInstancesConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          terminationAction: S.optional(S.String),
+          machineType: S.optional(S.String),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NewSpotInstancesConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String),
+          machineType: S.optional(S.String),
+          maxDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NewFlexStartInstancesConfig" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          newNetwork: S.optional(__S(404, __c12, 20)),
-          existingNetwork: S.optional(__S(405, __c12, 21)),
+          reservation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkResourceConfig" });
+      ).annotate({ identifier: "NewReservedInstancesConfig" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(406, __c12, 22)),
-          network: S.optional(__S(405, __c12, 21)),
+          newOnDemandInstances: S.optional(__S(403, __c12, 19)),
+          newSpotInstances: S.optional(__S(404, __c12, 20)),
+          newFlexStartInstances: S.optional(__S(405, __c12, 21)),
+          newReservedInstances: S.optional(__S(406, __c12, 22)),
         }),
-      ).annotate({ identifier: "NetworkResource" });
+      ).annotate({ identifier: "ComputeResourceConfig" });
     case 24:
-      return S.Record(S.String, __S(407, __c12, 23));
-    case 25:
       return S.suspend(() =>
         S.Struct({
-          nodeSetIds: S.optional(__S(352, __c11, 0)),
-          id: S.optional(S.String),
+          config: S.optional(__S(407, __c12, 23)),
         }),
-      ).annotate({ identifier: "SlurmPartition" });
+      ).annotate({ identifier: "ComputeResource" });
+    case 25:
+      return S.Record(S.String, __S(408, __c12, 24));
     case 26:
-      return S.Array(__S(409, __c12, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
           scopes: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "ServiceAccount" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          instance: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ComputeInstance" });
-    case 29:
-      return S.Array(__S(412, __c12, 28));
-    case 30:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           sizeGb: S.optional(S.String),
         }),
       ).annotate({ identifier: "BootDisk" });
-    case 31:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          localMount: S.optional(S.String),
           id: S.optional(S.String),
+          localMount: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageConfig" });
+    case 29:
+      return S.Array(__S(412, __c12, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          instance: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ComputeInstance" });
+    case 31:
+      return S.Array(__S(414, __c12, 30));
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(415, __c12, 31));
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccount: S.optional(__S(410, __c12, 26)),
+          zone: S.optional(S.String),
+          bootDisk: S.optional(__S(411, __c12, 27)),
+          startupScript: S.optional(S.String),
+          machineType: S.optional(S.String),
+          count: S.optional(S.String),
+          enableOsLogin: S.optional(S.Boolean),
+          storageConfigs: S.optional(__S(413, __c12, 29)),
+          labels: S.optional(__S(320, __c10, 0)),
+          enablePublicIps: S.optional(S.Boolean),
+          instances: S.optional(__S(415, __c12, 31)),
+        }),
+      ).annotate({ identifier: "SlurmLoginNodes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
-          enableOsLogin: S.optional(S.Boolean),
-          enablePublicIps: S.optional(S.Boolean),
-          startupScript: S.optional(S.String),
           labels: S.optional(__S(320, __c10, 0)),
-          zone: S.optional(S.String),
-          serviceAccount: S.optional(__S(411, __c12, 27)),
-          machineType: S.optional(S.String),
-          instances: S.optional(__S(413, __c12, 29)),
-          bootDisk: S.optional(__S(414, __c12, 30)),
-          storageConfigs: S.optional(__S(416, __c13, 0)),
+          startupScript: S.optional(S.String),
+          bootDisk: S.optional(__S(411, __c12, 27)),
         }),
-      ).annotate({ identifier: "SlurmLoginNodes" });
+      ).annotate({ identifier: "ComputeInstanceSlurmNodeSet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(320, __c10, 0)),
-          bootDisk: S.optional(__S(414, __c12, 30)),
-          startupScript: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ComputeInstanceSlurmNodeSet" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          maxDynamicNodeCount: S.optional(S.String),
-          serviceAccount: S.optional(__S(411, __c12, 27)),
-          id: S.optional(S.String),
-          computeInstance: S.optional(__S(418, __c13, 2)),
           staticNodeCount: S.optional(S.String),
           computeId: S.optional(S.String),
-          storageConfigs: S.optional(__S(416, __c13, 0)),
+          storageConfigs: S.optional(__S(413, __c12, 29)),
+          computeInstance: S.optional(__S(417, __c13, 1)),
+          serviceAccount: S.optional(__S(410, __c12, 26)),
+          maxDynamicNodeCount: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SlurmNodeSet" });
+    case 3:
+      return S.Array(__S(418, __c13, 2));
     case 4:
-      return S.Array(__S(419, __c13, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          defaultPartition: S.optional(S.String),
-          partitions: S.optional(__S(410, __c12, 26)),
-          epilogBashScripts: S.optional(__S(352, __c11, 0)),
-          loginNodes: S.optional(__S(417, __c13, 1)),
-          prologBashScripts: S.optional(__S(352, __c11, 0)),
-          nodeSets: S.optional(__S(420, __c13, 4)),
+          nodeSetIds: S.optional(__S(352, __c11, 0)),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SlurmOrchestrator" });
+      ).annotate({ identifier: "SlurmPartition" });
+    case 5:
+      return S.Array(__S(420, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          slurm: S.optional(__S(421, __c13, 5)),
+          epilogBashScripts: S.optional(__S(352, __c11, 0)),
+          loginNodes: S.optional(__S(416, __c13, 0)),
+          nodeSets: S.optional(__S(419, __c13, 3)),
+          prologBashScripts: S.optional(__S(352, __c11, 0)),
+          defaultPartition: S.optional(S.String),
+          partitions: S.optional(__S(421, __c13, 5)),
         }),
-      ).annotate({ identifier: "Orchestrator" });
+      ).annotate({ identifier: "SlurmOrchestrator" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(320, __c10, 0)),
-          createTime: S.optional(S.String),
-          computeResources: S.optional(__S(390, __c12, 6)),
-          storageResources: S.optional(__S(403, __c12, 19)),
-          networkResources: S.optional(__S(408, __c12, 24)),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          slurm: S.optional(__S(422, __c13, 6)),
+        }),
+      ).annotate({ identifier: "Orchestrator" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           uid: S.optional(S.String),
-          orchestrator: S.optional(__S(422, __c13, 6)),
+          name: S.optional(S.String),
+          networkResources: S.optional(__S(389, __c12, 5)),
+          storageResources: S.optional(__S(402, __c12, 18)),
+          description: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
+          computeResources: S.optional(__S(409, __c12, 25)),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          orchestrator: S.optional(__S(423, __c13, 7)),
+          labels: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "Cluster" });
   }
@@ -1366,10 +1373,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(288, __c9, 0)),
           labels: S.optional(__S(320, __c10, 0)),
+          name: S.optional(S.String),
+          metadata: S.optional(__S(288, __c9, 0)),
+          displayName: S.optional(S.String),
           locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });

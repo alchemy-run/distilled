@@ -84,6 +84,7 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+export type CloudSqlPropertiesTypeEnum = "DATABASE_TYPE_UNSPECIFIED" | "POSTGRES" | "MYSQL";
 /** Credential info for the Cloud SQL. */
 export interface CloudSqlCredential {
   /** The username for the credential. */
@@ -91,42 +92,41 @@ export interface CloudSqlCredential {
   /** The password for the credential. */
   password?: string | Redacted.Redacted<string> | undefined;
 }
-export type CloudSqlPropertiesTypeEnum = "DATABASE_TYPE_UNSPECIFIED" | "POSTGRES" | "MYSQL";
 /** Connection properties specific to the Cloud SQL. */
 export interface CloudSqlProperties {
-  /** Input only. Cloud SQL credential. */
-  credential?: CloudSqlCredential | undefined;
-  /** Type of the Cloud SQL database. */
-  type?: CloudSqlPropertiesTypeEnum | (string & {}) | undefined;
-  /** Cloud SQL instance ID in the form `project:location:instance`. */
-  instanceId?: string | undefined;
   /** Database name. */
   database?: string | undefined;
+  /** Type of the Cloud SQL database. */
+  type?: CloudSqlPropertiesTypeEnum | (string & {}) | undefined;
   /** Output only. The account ID of the service used for the purpose of this connection. When the connection is used in the context of an operation in BigQuery, this service account will serve as the identity being used for connecting to the CloudSQL instance specified in this connection. */
   serviceAccountId?: string | undefined;
+  /** Cloud SQL instance ID in the form `project:location:instance`. */
+  instanceId?: string | undefined;
+  /** Input only. Cloud SQL credential. */
+  credential?: CloudSqlCredential | undefined;
 }
 /** Configuration parameters to establish connection with an external data source, except the credential attributes. */
 export interface Connection {
-  /** Output only. The last update timestamp of the connection. */
-  lastModifiedTime?: string | undefined;
-  /** Cloud SQL properties. */
-  cloudSql?: CloudSqlProperties | undefined;
-  /** User provided description. */
-  description?: string | undefined;
-  /** Output only. True, if credential is configured for this connection. */
-  hasCredential?: boolean | undefined;
   /** User provided display name for the connection. */
   friendlyName?: string | undefined;
-  /** Output only. The creation timestamp of the connection. */
-  creationTime?: string | undefined;
+  /** User provided description. */
+  description?: string | undefined;
   /** The resource name of the connection in the form of: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
   name?: string | undefined;
+  /** Cloud SQL properties. */
+  cloudSql?: CloudSqlProperties | undefined;
+  /** Output only. The last update timestamp of the connection. */
+  lastModifiedTime?: string | undefined;
+  /** Output only. True, if credential is configured for this connection. */
+  hasCredential?: boolean | undefined;
+  /** Output only. The creation timestamp of the connection. */
+  creationTime?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
-  /** Required. Parent resource name. Must be in the format `projects/{project_id}/locations/{location_id}` */
-  parent: string;
   /** Optional. Connection id that should be assigned to the created connection. */
   connectionId?: string | undefined;
+  /** Required. Parent resource name. Must be in the format `projects/{project_id}/locations/{location_id}` */
+  parent: string;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
   /** Required. Name of the deleted connection, for example: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
@@ -150,14 +150,14 @@ export interface GetIamPolicyProjectsLocationsConnectionsRequest extends GetIamP
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 export type StringList = Array<string>;
 /** Associates `members`, or principals, with a `role`. */
@@ -177,10 +177,10 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
   /** The log type that this config enables. */
   logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -209,31 +209,31 @@ export interface GetProjectsLocationsConnectionsRequest {
 export interface ListProjectsLocationsConnectionsRequest {
   /** Required. Maximum number of results per page. */
   maxResults?: number | undefined;
-  /** Required. Parent resource name. Must be in the form: `projects/{project_id}/locations/{location_id}` */
-  parent: string;
   /** Page token. */
   pageToken?: string | undefined;
+  /** Required. Parent resource name. Must be in the form: `projects/{project_id}/locations/{location_id}` */
+  parent: string;
 }
 export type ConnectionList = Array<Connection>;
 /** The response for ConnectionService.ListConnections. */
 export interface ListConnectionsResponse {
-  /** Next page token. */
-  nextPageToken?: string | undefined;
   /** List of connections. */
   connections?: ConnectionList | undefined;
+  /** Next page token. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connection, "name"> {
-  /** Required. Name of the connection to update, for example: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
-  name: string;
   /** Required. Update mask for the connection fields to be updated. */
   updateMask?: string | undefined;
+  /** Required. Name of the connection to update, for example: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
+  name: string;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
-  policy?: Policy | undefined;
   /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
   updateMask?: string | undefined;
+  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
+  policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsConnectionsRequest extends SetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -473,8 +473,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(79, __c9, 7)),
           updateMask: S.optional(S.String),
+          policy: S.optional(__S(79, __c9, 7)),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
@@ -551,8 +551,8 @@ function __c3(j: number): any {
         S.Extend(
           __S(33, __c4, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             connectionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -569,23 +569,23 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credential: S.optional(__S(40, __c5, 0)),
-          type: S.optional(S.String),
-          instanceId: S.optional(S.String),
           database: S.optional(S.String),
+          type: S.optional(S.String),
           serviceAccountId: S.optional(S.String),
+          instanceId: S.optional(S.String),
+          credential: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "CloudSqlProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedTime: S.optional(S.String),
-          cloudSql: S.optional(__S(32, __c4, 0)),
-          description: S.optional(S.String),
-          hasCredential: S.optional(S.Boolean),
           friendlyName: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          description: S.optional(S.String),
           name: S.optional(S.String),
+          cloudSql: S.optional(__S(32, __c4, 0)),
+          lastModifiedTime: S.optional(S.String),
+          hasCredential: S.optional(S.Boolean),
+          creationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Connection" });
   }
@@ -659,10 +659,10 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          title: S.optional(S.String),
           expression: S.optional(S.String),
+          title: S.optional(S.String),
           location: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -678,8 +678,8 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(80, __c10, 0)),
           logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(80, __c10, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
@@ -732,8 +732,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -747,8 +747,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           connections: S.optional(__S(97, __c12, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConnectionsResponse" });
   }
@@ -760,8 +760,8 @@ function __c13(j: number): any {
         S.Extend(
           __S(33, __c4, 1),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

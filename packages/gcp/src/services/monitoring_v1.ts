@@ -85,12 +85,12 @@ export class NotFound
 
 /** A project being monitored (https://cloud.google.com/monitoring/settings/multiple-projects#create-multi) by a Metrics Scope. */
 export interface MonitoredProject {
+  /** Output only. The time when this MonitoredProject was created. */
+  createTime?: string | undefined;
   /** Immutable. The resource name of the MonitoredProject. On input, the resource name includes the scoping project ID and monitored project ID. On output, it contains the equivalent project numbers. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER} */
   name?: string | undefined;
   /** Output only. Set if the project has been tombstoned by the user. */
   isTombstoned?: boolean | undefined;
-  /** Output only. The time when this MonitoredProject was created. */
-  createTime?: string | undefined;
 }
 export interface CreateLocationsGlobalMetricsScopesProjectsRequest extends MonitoredProject {
   /** Required. The resource name of the existing Metrics Scope that will monitor this project. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER} */
@@ -100,107 +100,153 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The Status type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each Status message contains three pieces of data: error code, error message, and error details.You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the name should be a resource name ending with operations/{unique_id}. */
+  name?: string | undefined;
+  /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
+  done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as Delete, the response is google.protobuf.Empty. If the original method is standard Get/Create/Update, the response should be the resource. For other methods, the response should have the type XxxResponse, where Xxx is the original method name. For example, if the original method name is TakeSnapshot(), the inferred response type is TakeSnapshotResponse. */
+  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as Delete, the response is google.protobuf.Empty. If the original method is standard Get/Create/Update, the response should be the resource. For other methods, the response should have the type XxxResponse, where Xxx is the original method name. For example, if the original method name is TakeSnapshot(), the inferred response type is TakeSnapshotResponse. */
-  response?: DocumentMap | undefined;
-  /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the name should be a resource name ending with operations/{unique_id}. */
-  name?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type TemplateVariableConditionComparatorEnum = "COMPARATOR_UNSPECIFIED" | "REGEX_FULL_MATCH";
-/** A condition whose evaluation is based on the value of a template variable. */
-export interface TemplateVariableCondition {
-  /** Comparator to use to evaluate whether the value of the template variable matches the template_variable_value. For example, if the comparator is REGEX_FULL_MATCH, template_variable_value would contain a regex that is matched against the value of the template variable. */
-  comparator?: TemplateVariableConditionComparatorEnum | (string & {}) | undefined;
-  /** The template variable whose value is evaluated. */
-  templateVariable?: string | undefined;
-  /** The value to compare the template variable to. For example, if the comparator is REGEX_FULL_MATCH, this field should contain a regex. */
-  templateVariableValue?: string | undefined;
+export type SingleViewGroupDisplayTypeEnum = "DISPLAY_TYPE_UNSPECIFIED" | "DROPDOWN" | "TAB";
+/** A widget that groups the other widgets by using a dropdown menu. All widgets that are within the area spanned by the grouping widget are considered member widgets. */
+export interface SingleViewGroup {
+  /** Optional. Determines how the widget selector will be displayed. */
+  displayType?: SingleViewGroupDisplayTypeEnum | (string & {}) | undefined;
 }
-/** Condition that determines whether the widget should be displayed. */
-export interface VisibilityCondition {
-  /** A condition whose evaluation is based on the value of a template variable. */
-  templateVariableCondition?: TemplateVariableCondition | undefined;
-}
-export type StringList = Array<string>;
-/** A widget that displays a list of error groups. */
-export interface ErrorReportingPanel {
-  /** An identifier of the service, such as the name of the executable, job, or Google App Engine service name. This field is expected to have a low number of values that are relatively stable over time, as opposed to version, which can be changed whenever new code is deployed.Contains the service name for error reports extracted from Google App Engine logs or default if the App Engine default service is used. */
-  services?: StringList | undefined;
-  /** Represents the source code version that the developer provided, which could represent a version label or a Git SHA-1 hash, for example. For App Engine standard environment, the version is set to the version of the app. */
-  versions?: StringList | undefined;
-  /** The resource name of the Google Cloud Platform project. Written as projects/{projectID} or projects/{projectNumber}, where {projectID} and {projectNumber} can be found in the Google Cloud console (https://support.google.com/cloud/answer/6158840).Examples: projects/my-project-123, projects/5551234. */
-  projectNames?: StringList | undefined;
-}
-export type TimeSeriesTableMetricVisualizationEnum =
-  | "METRIC_VISUALIZATION_UNSPECIFIED"
-  | "NUMBER"
-  | "BAR";
-export type ThresholdColorEnum = "COLOR_UNSPECIFIED" | "YELLOW" | "RED";
-export type ThresholdTargetAxisEnum = "TARGET_AXIS_UNSPECIFIED" | "Y1" | "Y2";
-export type ThresholdDirectionEnum = "DIRECTION_UNSPECIFIED" | "ABOVE" | "BELOW";
-/** Defines a threshold for categorizing time series values. */
-export interface Threshold {
-  /** The state color for this threshold. Color is not allowed in a XyChart. */
-  color?: ThresholdColorEnum | (string & {}) | undefined;
-  /** The value of the threshold. The value should be defined in the native scale of the metric. */
-  value?: number | undefined;
-  /** The target axis to use for plotting the threshold. Target axis is not allowed in a Scorecard. */
-  targetAxis?: ThresholdTargetAxisEnum | (string & {}) | undefined;
-  /** The direction for the current threshold. Direction is not allowed in a XyChart. */
-  direction?: ThresholdDirectionEnum | (string & {}) | undefined;
-  /** A label for the threshold. */
-  label?: string | undefined;
-}
-export type ThresholdList = Array<Threshold>;
 export type ColumnSettingsAlignmentEnum =
   | "CELL_ALIGNMENT_UNSPECIFIED"
   | "LEFT"
   | "CENTER"
   | "RIGHT";
+export type ThresholdDirectionEnum = "DIRECTION_UNSPECIFIED" | "ABOVE" | "BELOW";
+export type ThresholdColorEnum = "COLOR_UNSPECIFIED" | "YELLOW" | "RED";
+export type ThresholdTargetAxisEnum = "TARGET_AXIS_UNSPECIFIED" | "Y1" | "Y2";
+/** Defines a threshold for categorizing time series values. */
+export interface Threshold {
+  /** The direction for the current threshold. Direction is not allowed in a XyChart. */
+  direction?: ThresholdDirectionEnum | (string & {}) | undefined;
+  /** The state color for this threshold. Color is not allowed in a XyChart. */
+  color?: ThresholdColorEnum | (string & {}) | undefined;
+  /** The target axis to use for plotting the threshold. Target axis is not allowed in a Scorecard. */
+  targetAxis?: ThresholdTargetAxisEnum | (string & {}) | undefined;
+  /** A label for the threshold. */
+  label?: string | undefined;
+  /** The value of the threshold. The value should be defined in the native scale of the metric. */
+  value?: number | undefined;
+}
+export type ThresholdList = Array<Threshold>;
 /** The persistent settings for a table's columns. */
 export interface ColumnSettings {
   /** Required. The id of the column. */
   column?: string | undefined;
+  /** Optional. Whether the column should be left / middle / right aligned */
+  alignment?: ColumnSettingsAlignmentEnum | (string & {}) | undefined;
+  /** Required. Whether the column should be visible on page load. */
+  visible?: boolean | undefined;
   /** Optional. The thresholds used to determine how the table cell should be rendered given the time series' current value. */
   thresholds?: ThresholdList | undefined;
   /** Optional. Display name of the column */
   displayName?: string | undefined;
-  /** Required. Whether the column should be visible on page load. */
-  visible?: boolean | undefined;
-  /** Optional. Whether the column should be left / middle / right aligned */
-  alignment?: ColumnSettingsAlignmentEnum | (string & {}) | undefined;
 }
 export type ColumnSettingsList = Array<ColumnSettings>;
-export type AggregationCrossSeriesReducerEnum =
-  | "REDUCE_NONE"
-  | "REDUCE_MEAN"
-  | "REDUCE_MIN"
-  | "REDUCE_MAX"
-  | "REDUCE_SUM"
-  | "REDUCE_STDDEV"
-  | "REDUCE_COUNT"
-  | "REDUCE_COUNT_TRUE"
-  | "REDUCE_COUNT_FALSE"
-  | "REDUCE_FRACTION_TRUE"
-  | "REDUCE_PERCENTILE_99"
-  | "REDUCE_PERCENTILE_95"
-  | "REDUCE_PERCENTILE_50"
-  | "REDUCE_PERCENTILE_05";
+export type StringList = Array<string>;
+/** Span attribute key and list of values to be used for filtering. */
+export interface SpanAttributeFilter {
+  /** Key of the attribute */
+  key?: string | undefined;
+  /** List of attribute values for given key. Multiple values will be OR'd together. */
+  value?: StringList | undefined;
+}
+export type SpanAttributeFilterList = Array<SpanAttributeFilter>;
+/** First version of span filtering that is supported by the Trace component. */
+export interface SpanFilters {
+  /** Optional. Filtering for spans with a maximum duration. */
+  maxDuration?: string | undefined;
+  /** Optional. Filtering for spans containing one of the Apphub Application IDs in the list. Multiple values will be OR'd together. */
+  applicationIds?: StringList | undefined;
+  /** Optional. Filtering for spans containing one of the Apphub service IDs in the list. Multiple values will be OR'd together. Example: "service-id1", "service-id2" */
+  apphubServices?: StringList | undefined;
+  /** Optional. Filtering for spans containing one of the services in the list. Multiple values will be OR'd together. */
+  services?: StringList | undefined;
+  /** Optional. List of span attribute filters. Each SpanAttributeFilter key must be unique. Multiple attribute filters will be AND'd together. */
+  attributes?: SpanAttributeFilterList | undefined;
+  /** Optional. Filtering for spans containing one of the kinds in the list. Multiple values will be OR'd together. */
+  kinds?: StringList | undefined;
+  /** Optional. Filtering for spans containing one of the span display names in the list. Multiple values will be OR'd together. */
+  displayNames?: StringList | undefined;
+  /** Optional. Filters for root spans only if set to true. A root span is a span without a defined parent span ID. */
+  isRootSpan?: boolean | undefined;
+  /** Optional. Filtering for spans with a minimum duration. */
+  minDuration?: string | undefined;
+  /** Optional. Filtering for spans containing one of the statuses in the list. Multiple values will be OR'd together. */
+  status?: StringList | undefined;
+  /** Optional. Filtering for spans containing one of the Apphub workload IDs in the list. Multiple values will be OR'd together. Example: "workload-id1", "workload-id2" */
+  apphubWorkloads?: StringList | undefined;
+}
+export type TraceQuerySpanDataValueEnum =
+  | "SPAN_DATA_VALUE_UNSPECIFIED"
+  | "SPAN_COUNT"
+  | "SPAN_DURATION"
+  | "SPAN_DURATION_PERCENTILES";
+/** LINT.IfChange Preview: Query for traces. This is a preview feature and may be subject to change before final release. */
+export interface TraceQuery {
+  /** First version of span filtering that we will support. Required. */
+  spanFilters?: SpanFilters | undefined;
+  /** Optional. The resource name of the project or Trace scope to fetch data from. If empty, the widget will default to the project's default Trace scope. If scope cannot be determined, then we fallback to the current project. Optional. */
+  resourceContainer?: string | undefined;
+  /** The type of span data value to be displayed on the chart. Required. */
+  spanDataValue?: TraceQuerySpanDataValueEnum | (string & {}) | undefined;
+}
+export type StatisticalTimeSeriesFilterRankingMethodEnum =
+  | "METHOD_UNSPECIFIED"
+  | "METHOD_CLUSTER_OUTLIER";
+/** A filter that ranks streams based on their statistical relation to other streams in a request. Note: This field is deprecated and completely ignored by the API. */
+export interface StatisticalTimeSeriesFilter {
+  /** rankingMethod is applied to a set of time series, and then the produced value for each individual time series is used to compare a given time series to others. These are methods that cannot be applied stream-by-stream, but rather require the full context of a request to evaluate time series. */
+  rankingMethod?: StatisticalTimeSeriesFilterRankingMethodEnum | (string & {}) | undefined;
+  /** How many time series to output. */
+  numTimeSeries?: number | undefined;
+}
+export type PickTimeSeriesFilterDirectionEnum = "DIRECTION_UNSPECIFIED" | "TOP" | "BOTTOM";
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive).The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface Interval {
+  /** Optional. Inclusive start of the interval.If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval.If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+}
+export type PickTimeSeriesFilterRankingMethodEnum =
+  | "METHOD_UNSPECIFIED"
+  | "METHOD_MEAN"
+  | "METHOD_MAX"
+  | "METHOD_MIN"
+  | "METHOD_SUM"
+  | "METHOD_LATEST";
+/** Describes a ranking-based time series filter. Each input time series is ranked with an aligner. The filter will allow up to num_time_series time series to pass through it, selecting them based on the relative ranking.For example, if ranking_method is METHOD_MEAN,direction is BOTTOM, and num_time_series is 3, then the 3 times series with the lowest mean values will pass through the filter. */
+export interface PickTimeSeriesFilter {
+  /** How to use the ranking to select time series that pass through the filter. */
+  direction?: PickTimeSeriesFilterDirectionEnum | (string & {}) | undefined;
+  /** Select the top N streams/time series within this time interval */
+  interval?: Interval | undefined;
+  /** ranking_method is applied to each time series independently to produce the value which will be used to compare the time series to other time series. */
+  rankingMethod?: PickTimeSeriesFilterRankingMethodEnum | (string & {}) | undefined;
+  /** How many time series to allow to pass through the filter. */
+  numTimeSeries?: number | undefined;
+}
 export type AggregationPerSeriesAlignerEnum =
   | "ALIGN_NONE"
   | "ALIGN_DELTA"
@@ -221,156 +267,88 @@ export type AggregationPerSeriesAlignerEnum =
   | "ALIGN_PERCENTILE_50"
   | "ALIGN_PERCENTILE_05"
   | "ALIGN_PERCENT_CHANGE";
+export type AggregationCrossSeriesReducerEnum =
+  | "REDUCE_NONE"
+  | "REDUCE_MEAN"
+  | "REDUCE_MIN"
+  | "REDUCE_MAX"
+  | "REDUCE_SUM"
+  | "REDUCE_STDDEV"
+  | "REDUCE_COUNT"
+  | "REDUCE_COUNT_TRUE"
+  | "REDUCE_COUNT_FALSE"
+  | "REDUCE_FRACTION_TRUE"
+  | "REDUCE_PERCENTILE_99"
+  | "REDUCE_PERCENTILE_95"
+  | "REDUCE_PERCENTILE_50"
+  | "REDUCE_PERCENTILE_05";
 /** Describes how to combine multiple time series to provide a different view of the data. Aggregation of time series is done in two steps. First, each time series in the set is aligned to the same time interval boundaries, then the set of time series is optionally reduced in number.Alignment consists of applying the per_series_aligner operation to each time series after its data has been divided into regular alignment_period time intervals. This process takes all of the data points in an alignment period, applies a mathematical transformation such as averaging, minimum, maximum, delta, etc., and converts them into a single data point per period.Reduction is when the aligned and transformed time series can optionally be combined, reducing the number of time series through similar mathematical transformations. Reduction involves applying a cross_series_reducer to all the time series, optionally sorting the time series into subsets with group_by_fields, and applying the reducer to each subset.The raw time series data can contain a huge amount of information from multiple sources. Alignment and reduction transforms this mass of data into a more manageable and representative collection of data, for example "the 95% latency across the average of all tasks in a cluster". This representative data can be more easily graphed and comprehended, and the individual time series data is still available for later drilldown. For more details, see Filtering and aggregation (https://cloud.google.com/monitoring/api/v3/aggregation). */
 export interface Aggregation {
-  /** The set of fields to preserve when cross_series_reducer is specified. The group_by_fields determine how the time series are partitioned into subsets prior to applying the aggregation operation. Each subset contains time series that have the same value for each of the grouping fields. Each individual time series is a member of exactly one subset. The cross_series_reducer is applied to each subset of time series. It is not possible to reduce across different resource types, so this field implicitly contains resource.type. Fields not specified in group_by_fields are aggregated away. If group_by_fields is not specified and all the time series have the same resource type, then the time series are aggregated into a single output time series. If cross_series_reducer is not defined, this field is ignored. */
-  groupByFields?: StringList | undefined;
-  /** The reduction operation to be used to combine time series into a single time series, where the value of each data point in the resulting series is a function of all the already aligned values in the input time series.Not all reducer operations can be applied to all time series. The valid choices depend on the metric_kind and the value_type of the original time series. Reduction can yield a time series with a different metric_kind or value_type than the input time series.Time series data must first be aligned (see per_series_aligner) in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified, and must not be ALIGN_NONE. An alignment_period must also be specified; otherwise, an error is returned. */
-  crossSeriesReducer?: AggregationCrossSeriesReducerEnum | (string & {}) | undefined;
-  /** The alignment_period specifies a time interval, in seconds, that is used to divide the data in all the time series into consistent blocks of time. This will be done before the per-series aligner can be applied to the data.The value must be at least 60 seconds. If a per-series aligner other than ALIGN_NONE is specified, this field is required or an error is returned. If no per-series aligner is specified, or the aligner ALIGN_NONE is specified, then this field is ignored.The maximum value of the alignment_period is 2 years, or 104 weeks. */
-  alignmentPeriod?: string | undefined;
   /** An Aligner describes how to bring the data points in a single time series into temporal alignment. Except for ALIGN_NONE, all alignments cause all the data points in an alignment_period to be mathematically grouped together, resulting in a single data point for each alignment_period with end timestamp at the end of the period.Not all alignment operations may be applied to all time series. The valid choices depend on the metric_kind and value_type of the original time series. Alignment can change the metric_kind or the value_type of the time series.Time series data must be aligned in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified and not equal to ALIGN_NONE and alignment_period must be specified; otherwise, an error is returned. */
   perSeriesAligner?: AggregationPerSeriesAlignerEnum | (string & {}) | undefined;
-}
-export type PickTimeSeriesFilterRankingMethodEnum =
-  | "METHOD_UNSPECIFIED"
-  | "METHOD_MEAN"
-  | "METHOD_MAX"
-  | "METHOD_MIN"
-  | "METHOD_SUM"
-  | "METHOD_LATEST";
-export type PickTimeSeriesFilterDirectionEnum = "DIRECTION_UNSPECIFIED" | "TOP" | "BOTTOM";
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive).The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface Interval {
-  /** Optional. Inclusive start of the interval.If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-  /** Optional. Exclusive end of the interval.If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-}
-/** Describes a ranking-based time series filter. Each input time series is ranked with an aligner. The filter will allow up to num_time_series time series to pass through it, selecting them based on the relative ranking.For example, if ranking_method is METHOD_MEAN,direction is BOTTOM, and num_time_series is 3, then the 3 times series with the lowest mean values will pass through the filter. */
-export interface PickTimeSeriesFilter {
-  /** ranking_method is applied to each time series independently to produce the value which will be used to compare the time series to other time series. */
-  rankingMethod?: PickTimeSeriesFilterRankingMethodEnum | (string & {}) | undefined;
-  /** How to use the ranking to select time series that pass through the filter. */
-  direction?: PickTimeSeriesFilterDirectionEnum | (string & {}) | undefined;
-  /** Select the top N streams/time series within this time interval */
-  interval?: Interval | undefined;
-  /** How many time series to allow to pass through the filter. */
-  numTimeSeries?: number | undefined;
-}
-export type StatisticalTimeSeriesFilterRankingMethodEnum =
-  | "METHOD_UNSPECIFIED"
-  | "METHOD_CLUSTER_OUTLIER";
-/** A filter that ranks streams based on their statistical relation to other streams in a request. Note: This field is deprecated and completely ignored by the API. */
-export interface StatisticalTimeSeriesFilter {
-  /** How many time series to output. */
-  numTimeSeries?: number | undefined;
-  /** rankingMethod is applied to a set of time series, and then the produced value for each individual time series is used to compare a given time series to others. These are methods that cannot be applied stream-by-stream, but rather require the full context of a request to evaluate time series. */
-  rankingMethod?: StatisticalTimeSeriesFilterRankingMethodEnum | (string & {}) | undefined;
+  /** The set of fields to preserve when cross_series_reducer is specified. The group_by_fields determine how the time series are partitioned into subsets prior to applying the aggregation operation. Each subset contains time series that have the same value for each of the grouping fields. Each individual time series is a member of exactly one subset. The cross_series_reducer is applied to each subset of time series. It is not possible to reduce across different resource types, so this field implicitly contains resource.type. Fields not specified in group_by_fields are aggregated away. If group_by_fields is not specified and all the time series have the same resource type, then the time series are aggregated into a single output time series. If cross_series_reducer is not defined, this field is ignored. */
+  groupByFields?: StringList | undefined;
+  /** The alignment_period specifies a time interval, in seconds, that is used to divide the data in all the time series into consistent blocks of time. This will be done before the per-series aligner can be applied to the data.The value must be at least 60 seconds. If a per-series aligner other than ALIGN_NONE is specified, this field is required or an error is returned. If no per-series aligner is specified, or the aligner ALIGN_NONE is specified, then this field is ignored.The maximum value of the alignment_period is 2 years, or 104 weeks. */
+  alignmentPeriod?: string | undefined;
+  /** The reduction operation to be used to combine time series into a single time series, where the value of each data point in the resulting series is a function of all the already aligned values in the input time series.Not all reducer operations can be applied to all time series. The valid choices depend on the metric_kind and the value_type of the original time series. Reduction can yield a time series with a different metric_kind or value_type than the input time series.Time series data must first be aligned (see per_series_aligner) in order to perform cross-time series reduction. If cross_series_reducer is specified, then per_series_aligner must be specified, and must not be ALIGN_NONE. An alignment_period must also be specified; otherwise, an error is returned. */
+  crossSeriesReducer?: AggregationCrossSeriesReducerEnum | (string & {}) | undefined;
 }
 /** A filter that defines a subset of time series data that is displayed in a widget. Time series data is fetched using the ListTimeSeries (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.timeSeries/list) method. */
 export interface TimeSeriesFilter {
-  /** Apply a second aggregation after aggregation is applied. */
-  secondaryAggregation?: Aggregation | undefined;
-  /** Ranking based time series filter. */
-  pickTimeSeriesFilter?: PickTimeSeriesFilter | undefined;
-  /** Required. The monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies the metric types, resources, and projects to query. */
-  filter?: string | undefined;
   /** Statistics based time series filter. Note: This field is deprecated and completely ignored by the API. */
   statisticalTimeSeriesFilter?: StatisticalTimeSeriesFilter | undefined;
+  /** Ranking based time series filter. */
+  pickTimeSeriesFilter?: PickTimeSeriesFilter | undefined;
+  /** Apply a second aggregation after aggregation is applied. */
+  secondaryAggregation?: Aggregation | undefined;
+  /** Required. The monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies the metric types, resources, and projects to query. */
+  filter?: string | undefined;
   /** By default, the raw time series data is returned. Use this field to combine multiple time series for different views of the data. */
   aggregation?: Aggregation | undefined;
 }
-export type TraceQuerySpanDataValueEnum =
-  | "SPAN_DATA_VALUE_UNSPECIFIED"
-  | "SPAN_COUNT"
-  | "SPAN_DURATION"
-  | "SPAN_DURATION_PERCENTILES";
-/** Span attribute key and list of values to be used for filtering. */
-export interface SpanAttributeFilter {
-  /** Key of the attribute */
-  key?: string | undefined;
-  /** List of attribute values for given key. Multiple values will be OR'd together. */
-  value?: StringList | undefined;
+/** Describes a query to build the numerator or denominator of a TimeSeriesFilterRatio. */
+export interface RatioPart {
+  /** Required. The monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies the metric types, resources, and projects to query. */
+  filter?: string | undefined;
+  /** By default, the raw time series data is returned. Use this field to combine multiple time series for different views of the data. */
+  aggregation?: Aggregation | undefined;
 }
-export type SpanAttributeFilterList = Array<SpanAttributeFilter>;
-/** First version of span filtering that is supported by the Trace component. */
-export interface SpanFilters {
-  /** Optional. Filtering for spans containing one of the Apphub workload IDs in the list. Multiple values will be OR'd together. Example: "workload-id1", "workload-id2" */
-  apphubWorkloads?: StringList | undefined;
-  /** Optional. Filtering for spans containing one of the span display names in the list. Multiple values will be OR'd together. */
-  displayNames?: StringList | undefined;
-  /** Optional. Filtering for spans with a maximum duration. */
-  maxDuration?: string | undefined;
-  /** Optional. Filtering for spans containing one of the statuses in the list. Multiple values will be OR'd together. */
-  status?: StringList | undefined;
-  /** Optional. Filtering for spans containing one of the kinds in the list. Multiple values will be OR'd together. */
-  kinds?: StringList | undefined;
-  /** Optional. Filtering for spans containing one of the Apphub Application IDs in the list. Multiple values will be OR'd together. */
-  applicationIds?: StringList | undefined;
-  /** Optional. Filtering for spans containing one of the Apphub service IDs in the list. Multiple values will be OR'd together. Example: "service-id1", "service-id2" */
-  apphubServices?: StringList | undefined;
-  /** Optional. Filtering for spans with a minimum duration. */
-  minDuration?: string | undefined;
-  /** Optional. Filtering for spans containing one of the services in the list. Multiple values will be OR'd together. */
-  services?: StringList | undefined;
-  /** Optional. List of span attribute filters. Each SpanAttributeFilter key must be unique. Multiple attribute filters will be AND'd together. */
-  attributes?: SpanAttributeFilterList | undefined;
-  /** Optional. Filters for root spans only if set to true. A root span is a span without a defined parent span ID. */
-  isRootSpan?: boolean | undefined;
-}
-/** LINT.IfChange Preview: Query for traces. This is a preview feature and may be subject to change before final release. */
-export interface TraceQuery {
-  /** The type of span data value to be displayed on the chart. Required. */
-  spanDataValue?: TraceQuerySpanDataValueEnum | (string & {}) | undefined;
-  /** First version of span filtering that we will support. Required. */
-  spanFilters?: SpanFilters | undefined;
-  /** Optional. The resource name of the project or Trace scope to fetch data from. If empty, the widget will default to the project's default Trace scope. If scope cannot be determined, then we fallback to the current project. Optional. */
-  resourceContainer?: string | undefined;
+/** A pair of time series filters that define a ratio computation. The output time series is the pair-wise division of each aligned element from the numerator and denominator time series. */
+export interface TimeSeriesFilterRatio {
+  /** Statistics based time series filter. Note: This field is deprecated and completely ignored by the API. */
+  statisticalTimeSeriesFilter?: StatisticalTimeSeriesFilter | undefined;
+  /** The denominator of the ratio. */
+  denominator?: RatioPart | undefined;
+  /** Apply a second aggregation after the ratio is computed. */
+  secondaryAggregation?: Aggregation | undefined;
+  /** The numerator of the ratio. */
+  numerator?: RatioPart | undefined;
+  /** Ranking based time series filter. */
+  pickTimeSeriesFilter?: PickTimeSeriesFilter | undefined;
 }
 /** Preview: A query that produces an aggregated response and supporting data. This is a preview feature and may be subject to change before final release. */
 export interface OpsAnalyticsQuery {
   /** A SQL query to fetch time series, category series, or numeric series data. */
   sql?: string | undefined;
 }
-/** Describes a query to build the numerator or denominator of a TimeSeriesFilterRatio. */
-export interface RatioPart {
-  /** By default, the raw time series data is returned. Use this field to combine multiple time series for different views of the data. */
-  aggregation?: Aggregation | undefined;
-  /** Required. The monitoring filter (https://cloud.google.com/monitoring/api/v3/filters) that identifies the metric types, resources, and projects to query. */
-  filter?: string | undefined;
-}
-/** A pair of time series filters that define a ratio computation. The output time series is the pair-wise division of each aligned element from the numerator and denominator time series. */
-export interface TimeSeriesFilterRatio {
-  /** Statistics based time series filter. Note: This field is deprecated and completely ignored by the API. */
-  statisticalTimeSeriesFilter?: StatisticalTimeSeriesFilter | undefined;
-  /** The numerator of the ratio. */
-  numerator?: RatioPart | undefined;
-  /** The denominator of the ratio. */
-  denominator?: RatioPart | undefined;
-  /** Apply a second aggregation after the ratio is computed. */
-  secondaryAggregation?: Aggregation | undefined;
-  /** Ranking based time series filter. */
-  pickTimeSeriesFilter?: PickTimeSeriesFilter | undefined;
-}
 /** TimeSeriesQuery collects the set of supported methods for querying time series data from the Stackdriver metrics API. */
 export interface TimeSeriesQuery {
-  /** Optional. If set, Cloud Monitoring will treat the full query duration as the alignment period so that there will be only 1 output value.*Note: This could override the configured alignment period except for the cases where a series of data points are expected, like - XyChart - Scorecard's spark chart */
-  outputFullDuration?: boolean | undefined;
-  /** The unit of data contained in fetched time series. If non-empty, this unit will override any unit that accompanies fetched data. The format is the same as the unit (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.metricDescriptors) field in MetricDescriptor. */
-  unitOverride?: string | undefined;
-  /** Filter parameters to fetch time series. */
-  timeSeriesFilter?: TimeSeriesFilter | undefined;
-  /** Optional. Preview: Query for traces. This is a preview feature and may be subject to change before final release. */
-  traceQuery?: TraceQuery | undefined;
-  /** Preview: A query used to fetch a time series, category series, or numeric series with SQL. This is a preview feature and may be subject to change before final release. */
-  opsAnalyticsQuery?: OpsAnalyticsQuery | undefined;
-  /** Parameters to fetch a ratio between two time series filters. */
-  timeSeriesFilterRatio?: TimeSeriesFilterRatio | undefined;
   /** A query used to fetch time series with PromQL. */
   prometheusQuery?: string | undefined;
+  /** The unit of data contained in fetched time series. If non-empty, this unit will override any unit that accompanies fetched data. The format is the same as the unit (https://cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.metricDescriptors) field in MetricDescriptor. */
+  unitOverride?: string | undefined;
+  /** Optional. If set, Cloud Monitoring will treat the full query duration as the alignment period so that there will be only 1 output value.*Note: This could override the configured alignment period except for the cases where a series of data points are expected, like - XyChart - Scorecard's spark chart */
+  outputFullDuration?: boolean | undefined;
   /** A query used to fetch time series with MQL. */
   timeSeriesQueryLanguage?: string | undefined;
+  /** Optional. Preview: Query for traces. This is a preview feature and may be subject to change before final release. */
+  traceQuery?: TraceQuery | undefined;
+  /** Filter parameters to fetch time series. */
+  timeSeriesFilter?: TimeSeriesFilter | undefined;
+  /** Parameters to fetch a ratio between two time series filters. */
+  timeSeriesFilterRatio?: TimeSeriesFilterRatio | undefined;
+  /** Preview: A query used to fetch a time series, category series, or numeric series with SQL. This is a preview feature and may be subject to change before final release. */
+  opsAnalyticsQuery?: OpsAnalyticsQuery | undefined;
 }
 /** Table display options that can be reused. */
 export interface TableDisplayOptions {
@@ -381,24 +359,155 @@ export interface TableDisplayOptions {
 export interface TableDataSet {
   /** Optional. A template string for naming TimeSeries in the resulting data set. This should be a string with interpolations of the form ${label_name}, which will resolve to the label's value i.e. "${resource.labels.project_id}." */
   tableTemplate?: string | undefined;
-  /** Optional. The lower bound on data point frequency for this data set, implemented by specifying the minimum alignment period to use in a time series query For example, if the data is published once every 10 minutes, the min_alignment_period should be at least 10 minutes. It would not make sense to fetch and align data at one minute intervals. */
-  minAlignmentPeriod?: string | undefined;
   /** Required. Fields for querying time series data from the Stackdriver metrics API. */
   timeSeriesQuery?: TimeSeriesQuery | undefined;
+  /** Optional. The lower bound on data point frequency for this data set, implemented by specifying the minimum alignment period to use in a time series query For example, if the data is published once every 10 minutes, the min_alignment_period should be at least 10 minutes. It would not make sense to fetch and align data at one minute intervals. */
+  minAlignmentPeriod?: string | undefined;
   /** Optional. Table display options for configuring how the table is rendered. */
   tableDisplayOptions?: TableDisplayOptions | undefined;
 }
 export type TableDataSetList = Array<TableDataSet>;
+export type TimeSeriesTableMetricVisualizationEnum =
+  | "METRIC_VISUALIZATION_UNSPECIFIED"
+  | "NUMBER"
+  | "BAR";
 /** A table that displays time series data. */
 export interface TimeSeriesTable {
-  /** Optional. Store rendering strategy */
-  metricVisualization?: TimeSeriesTableMetricVisualizationEnum | (string & {}) | undefined;
   /** Optional. The list of the persistent column settings for the table. */
   columnSettings?: ColumnSettingsList | undefined;
   /** Required. The data displayed in this table. */
   dataSets?: TableDataSetList | undefined;
+  /** Optional. Store rendering strategy */
+  metricVisualization?: TimeSeriesTableMetricVisualizationEnum | (string & {}) | undefined;
 }
-export type PieChartChartTypeEnum = "PIE_CHART_TYPE_UNSPECIFIED" | "PIE" | "DONUT";
+/** A widget that defines a new section header. Sections populate a table of contents and allow easier navigation of long-form content. */
+export interface SectionHeader {
+  /** The subtitle of the section */
+  subtitle?: string | undefined;
+  /** Whether to insert a divider below the section in the table of contents */
+  dividerBelow?: boolean | undefined;
+}
+/** A widget that displays an input field to change the value of a template variable. */
+export interface FilterControl {
+  /** Name of the template variable the widget affects. */
+  templateVariable?: string | undefined;
+}
+export type TextStyleFontSizeEnum =
+  | "FONT_SIZE_UNSPECIFIED"
+  | "FS_EXTRA_SMALL"
+  | "FS_SMALL"
+  | "FS_MEDIUM"
+  | "FS_LARGE"
+  | "FS_EXTRA_LARGE";
+export type TextStylePointerLocationEnum =
+  | "POINTER_LOCATION_UNSPECIFIED"
+  | "PL_TOP"
+  | "PL_RIGHT"
+  | "PL_BOTTOM"
+  | "PL_LEFT"
+  | "PL_TOP_LEFT"
+  | "PL_TOP_RIGHT"
+  | "PL_RIGHT_TOP"
+  | "PL_RIGHT_BOTTOM"
+  | "PL_BOTTOM_RIGHT"
+  | "PL_BOTTOM_LEFT"
+  | "PL_LEFT_BOTTOM"
+  | "PL_LEFT_TOP";
+export type TextStyleHorizontalAlignmentEnum =
+  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
+  | "H_LEFT"
+  | "H_CENTER"
+  | "H_RIGHT";
+export type TextStylePaddingEnum =
+  | "PADDING_SIZE_UNSPECIFIED"
+  | "P_EXTRA_SMALL"
+  | "P_SMALL"
+  | "P_MEDIUM"
+  | "P_LARGE"
+  | "P_EXTRA_LARGE";
+export type TextStyleVerticalAlignmentEnum =
+  | "VERTICAL_ALIGNMENT_UNSPECIFIED"
+  | "V_TOP"
+  | "V_CENTER"
+  | "V_BOTTOM";
+/** Properties that determine how the title and content are styled */
+export interface TextStyle {
+  /** Font sizes for both the title and content. The title will still be larger relative to the content. */
+  fontSize?: TextStyleFontSizeEnum | (string & {}) | undefined;
+  /** The pointer location for this widget (also sometimes called a "tail") */
+  pointerLocation?: TextStylePointerLocationEnum | (string & {}) | undefined;
+  /** The horizontal alignment of both the title and content */
+  horizontalAlignment?: TextStyleHorizontalAlignmentEnum | (string & {}) | undefined;
+  /** The amount of padding around the widget */
+  padding?: TextStylePaddingEnum | (string & {}) | undefined;
+  /** The vertical alignment of both the title and content */
+  verticalAlignment?: TextStyleVerticalAlignmentEnum | (string & {}) | undefined;
+  /** The background color as a hex string. "#RRGGBB" or "#RGB" */
+  backgroundColor?: string | undefined;
+  /** The text color as a hex string. "#RRGGBB" or "#RGB" */
+  textColor?: string | undefined;
+}
+export type TextFormatEnum = "FORMAT_UNSPECIFIED" | "MARKDOWN" | "RAW";
+/** A widget that displays textual content. */
+export interface Text {
+  /** How the text is styled */
+  style?: TextStyle | undefined;
+  /** How the text content is formatted. */
+  format?: TextFormatEnum | (string & {}) | undefined;
+  /** The text content to be displayed. */
+  content?: string | undefined;
+}
+export type TemplateVariableConditionComparatorEnum = "COMPARATOR_UNSPECIFIED" | "REGEX_FULL_MATCH";
+/** A condition whose evaluation is based on the value of a template variable. */
+export interface TemplateVariableCondition {
+  /** The value to compare the template variable to. For example, if the comparator is REGEX_FULL_MATCH, this field should contain a regex. */
+  templateVariableValue?: string | undefined;
+  /** Comparator to use to evaluate whether the value of the template variable matches the template_variable_value. For example, if the comparator is REGEX_FULL_MATCH, template_variable_value would contain a regex that is matched against the value of the template variable. */
+  comparator?: TemplateVariableConditionComparatorEnum | (string & {}) | undefined;
+  /** The template variable whose value is evaluated. */
+  templateVariable?: string | undefined;
+}
+/** Condition that determines whether the widget should be displayed. */
+export interface VisibilityCondition {
+  /** A condition whose evaluation is based on the value of a template variable. */
+  templateVariableCondition?: TemplateVariableCondition | undefined;
+}
+/** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
+export interface Empty {}
+/** A chart that displays alert policy data. */
+export interface AlertChart {
+  /** Required. The resource name of the alert policy. The format is: projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID] */
+  name?: string | undefined;
+}
+export type DimensionSortOrderEnum =
+  | "SORT_ORDER_UNSPECIFIED"
+  | "SORT_ORDER_NONE"
+  | "SORT_ORDER_ASCENDING"
+  | "SORT_ORDER_DESCENDING";
+/** A chart dimension. Dimensions are a structured label, class, or category for a set of measurements in your data. */
+export interface Dimension {
+  /** Optional. The type of the dimension column. This is relevant only if one of the bin_size fields is set. If it is empty, the type TIMESTAMP or INT64 will be assumed based on which bin_size field is set. If populated, this should be set to one of the following types: DATE, TIME, DATETIME, TIMESTAMP, BIGNUMERIC, INT64, NUMERIC, FLOAT64. */
+  columnType?: string | undefined;
+  /** The minimum value for the x-axis. */
+  xMin?: number | undefined;
+  /** The sort order applied to the sort column. */
+  sortOrder?: DimensionSortOrderEnum | (string & {}) | undefined;
+  /** Required. For widgets that use SQL queries, set the value to the name of the column in the results table whose data is charted. For a histogram that uses a time series query, set the value of this field to metric_value. */
+  column?: string | undefined;
+  /** The column name to sort on for binning. This column can be the same column as this dimension or any other column used as a measure in the results. If sort_order is set to NONE, then this value is not used. */
+  sortColumn?: string | undefined;
+  /** numeric_bin_size is used when the column type used for a dimension is numeric or string. If the column field is set to metric_value, then numericBinSize overrides maxBinCount. */
+  numericBinSize?: number | undefined;
+  /** For widgets that use SQL queries, the limit to the number of bins to generate. When 0 is specified, the maximum count is not enforced. For a histogram that uses a time series query, the exact number of bins to generate. If not specified or the value is 0, then the histogram determines the number of bins to use. */
+  maxBinCount?: number | undefined;
+  /** Optional. float_bin_size is used when the column type used for a dimension is a floating point numeric column. */
+  floatBinSize?: number | undefined;
+  /** time_bin_size is used when the data type of the specified dimension is a time type and the bin size is determined by a time duration. If column_type is DATE, this must be a whole value multiple of 1 day. If column_type is TIME, this must be less than or equal to 24 hours. */
+  timeBinSize?: string | undefined;
+  /** The maximum value for the x-axis. */
+  xMax?: number | undefined;
+}
+export type DimensionList = Array<Dimension>;
 /** Preview: Parameter value applied to the aggregation function. This is a preview feature and may be subject to change before final release. */
 export interface Parameter {
   /** An integer parameter value. */
@@ -409,90 +518,10 @@ export interface Parameter {
 export type ParameterList = Array<Parameter>;
 /** Preview: An identifier for an aggregation function. Aggregation functions are SQL functions that group or transform data from multiple points to a single point. This is a preview feature and may be subject to change before final release. */
 export interface AggregationFunction {
-  /** Required. The type of aggregation function, must be one of the following: "none" - no function. "percentile" - APPROX_QUANTILES() - 1 parameter numeric value "average" - AVG() "count" - COUNT() "count-distinct" - COUNT(DISTINCT) "count-distinct-approx" - APPROX_COUNT_DISTINCT() "max" - MAX() "min" - MIN() "sum" - SUM() */
-  type?: string | undefined;
   /** Optional. Parameters applied to the aggregation function. Only used for functions that require them. */
   parameters?: ParameterList | undefined;
-}
-/** A chart measure. Measures represent a measured property in your chart data such as rainfall in inches, number of units sold, revenue gained, etc. */
-export interface Measure {
-  /** Required. The column name within in the dataset used for the measure. */
-  column?: string | undefined;
-  /** Required. The aggregation function applied to the input column. This must not be set to "none" unless binning is disabled on the dimension. The aggregation function is used to group points on the dimension bins. */
-  aggregationFunction?: AggregationFunction | undefined;
-}
-export type MeasureList = Array<Measure>;
-export type DimensionSortOrderEnum =
-  | "SORT_ORDER_UNSPECIFIED"
-  | "SORT_ORDER_NONE"
-  | "SORT_ORDER_ASCENDING"
-  | "SORT_ORDER_DESCENDING";
-/** A chart dimension. Dimensions are a structured label, class, or category for a set of measurements in your data. */
-export interface Dimension {
-  /** The minimum value for the x-axis. */
-  xMin?: number | undefined;
-  /** Required. For widgets that use SQL queries, set the value to the name of the column in the results table whose data is charted. For a histogram that uses a time series query, set the value of this field to metric_value. */
-  column?: string | undefined;
-  /** Optional. float_bin_size is used when the column type used for a dimension is a floating point numeric column. */
-  floatBinSize?: number | undefined;
-  /** Optional. The type of the dimension column. This is relevant only if one of the bin_size fields is set. If it is empty, the type TIMESTAMP or INT64 will be assumed based on which bin_size field is set. If populated, this should be set to one of the following types: DATE, TIME, DATETIME, TIMESTAMP, BIGNUMERIC, INT64, NUMERIC, FLOAT64. */
-  columnType?: string | undefined;
-  /** The column name to sort on for binning. This column can be the same column as this dimension or any other column used as a measure in the results. If sort_order is set to NONE, then this value is not used. */
-  sortColumn?: string | undefined;
-  /** For widgets that use SQL queries, the limit to the number of bins to generate. When 0 is specified, the maximum count is not enforced. For a histogram that uses a time series query, the exact number of bins to generate. If not specified or the value is 0, then the histogram determines the number of bins to use. */
-  maxBinCount?: number | undefined;
-  /** The maximum value for the x-axis. */
-  xMax?: number | undefined;
-  /** numeric_bin_size is used when the column type used for a dimension is numeric or string. If the column field is set to metric_value, then numericBinSize overrides maxBinCount. */
-  numericBinSize?: number | undefined;
-  /** time_bin_size is used when the data type of the specified dimension is a time type and the bin size is determined by a time duration. If column_type is DATE, this must be a whole value multiple of 1 day. If column_type is TIME, this must be less than or equal to 24 hours. */
-  timeBinSize?: string | undefined;
-  /** The sort order applied to the sort column. */
-  sortOrder?: DimensionSortOrderEnum | (string & {}) | undefined;
-}
-export type DimensionList = Array<Dimension>;
-/** Groups a time series query definition. */
-export interface PieChartDataSet {
-  /** Optional. The lower bound on data point frequency for this data set, implemented by specifying the minimum alignment period to use in a time series query. For example, if the data is published once every 10 minutes, the min_alignment_period should be at least 10 minutes. It would not make sense to fetch and align data at one minute intervals. */
-  minAlignmentPeriod?: string | undefined;
-  /** Required. The query for the PieChart. See, google.monitoring.dashboard.v1.TimeSeriesQuery. */
-  timeSeriesQuery?: TimeSeriesQuery | undefined;
-  /** A measure is a measured value of a property in your data. For example, rainfall in inches, number of units sold, revenue gained, etc. */
-  measures?: MeasureList | undefined;
-  /** A dimension is a structured label, class, or category for a set of measurements in your data. */
-  dimensions?: DimensionList | undefined;
-  /** Optional. A template for the name of the slice. This name will be displayed in the legend and the tooltip of the pie chart. It replaces the auto-generated names for the slices. For example, if the template is set to ${resource.labels.zone}, the zone's value will be used for the name instead of the default name. */
-  sliceNameTemplate?: string | undefined;
-}
-export type PieChartDataSetList = Array<PieChartDataSet>;
-/** A widget that displays timeseries data as a pie or a donut. */
-export interface PieChart {
-  /** Required. Indicates the visualization type for the PieChart. */
-  chartType?: PieChartChartTypeEnum | (string & {}) | undefined;
-  /** Optional. Indicates whether or not the pie chart should show slices' labels */
-  showLabels?: boolean | undefined;
-  /** Required. The queries for the chart's data. */
-  dataSets?: PieChartDataSetList | undefined;
-}
-/** A widget that defines a new section header. Sections populate a table of contents and allow easier navigation of long-form content. */
-export interface SectionHeader {
-  /** Whether to insert a divider below the section in the table of contents */
-  dividerBelow?: boolean | undefined;
-  /** The subtitle of the section */
-  subtitle?: string | undefined;
-}
-/** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
-export interface Empty {}
-export type SparkChartViewSparkChartTypeEnum =
-  | "SPARK_CHART_TYPE_UNSPECIFIED"
-  | "SPARK_LINE"
-  | "SPARK_BAR";
-/** A sparkChart is a small chart suitable for inclusion in a table-cell or inline in text. This message contains the configuration for a sparkChart to show up on a Scorecard, showing recent trends of the scorecard's timeseries. */
-export interface SparkChartView {
-  /** Required. The type of sparkchart to show in this chartView. */
-  sparkChartType?: SparkChartViewSparkChartTypeEnum | (string & {}) | undefined;
-  /** The lower bound on data point frequency in the chart implemented by specifying the minimum alignment period to use in a time series query. For example, if the data is published once every 10 minutes it would not make sense to fetch and align data at one minute intervals. This field is optional and exists only as a hint.For PromQL queries, this field is used to set the minimum interval for the query step, controlling data granularity. Larger values can improve performance on long time ranges. See Querying Basics and Range Queries for more details on the PromQL step. */
-  minAlignmentPeriod?: string | undefined;
+  /** Required. The type of aggregation function, must be one of the following: "none" - no function. "percentile" - APPROX_QUANTILES() - 1 parameter numeric value "average" - AVG() "count" - COUNT() "count-distinct" - COUNT(DISTINCT) "count-distinct-approx" - APPROX_COUNT_DISTINCT() "max" - MAX() "min" - MIN() "sum" - SUM() */
+  type?: string | undefined;
 }
 export type BreakdownSortOrderEnum =
   | "SORT_ORDER_UNSPECIFIED"
@@ -501,14 +530,14 @@ export type BreakdownSortOrderEnum =
   | "SORT_ORDER_DESCENDING";
 /** Preview: A breakdown is an aggregation applied to the measures over a specified column. A breakdown can result in multiple series across a category for the provided measure. This is a preview feature and may be subject to change before final release. */
 export interface Breakdown {
+  /** Required. The Aggregation function is applied across all data in each breakdown created. */
+  aggregationFunction?: AggregationFunction | undefined;
+  /** Required. The name of the column in the dataset containing the breakdown values. */
+  column?: string | undefined;
   /** Required. The sort order is applied to the values of the breakdown column. */
   sortOrder?: BreakdownSortOrderEnum | (string & {}) | undefined;
   /** Required. A limit to the number of breakdowns. If set to zero then all possible breakdowns are applied. The list of breakdowns is dependent on the value of the sort_order field. */
   limit?: number | undefined;
-  /** Required. The name of the column in the dataset containing the breakdown values. */
-  column?: string | undefined;
-  /** Required. The Aggregation function is applied across all data in each breakdown created. */
-  aggregationFunction?: AggregationFunction | undefined;
 }
 export type BreakdownList = Array<Breakdown>;
 /** A gauge chart shows where the current value sits within a pre-defined range. The upper and lower bounds should define the possible range of values for the scorecard's query (inclusive). */
@@ -518,41 +547,83 @@ export interface GaugeView {
   /** The upper bound for this gauge chart. The value of the chart should always be less than or equal to this. */
   upperBound?: number | undefined;
 }
+/** A chart measure. Measures represent a measured property in your chart data such as rainfall in inches, number of units sold, revenue gained, etc. */
+export interface Measure {
+  /** Required. The aggregation function applied to the input column. This must not be set to "none" unless binning is disabled on the dimension. The aggregation function is used to group points on the dimension bins. */
+  aggregationFunction?: AggregationFunction | undefined;
+  /** Required. The column name within in the dataset used for the measure. */
+  column?: string | undefined;
+}
+export type MeasureList = Array<Measure>;
+export type SparkChartViewSparkChartTypeEnum =
+  | "SPARK_CHART_TYPE_UNSPECIFIED"
+  | "SPARK_LINE"
+  | "SPARK_BAR";
+/** A sparkChart is a small chart suitable for inclusion in a table-cell or inline in text. This message contains the configuration for a sparkChart to show up on a Scorecard, showing recent trends of the scorecard's timeseries. */
+export interface SparkChartView {
+  /** The lower bound on data point frequency in the chart implemented by specifying the minimum alignment period to use in a time series query. For example, if the data is published once every 10 minutes it would not make sense to fetch and align data at one minute intervals. This field is optional and exists only as a hint.For PromQL queries, this field is used to set the minimum interval for the query step, controlling data granularity. Larger values can improve performance on long time ranges. See Querying Basics and Range Queries for more details on the PromQL step. */
+  minAlignmentPeriod?: string | undefined;
+  /** Required. The type of sparkchart to show in this chartView. */
+  sparkChartType?: SparkChartViewSparkChartTypeEnum | (string & {}) | undefined;
+}
 /** A widget showing the latest value of a metric, and how this value relates to one or more thresholds. */
 export interface Scorecard {
-  /** Will cause the Scorecard to show only the value, with no indicator to its value relative to its thresholds. */
-  blankView?: Empty | undefined;
-  /** Will cause the scorecard to show a spark chart. */
-  sparkChartView?: SparkChartView | undefined;
-  /** Optional. The collection of breakdowns to be applied to the dataset. A breakdown is a way to slice the data. For example, you can break down the data by region. */
-  breakdowns?: BreakdownList | undefined;
-  /** Required. Fields for querying time series data from the Stackdriver metrics API. */
-  timeSeriesQuery?: TimeSeriesQuery | undefined;
-  /** The thresholds used to determine the state of the scorecard given the time series' current value. For an actual value x, the scorecard is in a danger state if x is less than or equal to a danger threshold that triggers below, or greater than or equal to a danger threshold that triggers above. Similarly, if x is above/below a warning threshold that triggers above/below, then the scorecard is in a warning state - unless x also puts it in a danger state. (Danger trumps warning.)As an example, consider a scorecard with the following four thresholds: { value: 90, category: 'DANGER', trigger: 'ABOVE', }, { value: 70, category: 'WARNING', trigger: 'ABOVE', }, { value: 10, category: 'DANGER', trigger: 'BELOW', }, { value: 20, category: 'WARNING', trigger: 'BELOW', } Then: values less than or equal to 10 would put the scorecard in a DANGER state, values greater than 10 but less than or equal to 20 a WARNING state, values strictly between 20 and 70 an OK state, values greater than or equal to 70 but less than 90 a WARNING state, and values greater than or equal to 90 a DANGER state. */
-  thresholds?: ThresholdList | undefined;
   /** Optional. A dimension is a structured label, class, or category for a set of measurements in your data. */
   dimensions?: DimensionList | undefined;
-  /** Optional. A measure is a measured value of a property in your data. For example, rainfall in inches, number of units sold, revenue gained, etc. */
-  measures?: MeasureList | undefined;
+  /** Optional. The collection of breakdowns to be applied to the dataset. A breakdown is a way to slice the data. For example, you can break down the data by region. */
+  breakdowns?: BreakdownList | undefined;
   /** Will cause the scorecard to show a gauge chart. */
   gaugeView?: GaugeView | undefined;
+  /** The thresholds used to determine the state of the scorecard given the time series' current value. For an actual value x, the scorecard is in a danger state if x is less than or equal to a danger threshold that triggers below, or greater than or equal to a danger threshold that triggers above. Similarly, if x is above/below a warning threshold that triggers above/below, then the scorecard is in a warning state - unless x also puts it in a danger state. (Danger trumps warning.)As an example, consider a scorecard with the following four thresholds: { value: 90, category: 'DANGER', trigger: 'ABOVE', }, { value: 70, category: 'WARNING', trigger: 'ABOVE', }, { value: 10, category: 'DANGER', trigger: 'BELOW', }, { value: 20, category: 'WARNING', trigger: 'BELOW', } Then: values less than or equal to 10 would put the scorecard in a DANGER state, values greater than 10 but less than or equal to 20 a WARNING state, values strictly between 20 and 70 an OK state, values greater than or equal to 70 but less than 90 a WARNING state, and values greater than or equal to 90 a DANGER state. */
+  thresholds?: ThresholdList | undefined;
+  /** Required. Fields for querying time series data from the Stackdriver metrics API. */
+  timeSeriesQuery?: TimeSeriesQuery | undefined;
+  /** Optional. A measure is a measured value of a property in your data. For example, rainfall in inches, number of units sold, revenue gained, etc. */
+  measures?: MeasureList | undefined;
+  /** Will cause the scorecard to show a spark chart. */
+  sparkChartView?: SparkChartView | undefined;
+  /** Will cause the Scorecard to show only the value, with no indicator to its value relative to its thresholds. */
+  blankView?: Empty | undefined;
 }
-/** A widget that displays an input field to change the value of a template variable. */
-export interface FilterControl {
-  /** Name of the template variable the widget affects. */
-  templateVariable?: string | undefined;
+/** A widget that displays a stream of log. */
+export interface LogsPanel {
+  /** The names of logging resources to collect logs for. Currently projects and storage views are supported. If empty, the widget will default to the host project. */
+  resourceNames?: StringList | undefined;
+  /** A filter that chooses which log entries to return. See Advanced Logs Queries (https://cloud.google.com/logging/docs/view/advanced-queries). Only log entries that match the filter are returned. An empty filter matches all log entries. */
+  filter?: string | undefined;
 }
-/** A chart that displays alert policy data. */
-export interface AlertChart {
-  /** Required. The resource name of the alert policy. The format is: projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID] */
-  name?: string | undefined;
+export type PieChartChartTypeEnum = "PIE_CHART_TYPE_UNSPECIFIED" | "PIE" | "DONUT";
+/** Groups a time series query definition. */
+export interface PieChartDataSet {
+  /** Optional. The lower bound on data point frequency for this data set, implemented by specifying the minimum alignment period to use in a time series query. For example, if the data is published once every 10 minutes, the min_alignment_period should be at least 10 minutes. It would not make sense to fetch and align data at one minute intervals. */
+  minAlignmentPeriod?: string | undefined;
+  /** Optional. A template for the name of the slice. This name will be displayed in the legend and the tooltip of the pie chart. It replaces the auto-generated names for the slices. For example, if the template is set to ${resource.labels.zone}, the zone's value will be used for the name instead of the default name. */
+  sliceNameTemplate?: string | undefined;
+  /** Required. The query for the PieChart. See, google.monitoring.dashboard.v1.TimeSeriesQuery. */
+  timeSeriesQuery?: TimeSeriesQuery | undefined;
+  /** A measure is a measured value of a property in your data. For example, rainfall in inches, number of units sold, revenue gained, etc. */
+  measures?: MeasureList | undefined;
+  /** A dimension is a structured label, class, or category for a set of measurements in your data. */
+  dimensions?: DimensionList | undefined;
 }
-/** Represents a time range. */
-export interface TimeRange {
-  /** Optional. Specifies the duration used to shift the data relative to current time as the end time. The duration must be positive. */
-  relativeDuration?: string | undefined;
-  /** Optional. Represents a time range with absolute start and end times. The start time is inclusive, and the end time is exclusive. */
-  absoluteWindow?: Interval | undefined;
+export type PieChartDataSetList = Array<PieChartDataSet>;
+/** A widget that displays timeseries data as a pie or a donut. */
+export interface PieChart {
+  /** Optional. Indicates whether or not the pie chart should show slices' labels */
+  showLabels?: boolean | undefined;
+  /** Required. Indicates the visualization type for the PieChart. */
+  chartType?: PieChartChartTypeEnum | (string & {}) | undefined;
+  /** Required. The queries for the chart's data. */
+  dataSets?: PieChartDataSetList | undefined;
+}
+/** A widget that displays a list of error groups. */
+export interface ErrorReportingPanel {
+  /** An identifier of the service, such as the name of the executable, job, or Google App Engine service name. This field is expected to have a low number of values that are relatively stable over time, as opposed to version, which can be changed whenever new code is deployed.Contains the service name for error reports extracted from Google App Engine logs or default if the App Engine default service is used. */
+  services?: StringList | undefined;
+  /** Represents the source code version that the developer provided, which could represent a version label or a Git SHA-1 hash, for example. For App Engine standard environment, the version is set to the version of the app. */
+  versions?: StringList | undefined;
+  /** The resource name of the Google Cloud Platform project. Written as projects/{projectID} or projects/{projectNumber}, where {projectID} and {projectNumber} can be found in the Google Cloud console (https://support.google.com/cloud/answer/6158840).Examples: projects/my-project-123, projects/5551234. */
+  projectNames?: StringList | undefined;
 }
 /** An object representing a resource that can be used for monitoring, logging, billing, or other purposes. Examples include virtual machine instances, databases, and storage devices such as disks. The type field identifies a MonitoredResourceDescriptor object that describes the resource's schema. Information in the labels field identifies the actual resource and its attributes according to the schema. For example, a particular Compute Engine VM instance could be represented by the following object, because the MonitoredResourceDescriptor for "gce_instance" has labels "project_id", "instance_id" and "zone": { "type": "gce_instance", "labels": { "project_id": "my-project", "instance_id": "12345678901234", "zone": "us-central1-a" }} */
 export interface MonitoredResource {
@@ -569,91 +640,26 @@ export interface IncidentList {
   /** Optional. The monitored resource for which incidents are listed. The resource doesn't need to be fully specified. That is, you can specify the resource type but not the values of the resource labels. The resource type and labels are used for filtering. */
   monitoredResources?: MonitoredResourceList | undefined;
 }
+/** Represents a time range. */
+export interface TimeRange {
+  /** Optional. Specifies the duration used to shift the data relative to current time as the end time. The duration must be positive. */
+  relativeDuration?: string | undefined;
+  /** Optional. Represents a time range with absolute start and end times. The start time is inclusive, and the end time is exclusive. */
+  absoluteWindow?: Interval | undefined;
+}
 /** A widget that groups the other widgets. All widgets that are within the area spanned by the grouping widget are considered member widgets. */
 export interface CollapsibleGroup {
   /** The collapsed state of the widget on first page load. */
   collapsed?: boolean | undefined;
 }
-/** A widget that displays a stream of log. */
-export interface LogsPanel {
-  /** A filter that chooses which log entries to return. See Advanced Logs Queries (https://cloud.google.com/logging/docs/view/advanced-queries). Only log entries that match the filter are returned. An empty filter matches all log entries. */
-  filter?: string | undefined;
-  /** The names of logging resources to collect logs for. Currently projects and storage views are supported. If empty, the widget will default to the host project. */
-  resourceNames?: StringList | undefined;
-}
-export type TextFormatEnum = "FORMAT_UNSPECIFIED" | "MARKDOWN" | "RAW";
-export type TextStyleFontSizeEnum =
-  | "FONT_SIZE_UNSPECIFIED"
-  | "FS_EXTRA_SMALL"
-  | "FS_SMALL"
-  | "FS_MEDIUM"
-  | "FS_LARGE"
-  | "FS_EXTRA_LARGE";
-export type TextStyleHorizontalAlignmentEnum =
-  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
-  | "H_LEFT"
-  | "H_CENTER"
-  | "H_RIGHT";
-export type TextStylePointerLocationEnum =
-  | "POINTER_LOCATION_UNSPECIFIED"
-  | "PL_TOP"
-  | "PL_RIGHT"
-  | "PL_BOTTOM"
-  | "PL_LEFT"
-  | "PL_TOP_LEFT"
-  | "PL_TOP_RIGHT"
-  | "PL_RIGHT_TOP"
-  | "PL_RIGHT_BOTTOM"
-  | "PL_BOTTOM_RIGHT"
-  | "PL_BOTTOM_LEFT"
-  | "PL_LEFT_BOTTOM"
-  | "PL_LEFT_TOP";
-export type TextStyleVerticalAlignmentEnum =
-  | "VERTICAL_ALIGNMENT_UNSPECIFIED"
-  | "V_TOP"
-  | "V_CENTER"
-  | "V_BOTTOM";
-export type TextStylePaddingEnum =
-  | "PADDING_SIZE_UNSPECIFIED"
-  | "P_EXTRA_SMALL"
-  | "P_SMALL"
-  | "P_MEDIUM"
-  | "P_LARGE"
-  | "P_EXTRA_LARGE";
-/** Properties that determine how the title and content are styled */
-export interface TextStyle {
-  /** Font sizes for both the title and content. The title will still be larger relative to the content. */
-  fontSize?: TextStyleFontSizeEnum | (string & {}) | undefined;
-  /** The horizontal alignment of both the title and content */
-  horizontalAlignment?: TextStyleHorizontalAlignmentEnum | (string & {}) | undefined;
-  /** The pointer location for this widget (also sometimes called a "tail") */
-  pointerLocation?: TextStylePointerLocationEnum | (string & {}) | undefined;
-  /** The text color as a hex string. "#RRGGBB" or "#RGB" */
-  textColor?: string | undefined;
-  /** The vertical alignment of both the title and content */
-  verticalAlignment?: TextStyleVerticalAlignmentEnum | (string & {}) | undefined;
-  /** The amount of padding around the widget */
-  padding?: TextStylePaddingEnum | (string & {}) | undefined;
-  /** The background color as a hex string. "#RRGGBB" or "#RGB" */
-  backgroundColor?: string | undefined;
-}
-/** A widget that displays textual content. */
-export interface Text {
-  /** How the text content is formatted. */
-  format?: TextFormatEnum | (string & {}) | undefined;
-  /** The text content to be displayed. */
-  content?: string | undefined;
-  /** How the text is styled */
-  style?: TextStyle | undefined;
-}
 /** The data represented by the treemap. Needs to include the data itself, plus rules on how to organize it hierarchically. */
 export interface TreemapDataSet {
-  /** Optional. A collection of measures. A measure is a measured value of a property in your data. For example, rainfall in inches, number of units sold, revenue gained, etc. */
-  measures?: MeasureList | undefined;
   /** Optional. The collection of breakdowns to be applied to the dataset. A breakdown is a way to slice the data. For example, you can break down the data by region. */
   breakdowns?: BreakdownList | undefined;
   /** Required. The query that fetches the relevant data. See google.monitoring.dashboard.v1.TimeSeriesQuery */
   timeSeriesQuery?: TimeSeriesQuery | undefined;
+  /** Optional. A collection of measures. A measure is a measured value of a property in your data. For example, rainfall in inches, number of units sold, revenue gained, etc. */
+  measures?: MeasureList | undefined;
 }
 export type TreemapDataSetList = Array<TreemapDataSet>;
 /** A widget that displays hierarchical data as a treemap. */
@@ -663,25 +669,14 @@ export interface Treemap {
   /** Required. The collection of datasets used to construct and populate the treemap. For the rendered treemap rectangles: Color is determined by the aggregated value for each grouping. Size is proportional to the count of time series aggregated within that rectangle's segment. */
   dataSets?: TreemapDataSetList | undefined;
 }
-export type SingleViewGroupDisplayTypeEnum = "DISPLAY_TYPE_UNSPECIFIED" | "DROPDOWN" | "TAB";
-/** A widget that groups the other widgets by using a dropdown menu. All widgets that are within the area spanned by the grouping widget are considered member widgets. */
-export interface SingleViewGroup {
-  /** Optional. Determines how the widget selector will be displayed. */
-  displayType?: SingleViewGroupDisplayTypeEnum | (string & {}) | undefined;
+export type AxisScaleEnum = "SCALE_UNSPECIFIED" | "LINEAR" | "LOG10";
+/** A chart axis. */
+export interface Axis {
+  /** The label of the axis. */
+  label?: string | undefined;
+  /** The axis scale. By default, a linear scale is used. */
+  scale?: AxisScaleEnum | (string & {}) | undefined;
 }
-export type ColumnSortingOptionsDirectionEnum =
-  | "SORT_ORDER_UNSPECIFIED"
-  | "SORT_ORDER_NONE"
-  | "SORT_ORDER_ASCENDING"
-  | "SORT_ORDER_DESCENDING";
-/** Data structure to storing column's sort strategy */
-export interface ColumnSortingOptions {
-  /** Optional. Column name to sort data by */
-  column?: string | undefined;
-  /** Optional. A sorting direction that determines ascending or descending order. This is a legacy field kept for backwards compatibility with table. */
-  direction?: ColumnSortingOptionsDirectionEnum | (string & {}) | undefined;
-}
-export type ColumnSortingOptionsList = Array<ColumnSortingOptions>;
 export type DataSetPlotTypeEnum =
   | "PLOT_TYPE_UNSPECIFIED"
   | "LINE"
@@ -689,36 +684,41 @@ export type DataSetPlotTypeEnum =
   | "STACKED_BAR"
   | "HEATMAP";
 export type DataSetTargetAxisEnum = "TARGET_AXIS_UNSPECIFIED" | "Y1" | "Y2";
+export type ColumnSortingOptionsDirectionEnum =
+  | "SORT_ORDER_UNSPECIFIED"
+  | "SORT_ORDER_NONE"
+  | "SORT_ORDER_ASCENDING"
+  | "SORT_ORDER_DESCENDING";
+/** Data structure to storing column's sort strategy */
+export interface ColumnSortingOptions {
+  /** Optional. A sorting direction that determines ascending or descending order. This is a legacy field kept for backwards compatibility with table. */
+  direction?: ColumnSortingOptionsDirectionEnum | (string & {}) | undefined;
+  /** Optional. Column name to sort data by */
+  column?: string | undefined;
+}
+export type ColumnSortingOptionsList = Array<ColumnSortingOptions>;
 /** Groups a time series query definition with charting options. */
 export interface DataSet {
+  /** Optional. A collection of dimension columns. */
+  dimensions?: DimensionList | undefined;
+  /** A template string for naming TimeSeries in the resulting data set. This should be a string with interpolations of the form ${label_name}, which will resolve to the label's value. */
+  legendTemplate?: string | undefined;
+  /** Optional. A collection of measures. */
+  measures?: MeasureList | undefined;
+  /** Optional. The collection of breakdowns to be applied to the dataset. */
+  breakdowns?: BreakdownList | undefined;
+  /** How this data should be plotted on the chart. */
+  plotType?: DataSetPlotTypeEnum | (string & {}) | undefined;
+  /** Optional. The target axis to use for plotting the metric. */
+  targetAxis?: DataSetTargetAxisEnum | (string & {}) | undefined;
+  /** Required. Fields for querying time series data from the Stackdriver metrics API. */
+  timeSeriesQuery?: TimeSeriesQuery | undefined;
   /** Optional. The lower bound on data point frequency for this data set, implemented by specifying the minimum alignment period to use in a time series query. For example, if the data is published once every 10 minutes, the min_alignment_period should be at least 10 minutes. It would not make sense to fetch and align data at one minute intervals.For PromQL queries, this field is used to set the minimum interval for the query step, controlling data granularity. Larger values can improve performance on long time ranges. See Querying Basics and Range Queries for more details on the PromQL step. */
   minAlignmentPeriod?: string | undefined;
   /** Optional. A collection of sort options, affects the order of the data and legend. */
   sort?: ColumnSortingOptionsList | undefined;
-  /** Optional. A collection of measures. */
-  measures?: MeasureList | undefined;
-  /** Optional. A collection of dimension columns. */
-  dimensions?: DimensionList | undefined;
-  /** Optional. The collection of breakdowns to be applied to the dataset. */
-  breakdowns?: BreakdownList | undefined;
-  /** A template string for naming TimeSeries in the resulting data set. This should be a string with interpolations of the form ${label_name}, which will resolve to the label's value. */
-  legendTemplate?: string | undefined;
-  /** How this data should be plotted on the chart. */
-  plotType?: DataSetPlotTypeEnum | (string & {}) | undefined;
-  /** Required. Fields for querying time series data from the Stackdriver metrics API. */
-  timeSeriesQuery?: TimeSeriesQuery | undefined;
-  /** Optional. The target axis to use for plotting the metric. */
-  targetAxis?: DataSetTargetAxisEnum | (string & {}) | undefined;
 }
 export type DataSetList = Array<DataSet>;
-export type AxisScaleEnum = "SCALE_UNSPECIFIED" | "LINEAR" | "LOG10";
-/** A chart axis. */
-export interface Axis {
-  /** The axis scale. By default, a linear scale is used. */
-  scale?: AxisScaleEnum | (string & {}) | undefined;
-  /** The label of the axis. */
-  label?: string | undefined;
-}
 export type ChartOptionsModeEnum = "MODE_UNSPECIFIED" | "COLOR" | "X_RAY" | "STATS";
 /** Options to control visual rendering of a chart. */
 export interface ChartOptions {
@@ -729,63 +729,89 @@ export interface ChartOptions {
 }
 /** A chart that displays data on a 2D (X and Y axes) plane. */
 export interface XyChart {
-  /** Threshold lines drawn horizontally across the chart. */
-  thresholds?: ThresholdList | undefined;
-  /** Required. The data displayed in this chart. */
-  dataSets?: DataSetList | undefined;
-  /** The properties applied to the x-axis. */
-  xAxis?: Axis | undefined;
-  /** The duration used to display a comparison chart. A comparison chart simultaneously shows values from two similar-length time periods (e.g., week-over-week metrics). The duration must be positive, and it can only be applied to charts with data sets of LINE plot type. */
-  timeshiftDuration?: string | undefined;
-  /** Display options for the chart. */
-  chartOptions?: ChartOptions | undefined;
   /** The properties applied to the y-axis. */
   yAxis?: Axis | undefined;
   /** The properties applied to the y2-axis. */
   y2Axis?: Axis | undefined;
+  /** Required. The data displayed in this chart. */
+  dataSets?: DataSetList | undefined;
+  /** Threshold lines drawn horizontally across the chart. */
+  thresholds?: ThresholdList | undefined;
+  /** The duration used to display a comparison chart. A comparison chart simultaneously shows values from two similar-length time periods (e.g., week-over-week metrics). The duration must be positive, and it can only be applied to charts with data sets of LINE plot type. */
+  timeshiftDuration?: string | undefined;
+  /** The properties applied to the x-axis. */
+  xAxis?: Axis | undefined;
+  /** Display options for the chart. */
+  chartOptions?: ChartOptions | undefined;
 }
 /** Widget contains a single dashboard component and configuration of how to present the component in the dashboard. */
 export interface Widget {
-  /** Optional. If set, this widget is rendered only when the condition is evaluated to true. */
-  visibilityCondition?: VisibilityCondition | undefined;
-  /** A widget that displays a list of error groups. */
-  errorReportingPanel?: ErrorReportingPanel | undefined;
+  /** A widget that groups the other widgets by using a dropdown menu. */
+  singleViewGroup?: SingleViewGroup | undefined;
   /** A widget that displays time series data in a tabular format. */
   timeSeriesTable?: TimeSeriesTable | undefined;
-  /** A widget that displays timeseries data as a pie chart. */
-  pieChart?: PieChart | undefined;
   /** A widget that defines a section header for easier navigation of the dashboard. */
   sectionHeader?: SectionHeader | undefined;
-  /** A blank space. */
-  blank?: Empty | undefined;
-  /** A scorecard summarizing time series data. */
-  scorecard?: Scorecard | undefined;
   /** A widget that displays an input field to change the value of a template variable. */
   filterControl?: FilterControl | undefined;
+  /** A raw string or markdown displaying textual content. */
+  text?: Text | undefined;
+  /** Optional. If set, this widget is rendered only when the condition is evaluated to true. */
+  visibilityCondition?: VisibilityCondition | undefined;
+  /** A blank space. */
+  blank?: Empty | undefined;
   /** A chart of alert policy data. */
   alertChart?: AlertChart | undefined;
+  /** A scorecard summarizing time series data. */
+  scorecard?: Scorecard | undefined;
+  /** A widget that shows a stream of logs. */
+  logsPanel?: LogsPanel | undefined;
+  /** A widget that displays timeseries data as a pie chart. */
+  pieChart?: PieChart | undefined;
+  /** A widget that displays a list of error groups. */
+  errorReportingPanel?: ErrorReportingPanel | undefined;
+  /** Optional. The widget id. Ids may be made up of alphanumerics, dashes and underscores. Widget ids are optional. */
+  id?: string | undefined;
+  /** A widget that shows list of incidents. */
+  incidentList?: IncidentList | undefined;
   /** Optional. The title of the widget. */
   title?: string | undefined;
   /** Optional. Represents a time range for the widget. When set, this time range will override the dashboard time range. Supported for line, stacked area and stacked bar widgets only. */
   timeRange?: TimeRange | undefined;
-  /** A widget that shows list of incidents. */
-  incidentList?: IncidentList | undefined;
   /** A widget that groups the other widgets. All widgets that are within the area spanned by the grouping widget are considered member widgets. */
   collapsibleGroup?: CollapsibleGroup | undefined;
-  /** Optional. The widget id. Ids may be made up of alphanumerics, dashes and underscores. Widget ids are optional. */
-  id?: string | undefined;
-  /** A widget that shows a stream of logs. */
-  logsPanel?: LogsPanel | undefined;
-  /** A raw string or markdown displaying textual content. */
-  text?: Text | undefined;
   /** A widget that displays data as a treemap. */
   treemap?: Treemap | undefined;
-  /** A widget that groups the other widgets by using a dropdown menu. */
-  singleViewGroup?: SingleViewGroup | undefined;
   /** A chart of time series data. */
   xyChart?: XyChart | undefined;
 }
 export type WidgetList = Array<Widget>;
+/** Defines the layout properties and content for a row. */
+export interface Row {
+  /** The relative weight of this row. The row weight is used to adjust the height of rows on the screen (relative to peers). Greater the weight, greater the height of the row on the screen. If omitted, a value of 1 is used while rendering. */
+  weight?: string | undefined;
+  /** The display widgets arranged horizontally in this row. */
+  widgets?: WidgetList | undefined;
+}
+export type RowList = Array<Row>;
+/** A simplified layout that divides the available space into rows and arranges a set of widgets horizontally in each row. */
+export interface RowLayout {
+  /** The rows of content to display. */
+  rows?: RowList | undefined;
+}
+/** Defines the layout properties and content for a column. */
+export interface Column {
+  /** The relative weight of this column. The column weight is used to adjust the width of columns on the screen (relative to peers). Greater the weight, greater the width of the column on the screen. If omitted, a value of 1 is used while rendering. */
+  weight?: string | undefined;
+  /** The display widgets arranged vertically in this column. */
+  widgets?: WidgetList | undefined;
+}
+export type ColumnList = Array<Column>;
+/** A simplified layout that divides the available space into vertical columns and arranges a set of widgets vertically in each column. */
+export interface ColumnLayout {
+  /** The columns of content to display. */
+  columns?: ColumnList | undefined;
+}
 /** A basic layout divides the available space into vertical columns of equal width and arranges a list of widgets using a row-first strategy. */
 export interface GridLayout {
   /** The number of columns into which the view's width is divided. If omitted or set to zero, a system default will be used while rendering. */
@@ -795,24 +821,24 @@ export interface GridLayout {
 }
 /** A single tile in the mosaic. The placement and size of the tile are configurable. */
 export interface Tile {
-  /** The informational widget contained in the tile. For example an XyChart. */
-  widget?: Widget | undefined;
-  /** The height of the tile, measured in grid blocks. Tiles must have a minimum height of 1. */
-  height?: number | undefined;
-  /** The width of the tile, measured in grid blocks. Tiles must have a minimum width of 1. */
-  width?: number | undefined;
   /** The zero-indexed position of the tile in grid blocks relative to the left edge of the grid. Tiles must be contained within the specified number of columns. x_pos cannot be negative. */
   xPos?: number | undefined;
   /** The zero-indexed position of the tile in grid blocks relative to the top edge of the grid. y_pos cannot be negative. */
   yPos?: number | undefined;
+  /** The width of the tile, measured in grid blocks. Tiles must have a minimum width of 1. */
+  width?: number | undefined;
+  /** The height of the tile, measured in grid blocks. Tiles must have a minimum height of 1. */
+  height?: number | undefined;
+  /** The informational widget contained in the tile. For example an XyChart. */
+  widget?: Widget | undefined;
 }
 export type TileList = Array<Tile>;
 /** A mosaic layout divides the available space into a grid of blocks, and overlays the grid with tiles. Unlike GridLayout, tiles may span multiple grid blocks and can be placed at arbitrary locations in the grid. */
 export interface MosaicLayout {
-  /** The number of columns in the mosaic grid. The number of columns must be between 1 and 48, inclusive. */
-  columns?: number | undefined;
   /** The tiles to display. */
   tiles?: TileList | undefined;
+  /** The number of columns in the mosaic grid. The number of columns must be between 1 and 48, inclusive. */
+  columns?: number | undefined;
 }
 export type EventAnnotationEventTypeEnum =
   | "EVENT_TYPE_UNSPECIFIED"
@@ -848,23 +874,29 @@ export type EventAnnotationEventTypeEnum =
 export interface EventAnnotation {
   /** string filtering the events - event dependant. Example values: "resource.labels.pod_name = 'pod-1'" "protoPayload.authenticationInfo.principalEmail='user@example.com'" */
   filter?: string | undefined;
-  /** Solely for UI display. Should not be used programmatically. */
-  displayName?: string | undefined;
   /** Whether or not to show the events on the dashboard by default */
   enabled?: boolean | undefined;
   /** The type of event to display. */
   eventType?: EventAnnotationEventTypeEnum | (string & {}) | undefined;
   /** Per annotation level override for the names of logging resources to search for events. Currently only projects are supported. If both this field and the per annotation field is empty, it will default to the host project. Limit: 50 projects. For example: "projects/another-project-id" */
   resourceNames?: StringList | undefined;
+  /** Solely for UI display. Should not be used programmatically. */
+  displayName?: string | undefined;
 }
 export type EventAnnotationList = Array<EventAnnotation>;
 /** Dashboard-level configuration for annotations */
 export interface DashboardAnnotations {
-  /** List of annotation configurations for this dashboard. Each entry specifies one event type. */
-  eventAnnotations?: EventAnnotationList | undefined;
   /** Dashboard level defaults for names of logging resources to search for events. Currently only projects are supported. Each individual EventAnnotation may have its own overrides. If both this field and the per annotation field is empty, then the scoping project is used. Limit: 50 projects. For example: "projects/some-project-id" */
   defaultResourceNames?: StringList | undefined;
+  /** List of annotation configurations for this dashboard. Each entry specifies one event type. */
+  eventAnnotations?: EventAnnotationList | undefined;
 }
+/** An array of strings */
+export interface StringArray {
+  /** The values of the array */
+  values?: StringList | undefined;
+}
+export type DashboardFilterValueTypeEnum = "VALUE_TYPE_UNSPECIFIED" | "STRING" | "STRING_ARRAY";
 export type DashboardFilterFilterTypeEnum =
   | "FILTER_TYPE_UNSPECIFIED"
   | "RESOURCE_LABEL"
@@ -873,64 +905,38 @@ export type DashboardFilterFilterTypeEnum =
   | "SYSTEM_METADATA_LABEL"
   | "GROUP"
   | "VALUE_ONLY";
-export type DashboardFilterValueTypeEnum = "VALUE_TYPE_UNSPECIFIED" | "STRING" | "STRING_ARRAY";
-/** An array of strings */
-export interface StringArray {
-  /** The values of the array */
-  values?: StringList | undefined;
-}
 /** A filter to reduce the amount of data charted in relevant widgets. */
 export interface DashboardFilter {
-  /** The specified filter type */
-  filterType?: DashboardFilterFilterTypeEnum | (string & {}) | undefined;
   /** The placeholder text that can be referenced in a filter string or MQL query. If omitted, the dashboard filter will be applied to all relevant widgets in the dashboard. */
   templateVariable?: string | undefined;
-  /** The type of the filter value. If value_type is not provided, it will be inferred from the default_value. If neither value_type nor default_value is provided, value_type will be set to STRING by default. */
-  valueType?: DashboardFilterValueTypeEnum | (string & {}) | undefined;
   /** A variable-length string value. If this field is set, value_type must be set to STRING or VALUE_TYPE_UNSPECIFIED */
   stringValue?: string | undefined;
   /** A list of possible string values for the filter */
   stringArray?: StringArray | undefined;
   /** Optional. The key for the label. This must be omitted if the filter_type is VALUE_ONLY but is required otherwise. */
   labelKey?: string | undefined;
-  /** An array of variable-length string values. If this field is set, value_type must be set to STRING_ARRAY or VALUE_TYPE_UNSPECIFIED */
-  stringArrayValue?: StringArray | undefined;
+  /** The type of the filter value. If value_type is not provided, it will be inferred from the default_value. If neither value_type nor default_value is provided, value_type will be set to STRING by default. */
+  valueType?: DashboardFilterValueTypeEnum | (string & {}) | undefined;
   /** A query to run to fetch possible values for the filter. Only OpsAnalyticsQueries are supported */
   timeSeriesQuery?: TimeSeriesQuery | undefined;
+  /** The specified filter type */
+  filterType?: DashboardFilterFilterTypeEnum | (string & {}) | undefined;
+  /** An array of variable-length string values. If this field is set, value_type must be set to STRING_ARRAY or VALUE_TYPE_UNSPECIFIED */
+  stringArrayValue?: StringArray | undefined;
 }
 export type DashboardFilterList = Array<DashboardFilter>;
-/** Defines the layout properties and content for a row. */
-export interface Row {
-  /** The display widgets arranged horizontally in this row. */
-  widgets?: WidgetList | undefined;
-  /** The relative weight of this row. The row weight is used to adjust the height of rows on the screen (relative to peers). Greater the weight, greater the height of the row on the screen. If omitted, a value of 1 is used while rendering. */
-  weight?: string | undefined;
-}
-export type RowList = Array<Row>;
-/** A simplified layout that divides the available space into rows and arranges a set of widgets horizontally in each row. */
-export interface RowLayout {
-  /** The rows of content to display. */
-  rows?: RowList | undefined;
-}
-/** Defines the layout properties and content for a column. */
-export interface Column {
-  /** The relative weight of this column. The column weight is used to adjust the width of columns on the screen (relative to peers). Greater the weight, greater the width of the column on the screen. If omitted, a value of 1 is used while rendering. */
-  weight?: string | undefined;
-  /** The display widgets arranged vertically in this column. */
-  widgets?: WidgetList | undefined;
-}
-export type ColumnList = Array<Column>;
-/** A simplified layout that divides the available space into vertical columns and arranges a set of widgets vertically in each column. */
-export interface ColumnLayout {
-  /** The columns of content to display. */
-  columns?: ColumnList | undefined;
-}
 /** A Google Stackdriver dashboard. Dashboards define the content and layout of pages in the Stackdriver web application. */
 export interface Dashboard {
   /** Labels applied to the dashboard */
   labels?: StringMap | undefined;
+  /** The content is divided into equally spaced rows and the widgets are arranged horizontally. */
+  rowLayout?: RowLayout | undefined;
   /** Required. The mutable, human-readable name. */
   displayName?: string | undefined;
+  /** The content is divided into equally spaced columns and the widgets are arranged vertically. */
+  columnLayout?: ColumnLayout | undefined;
+  /** Identifier. The resource name of the dashboard. */
+  name?: string | undefined;
   /** Content is arranged with a basic layout that re-flows a simple list of informational elements like widgets or tiles. */
   gridLayout?: GridLayout | undefined;
   /** etag is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. An etag is returned in the response to GetDashboard, and users are expected to put that etag in the request to UpdateDashboard to ensure that their change will be applied to the same version of the Dashboard configuration. The field should not be passed during dashboard creation. */
@@ -941,18 +947,12 @@ export interface Dashboard {
   annotations?: DashboardAnnotations | undefined;
   /** Filters to reduce the amount of data charted based on the filter criteria. */
   dashboardFilters?: DashboardFilterList | undefined;
-  /** The content is divided into equally spaced rows and the widgets are arranged horizontally. */
-  rowLayout?: RowLayout | undefined;
-  /** The content is divided into equally spaced columns and the widgets are arranged vertically. */
-  columnLayout?: ColumnLayout | undefined;
-  /** Identifier. The resource name of the dashboard. */
-  name?: string | undefined;
 }
 export interface CreateProjectsDashboardsRequest extends Dashboard {
-  /** Required. The project on which to execute the request. The format is: projects/[PROJECT_ID_OR_NUMBER] The [PROJECT_ID_OR_NUMBER] must match the dashboard resource name. */
-  parent: string;
   /** If set, validate the request and preview the review, but do not actually save it. */
   validateOnly?: boolean | undefined;
+  /** Required. The project on which to execute the request. The format is: projects/[PROJECT_ID_OR_NUMBER] The [PROJECT_ID_OR_NUMBER] must match the dashboard resource name. */
+  parent: string;
 }
 export interface DeleteLocationsGlobalMetricsScopesProjectsRequest {
   /** Required. The resource name of the MonitoredProject. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER}Authorization requires the following Google IAM (https://cloud.google.com/iam) permissions on both the Metrics Scope and on the MonitoredProject: monitoring.metricsScopes.link */
@@ -969,12 +969,12 @@ export interface GetLocationsGlobalMetricsScopesRequest {
 export type MonitoredProjectList = Array<MonitoredProject>;
 /** Represents a Metrics Scope (https://cloud.google.com/monitoring/settings#concept-scope) in Cloud Monitoring, which specifies one or more Google projects and zero or more AWS accounts to monitor together. */
 export interface MetricsScope {
+  /** Output only. The time when this Metrics Scope was created. */
+  createTime?: string | undefined;
   /** Output only. The time when this Metrics Scope record was last updated. */
   updateTime?: string | undefined;
   /** Immutable. The resource name of the Monitoring Metrics Scope. On input, the resource name can be specified with the scoping project ID or number. On output, the resource name is specified with the scoping project number. Example: locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER} */
   name?: string | undefined;
-  /** Output only. The time when this Metrics Scope was created. */
-  createTime?: string | undefined;
   /** Output only. The list of projects monitored by this Metrics Scope. */
   monitoredProjects?: MonitoredProjectList | undefined;
 }
@@ -988,27 +988,27 @@ export interface GetProjectsDashboardsRequest {
 }
 /** QueryLabelsRequest holds all parameters of the Prometheus upstream API for returning a list of label names. */
 export interface QueryLabelsRequest {
+  /** A list of matchers encoded in the Prometheus label matcher format to constrain the values to series that satisfy them. */
+  match?: string | undefined;
   /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
   end?: string | undefined;
   /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
   start?: string | undefined;
-  /** A list of matchers encoded in the Prometheus label matcher format to constrain the values to series that satisfy them. */
-  match?: string | undefined;
 }
 export interface LabelsProjectsLocationPrometheusApiV1Request extends QueryLabelsRequest {
-  /** Location of the resource information. Has to be "global" now. */
-  location: string;
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
   name: string;
+  /** Location of the resource information. Has to be "global" now. */
+  location: string;
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page.This message can be used both in streaming and non-streaming API methods in the request as well as the response.It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body.Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
-  /** The HTTP request/response body as raw binary. */
-  data?: string | undefined;
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
   extensions?: DocumentMapList | undefined;
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
+  /** The HTTP request/response body as raw binary. */
+  data?: string | undefined;
 }
 export interface ListMetricsScopesByMonitoredProjectLocationsGlobalMetricsScopesRequest {
   /** Required. The resource name of the Monitored Project being requested. Example: projects/{MONITORED_PROJECT_ID_OR_NUMBER} */
@@ -1021,28 +1021,28 @@ export interface ListMetricsScopesByMonitoredProjectResponse {
   metricsScopes?: MetricsScopeList | undefined;
 }
 export interface ListProjectsDashboardsRequest {
-  /** Required. The scope of the dashboards to list. The format is: projects/[PROJECT_ID_OR_NUMBER] */
-  parent: string;
   /** A positive number that is the maximum number of results to return. If unspecified, a default of 1000 is used. */
   pageSize?: number | undefined;
   /** Optional. If this field is not empty then it must contain the nextPageToken value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call. */
   pageToken?: string | undefined;
+  /** Required. The scope of the dashboards to list. The format is: projects/[PROJECT_ID_OR_NUMBER] */
+  parent: string;
 }
 export type DashboardList = Array<Dashboard>;
 /** The ListDashboards request. */
 export interface ListDashboardsResponse {
-  /** The list of requested dashboards. */
-  dashboards?: DashboardList | undefined;
   /** If there are more results than have been returned, then this field is set to a non-empty value. To see the additional results, use that value as page_token in the next call to this method. */
   nextPageToken?: string | undefined;
+  /** The list of requested dashboards. */
+  dashboards?: DashboardList | undefined;
 }
 export interface ListProjectsLocationPrometheusApiV1MetadataRequest {
-  /** Maximum number of metrics to return. */
-  limit?: string | undefined;
   /** Location of the resource information. Has to be "global" for now. */
   location: string;
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
   name: string;
+  /** Maximum number of metrics to return. */
+  limit?: string | undefined;
   /** The metric name for which to query metadata. If unset, all metric metadata is returned. */
   metric?: string | undefined;
 }
@@ -1054,59 +1054,59 @@ export interface PatchProjectsDashboardsRequest extends Omit<Dashboard, "name"> 
 }
 /** QueryExemplarsRequest holds all parameters of the Prometheus upstream API for querying exemplars. */
 export interface QueryExemplarsRequest {
-  /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
-  end?: string | undefined;
   /** A PromQL query string. Query language documentation: https://prometheus.io/docs/prometheus/latest/querying/basics/. */
   query?: string | undefined;
+  /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
+  end?: string | undefined;
   /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
   start?: string | undefined;
 }
 export interface Query_exemplarsProjectsLocationPrometheusApiV1Request extends QueryExemplarsRequest {
-  /** Location of the resource information. Has to be "global" now. */
-  location: string;
   /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
   name: string;
+  /** Location of the resource information. Has to be "global" now. */
+  location: string;
 }
 /** QueryRangeRequest holds all parameters of the Prometheus upstream range query API plus GCM specific parameters. */
 export interface QueryRangeRequest {
-  /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
-  end?: string | undefined;
   /** An upper bound timeout for the query. Either a Prometheus duration string (https://prometheus.io/docs/prometheus/latest/querying/basics/#time-durations) or floating point seconds. This non-standard encoding must be used for compatibility with the open source API. Clients may still implement timeouts at the connection level while ignoring this field. */
   timeout?: string | undefined;
-  /** A PromQL query string. Query language documentation: https://prometheus.io/docs/prometheus/latest/querying/basics/. */
-  query?: string | undefined;
   /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
   start?: string | undefined;
+  /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
+  end?: string | undefined;
+  /** A PromQL query string. Query language documentation: https://prometheus.io/docs/prometheus/latest/querying/basics/. */
+  query?: string | undefined;
   /** The resolution of query result. Either a Prometheus duration string (https://prometheus.io/docs/prometheus/latest/querying/basics/#time-durations) or floating point seconds. This non-standard encoding must be used for compatibility with the open source API. Clients may still implement timeouts at the connection level while ignoring this field. */
   step?: string | undefined;
 }
 export interface Query_rangeProjectsLocationPrometheusApiV1Request extends QueryRangeRequest {
-  /** Location of the resource information. Has to be "global" now. */
-  location: string;
   /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
   name: string;
+  /** Location of the resource information. Has to be "global" now. */
+  location: string;
 }
 /** QueryInstantRequest holds all parameters of the Prometheus upstream instant query API plus GCM specific parameters. */
 export interface QueryInstantRequest {
-  /** The single point in time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
-  time?: string | undefined;
   /** An upper bound timeout for the query. Either a Prometheus duration string (https://prometheus.io/docs/prometheus/latest/querying/basics/#time-durations) or floating point seconds. This non-standard encoding must be used for compatibility with the open source API. Clients may still implement timeouts at the connection level while ignoring this field. */
   timeout?: string | undefined;
+  /** The single point in time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
+  time?: string | undefined;
   /** A PromQL query string. Query language documentation: https://prometheus.io/docs/prometheus/latest/querying/basics/. */
   query?: string | undefined;
 }
 export interface QueryProjectsLocationPrometheusApiV1Request extends QueryInstantRequest {
-  /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
-  name: string;
   /** Location of the resource information. Has to be "global" now. */
   location: string;
+  /** Required. The project on which to execute the request. Data associcated with the project's workspace stored under the The format is: projects/PROJECT_ID_OR_NUMBER. Open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. */
+  name: string;
 }
 /** QuerySeries holds all parameters of the Prometheus upstream API for querying series. */
 export interface QuerySeriesRequest {
-  /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
-  start?: string | undefined;
   /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
   end?: string | undefined;
+  /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
+  start?: string | undefined;
 }
 export interface SeriesProjectsLocationPrometheusApiV1Request extends QuerySeriesRequest {
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
@@ -1115,16 +1115,16 @@ export interface SeriesProjectsLocationPrometheusApiV1Request extends QuerySerie
   location: string;
 }
 export interface ValuesProjectsLocationPrometheusApiV1LabelRequest {
-  /** The label name for which values are queried. */
-  label: string;
-  /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
-  start?: string | undefined;
   /** Required. The workspace on which to execute the request. It is not part of the open source API but used as a request path prefix to distinguish different virtual Prometheus instances of Google Prometheus Engine. The format is: projects/PROJECT_ID_OR_NUMBER. */
   name: string;
-  /** A list of matchers encoded in the Prometheus label matcher format to constrain the values to series that satisfy them. */
-  match?: string | undefined;
   /** The end time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
   end?: string | undefined;
+  /** The start time to evaluate the query for. Either floating point UNIX seconds or RFC3339 formatted timestamp. */
+  start?: string | undefined;
+  /** The label name for which values are queried. */
+  label: string;
+  /** A list of matchers encoded in the Prometheus label matcher format to constrain the values to series that satisfy them. */
+  match?: string | undefined;
   /** Location of the resource information. Has to be "global" now. */
   location: string;
 }
@@ -1165,7 +1165,7 @@ export const createProjectsDashboards: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<CreateProjectsDashboardsRequest>,
-  output: __S(625, __c19, 17) as any as S.Schema<Dashboard>,
+  output: __S(623, __c19, 15) as any as S.Schema<Dashboard>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1267,7 +1267,7 @@ export const getProjectsDashboards: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetProjectsDashboardsRequest>,
-  output: __S(625, __c19, 17) as any as S.Schema<Dashboard>,
+  output: __S(623, __c19, 15) as any as S.Schema<Dashboard>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1376,7 +1376,7 @@ export const patchProjectsDashboards: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<PatchProjectsDashboardsRequest>,
-  output: __S(625, __c19, 17) as any as S.Schema<Dashboard>,
+  output: __S(623, __c19, 15) as any as S.Schema<Dashboard>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1522,9 +1522,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          match: S.optional(S.String),
           end: S.optional(S.String),
           start: S.optional(S.String),
-          match: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryLabelsRequest" });
     case 1:
@@ -1532,8 +1532,8 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
-            location: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
+            location: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1550,9 +1550,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.String),
           extensions: S.optional(__S(449, __c14, 1)),
           contentType: S.optional(S.String),
+          data: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
@@ -1588,9 +1588,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1600,12 +1600,12 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsDashboardsRequest" });
     case 1:
-      return S.Array(__S(625, __c19, 17));
+      return S.Array(__S(623, __c19, 15));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dashboards: S.optional(__S(129, __c4, 1)),
           nextPageToken: S.optional(S.String),
+          dashboards: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ListDashboardsResponse" });
   }
@@ -1615,9 +1615,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
+          limit: S.optional(S.String.pipe(T.Query())),
           metric: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1634,7 +1634,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(625, __c19, 17),
+          __S(623, __c19, 15),
           S.Struct({
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -1654,8 +1654,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
           query: S.optional(S.String),
+          end: S.optional(S.String),
           start: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryExemplarsRequest" });
@@ -1664,8 +1664,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
-            location: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
+            location: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1682,10 +1682,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
           timeout: S.optional(S.String),
-          query: S.optional(S.String),
           start: S.optional(S.String),
+          end: S.optional(S.String),
+          query: S.optional(S.String),
           step: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryRangeRequest" });
@@ -1694,8 +1694,8 @@ function __c8(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
-            location: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
+            location: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1712,8 +1712,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          time: S.optional(S.String),
           timeout: S.optional(S.String),
+          time: S.optional(S.String),
           query: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryInstantRequest" });
@@ -1722,8 +1722,8 @@ function __c9(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             location: S.String.pipe(T.Label()),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1740,8 +1740,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(S.String),
           end: S.optional(S.String),
+          start: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuerySeriesRequest" });
     case 1:
@@ -1767,11 +1767,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          label: S.String.pipe(T.Label()),
-          start: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          match: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
+          start: S.optional(S.String.pipe(T.Query())),
+          label: S.String.pipe(T.Label()),
+          match: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1807,19 +1807,19 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(449, __c14, 1)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          response: S.optional(__S(448, __c14, 0)),
           error: S.optional(__S(416, __c13, 0)),
           metadata: S.optional(__S(448, __c14, 0)),
-          response: S.optional(__S(448, __c14, 0)),
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1837,9 +1837,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
           isTombstoned: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MonitoredProject" });
   }
@@ -1849,10 +1849,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(625, __c19, 17),
+          __S(623, __c19, 15),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1871,126 +1871,127 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          comparator: S.optional(S.String),
-          templateVariable: S.optional(S.String),
-          templateVariableValue: S.optional(S.String),
+          displayType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TemplateVariableCondition" });
+      ).annotate({ identifier: "SingleViewGroup" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          templateVariableCondition: S.optional(__S(545, __c17, 1)),
+          direction: S.optional(S.String),
+          color: S.optional(S.String),
+          targetAxis: S.optional(S.String),
+          label: S.optional(S.String),
+          value: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "VisibilityCondition" });
+      ).annotate({ identifier: "Threshold" });
     case 3:
-      return S.Array(S.String);
+      return S.Array(__S(546, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(547, __c17, 3)),
-          versions: S.optional(__S(547, __c17, 3)),
-          projectNames: S.optional(__S(547, __c17, 3)),
+          column: S.optional(S.String),
+          alignment: S.optional(S.String),
+          visible: S.optional(S.Boolean),
+          thresholds: S.optional(__S(547, __c17, 3)),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ErrorReportingPanel" });
+      ).annotate({ identifier: "ColumnSettings" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          color: S.optional(S.String),
-          value: S.optional(S.Number),
-          targetAxis: S.optional(S.String),
-          direction: S.optional(S.String),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Threshold" });
+      return S.Array(__S(548, __c17, 4));
     case 6:
-      return S.Array(__S(549, __c17, 5));
+      return S.Array(S.String);
     case 7:
       return S.suspend(() =>
         S.Struct({
-          column: S.optional(S.String),
-          thresholds: S.optional(__S(550, __c17, 6)),
-          displayName: S.optional(S.String),
-          visible: S.optional(S.Boolean),
-          alignment: S.optional(S.String),
+          key: S.optional(S.String),
+          value: S.optional(__S(550, __c17, 6)),
         }),
-      ).annotate({ identifier: "ColumnSettings" });
+      ).annotate({ identifier: "SpanAttributeFilter" });
     case 8:
       return S.Array(__S(551, __c17, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          groupByFields: S.optional(__S(547, __c17, 3)),
-          crossSeriesReducer: S.optional(S.String),
-          alignmentPeriod: S.optional(S.String),
-          perSeriesAligner: S.optional(S.String),
+          maxDuration: S.optional(S.String),
+          applicationIds: S.optional(__S(550, __c17, 6)),
+          apphubServices: S.optional(__S(550, __c17, 6)),
+          services: S.optional(__S(550, __c17, 6)),
+          attributes: S.optional(__S(552, __c17, 8)),
+          kinds: S.optional(__S(550, __c17, 6)),
+          displayNames: S.optional(__S(550, __c17, 6)),
+          isRootSpan: S.optional(S.Boolean),
+          minDuration: S.optional(S.String),
+          status: S.optional(__S(550, __c17, 6)),
+          apphubWorkloads: S.optional(__S(550, __c17, 6)),
         }),
-      ).annotate({ identifier: "Aggregation" });
+      ).annotate({ identifier: "SpanFilters" });
     case 10:
+      return S.suspend(() =>
+        S.Struct({
+          spanFilters: S.optional(__S(553, __c17, 9)),
+          resourceContainer: S.optional(S.String),
+          spanDataValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TraceQuery" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          rankingMethod: S.optional(S.String),
+          numTimeSeries: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "StatisticalTimeSeriesFilter" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          rankingMethod: S.optional(S.String),
-          direction: S.optional(S.String),
-          interval: S.optional(__S(554, __c17, 10)),
-          numTimeSeries: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PickTimeSeriesFilter" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          numTimeSeries: S.optional(S.Number),
-          rankingMethod: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StatisticalTimeSeriesFilter" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          secondaryAggregation: S.optional(__S(553, __c17, 9)),
-          pickTimeSeriesFilter: S.optional(__S(555, __c17, 11)),
-          filter: S.optional(S.String),
-          statisticalTimeSeriesFilter: S.optional(__S(556, __c17, 12)),
-          aggregation: S.optional(__S(553, __c17, 9)),
+          direction: S.optional(S.String),
+          interval: S.optional(__S(556, __c17, 12)),
+          rankingMethod: S.optional(S.String),
+          numTimeSeries: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "TimeSeriesFilter" });
+      ).annotate({ identifier: "PickTimeSeriesFilter" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          value: S.optional(__S(547, __c17, 3)),
+          perSeriesAligner: S.optional(S.String),
+          groupByFields: S.optional(__S(550, __c17, 6)),
+          alignmentPeriod: S.optional(S.String),
+          crossSeriesReducer: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SpanAttributeFilter" });
+      ).annotate({ identifier: "Aggregation" });
     case 15:
-      return S.Array(__S(558, __c17, 14));
+      return S.suspend(() =>
+        S.Struct({
+          statisticalTimeSeriesFilter: S.optional(__S(555, __c17, 11)),
+          pickTimeSeriesFilter: S.optional(__S(557, __c17, 13)),
+          secondaryAggregation: S.optional(__S(558, __c17, 14)),
+          filter: S.optional(S.String),
+          aggregation: S.optional(__S(558, __c17, 14)),
+        }),
+      ).annotate({ identifier: "TimeSeriesFilter" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          apphubWorkloads: S.optional(__S(547, __c17, 3)),
-          displayNames: S.optional(__S(547, __c17, 3)),
-          maxDuration: S.optional(S.String),
-          status: S.optional(__S(547, __c17, 3)),
-          kinds: S.optional(__S(547, __c17, 3)),
-          applicationIds: S.optional(__S(547, __c17, 3)),
-          apphubServices: S.optional(__S(547, __c17, 3)),
-          minDuration: S.optional(S.String),
-          services: S.optional(__S(547, __c17, 3)),
-          attributes: S.optional(__S(559, __c17, 15)),
-          isRootSpan: S.optional(S.Boolean),
+          filter: S.optional(S.String),
+          aggregation: S.optional(__S(558, __c17, 14)),
         }),
-      ).annotate({ identifier: "SpanFilters" });
+      ).annotate({ identifier: "RatioPart" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          spanDataValue: S.optional(S.String),
-          spanFilters: S.optional(__S(560, __c17, 16)),
-          resourceContainer: S.optional(S.String),
+          statisticalTimeSeriesFilter: S.optional(__S(555, __c17, 11)),
+          denominator: S.optional(__S(560, __c17, 16)),
+          secondaryAggregation: S.optional(__S(558, __c17, 14)),
+          numerator: S.optional(__S(560, __c17, 16)),
+          pickTimeSeriesFilter: S.optional(__S(557, __c17, 13)),
         }),
-      ).annotate({ identifier: "TraceQuery" });
+      ).annotate({ identifier: "TimeSeriesFilterRatio" });
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -2000,96 +2001,107 @@ function __c17(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          aggregation: S.optional(__S(553, __c17, 9)),
-          filter: S.optional(S.String),
+          prometheusQuery: S.optional(S.String),
+          unitOverride: S.optional(S.String),
+          outputFullDuration: S.optional(S.Boolean),
+          timeSeriesQueryLanguage: S.optional(S.String),
+          traceQuery: S.optional(__S(554, __c17, 10)),
+          timeSeriesFilter: S.optional(__S(559, __c17, 15)),
+          timeSeriesFilterRatio: S.optional(__S(561, __c17, 17)),
+          opsAnalyticsQuery: S.optional(__S(562, __c17, 18)),
         }),
-      ).annotate({ identifier: "RatioPart" });
+      ).annotate({ identifier: "TimeSeriesQuery" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          statisticalTimeSeriesFilter: S.optional(__S(556, __c17, 12)),
-          numerator: S.optional(__S(563, __c17, 19)),
-          denominator: S.optional(__S(563, __c17, 19)),
-          secondaryAggregation: S.optional(__S(553, __c17, 9)),
-          pickTimeSeriesFilter: S.optional(__S(555, __c17, 11)),
+          shownColumns: S.optional(__S(550, __c17, 6)),
         }),
-      ).annotate({ identifier: "TimeSeriesFilterRatio" });
+      ).annotate({ identifier: "TableDisplayOptions" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          outputFullDuration: S.optional(S.Boolean),
-          unitOverride: S.optional(S.String),
-          timeSeriesFilter: S.optional(__S(557, __c17, 13)),
-          traceQuery: S.optional(__S(561, __c17, 17)),
-          opsAnalyticsQuery: S.optional(__S(562, __c17, 18)),
-          timeSeriesFilterRatio: S.optional(__S(564, __c17, 20)),
-          prometheusQuery: S.optional(S.String),
-          timeSeriesQueryLanguage: S.optional(S.String),
+          tableTemplate: S.optional(S.String),
+          timeSeriesQuery: S.optional(__S(563, __c17, 19)),
+          minAlignmentPeriod: S.optional(S.String),
+          tableDisplayOptions: S.optional(__S(564, __c17, 20)),
         }),
-      ).annotate({ identifier: "TimeSeriesQuery" });
+      ).annotate({ identifier: "TableDataSet" });
     case 22:
-      return S.suspend(() =>
-        S.Struct({
-          shownColumns: S.optional(__S(547, __c17, 3)),
-        }),
-      ).annotate({ identifier: "TableDisplayOptions" });
+      return S.Array(__S(565, __c17, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          tableTemplate: S.optional(S.String),
-          minAlignmentPeriod: S.optional(S.String),
-          timeSeriesQuery: S.optional(__S(565, __c17, 21)),
-          tableDisplayOptions: S.optional(__S(566, __c17, 22)),
+          columnSettings: S.optional(__S(549, __c17, 5)),
+          dataSets: S.optional(__S(566, __c17, 22)),
+          metricVisualization: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TableDataSet" });
+      ).annotate({ identifier: "TimeSeriesTable" });
     case 24:
-      return S.Array(__S(567, __c17, 23));
+      return S.suspend(() =>
+        S.Struct({
+          subtitle: S.optional(S.String),
+          dividerBelow: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SectionHeader" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          metricVisualization: S.optional(S.String),
-          columnSettings: S.optional(__S(552, __c17, 8)),
-          dataSets: S.optional(__S(568, __c17, 24)),
+          templateVariable: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeSeriesTable" });
+      ).annotate({ identifier: "FilterControl" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
+          fontSize: S.optional(S.String),
+          pointerLocation: S.optional(S.String),
+          horizontalAlignment: S.optional(S.String),
+          padding: S.optional(S.String),
+          verticalAlignment: S.optional(S.String),
+          backgroundColor: S.optional(S.String),
+          textColor: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Parameter" });
+      ).annotate({ identifier: "TextStyle" });
     case 27:
-      return S.Array(__S(570, __c17, 26));
+      return S.suspend(() =>
+        S.Struct({
+          style: S.optional(__S(570, __c17, 26)),
+          format: S.optional(S.String),
+          content: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Text" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          parameters: S.optional(__S(571, __c17, 27)),
+          templateVariableValue: S.optional(S.String),
+          comparator: S.optional(S.String),
+          templateVariable: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AggregationFunction" });
+      ).annotate({ identifier: "TemplateVariableCondition" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          column: S.optional(S.String),
-          aggregationFunction: S.optional(__S(572, __c17, 28)),
+          templateVariableCondition: S.optional(__S(572, __c17, 28)),
         }),
-      ).annotate({ identifier: "Measure" });
+      ).annotate({ identifier: "VisibilityCondition" });
     case 30:
-      return S.Array(__S(573, __c17, 29));
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AlertChart" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          xMin: S.optional(S.Number),
-          column: S.optional(S.String),
-          floatBinSize: S.optional(S.Number),
           columnType: S.optional(S.String),
-          sortColumn: S.optional(S.String),
-          maxBinCount: S.optional(S.Number),
-          xMax: S.optional(S.Number),
-          numericBinSize: S.optional(S.Number),
-          timeBinSize: S.optional(S.String),
+          xMin: S.optional(S.Number),
           sortOrder: S.optional(S.String),
+          column: S.optional(S.String),
+          sortColumn: S.optional(S.String),
+          numericBinSize: S.optional(S.Number),
+          maxBinCount: S.optional(S.Number),
+          floatBinSize: S.optional(S.Number),
+          timeBinSize: S.optional(S.String),
+          xMax: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Dimension" });
   }
@@ -2101,191 +2113,179 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          minAlignmentPeriod: S.optional(S.String),
-          timeSeriesQuery: S.optional(__S(565, __c17, 21)),
-          measures: S.optional(__S(574, __c17, 30)),
-          dimensions: S.optional(__S(576, __c18, 0)),
-          sliceNameTemplate: S.optional(S.String),
+          intValue: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PieChartDataSet" });
+      ).annotate({ identifier: "Parameter" });
     case 2:
       return S.Array(__S(577, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          chartType: S.optional(S.String),
-          showLabels: S.optional(S.Boolean),
-          dataSets: S.optional(__S(578, __c18, 2)),
+          parameters: S.optional(__S(578, __c18, 2)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PieChart" });
+      ).annotate({ identifier: "AggregationFunction" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dividerBelow: S.optional(S.Boolean),
-          subtitle: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SectionHeader" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          sparkChartType: S.optional(S.String),
-          minAlignmentPeriod: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SparkChartView" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
+          aggregationFunction: S.optional(__S(579, __c18, 3)),
+          column: S.optional(S.String),
           sortOrder: S.optional(S.String),
           limit: S.optional(S.Number),
-          column: S.optional(S.String),
-          aggregationFunction: S.optional(__S(572, __c17, 28)),
         }),
       ).annotate({ identifier: "Breakdown" });
-    case 7:
-      return S.Array(__S(582, __c18, 6));
-    case 8:
+    case 5:
+      return S.Array(__S(580, __c18, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           lowerBound: S.optional(S.Number),
           upperBound: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GaugeView" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          aggregationFunction: S.optional(__S(579, __c18, 3)),
+          column: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Measure" });
+    case 8:
+      return S.Array(__S(583, __c18, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          blankView: S.optional(__S(640, __c20, 0)),
-          sparkChartView: S.optional(__S(581, __c18, 5)),
-          breakdowns: S.optional(__S(583, __c18, 7)),
-          timeSeriesQuery: S.optional(__S(565, __c17, 21)),
-          thresholds: S.optional(__S(550, __c17, 6)),
-          dimensions: S.optional(__S(576, __c18, 0)),
-          measures: S.optional(__S(574, __c17, 30)),
-          gaugeView: S.optional(__S(584, __c18, 8)),
+          minAlignmentPeriod: S.optional(S.String),
+          sparkChartType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Scorecard" });
+      ).annotate({ identifier: "SparkChartView" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          templateVariable: S.optional(S.String),
+          dimensions: S.optional(__S(576, __c18, 0)),
+          breakdowns: S.optional(__S(581, __c18, 5)),
+          gaugeView: S.optional(__S(582, __c18, 6)),
+          thresholds: S.optional(__S(547, __c17, 3)),
+          timeSeriesQuery: S.optional(__S(563, __c17, 19)),
+          measures: S.optional(__S(584, __c18, 8)),
+          sparkChartView: S.optional(__S(585, __c18, 9)),
+          blankView: S.optional(__S(640, __c20, 0)),
         }),
-      ).annotate({ identifier: "FilterControl" });
+      ).annotate({ identifier: "Scorecard" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          resourceNames: S.optional(__S(550, __c17, 6)),
+          filter: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AlertChart" });
+      ).annotate({ identifier: "LogsPanel" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          relativeDuration: S.optional(S.String),
-          absoluteWindow: S.optional(__S(554, __c17, 10)),
+          minAlignmentPeriod: S.optional(S.String),
+          sliceNameTemplate: S.optional(S.String),
+          timeSeriesQuery: S.optional(__S(563, __c17, 19)),
+          measures: S.optional(__S(584, __c18, 8)),
+          dimensions: S.optional(__S(576, __c18, 0)),
         }),
-      ).annotate({ identifier: "TimeRange" });
+      ).annotate({ identifier: "PieChartDataSet" });
     case 13:
+      return S.Array(__S(588, __c18, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          showLabels: S.optional(S.Boolean),
+          chartType: S.optional(S.String),
+          dataSets: S.optional(__S(589, __c18, 13)),
+        }),
+      ).annotate({ identifier: "PieChart" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          services: S.optional(__S(550, __c17, 6)),
+          versions: S.optional(__S(550, __c17, 6)),
+          projectNames: S.optional(__S(550, __c17, 6)),
+        }),
+      ).annotate({ identifier: "ErrorReportingPanel" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(544, __c17, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "MonitoredResource" });
-    case 14:
-      return S.Array(__S(589, __c18, 13));
-    case 15:
+    case 17:
+      return S.Array(__S(592, __c18, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          policyNames: S.optional(__S(547, __c17, 3)),
-          monitoredResources: S.optional(__S(590, __c18, 14)),
+          policyNames: S.optional(__S(550, __c17, 6)),
+          monitoredResources: S.optional(__S(593, __c18, 17)),
         }),
       ).annotate({ identifier: "IncidentList" });
-    case 16:
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          relativeDuration: S.optional(S.String),
+          absoluteWindow: S.optional(__S(556, __c17, 12)),
+        }),
+      ).annotate({ identifier: "TimeRange" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           collapsed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CollapsibleGroup" });
-    case 17:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
-          resourceNames: S.optional(__S(547, __c17, 3)),
-        }),
-      ).annotate({ identifier: "LogsPanel" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          fontSize: S.optional(S.String),
-          horizontalAlignment: S.optional(S.String),
-          pointerLocation: S.optional(S.String),
-          textColor: S.optional(S.String),
-          verticalAlignment: S.optional(S.String),
-          padding: S.optional(S.String),
-          backgroundColor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TextStyle" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String),
-          content: S.optional(S.String),
-          style: S.optional(__S(594, __c18, 18)),
-        }),
-      ).annotate({ identifier: "Text" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          measures: S.optional(__S(574, __c17, 30)),
-          breakdowns: S.optional(__S(583, __c18, 7)),
-          timeSeriesQuery: S.optional(__S(565, __c17, 21)),
+          breakdowns: S.optional(__S(581, __c18, 5)),
+          timeSeriesQuery: S.optional(__S(563, __c17, 19)),
+          measures: S.optional(__S(584, __c18, 8)),
         }),
       ).annotate({ identifier: "TreemapDataSet" });
-    case 21:
-      return S.Array(__S(596, __c18, 20));
     case 22:
-      return S.suspend(() =>
-        S.Struct({
-          treemapHierarchy: S.optional(__S(547, __c17, 3)),
-          dataSets: S.optional(__S(597, __c18, 21)),
-        }),
-      ).annotate({ identifier: "Treemap" });
+      return S.Array(__S(597, __c18, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          displayType: S.optional(S.String),
+          treemapHierarchy: S.optional(__S(550, __c17, 6)),
+          dataSets: S.optional(__S(598, __c18, 22)),
         }),
-      ).annotate({ identifier: "SingleViewGroup" });
+      ).annotate({ identifier: "Treemap" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          column: S.optional(S.String),
-          direction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ColumnSortingOptions" });
-    case 25:
-      return S.Array(__S(600, __c18, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          minAlignmentPeriod: S.optional(S.String),
-          sort: S.optional(__S(601, __c18, 25)),
-          measures: S.optional(__S(574, __c17, 30)),
-          dimensions: S.optional(__S(576, __c18, 0)),
-          breakdowns: S.optional(__S(583, __c18, 7)),
-          legendTemplate: S.optional(S.String),
-          plotType: S.optional(S.String),
-          timeSeriesQuery: S.optional(__S(565, __c17, 21)),
-          targetAxis: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataSet" });
-    case 27:
-      return S.Array(__S(602, __c18, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          scale: S.optional(S.String),
           label: S.optional(S.String),
+          scale: S.optional(S.String),
         }),
       ).annotate({ identifier: "Axis" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          direction: S.optional(S.String),
+          column: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ColumnSortingOptions" });
+    case 26:
+      return S.Array(__S(601, __c18, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.optional(__S(576, __c18, 0)),
+          legendTemplate: S.optional(S.String),
+          measures: S.optional(__S(584, __c18, 8)),
+          breakdowns: S.optional(__S(581, __c18, 5)),
+          plotType: S.optional(S.String),
+          targetAxis: S.optional(S.String),
+          timeSeriesQuery: S.optional(__S(563, __c17, 19)),
+          minAlignmentPeriod: S.optional(S.String),
+          sort: S.optional(__S(602, __c18, 26)),
+        }),
+      ).annotate({ identifier: "DataSet" });
+    case 28:
+      return S.Array(__S(603, __c18, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -2296,36 +2296,36 @@ function __c18(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          thresholds: S.optional(__S(550, __c17, 6)),
-          dataSets: S.optional(__S(603, __c18, 27)),
-          xAxis: S.optional(__S(604, __c18, 28)),
+          yAxis: S.optional(__S(600, __c18, 24)),
+          y2Axis: S.optional(__S(600, __c18, 24)),
+          dataSets: S.optional(__S(604, __c18, 28)),
+          thresholds: S.optional(__S(547, __c17, 3)),
           timeshiftDuration: S.optional(S.String),
+          xAxis: S.optional(__S(600, __c18, 24)),
           chartOptions: S.optional(__S(605, __c18, 29)),
-          yAxis: S.optional(__S(604, __c18, 28)),
-          y2Axis: S.optional(__S(604, __c18, 28)),
         }),
       ).annotate({ identifier: "XyChart" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          visibilityCondition: S.optional(__S(546, __c17, 2)),
-          errorReportingPanel: S.optional(__S(548, __c17, 4)),
-          timeSeriesTable: S.optional(__S(569, __c17, 25)),
-          pieChart: S.optional(__S(579, __c18, 3)),
-          sectionHeader: S.optional(__S(580, __c18, 4)),
+          singleViewGroup: S.optional(__S(545, __c17, 1)),
+          timeSeriesTable: S.optional(__S(567, __c17, 23)),
+          sectionHeader: S.optional(__S(568, __c17, 24)),
+          filterControl: S.optional(__S(569, __c17, 25)),
+          text: S.optional(__S(571, __c17, 27)),
+          visibilityCondition: S.optional(__S(573, __c17, 29)),
           blank: S.optional(__S(640, __c20, 0)),
-          scorecard: S.optional(__S(585, __c18, 9)),
-          filterControl: S.optional(__S(586, __c18, 10)),
-          alertChart: S.optional(__S(587, __c18, 11)),
-          title: S.optional(S.String),
-          timeRange: S.optional(__S(588, __c18, 12)),
-          incidentList: S.optional(__S(591, __c18, 15)),
-          collapsibleGroup: S.optional(__S(592, __c18, 16)),
+          alertChart: S.optional(__S(574, __c17, 30)),
+          scorecard: S.optional(__S(586, __c18, 10)),
+          logsPanel: S.optional(__S(587, __c18, 11)),
+          pieChart: S.optional(__S(590, __c18, 14)),
+          errorReportingPanel: S.optional(__S(591, __c18, 15)),
           id: S.optional(S.String),
-          logsPanel: S.optional(__S(593, __c18, 17)),
-          text: S.optional(__S(595, __c18, 19)),
-          treemap: S.optional(__S(598, __c18, 22)),
-          singleViewGroup: S.optional(__S(599, __c18, 23)),
+          incidentList: S.optional(__S(594, __c18, 18)),
+          title: S.optional(S.String),
+          timeRange: S.optional(__S(595, __c18, 19)),
+          collapsibleGroup: S.optional(__S(596, __c18, 20)),
+          treemap: S.optional(__S(599, __c18, 23)),
           xyChart: S.optional(__S(606, __c18, 30)),
         }),
       ).annotate({ identifier: "Widget" });
@@ -2338,112 +2338,103 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          weight: S.optional(S.String),
+          widgets: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "Row" });
+    case 2:
+      return S.Array(__S(609, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          rows: S.optional(__S(610, __c19, 2)),
+        }),
+      ).annotate({ identifier: "RowLayout" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(610, __c19, 2)),
+        }),
+      ).annotate({ identifier: "ColumnLayout" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           columns: S.optional(S.String),
           widgets: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "GridLayout" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          widget: S.optional(__S(607, __c18, 31)),
-          height: S.optional(S.Number),
-          width: S.optional(S.Number),
           xPos: S.optional(S.Number),
           yPos: S.optional(S.Number),
+          width: S.optional(S.Number),
+          height: S.optional(S.Number),
+          widget: S.optional(__S(607, __c18, 31)),
         }),
       ).annotate({ identifier: "Tile" });
-    case 3:
-      return S.Array(__S(610, __c19, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          columns: S.optional(S.Number),
-          tiles: S.optional(__S(611, __c19, 3)),
-        }),
-      ).annotate({ identifier: "MosaicLayout" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String),
-          displayName: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          eventType: S.optional(S.String),
-          resourceNames: S.optional(__S(547, __c17, 3)),
-        }),
-      ).annotate({ identifier: "EventAnnotation" });
-    case 6:
-      return S.Array(__S(613, __c19, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          eventAnnotations: S.optional(__S(614, __c19, 6)),
-          defaultResourceNames: S.optional(__S(547, __c17, 3)),
-        }),
-      ).annotate({ identifier: "DashboardAnnotations" });
+      return S.Array(__S(614, __c19, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(547, __c17, 3)),
+          tiles: S.optional(__S(615, __c19, 7)),
+          columns: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "StringArray" });
+      ).annotate({ identifier: "MosaicLayout" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          filterType: S.optional(S.String),
-          templateVariable: S.optional(S.String),
-          valueType: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          stringArray: S.optional(__S(616, __c19, 8)),
-          labelKey: S.optional(S.String),
-          stringArrayValue: S.optional(__S(616, __c19, 8)),
-          timeSeriesQuery: S.optional(__S(565, __c17, 21)),
+          filter: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          eventType: S.optional(S.String),
+          resourceNames: S.optional(__S(550, __c17, 6)),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DashboardFilter" });
+      ).annotate({ identifier: "EventAnnotation" });
     case 10:
       return S.Array(__S(617, __c19, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          widgets: S.optional(__S(608, __c19, 0)),
-          weight: S.optional(S.String),
+          defaultResourceNames: S.optional(__S(550, __c17, 6)),
+          eventAnnotations: S.optional(__S(618, __c19, 10)),
         }),
-      ).annotate({ identifier: "Row" });
+      ).annotate({ identifier: "DashboardAnnotations" });
     case 12:
-      return S.Array(__S(619, __c19, 11));
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(550, __c17, 6)),
+        }),
+      ).annotate({ identifier: "StringArray" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(__S(620, __c19, 12)),
+          templateVariable: S.optional(S.String),
+          stringValue: S.optional(S.String),
+          stringArray: S.optional(__S(620, __c19, 12)),
+          labelKey: S.optional(S.String),
+          valueType: S.optional(S.String),
+          timeSeriesQuery: S.optional(__S(563, __c17, 19)),
+          filterType: S.optional(S.String),
+          stringArrayValue: S.optional(__S(620, __c19, 12)),
         }),
-      ).annotate({ identifier: "RowLayout" });
+      ).annotate({ identifier: "DashboardFilter" });
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          weight: S.optional(S.String),
-          widgets: S.optional(__S(608, __c19, 0)),
-        }),
-      ).annotate({ identifier: "Column" });
+      return S.Array(__S(621, __c19, 13));
     case 15:
-      return S.Array(__S(622, __c19, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          columns: S.optional(__S(623, __c19, 15)),
-        }),
-      ).annotate({ identifier: "ColumnLayout" });
-    case 17:
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(544, __c17, 0)),
+          rowLayout: S.optional(__S(611, __c19, 3)),
           displayName: S.optional(S.String),
-          gridLayout: S.optional(__S(609, __c19, 1)),
-          etag: S.optional(S.String),
-          mosaicLayout: S.optional(__S(612, __c19, 4)),
-          annotations: S.optional(__S(615, __c19, 7)),
-          dashboardFilters: S.optional(__S(618, __c19, 10)),
-          rowLayout: S.optional(__S(621, __c19, 13)),
-          columnLayout: S.optional(__S(624, __c19, 16)),
+          columnLayout: S.optional(__S(612, __c19, 4)),
           name: S.optional(S.String),
+          gridLayout: S.optional(__S(613, __c19, 5)),
+          etag: S.optional(S.String),
+          mosaicLayout: S.optional(__S(616, __c19, 8)),
+          annotations: S.optional(__S(619, __c19, 11)),
+          dashboardFilters: S.optional(__S(622, __c19, 14)),
         }),
       ).annotate({ identifier: "Dashboard" });
   }
@@ -2509,9 +2500,9 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
           monitoredProjects: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "MetricsScope" });

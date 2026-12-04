@@ -99,14 +99,14 @@ export class ServiceDisabled
   ) {}
 
 export interface CollectProjectsLocationsCatalogsEventStoresUserEventsRequest {
+  /** Optional. The url including cgi-parameters but excluding the hash fragment. The URL must be truncated to 1.5K bytes to conservatively be under the 2K bytes. This is often more useful than the referer url, because many browsers only send the domain for 3rd party requests. */
+  uri?: string | undefined;
+  /** Required. URL encoded UserEvent proto. */
+  userEvent?: string | undefined;
   /** Optional. The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
   ets?: string | undefined;
   /** Required. The parent eventStore name, such as `projects/1234/locations/global/catalogs/default_catalog/eventStores/default_event_store`. */
   parent: string;
-  /** Required. URL encoded UserEvent proto. */
-  userEvent?: string | undefined;
-  /** Optional. The url including cgi-parameters but excluding the hash fragment. The URL must be truncated to 1.5K bytes to conservatively be under the 2K bytes. This is often more useful than the referer url, because many browsers only send the domain for 3rd party requests. */
-  uri?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -114,10 +114,64 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface GoogleApiHttpBody {
   /** The HTTP request/response body as raw binary. */
   data?: string | undefined;
-  /** The HTTP Content-Type header value specifying the content type of the body. */
-  contentType?: string | undefined;
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
   extensions?: DocumentMapList | undefined;
+  /** The HTTP Content-Type header value specifying the content type of the body. */
+  contentType?: string | undefined;
+}
+/** Catalog item thumbnail/detail image. */
+export interface GoogleCloudRecommendationengineV1beta1Image {
+  /** Optional. Height of the image in number of pixels. */
+  height?: number | undefined;
+  /** Required. URL of the image with a length limit of 5 KiB. */
+  uri?: string | undefined;
+  /** Optional. Width of the image in number of pixels. */
+  width?: number | undefined;
+}
+export type GoogleCloudRecommendationengineV1beta1ImageList =
+  Array<GoogleCloudRecommendationengineV1beta1Image>;
+export type DoubleMap = { [key: string]: number | undefined };
+/** Exact product price. */
+export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice {
+  /** Optional. Display price of the product. */
+  displayPrice?: number | undefined;
+  /** Optional. Price of the product without any discount. If zero, by default set to be the 'displayPrice'. */
+  originalPrice?: number | undefined;
+}
+export type GoogleCloudRecommendationengineV1beta1ProductCatalogItemStockStateEnum =
+  | "STOCK_STATE_UNSPECIFIED"
+  | "IN_STOCK"
+  | "OUT_OF_STOCK"
+  | "PREORDER"
+  | "BACKORDER";
+/** Product price range when there are a range of prices for different variations of the same product. */
+export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItemPriceRange {
+  /** Required. The maximum product price. */
+  max?: number | undefined;
+  /** Required. The minimum product price. */
+  min?: number | undefined;
+}
+/** ProductCatalogItem captures item metadata specific to retail products. */
+export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItem {
+  /** Optional. Product images for the catalog item. */
+  images?: GoogleCloudRecommendationengineV1beta1ImageList | undefined;
+  /** Optional. A map to pass the costs associated with the product. For example: {"manufacturing": 45.5} The profit of selling this item is computed like so: * If 'exactPrice' is provided, profit = displayPrice - sum(costs) * If 'priceRange' is provided, profit = minPrice - sum(costs) */
+  costs?: DoubleMap | undefined;
+  /** Optional. Only required if the price is set. Currency code for price/costs. Use three-character ISO-4217 code. */
+  currencyCode?: string | undefined;
+  /** Optional. The available quantity of the item. */
+  availableQuantity?: string | undefined;
+  /** Optional. The exact product price. */
+  exactPrice?: GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice | undefined;
+  /** Optional. Online stock state of the catalog item. Default is `IN_STOCK`. */
+  stockState?:
+    | GoogleCloudRecommendationengineV1beta1ProductCatalogItemStockStateEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Canonical URL directly linking to the item detail page with a length limit of 5 KiB.. */
+  canonicalProductUri?: string | undefined;
+  /** Optional. The product price range. */
+  priceRange?: GoogleCloudRecommendationengineV1beta1ProductCatalogItemPriceRange | undefined;
 }
 export type StringList = Array<string>;
 /** A list of string features. */
@@ -144,60 +198,6 @@ export interface GoogleCloudRecommendationengineV1beta1FeatureMap {
   /** Numerical features. Some examples would be the height/weight of a product, or age of a customer. Feature names must be UTF-8 encoded strings. For example: `{ "lengths_cm": {"value":[2.3, 15.4]}, "heights_cm": {"value":[8.1, 6.4]} }` */
   numericalFeatures?: GoogleCloudRecommendationengineV1beta1FeatureMapFloatListMap | undefined;
 }
-/** Catalog item thumbnail/detail image. */
-export interface GoogleCloudRecommendationengineV1beta1Image {
-  /** Optional. Width of the image in number of pixels. */
-  width?: number | undefined;
-  /** Required. URL of the image with a length limit of 5 KiB. */
-  uri?: string | undefined;
-  /** Optional. Height of the image in number of pixels. */
-  height?: number | undefined;
-}
-export type GoogleCloudRecommendationengineV1beta1ImageList =
-  Array<GoogleCloudRecommendationengineV1beta1Image>;
-/** Exact product price. */
-export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice {
-  /** Optional. Price of the product without any discount. If zero, by default set to be the 'displayPrice'. */
-  originalPrice?: number | undefined;
-  /** Optional. Display price of the product. */
-  displayPrice?: number | undefined;
-}
-export type GoogleCloudRecommendationengineV1beta1ProductCatalogItemStockStateEnum =
-  | "STOCK_STATE_UNSPECIFIED"
-  | "IN_STOCK"
-  | "OUT_OF_STOCK"
-  | "PREORDER"
-  | "BACKORDER";
-export type DoubleMap = { [key: string]: number | undefined };
-/** Product price range when there are a range of prices for different variations of the same product. */
-export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItemPriceRange {
-  /** Required. The minimum product price. */
-  min?: number | undefined;
-  /** Required. The maximum product price. */
-  max?: number | undefined;
-}
-/** ProductCatalogItem captures item metadata specific to retail products. */
-export interface GoogleCloudRecommendationengineV1beta1ProductCatalogItem {
-  /** Optional. Product images for the catalog item. */
-  images?: GoogleCloudRecommendationengineV1beta1ImageList | undefined;
-  /** Optional. The exact product price. */
-  exactPrice?: GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice | undefined;
-  /** Optional. Only required if the price is set. Currency code for price/costs. Use three-character ISO-4217 code. */
-  currencyCode?: string | undefined;
-  /** Optional. The available quantity of the item. */
-  availableQuantity?: string | undefined;
-  /** Optional. Online stock state of the catalog item. Default is `IN_STOCK`. */
-  stockState?:
-    | GoogleCloudRecommendationengineV1beta1ProductCatalogItemStockStateEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Canonical URL directly linking to the item detail page with a length limit of 5 KiB.. */
-  canonicalProductUri?: string | undefined;
-  /** Optional. A map to pass the costs associated with the product. For example: {"manufacturing": 45.5} The profit of selling this item is computed like so: * If 'exactPrice' is provided, profit = displayPrice - sum(costs) * If 'priceRange' is provided, profit = minPrice - sum(costs) */
-  costs?: DoubleMap | undefined;
-  /** Optional. The product price range. */
-  priceRange?: GoogleCloudRecommendationengineV1beta1ProductCatalogItemPriceRange | undefined;
-}
 /** Category represents catalog item category hierarchy. */
 export interface GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchy {
   /** Required. Catalog item categories. Each category should be a UTF-8 encoded string with a length limit of 2 KiB. Note that the order in the list denotes the specificity (from least to most specific). */
@@ -207,22 +207,22 @@ export type GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchyLi
   Array<GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchy>;
 /** CatalogItem captures all metadata information of items to be recommended. */
 export interface GoogleCloudRecommendationengineV1beta1CatalogItem {
-  /** Optional. Catalog item description. UTF-8 encoded string with a length limit of 5 KiB. */
-  description?: string | undefined;
   /** Required. Catalog item identifier. UTF-8 encoded string with a length limit of 128 bytes. This id must be unique among all catalog items within the same catalog. It should also be used when logging user events in order for the user events to be joined with the Catalog. */
   id?: string | undefined;
-  /** Optional. Highly encouraged. Extra catalog item attributes to be included in the recommendation model. For example, for retail products, this could include the store name, vendor, style, color, etc. These are very strong signals for recommendation model, thus we highly recommend providing the item attributes here. */
-  itemAttributes?: GoogleCloudRecommendationengineV1beta1FeatureMap | undefined;
-  /** Required. Catalog item title. UTF-8 encoded string with a length limit of 1 KiB. */
-  title?: string | undefined;
+  /** Optional. Catalog item description. UTF-8 encoded string with a length limit of 5 KiB. */
+  description?: string | undefined;
   /** Optional. Deprecated. The model automatically detects the text language. Your catalog can include text in different languages, but duplicating catalog items to provide text in multiple languages can result in degraded model performance. */
   languageCode?: string | undefined;
-  /** Optional. Variant group identifier for prediction results. UTF-8 encoded string with a length limit of 128 bytes. This field must be enabled before it can be used. [Learn more](/recommendations-ai/docs/catalog#item-group-id). */
-  itemGroupId?: string | undefined;
-  /** Optional. Filtering tags associated with the catalog item. Each tag should be a UTF-8 encoded string with a length limit of 1 KiB. This tag can be used for filtering recommendation results by passing the tag as part of the predict request filter. */
-  tags?: StringList | undefined;
   /** Optional. Metadata specific to retail products. */
   productMetadata?: GoogleCloudRecommendationengineV1beta1ProductCatalogItem | undefined;
+  /** Required. Catalog item title. UTF-8 encoded string with a length limit of 1 KiB. */
+  title?: string | undefined;
+  /** Optional. Highly encouraged. Extra catalog item attributes to be included in the recommendation model. For example, for retail products, this could include the store name, vendor, style, color, etc. These are very strong signals for recommendation model, thus we highly recommend providing the item attributes here. */
+  itemAttributes?: GoogleCloudRecommendationengineV1beta1FeatureMap | undefined;
+  /** Optional. Filtering tags associated with the catalog item. Each tag should be a UTF-8 encoded string with a length limit of 1 KiB. This tag can be used for filtering recommendation results by passing the tag as part of the predict request filter. */
+  tags?: StringList | undefined;
+  /** Optional. Variant group identifier for prediction results. UTF-8 encoded string with a length limit of 128 bytes. This field must be enabled before it can be used. [Learn more](/recommendations-ai/docs/catalog#item-group-id). */
+  itemGroupId?: string | undefined;
   /** Required. Catalog item categories. This field is repeated for supporting one catalog item belonging to several parallel category hierarchies. For example, if a shoes product belongs to both ["Shoes & Accessories" -> "Shoes"] and ["Sports & Fitness" -> "Athletic Clothing" -> "Shoes"], it could be represented as: "categoryHierarchies": [ { "categories": ["Shoes & Accessories", "Shoes"]}, { "categories": ["Sports & Fitness", "Athletic Clothing", "Shoes"] } ] */
   categoryHierarchies?:
     | GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchyList
@@ -268,23 +268,23 @@ export interface GetProjectsLocationsCatalogsEventStoresOperationsRequest {
 }
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
 }
@@ -292,56 +292,32 @@ export interface GetProjectsLocationsCatalogsOperationsRequest {
   /** The name of the operation resource. */
   name: string;
 }
-/** Configuration of destination for Import related errors. */
-export interface GoogleCloudRecommendationengineV1beta1ImportErrorsConfig {
-  /** Google Cloud Storage path for import errors. This must be an empty, existing Cloud Storage bucket. Import errors will be written to a file in this bucket, one per line, as a JSON-encoded `google.rpc.Status` message. */
-  gcsPrefix?: string | undefined;
-}
 /** Google Cloud Storage location for input content. format. */
 export interface GoogleCloudRecommendationengineV1beta1GcsSource {
-  /** Required. Google Cloud Storage URIs to input files. URI can be up to 2000 characters long. URIs can match the full object path (for example, `gs://bucket/directory/object.json`) or a pattern matching one or more files, such as `gs://bucket/directory/*.json`. A request can contain at most 100 files, and each file can be up to 2 GB. See [Importing catalog information](/recommendations-ai/docs/upload-catalog) for the expected file format and setup instructions. */
-  inputUris?: StringList | undefined;
   /** Optional. The schema to use when parsing the data from the source. Supported values for catalog imports: 1: "catalog_recommendations_ai" using https://cloud.google.com/recommendations-ai/docs/upload-catalog#json (Default for catalogItems.import) 2: "catalog_merchant_center" using https://cloud.google.com/recommendations-ai/docs/upload-catalog#mc Supported values for user events imports: 1: "user_events_recommendations_ai" using https://cloud.google.com/recommendations-ai/docs/manage-user-events#import (Default for userEvents.import) 2. "user_events_ga360" using https://support.google.com/analytics/answer/3437719?hl=en */
   jsonSchema?: string | undefined;
+  /** Required. Google Cloud Storage URIs to input files. URI can be up to 2000 characters long. URIs can match the full object path (for example, `gs://bucket/directory/object.json`) or a pattern matching one or more files, such as `gs://bucket/directory/*.json`. A request can contain at most 100 files, and each file can be up to 2 GB. See [Importing catalog information](/recommendations-ai/docs/upload-catalog) for the expected file format and setup instructions. */
+  inputUris?: StringList | undefined;
 }
 /** BigQuery source import data from. */
 export interface GoogleCloudRecommendationengineV1beta1BigQuerySource {
   /** Required. The BigQuery data set to copy the data from. */
   datasetId?: string | undefined;
-  /** Optional. The project id (can be project # or id) that the BigQuery source is in. If not specified, inherits the project id from the parent request. */
-  projectId?: string | undefined;
   /** Required. The BigQuery table to copy the data from. */
   tableId?: string | undefined;
   /** Optional. Intermediate Cloud Storage directory used for the import. Can be specified if one wants to have the BigQuery export to a specific Cloud Storage directory. */
   gcsStagingDir?: string | undefined;
+  /** Optional. The project id (can be project # or id) that the BigQuery source is in. If not specified, inherits the project id from the parent request. */
+  projectId?: string | undefined;
   /** Optional. The schema to use when parsing the data from the source. Supported values for catalog imports: 1: "catalog_recommendations_ai" using https://cloud.google.com/recommendations-ai/docs/upload-catalog#json (Default for catalogItems.import) 2: "catalog_merchant_center" using https://cloud.google.com/recommendations-ai/docs/upload-catalog#mc Supported values for user event imports: 1: "user_events_recommendations_ai" using https://cloud.google.com/recommendations-ai/docs/manage-user-events#import (Default for userEvents.import) 2. "user_events_ga360" using https://support.google.com/analytics/answer/3437719?hl=en */
   dataSchema?: string | undefined;
 }
-/** Information of end users. */
-export interface GoogleCloudRecommendationengineV1beta1UserInfo {
-  /** Optional. IP address of the user. This could be either IPv4 (e.g. 104.133.9.80) or IPv6 (e.g. 2001:0db8:85a3:0000:0000:8a2e:0370:7334). This should *not* be set when using the javascript pixel or if `direct_user_request` is set. Used to extract location information for personalization. */
-  ipAddress?: string | undefined;
-  /** Optional. User agent as included in the HTTP header. UTF-8 encoded string with a length limit of 1 KiB. This should *not* be set when using the JavaScript pixel or if `directUserRequest` is set. */
-  userAgent?: string | undefined;
-  /** Required. A unique identifier for tracking visitors with a length limit of 128 bytes. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. Maximum length 128 bytes. Cannot be empty. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. */
-  visitorId?: string | undefined;
-  /** Optional. Unique identifier for logged-in user with a length limit of 128 bytes. Required only for logged-in users. Don't set for anonymous users. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. */
-  userId?: string | undefined;
-  /** Optional. Indicates if the request is made directly from the end user in which case the user_agent and ip_address fields can be populated from the HTTP request. This should *not* be set when using the javascript pixel. This flag should be set only if the API request is made directly from the end user such as a mobile app (and not if a gateway or a server is processing and pushing the user events). */
-  directUserRequest?: boolean | undefined;
-}
-/** A transaction represents the entire purchase transaction. */
-export interface GoogleCloudRecommendationengineV1beta1PurchaseTransaction {
-  /** Required. Currency code. Use three-character ISO-4217 code. This field is not required if the event type is `refund`. */
-  currencyCode?: string | undefined;
-  /** Optional. All the taxes associated with the transaction. */
-  taxes?: DoubleMap | undefined;
-  /** Required. Total revenue or grand total associated with the transaction. This value include shipping, tax, or other adjustments to total revenue that you want to include as part of your revenue calculations. This field is not required if the event type is `refund`. */
-  revenue?: number | undefined;
-  /** Optional. All the costs associated with the product. These can be manufacturing costs, shipping expenses not borne by the end user, or any other costs. Total product cost such that profit = revenue - (sum(taxes) + sum(costs)) If product_cost is not set, then profit = revenue - tax - shipping - sum(CatalogItem.costs). If CatalogItem.cost is not specified for one of the items, CatalogItem.cost based profit *cannot* be calculated for this Transaction. */
-  costs?: DoubleMap | undefined;
-  /** Optional. The transaction ID with a length limit of 128 bytes. */
-  id?: string | undefined;
+export type GoogleCloudRecommendationengineV1beta1CatalogItemList =
+  Array<GoogleCloudRecommendationengineV1beta1CatalogItem>;
+/** The inline source for the input config for ImportCatalogItems method. */
+export interface GoogleCloudRecommendationengineV1beta1CatalogInlineSource {
+  /** Optional. A list of catalog items to update/create. Recommended max of 10k items. */
+  catalogItems?: GoogleCloudRecommendationengineV1beta1CatalogItemList | undefined;
 }
 export type GoogleCloudRecommendationengineV1beta1ProductDetailStockStateEnum =
   | "STOCK_STATE_UNSPECIFIED"
@@ -351,55 +327,68 @@ export type GoogleCloudRecommendationengineV1beta1ProductDetailStockStateEnum =
   | "BACKORDER";
 /** Detailed product information associated with a user event. */
 export interface GoogleCloudRecommendationengineV1beta1ProductDetail {
-  /** Optional. Display price of the product (e.g. discounted price). If provided, this will override the display price in Catalog for this product. */
-  displayPrice?: number | undefined;
-  /** Optional. Currency code for price/costs. Use three-character ISO-4217 code. Required only if originalPrice or displayPrice is set. */
-  currencyCode?: string | undefined;
   /** Optional. Original price of the product. If provided, this will override the original price in Catalog for this product. */
   originalPrice?: number | undefined;
   /** Optional. Quantity of the product associated with the user event. For example, this field will be 2 if two products are added to the shopping cart for `add-to-cart` event. Required for `add-to-cart`, `add-to-list`, `remove-from-cart`, `checkout-start`, `purchase-complete`, `refund` event types. */
   quantity?: number | undefined;
+  /** Optional. Display price of the product (e.g. discounted price). If provided, this will override the display price in Catalog for this product. */
+  displayPrice?: number | undefined;
+  /** Optional. Quantity of the products in stock when a user event happens. Optional. If provided, this overrides the available quantity in Catalog for this event. and can only be set if `stock_status` is set to `IN_STOCK`. Note that if an item is out of stock, you must set the `stock_state` field to be `OUT_OF_STOCK`. Leaving this field unspecified / as zero is not sufficient to mark the item out of stock. */
+  availableQuantity?: number | undefined;
   /** Required. Catalog item ID. UTF-8 encoded string with a length limit of 128 characters. */
   id?: string | undefined;
+  /** Optional. Extra features associated with a product in the user event. */
+  itemAttributes?: GoogleCloudRecommendationengineV1beta1FeatureMap | undefined;
+  /** Optional. Currency code for price/costs. Use three-character ISO-4217 code. Required only if originalPrice or displayPrice is set. */
+  currencyCode?: string | undefined;
   /** Optional. Item stock state. If provided, this overrides the stock state in Catalog for items in this event. */
   stockState?:
     | GoogleCloudRecommendationengineV1beta1ProductDetailStockStateEnum
     | (string & {})
     | undefined;
-  /** Optional. Extra features associated with a product in the user event. */
-  itemAttributes?: GoogleCloudRecommendationengineV1beta1FeatureMap | undefined;
-  /** Optional. Quantity of the products in stock when a user event happens. Optional. If provided, this overrides the available quantity in Catalog for this event. and can only be set if `stock_status` is set to `IN_STOCK`. Note that if an item is out of stock, you must set the `stock_state` field to be `OUT_OF_STOCK`. Leaving this field unspecified / as zero is not sufficient to mark the item out of stock. */
-  availableQuantity?: number | undefined;
 }
 export type GoogleCloudRecommendationengineV1beta1ProductDetailList =
   Array<GoogleCloudRecommendationengineV1beta1ProductDetail>;
+/** A transaction represents the entire purchase transaction. */
+export interface GoogleCloudRecommendationengineV1beta1PurchaseTransaction {
+  /** Required. Currency code. Use three-character ISO-4217 code. This field is not required if the event type is `refund`. */
+  currencyCode?: string | undefined;
+  /** Required. Total revenue or grand total associated with the transaction. This value include shipping, tax, or other adjustments to total revenue that you want to include as part of your revenue calculations. This field is not required if the event type is `refund`. */
+  revenue?: number | undefined;
+  /** Optional. All the costs associated with the product. These can be manufacturing costs, shipping expenses not borne by the end user, or any other costs. Total product cost such that profit = revenue - (sum(taxes) + sum(costs)) If product_cost is not set, then profit = revenue - tax - shipping - sum(CatalogItem.costs). If CatalogItem.cost is not specified for one of the items, CatalogItem.cost based profit *cannot* be calculated for this Transaction. */
+  costs?: DoubleMap | undefined;
+  /** Optional. The transaction ID with a length limit of 128 bytes. */
+  id?: string | undefined;
+  /** Optional. All the taxes associated with the transaction. */
+  taxes?: DoubleMap | undefined;
+}
 /** ProductEventDetail captures user event information specific to retail products. */
 export interface GoogleCloudRecommendationengineV1beta1ProductEventDetail {
+  /** Optional. The id or name of the associated shopping cart. This id is used to associate multiple items added or present in the cart before purchase. This can only be set for `add-to-cart`, `remove-from-cart`, `checkout-start`, `purchase-complete`, or `shopping-cart-page-view` events. */
+  cartId?: string | undefined;
+  /** The main product details related to the event. This field is required for the following event types: * `add-to-cart` * `add-to-list` * `checkout-start` * `detail-page-view` * `purchase-complete` * `refund` * `remove-from-cart` * `remove-from-list` This field is optional for the following event types: * `page-visit` * `shopping-cart-page-view` - note that 'product_details' should be set for this unless the shopping cart is empty. * `search` (highly encouraged) In a `search` event, this field represents the products returned to the end user on the current page (the end user may have not finished broswing the whole page yet). When a new page is returned to the end user, after pagination/filtering/ordering even for the same query, a new SEARCH event with different product_details is desired. The end user may have not finished broswing the whole page yet. This field is not allowed for the following event types: * `category-page-view` * `home-page-view` */
+  productDetails?: GoogleCloudRecommendationengineV1beta1ProductDetailList | undefined;
   /** Required for `category-page-view` events. At least one of search_query or page_categories is required for `search` events. Other event types should not set this field. The categories associated with a category page. Category pages include special pages such as sales or promotions. For instance, a special sale page may have the category hierarchy: categories : ["Sales", "2017 Black Friday Deals"]. */
   pageCategories?:
     | GoogleCloudRecommendationengineV1beta1CatalogItemCategoryHierarchyList
     | undefined;
-  /** Optional. The id or name of the associated shopping cart. This id is used to associate multiple items added or present in the cart before purchase. This can only be set for `add-to-cart`, `remove-from-cart`, `checkout-start`, `purchase-complete`, or `shopping-cart-page-view` events. */
-  cartId?: string | undefined;
-  /** Optional. A transaction represents the entire purchase transaction. Required for `purchase-complete` events. Optional for `checkout-start` events. Other event types should not set this field. */
-  purchaseTransaction?: GoogleCloudRecommendationengineV1beta1PurchaseTransaction | undefined;
   /** Required for `add-to-list` and `remove-from-list` events. The id or name of the list that the item is being added to or removed from. Other event types should not set this field. */
   listId?: string | undefined;
   /** At least one of search_query or page_categories is required for `search` events. Other event types should not set this field. The user's search query as UTF-8 encoded text with a length limit of 5 KiB. */
   searchQuery?: string | undefined;
-  /** The main product details related to the event. This field is required for the following event types: * `add-to-cart` * `add-to-list` * `checkout-start` * `detail-page-view` * `purchase-complete` * `refund` * `remove-from-cart` * `remove-from-list` This field is optional for the following event types: * `page-visit` * `shopping-cart-page-view` - note that 'product_details' should be set for this unless the shopping cart is empty. * `search` (highly encouraged) In a `search` event, this field represents the products returned to the end user on the current page (the end user may have not finished broswing the whole page yet). When a new page is returned to the end user, after pagination/filtering/ordering even for the same query, a new SEARCH event with different product_details is desired. The end user may have not finished broswing the whole page yet. This field is not allowed for the following event types: * `category-page-view` * `home-page-view` */
-  productDetails?: GoogleCloudRecommendationengineV1beta1ProductDetailList | undefined;
+  /** Optional. A transaction represents the entire purchase transaction. Required for `purchase-complete` events. Optional for `checkout-start` events. Other event types should not set this field. */
+  purchaseTransaction?: GoogleCloudRecommendationengineV1beta1PurchaseTransaction | undefined;
 }
 /** User event details shared by all recommendation types. */
 export interface GoogleCloudRecommendationengineV1beta1EventDetail {
-  /** Optional. Recommendation token included in the recommendation prediction response. This field enables accurate attribution of recommendation model performance. This token enables us to accurately attribute page view or purchase back to the event and the particular predict response containing this clicked/purchased item. If user clicks on product K in the recommendation results, pass the `PredictResponse.recommendationToken` property as a url parameter to product K's page. When recording events on product K's page, log the PredictResponse.recommendation_token to this field. Optional, but highly encouraged for user events that are the result of a recommendation prediction query. */
-  recommendationToken?: string | undefined;
+  /** Optional. Complete url (window.location.href) of the user's current page. When using the JavaScript pixel, this value is filled in automatically. Maximum length 5KB. */
+  uri?: string | undefined;
   /** Optional. A unique id of a web page view. This should be kept the same for all user events triggered from the same pageview. For example, an item detail page view could trigger multiple events as the user is browsing the page. The `pageViewId` property should be kept the same for all these events so that they can be grouped together properly. This `pageViewId` will be automatically generated if using the JavaScript pixel. */
   pageViewId?: string | undefined;
   /** Optional. A list of identifiers for the independent experiment groups this user event belongs to. This is used to distinguish between user events associated with different experiment setups (e.g. using Recommendation Engine system, using different recommendation models). */
   experimentIds?: StringList | undefined;
-  /** Optional. Complete url (window.location.href) of the user's current page. When using the JavaScript pixel, this value is filled in automatically. Maximum length 5KB. */
-  uri?: string | undefined;
+  /** Optional. Recommendation token included in the recommendation prediction response. This field enables accurate attribution of recommendation model performance. This token enables us to accurately attribute page view or purchase back to the event and the particular predict response containing this clicked/purchased item. If user clicks on product K in the recommendation results, pass the `PredictResponse.recommendationToken` property as a url parameter to product K's page. When recording events on product K's page, log the PredictResponse.recommendation_token to this field. Optional, but highly encouraged for user events that are the result of a recommendation prediction query. */
+  recommendationToken?: string | undefined;
   /** Optional. The referrer url of the current page. When using the JavaScript pixel, this value is filled in automatically. */
   referrerUri?: string | undefined;
   /** Optional. Extra user event features to include in the recommendation model. For product recommendation, an example of extra user information is traffic_channel, i.e. how user arrives at the site. Users can arrive at the site by coming to the site directly, or coming through Google search, and etc. */
@@ -410,16 +399,25 @@ export type GoogleCloudRecommendationengineV1beta1UserEventEventSourceEnum =
   | "AUTOML"
   | "ECOMMERCE"
   | "BATCH_UPLOAD";
+/** Information of end users. */
+export interface GoogleCloudRecommendationengineV1beta1UserInfo {
+  /** Optional. IP address of the user. This could be either IPv4 (e.g. 104.133.9.80) or IPv6 (e.g. 2001:0db8:85a3:0000:0000:8a2e:0370:7334). This should *not* be set when using the javascript pixel or if `direct_user_request` is set. Used to extract location information for personalization. */
+  ipAddress?: string | undefined;
+  /** Required. A unique identifier for tracking visitors with a length limit of 128 bytes. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. Maximum length 128 bytes. Cannot be empty. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. */
+  visitorId?: string | undefined;
+  /** Optional. Indicates if the request is made directly from the end user in which case the user_agent and ip_address fields can be populated from the HTTP request. This should *not* be set when using the javascript pixel. This flag should be set only if the API request is made directly from the end user such as a mobile app (and not if a gateway or a server is processing and pushing the user events). */
+  directUserRequest?: boolean | undefined;
+  /** Optional. User agent as included in the HTTP header. UTF-8 encoded string with a length limit of 1 KiB. This should *not* be set when using the JavaScript pixel or if `directUserRequest` is set. */
+  userAgent?: string | undefined;
+  /** Optional. Unique identifier for logged-in user with a length limit of 128 bytes. Required only for logged-in users. Don't set for anonymous users. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. */
+  userId?: string | undefined;
+}
 /** UserEvent captures all metadata information recommendation engine needs to know about how end users interact with customers' website. */
 export interface GoogleCloudRecommendationengineV1beta1UserEvent {
-  /** Required. User information. */
-  userInfo?: GoogleCloudRecommendationengineV1beta1UserInfo | undefined;
   /** Optional. Retail product specific user event metadata. This field is required for the following event types: * `add-to-cart` * `add-to-list` * `category-page-view` * `checkout-start` * `detail-page-view` * `purchase-complete` * `refund` * `remove-from-cart` * `remove-from-list` * `search` This field is optional for the following event types: * `page-visit` * `shopping-cart-page-view` - note that 'product_event_detail' should be set for this unless the shopping cart is empty. This field is not allowed for the following event types: * `home-page-view` */
   productEventDetail?: GoogleCloudRecommendationengineV1beta1ProductEventDetail | undefined;
   /** Required. User event type. Allowed values are: * `add-to-cart` Products being added to cart. * `add-to-list` Items being added to a list (shopping list, favorites etc). * `category-page-view` Special pages such as sale or promotion pages viewed. * `checkout-start` User starting a checkout process. * `detail-page-view` Products detail page viewed. * `home-page-view` Homepage viewed. * `page-visit` Generic page visits not included in the event types above. * `purchase-complete` User finishing a purchase. * `refund` Purchased items being refunded or returned. * `remove-from-cart` Products being removed from cart. * `remove-from-list` Items being removed from a list. * `search` Product search. * `shopping-cart-page-view` User viewing a shopping cart. * `impression` List of items displayed. Used by Google Tag Manager. */
   eventType?: string | undefined;
-  /** Optional. Only required for ImportUserEvents method. Timestamp of user event created. */
-  eventTime?: string | undefined;
   /** Optional. User event detailed information common across different recommendation types. */
   eventDetail?: GoogleCloudRecommendationengineV1beta1EventDetail | undefined;
   /** Optional. This field should *not* be set when using JavaScript pixel or the Recommendations AI Tag. Defaults to `EVENT_SOURCE_UNSPECIFIED`. */
@@ -427,6 +425,10 @@ export interface GoogleCloudRecommendationengineV1beta1UserEvent {
     | GoogleCloudRecommendationengineV1beta1UserEventEventSourceEnum
     | (string & {})
     | undefined;
+  /** Required. User information. */
+  userInfo?: GoogleCloudRecommendationengineV1beta1UserInfo | undefined;
+  /** Optional. Only required for ImportUserEvents method. Timestamp of user event created. */
+  eventTime?: string | undefined;
 }
 export type GoogleCloudRecommendationengineV1beta1UserEventList =
   Array<GoogleCloudRecommendationengineV1beta1UserEvent>;
@@ -435,34 +437,32 @@ export interface GoogleCloudRecommendationengineV1beta1UserEventInlineSource {
   /** Optional. A list of user events to import. Recommended max of 10k items. */
   userEvents?: GoogleCloudRecommendationengineV1beta1UserEventList | undefined;
 }
-export type GoogleCloudRecommendationengineV1beta1CatalogItemList =
-  Array<GoogleCloudRecommendationengineV1beta1CatalogItem>;
-/** The inline source for the input config for ImportCatalogItems method. */
-export interface GoogleCloudRecommendationengineV1beta1CatalogInlineSource {
-  /** Optional. A list of catalog items to update/create. Recommended max of 10k items. */
-  catalogItems?: GoogleCloudRecommendationengineV1beta1CatalogItemList | undefined;
-}
 /** The input config source. */
 export interface GoogleCloudRecommendationengineV1beta1InputConfig {
   /** Google Cloud Storage location for the input content. */
   gcsSource?: GoogleCloudRecommendationengineV1beta1GcsSource | undefined;
   /** BigQuery input source. */
   bigQuerySource?: GoogleCloudRecommendationengineV1beta1BigQuerySource | undefined;
-  /** The Inline source for the input content for UserEvents. */
-  userEventInlineSource?: GoogleCloudRecommendationengineV1beta1UserEventInlineSource | undefined;
   /** The Inline source for the input content for Catalog items. */
   catalogInlineSource?: GoogleCloudRecommendationengineV1beta1CatalogInlineSource | undefined;
+  /** The Inline source for the input content for UserEvents. */
+  userEventInlineSource?: GoogleCloudRecommendationengineV1beta1UserEventInlineSource | undefined;
+}
+/** Configuration of destination for Import related errors. */
+export interface GoogleCloudRecommendationengineV1beta1ImportErrorsConfig {
+  /** Google Cloud Storage path for import errors. This must be an empty, existing Cloud Storage bucket. Import errors will be written to a file in this bucket, one per line, as a JSON-encoded `google.rpc.Status` message. */
+  gcsPrefix?: string | undefined;
 }
 /** Request message for Import methods. */
 export interface GoogleCloudRecommendationengineV1beta1ImportCatalogItemsRequest {
-  /** Optional. The desired location of errors incurred during the Import. */
-  errorsConfig?: GoogleCloudRecommendationengineV1beta1ImportErrorsConfig | undefined;
   /** Optional. Unique identifier provided by client, within the ancestor dataset scope. Ensures idempotency and used for request deduplication. Server-generated if unspecified. Up to 128 characters long. This is returned as google.longrunning.Operation.name in the response. */
   requestId?: string | undefined;
   /** Optional. Indicates which fields in the provided imported 'items' to update. If not set, will by default update all fields. */
   updateMask?: string | undefined;
   /** Required. The desired input location of the data. */
   inputConfig?: GoogleCloudRecommendationengineV1beta1InputConfig | undefined;
+  /** Optional. The desired location of errors incurred during the Import. */
+  errorsConfig?: GoogleCloudRecommendationengineV1beta1ImportErrorsConfig | undefined;
 }
 export interface ImportProjectsLocationsCatalogsCatalogItemsRequest extends GoogleCloudRecommendationengineV1beta1ImportCatalogItemsRequest {
   /** Required. `projects/1234/locations/global/catalogs/default_catalog` If no updateMask is specified, requires catalogItems.create permission. If updateMask is specified, requires catalogItems.update permission. */
@@ -482,44 +482,44 @@ export interface ImportProjectsLocationsCatalogsEventStoresUserEventsRequest ext
   parent: string;
 }
 export interface ListProjectsLocationsCatalogsRequest {
-  /** Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
-  pageSize?: number | undefined;
   /** Required. The account resource name with an associated location. */
   parent: string;
+  /** Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListCatalogs` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
 }
-export type GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigEventItemLevelEnum =
+export type GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigPredictItemLevelEnum =
   | "CATALOG_ITEM_LEVEL_UNSPECIFIED"
   | "VARIANT"
   | "MASTER";
-export type GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigPredictItemLevelEnum =
+export type GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigEventItemLevelEnum =
   | "CATALOG_ITEM_LEVEL_UNSPECIFIED"
   | "VARIANT"
   | "MASTER";
 /** Configures the catalog level that users send events to, and the level at which predictions are made. */
 export interface GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfig {
-  /** Optional. Level of the catalog at which events are uploaded. See https://cloud.google.com/recommendations-ai/docs/catalog#catalog-levels for more details. */
-  eventItemLevel?:
-    | GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigEventItemLevelEnum
-    | (string & {})
-    | undefined;
   /** Optional. Level of the catalog at which predictions are made. See https://cloud.google.com/recommendations-ai/docs/catalog#catalog-levels for more details. */
   predictItemLevel?:
     | GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigPredictItemLevelEnum
     | (string & {})
     | undefined;
+  /** Optional. Level of the catalog at which events are uploaded. See https://cloud.google.com/recommendations-ai/docs/catalog#catalog-levels for more details. */
+  eventItemLevel?:
+    | GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfigEventItemLevelEnum
+    | (string & {})
+    | undefined;
 }
 /** The catalog configuration. Next ID: 5. */
 export interface GoogleCloudRecommendationengineV1beta1Catalog {
-  /** Required. The catalog display name. */
-  displayName?: string | undefined;
-  /** Required. The ID of the default event store. */
-  defaultEventStoreId?: string | undefined;
-  /** Required. The catalog item level configuration. */
-  catalogItemLevelConfig?: GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfig | undefined;
   /** The fully qualified resource name of the catalog. */
   name?: string | undefined;
+  /** Required. The catalog item level configuration. */
+  catalogItemLevelConfig?: GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfig | undefined;
+  /** Required. The ID of the default event store. */
+  defaultEventStoreId?: string | undefined;
+  /** Required. The catalog display name. */
+  displayName?: string | undefined;
 }
 export type GoogleCloudRecommendationengineV1beta1CatalogList =
   Array<GoogleCloudRecommendationengineV1beta1Catalog>;
@@ -531,10 +531,10 @@ export interface GoogleCloudRecommendationengineV1beta1ListCatalogsResponse {
   catalogs?: GoogleCloudRecommendationengineV1beta1CatalogList | undefined;
 }
 export interface ListProjectsLocationsCatalogsCatalogItemsRequest {
-  /** Optional. Use of this field is not supported by version v1beta1. */
-  filter?: string | undefined;
   /** Optional. The previous ListCatalogItemsResponse.next_page_token. */
   pageToken?: string | undefined;
+  /** Optional. Use of this field is not supported by version v1beta1. */
+  filter?: string | undefined;
   /** Required. The parent catalog resource name, such as `projects/*\/locations/global/catalogs/default_catalog`. */
   parent: string;
   /** Optional. Maximum number of results to return per page. If zero, the service will choose a reasonable default. */
@@ -542,22 +542,22 @@ export interface ListProjectsLocationsCatalogsCatalogItemsRequest {
 }
 /** Response message for ListCatalogItems method. */
 export interface GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse {
-  /** If empty, the list is complete. If nonempty, the token to pass to the next request's ListCatalogItemRequest.page_token. */
-  nextPageToken?: string | undefined;
   /** The catalog items. */
   catalogItems?: GoogleCloudRecommendationengineV1beta1CatalogItemList | undefined;
+  /** If empty, the list is complete. If nonempty, the token to pass to the next request's ListCatalogItemRequest.page_token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsEventStoresOperationsRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
@@ -591,12 +591,12 @@ export interface GoogleCloudRecommendationengineV1beta1ListPredictionApiKeyRegis
 export interface ListProjectsLocationsCatalogsEventStoresUserEventsRequest {
   /** Optional. Filtering expression to specify restrictions over returned events. This is a sequence of terms, where each term applies some kind of a restriction to the returned user events. Use this expression to restrict results to a specific time range, or filter events by eventType. eg: eventTime > "2012-04-23T18:25:43.511Z" eventsMissingCatalogItems eventTime<"2012-04-23T18:25:43.511Z" eventType=search We expect only 3 types of fields: * eventTime: this can be specified a maximum of 2 times, once with a less than operator and once with a greater than operator. The eventTime restrict should result in one contiguous valid eventTime range. * eventType: only 1 eventType restriction can be specified. * eventsMissingCatalogItems: specififying this will restrict results to events for which catalog items were not found in the catalog. The default behavior is to return only those events for which catalog items were found. Some examples of valid filters expressions: * Example 1: eventTime > "2012-04-23T18:25:43.511Z" eventTime < "2012-04-23T18:30:43.511Z" * Example 2: eventTime > "2012-04-23T18:25:43.511Z" eventType = detail-page-view * Example 3: eventsMissingCatalogItems eventType = search eventTime < "2018-04-23T18:30:43.511Z" * Example 4: eventTime > "2012-04-23T18:25:43.511Z" * Example 5: eventType = search * Example 6: eventsMissingCatalogItems */
   filter?: string | undefined;
-  /** Optional. Maximum number of results to return per page. If zero, the service will choose a reasonable default. */
-  pageSize?: number | undefined;
-  /** Optional. The previous ListUserEventsResponse.next_page_token. */
-  pageToken?: string | undefined;
   /** Required. The parent eventStore resource name, such as `projects/*\/locations/*\/catalogs/default_catalog/eventStores/default_event_store`. */
   parent: string;
+  /** Optional. The previous ListUserEventsResponse.next_page_token. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of results to return per page. If zero, the service will choose a reasonable default. */
+  pageSize?: number | undefined;
 }
 /** Response message for ListUserEvents method. */
 export interface GoogleCloudRecommendationengineV1beta1ListUserEventsResponse {
@@ -606,16 +606,16 @@ export interface GoogleCloudRecommendationengineV1beta1ListUserEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export interface PatchProjectsLocationsCatalogsRequest extends Omit<
   GoogleCloudRecommendationengineV1beta1Catalog,
@@ -635,45 +635,45 @@ export interface PatchProjectsLocationsCatalogsCatalogItemsRequest extends Googl
 export type StringMap = { [key: string]: string | undefined };
 /** Request message for Predict method. Full resource name of the format: `{name=projects/*\/locations/global/catalogs/default_catalog/eventStores/default_event_store/placements/*}` The id of the recommendation engine placement. This id is used to identify the set of models that will be used to make the prediction. We currently support three placements with the following IDs by default: // * `shopping_cart`: Predicts items frequently bought together with one or more catalog items in the same shopping session. Commonly displayed after `add-to-cart` event, on product detail pages, or on the shopping cart page. * `home_page`: Predicts the next product that a user will most likely engage with or purchase based on the shopping or viewing history of the specified `userId` or `visitorId`. For example - Recommendations for you. * `product_detail`: Predicts the next product that a user will most likely engage with or purchase. The prediction is based on the shopping or viewing history of the specified `userId` or `visitorId` and its relevance to a specified `CatalogItem`. Typically used on product detail pages. For example - More items like this. * `recently_viewed_default`: Returns up to 75 items recently viewed by the specified `userId` or `visitorId`, most recent ones first. Returns nothing if neither of them has viewed any items yet. For example - Recently viewed. The full list of available placements can be seen at https://console.cloud.google.com/recommendation/catalogs/default_catalog/placements */
 export interface GoogleCloudRecommendationengineV1beta1PredictRequest {
-  /** Optional. The previous PredictResponse.next_page_token. */
-  pageToken?: string | undefined;
+  /** Required. Context about the user, what they are looking at and what action they took to trigger the predict request. Note that this user event detail won't be ingested to userEvent logs. Thus, a separate userEvent write request is required for event logging. Don't set UserInfo.visitor_id or UserInfo.user_id to the same fixed ID for different users. If you are trying to receive non-personalized recommendations (not recommended; this can negatively impact model performance), instead set UserInfo.visitor_id to a random unique ID and leave UserInfo.user_id unset. */
+  userEvent?: GoogleCloudRecommendationengineV1beta1UserEvent | undefined;
   /** Optional. Additional domain specific parameters for the predictions. Allowed values: * `returnCatalogItem`: Boolean. If set to true, the associated catalogItem object will be returned in the `PredictResponse.PredictionResult.itemMetadata` object in the method response. * `returnItemScore`: Boolean. If set to true, the prediction 'score' corresponding to each returned item will be set in the `metadata` field in the prediction response. The given 'score' indicates the probability of an item being clicked/purchased given the user's context and history. * `strictFiltering`: Boolean. True by default. If set to false, the service will return generic (unfiltered) popular items instead of empty if your filter blocks all prediction results. * `priceRerankLevel`: String. Default empty. If set to be non-empty, then it needs to be one of {'no-price-reranking', 'low-price-reranking', 'medium-price-reranking', 'high-price-reranking'}. This gives request level control and adjust prediction results based on product price. * `diversityLevel`: String. Default empty. If set to be non-empty, then it needs to be one of {'no-diversity', 'low-diversity', 'medium-diversity', 'high-diversity', 'auto-diversity'}. This gives request level control and adjust prediction results based on product category. */
   params?: DocumentMap | undefined;
-  /** Optional. The labels for the predict request. * Label keys can contain lowercase letters, digits and hyphens, must start with a letter, and must end with a letter or digit. * Non-zero label values can contain lowercase letters, digits and hyphens, must start with a letter, and must end with a letter or digit. * No more than 64 labels can be associated with a given request. See https://goo.gl/xmQnxf for more information on and examples of labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Maximum number of results to return per page. Set this property to the number of prediction results required. If zero, the service will choose a reasonable default. */
-  pageSize?: number | undefined;
   /** Optional. Filter for restricting prediction results. Accepts values for tags and the `filterOutOfStockItems` flag. * Tag expressions. Restricts predictions to items that match all of the specified tags. Boolean operators `OR` and `NOT` are supported if the expression is enclosed in parentheses, and must be separated from the tag values by a space. `-"tagA"` is also supported and is equivalent to `NOT "tagA"`. Tag values must be double quoted UTF-8 encoded strings with a size limit of 1 KiB. * filterOutOfStockItems. Restricts predictions to items that do not have a stockState value of OUT_OF_STOCK. Examples: * tag=("Red" OR "Blue") tag="New-Arrival" tag=(NOT "promotional") * filterOutOfStockItems tag=(-"promotional") * filterOutOfStockItems If your filter blocks all prediction results, nothing will be returned. If you want generic (unfiltered) popular items to be returned instead, set `strictFiltering` to false in `PredictRequest.params`. */
   filter?: string | undefined;
   /** Optional. Use dryRun mode for this prediction query. If set to true, a fake model will be used that returns arbitrary catalog items. Note that the dryRun mode should only be used for testing the API, or if the model is not ready. */
   dryRun?: boolean | undefined;
-  /** Required. Context about the user, what they are looking at and what action they took to trigger the predict request. Note that this user event detail won't be ingested to userEvent logs. Thus, a separate userEvent write request is required for event logging. Don't set UserInfo.visitor_id or UserInfo.user_id to the same fixed ID for different users. If you are trying to receive non-personalized recommendations (not recommended; this can negatively impact model performance), instead set UserInfo.visitor_id to a random unique ID and leave UserInfo.user_id unset. */
-  userEvent?: GoogleCloudRecommendationengineV1beta1UserEvent | undefined;
+  /** Optional. The labels for the predict request. * Label keys can contain lowercase letters, digits and hyphens, must start with a letter, and must end with a letter or digit. * Non-zero label values can contain lowercase letters, digits and hyphens, must start with a letter, and must end with a letter or digit. * No more than 64 labels can be associated with a given request. See https://goo.gl/xmQnxf for more information on and examples of labels. */
+  labels?: StringMap | undefined;
+  /** Optional. Maximum number of results to return per page. Set this property to the number of prediction results required. If zero, the service will choose a reasonable default. */
+  pageSize?: number | undefined;
+  /** Optional. The previous PredictResponse.next_page_token. */
+  pageToken?: string | undefined;
 }
 export interface PredictProjectsLocationsCatalogsEventStoresPlacementsRequest extends GoogleCloudRecommendationengineV1beta1PredictRequest {
   name: string;
 }
 /** PredictionResult represents the recommendation prediction results. */
 export interface GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResult {
-  /** ID of the recommended catalog item */
-  id?: string | undefined;
   /** Additional item metadata / annotations. Possible values: * `catalogItem`: JSON representation of the catalogItem. Will be set if `returnCatalogItem` is set to true in `PredictRequest.params`. * `score`: Prediction score in double value. Will be set if `returnItemScore` is set to true in `PredictRequest.params`. */
   itemMetadata?: DocumentMap | undefined;
+  /** ID of the recommended catalog item */
+  id?: string | undefined;
 }
 export type GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResultList =
   Array<GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResult>;
 /** Response message for predict method. */
 export interface GoogleCloudRecommendationengineV1beta1PredictResponse {
+  /** True if the dryRun property was set in the request. */
+  dryRun?: boolean | undefined;
+  /** If empty, the list is complete. If nonempty, the token to pass to the next request's PredictRequest.page_token. */
+  nextPageToken?: string | undefined;
   /** A list of recommended items. The order represents the ranking (from the most relevant item to the least). */
   results?: GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResultList | undefined;
   /** A unique recommendation token. This should be included in the user event logs resulting from this recommendation, which enables accurate attribution of recommendation model performance. */
   recommendationToken?: string | undefined;
-  /** If empty, the list is complete. If nonempty, the token to pass to the next request's PredictRequest.page_token. */
-  nextPageToken?: string | undefined;
   /** IDs of items in the request that were missing from the catalog. */
   itemsMissingInCatalog?: StringList | undefined;
-  /** True if the dryRun property was set in the request. */
-  dryRun?: boolean | undefined;
   /** Additional domain specific prediction response metadata. */
   metadata?: DocumentMap | undefined;
 }
@@ -1338,18 +1338,18 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(416, __c26, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(416, __c26, 0)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(__S(32, __c2, 0)),
-          metadata: S.optional(__S(400, __c25, 0)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          metadata: S.optional(__S(400, __c25, 0)),
           response: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
@@ -1376,10 +1376,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorsConfig: S.optional(__S(80, __c5, 0)),
           requestId: S.optional(S.String),
           updateMask: S.optional(S.String),
-          inputConfig: S.optional(__S(85, __c5, 5)),
+          inputConfig: S.optional(__S(84, __c5, 4)),
+          errorsConfig: S.optional(__S(85, __c5, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ImportCatalogItemsRequest" });
     case 1:
@@ -1404,26 +1404,26 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gcsPrefix: S.optional(S.String),
+          jsonSchema: S.optional(S.String),
+          inputUris: S.optional(__S(448, __c28, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ImportErrorsConfig" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1GcsSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inputUris: S.optional(__S(448, __c28, 0)),
-          jsonSchema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1GcsSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           datasetId: S.optional(S.String),
-          projectId: S.optional(S.String),
           tableId: S.optional(S.String),
           gcsStagingDir: S.optional(S.String),
+          projectId: S.optional(S.String),
           dataSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1BigQuerySource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          catalogItems: S.optional(__S(96, __c6, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1CatalogInlineSource" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1433,18 +1433,18 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          catalogItems: S.optional(__S(96, __c6, 0)),
+          gcsSource: S.optional(__S(80, __c5, 0)),
+          bigQuerySource: S.optional(__S(81, __c5, 1)),
+          catalogInlineSource: S.optional(__S(82, __c5, 2)),
+          userEventInlineSource: S.optional(__S(83, __c5, 3)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1CatalogInlineSource" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1InputConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          gcsSource: S.optional(__S(81, __c5, 1)),
-          bigQuerySource: S.optional(__S(82, __c5, 2)),
-          userEventInlineSource: S.optional(__S(83, __c5, 3)),
-          catalogInlineSource: S.optional(__S(84, __c5, 4)),
+          gcsPrefix: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1InputConfig" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ImportErrorsConfig" });
   }
 }
 function __c6(j: number): any {
@@ -1464,69 +1464,69 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipAddress: S.optional(S.String),
-          userAgent: S.optional(S.String),
-          visitorId: S.optional(S.String),
-          userId: S.optional(S.String),
-          directUserRequest: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1UserInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          currencyCode: S.optional(S.String),
-          taxes: S.optional(__S(470, __c29, 6)),
-          revenue: S.optional(S.Number),
-          costs: S.optional(__S(470, __c29, 6)),
+          originalPrice: S.optional(S.Number),
+          quantity: S.optional(S.Number),
+          displayPrice: S.optional(S.Number),
+          availableQuantity: S.optional(S.Number),
           id: S.optional(S.String),
+          itemAttributes: S.optional(__S(470, __c29, 6)),
+          currencyCode: S.optional(S.String),
+          stockState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1PurchaseTransaction" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ProductDetail" });
+    case 1:
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayPrice: S.optional(S.Number),
           currencyCode: S.optional(S.String),
-          originalPrice: S.optional(S.Number),
-          quantity: S.optional(S.Number),
+          revenue: S.optional(S.Number),
+          costs: S.optional(__S(464, __c29, 0)),
           id: S.optional(S.String),
-          stockState: S.optional(S.String),
-          itemAttributes: S.optional(__S(469, __c29, 5)),
-          availableQuantity: S.optional(S.Number),
+          taxes: S.optional(__S(464, __c29, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ProductDetail" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1PurchaseTransaction" });
     case 3:
-      return S.Array(__S(130, __c8, 2));
+      return S.suspend(() =>
+        S.Struct({
+          cartId: S.optional(S.String),
+          productDetails: S.optional(__S(129, __c8, 1)),
+          pageCategories: S.optional(__S(472, __c29, 8)),
+          listId: S.optional(S.String),
+          searchQuery: S.optional(S.String),
+          purchaseTransaction: S.optional(__S(130, __c8, 2)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ProductEventDetail" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pageCategories: S.optional(__S(472, __c29, 8)),
-          cartId: S.optional(S.String),
-          purchaseTransaction: S.optional(__S(129, __c8, 1)),
-          listId: S.optional(S.String),
-          searchQuery: S.optional(S.String),
-          productDetails: S.optional(__S(131, __c8, 3)),
+          uri: S.optional(S.String),
+          pageViewId: S.optional(S.String),
+          experimentIds: S.optional(__S(448, __c28, 0)),
+          recommendationToken: S.optional(S.String),
+          referrerUri: S.optional(S.String),
+          eventAttributes: S.optional(__S(470, __c29, 6)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ProductEventDetail" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1EventDetail" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          recommendationToken: S.optional(S.String),
-          pageViewId: S.optional(S.String),
-          experimentIds: S.optional(__S(448, __c28, 0)),
-          uri: S.optional(S.String),
-          referrerUri: S.optional(S.String),
-          eventAttributes: S.optional(__S(469, __c29, 5)),
+          ipAddress: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          directUserRequest: S.optional(S.Boolean),
+          userAgent: S.optional(S.String),
+          userId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1EventDetail" });
+      ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1UserInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          userInfo: S.optional(__S(128, __c8, 0)),
-          productEventDetail: S.optional(__S(132, __c8, 4)),
+          productEventDetail: S.optional(__S(131, __c8, 3)),
           eventType: S.optional(S.String),
-          eventTime: S.optional(S.String),
-          eventDetail: S.optional(__S(133, __c8, 5)),
+          eventDetail: S.optional(__S(132, __c8, 4)),
           eventSource: S.optional(S.String),
+          userInfo: S.optional(__S(133, __c8, 5)),
+          eventTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1UserEvent" });
   }
@@ -1536,8 +1536,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorsConfig: S.optional(__S(80, __c5, 0)),
-          inputConfig: S.optional(__S(85, __c5, 5)),
+          errorsConfig: S.optional(__S(85, __c5, 5)),
+          inputConfig: S.optional(__S(84, __c5, 4)),
           requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ImportUserEventsRequest" });
@@ -1563,8 +1563,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1590,17 +1590,17 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventItemLevel: S.optional(S.String),
           predictItemLevel: S.optional(S.String),
+          eventItemLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1CatalogItemLevelConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          defaultEventStoreId: S.optional(S.String),
-          catalogItemLevelConfig: S.optional(__S(176, __c11, 0)),
           name: S.optional(S.String),
+          catalogItemLevelConfig: S.optional(__S(176, __c11, 0)),
+          defaultEventStoreId: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1Catalog" });
   }
@@ -1610,8 +1610,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1625,8 +1625,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           catalogItems: S.optional(__S(96, __c6, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse" });
   }
@@ -1636,11 +1636,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1703,9 +1703,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1728,11 +1728,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1790,13 +1790,13 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String),
+          userEvent: S.optional(__S(134, __c8, 6)),
           params: S.optional(__S(400, __c25, 0)),
-          labels: S.optional(__S(320, __c20, 0)),
-          pageSize: S.optional(S.Number),
           filter: S.optional(S.String),
           dryRun: S.optional(S.Boolean),
-          userEvent: S.optional(__S(134, __c8, 6)),
+          labels: S.optional(__S(320, __c20, 0)),
+          pageSize: S.optional(S.Number),
+          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1PredictRequest" });
     case 2:
@@ -1817,8 +1817,8 @@ function __c20(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           itemMetadata: S.optional(__S(400, __c25, 0)),
+          id: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResult",
@@ -1828,11 +1828,11 @@ function __c20(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          dryRun: S.optional(S.Boolean),
+          nextPageToken: S.optional(S.String),
           results: S.optional(__S(324, __c20, 4)),
           recommendationToken: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           itemsMissingInCatalog: S.optional(__S(448, __c28, 0)),
-          dryRun: S.optional(S.Boolean),
           metadata: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1PredictResponse" });
@@ -1913,10 +1913,10 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          uri: S.optional(S.String.pipe(T.Query())),
+          userEvent: S.optional(S.String.pipe(T.Query())),
           ets: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          userEvent: S.optional(S.String.pipe(T.Query())),
-          uri: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1929,8 +1929,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
-          contentType: S.optional(S.String),
           extensions: S.optional(__S(416, __c26, 0)),
+          contentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleApiHttpBody" });
   }
@@ -1975,32 +1975,32 @@ function __c28(j: number): any {
 function __c29(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Number);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1FeatureMapStringList" });
-    case 1:
-      return S.Record(S.String, __S(464, __c29, 0));
     case 2:
-      return S.Array(S.Number);
+      return S.Record(S.String, __S(465, __c29, 1));
     case 3:
+      return S.Array(S.Number);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(466, __c29, 2)),
+          value: S.optional(__S(467, __c29, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1FeatureMapFloatList" });
-    case 4:
-      return S.Record(S.String, __S(467, __c29, 3));
     case 5:
+      return S.Record(S.String, __S(468, __c29, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          categoricalFeatures: S.optional(__S(465, __c29, 1)),
-          numericalFeatures: S.optional(__S(468, __c29, 4)),
+          categoricalFeatures: S.optional(__S(466, __c29, 2)),
+          numericalFeatures: S.optional(__S(469, __c29, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1FeatureMap" });
-    case 6:
-      return S.Record(S.String, S.Number);
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2018,9 +2018,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          width: S.optional(S.Number),
-          uri: S.optional(S.String),
           height: S.optional(S.Number),
+          uri: S.optional(S.String),
+          width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1Image" });
     case 1:
@@ -2028,8 +2028,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          originalPrice: S.optional(S.Number),
           displayPrice: S.optional(S.Number),
+          originalPrice: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleCloudRecommendationengineV1beta1ProductCatalogItemExactPrice",
@@ -2037,8 +2037,8 @@ function __c30(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          min: S.optional(S.Number),
           max: S.optional(S.Number),
+          min: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleCloudRecommendationengineV1beta1ProductCatalogItemPriceRange",
@@ -2047,26 +2047,26 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           images: S.optional(__S(481, __c30, 1)),
-          exactPrice: S.optional(__S(482, __c30, 2)),
+          costs: S.optional(__S(464, __c29, 0)),
           currencyCode: S.optional(S.String),
           availableQuantity: S.optional(S.String),
+          exactPrice: S.optional(__S(482, __c30, 2)),
           stockState: S.optional(S.String),
           canonicalProductUri: S.optional(S.String),
-          costs: S.optional(__S(470, __c29, 6)),
           priceRange: S.optional(__S(483, __c30, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1ProductCatalogItem" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           id: S.optional(S.String),
-          itemAttributes: S.optional(__S(469, __c29, 5)),
-          title: S.optional(S.String),
+          description: S.optional(S.String),
           languageCode: S.optional(S.String),
-          itemGroupId: S.optional(S.String),
-          tags: S.optional(__S(448, __c28, 0)),
           productMetadata: S.optional(__S(484, __c30, 4)),
+          title: S.optional(S.String),
+          itemAttributes: S.optional(__S(470, __c29, 6)),
+          tags: S.optional(__S(448, __c28, 0)),
+          itemGroupId: S.optional(S.String),
           categoryHierarchies: S.optional(__S(472, __c29, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommendationengineV1beta1CatalogItem" });
