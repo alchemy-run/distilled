@@ -649,6 +649,12 @@
       "path": "./packages/pinterest/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/snapchat/tsconfig.json"
+    },
+    {
+      "path": "./packages/snapchat/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/x/tsconfig.json"
     },
     {
