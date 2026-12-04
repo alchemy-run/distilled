@@ -2255,6 +2255,9 @@ importers:
       '@distilled.cloud/core':
         specifier: workspace:*
         version: link:../core
+      '@distilled.cloud/upload':
+        specifier: workspace:*
+        version: link:../upload
       effect:
         specifier: 'catalog:'
         version: 4.2.0
@@ -2709,6 +2712,15 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
+
+  packages/upload:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
 
   packages/vanta:
     dependencies:
