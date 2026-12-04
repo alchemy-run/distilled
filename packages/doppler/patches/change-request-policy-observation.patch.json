@@ -1,5 +1,5 @@
 {
-  "description": "The pinned OpenAPI list/get/create/update policy examples document each rule's type, reviewer count and subjects (type, slug, name, description, isActive, image), plus a project-target map with all, envSlugs and configNames. Expose these fields on reads as well as writes. The rule type remains an open string so callers can detect unsupported policy types without silently coercing them.",
+  "description": "The pinned OpenAPI list/get/create/update policy examples document each rule's type, reviewer count and subjects (type, slug, name, description, isActive, image), plus a project-target map with all, envSlugs and configNames. Expose these fields on reads as well as writes. The rule type remains an open string so callers can detect unsupported policy types without silently coercing them. The official Terraform provider reads optional strategy on AutoAssignReviewers (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/resource_change_request_policy.go#L238-L242); retain it as an open string for forward-compatible observation.",
   "patches": [
     {
       "op": "add",
@@ -66,6 +66,9 @@
           },
           "subjects": {
             "target": "com.doppler.api#ChangeRequestPolicyObservedSubjects"
+          },
+          "strategy": {
+            "target": "smithy.api#String"
           }
         },
         "traits": {}

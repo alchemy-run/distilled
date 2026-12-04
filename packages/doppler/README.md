@@ -71,6 +71,9 @@ to strings; use `downloadSecretFile` for other formats. Sensitive values are
 redacted by the SDK, including values returned by secret operations, dynamic
 secret leases, config-log diffs and change requests. Unwrap a `Redacted` value
 only at the boundary where its plaintext is required.
+When present, a dynamic lease’s `value` contains an open JSON object. The SDK
+returns the whole value redacted; narrow the `unknown` with `Redacted.isRedacted`
+before unwrapping it and validating the fields for your integration.
 Secret-sharing URLs, including links that contain a decryption password in
 their fragment, are also sensitive. Treat them like credentials.
 
@@ -152,6 +155,10 @@ removing omitted members. `getMember` checks membership by HTTP status: a
 successful 204 has no group payload. Group operations support workplace roles,
 and updating `default_project_role` to `null` restores inherited behavior.
 
+For change-request policies, an `AutoAssignReviewers` rule accepts the
+`all` or `matchCount` strategy. To disable automatic assignment, omit the
+rule.
+
 Webhook creation accepts `enabled`; create, update, enable and disable return
 the webhook resource. Updating a webhook name to `null` clears it. Integration
 and rotation configuration accept structured JSON rather than serialized
@@ -170,7 +177,8 @@ remote state.
   expected plaintext strings must unwrap them explicitly at their use boundary.
 - Use the streaming file operation for non-dictionary download formats.
 - Use the status-only membership operation for existence checks and fetch the
-  group separately when its attributes are needed.
+  group separately when its attributes are needed. The old
+  `GetMemberResponseGroup*` types described a payload Doppler does not return.
 - `revokeAuth` does not require a `Credentials` layer. Share links now
   return redacted values; unwrap them only when intentionally sharing them.
 - Explicitly opt into retries only when it is safe to replay the operation.

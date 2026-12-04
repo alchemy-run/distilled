@@ -475,7 +475,8 @@ export interface ConfigsListTrustedIpsResponse {
 }
 export type CreateChangeRequestPolicyRequestRulesItemType =
   | "RequiredReviewer"
-  | "DisallowSelfReview";
+  | "DisallowSelfReview"
+  | "AutoAssignReviewers";
 /** The type of the subject. */
 export type CreateChangeRequestPolicyRequestRulesItemSubjectsItemType = "WorkplaceUser" | "Group";
 export interface CreateChangeRequestPolicyRequestRulesItemSubjectsItem {
@@ -487,12 +488,14 @@ export interface CreateChangeRequestPolicyRequestRulesItemSubjectsItem {
 /** A list of required reviewers. If specified, only reviews from reviewers in this list will satisfy the policy. Only applies to "RequiredReviewer" rules. */
 export type CreateChangeRequestPolicyRequestRulesItemSubjectsList =
   Array<CreateChangeRequestPolicyRequestRulesItemSubjectsItem>;
+export type ChangeRequestPolicyAutoAssignStrategy = "all" | "matchCount";
 export interface CreateChangeRequestPolicyRequestRulesItem {
   type: CreateChangeRequestPolicyRequestRulesItemType | (string & {});
   /** The number of required reviewers. Only applies to "RequiredReviewer" rules. */
   count?: number | undefined;
   /** A list of required reviewers. If specified, only reviews from reviewers in this list will satisfy the policy. Only applies to "RequiredReviewer" rules. */
   subjects?: CreateChangeRequestPolicyRequestRulesItemSubjectsList | undefined;
+  strategy?: ChangeRequestPolicyAutoAssignStrategy | (string & {}) | undefined;
 }
 /** A list of rules the policy enforces. */
 export type CreateChangeRequestPolicyRequestRulesList =
@@ -536,6 +539,7 @@ export interface ChangeRequestPolicyObservedRule {
   type: string;
   count?: number | undefined;
   subjects?: ChangeRequestPolicyObservedSubjects | undefined;
+  strategy?: string | undefined;
 }
 export type CreateChangeRequestPolicyResponsePolicyRulesList =
   Array<ChangeRequestPolicyObservedRule>;
@@ -1772,11 +1776,13 @@ export interface ListConfigsResponse {
 export interface ListEnvironmentsRequest {
   /** The project's name */
   project: string;
+  page?: number | undefined;
+  per_page?: number | undefined;
 }
 export type ListEnvironmentsResponseEnvironmentsItem = CreateEnvironmentResponseEnvironment;
 export type ListEnvironmentsResponseEnvironmentsList = Array<CreateEnvironmentResponseEnvironment>;
 export interface ListEnvironmentsResponse {
-  environments?: ListEnvironmentsResponseEnvironmentsList | undefined;
+  environments: ListEnvironmentsResponseEnvironmentsList;
   page?: number | undefined;
 }
 export interface ListGroupMembersRequest {
@@ -3087,6 +3093,7 @@ export interface ServiceAccountTokensListResponse {
   api_tokens: ServiceAccountTokensListResponseApiTokensList;
   success?: boolean | undefined;
 }
+export type ConfigServiceTokenExpiry = string | number;
 /** Token's capabilities. */
 export type ServiceTokensCreateRequestAccess = "read" | "read/write";
 export interface ServiceTokensCreateRequest {
@@ -3097,7 +3104,7 @@ export interface ServiceTokensCreateRequest {
   /** Name of the service token. */
   name: string;
   /** Unix timestamp of when token should expire. */
-  expire_at?: string | undefined;
+  expire_at?: ConfigServiceTokenExpiry | undefined;
   /** Token's capabilities. */
   access?: ServiceTokensCreateRequestAccess | (string & {}) | undefined;
 }
@@ -3142,6 +3149,7 @@ export interface ServiceTokensListResponseTokensItem {
   environment?: string | undefined;
   project?: string | undefined;
   expires_at?: string | null | undefined;
+  access?: string | undefined;
 }
 export type ServiceTokensListResponseTokensList = Array<ServiceTokensListResponseTokensItem>;
 export interface ServiceTokensListResponse {
@@ -3210,7 +3218,8 @@ export interface UnlockConfigResponse {
 }
 export type UpdateChangeRequestPolicyRequestRulesItemType =
   | "RequiredReviewer"
-  | "DisallowSelfReview";
+  | "DisallowSelfReview"
+  | "AutoAssignReviewers";
 /** The type of the subject. */
 export type UpdateChangeRequestPolicyRequestRulesItemSubjectsItemType = "WorkplaceUser" | "Group";
 export interface UpdateChangeRequestPolicyRequestRulesItemSubjectsItem {
@@ -3228,6 +3237,7 @@ export interface UpdateChangeRequestPolicyRequestRulesItem {
   count?: number | undefined;
   /** A list of required reviewers. If specified, only reviews from reviewers in this list will satisfy the policy. Only applies to "RequiredReviewer" rules. */
   subjects?: UpdateChangeRequestPolicyRequestRulesItemSubjectsList | undefined;
+  strategy?: ChangeRequestPolicyAutoAssignStrategy | (string & {}) | undefined;
 }
 /** A list of rules the policy enforces. */
 export type UpdateChangeRequestPolicyRequestRulesList =
@@ -5203,21 +5213,31 @@ export const listConfigs: API.PaginatedOperationMethod<
 
 export type ListEnvironmentsError = DopplerOpError;
 /** List Environments */
-export const listEnvironments: API.OperationMethod<
+export const listEnvironments: API.PaginatedOperationMethod<
   ListEnvironmentsRequest,
   ListEnvironmentsResponse,
   ListEnvironmentsError,
-  DopplerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c196, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(1570, __c196, 2) as any as S.Schema<ListEnvironmentsResponse>,
-  errors: [],
-  serviceErrors: DopplerServiceErrors,
-  protocol: DopplerProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListEnvironments",
-}));
+  DopplerOpContext,
+  CreateEnvironmentResponseEnvironment
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1568, __c196, 0) as any as S.Schema<ListEnvironmentsRequest>,
+    output: __S(1570, __c196, 2) as any as S.Schema<ListEnvironmentsResponse>,
+    errors: [],
+    serviceErrors: DopplerServiceErrors,
+    protocol: DopplerProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListEnvironments",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      items: "environments",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
 
 export type ListGroupMembersError = DopplerOpError;
 /** List members of a workplace group. */
@@ -7778,7 +7798,7 @@ function __c54(j: number): any {
           project: S.String,
           config: S.String,
           name: S.String,
-          expire_at: S.optional(S.String),
+          expire_at: S.optional(S.Unknown),
           access: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v3/configs/config/tokens", code: 200 })),
       ).annotate({ identifier: "ServiceTokensCreateRequest" });
@@ -7836,6 +7856,7 @@ function __c56(j: number): any {
           environment: S.optional(S.String),
           project: S.optional(S.String),
           expires_at: S.optional(S.NullOr(S.String)),
+          access: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceTokensListResponseTokensItem" });
     case 2:
@@ -8345,6 +8366,7 @@ function __c90(j: number): any {
           type: S.String,
           count: S.optional(S.Number),
           subjects: S.optional(__S(745, __c93, 1)),
+          strategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateChangeRequestPolicyRequestRulesItem" });
     case 1:
@@ -8400,6 +8422,7 @@ function __c92(j: number): any {
           type: S.String,
           count: S.optional(S.Number),
           subjects: S.optional(__S(740, __c92, 4)),
+          strategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChangeRequestPolicyObservedRule" });
     case 6:
@@ -10153,6 +10176,8 @@ function __c196(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project: S.String.pipe(T.Query()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v3/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
@@ -10160,7 +10185,7 @@ function __c196(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environments: S.optional(__S(1569, __c196, 1)),
+          environments: __S(1569, __c196, 1),
           page: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListEnvironmentsResponse" });
