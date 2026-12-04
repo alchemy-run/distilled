@@ -78,6 +78,7 @@ export * as monetization from "./monetization.ts";
 export * as moq from "./moq.ts";
 export * as mtls_certificates from "./mtls_certificates.ts";
 export * as network_interconnects from "./network_interconnects.ts";
+export * as network_quality from "./network_quality.ts";
 export * as organizations from "./organizations.ts";
 export * as origin_ca_certificates from "./origin_ca_certificates.ts";
 export * as origin_post_quantum_encryption from "./origin_post_quantum_encryption.ts";
