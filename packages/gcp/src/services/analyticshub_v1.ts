@@ -105,14 +105,6 @@ export interface ApproveProjectsLocationsDataExchangesQueryTemplatesRequest {
   /** Request body */
   body?: ApproveQueryTemplateRequest | undefined;
 }
-export type RoutineRoutineTypeEnum = "ROUTINE_TYPE_UNSPECIFIED" | "TABLE_VALUED_FUNCTION";
-/** Represents a bigquery routine. */
-export interface Routine {
-  /** Optional. The definition body of the routine. */
-  definitionBody?: string | undefined;
-  /** Required. The type of routine. */
-  routineType?: RoutineRoutineTypeEnum | (string & {}) | undefined;
-}
 /** Encryption configuration for the query template. */
 export interface EncryptionConfig {
   /** Optional. The KMS key used to encrypt the query template. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` */
@@ -124,33 +116,43 @@ export type QueryTemplateStateEnum =
   | "PENDING"
   | "DELETED"
   | "APPROVED";
+export type RoutineRoutineTypeEnum = "ROUTINE_TYPE_UNSPECIFIED" | "TABLE_VALUED_FUNCTION";
+/** Represents a bigquery routine. */
+export interface Routine {
+  /** Required. The type of routine. */
+  routineType?: RoutineRoutineTypeEnum | (string & {}) | undefined;
+  /** Optional. The definition body of the routine. */
+  definitionBody?: string | undefined;
+}
 /** A query template is a container for sharing table-valued functions defined by contributors in a data clean room. */
 export interface QueryTemplate {
+  /** Optional. Short description of the QueryTemplate. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
+  description?: string | undefined;
+  /** Output only. The resource name of the QueryTemplate. e.g. `projects/myproject/locations/us/dataExchanges/123/queryTemplates/456` */
+  name?: string | undefined;
+  /** Output only. Timestamp when the QueryTemplate was created. */
+  createTime?: string | undefined;
+  /** Required. Human-readable display name of the QueryTemplate. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
+  displayName?: string | undefined;
   /** Output only. Timestamp when the QueryTemplate was last modified. */
   updateTime?: string | undefined;
+  /** Optional. Encryption configuration for the query template. If set, the customer-managed KMS key is used to encrypt the query template definition body. */
+  encryptionConfiguration?: EncryptionConfig | undefined;
   /** Optional. Deprecated: Use `primary_contact` instead. Email or URL of the primary point of contact of the QueryTemplate. Max Length: 1000 bytes. */
   proposer?: string | undefined;
   /** Optional. Email or URL of the primary point of contact of the QueryTemplate. Max Length: 1000 bytes. */
   primaryContact?: string | undefined;
-  /** Optional. Documentation describing the QueryTemplate. */
-  documentation?: string | undefined;
-  /** Output only. The resource name of the QueryTemplate. e.g. `projects/myproject/locations/us/dataExchanges/123/queryTemplates/456` */
-  name?: string | undefined;
-  /** Optional. The routine associated with the QueryTemplate. */
-  routine?: Routine | undefined;
-  /** Required. Human-readable display name of the QueryTemplate. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
-  displayName?: string | undefined;
-  /** Output only. Timestamp when the QueryTemplate was created. */
-  createTime?: string | undefined;
-  /** Optional. Encryption configuration for the query template. If set, the customer-managed KMS key is used to encrypt the query template definition body. */
-  encryptionConfiguration?: EncryptionConfig | undefined;
   /** Output only. The QueryTemplate lifecycle state. */
   state?: QueryTemplateStateEnum | (string & {}) | undefined;
-  /** Optional. Short description of the QueryTemplate. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
-  description?: string | undefined;
+  /** Optional. Documentation describing the QueryTemplate. */
+  documentation?: string | undefined;
+  /** Optional. The routine associated with the QueryTemplate. */
+  routine?: Routine | undefined;
 }
-/** Default Analytics Hub data exchange, used for secured data sharing. */
-export type DefaultExchangeConfig = ApproveQueryTemplateRequest;
+export type DataExchangeDiscoveryTypeEnum =
+  | "DISCOVERY_TYPE_UNSPECIFIED"
+  | "DISCOVERY_TYPE_PRIVATE"
+  | "DISCOVERY_TYPE_PUBLIC";
 /** Data Clean Room (DCR), used for privacy-safe and secured data sharing. */
 export interface DcrExchangeConfig {
   /** Output only. If True, this DCR restricts the contributors to sharing only a single resource in a Listing. And no two resources should have the same IDs. So if a contributor adds a view with a conflicting name, the CreateListing API will reject the request. if False, the data contributor can publish an entire dataset (as before). This is not configurable, and by default, all new DCRs will have the restriction set to True. */
@@ -158,45 +160,105 @@ export interface DcrExchangeConfig {
   /** Output only. If True, when subscribing to this DCR, it will create only one linked dataset containing all resources shared within the cleanroom. If False, when subscribing to this DCR, it will create 1 linked dataset per listing. This is not configurable, and by default, all new DCRs will have the restriction set to True. */
   singleLinkedDatasetPerCleanroom?: boolean | undefined;
 }
+/** Default Analytics Hub data exchange, used for secured data sharing. */
+export type DefaultExchangeConfig = ApproveQueryTemplateRequest;
 /** Sharing environment is a behavior model for sharing data within a data exchange. This option is configurable for a data exchange. */
 export interface SharingEnvironmentConfig {
-  /** Default Analytics Hub data exchange, used for secured data sharing. */
-  defaultExchangeConfig?: ApproveQueryTemplateRequest | undefined;
   /** Data Clean Room (DCR), used for privacy-safe and secured data sharing. */
   dcrExchangeConfig?: DcrExchangeConfig | undefined;
+  /** Default Analytics Hub data exchange, used for secured data sharing. */
+  defaultExchangeConfig?: ApproveQueryTemplateRequest | undefined;
 }
-export type DataExchangeDiscoveryTypeEnum =
-  | "DISCOVERY_TYPE_UNSPECIFIED"
-  | "DISCOVERY_TYPE_PRIVATE"
-  | "DISCOVERY_TYPE_PUBLIC";
 /** A data exchange is a container that lets you share data. Along with the descriptive information about the data exchange, it contains listings that reference shared datasets. */
 export interface DataExchange {
-  /** Output only. Number of listings contained in the data exchange. */
-  listingCount?: number | undefined;
-  /** Optional. Base64 encoded image representing the data exchange. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the content of the fields are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
-  icon?: string | undefined;
-  /** Optional. Configurable data sharing environment option for a data exchange. */
-  sharingEnvironmentConfig?: SharingEnvironmentConfig | undefined;
+  /** Optional. Documentation describing the data exchange. */
+  documentation?: string | undefined;
   /** Optional. Description of the data exchange. The description must not contain Unicode non-characters as well as C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
   description?: string | undefined;
   /** Optional. Type of discovery on the discovery page for all the listings under this exchange. Updating this field also updates (overwrites) the discovery_type field for all the listings under this exchange. */
   discoveryType?: DataExchangeDiscoveryTypeEnum | (string & {}) | undefined;
-  /** Optional. By default, false. If true, the DataExchange has an email sharing mandate enabled. */
-  logLinkedDatasetQueryUserEmail?: boolean | undefined;
-  /** Optional. Documentation describing the data exchange. */
-  documentation?: string | undefined;
-  /** Output only. The resource name of the data exchange. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
-  name?: string | undefined;
-  /** Optional. Email or URL of the primary point of contact of the data exchange. Max Length: 1000 bytes. */
-  primaryContact?: string | undefined;
+  /** Optional. Configurable data sharing environment option for a data exchange. */
+  sharingEnvironmentConfig?: SharingEnvironmentConfig | undefined;
   /** Required. Human-readable display name of the data exchange. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and must not start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
   displayName?: string | undefined;
+  /** Output only. The resource name of the data exchange. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
+  name?: string | undefined;
+  /** Output only. Number of listings contained in the data exchange. */
+  listingCount?: number | undefined;
+  /** Optional. Base64 encoded image representing the data exchange. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the content of the fields are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
+  icon?: string | undefined;
+  /** Optional. By default, false. If true, the DataExchange has an email sharing mandate enabled. */
+  logLinkedDatasetQueryUserEmail?: boolean | undefined;
+  /** Optional. Email or URL of the primary point of contact of the data exchange. Max Length: 1000 bytes. */
+  primaryContact?: string | undefined;
 }
 export interface CreateProjectsLocationsDataExchangesRequest extends DataExchange {
   /** Required. The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Max length: 100 bytes. */
   dataExchangeId?: string | undefined;
   /** Required. The parent resource path of the data exchange. e.g. `projects/myproject/locations/us`. */
   parent: string;
+}
+export type StoredProcedureConfigAllowedStoredProcedureTypesItemEnum =
+  | "STORED_PROCEDURE_TYPE_UNSPECIFIED"
+  | "SQL_PROCEDURE";
+export type StoredProcedureConfigAllowedStoredProcedureTypesItemEnumList = Array<
+  StoredProcedureConfigAllowedStoredProcedureTypesItemEnum | (string & {})
+>;
+/** Stored procedure configuration, used to configure stored procedure sharing on linked dataset. */
+export interface StoredProcedureConfig {
+  /** Output only. Types of stored procedure supported to share. */
+  allowedStoredProcedureTypes?:
+    | StoredProcedureConfigAllowedStoredProcedureTypesItemEnumList
+    | undefined;
+  /** Optional. If true, enable sharing of stored procedure. */
+  enabled?: boolean | undefined;
+}
+export type ListingDiscoveryTypeEnum =
+  | "DISCOVERY_TYPE_UNSPECIFIED"
+  | "DISCOVERY_TYPE_PRIVATE"
+  | "DISCOVERY_TYPE_PUBLIC";
+/** Resource in this dataset that is selectively shared. */
+export interface SelectedResource {
+  /** Optional. Format: For table: `projects/{projectId}/datasets/{datasetId}/tables/{tableId}` Example:"projects/test_project/datasets/test_dataset/tables/test_table" */
+  table?: string | undefined;
+  /** Optional. Format: For routine: `projects/{projectId}/datasets/{datasetId}/routines/{routineId}` Example:"projects/test_project/datasets/test_dataset/routines/test_routine" */
+  routine?: string | undefined;
+}
+export type SelectedResourceList = Array<SelectedResource>;
+/** Restricted export policy used to configure restricted export on linked dataset. */
+export interface RestrictedExportPolicy {
+  /** Optional. If true, restrict export of query result derived from restricted linked dataset table. */
+  restrictQueryResult?: boolean | undefined;
+  /** Optional. If true, restrict direct table access (read api/tabledata.list) on linked table. */
+  restrictDirectTableAccess?: boolean | undefined;
+  /** Optional. If true, enable restricted export. */
+  enabled?: boolean | undefined;
+}
+export type StringList = Array<string>;
+export type ReplicaReplicaStateEnum = "REPLICA_STATE_UNSPECIFIED" | "READY_TO_USE" | "UNAVAILABLE";
+export type ReplicaPrimaryStateEnum = "PRIMARY_STATE_UNSPECIFIED" | "PRIMARY_REPLICA";
+/** Represents the state of a replica of a shared dataset. It includes the geographic location of the replica and system-computed, output-only fields indicating its replication state and whether it is the primary replica. */
+export interface Replica {
+  /** Output only. Assigned by Analytics Hub based on real BigQuery replication state. */
+  replicaState?: ReplicaReplicaStateEnum | (string & {}) | undefined;
+  /** Output only. The geographic location where the replica resides. See [BigQuery locations](https://cloud.google.com/bigquery/docs/locations) for supported locations. Eg. "us-central1". */
+  location?: string | undefined;
+  /** Output only. Indicates that this replica is the primary replica. */
+  primaryState?: ReplicaPrimaryStateEnum | (string & {}) | undefined;
+}
+export type ReplicaList = Array<Replica>;
+/** A reference to a shared dataset. It is an existing BigQuery dataset with a collection of objects such as tables and views that you want to share with subscribers. When subscriber's subscribe to a listing, Analytics Hub creates a linked dataset in the subscriber's project. A Linked dataset is an opaque, read-only BigQuery dataset that serves as a _symbolic link_ to a shared dataset. */
+export interface BigQueryDatasetSource {
+  /** Optional. Resource in this dataset that is selectively shared. This field is required for data clean room exchanges. */
+  selectedResources?: SelectedResourceList | undefined;
+  /** Optional. If set, restricted export policy will be propagated and enforced on the linked dataset. */
+  restrictedExportPolicy?: RestrictedExportPolicy | undefined;
+  /** Optional. A list of regions where the publisher has created shared dataset replicas. */
+  replicaLocations?: StringList | undefined;
+  /** Output only. Server-owned effective state of replicas. Contains both primary and secondary replicas. Each replica includes a system-computed (output-only) state and primary designation. */
+  effectiveReplicas?: ReplicaList | undefined;
+  /** Optional. Resource name of the dataset source for this listing. e.g. `projects/myproject/datasets/123` */
+  dataset?: string | undefined;
 }
 /** Contains details of the data provider. */
 export interface DataProvider {
@@ -232,59 +294,6 @@ export type ListingCategoriesItemEnum =
   | "CATEGORY_TRAVEL_AND_TOURISM"
   | "CATEGORY_GOOGLE_EARTH_ENGINE";
 export type ListingCategoriesItemEnumList = Array<ListingCategoriesItemEnum | (string & {})>;
-export type ListingStateEnum = "STATE_UNSPECIFIED" | "ACTIVE";
-export type StringList = Array<string>;
-export type ReplicaPrimaryStateEnum = "PRIMARY_STATE_UNSPECIFIED" | "PRIMARY_REPLICA";
-export type ReplicaReplicaStateEnum = "REPLICA_STATE_UNSPECIFIED" | "READY_TO_USE" | "UNAVAILABLE";
-/** Represents the state of a replica of a shared dataset. It includes the geographic location of the replica and system-computed, output-only fields indicating its replication state and whether it is the primary replica. */
-export interface Replica {
-  /** Output only. Indicates that this replica is the primary replica. */
-  primaryState?: ReplicaPrimaryStateEnum | (string & {}) | undefined;
-  /** Output only. Assigned by Analytics Hub based on real BigQuery replication state. */
-  replicaState?: ReplicaReplicaStateEnum | (string & {}) | undefined;
-  /** Output only. The geographic location where the replica resides. See [BigQuery locations](https://cloud.google.com/bigquery/docs/locations) for supported locations. Eg. "us-central1". */
-  location?: string | undefined;
-}
-export type ReplicaList = Array<Replica>;
-/** Restricted export policy used to configure restricted export on linked dataset. */
-export interface RestrictedExportPolicy {
-  /** Optional. If true, restrict export of query result derived from restricted linked dataset table. */
-  restrictQueryResult?: boolean | undefined;
-  /** Optional. If true, restrict direct table access (read api/tabledata.list) on linked table. */
-  restrictDirectTableAccess?: boolean | undefined;
-  /** Optional. If true, enable restricted export. */
-  enabled?: boolean | undefined;
-}
-/** Resource in this dataset that is selectively shared. */
-export interface SelectedResource {
-  /** Optional. Format: For routine: `projects/{projectId}/datasets/{datasetId}/routines/{routineId}` Example:"projects/test_project/datasets/test_dataset/routines/test_routine" */
-  routine?: string | undefined;
-  /** Optional. Format: For table: `projects/{projectId}/datasets/{datasetId}/tables/{tableId}` Example:"projects/test_project/datasets/test_dataset/tables/test_table" */
-  table?: string | undefined;
-}
-export type SelectedResourceList = Array<SelectedResource>;
-/** A reference to a shared dataset. It is an existing BigQuery dataset with a collection of objects such as tables and views that you want to share with subscribers. When subscriber's subscribe to a listing, Analytics Hub creates a linked dataset in the subscriber's project. A Linked dataset is an opaque, read-only BigQuery dataset that serves as a _symbolic link_ to a shared dataset. */
-export interface BigQueryDatasetSource {
-  /** Optional. A list of regions where the publisher has created shared dataset replicas. */
-  replicaLocations?: StringList | undefined;
-  /** Optional. Resource name of the dataset source for this listing. e.g. `projects/myproject/datasets/123` */
-  dataset?: string | undefined;
-  /** Output only. Server-owned effective state of replicas. Contains both primary and secondary replicas. Each replica includes a system-computed (output-only) state and primary designation. */
-  effectiveReplicas?: ReplicaList | undefined;
-  /** Optional. If set, restricted export policy will be propagated and enforced on the linked dataset. */
-  restrictedExportPolicy?: RestrictedExportPolicy | undefined;
-  /** Optional. Resource in this dataset that is selectively shared. This field is required for data clean room exchanges. */
-  selectedResources?: SelectedResourceList | undefined;
-}
-/** Restricted export config, used to configure restricted export on linked dataset. */
-export interface RestrictedExportConfig {
-  /** Optional. If true, enable restricted export. */
-  enabled?: boolean | undefined;
-  /** Output only. If true, restrict direct table access(read api/tabledata.list) on linked table. */
-  restrictDirectTableAccess?: boolean | undefined;
-  /** Optional. If true, restrict export of query result derived from restricted linked dataset table. */
-  restrictQueryResult?: boolean | undefined;
-}
 /** Pub/Sub topic source. */
 export interface PubSubTopicSource {
   /** Optional. Region hint on where the data might be published. Data affinity regions are modifiable. See https://cloud.google.com/about/locations for full listing of possible Cloud regions. */
@@ -292,19 +301,35 @@ export interface PubSubTopicSource {
   /** Required. Resource name of the Pub/Sub topic source for this listing. e.g. projects/myproject/topics/topicId */
   topic?: string | undefined;
 }
+/** Restricted export config, used to configure restricted export on linked dataset. */
+export interface RestrictedExportConfig {
+  /** Output only. If true, restrict direct table access(read api/tabledata.list) on linked table. */
+  restrictDirectTableAccess?: boolean | undefined;
+  /** Optional. If true, restrict export of query result derived from restricted linked dataset table. */
+  restrictQueryResult?: boolean | undefined;
+  /** Optional. If true, enable restricted export. */
+  enabled?: boolean | undefined;
+}
+/** Contains details of the listing publisher. */
+export interface Publisher {
+  /** Optional. Name of the listing publisher. */
+  name?: string | undefined;
+  /** Optional. Email or URL of the listing publisher. Max Length: 1000 bytes. */
+  primaryContact?: string | undefined;
+}
 export type GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfoGoogleCloudMarketplaceInfoCommercialStateEnum =
   | "COMMERCIAL_STATE_UNSPECIFIED"
   | "ONBOARDING"
   | "ACTIVE";
 /** Specifies the details of the Marketplace Data Product associated with the Listing. */
 export interface GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfoGoogleCloudMarketplaceInfo {
-  /** Output only. Resource name of the commercial service associated with the Marketplace Data Product. e.g. example.com */
-  service?: string | undefined;
   /** Output only. Commercial state of the Marketplace Data Product. */
   commercialState?:
     | GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfoGoogleCloudMarketplaceInfoCommercialStateEnum
     | (string & {})
     | undefined;
+  /** Output only. Resource name of the commercial service associated with the Marketplace Data Product. e.g. example.com */
+  service?: string | undefined;
 }
 /** Commercial info contains the information about the commercial data products associated with the listing. */
 export interface GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo {
@@ -313,74 +338,49 @@ export interface GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo {
     | GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfoGoogleCloudMarketplaceInfo
     | undefined;
 }
-export type StoredProcedureConfigAllowedStoredProcedureTypesItemEnum =
-  | "STORED_PROCEDURE_TYPE_UNSPECIFIED"
-  | "SQL_PROCEDURE";
-export type StoredProcedureConfigAllowedStoredProcedureTypesItemEnumList = Array<
-  StoredProcedureConfigAllowedStoredProcedureTypesItemEnum | (string & {})
->;
-/** Stored procedure configuration, used to configure stored procedure sharing on linked dataset. */
-export interface StoredProcedureConfig {
-  /** Output only. Types of stored procedure supported to share. */
-  allowedStoredProcedureTypes?:
-    | StoredProcedureConfigAllowedStoredProcedureTypesItemEnumList
-    | undefined;
-  /** Optional. If true, enable sharing of stored procedure. */
-  enabled?: boolean | undefined;
-}
-export type ListingDiscoveryTypeEnum =
-  | "DISCOVERY_TYPE_UNSPECIFIED"
-  | "DISCOVERY_TYPE_PRIVATE"
-  | "DISCOVERY_TYPE_PUBLIC";
-/** Contains details of the listing publisher. */
-export interface Publisher {
-  /** Optional. Email or URL of the listing publisher. Max Length: 1000 bytes. */
-  primaryContact?: string | undefined;
-  /** Optional. Name of the listing publisher. */
-  name?: string | undefined;
-}
+export type ListingStateEnum = "STATE_UNSPECIFIED" | "ACTIVE";
 /** A listing is what gets published into a data exchange that a subscriber can subscribe to. It contains a reference to the data source along with descriptive information that will help subscribers find and subscribe the data. */
 export interface Listing {
-  /** Optional. Email or URL of the primary point of contact of the listing. Max Length: 1000 bytes. */
-  primaryContact?: string | undefined;
-  /** Optional. Details of the data provider who owns the source data. */
-  dataProvider?: DataProvider | undefined;
-  /** Output only. Listing shared asset type. */
-  resourceType?: ListingResourceTypeEnum | (string & {}) | undefined;
-  /** Optional. Base64 encoded image representing the listing. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the contents of the field are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
-  icon?: string | undefined;
-  /** Optional. Categories of the listing. Up to five categories are allowed. */
-  categories?: ListingCategoriesItemEnumList | undefined;
-  /** Output only. Current state of the listing. */
-  state?: ListingStateEnum | (string & {}) | undefined;
-  /** Shared dataset i.e. BigQuery dataset source. */
-  bigqueryDataset?: BigQueryDatasetSource | undefined;
-  /** Optional. Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
-  description?: string | undefined;
-  /** Optional. If set, restricted export configuration will be propagated and enforced on the linked dataset. */
-  restrictedExportConfig?: RestrictedExportConfig | undefined;
-  /** Pub/Sub topic source. */
-  pubsubTopic?: PubSubTopicSource | undefined;
-  /** Optional. By default, false. If true, the Listing has an email sharing mandate enabled. */
-  logLinkedDatasetQueryUserEmail?: boolean | undefined;
-  /** Optional. If true, the listing is only available to get the resource metadata. Listing is non subscribable. */
-  allowOnlyMetadataSharing?: boolean | undefined;
-  /** Output only. Commercial info contains the information about the commercial data products associated with the listing. */
-  commercialInfo?: GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo | undefined;
-  /** Optional. Email or URL of the request access of the listing. Subscribers can use this reference to request access. Max Length: 1000 bytes. */
-  requestAccess?: string | undefined;
   /** Optional. If set, stored procedure configuration will be propagated and enforced on the linked dataset. */
   storedProcedureConfig?: StoredProcedureConfig | undefined;
   /** Optional. Type of discovery of the listing on the discovery page. */
   discoveryType?: ListingDiscoveryTypeEnum | (string & {}) | undefined;
+  /** Shared dataset i.e. BigQuery dataset source. */
+  bigqueryDataset?: BigQueryDatasetSource | undefined;
+  /** Optional. Details of the data provider who owns the source data. */
+  dataProvider?: DataProvider | undefined;
+  /** Optional. If true, the listing is only available to get the resource metadata. Listing is non subscribable. */
+  allowOnlyMetadataSharing?: boolean | undefined;
+  /** Output only. Listing shared asset type. */
+  resourceType?: ListingResourceTypeEnum | (string & {}) | undefined;
+  /** Optional. Categories of the listing. Up to five categories are allowed. */
+  categories?: ListingCategoriesItemEnumList | undefined;
+  /** Optional. By default, false. If true, the Listing has an email sharing mandate enabled. */
+  logLinkedDatasetQueryUserEmail?: boolean | undefined;
+  /** Pub/Sub topic source. */
+  pubsubTopic?: PubSubTopicSource | undefined;
+  /** Optional. If set, restricted export configuration will be propagated and enforced on the linked dataset. */
+  restrictedExportConfig?: RestrictedExportConfig | undefined;
+  /** Required. Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
+  displayName?: string | undefined;
+  /** Optional. Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. */
+  description?: string | undefined;
+  /** Output only. The resource name of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456` */
+  name?: string | undefined;
+  /** Optional. Base64 encoded image representing the listing. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the contents of the field are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. */
+  icon?: string | undefined;
   /** Optional. Details of the publisher who owns the listing and who can share the source data. */
   publisher?: Publisher | undefined;
   /** Optional. Documentation describing the listing. */
   documentation?: string | undefined;
-  /** Output only. The resource name of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456` */
-  name?: string | undefined;
-  /** Required. Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. */
-  displayName?: string | undefined;
+  /** Output only. Commercial info contains the information about the commercial data products associated with the listing. */
+  commercialInfo?: GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo | undefined;
+  /** Optional. Email or URL of the request access of the listing. Subscribers can use this reference to request access. Max Length: 1000 bytes. */
+  requestAccess?: string | undefined;
+  /** Output only. Current state of the listing. */
+  state?: ListingStateEnum | (string & {}) | undefined;
+  /** Optional. Email or URL of the primary point of contact of the listing. Max Length: 1000 bytes. */
+  primaryContact?: string | undefined;
 }
 export interface CreateProjectsLocationsDataExchangesListingsRequest extends Listing {
   /** Required. The parent resource path of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
@@ -389,10 +389,10 @@ export interface CreateProjectsLocationsDataExchangesListingsRequest extends Lis
   listingId?: string | undefined;
 }
 export interface CreateProjectsLocationsDataExchangesQueryTemplatesRequest extends QueryTemplate {
-  /** Required. The ID of the QueryTemplate to create. Must contain only Unicode letters, numbers (0-9), underscores (_). Max length: 100 bytes. */
-  queryTemplateId?: string | undefined;
   /** Required. The parent resource path of the QueryTemplate. e.g. `projects/myproject/locations/us/dataExchanges/123/queryTemplates/myQueryTemplate`. */
   parent: string;
+  /** Required. The ID of the QueryTemplate to create. Must contain only Unicode letters, numbers (0-9), underscores (_). Max length: 100 bytes. */
+  queryTemplateId?: string | undefined;
 }
 export interface DeleteProjectsLocationsDataExchangesRequest {
   /** Required. The full name of the data exchange resource that you want to delete. For example, `projects/myproject/locations/us/dataExchanges/123`. */
@@ -418,25 +418,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** Encapsulates settings provided to GetIamPolicy. */
 export interface GetPolicyOptions {
@@ -459,47 +459,47 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
@@ -529,6 +529,48 @@ export interface GetProjectsLocationsSubscriptionsRequest {
   /** Required. Resource name of the subscription. e.g. projects/123/locations/us/subscriptions/456 */
   name: string;
 }
+export type StringMap = { [key: string]: string | undefined };
+export interface DestinationDatasetReference {
+  /** Required. A unique ID for this dataset, without the project name. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 1,024 characters. */
+  datasetId?: string | undefined;
+  /** Required. The ID of the project containing this dataset. */
+  projectId?: string | undefined;
+}
+/** Defines the destination bigquery dataset. */
+export interface DestinationDataset {
+  /** Optional. The geographic locations where the dataset should be replicated. See [BigQuery locations](https://cloud.google.com/bigquery/docs/locations) for supported locations. */
+  replicaLocations?: StringList | undefined;
+  /** Optional. The labels associated with this dataset. You can use these to organize and group your datasets. You can set this property when inserting or updating a dataset. See https://cloud.google.com/resource-manager/docs/creating-managing-labels for more information. */
+  labels?: StringMap | undefined;
+  /** Optional. A user-friendly description of the dataset. */
+  description?: string | undefined;
+  /** Optional. A descriptive name for the dataset. */
+  friendlyName?: string | undefined;
+  /** Required. The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
+  location?: string | undefined;
+  /** Required. A reference that identifies the destination dataset. */
+  datasetReference?: DestinationDatasetReference | undefined;
+}
+/** Reference to a linked resource tracked by this Subscription. */
+export interface LinkedResource {
+  /** Output only. Listing for which linked resource is created. */
+  listing?: string | undefined;
+  /** Output only. Name of the Pub/Sub subscription, e.g. projects/subscriberproject/subscriptions/subscriptions/sub_id */
+  linkedPubsubSubscription?: string | undefined;
+  /** Output only. Name of the linked dataset, e.g. projects/subscriberproject/datasets/linked_dataset */
+  linkedDataset?: string | undefined;
+}
+export type LinkedResourceList = Array<LinkedResource>;
+export type SubscriptionResourceTypeEnum =
+  | "SHARED_RESOURCE_TYPE_UNSPECIFIED"
+  | "BIGQUERY_DATASET"
+  | "PUBSUB_TOPIC";
+export type LinkedResourceMap = { [key: string]: LinkedResource | undefined };
+export type SubscriptionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STATE_ACTIVE"
+  | "STATE_STALE"
+  | "STATE_INACTIVE";
 /** Cloud Marketplace commercial metadata for this subscription. */
 export interface GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfoGoogleCloudMarketplaceInfo {
   /** Resource name of the Marketplace Order. */
@@ -541,88 +583,46 @@ export interface GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfo {
     | GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfoGoogleCloudMarketplaceInfo
     | undefined;
 }
-/** Reference to a linked resource tracked by this Subscription. */
-export interface LinkedResource {
-  /** Output only. Name of the Pub/Sub subscription, e.g. projects/subscriberproject/subscriptions/subscriptions/sub_id */
-  linkedPubsubSubscription?: string | undefined;
-  /** Output only. Listing for which linked resource is created. */
-  listing?: string | undefined;
-  /** Output only. Name of the linked dataset, e.g. projects/subscriberproject/datasets/linked_dataset */
-  linkedDataset?: string | undefined;
-}
-export type LinkedResourceList = Array<LinkedResource>;
-export type SubscriptionResourceTypeEnum =
-  | "SHARED_RESOURCE_TYPE_UNSPECIFIED"
-  | "BIGQUERY_DATASET"
-  | "PUBSUB_TOPIC";
-export type LinkedResourceMap = { [key: string]: LinkedResource | undefined };
-export type StringMap = { [key: string]: string | undefined };
-export interface DestinationDatasetReference {
-  /** Required. The ID of the project containing this dataset. */
-  projectId?: string | undefined;
-  /** Required. A unique ID for this dataset, without the project name. The ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_). The maximum length is 1,024 characters. */
-  datasetId?: string | undefined;
-}
-/** Defines the destination bigquery dataset. */
-export interface DestinationDataset {
-  /** Required. The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
-  location?: string | undefined;
-  /** Optional. A descriptive name for the dataset. */
-  friendlyName?: string | undefined;
-  /** Optional. The labels associated with this dataset. You can use these to organize and group your datasets. You can set this property when inserting or updating a dataset. See https://cloud.google.com/resource-manager/docs/creating-managing-labels for more information. */
-  labels?: StringMap | undefined;
-  /** Required. A reference that identifies the destination dataset. */
-  datasetReference?: DestinationDatasetReference | undefined;
-  /** Optional. The geographic locations where the dataset should be replicated. See [BigQuery locations](https://cloud.google.com/bigquery/docs/locations) for supported locations. */
-  replicaLocations?: StringList | undefined;
-  /** Optional. A user-friendly description of the dataset. */
-  description?: string | undefined;
-}
-export type SubscriptionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STATE_ACTIVE"
-  | "STATE_STALE"
-  | "STATE_INACTIVE";
 /** A subscription represents a subscribers' access to a particular set of published data. It contains references to associated listings, data exchanges, and linked datasets. */
 export interface Subscription {
-  /** Output only. Timestamp when the subscription was created. */
-  creationTime?: string | undefined;
   /** Output only. By default, false. If true, the Subscriber agreed to the email sharing mandate that is enabled for DataExchange/Listing. */
   logLinkedDatasetQueryUserEmail?: boolean | undefined;
+  /** Optional. BigQuery destination dataset to create for the subscriber. */
+  destinationDataset?: DestinationDataset | undefined;
+  /** Output only. Resource name of the source Data Exchange. e.g. projects/123/locations/us/dataExchanges/456 */
+  dataExchange?: string | undefined;
+  /** Output only. Linked resources created in the subscription. Only contains values if state = STATE_ACTIVE. */
+  linkedResources?: LinkedResourceList | undefined;
+  /** Output only. Timestamp when the subscription was last modified. */
+  lastModifyTime?: string | undefined;
+  /** Output only. Organization of the project this subscription belongs to. */
+  organizationId?: string | undefined;
+  /** Output only. Timestamp when the subscription was created. */
+  creationTime?: string | undefined;
+  /** Output only. Email of the subscriber. */
+  subscriberContact?: string | undefined;
+  /** Output only. Listing shared asset type. */
+  resourceType?: SubscriptionResourceTypeEnum | undefined;
+  /** Output only. Display name of the project of this subscription. */
+  organizationDisplayName?: string | undefined;
+  /** Output only. Resource name of the source Listing. e.g. projects/123/locations/us/dataExchanges/456/listings/789 */
+  listing?: string | undefined;
+  /** Output only. Map of listing resource names to associated linked resource, e.g. projects/123/locations/us/dataExchanges/456/listings/789 -> projects/123/datasets/my_dataset For listing-level subscriptions, this is a map of size 1. Only contains values if state == STATE_ACTIVE. */
+  linkedDatasetMap?: LinkedResourceMap | undefined;
+  /** Output only. Current state of the subscription. */
+  state?: SubscriptionStateEnum | undefined;
   /** Output only. The resource name of the subscription. e.g. `projects/myproject/locations/us/subscriptions/123`. */
   name?: string | undefined;
   /** Output only. This is set if this is a commercial subscription i.e. if this subscription was created from subscribing to a commercial listing. */
   commercialInfo?: GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfo | undefined;
-  /** Output only. Linked resources created in the subscription. Only contains values if state = STATE_ACTIVE. */
-  linkedResources?: LinkedResourceList | undefined;
-  /** Output only. Display name of the project of this subscription. */
-  organizationDisplayName?: string | undefined;
-  /** Output only. Listing shared asset type. */
-  resourceType?: SubscriptionResourceTypeEnum | undefined;
-  /** Output only. Resource name of the source Data Exchange. e.g. projects/123/locations/us/dataExchanges/456 */
-  dataExchange?: string | undefined;
-  /** Output only. Organization of the project this subscription belongs to. */
-  organizationId?: string | undefined;
-  /** Output only. Timestamp when the subscription was last modified. */
-  lastModifyTime?: string | undefined;
-  /** Output only. Map of listing resource names to associated linked resource, e.g. projects/123/locations/us/dataExchanges/456/listings/789 -> projects/123/datasets/my_dataset For listing-level subscriptions, this is a map of size 1. Only contains values if state == STATE_ACTIVE. */
-  linkedDatasetMap?: LinkedResourceMap | undefined;
-  /** Output only. Resource name of the source Listing. e.g. projects/123/locations/us/dataExchanges/456/listings/789 */
-  listing?: string | undefined;
-  /** Output only. Email of the subscriber. */
-  subscriberContact?: string | undefined;
-  /** Optional. BigQuery destination dataset to create for the subscriber. */
-  destinationDataset?: DestinationDataset | undefined;
-  /** Output only. Current state of the subscription. */
-  state?: SubscriptionStateEnum | undefined;
 }
 export interface ListOrganizationsLocationsDataExchangesRequest {
-  /** Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
-  pageSize?: number | undefined;
   /** Required. The organization resource path of the projects containing DataExchanges. e.g. `organizations/myorg/locations/us`. */
   organization: string;
+  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
+  pageSize?: number | undefined;
+  /** Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
 }
 export type DataExchangeList = Array<DataExchange>;
 /** Message for response to listing data exchanges in an organization and location. */
@@ -633,12 +633,12 @@ export interface ListOrgDataExchangesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataExchangesRequest {
-  /** Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
-  pageSize?: number | undefined;
   /** Required. The parent resource path of the data exchanges. e.g. `projects/myproject/locations/us`. */
   parent: string;
+  /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
+  pageSize?: number | undefined;
+  /** Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
 }
 /** Message for response to the list of data exchanges. */
 export interface ListDataExchangesResponse {
@@ -648,12 +648,12 @@ export interface ListDataExchangesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataExchangesListingsRequest {
-  /** Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
   /** Required. The parent resource path of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
   parent: string;
   /** The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
   pageSize?: number | undefined;
+  /** Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
 }
 export type ListingList = Array<Listing>;
 /** Message for response to the list of Listings. */
@@ -664,12 +664,12 @@ export interface ListListingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDataExchangesQueryTemplatesRequest {
-  /** Optional. The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
-  pageSize?: number | undefined;
-  /** Optional. Page token, returned by a previous call, to request the next page of results. */
-  pageToken?: string | undefined;
   /** Required. The parent resource path of the QueryTemplates. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
   parent: string;
+  /** Optional. Page token, returned by a previous call, to request the next page of results. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. */
+  pageSize?: number | undefined;
 }
 export type QueryTemplateList = Array<QueryTemplate>;
 /** Message for response to the list of QueryTemplates. */
@@ -680,14 +680,14 @@ export interface ListQueryTemplatesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSubscriptionsRequest {
-  /** An expression for filtering the results of the request. Eligible fields for filtering are: + `listing` + `data_exchange` Alternatively, a literal wrapped in double quotes may be provided. This will be checked for an exact match against both fields above. In all cases, the full Data Exchange or Listing resource name must be provided. Some example of using filters: + data_exchange="projects/myproject/locations/us/dataExchanges/123" + listing="projects/123/locations/us/dataExchanges/456/listings/789" + "projects/myproject/locations/us/dataExchanges/123" */
-  filter?: string | undefined;
   /** Page token, returned by a previous call. */
   pageToken?: string | undefined;
   /** The maximum number of results to return in a single response page. */
   pageSize?: number | undefined;
   /** Required. The parent resource path of the subscription. e.g. projects/myproject/locations/us */
   parent: string;
+  /** An expression for filtering the results of the request. Eligible fields for filtering are: + `listing` + `data_exchange` Alternatively, a literal wrapped in double quotes may be provided. This will be checked for an exact match against both fields above. In all cases, the full Data Exchange or Listing resource name must be provided. Some example of using filters: + data_exchange="projects/myproject/locations/us/dataExchanges/123" + listing="projects/123/locations/us/dataExchanges/456/listings/789" + "projects/myproject/locations/us/dataExchanges/123" */
+  filter?: string | undefined;
 }
 export type SubscriptionList = Array<Subscription>;
 /** Message for response to the listing of subscriptions. */
@@ -698,14 +698,14 @@ export interface ListSubscriptionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSubscriptionsProjectsLocationsDataExchangesRequest {
+  /** Required. Resource name of the requested target. This resource may be either a Listing or a DataExchange. e.g. projects/123/locations/us/dataExchanges/456 OR e.g. projects/123/locations/us/dataExchanges/456/listings/789 */
+  resource: string;
   /** The maximum number of results to return in a single response page. */
   pageSize?: number | undefined;
   /** Page token, returned by a previous call. */
   pageToken?: string | undefined;
   /** If selected, includes deleted subscriptions in the response (up to 63 days after deletion). */
   includeDeletedSubscriptions?: boolean | undefined;
-  /** Required. Resource name of the requested target. This resource may be either a Listing or a DataExchange. e.g. projects/123/locations/us/dataExchanges/456 OR e.g. projects/123/locations/us/dataExchanges/456/listings/789 */
-  resource: string;
 }
 /** Message for response to the listing of shared resource subscriptions. */
 export interface ListSharedResourceSubscriptionsResponse {
@@ -715,14 +715,14 @@ export interface ListSharedResourceSubscriptionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSubscriptionsProjectsLocationsDataExchangesListingsRequest {
-  /** If selected, includes deleted subscriptions in the response (up to 63 days after deletion). */
-  includeDeletedSubscriptions?: boolean | undefined;
   /** The maximum number of results to return in a single response page. */
   pageSize?: number | undefined;
-  /** Page token, returned by a previous call. */
-  pageToken?: string | undefined;
+  /** If selected, includes deleted subscriptions in the response (up to 63 days after deletion). */
+  includeDeletedSubscriptions?: boolean | undefined;
   /** Required. Resource name of the requested target. This resource may be either a Listing or a DataExchange. e.g. projects/123/locations/us/dataExchanges/456 OR e.g. projects/123/locations/us/dataExchanges/456/listings/789 */
   resource: string;
+  /** Page token, returned by a previous call. */
+  pageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsDataExchangesRequest extends Omit<DataExchange, "name"> {
   /** Output only. The resource name of the data exchange. e.g. `projects/myproject/locations/us/dataExchanges/123`. */
@@ -731,19 +731,19 @@ export interface PatchProjectsLocationsDataExchangesRequest extends Omit<DataExc
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsDataExchangesListingsRequest extends Omit<Listing, "name"> {
-  /** Output only. The resource name of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456` */
-  name: string;
   /** Required. Field mask specifies the fields to update in the listing resource. The fields specified in the `updateMask` are relative to the resource and are not a full request. */
   updateMask?: string | undefined;
+  /** Output only. The resource name of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456` */
+  name: string;
 }
 export interface PatchProjectsLocationsDataExchangesQueryTemplatesRequest extends Omit<
   QueryTemplate,
   "name"
 > {
-  /** Optional. Field mask specifies the fields to update in the query template resource. The fields specified in the `updateMask` are relative to the resource and are not a full request. */
-  updateMask?: string | undefined;
   /** Output only. The resource name of the QueryTemplate. e.g. `projects/myproject/locations/us/dataExchanges/123/queryTemplates/456` */
   name: string;
+  /** Optional. Field mask specifies the fields to update in the query template resource. The fields specified in the `updateMask` are relative to the resource and are not a full request. */
+  updateMask?: string | undefined;
 }
 /** Message for refreshing a subscription. */
 export type RefreshSubscriptionRequest = ApproveQueryTemplateRequest;
@@ -766,10 +766,10 @@ export interface RevokeProjectsLocationsSubscriptionsRequest extends RevokeSubsc
 export interface RevokeSubscriptionResponse {}
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsDataExchangesRequest extends SetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -793,12 +793,12 @@ export interface SubmitProjectsLocationsDataExchangesQueryTemplatesRequest {
 }
 /** Message for subscribing to a Data Exchange. */
 export interface SubscribeDataExchangeRequest {
-  /** Email of the subscriber. */
-  subscriberContact?: string | undefined;
-  /** Required. The parent resource path of the Subscription. e.g. `projects/subscriberproject/locations/us` */
-  destination?: string | undefined;
   /** Optional. BigQuery destination dataset to create for the subscriber. */
   destinationDataset?: DestinationDataset | undefined;
+  /** Required. The parent resource path of the Subscription. e.g. `projects/subscriberproject/locations/us` */
+  destination?: string | undefined;
+  /** Email of the subscriber. */
+  subscriberContact?: string | undefined;
   /** Required. Name of the subscription to create. e.g. `subscription1` */
   subscription?: string | undefined;
 }
@@ -806,44 +806,68 @@ export interface SubscribeProjectsLocationsDataExchangesRequest extends Subscrib
   /** Required. Resource name of the Data Exchange. e.g. `projects/publisherproject/locations/us/dataExchanges/123` */
   name: string;
 }
-/** Contains information needed for generating an [OpenID Connect token](https://developers.google.com/identity/protocols/OpenIDConnect). */
-export interface OidcToken {
-  /** Optional. [Service account email](https://cloud.google.com/iam/docs/service-accounts) used for generating the OIDC token. For more information on setting up authentication, see [Push subscriptions](https://cloud.google.com/pubsub/docs/push). */
-  serviceAccountEmail?: string | undefined;
-  /** Optional. Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. */
-  audience?: string | undefined;
-}
-/** Sets the `data` field as the HTTP body for delivery. */
-export interface NoWrapper {
-  /** Optional. When true, writes the Pub/Sub message metadata to `x-goog-pubsub-:` headers of the HTTP request. Writes the Pub/Sub message attributes to `:` headers of the HTTP request. */
-  writeMetadata?: boolean | undefined;
-}
-/** The payload to the push endpoint is in the form of the JSON representation of a PubsubMessage (https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
-export type PubsubWrapper = ApproveQueryTemplateRequest;
-/** Configuration for a push delivery endpoint. */
-export interface PushConfig {
-  /** Optional. If specified, Pub/Sub will generate and attach an OIDC JWT token as an `Authorization` header in the HTTP request for every pushed message. */
-  oidcToken?: OidcToken | undefined;
-  /** Optional. Endpoint configuration attributes that can be used to control different aspects of the message delivery. The only currently supported attribute is `x-goog-version`, which you can use to change the format of the pushed message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the pushed message (i.e., its fields and metadata). If not present during the `CreateSubscription` call, it will default to the version of the Pub/Sub API used to make such call. If not present in a `ModifyPushConfig` call, its value will not be changed. `GetSubscription` calls will always return a valid version, even if the subscription was created without this attribute. The only supported values for the `x-goog-version` attribute are: * `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API. * `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API. For example: `attributes { "x-goog-version": "v1" }` */
-  attributes?: StringMap | undefined;
-  /** Optional. When set, the payload to the push endpoint is not wrapped. */
-  noWrapper?: NoWrapper | undefined;
-  /** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a PubsubMessage (https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
-  pubsubWrapper?: ApproveQueryTemplateRequest | undefined;
-  /** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use `https://example.com/push`. */
-  pushEndpoint?: string | undefined;
+/** Dead lettering is done on a best effort basis. The same message might be dead lettered multiple times. If validation on any of the fields fails at subscription creation/updation, the create/update subscription request will fail. */
+export interface DeadLetterPolicy {
+  /** Optional. The name of the topic to which dead letter messages should be published. Format is `projects/{project}/topics/{topic}`.The Pub/Sub service account associated with the enclosing subscription's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Publish() to this topic. The operation will fail if the topic does not exist. Users should ensure that there is a subscription attached to this topic since messages published to a topic with no subscriptions are lost. */
+  deadLetterTopic?: string | undefined;
+  /** Optional. The maximum number of delivery attempts for any message. The value must be between 5 and 100. The number of delivery attempts is defined as 1 + (the sum of number of NACKs and number of times the acknowledgement deadline has been exceeded for the message). A NACK is any call to ModifyAckDeadline with a 0 deadline. Note that client libraries may automatically extend ack_deadlines. This field will be honored on a best effort basis. If this parameter is 0, a default value of 5 is used. */
+  maxDeliveryAttempts?: number | undefined;
 }
 /** A policy that specifies the conditions for resource expiration (i.e., automatic resource deletion). */
 export interface ExpirationPolicy {
   /** Optional. Specifies the "time-to-live" duration for an associated resource. The resource expires if it is not active for a period of `ttl`. The definition of "activity" depends on the type of the associated resource. The minimum and maximum allowed values for `ttl` depend on the type of the associated resource, as well. If `ttl` is not set, the associated resource never expires. */
   ttl?: string | undefined;
 }
-/** Dead lettering is done on a best effort basis. The same message might be dead lettered multiple times. If validation on any of the fields fails at subscription creation/updation, the create/update subscription request will fail. */
-export interface DeadLetterPolicy {
-  /** Optional. The maximum number of delivery attempts for any message. The value must be between 5 and 100. The number of delivery attempts is defined as 1 + (the sum of number of NACKs and number of times the acknowledgement deadline has been exceeded for the message). A NACK is any call to ModifyAckDeadline with a 0 deadline. Note that client libraries may automatically extend ack_deadlines. This field will be honored on a best effort basis. If this parameter is 0, a default value of 5 is used. */
-  maxDeliveryAttempts?: number | undefined;
-  /** Optional. The name of the topic to which dead letter messages should be published. Format is `projects/{project}/topics/{topic}`.The Pub/Sub service account associated with the enclosing subscription's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Publish() to this topic. The operation will fail if the topic does not exist. Users should ensure that there is a subscription attached to this topic since messages published to a topic with no subscriptions are lost. */
-  deadLetterTopic?: string | undefined;
+/** Configuration for a BigQuery subscription. */
+export interface BigQueryConfig {
+  /** Optional. When true, use the BigQuery table's schema as the columns to write to in BigQuery. `use_table_schema` and `use_topic_schema` cannot be enabled at the same time. */
+  useTableSchema?: boolean | undefined;
+  /** Optional. When true and use_topic_schema is true, any fields that are a part of the topic schema that are not part of the BigQuery table schema are dropped when writing to BigQuery. Otherwise, the schemas must be kept in sync and any messages with extra fields are not written and remain in the subscription's backlog. */
+  dropUnknownFields?: boolean | undefined;
+  /** Optional. The service account to use to write to BigQuery. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
+  serviceAccountEmail?: string | undefined;
+  /** Optional. The name of the table to which to write data, of the form {projectId}.{datasetId}.{tableId} */
+  table?: string | undefined;
+  /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
+  writeMetadata?: boolean | undefined;
+  /** Optional. When true, use the topic's schema as the columns to write to in BigQuery, if it exists. `use_topic_schema` and `use_table_schema` cannot be enabled at the same time. */
+  useTopicSchema?: boolean | undefined;
+}
+/** Row key definition that reads the input message fields based on the field names of the table's [structured row key](https://cloud.google.com/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; `null` will be used instead. */
+export type RowKeySchema = ApproveQueryTemplateRequest;
+/** Row key definition based on fields from the message. */
+export interface DelimitedKey {
+  /** Required. The key fields to construct from the row key. The fields must be present in the message as a top-level field, i.e. JSON path expressions will not traverse into nested objects. */
+  keyFields?: StringList | undefined;
+  /** Optional. Byte sequence used to delimit concatenated fields. Must be specified if multiple key fields are used. The delimiter must contain at least 1 character and at most 50 characters. */
+  delimiter?: string | undefined;
+}
+/** Configuration for writing a Pub/Sub message to a Bigtable row with a user-defined key and writing to column families. If this field is set: - The subscription messages must be formatted as JSON. - The row key mapping is configured in the `key_definition` section. - The top-level fields will be written either: - By default, they will be written to the `data` column family with the field name as the column qualifier. - But if the field name matches an existing column family (except for the default `data` column), then that field will be written to that column family, either as a scalar or its next level nested fields if it's a JSON object. - The cell timestamp will be the message publish timestamp. If the field is not set, the default behavior is to write: - row key: subscription name, message ID hash, and message ID delimited by `#`. - columns: message bytes written to a single column family `data` with an empty-string column qualifier. - cell timestamp: the message publish timestamp. */
+export interface ColumnFamilyMapping {
+  /** Optional. If set, the row key is constructed from the field names of the table's [structured row key](https://cloud.google.com/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; `null` will be used instead. */
+  rowKeySchema?: ApproveQueryTemplateRequest | undefined;
+  /** Optional. If set, the row key is constructed from the given key fields and delimiter. All key fields must be present in the message; otherwise, the message remains in the subscription backlog. */
+  delimitedKey?: DelimitedKey | undefined;
+}
+/** Configuration for a Bigtable subscription, which will write a Pub/Sub message to a Bigtable row. See the ColumnFamilyMapping documentation below for details on how the row keys and columns will be written. */
+export interface BigtableConfig {
+  /** Optional. The app profile to use for the Bigtable writes. If not specified, the "default" application profile will be used. The app profile must use single-cluster routing. */
+  appProfileId?: string | undefined;
+  /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table under the pubsub_metadata column family. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
+  writeMetadata?: boolean | undefined;
+  /** Optional. Configuration that allows writing row keys and/or columns based on fields in the input message. The input message format must be JSON if this field is set. */
+  columnFamilyMapping?: ColumnFamilyMapping | undefined;
+  /** Optional. The service account to use to write to Bigtable. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
+  serviceAccountEmail?: string | undefined;
+  /** Optional. The unique name of the table to write messages to. Values are of the form `projects//instances//tables/`. */
+  table?: string | undefined;
+}
+/** A policy that specifies how Pub/Sub retries message delivery. Retry delay will be exponential based on provided minimum and maximum backoffs. https://en.wikipedia.org/wiki/Exponential_backoff. RetryPolicy will be triggered on NACKs or acknowledgement deadline exceeded events for a given message. Retry Policy is implemented on a best effort basis. At times, the delay between consecutive deliveries may not match the configuration. That is, delay can be more or less than configured backoff. */
+export interface RetryPolicy {
+  /** Optional. The minimum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 10 seconds. */
+  minimumBackoff?: string | undefined;
+  /** Optional. The maximum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 600 seconds. */
+  maximumBackoff?: string | undefined;
 }
 /** Configuration for writing message data in text format. Message payloads will be written to files as raw text, separated by a newline. */
 export type TextConfig = ApproveQueryTemplateRequest;
@@ -856,45 +880,53 @@ export interface AvroConfig {
 }
 /** Configuration for a Cloud Storage subscription. */
 export interface CloudStorageConfig {
-  /** Required. User-provided name for the Cloud Storage bucket. The bucket must be created by the user. The bucket name must be without any prefix like "gs://". See the [bucket naming requirements] (https://cloud.google.com/storage/docs/buckets#naming). */
-  bucket?: string | undefined;
+  /** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the [datetime format guidance](https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names). */
+  filenameDatetimeFormat?: string | undefined;
   /** Optional. If set, message data will be written to Cloud Storage in text format. */
   textConfig?: ApproveQueryTemplateRequest | undefined;
+  /** Optional. User-provided prefix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). */
+  filenamePrefix?: string | undefined;
   /** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
   serviceAccountEmail?: string | undefined;
+  /** Optional. If set, message data will be written to Cloud Storage in Avro format. */
+  avroConfig?: AvroConfig | undefined;
   /** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. */
   maxMessages?: string | undefined;
   /** Optional. File batching settings. If no max_duration setting is specified, a max_duration of 5 minutes will be set by default. max_duration is required regardless of whether other file batching settings are specified. The maximum duration that can elapse before a new Cloud Storage file is created. Min 1 minute, max 10 minutes, default 5 minutes. May not exceed the subscription's acknowledgement deadline. */
   maxDuration?: string | undefined;
-  /** Optional. User-provided format string specifying how to represent datetimes in Cloud Storage filenames. See the [datetime format guidance](https://cloud.google.com/pubsub/docs/create-cloudstorage-subscription#file_names). */
-  filenameDatetimeFormat?: string | undefined;
-  /** Optional. If set, message data will be written to Cloud Storage in Avro format. */
-  avroConfig?: AvroConfig | undefined;
+  /** Required. User-provided name for the Cloud Storage bucket. The bucket must be created by the user. The bucket name must be without any prefix like "gs://". See the [bucket naming requirements] (https://cloud.google.com/storage/docs/buckets#naming). */
+  bucket?: string | undefined;
   /** Optional. User-provided suffix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). Must not end in "/". */
   filenameSuffix?: string | undefined;
   /** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. */
   maxBytes?: string | undefined;
-  /** Optional. User-provided prefix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). */
-  filenamePrefix?: string | undefined;
 }
-/** A policy that specifies how Pub/Sub retries message delivery. Retry delay will be exponential based on provided minimum and maximum backoffs. https://en.wikipedia.org/wiki/Exponential_backoff. RetryPolicy will be triggered on NACKs or acknowledgement deadline exceeded events for a given message. Retry Policy is implemented on a best effort basis. At times, the delay between consecutive deliveries may not match the configuration. That is, delay can be more or less than configured backoff. */
-export interface RetryPolicy {
-  /** Optional. The minimum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 10 seconds. */
-  minimumBackoff?: string | undefined;
-  /** Optional. The maximum delay between consecutive deliveries of a given message. Value should be between 0 and 600 seconds. Defaults to 600 seconds. */
-  maximumBackoff?: string | undefined;
+/** Contains information needed for generating an [OpenID Connect token](https://developers.google.com/identity/protocols/OpenIDConnect). */
+export interface OidcToken {
+  /** Optional. [Service account email](https://cloud.google.com/iam/docs/service-accounts) used for generating the OIDC token. For more information on setting up authentication, see [Push subscriptions](https://cloud.google.com/pubsub/docs/push). */
+  serviceAccountEmail?: string | undefined;
+  /** Optional. Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. */
+  audience?: string | undefined;
 }
-export type CompressionCompressionModeEnum =
-  | "COMPRESSION_MODE_UNSPECIFIED"
-  | "COMPRESS"
-  | "DECOMPRESS";
-export type CompressionCompressionAlgorithmEnum = "COMPRESSION_ALGORITHM_UNSPECIFIED" | "ZLIB";
-/** Configuration for compressing/decompressing message data using a user-specified compression algorithm. */
-export interface Compression {
-  /** Required. Specifies whether to compress or decompress the message. */
-  compressionMode?: CompressionCompressionModeEnum | (string & {}) | undefined;
-  /** Required. Specifies the compression algorithm to use. */
-  compressionAlgorithm?: CompressionCompressionAlgorithmEnum | (string & {}) | undefined;
+/** The payload to the push endpoint is in the form of the JSON representation of a PubsubMessage (https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
+export type PubsubWrapper = ApproveQueryTemplateRequest;
+/** Sets the `data` field as the HTTP body for delivery. */
+export interface NoWrapper {
+  /** Optional. When true, writes the Pub/Sub message metadata to `x-goog-pubsub-:` headers of the HTTP request. Writes the Pub/Sub message attributes to `:` headers of the HTTP request. */
+  writeMetadata?: boolean | undefined;
+}
+/** Configuration for a push delivery endpoint. */
+export interface PushConfig {
+  /** Optional. If specified, Pub/Sub will generate and attach an OIDC JWT token as an `Authorization` header in the HTTP request for every pushed message. */
+  oidcToken?: OidcToken | undefined;
+  /** Optional. When set, the payload to the push endpoint is in the form of the JSON representation of a PubsubMessage (https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage). */
+  pubsubWrapper?: ApproveQueryTemplateRequest | undefined;
+  /** Optional. When set, the payload to the push endpoint is not wrapped. */
+  noWrapper?: NoWrapper | undefined;
+  /** Optional. A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use `https://example.com/push`. */
+  pushEndpoint?: string | undefined;
+  /** Optional. Endpoint configuration attributes that can be used to control different aspects of the message delivery. The only currently supported attribute is `x-goog-version`, which you can use to change the format of the pushed message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the pushed message (i.e., its fields and metadata). If not present during the `CreateSubscription` call, it will default to the version of the Pub/Sub API used to make such call. If not present in a `ModifyPushConfig` call, its value will not be changed. `GetSubscription` calls will always return a valid version, even if the subscription was created without this attribute. The only supported values for the `x-goog-version` attribute are: * `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API. * `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API. For example: `attributes { "x-goog-version": "v1" }` */
+  attributes?: StringMap | undefined;
 }
 /** Configuration for making inferences using arbitrary JSON payloads. */
 export interface UnstructuredInference {
@@ -910,109 +942,77 @@ export interface AIInference {
   /** Optional. Requests and responses can be any arbitrary JSON object. */
   unstructuredInference?: UnstructuredInference | undefined;
 }
+export type CompressionCompressionModeEnum =
+  | "COMPRESSION_MODE_UNSPECIFIED"
+  | "COMPRESS"
+  | "DECOMPRESS";
+export type CompressionCompressionAlgorithmEnum = "COMPRESSION_ALGORITHM_UNSPECIFIED" | "ZLIB";
+/** Configuration for compressing/decompressing message data using a user-specified compression algorithm. */
+export interface Compression {
+  /** Required. Specifies whether to compress or decompress the message. */
+  compressionMode?: CompressionCompressionModeEnum | (string & {}) | undefined;
+  /** Required. Specifies the compression algorithm to use. */
+  compressionAlgorithm?: CompressionCompressionAlgorithmEnum | (string & {}) | undefined;
+}
 /** User-defined JavaScript function that can transform or filter a Pub/Sub message. */
 export interface JavaScriptUDF {
-  /** Required. JavaScript code that contains a function `function_name` with the below signature: ``` /** * Transforms a Pub/Sub message. * @return {(Object)>|null)} - To * filter a message, return `null`. To transform a message return a map * with the following keys: * - (required) 'data' : {string} * - (optional) 'attributes' : {Object} * Returning empty `attributes` will remove all attributes from the * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - (required) 'data' : {string} * - (required) 'attributes' : {Object} * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * - (required) 'message_id' : {string} * - (optional) 'publish_time': {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': {string} *\/ function (message, metadata) { } ``` */
-  code?: string | undefined;
   /** Required. Name of the JavasScript function that should applied to Pub/Sub messages. */
   functionName?: string | undefined;
+  /** Required. JavaScript code that contains a function `function_name` with the below signature: ``` /** * Transforms a Pub/Sub message. * @return {(Object)>|null)} - To * filter a message, return `null`. To transform a message return a map * with the following keys: * - (required) 'data' : {string} * - (optional) 'attributes' : {Object} * Returning empty `attributes` will remove all attributes from the * message. * * @param {(Object)>} Pub/Sub * message. Keys: * - (required) 'data' : {string} * - (required) 'attributes' : {Object} * * @param {Object} metadata - Pub/Sub message metadata. * Keys: * - (required) 'message_id' : {string} * - (optional) 'publish_time': {string} YYYY-MM-DDTHH:MM:SSZ format * - (optional) 'ordering_key': {string} *\/ function (message, metadata) { } ``` */
+  code?: string | undefined;
 }
 /** All supported message transforms types. */
 export interface MessageTransform {
-  /** Optional. Compression/Decompression. */
-  compression?: Compression | undefined;
-  /** Optional. AI Inference. Specifies the Vertex AI endpoint that inference requests built from the Pub/Sub message data and provided parameters will be sent to. */
-  aiInference?: AIInference | undefined;
   /** Optional. This field is deprecated, use the `disabled` field to disable transforms. */
   enabled?: boolean | undefined;
+  /** Optional. AI Inference. Specifies the Vertex AI endpoint that inference requests built from the Pub/Sub message data and provided parameters will be sent to. */
+  aiInference?: AIInference | undefined;
+  /** Optional. Compression/Decompression. */
+  compression?: Compression | undefined;
   /** Optional. If true, the transform is disabled and will not be applied to messages. Defaults to `false`. */
   disabled?: boolean | undefined;
   /** Optional. JavaScript User Defined Function. If multiple JavaScriptUDF's are specified on a resource, each must have a unique `function_name`. */
   javascriptUdf?: JavaScriptUDF | undefined;
 }
 export type MessageTransformList = Array<MessageTransform>;
-/** Row key definition that reads the input message fields based on the field names of the table's [structured row key](https://cloud.google.com/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; `null` will be used instead. */
-export type RowKeySchema = ApproveQueryTemplateRequest;
-/** Row key definition based on fields from the message. */
-export interface DelimitedKey {
-  /** Optional. Byte sequence used to delimit concatenated fields. Must be specified if multiple key fields are used. The delimiter must contain at least 1 character and at most 50 characters. */
-  delimiter?: string | undefined;
-  /** Required. The key fields to construct from the row key. The fields must be present in the message as a top-level field, i.e. JSON path expressions will not traverse into nested objects. */
-  keyFields?: StringList | undefined;
-}
-/** Configuration for writing a Pub/Sub message to a Bigtable row with a user-defined key and writing to column families. If this field is set: - The subscription messages must be formatted as JSON. - The row key mapping is configured in the `key_definition` section. - The top-level fields will be written either: - By default, they will be written to the `data` column family with the field name as the column qualifier. - But if the field name matches an existing column family (except for the default `data` column), then that field will be written to that column family, either as a scalar or its next level nested fields if it's a JSON object. - The cell timestamp will be the message publish timestamp. If the field is not set, the default behavior is to write: - row key: subscription name, message ID hash, and message ID delimited by `#`. - columns: message bytes written to a single column family `data` with an empty-string column qualifier. - cell timestamp: the message publish timestamp. */
-export interface ColumnFamilyMapping {
-  /** Optional. If set, the row key is constructed from the field names of the table's [structured row key](https://cloud.google.com/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; `null` will be used instead. */
-  rowKeySchema?: ApproveQueryTemplateRequest | undefined;
-  /** Optional. If set, the row key is constructed from the given key fields and delimiter. All key fields must be present in the message; otherwise, the message remains in the subscription backlog. */
-  delimitedKey?: DelimitedKey | undefined;
-}
-/** Configuration for a Bigtable subscription, which will write a Pub/Sub message to a Bigtable row. See the ColumnFamilyMapping documentation below for details on how the row keys and columns will be written. */
-export interface BigtableConfig {
-  /** Optional. The service account to use to write to Bigtable. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
-  serviceAccountEmail?: string | undefined;
-  /** Optional. The unique name of the table to write messages to. Values are of the form `projects//instances//tables/`. */
-  table?: string | undefined;
-  /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table under the pubsub_metadata column family. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
-  writeMetadata?: boolean | undefined;
-  /** Optional. Configuration that allows writing row keys and/or columns based on fields in the input message. The input message format must be JSON if this field is set. */
-  columnFamilyMapping?: ColumnFamilyMapping | undefined;
-  /** Optional. The app profile to use for the Bigtable writes. If not specified, the "default" application profile will be used. The app profile must use single-cluster routing. */
-  appProfileId?: string | undefined;
-}
-/** Configuration for a BigQuery subscription. */
-export interface BigQueryConfig {
-  /** Optional. When true, write the subscription name, message_id, publish_time, attributes, and ordering_key to additional columns in the table. The subscription name, message_id, and publish_time fields are put in their own columns while all other message properties (other than data) are written to a JSON object in the attributes column. */
-  writeMetadata?: boolean | undefined;
-  /** Optional. The service account to use to write to BigQuery. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
-  serviceAccountEmail?: string | undefined;
-  /** Optional. When true, use the topic's schema as the columns to write to in BigQuery, if it exists. `use_topic_schema` and `use_table_schema` cannot be enabled at the same time. */
-  useTopicSchema?: boolean | undefined;
-  /** Optional. When true and use_topic_schema is true, any fields that are a part of the topic schema that are not part of the BigQuery table schema are dropped when writing to BigQuery. Otherwise, the schemas must be kept in sync and any messages with extra fields are not written and remain in the subscription's backlog. */
-  dropUnknownFields?: boolean | undefined;
-  /** Optional. The name of the table to which to write data, of the form {projectId}.{datasetId}.{tableId} */
-  table?: string | undefined;
-  /** Optional. When true, use the BigQuery table's schema as the columns to write to in BigQuery. `use_table_schema` and `use_topic_schema` cannot be enabled at the same time. */
-  useTableSchema?: boolean | undefined;
-}
 /** Defines the destination Pub/Sub subscription. If none of `push_config`, `bigquery_config`, `cloud_storage_config`, `bigtable_config`, `pubsub_export_config`, or `pubsublite_export_config` is set, then the subscriber will pull and ack messages using API methods. At most one of these fields may be set. */
 export interface GooglePubsubV1Subscription {
-  /** Optional. If push delivery is used with this subscription, this field is used to configure it. */
-  pushConfig?: PushConfig | undefined;
-  /** Optional. A policy that specifies the conditions for this subscription's expiration. A subscription is considered active as long as any connected subscriber is successfully consuming messages from the subscription or is issuing operations on the subscription. If `expiration_policy` is not set, a *default policy* with `ttl` of 31 days will be used. The minimum allowed value for `expiration_policy.ttl` is 1 day. If `expiration_policy` is set, but `expiration_policy.ttl` is not set, the subscription never expires. */
-  expirationPolicy?: ExpirationPolicy | undefined;
   /** Optional. See [Creating and managing labels](https://cloud.google.com/pubsub/docs/labels). */
   labels?: StringMap | undefined;
-  /** Optional. If true, messages published with the same `ordering_key` in `PubsubMessage` will be delivered to the subscribers in the order in which they are received by the Pub/Sub system. Otherwise, they may be delivered in any order. */
-  enableMessageOrdering?: boolean | undefined;
   /** Optional. A policy that specifies the conditions for dead lettering messages in this subscription. If dead_letter_policy is not set, dead lettering is disabled. The Pub/Sub service account associated with this subscriptions's parent project (i.e., service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com) must have permission to Acknowledge() messages on this subscription. */
   deadLetterPolicy?: DeadLetterPolicy | undefined;
+  /** Optional. A policy that specifies the conditions for this subscription's expiration. A subscription is considered active as long as any connected subscriber is successfully consuming messages from the subscription or is issuing operations on the subscription. If `expiration_policy` is not set, a *default policy* with `ttl` of 31 days will be used. The minimum allowed value for `expiration_policy.ttl` is 1 day. If `expiration_policy` is set, but `expiration_policy.ttl` is not set, the subscription never expires. */
+  expirationPolicy?: ExpirationPolicy | undefined;
+  /** Optional. If delivery to BigQuery is used with this subscription, this field is used to configure it. */
+  bigqueryConfig?: BigQueryConfig | undefined;
+  /** Optional. If delivery to Bigtable is used with this subscription, this field is used to configure it. */
+  bigtableConfig?: BigtableConfig | undefined;
+  /** Optional. If true, messages published with the same `ordering_key` in `PubsubMessage` will be delivered to the subscribers in the order in which they are received by the Pub/Sub system. Otherwise, they may be delivered in any order. */
+  enableMessageOrdering?: boolean | undefined;
+  /** Optional. Indicates whether to retain acknowledged messages. If true, then messages are not expunged from the subscription's backlog, even if they are acknowledged, until they fall out of the `message_retention_duration` window. This must be true if you would like to [`Seek` to a timestamp] (https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in the past to replay previously-acknowledged messages. */
+  retainAckedMessages?: boolean | undefined;
+  /** Optional. If true, Pub/Sub provides the following guarantees for the delivery of a message with a given value of `message_id` on this subscription: * The message sent to a subscriber is guaranteed not to be resent before the message's acknowledgement deadline expires. * An acknowledged message will not be resent to a subscriber. Note that subscribers may still receive multiple copies of a message when `enable_exactly_once_delivery` is true if the message was published multiple times by a publisher client. These copies are considered distinct by Pub/Sub and have distinct `message_id` values. */
+  enableExactlyOnceDelivery?: boolean | undefined;
+  /** Optional. An expression written in the Pub/Sub [filter language](https://cloud.google.com/pubsub/docs/filtering). If non-empty, then only `PubsubMessage`s whose `attributes` field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. */
+  filter?: string | undefined;
+  /** Optional. A policy that specifies how Pub/Sub retries message delivery for this subscription. If not set, the default retry policy is applied. This generally implies that messages will be retried as soon as possible for healthy subscribers. RetryPolicy will be triggered on NACKs or acknowledgement deadline exceeded events for a given message. */
+  retryPolicy?: RetryPolicy | undefined;
   /** Optional. If delivery to Google Cloud Storage is used with this subscription, this field is used to configure it. */
   cloudStorageConfig?: CloudStorageConfig | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" See [Create and manage tags](https://cloud.google.com/pubsub/docs/tags) for more information on using tags with Pub/Sub resources. */
-  tags?: StringMap | undefined;
   /** Optional. The approximate amount of time (on a best-effort basis) Pub/Sub waits for the subscriber to acknowledge receipt before resending the message. In the interval after the message is delivered and before it is acknowledged, it is considered to be _outstanding_. During that time period, the message will not be redelivered (on a best-effort basis). For pull subscriptions, this value is used as the initial value for the ack deadline. To override this value for a given message, call `ModifyAckDeadline` with the corresponding `ack_id` if using non-streaming pull or send the `ack_id` in a `StreamingModifyAckDeadlineRequest` if using streaming pull. The minimum custom deadline you can specify is 10 seconds. The maximum custom deadline you can specify is 600 seconds (10 minutes). If this parameter is 0, a default value of 10 seconds is used. For push delivery, this value is also used to set the request timeout for the call to the push endpoint. If the subscriber never acknowledges the message, the Pub/Sub system will eventually redeliver the message. */
   ackDeadlineSeconds?: number | undefined;
   /** Optional. How long to retain unacknowledged messages in the subscription's backlog, from the moment a message is published. If `retain_acked_messages` is true, then this also configures the retention of acknowledged messages, and thus configures how far back in time a `Seek` can be done. Defaults to 7 days. Cannot be more than 31 days or less than 10 minutes. */
   messageRetentionDuration?: string | undefined;
-  /** Optional. A policy that specifies how Pub/Sub retries message delivery for this subscription. If not set, the default retry policy is applied. This generally implies that messages will be retried as soon as possible for healthy subscribers. RetryPolicy will be triggered on NACKs or acknowledgement deadline exceeded events for a given message. */
-  retryPolicy?: RetryPolicy | undefined;
-  /** Optional. If true, Pub/Sub provides the following guarantees for the delivery of a message with a given value of `message_id` on this subscription: * The message sent to a subscriber is guaranteed not to be resent before the message's acknowledgement deadline expires. * An acknowledged message will not be resent to a subscriber. Note that subscribers may still receive multiple copies of a message when `enable_exactly_once_delivery` is true if the message was published multiple times by a publisher client. These copies are considered distinct by Pub/Sub and have distinct `message_id` values. */
-  enableExactlyOnceDelivery?: boolean | undefined;
-  /** Optional. Transforms to be applied to messages before they are delivered to subscribers. Transforms are applied in the order specified. */
-  messageTransforms?: MessageTransformList | undefined;
-  /** Optional. Indicates whether the subscription is detached from its topic. Detached subscriptions don't receive messages from their topic and don't retain any backlog. `Pull` and `StreamingPull` requests will return FAILED_PRECONDITION. If the subscription is a push subscription, pushes to the endpoint will not be made. */
-  detached?: boolean | undefined;
-  /** Optional. If delivery to Bigtable is used with this subscription, this field is used to configure it. */
-  bigtableConfig?: BigtableConfig | undefined;
-  /** Optional. An expression written in the Pub/Sub [filter language](https://cloud.google.com/pubsub/docs/filtering). If non-empty, then only `PubsubMessage`s whose `attributes` field matches the filter are delivered on this subscription. If empty, then no messages are filtered out. */
-  filter?: string | undefined;
-  /** Optional. Indicates whether to retain acknowledged messages. If true, then messages are not expunged from the subscription's backlog, even if they are acknowledged, until they fall out of the `message_retention_duration` window. This must be true if you would like to [`Seek` to a timestamp] (https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in the past to replay previously-acknowledged messages. */
-  retainAckedMessages?: boolean | undefined;
-  /** Optional. If delivery to BigQuery is used with this subscription, this field is used to configure it. */
-  bigqueryConfig?: BigQueryConfig | undefined;
+  /** Optional. If push delivery is used with this subscription, this field is used to configure it. */
+  pushConfig?: PushConfig | undefined;
   /** Required. Identifier. Name of the subscription. Format is `projects/{project}/subscriptions/{sub}`. */
   name?: string | undefined;
+  /** Optional. Transforms to be applied to messages before they are delivered to subscribers. Transforms are applied in the order specified. */
+  messageTransforms?: MessageTransformList | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" See [Create and manage tags](https://cloud.google.com/pubsub/docs/tags) for more information on using tags with Pub/Sub resources. */
+  tags?: StringMap | undefined;
+  /** Optional. Indicates whether the subscription is detached from its topic. Detached subscriptions don't receive messages from their topic and don't retain any backlog. `Pull` and `StreamingPull` requests will return FAILED_PRECONDITION. If the subscription is a push subscription, pushes to the endpoint will not be made. */
+  detached?: boolean | undefined;
 }
 /** Defines the destination Pub/Sub subscription. */
 export interface DestinationPubSubSubscription {
@@ -1021,10 +1021,10 @@ export interface DestinationPubSubSubscription {
 }
 /** Message for subscribing to a listing. */
 export interface SubscribeListingRequest {
-  /** Input only. Destination Pub/Sub subscription to create for the subscriber. */
-  destinationPubsubSubscription?: DestinationPubSubSubscription | undefined;
   /** Input only. BigQuery destination dataset to create for the subscriber. */
   destinationDataset?: DestinationDataset | undefined;
+  /** Input only. Destination Pub/Sub subscription to create for the subscriber. */
+  destinationPubsubSubscription?: DestinationPubSubSubscription | undefined;
 }
 export interface SubscribeProjectsLocationsDataExchangesListingsRequest extends SubscribeListingRequest {
   /** Required. Resource name of the listing that you want to subscribe to. e.g. `projects/myproject/locations/us/dataExchanges/123/listings/456`. */
@@ -1121,7 +1121,7 @@ export const createProjectsLocationsDataExchangesListings: API.OperationMethod<
     __c46,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDataExchangesListingsRequest>,
-  output: __S(1550, __c48, 14) as any as S.Schema<Listing>,
+  output: __S(1549, __c48, 13) as any as S.Schema<Listing>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1354,7 +1354,7 @@ export const getProjectsLocationsDataExchangesListings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetProjectsLocationsDataExchangesListingsRequest>,
-  output: __S(1550, __c48, 14) as any as S.Schema<Listing>,
+  output: __S(1549, __c48, 13) as any as S.Schema<Listing>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1604,7 +1604,7 @@ export const patchProjectsLocationsDataExchangesListings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<PatchProjectsLocationsDataExchangesListingsRequest>,
-  output: __S(1550, __c48, 14) as any as S.Schema<Listing>,
+  output: __S(1549, __c48, 13) as any as S.Schema<Listing>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1947,19 +1947,19 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(96, __c3, 0)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           response: S.optional(__S(128, __c4, 0)),
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(128, __c4, 0)),
           error: S.optional(__S(97, __c3, 1)),
+          metadata: S.optional(__S(128, __c4, 0)),
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2010,8 +2010,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(1504, __c47, 0)),
+          logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 1:
@@ -2019,8 +2019,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(225, __c7, 1)),
           service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 3:
@@ -2028,18 +2028,18 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
           title: S.optional(S.String),
           location: S.optional(S.String),
-          description: S.optional(S.String),
           expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(S.String),
-          condition: S.optional(__S(228, __c7, 4)),
           members: S.optional(__S(1504, __c47, 0)),
+          condition: S.optional(__S(228, __c7, 4)),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
     case 6:
@@ -2047,8 +2047,8 @@ function __c7(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           version: S.optional(S.Number),
+          etag: S.optional(S.String),
           auditConfigs: S.optional(__S(227, __c7, 3)),
           bindings: S.optional(__S(230, __c7, 6)),
         }),
@@ -2164,19 +2164,19 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
           datasetId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DestinationDatasetReference" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          friendlyName: S.optional(S.String),
-          labels: S.optional(__S(448, __c14, 0)),
-          datasetReference: S.optional(__S(449, __c14, 1)),
           replicaLocations: S.optional(__S(1504, __c47, 0)),
+          labels: S.optional(__S(448, __c14, 0)),
           description: S.optional(S.String),
+          friendlyName: S.optional(S.String),
+          location: S.optional(S.String),
+          datasetReference: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "DestinationDataset" });
   }
@@ -2186,48 +2186,48 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          listing: S.optional(S.String),
+          linkedPubsubSubscription: S.optional(S.String),
+          linkedDataset: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LinkedResource" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.Record(S.String, __S(480, __c15, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           order: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfoGoogleCloudMarketplaceInfo",
       });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          cloudMarketplace: S.optional(__S(480, __c15, 0)),
+          cloudMarketplace: S.optional(__S(483, __c15, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudBigqueryAnalyticshubV1SubscriptionCommercialInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          linkedPubsubSubscription: S.optional(S.String),
-          listing: S.optional(S.String),
-          linkedDataset: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LinkedResource" });
-    case 3:
-      return S.Array(__S(482, __c15, 2));
-    case 4:
-      return S.Record(S.String, __S(482, __c15, 2));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          creationTime: S.optional(S.String),
           logLinkedDatasetQueryUserEmail: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          commercialInfo: S.optional(__S(481, __c15, 1)),
-          linkedResources: S.optional(__S(483, __c15, 3)),
-          organizationDisplayName: S.optional(S.String),
-          resourceType: S.optional(S.String),
-          dataExchange: S.optional(S.String),
-          organizationId: S.optional(S.String),
-          lastModifyTime: S.optional(S.String),
-          linkedDatasetMap: S.optional(__S(484, __c15, 4)),
-          listing: S.optional(S.String),
-          subscriberContact: S.optional(S.String),
           destinationDataset: S.optional(__S(450, __c14, 2)),
+          dataExchange: S.optional(S.String),
+          linkedResources: S.optional(__S(481, __c15, 1)),
+          lastModifyTime: S.optional(S.String),
+          organizationId: S.optional(S.String),
+          creationTime: S.optional(S.String),
+          subscriberContact: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          organizationDisplayName: S.optional(S.String),
+          listing: S.optional(S.String),
+          linkedDatasetMap: S.optional(__S(482, __c15, 2)),
           state: S.optional(S.String),
+          name: S.optional(S.String),
+          commercialInfo: S.optional(__S(484, __c15, 4)),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -2237,9 +2237,9 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           organization: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2268,9 +2268,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2286,9 +2286,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2298,7 +2298,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDataExchangesListingsRequest" });
     case 1:
-      return S.Array(__S(1550, __c48, 14));
+      return S.Array(__S(1549, __c48, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2313,9 +2313,9 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2340,10 +2340,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2372,10 +2372,10 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resource: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           includeDeletedSubscriptions: S.optional(S.Boolean.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2402,10 +2402,10 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeDeletedSubscriptions: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          includeDeletedSubscriptions: S.optional(S.Boolean.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2441,10 +2441,10 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1550, __c48, 14),
+          __S(1549, __c48, 13),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2463,8 +2463,8 @@ function __c28(j: number): any {
         S.Extend(
           __S(1378, __c43, 2),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2542,8 +2542,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           policy: S.optional(__S(231, __c7, 7)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
@@ -2608,9 +2608,9 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriberContact: S.optional(S.String),
-          destination: S.optional(S.String),
           destinationDataset: S.optional(__S(450, __c14, 2)),
+          destination: S.optional(S.String),
+          subscriberContact: S.optional(S.String),
           subscription: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscribeDataExchangeRequest" });
@@ -2636,164 +2636,164 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountEmail: S.optional(S.String),
-          audience: S.optional(S.String),
+          deadLetterTopic: S.optional(S.String),
+          maxDeliveryAttempts: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "OidcToken" });
+      ).annotate({ identifier: "DeadLetterPolicy" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          writeMetadata: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "NoWrapper" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          oidcToken: S.optional(__S(1184, __c37, 0)),
-          attributes: S.optional(__S(448, __c14, 0)),
-          noWrapper: S.optional(__S(1185, __c37, 1)),
-          pubsubWrapper: S.optional(__S(1344, __c42, 0)),
-          pushEndpoint: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PushConfig" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           ttl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExpirationPolicy" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          maxDeliveryAttempts: S.optional(S.Number),
-          deadLetterTopic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeadLetterPolicy" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
+          useTableSchema: S.optional(S.Boolean),
+          dropUnknownFields: S.optional(S.Boolean),
+          serviceAccountEmail: S.optional(S.String),
+          table: S.optional(S.String),
           writeMetadata: S.optional(S.Boolean),
           useTopicSchema: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "AvroConfig" });
-    case 6:
+      ).annotate({ identifier: "BigQueryConfig" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
-          textConfig: S.optional(__S(1344, __c42, 0)),
-          serviceAccountEmail: S.optional(S.String),
-          maxMessages: S.optional(S.String),
-          maxDuration: S.optional(S.String),
-          filenameDatetimeFormat: S.optional(S.String),
-          avroConfig: S.optional(__S(1189, __c37, 5)),
-          filenameSuffix: S.optional(S.String),
-          maxBytes: S.optional(S.String),
-          filenamePrefix: S.optional(S.String),
+          keyFields: S.optional(__S(1504, __c47, 0)),
+          delimiter: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudStorageConfig" });
-    case 7:
+      ).annotate({ identifier: "DelimitedKey" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rowKeySchema: S.optional(__S(1344, __c42, 0)),
+          delimitedKey: S.optional(__S(1187, __c37, 3)),
+        }),
+      ).annotate({ identifier: "ColumnFamilyMapping" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          appProfileId: S.optional(S.String),
+          writeMetadata: S.optional(S.Boolean),
+          columnFamilyMapping: S.optional(__S(1188, __c37, 4)),
+          serviceAccountEmail: S.optional(S.String),
+          table: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigtableConfig" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           minimumBackoff: S.optional(S.String),
           maximumBackoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetryPolicy" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          writeMetadata: S.optional(S.Boolean),
+          useTopicSchema: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AvroConfig" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          filenameDatetimeFormat: S.optional(S.String),
+          textConfig: S.optional(__S(1344, __c42, 0)),
+          filenamePrefix: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
+          avroConfig: S.optional(__S(1191, __c37, 7)),
+          maxMessages: S.optional(S.String),
+          maxDuration: S.optional(S.String),
+          bucket: S.optional(S.String),
+          filenameSuffix: S.optional(S.String),
+          maxBytes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudStorageConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountEmail: S.optional(S.String),
+          audience: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OidcToken" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          writeMetadata: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "NoWrapper" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          oidcToken: S.optional(__S(1193, __c37, 9)),
+          pubsubWrapper: S.optional(__S(1344, __c42, 0)),
+          noWrapper: S.optional(__S(1194, __c37, 10)),
+          pushEndpoint: S.optional(S.String),
+          attributes: S.optional(__S(448, __c14, 0)),
+        }),
+      ).annotate({ identifier: "PushConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "UnstructuredInference" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountEmail: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          unstructuredInference: S.optional(__S(1196, __c37, 12)),
+        }),
+      ).annotate({ identifier: "AIInference" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
           compressionMode: S.optional(S.String),
           compressionAlgorithm: S.optional(S.String),
         }),
       ).annotate({ identifier: "Compression" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "UnstructuredInference" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountEmail: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          unstructuredInference: S.optional(__S(1193, __c37, 9)),
-        }),
-      ).annotate({ identifier: "AIInference" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          functionName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "JavaScriptUDF" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          compression: S.optional(__S(1192, __c37, 8)),
-          aiInference: S.optional(__S(1194, __c37, 10)),
-          enabled: S.optional(S.Boolean),
-          disabled: S.optional(S.Boolean),
-          javascriptUdf: S.optional(__S(1195, __c37, 11)),
-        }),
-      ).annotate({ identifier: "MessageTransform" });
-    case 13:
-      return S.Array(__S(1196, __c37, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          delimiter: S.optional(S.String),
-          keyFields: S.optional(__S(1504, __c47, 0)),
-        }),
-      ).annotate({ identifier: "DelimitedKey" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          rowKeySchema: S.optional(__S(1344, __c42, 0)),
-          delimitedKey: S.optional(__S(1198, __c37, 14)),
+          functionName: S.optional(S.String),
+          code: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ColumnFamilyMapping" });
+      ).annotate({ identifier: "JavaScriptUDF" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountEmail: S.optional(S.String),
-          table: S.optional(S.String),
-          writeMetadata: S.optional(S.Boolean),
-          columnFamilyMapping: S.optional(__S(1199, __c37, 15)),
-          appProfileId: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          aiInference: S.optional(__S(1197, __c37, 13)),
+          compression: S.optional(__S(1198, __c37, 14)),
+          disabled: S.optional(S.Boolean),
+          javascriptUdf: S.optional(__S(1199, __c37, 15)),
         }),
-      ).annotate({ identifier: "BigtableConfig" });
+      ).annotate({ identifier: "MessageTransform" });
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          writeMetadata: S.optional(S.Boolean),
-          serviceAccountEmail: S.optional(S.String),
-          useTopicSchema: S.optional(S.Boolean),
-          dropUnknownFields: S.optional(S.Boolean),
-          table: S.optional(S.String),
-          useTableSchema: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BigQueryConfig" });
+      return S.Array(__S(1200, __c37, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          pushConfig: S.optional(__S(1186, __c37, 2)),
-          expirationPolicy: S.optional(__S(1187, __c37, 3)),
           labels: S.optional(__S(448, __c14, 0)),
+          deadLetterPolicy: S.optional(__S(1184, __c37, 0)),
+          expirationPolicy: S.optional(__S(1185, __c37, 1)),
+          bigqueryConfig: S.optional(__S(1186, __c37, 2)),
+          bigtableConfig: S.optional(__S(1189, __c37, 5)),
           enableMessageOrdering: S.optional(S.Boolean),
-          deadLetterPolicy: S.optional(__S(1188, __c37, 4)),
-          cloudStorageConfig: S.optional(__S(1190, __c37, 6)),
-          tags: S.optional(__S(448, __c14, 0)),
+          retainAckedMessages: S.optional(S.Boolean),
+          enableExactlyOnceDelivery: S.optional(S.Boolean),
+          filter: S.optional(S.String),
+          retryPolicy: S.optional(__S(1190, __c37, 6)),
+          cloudStorageConfig: S.optional(__S(1192, __c37, 8)),
           ackDeadlineSeconds: S.optional(S.Number),
           messageRetentionDuration: S.optional(S.String),
-          retryPolicy: S.optional(__S(1191, __c37, 7)),
-          enableExactlyOnceDelivery: S.optional(S.Boolean),
-          messageTransforms: S.optional(__S(1197, __c37, 13)),
-          detached: S.optional(S.Boolean),
-          bigtableConfig: S.optional(__S(1200, __c37, 16)),
-          filter: S.optional(S.String),
-          retainAckedMessages: S.optional(S.Boolean),
-          bigqueryConfig: S.optional(__S(1201, __c37, 17)),
+          pushConfig: S.optional(__S(1195, __c37, 11)),
           name: S.optional(S.String),
+          messageTransforms: S.optional(__S(1201, __c37, 17)),
+          tags: S.optional(__S(448, __c14, 0)),
+          detached: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GooglePubsubV1Subscription" });
     case 19:
@@ -2805,8 +2805,8 @@ function __c37(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          destinationPubsubSubscription: S.optional(__S(1203, __c37, 19)),
           destinationDataset: S.optional(__S(450, __c14, 2)),
+          destinationPubsubSubscription: S.optional(__S(1203, __c37, 19)),
         }),
       ).annotate({ identifier: "SubscribeListingRequest" });
     case 21:
@@ -2908,30 +2908,30 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          definitionBody: S.optional(S.String),
-          routineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Routine" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           kmsKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EncryptionConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          routineType: S.optional(S.String),
+          definitionBody: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Routine" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
+          encryptionConfiguration: S.optional(__S(1376, __c43, 0)),
           proposer: S.optional(S.String),
           primaryContact: S.optional(S.String),
-          documentation: S.optional(S.String),
-          name: S.optional(S.String),
-          routine: S.optional(__S(1376, __c43, 0)),
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(1377, __c43, 1)),
           state: S.optional(S.String),
-          description: S.optional(S.String),
+          documentation: S.optional(S.String),
+          routine: S.optional(__S(1377, __c43, 1)),
         }),
       ).annotate({ identifier: "QueryTemplate" });
   }
@@ -2968,23 +2968,23 @@ function __c45(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultExchangeConfig: S.optional(__S(1344, __c42, 0)),
           dcrExchangeConfig: S.optional(__S(1440, __c45, 0)),
+          defaultExchangeConfig: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "SharingEnvironmentConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          listingCount: S.optional(S.Number),
-          icon: S.optional(S.String),
-          sharingEnvironmentConfig: S.optional(__S(1441, __c45, 1)),
+          documentation: S.optional(S.String),
           description: S.optional(S.String),
           discoveryType: S.optional(S.String),
-          logLinkedDatasetQueryUserEmail: S.optional(S.Boolean),
-          documentation: S.optional(S.String),
-          name: S.optional(S.String),
-          primaryContact: S.optional(S.String),
+          sharingEnvironmentConfig: S.optional(__S(1441, __c45, 1)),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          listingCount: S.optional(S.Number),
+          icon: S.optional(S.String),
+          logLinkedDatasetQueryUserEmail: S.optional(S.Boolean),
+          primaryContact: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataExchange" });
   }
@@ -2994,7 +2994,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1550, __c48, 14),
+          __S(1549, __c48, 13),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             listingId: S.optional(S.String.pipe(T.Query())),
@@ -3018,22 +3018,21 @@ function __c47(j: number): any {
 function __c48(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          primaryContact: S.optional(S.String),
+          allowedStoredProcedureTypes: S.optional(__S(1536, __c48, 0)),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "DataProvider" });
-    case 1:
-      return S.Array(S.String);
+      ).annotate({ identifier: "StoredProcedureConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primaryState: S.optional(S.String),
-          replicaState: S.optional(S.String),
-          location: S.optional(S.String),
+          table: S.optional(S.String),
+          routine: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Replica" });
+      ).annotate({ identifier: "SelectedResource" });
     case 3:
       return S.Array(__S(1538, __c48, 2));
     case 4:
@@ -3047,30 +3046,30 @@ function __c48(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          routine: S.optional(S.String),
-          table: S.optional(S.String),
+          replicaState: S.optional(S.String),
+          location: S.optional(S.String),
+          primaryState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SelectedResource" });
+      ).annotate({ identifier: "Replica" });
     case 6:
       return S.Array(__S(1541, __c48, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          replicaLocations: S.optional(__S(1504, __c47, 0)),
-          dataset: S.optional(S.String),
-          effectiveReplicas: S.optional(__S(1539, __c48, 3)),
+          selectedResources: S.optional(__S(1539, __c48, 3)),
           restrictedExportPolicy: S.optional(__S(1540, __c48, 4)),
-          selectedResources: S.optional(__S(1542, __c48, 6)),
+          replicaLocations: S.optional(__S(1504, __c47, 0)),
+          effectiveReplicas: S.optional(__S(1542, __c48, 6)),
+          dataset: S.optional(S.String),
         }),
       ).annotate({ identifier: "BigQueryDatasetSource" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          restrictDirectTableAccess: S.optional(S.Boolean),
-          restrictQueryResult: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          primaryContact: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RestrictedExportConfig" });
+      ).annotate({ identifier: "DataProvider" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -3081,56 +3080,50 @@ function __c48(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
+          restrictDirectTableAccess: S.optional(S.Boolean),
+          restrictQueryResult: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RestrictedExportConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           commercialState: S.optional(S.String),
+          service: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfoGoogleCloudMarketplaceInfo",
       });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          cloudMarketplace: S.optional(__S(1546, __c48, 10)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          allowedStoredProcedureTypes: S.optional(__S(1537, __c48, 1)),
-          enabled: S.optional(S.Boolean),
+          cloudMarketplace: S.optional(__S(1547, __c48, 11)),
         }),
-      ).annotate({ identifier: "StoredProcedureConfig" });
+      ).annotate({ identifier: "GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          primaryContact: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Publisher" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          primaryContact: S.optional(S.String),
-          dataProvider: S.optional(__S(1536, __c48, 0)),
-          resourceType: S.optional(S.String),
-          icon: S.optional(S.String),
-          categories: S.optional(__S(1537, __c48, 1)),
-          state: S.optional(S.String),
-          bigqueryDataset: S.optional(__S(1543, __c48, 7)),
-          description: S.optional(S.String),
-          restrictedExportConfig: S.optional(__S(1544, __c48, 8)),
-          pubsubTopic: S.optional(__S(1545, __c48, 9)),
-          logLinkedDatasetQueryUserEmail: S.optional(S.Boolean),
-          allowOnlyMetadataSharing: S.optional(S.Boolean),
-          commercialInfo: S.optional(__S(1547, __c48, 11)),
-          requestAccess: S.optional(S.String),
-          storedProcedureConfig: S.optional(__S(1548, __c48, 12)),
+          storedProcedureConfig: S.optional(__S(1537, __c48, 1)),
           discoveryType: S.optional(S.String),
-          publisher: S.optional(__S(1549, __c48, 13)),
-          documentation: S.optional(S.String),
-          name: S.optional(S.String),
+          bigqueryDataset: S.optional(__S(1543, __c48, 7)),
+          dataProvider: S.optional(__S(1544, __c48, 8)),
+          allowOnlyMetadataSharing: S.optional(S.Boolean),
+          resourceType: S.optional(S.String),
+          categories: S.optional(__S(1536, __c48, 0)),
+          logLinkedDatasetQueryUserEmail: S.optional(S.Boolean),
+          pubsubTopic: S.optional(__S(1545, __c48, 9)),
+          restrictedExportConfig: S.optional(__S(1546, __c48, 10)),
           displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          icon: S.optional(S.String),
+          publisher: S.optional(__S(1544, __c48, 8)),
+          documentation: S.optional(S.String),
+          commercialInfo: S.optional(__S(1548, __c48, 12)),
+          requestAccess: S.optional(S.String),
+          state: S.optional(S.String),
+          primaryContact: S.optional(S.String),
         }),
       ).annotate({ identifier: "Listing" });
   }
@@ -3142,8 +3135,8 @@ function __c49(j: number): any {
         S.Extend(
           __S(1378, __c43, 2),
           S.Struct({
-            queryTemplateId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            queryTemplateId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

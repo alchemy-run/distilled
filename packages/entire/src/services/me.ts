@@ -589,7 +589,7 @@ export interface MeProjectTrailChange {
   title: string;
   updated_at: string;
 }
-/** Authorized, enabled, processing-local Change readiness for building Trails; empty for other phases, or when meta.partial carries change_readiness_unavailable */
+/** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
 export type MeProjectTrailChangesList = Array<MeProjectTrailChange>;
 export type MeProjectTrailMetadataMap = { [key: string]: unknown | undefined };
 export type MeProjectTrailPhase = "planning" | "building" | "complete" | "closed";
@@ -617,13 +617,15 @@ export interface MeProjectTrail {
   assignees: MeProjectTrailAssigneesList | null;
   author?: MeTrailPerson | undefined;
   author_account_id: string;
+  /** Legacy alias for intent */
   body: string;
   capabilities: MeProjectTrailCapabilities;
-  /** Authorized, enabled, processing-local Change readiness for building Trails; empty for other phases, or when meta.partial carries change_readiness_unavailable */
+  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
   changes: MeProjectTrailChangesList | null;
   closed_at: string | null;
   created_at: string;
   id: string;
+  intent: string;
   is_possibly_partial: boolean;
   /** Latest meaningful activity on this Trail or an independently readable Change */
   last_activity_at: string;
@@ -1238,6 +1240,7 @@ function __c4(j: number): any {
           closed_at: S.NullOr(S.String),
           created_at: S.String,
           id: S.String,
+          intent: S.String,
           is_possibly_partial: S.Boolean,
           last_activity_at: S.String,
           last_visited_at: S.NullOr(S.String),

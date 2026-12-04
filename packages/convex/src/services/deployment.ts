@@ -153,6 +153,16 @@ export class OperationNotPermitted
     [{ body: { "/code": "OperationNotPermitted" } }],
   ) {}
 
+export class RequiredEnvironmentVariable
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RequiredEnvironmentVariable>()("RequiredEnvironmentVariable", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ body: { "/code": "RequiredEnvironmentVariable" } }],
+  ) {}
+
 export class StreamingExportNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<StreamingExportNotEnabled>()("StreamingExportNotEnabled", {
@@ -184,7 +194,16 @@ export class UsageLimitNotFound
   ) {}
 
 /** The Datadog deployment locations, used to construct URLs */
-export type DatadogSiteLocation = "US1" | "US3" | "US5" | "EU" | "US1_FED" | "AP1";
+export type DatadogSiteLocation =
+  | "US1"
+  | "US3"
+  | "US5"
+  | "EU"
+  | "US1_FED"
+  | "US2_FED"
+  | "AP1"
+  | "AP2"
+  | "UK1";
 /** Optional comma-separated list of tags. These are sent to Datadog in each log event via the `ddtags` field. */
 export type CreateLogStreamArgsCase0DdTagsList = Array<string>;
 export type LogTopic =
@@ -1425,6 +1444,7 @@ export const updateCanonicalUrl: API.OperationMethod<
 
 export type UpdateEnvironmentVariablesError =
   | AuthConfigMissingEnvironmentVariable
+  | RequiredEnvironmentVariable
   | EnvironmentVariableNameInvalid
   | MalformedAccessToken
   | BadDeployKey
@@ -1441,6 +1461,7 @@ export const updateEnvironmentVariables: API.OperationMethod<
   output: __S(40, __c5, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
   errors: [
     AuthConfigMissingEnvironmentVariable,
+    RequiredEnvironmentVariable,
     EnvironmentVariableNameInvalid,
     MalformedAccessToken,
     BadDeployKey,

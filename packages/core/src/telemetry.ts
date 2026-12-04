@@ -36,6 +36,7 @@ import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Redacted from "effect/Redacted";
+import * as References from "effect/References";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
@@ -564,7 +565,9 @@ const tracedExecute = (
     );
   }
   annotateRequest(context, request.method, request.url);
-  const propagate = call.info.propagate;
+  const propagate = Context.get(context, HttpClient.TracerPropagationEnabled)
+    ? call.info.propagate
+    : undefined;
   if (propagate !== undefined) request = traceHeader(request, propagate, call.attempt ?? call.span);
   return Effect.map(client.execute(request), (response) => {
     annotateResponse(
@@ -699,6 +702,13 @@ const exporting = (fiber: Fiber.Fiber<unknown, unknown>): boolean => {
  *   debug:       the span is the parent of Effect's HTTP span (one per
  *                attempt) and of distilled's internal spans.
  *
+ * Effect's switches apply as Effect's HttpClient applies them, for one call
+ * or for the operations bound under them (`yield* operation`):
+ * `Effect.withTracerEnabled(false)` or `Tracer.DisablePropagation` runs the
+ * call as with no exporter and sends no trace header;
+ * `HttpClient.TracerPropagationEnabled` false keeps the span and sends no
+ * trace header, and writes no trace context into the operation's messages.
+ *
  * Failures set `error.type` to the error's tag; Effect sets the status.
  * An operation whose trait names a streamed output member (`stream`:
  * Bedrock ConverseStream) keeps the span open until the caller has read
@@ -728,11 +738,17 @@ const traceCall = <A, E, R>(
   input: unknown,
   run: (input: unknown) => Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E, R> => {
-  if (!exporting(fiber)) {
+  // Effect's own switches, read as Effect's HttpClient reads them: tracing
+  // off (or DisablePropagation) means no span and no header; propagation
+  // off keeps the span and sends no trace context.
+  const traceOff =
+    !fiber.getRef(References.TracerEnabled) || fiber.getRef(Tracer.DisablePropagation);
+  const propagating = !traceOff && fiber.getRef(HttpClient.TracerPropagationEnabled);
+  const propagate = propagating ? info.propagate : undefined;
+  if (traceOff || !exporting(fiber)) {
     let body = run(input);
     if (debug === undefined)
       body = Effect.provideService(body, HttpClient.TracerDisabledWhen, always);
-    const propagate = info.propagate;
     if (propagate !== undefined) {
       const span = Context.getOrUndefined(fiber.context, Tracer.ParentSpan);
       if (span !== undefined) body = Effect.provideService(body, Forward, { span, propagate });
@@ -747,7 +763,7 @@ const traceCall = <A, E, R>(
   const hooks = fiber.getRef(Hooks);
   const inSpan = (span: Tracer.Span): Effect.Effect<A, E, R> => {
     const extract = info.extract;
-    let sent = info.inject === undefined ? input : info.inject(span, input);
+    let sent = info.inject === undefined || !propagating ? input : info.inject(span, input);
     if (extract !== undefined) sent = extract.request(sent);
     let body = Effect.tapError(run(sent), (error) =>
       Effect.sync(() => span.attribute("error.type", tagOf(error))),

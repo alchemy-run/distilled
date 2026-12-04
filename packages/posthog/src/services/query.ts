@@ -2114,6 +2114,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -2222,6 +2223,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -3548,6 +3551,8 @@ export interface WebAnalyticsSampling {
 export interface WebAnalyticsQueryModifiers {
   /** Serve web overview and stats table queries from the dimensional precompute tables when they hold ready data for the whole date range. Falls back to the normal path otherwise. */
   useDimensionalTables?: boolean | null | undefined;
+  /** Serve the Page, Entry page and Exit page breakdowns from the dimensional tables by first picking the paths with the most views, then computing the metrics for those paths only. Unset, a per-project flag decides. */
+  useDimensionalTopKPaths?: boolean | null | undefined;
 }
 export interface WebStatsTableQuery {
   /** Groups aggregation - not used in Web Analytics but required for type compatibility */
@@ -4456,7 +4461,9 @@ export interface ExperimentWarehouseNativeRowsLeftOut {
     | ExperimentWarehouseNativeRowsLeftOutExposedWithoutRowsMap
     | null
     | undefined;
-  /** Exposure rows whose variant is not one the flag serves, counted by the value seen. */
+  /** Exposure rows whose variant is not one the flag serves, in total, including the values that `unknown_variants` leaves out. */
+  unknown_variant_rows?: number | null | undefined;
+  /** Exposure rows whose variant is not one the flag serves, counted by the value seen. At most the 50 most common values. */
   unknown_variants?: ExperimentWarehouseNativeRowsLeftOutUnknownVariantsMap | null | undefined;
 }
 export type ExperimentQueryResponseVariantResultsCase0List =
@@ -7007,6 +7014,8 @@ export type WebVitalsPathBreakdownQueryPropertiesItem =
 export type WebVitalsPathBreakdownQueryPropertiesList =
   Array<WebVitalsPathBreakdownQueryPropertiesItem>;
 export interface WebVitalsPathBreakdownResultItem {
+  /** Number of `$web_vitals` samples for this metric and page in the period. Unset when served from precomputed buckets. */
+  count?: number | null | undefined;
   path?: string | undefined;
   value?: number | undefined;
 }
@@ -7083,6 +7092,8 @@ export interface WebVitalsPathBreakdownQuery {
   interval?: IntervalType | (string & {}) | null | undefined;
   kind?: string | undefined;
   metric?: WebVitalsMetric | (string & {}) | undefined;
+  /** Drop pages with fewer samples than this in the period, so a page with a handful of slow loads does not outrank a busy page with a real problem. No floor when omitted. */
+  minSamples?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   orderBy?: WebVitalsPathBreakdownQueryOrderByList | null | undefined;
@@ -7450,6 +7461,7 @@ export type IntegrationKind =
   | "google-pubsub"
   | "google-cloud-service-account"
   | "google-cloud-storage"
+  | "google-admob"
   | "google-ads"
   | "google-analytics"
   | "google-calendar"
@@ -7486,10 +7498,12 @@ export type IntegrationKind =
   | "apple-ads"
   | "postgresql"
   | "aws-s3"
+  | "aws-warehouse-sources"
   | "aws-redshift"
   | "s3-compatible"
   | "snowflake"
   | "motherduck"
+  | "notion"
   | "youtube-analytics"
   | "twitter-ads";
 export interface ErrorTrackingExternalReferenceIntegration {
@@ -12584,6 +12598,7 @@ export interface MinimalHedgehogConfig {
   skin?: HedgehogActorSkinOption | (string & {}) | null | undefined;
   use_as_profile?: boolean | undefined;
 }
+export type UserTypeEnumApi = "human" | "service_account";
 export interface UserBasicType {
   distinct_id?: string | undefined;
   email?: string | undefined;
@@ -12593,6 +12608,7 @@ export interface UserBasicType {
   is_email_verified?: unknown | undefined;
   last_name?: string | null | undefined;
   role_at_organization?: string | null | undefined;
+  type?: UserTypeEnumApi | (string & {}) | null | undefined;
   uuid?: string | undefined;
 }
 export type FeatureFlagGroupTypePropertiesItem =
@@ -12662,7 +12678,8 @@ export type ExperimentExposureHealthCheckKey =
   | "test_account_filter_removes_exposures"
   | "unserved_variant_exposures"
   | "events_billing_limit"
-  | "feature_flags_billing_limit";
+  | "feature_flags_billing_limit"
+  | "exposure_rows_left_out";
 export type ExperimentExposureHealthValueKey =
   | "exposed_count"
   | "compared_count"
@@ -12674,7 +12691,10 @@ export type ExperimentExposureHealthValueKey =
   | "exposed_without_test_account_filter_count"
   | "kept_by_test_account_filter_percentage"
   | "unserved_exposed_count"
-  | "unserved_exposed_percentage";
+  | "unserved_exposed_percentage"
+  | "left_out_row_count"
+  | "unknown_variant_row_count"
+  | "empty_id_row_count";
 export interface ExperimentExposureHealthRuleMinimum {
   /** The value that the key must reach. Below it, the check reports no finding. */
   threshold: number;
@@ -12704,6 +12724,8 @@ export type ExperimentExposureHealthCheckValuesMap = {
   [key: string]: ExperimentExposureHealthCheckValuesValue | null | undefined;
 };
 export interface ExperimentExposureHealthCheck {
+  /** The end of the data that the check read, in UTC: the end of the exposures that the answer counts, or the time of the check for a check that reads only settings. Precomputed exposures of the current day end at the time of their last build. A cached answer keeps the time of its calculation. Null on an answer cached before the field existed. */
+  as_of?: string | null | undefined;
   /** What the check looks for and why it matters. Missing on an answer cached before the field existed. */
   description?: string | null | undefined;
   /** Stable identifier of the check. */
@@ -12725,7 +12747,8 @@ export type ExperimentExposureHealthFindingActionKind =
   | "edit_exposure_criteria"
   | "adjust_distribution"
   | "use_first_seen_variant"
-  | "move_start_date";
+  | "move_start_date"
+  | "show_setup_code";
 /** The actions that fix the problem, in order of preference. */
 export type ExperimentExposureHealthFindingActionsList = Array<
   ExperimentExposureHealthFindingActionKind | (string & {})
@@ -12738,7 +12761,8 @@ export type ExperimentExposureHealthFindingCode =
   | "test_account_filter_removes_exposures"
   | "unserved_variant_exposures"
   | "events_billing_limit"
-  | "feature_flags_billing_limit";
+  | "feature_flags_billing_limit"
+  | "exposure_rows_left_out";
 export type ExperimentExposureHealthFindingEvidenceValue = string | number;
 /** The values behind the finding, such as the p-value of the sample ratio test. The keys depend on the code. */
 export type ExperimentExposureHealthFindingEvidenceMap = {

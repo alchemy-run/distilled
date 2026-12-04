@@ -1509,6 +1509,37 @@ export interface Subscription {
   /** The outcome of a product change request. Only present in the response to the change product endpoint. `applied` means this subscription reflects the new product; for Stripe that is a new subscription, so its `id` differs from the one the change was requested for and that one is now expired. `pending` means the change was accepted but this subscription does not reflect it yet. */
   product_change?: SubscriptionProductChange | undefined;
 }
+/** The App Store Connect environment whose notification URL to set. One environment per request. */
+export type ConfigureAppStoreServerNotificationsRequestEnvironment = "sandbox" | "production";
+export interface ConfigureAppStoreServerNotificationsRequest {
+  /** ID of the project */
+  project_id: string;
+  /** ID of the app */
+  app_id: string;
+  /** The App Store Connect environment whose notification URL to set. One environment per request. */
+  environment?: ConfigureAppStoreServerNotificationsRequestEnvironment | (string & {}) | undefined;
+  /** If true, replace a notification URL for `environment` that App Store Connect already has and that is not this app's, including another RevenueCat app's, which then stops receiving the notifications. If false, such a URL makes the request fail with a 409 and nothing is changed. */
+  overwrite?: boolean | undefined;
+}
+/** Object type. Always `app_store_server_notifications_configuration`. */
+export type AppStoreServerNotificationsConfigurationObject =
+  "app_store_server_notifications_configuration";
+/** The App Store Connect environment that was configured. */
+export type AppStoreServerNotificationsConfigurationEnvironment = "sandbox" | "production";
+/** `updated` if the URL was set by this request, `unchanged` if App Store Connect already had RevenueCat's URL. */
+export type AppStoreServerNotificationsConfigurationStatus = "updated" | "unchanged";
+/** The result of setting RevenueCat's App Store Server Notifications URL in App Store Connect for one environment. */
+export interface AppStoreServerNotificationsConfiguration {
+  /** Object type. Always `app_store_server_notifications_configuration`. */
+  object: AppStoreServerNotificationsConfigurationObject;
+  /** ID of the app whose App Store Connect app was configured. */
+  app_id: string;
+  /** The App Store Connect environment that was configured. */
+  environment: AppStoreServerNotificationsConfigurationEnvironment;
+  /** `updated` if the URL was set by this request, `unchanged` if App Store Connect already had RevenueCat's URL. */
+  status: AppStoreServerNotificationsConfigurationStatus;
+  [key: string]: unknown;
+}
 /** The platform of the app. Mac App Store is disabled by default. See [Legacy Mac Apps](https://www.revenuecat.com/docs/legacy-mac-apps) for more details. */
 export type AmazonAppCreateType = "amazon";
 /** Amazon type details. Should only be used when type is amazon. */
@@ -1712,6 +1743,7 @@ export type AudienceRuleConditionFieldCase0 =
   | "lastAdImpressionAt"
   | "lastRewardedAdCompletionAt"
   | "latestProduct"
+  | "latestSubscriptionGroup"
   | "latestOffer"
   | "latestOfferType"
   | "email"
@@ -1810,7 +1842,7 @@ export interface AudienceRuleCondition {
   field: AudienceRuleConditionField;
   /** The comparison operator applied to the field. */
   operator: AudienceRuleConditionOperator | (string & {});
-  /** The value the field is compared against. May be empty for operators that do not take a value (e.g. `isEmpty`, `isNotEmpty`). Multi-value operators (`isAnyOf`, `isNotAnyOf`, `containsAnyOf`) take comma-separated values. For `latestProduct`, equality operators use product ids (`prod...`), while substring operators use raw product identifier text. For `anyActiveStore`, use store identifiers such as `app_store`. */
+  /** The value the field is compared against. May be empty for operators that do not take a value (e.g. `isEmpty`, `isNotEmpty`). Multi-value operators (`isAnyOf`, `isNotAnyOf`, `containsAnyOf`) take comma-separated values. For `latestProduct`, equality operators use product ids (`prod...`), while substring operators use raw product identifier text. For `latestSubscriptionGroup`, use product group ids (`pgrp...`). For `anyActiveStore`, use store identifiers such as `app_store`. */
   value?: string | undefined;
   /** Currency for a `totalSpent` or `totalAdRevenue` comparison. Omitted values are interpreted as USD. Must be omitted for `isEmpty` and `isNotEmpty`. */
   currency?: AudienceRuleConditionCurrency | (string & {}) | undefined;
@@ -3336,6 +3368,7 @@ export type GetAudienceFilterOptionsRequestFieldsItemCase0 =
   | "creative"
   | "priceExperimentId"
   | "latestProduct"
+  | "latestSubscriptionGroup"
   | "customAttribute";
 export type GetAudienceFilterOptionsRequestFieldsItem =
   | GetAudienceFilterOptionsRequestFieldsItemCase0
@@ -3359,7 +3392,8 @@ export type AudienceFilterFieldOptionsFieldCase0 =
   | "keyword"
   | "creative"
   | "priceExperimentId"
-  | "latestProduct";
+  | "latestProduct"
+  | "latestSubscriptionGroup";
 /** The Audience rule condition field these options belong to */
 export type AudienceFilterFieldOptionsField = AudienceFilterFieldOptionsFieldCase0 | string;
 export type AudienceFilterOptionObject = "audience_filter_option";
@@ -3596,6 +3630,8 @@ export type ChartDataValuesItem = ChartDataValuesItemCase0List | ChartDataValues
 export type ChartDataValuesList = Array<ChartDataValuesItem>;
 /** Summary statistics for the chart data */
 export type ChartDataSummaryMap = { [key: string]: unknown | undefined };
+/** Whether an increase in this series is good (`positive`), bad (`negative`) or neither (`neutral`) for the project, e.g. new versus churned subscriptions in a movement chart. */
+export type ChartSeriesEffect = "positive" | "negative" | "neutral";
 /** Per-measure metadata, when a segmented series carries more than one measure. */
 export type ChartSeriesNestedMeasuresList = Array<ChartSeries>;
 /** Metadata describing one series (a segment, measure, or cohort period) of a chart, used to label and format the matching data points in `values`. */
@@ -3610,6 +3646,10 @@ export interface ChartSeries {
   decimal_precision?: number | undefined;
   /** The scale this series belongs to. Charts that offer a scale selector group their series by it, e.g. `absolute` / `relative` amounts or an LTV window such as `30 days`. Values are chart-specific labels. */
   scale?: string | undefined;
+  /** The window this series counts, on charts whose measures are limited to one, e.g. `7 days` after installation or `Unbounded`. Values are chart-specific labels. */
+  timeframe?: string | undefined;
+  /** Whether an increase in this series is good (`positive`), bad (`negative`) or neither (`neutral`) for the project, e.g. new versus churned subscriptions in a movement chart. */
+  effect?: ChartSeriesEffect | undefined;
   /** Whether the series is meaningful to plot. */
   chartable?: boolean | undefined;
   /** Whether the series is meaningful to show as a table column. */
@@ -4547,7 +4587,13 @@ export type AuditLogListObject = "list";
 /** String representing the object's type. Objects of the same type share the same value. */
 export type AuditLogObject = "audit_log";
 /** Type of actor that performed the action. */
-export type AuditLogActorType = "user" | "system" | "api_key" | "oauth_client" | "service_account";
+export type AuditLogActorType =
+  | "user"
+  | "system"
+  | "api_key"
+  | "oauth_client"
+  | "service_account"
+  | "developer_api_key";
 /** Additional metadata associated with the audit log. */
 export type AuditLogAdditionalDataMap = { [key: string]: unknown | undefined };
 export interface AuditLog {
@@ -5307,6 +5353,8 @@ export interface RefundPlayStoreOrGalaxySubscriptionTransactionRequest {
   subscription_id: string;
   /** Identifier of the transaction in the store */
   transaction_id: string;
+  /** If true, the customer loses access and the subscription is cancelled, so it does not renew. If false, only the transaction is refunded: the customer keeps access and the subscription keeps renewing. Only Play Store subscriptions support false. Play Pass subscriptions are always revoked. */
+  revoke?: boolean | undefined;
 }
 export interface RefundPurchaseRequest {
   /** ID of the project */
@@ -6128,8 +6176,8 @@ export const archiveEntitlement: API.OperationMethod<
   ArchiveEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<ArchiveEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  input: __S(1968, __c123, 0) as any as S.Schema<ArchiveEntitlementRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6152,8 +6200,8 @@ export const archiveOffering: API.OperationMethod<
   ArchiveOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<ArchiveOfferingRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<Offering>,
+  input: __S(2192, __c137, 0) as any as S.Schema<ArchiveOfferingRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<Offering>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6177,7 +6225,7 @@ export const archiveProduct: API.OperationMethod<
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2480, __c155, 0) as any as S.Schema<ArchiveProductRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<Product>,
+  output: __S(2019, __c126, 3) as any as S.Schema<Product>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6200,8 +6248,8 @@ export const archiveVirtualCurrency: API.OperationMethod<
   ArchiveVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<ArchiveVirtualCurrencyRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<VirtualCurrency>,
+  input: __S(2704, __c169, 0) as any as S.Schema<ArchiveVirtualCurrencyRequest>,
+  output: __S(2722, __c170, 2) as any as S.Schema<VirtualCurrency>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6224,8 +6272,8 @@ export const assignCustomerOffering: API.OperationMethod<
   AssignCustomerOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<AssignCustomerOfferingRequest>,
-  output: __S(2912, __c182, 0) as any as S.Schema<AssignCustomerOfferingResponse>,
+  input: __S(2912, __c182, 0) as any as S.Schema<AssignCustomerOfferingRequest>,
+  output: __S(2928, __c183, 0) as any as S.Schema<AssignCustomerOfferingResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6273,7 +6321,7 @@ export const attachProductsToEntitlement: API.OperationMethod<
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<AttachProductsToEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6297,7 +6345,7 @@ export const attachProductsToPackage: API.OperationMethod<
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(434, __c27, 2) as any as S.Schema<AttachProductsToPackageRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<Package>,
+  output: __S(2208, __c138, 0) as any as S.Schema<Package>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6345,7 +6393,7 @@ export const blockCustomer: API.OperationMethod<
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<BlockCustomerRequest>,
-  output: __S(2912, __c182, 0) as any as S.Schema<BlockCustomerResponse>,
+  output: __S(2928, __c183, 0) as any as S.Schema<BlockCustomerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6378,6 +6426,30 @@ export const cancelSubscription: API.OperationMethod<
   span: "CancelSubscription",
 }));
 
+export type ConfigureAppStoreServerNotificationsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | RevenueCatOpError;
+/** Configure App Store Server Notifications for an app Sets RevenueCat's App Store Server Notifications URL for one environment, `sandbox` (the default) or `production`, on the app in App Store Connect, using the App Store Connect API key saved on the app. If App Store Connect already sends that environment's notifications to another URL, the request fails with a 409 unless `overwrite` is true. This endpoint requires the following permission(s): <code>project_configuration:apps:read_write</code>. This endpoint belongs to the <strong>Project Configuration</strong> domain, which has a default rate limit of <strong>60 requests per minute</strong>. */
+export const configureAppStoreServerNotifications: API.OperationMethod<
+  ConfigureAppStoreServerNotificationsRequest,
+  AppStoreServerNotificationsConfiguration,
+  ConfigureAppStoreServerNotificationsError,
+  RevenueCatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c68, 0) as any as S.Schema<ConfigureAppStoreServerNotificationsRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<AppStoreServerNotificationsConfiguration>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: RevenueCatServiceErrors,
+  protocol: RevenueCatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConfigureAppStoreServerNotifications",
+}));
+
 export type CreateAppError =
   | BadRequest
   | Forbidden
@@ -6392,8 +6464,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<CreateAppResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(1120, __c70, 0) as any as S.Schema<CreateAppResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6416,8 +6488,8 @@ export const createAudience: API.OperationMethod<
   CreateAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<CreateAudienceRequest>,
-  output: __S(1146, __c71, 10) as any as S.Schema<Audience>,
+  input: __S(1136, __c71, 0) as any as S.Schema<CreateAudienceRequest>,
+  output: __S(1178, __c73, 10) as any as S.Schema<Audience>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6440,8 +6512,8 @@ export const createChartAnnotation: API.OperationMethod<
   CreateChartAnnotationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<CreateChartAnnotationRequest>,
-  output: __S(1168, __c73, 0) as any as S.Schema<ChartAnnotation>,
+  input: __S(1184, __c74, 0) as any as S.Schema<CreateChartAnnotationRequest>,
+  output: __S(1200, __c75, 0) as any as S.Schema<ChartAnnotation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6464,8 +6536,8 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1186, __c74, 2) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<Customer>,
+  input: __S(1218, __c76, 2) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<Customer>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6488,8 +6560,8 @@ export const createDiscount: API.OperationMethod<
   CreateDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<CreateDiscountRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<CreateDiscountResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateDiscountRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<CreateDiscountResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6512,8 +6584,8 @@ export const createDiscountCodes: API.OperationMethod<
   CreateDiscountCodesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<CreateDiscountCodesRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<CreateDiscountCodesResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateDiscountCodesRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<CreateDiscountCodesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6536,8 +6608,8 @@ export const createEntitlement: API.OperationMethod<
   CreateEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<CreateEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  input: __S(1360, __c85, 0) as any as S.Schema<CreateEntitlementRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6560,8 +6632,8 @@ export const createFont: API.OperationMethod<
   CreateFontError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CreateFontRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<Font>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateFontRequest>,
+  output: __S(1392, __c87, 0) as any as S.Schema<Font>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6584,8 +6656,8 @@ export const createIamAuthenticationMethod: API.OperationMethod<
   CreateIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CreateIamAuthenticationMethodRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<CreateIamAuthenticationMethodResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<CreateIamAuthenticationMethodRequest>,
+  output: __S(1424, __c89, 0) as any as S.Schema<CreateIamAuthenticationMethodResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6608,8 +6680,8 @@ export const createMediaAsset: API.OperationMethod<
   CreateMediaAssetError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<CreateMediaAssetRequest>,
-  output: __S(1426, __c89, 2) as any as S.Schema<MediaAsset>,
+  input: __S(1440, __c90, 0) as any as S.Schema<CreateMediaAssetRequest>,
+  output: __S(1458, __c91, 2) as any as S.Schema<MediaAsset>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6632,8 +6704,8 @@ export const createOffering: API.OperationMethod<
   CreateOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<CreateOfferingRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<Offering>,
+  input: __S(1472, __c92, 0) as any as S.Schema<CreateOfferingRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<Offering>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6656,8 +6728,8 @@ export const createPackages: API.OperationMethod<
   CreatePackagesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<CreatePackagesRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<Package>,
+  input: __S(1488, __c93, 0) as any as S.Schema<CreatePackagesRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<Package>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6680,7 +6752,7 @@ export const createPaywall: API.OperationMethod<
   CreatePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<CreatePaywallRequest2>,
+  input: __S(1504, __c94, 0) as any as S.Schema<CreatePaywallRequest2>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -6704,8 +6776,8 @@ export const createPaywallVersion: API.OperationMethod<
   CreatePaywallVersionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<CreatePaywallVersionRequest>,
-  output: __S(1504, __c94, 0) as any as S.Schema<PaywallVersion>,
+  input: __S(1520, __c95, 0) as any as S.Schema<CreatePaywallVersionRequest>,
+  output: __S(1536, __c96, 0) as any as S.Schema<PaywallVersion>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6728,8 +6800,8 @@ export const createProduct: API.OperationMethod<
   CreateProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1521, __c95, 1) as any as S.Schema<CreateProductRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<Product>,
+  input: __S(1553, __c97, 1) as any as S.Schema<CreateProductRequest>,
+  output: __S(2019, __c126, 3) as any as S.Schema<Product>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6752,8 +6824,8 @@ export const createProductInStore: API.OperationMethod<
   CreateProductInStoreError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<CreateProductInStoreRequest>,
-  output: __S(1538, __c96, 2) as any as S.Schema<StoreProductCreation>,
+  input: __S(1568, __c98, 0) as any as S.Schema<CreateProductInStoreRequest>,
+  output: __S(1570, __c98, 2) as any as S.Schema<StoreProductCreation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6776,8 +6848,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(1568, __c98, 0) as any as S.Schema<Project>,
+  input: __S(1584, __c99, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(1600, __c100, 0) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6800,8 +6872,8 @@ export const createVirtualCurrenciesTransaction: API.OperationMethod<
   CreateVirtualCurrenciesTransactionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<CreateVirtualCurrenciesTransactionRequest>,
-  output: __S(1602, __c100, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
+  input: __S(1616, __c101, 0) as any as S.Schema<CreateVirtualCurrenciesTransactionRequest>,
+  output: __S(1634, __c102, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6824,8 +6896,8 @@ export const createVirtualCurrency: API.OperationMethod<
   CreateVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<CreateVirtualCurrencyRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<VirtualCurrency>,
+  input: __S(1664, __c104, 0) as any as S.Schema<CreateVirtualCurrencyRequest>,
+  output: __S(2722, __c170, 2) as any as S.Schema<VirtualCurrency>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6848,8 +6920,8 @@ export const createWebhookIntegration: API.OperationMethod<
   CreateWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<CreateWebhookIntegrationRequest>,
-  output: __S(1696, __c106, 0) as any as S.Schema<WebhookIntegration>,
+  input: __S(1696, __c106, 0) as any as S.Schema<CreateWebhookIntegrationRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<WebhookIntegration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6872,8 +6944,8 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1744, __c109, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6896,8 +6968,8 @@ export const deleteChartAnnotation: API.OperationMethod<
   DeleteChartAnnotationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<DeleteChartAnnotationRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1776, __c111, 0) as any as S.Schema<DeleteChartAnnotationRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6920,8 +6992,8 @@ export const deleteCustomer: API.OperationMethod<
   DeleteCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<DeleteCustomerRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1792, __c112, 0) as any as S.Schema<DeleteCustomerRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6944,8 +7016,8 @@ export const deleteDiscount: API.OperationMethod<
   DeleteDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<DeleteDiscountRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1808, __c113, 0) as any as S.Schema<DeleteDiscountRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6968,8 +7040,8 @@ export const deleteDiscountCode: API.OperationMethod<
   DeleteDiscountCodeError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<DeleteDiscountCodeRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1824, __c114, 0) as any as S.Schema<DeleteDiscountCodeRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -6992,8 +7064,8 @@ export const deleteEntitlement: API.OperationMethod<
   DeleteEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<DeleteEntitlementRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1840, __c115, 0) as any as S.Schema<DeleteEntitlementRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7016,8 +7088,8 @@ export const deleteIamAuthenticationMethod: API.OperationMethod<
   DeleteIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<DeleteIamAuthenticationMethodRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1856, __c116, 0) as any as S.Schema<DeleteIamAuthenticationMethodRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7040,8 +7112,8 @@ export const deleteOffering: API.OperationMethod<
   DeleteOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<DeleteOfferingRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1872, __c117, 0) as any as S.Schema<DeleteOfferingRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7064,8 +7136,8 @@ export const deletePackageFromOffering: API.OperationMethod<
   DeletePackageFromOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<DeletePackageFromOfferingRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1888, __c118, 0) as any as S.Schema<DeletePackageFromOfferingRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7088,8 +7160,8 @@ export const deletePaywall: API.OperationMethod<
   DeletePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<DeletePaywallRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1904, __c119, 0) as any as S.Schema<DeletePaywallRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7112,8 +7184,8 @@ export const deleteProduct: API.OperationMethod<
   DeleteProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<DeleteProductRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1920, __c120, 0) as any as S.Schema<DeleteProductRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7136,8 +7208,8 @@ export const deleteVirtualCurrency: API.OperationMethod<
   DeleteVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<DeleteVirtualCurrencyRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1936, __c121, 0) as any as S.Schema<DeleteVirtualCurrencyRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7160,8 +7232,8 @@ export const deleteWebhookIntegration: API.OperationMethod<
   DeleteWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<DeleteWebhookIntegrationRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<DeletedObject>,
+  input: __S(1952, __c122, 0) as any as S.Schema<DeleteWebhookIntegrationRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7184,7 +7256,7 @@ export const detachOfferingFromPaywall: API.OperationMethod<
   DetachOfferingFromPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<DetachOfferingFromPaywallRequest>,
+  input: __S(2032, __c127, 0) as any as S.Schema<DetachOfferingFromPaywallRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -7208,8 +7280,8 @@ export const detachProductsFromEntitlement: API.OperationMethod<
   DetachProductsFromEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<DetachProductsFromEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  input: __S(2048, __c128, 0) as any as S.Schema<DetachProductsFromEntitlementRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7232,8 +7304,8 @@ export const detachProductsFromPackage: API.OperationMethod<
   DetachProductsFromPackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<DetachProductsFromPackageRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<Package>,
+  input: __S(2064, __c129, 0) as any as S.Schema<DetachProductsFromPackageRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<Package>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7256,8 +7328,8 @@ export const disableDiscount: API.OperationMethod<
   DisableDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<DisableDiscountRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<DisableDiscountResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<DisableDiscountRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<DisableDiscountResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7280,7 +7352,7 @@ export const duplicatePaywall: API.OperationMethod<
   DuplicatePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2065, __c129, 1) as any as S.Schema<DuplicatePaywallRequest>,
+  input: __S(2097, __c131, 1) as any as S.Schema<DuplicatePaywallRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -7304,8 +7376,8 @@ export const enableDiscount: API.OperationMethod<
   EnableDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<EnableDiscountRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<EnableDiscountResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<EnableDiscountRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<EnableDiscountResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7328,7 +7400,7 @@ export const extendSubscription: API.OperationMethod<
   ExtendSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<ExtendSubscriptionRequest2>,
+  input: __S(2128, __c133, 0) as any as S.Schema<ExtendSubscriptionRequest2>,
   output: __S(1026, __c64, 2) as any as S.Schema<Subscription>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -7346,8 +7418,8 @@ export const getAccountBilling: API.OperationMethod<
   GetAccountBillingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<GetAccountBillingRequest>,
-  output: __S(2115, __c132, 3) as any as S.Schema<AccountBilling>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetAccountBillingRequest>,
+  output: __S(2147, __c134, 3) as any as S.Schema<AccountBilling>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7364,8 +7436,8 @@ export const getApp: API.OperationMethod<
   GetAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<GetAppResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(1120, __c70, 0) as any as S.Schema<GetAppResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7382,8 +7454,8 @@ export const getAppStorekitConfig: API.OperationMethod<
   GetAppStorekitConfigError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<GetAppStorekitConfigRequest>,
-  output: __S(2145, __c134, 1) as any as S.Schema<StoreKitConfigFile>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetAppStorekitConfigRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<StoreKitConfigFile>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7400,8 +7472,8 @@ export const getAudience: API.OperationMethod<
   GetAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<GetAudienceRequest>,
-  output: __S(1146, __c71, 10) as any as S.Schema<Audience>,
+  input: __S(2288, __c143, 0) as any as S.Schema<GetAudienceRequest>,
+  output: __S(1178, __c73, 10) as any as S.Schema<Audience>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7418,8 +7490,8 @@ export const getAudienceFilterOptions: API.OperationMethod<
   GetAudienceFilterOptionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2273, __c142, 1) as any as S.Schema<GetAudienceFilterOptionsRequest>,
-  output: __S(2278, __c142, 6) as any as S.Schema<ListAudienceFilterOptions>,
+  input: __S(2305, __c144, 1) as any as S.Schema<GetAudienceFilterOptionsRequest>,
+  output: __S(2310, __c144, 6) as any as S.Schema<ListAudienceFilterOptions>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7440,8 +7512,8 @@ export const getAuthorizedSubscriptionManagementUrl: API.OperationMethod<
   GetAuthorizedSubscriptionManagementUrlError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<GetAuthorizedSubscriptionManagementUrlRequest>,
-  output: __S(2289, __c143, 1) as any as S.Schema<AuthenticatedManagementUrl>,
+  input: __S(2320, __c145, 0) as any as S.Schema<GetAuthorizedSubscriptionManagementUrlRequest>,
+  output: __S(2321, __c145, 1) as any as S.Schema<AuthenticatedManagementUrl>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7458,8 +7530,8 @@ export const getBenchmarks: API.OperationMethod<
   GetBenchmarksError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<GetBenchmarksRequest>,
-  output: __S(2307, __c144, 3) as any as S.Schema<Benchmarks>,
+  input: __S(2336, __c146, 0) as any as S.Schema<GetBenchmarksRequest>,
+  output: __S(2339, __c146, 3) as any as S.Schema<Benchmarks>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7476,8 +7548,8 @@ export const getChartData: API.OperationMethod<
   GetChartDataError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<GetChartDataRequest>,
-  output: __S(2327, __c145, 7) as any as S.Schema<ChartData>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetChartDataRequest>,
+  output: __S(2359, __c147, 7) as any as S.Schema<ChartData>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7494,8 +7566,8 @@ export const getChartOptions: API.OperationMethod<
   GetChartOptionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<GetChartOptionsRequest>,
-  output: __S(2379, __c148, 11) as any as S.Schema<ChartOptions>,
+  input: __S(2400, __c150, 0) as any as S.Schema<GetChartOptionsRequest>,
+  output: __S(2411, __c150, 11) as any as S.Schema<ChartOptions>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7512,8 +7584,8 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<Customer>,
+  input: __S(2416, __c151, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<Customer>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7530,8 +7602,8 @@ export const getCustomerCenterConfig: API.OperationMethod<
   GetCustomerCenterConfigError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<GetCustomerCenterConfigRequest>,
-  output: __S(2401, __c150, 1) as any as S.Schema<CustomerCenterConfig>,
+  input: __S(2432, __c152, 0) as any as S.Schema<GetCustomerCenterConfigRequest>,
+  output: __S(2433, __c152, 1) as any as S.Schema<CustomerCenterConfig>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7548,8 +7620,8 @@ export const getDiscount: API.OperationMethod<
   GetDiscountError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<GetDiscountRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<GetDiscountResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<GetDiscountRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<GetDiscountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7566,8 +7638,8 @@ export const getEntitlement: API.OperationMethod<
   GetEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<GetEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  input: __S(2464, __c154, 0) as any as S.Schema<GetEntitlementRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7584,8 +7656,8 @@ export const getIamAttributePermissions: API.OperationMethod<
   GetIamAttributePermissionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<GetIamAttributePermissionsRequest>,
-  output: __S(2468, __c154, 4) as any as S.Schema<IAMAttributePermissions>,
+  input: __S(2496, __c156, 0) as any as S.Schema<GetIamAttributePermissionsRequest>,
+  output: __S(2516, __c157, 4) as any as S.Schema<IAMAttributePermissions>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7602,8 +7674,8 @@ export const getIamAuthenticationMethod: API.OperationMethod<
   GetIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<GetIamAuthenticationMethodRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<GetIamAuthenticationMethodResponse>,
+  input: __S(2528, __c158, 0) as any as S.Schema<GetIamAuthenticationMethodRequest>,
+  output: __S(1424, __c89, 0) as any as S.Schema<GetIamAuthenticationMethodResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7620,8 +7692,8 @@ export const getIamSettings: API.OperationMethod<
   GetIamSettingsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<GetIamSettingsRequest>,
-  output: __S(2528, __c158, 0) as any as S.Schema<IAMSettings>,
+  input: __S(2544, __c159, 0) as any as S.Schema<GetIamSettingsRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<IAMSettings>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7638,8 +7710,8 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(2912, __c182, 0) as any as S.Schema<GetInvoiceResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(2928, __c183, 0) as any as S.Schema<GetInvoiceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7656,8 +7728,8 @@ export const getOffering: API.OperationMethod<
   GetOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<GetOfferingRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<Offering>,
+  input: __S(2592, __c162, 0) as any as S.Schema<GetOfferingRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<Offering>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7674,8 +7746,8 @@ export const getOverviewMetrics: API.OperationMethod<
   GetOverviewMetricsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<GetOverviewMetricsRequest>,
-  output: __S(2579, __c161, 3) as any as S.Schema<OverviewMetrics>,
+  input: __S(2608, __c163, 0) as any as S.Schema<GetOverviewMetricsRequest>,
+  output: __S(2611, __c163, 3) as any as S.Schema<OverviewMetrics>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7692,8 +7764,8 @@ export const getPackage: API.OperationMethod<
   GetPackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<GetPackageRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<Package>,
+  input: __S(2624, __c164, 0) as any as S.Schema<GetPackageRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<Package>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7710,7 +7782,7 @@ export const getPaywall: API.OperationMethod<
   GetPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<GetPaywallRequest>,
+  input: __S(2640, __c165, 0) as any as S.Schema<GetPaywallRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
@@ -7728,8 +7800,8 @@ export const getPaywallVersion: API.OperationMethod<
   GetPaywallVersionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<GetPaywallVersionRequest>,
-  output: __S(1504, __c94, 0) as any as S.Schema<PaywallVersion>,
+  input: __S(2656, __c166, 0) as any as S.Schema<GetPaywallVersionRequest>,
+  output: __S(1536, __c96, 0) as any as S.Schema<PaywallVersion>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7753,11 +7825,11 @@ export const getPlayStoreOrAppStoreSubscriptionTransactions: API.PaginatedOperat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      2640,
-      __c165,
+      2672,
+      __c167,
       0,
     ) as any as S.Schema<GetPlayStoreOrAppStoreSubscriptionTransactionsRequest>,
-    output: __S(2642, __c165, 2) as any as S.Schema<ListSubscriptionTransaction>,
+    output: __S(2674, __c167, 2) as any as S.Schema<ListSubscriptionTransaction>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -7783,8 +7855,8 @@ export const getProduct: API.OperationMethod<
   GetProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<GetProductRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<Product>,
+  input: __S(2736, __c171, 0) as any as S.Schema<GetProductRequest>,
+  output: __S(2019, __c126, 3) as any as S.Schema<Product>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7803,8 +7875,8 @@ export const getProductsFromEntitlement: API.PaginatedOperationMethod<
   Product
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2720, __c170, 0) as any as S.Schema<GetProductsFromEntitlementRequest>,
-    output: __S(1969, __c123, 1) as any as S.Schema<ProductsFromEntitlement>,
+    input: __S(2752, __c172, 0) as any as S.Schema<GetProductsFromEntitlementRequest>,
+    output: __S(1985, __c124, 1) as any as S.Schema<ProductsFromEntitlement>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -7832,8 +7904,8 @@ export const getProductsFromPackage: API.PaginatedOperationMethod<
   PackageProductAssociation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2736, __c171, 0) as any as S.Schema<GetProductsFromPackageRequest>,
-    output: __S(2210, __c138, 2) as any as S.Schema<ProductsFromPackage>,
+    input: __S(2768, __c173, 0) as any as S.Schema<GetProductsFromPackageRequest>,
+    output: __S(2226, __c139, 2) as any as S.Schema<ProductsFromPackage>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -7859,8 +7931,8 @@ export const getPurchase: API.OperationMethod<
   GetPurchaseError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<GetPurchaseRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<Purchase>,
+  input: __S(2784, __c174, 0) as any as S.Schema<GetPurchaseRequest>,
+  output: __S(2800, __c175, 0) as any as S.Schema<Purchase>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7877,8 +7949,8 @@ export const getRevenueMetric: API.OperationMethod<
   GetRevenueMetricError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<GetRevenueMetricRequest>,
-  output: __S(2785, __c174, 1) as any as S.Schema<RevenueMetric>,
+  input: __S(2816, __c176, 0) as any as S.Schema<GetRevenueMetricRequest>,
+  output: __S(2817, __c176, 1) as any as S.Schema<RevenueMetric>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7895,7 +7967,7 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<GetSubscriptionRequest>,
+  input: __S(2832, __c177, 0) as any as S.Schema<GetSubscriptionRequest>,
   output: __S(1026, __c64, 2) as any as S.Schema<Subscription>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
@@ -7913,8 +7985,8 @@ export const getVirtualCurrency: API.OperationMethod<
   GetVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<GetVirtualCurrencyRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<VirtualCurrency>,
+  input: __S(2848, __c178, 0) as any as S.Schema<GetVirtualCurrencyRequest>,
+  output: __S(2722, __c170, 2) as any as S.Schema<VirtualCurrency>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7931,8 +8003,8 @@ export const getWebhookIntegration: API.OperationMethod<
   GetWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<GetWebhookIntegrationRequest>,
-  output: __S(1696, __c106, 0) as any as S.Schema<WebhookIntegration>,
+  input: __S(2864, __c179, 0) as any as S.Schema<GetWebhookIntegrationRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<WebhookIntegration>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7955,8 +8027,8 @@ export const grantCustomerEntitlement: API.OperationMethod<
   GrantCustomerEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<GrantCustomerEntitlementRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<Customer>,
+  input: __S(2880, __c180, 0) as any as S.Schema<GrantCustomerEntitlementRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<Customer>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -7975,8 +8047,8 @@ export const listAccountBillingInvoices: API.PaginatedOperationMethod<
   AccountBillingInvoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2864, __c179, 0) as any as S.Schema<ListAccountBillingInvoicesRequest>,
-    output: __S(2867, __c179, 3) as any as S.Schema<AccountBillingInvoicesList>,
+    input: __S(2896, __c181, 0) as any as S.Schema<ListAccountBillingInvoicesRequest>,
+    output: __S(2899, __c181, 3) as any as S.Schema<AccountBillingInvoicesList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8002,8 +8074,8 @@ export const listAppPublicApiKeys: API.OperationMethod<
   ListAppPublicApiKeysError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<ListAppPublicApiKeysRequest>,
-  output: __S(2883, __c180, 3) as any as S.Schema<ListPublicApiKeys>,
+  input: __S(2944, __c184, 0) as any as S.Schema<ListAppPublicApiKeysRequest>,
+  output: __S(2947, __c184, 3) as any as S.Schema<ListPublicApiKeys>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -8022,8 +8094,8 @@ export const listApps: API.PaginatedOperationMethod<
   App
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2928, __c183, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(2930, __c183, 2) as any as S.Schema<AppList>,
+    input: __S(2960, __c185, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(2962, __c185, 2) as any as S.Schema<AppList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8049,8 +8121,8 @@ export const listAudiences: API.OperationMethod<
   ListAudiencesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c184, 0) as any as S.Schema<ListAudiencesRequest>,
-  output: __S(2946, __c184, 2) as any as S.Schema<AudienceList>,
+  input: __S(2976, __c186, 0) as any as S.Schema<ListAudiencesRequest>,
+  output: __S(2978, __c186, 2) as any as S.Schema<AudienceList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -8069,8 +8141,8 @@ export const listAuditLogs: API.PaginatedOperationMethod<
   AuditLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2960, __c185, 0) as any as S.Schema<ListAuditLogsRequest>,
-    output: __S(2963, __c185, 3) as any as S.Schema<AuditLogList>,
+    input: __S(2992, __c187, 0) as any as S.Schema<ListAuditLogsRequest>,
+    output: __S(2995, __c187, 3) as any as S.Schema<AuditLogList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8096,8 +8168,8 @@ export const listBlockedCustomers: API.OperationMethod<
   ListBlockedCustomersError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c186, 0) as any as S.Schema<ListBlockedCustomersRequest>,
-  output: __S(2977, __c186, 1) as any as S.Schema<BlockedCustomerList>,
+  input: __S(3008, __c188, 0) as any as S.Schema<ListBlockedCustomersRequest>,
+  output: __S(3009, __c188, 1) as any as S.Schema<BlockedCustomerList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -8116,8 +8188,8 @@ export const listChartAnnotations: API.PaginatedOperationMethod<
   ChartAnnotation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2992, __c187, 0) as any as S.Schema<ListChartAnnotationsRequest>,
-    output: __S(2993, __c187, 1) as any as S.Schema<ChartAnnotationList>,
+    input: __S(3024, __c189, 0) as any as S.Schema<ListChartAnnotationsRequest>,
+    output: __S(3025, __c189, 1) as any as S.Schema<ChartAnnotationList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8145,8 +8217,8 @@ export const listCollaborators: API.PaginatedOperationMethod<
   Collaborator
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3008, __c188, 0) as any as S.Schema<ListCollaboratorsRequest>,
-    output: __S(3011, __c188, 3) as any as S.Schema<CollaboratorList>,
+    input: __S(3040, __c190, 0) as any as S.Schema<ListCollaboratorsRequest>,
+    output: __S(3043, __c190, 3) as any as S.Schema<CollaboratorList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8178,8 +8250,8 @@ export const listCustomerActiveEntitlements: API.PaginatedOperationMethod<
   CustomerEntitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3024, __c189, 0) as any as S.Schema<ListCustomerActiveEntitlementsRequest>,
-    output: __S(1218, __c76, 2) as any as S.Schema<CustomerActiveEntitlementList>,
+    input: __S(3056, __c191, 0) as any as S.Schema<ListCustomerActiveEntitlementsRequest>,
+    output: __S(1250, __c78, 2) as any as S.Schema<CustomerActiveEntitlementList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8207,8 +8279,8 @@ export const listCustomerAliases: API.PaginatedOperationMethod<
   CustomerAlias
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3040, __c190, 0) as any as S.Schema<ListCustomerAliasesRequest>,
-    output: __S(3043, __c190, 3) as any as S.Schema<CustomerAliasList>,
+    input: __S(3072, __c192, 0) as any as S.Schema<ListCustomerAliasesRequest>,
+    output: __S(3075, __c192, 3) as any as S.Schema<CustomerAliasList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8236,8 +8308,8 @@ export const listCustomerAttributes: API.PaginatedOperationMethod<
   CustomerAttribute
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3056, __c191, 0) as any as S.Schema<ListCustomerAttributesRequest>,
-    output: __S(1234, __c77, 2) as any as S.Schema<CustomerAttributeList>,
+    input: __S(3088, __c193, 0) as any as S.Schema<ListCustomerAttributesRequest>,
+    output: __S(1266, __c79, 2) as any as S.Schema<CustomerAttributeList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8265,8 +8337,8 @@ export const listCustomerEvents: API.PaginatedOperationMethod<
   CustomerEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3072, __c192, 0) as any as S.Schema<ListCustomerEventsRequest>,
-    output: __S(3075, __c192, 3) as any as S.Schema<CustomerEventsList>,
+    input: __S(64, __c4, 0) as any as S.Schema<ListCustomerEventsRequest>,
+    output: __S(67, __c4, 3) as any as S.Schema<CustomerEventsList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8294,8 +8366,8 @@ export const listCustomerInvoices: API.PaginatedOperationMethod<
   Invoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<ListCustomerInvoicesRequest>,
-    output: __S(69, __c4, 5) as any as S.Schema<CustomerInvoicesList>,
+    input: __S(80, __c5, 0) as any as S.Schema<ListCustomerInvoicesRequest>,
+    output: __S(85, __c5, 5) as any as S.Schema<CustomerInvoicesList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8323,8 +8395,8 @@ export const listCustomers: API.PaginatedOperationMethod<
   Customer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<ListCustomersRequest>,
-    output: __S(82, __c5, 2) as any as S.Schema<CustomerList>,
+    input: __S(96, __c6, 0) as any as S.Schema<ListCustomersRequest>,
+    output: __S(98, __c6, 2) as any as S.Schema<CustomerList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8352,8 +8424,8 @@ export const listDiscountCodes: API.PaginatedOperationMethod<
   DiscountCode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c6, 0) as any as S.Schema<ListDiscountCodesRequest>,
-    output: __S(97, __c6, 1) as any as S.Schema<DiscountCodeList>,
+    input: __S(112, __c7, 0) as any as S.Schema<ListDiscountCodesRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<DiscountCodeList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8381,8 +8453,8 @@ export const listDiscounts: API.PaginatedOperationMethod<
   Discount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListDiscountsRequest>,
-    output: __S(114, __c7, 2) as any as S.Schema<DiscountList>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListDiscountsRequest>,
+    output: __S(130, __c8, 2) as any as S.Schema<DiscountList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8410,7 +8482,7 @@ export const listEntitlements: API.PaginatedOperationMethod<
   Entitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListEntitlementsRequest>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListEntitlementsRequest>,
     output: __S(993, __c62, 1) as any as S.Schema<EntitlementList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
@@ -8439,8 +8511,8 @@ export const listFonts: API.PaginatedOperationMethod<
   Font
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListFontsRequest>,
-    output: __S(146, __c9, 2) as any as S.Schema<FontList>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListFontsRequest>,
+    output: __S(162, __c10, 2) as any as S.Schema<FontList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8472,8 +8544,8 @@ export const listIamAuthenticationMethods: API.PaginatedOperationMethod<
   IAMAuthenticationMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListIamAuthenticationMethodsRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<ListIAMAuthenticationMethods>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListIamAuthenticationMethodsRequest>,
+    output: __S(178, __c11, 2) as any as S.Schema<ListIAMAuthenticationMethods>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8501,8 +8573,8 @@ export const listMediaAssets: API.PaginatedOperationMethod<
   MediaAsset
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListMediaAssetsRequest>,
-    output: __S(178, __c11, 2) as any as S.Schema<MediaAssetList>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListMediaAssetsRequest>,
+    output: __S(194, __c12, 2) as any as S.Schema<MediaAssetList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8530,8 +8602,8 @@ export const listOfferings: API.PaginatedOperationMethod<
   Offering
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<ListOfferingsRequest>,
-    output: __S(194, __c12, 2) as any as S.Schema<OfferingList>,
+    input: __S(208, __c13, 0) as any as S.Schema<ListOfferingsRequest>,
+    output: __S(210, __c13, 2) as any as S.Schema<OfferingList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8559,8 +8631,8 @@ export const listPackages: API.PaginatedOperationMethod<
   Package
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListPackagesRequest>,
-    output: __S(2241, __c140, 1) as any as S.Schema<PackageList>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListPackagesRequest>,
+    output: __S(2257, __c141, 1) as any as S.Schema<PackageList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8588,8 +8660,8 @@ export const listPaywalls: API.PaginatedOperationMethod<
   Paywall
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListPaywallsRequest>,
-    output: __S(242, __c15, 2) as any as S.Schema<PaywallList>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListPaywallsRequest>,
+    output: __S(258, __c16, 2) as any as S.Schema<PaywallList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8617,8 +8689,8 @@ export const listProducts: API.PaginatedOperationMethod<
   Product
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c16, 0) as any as S.Schema<ListProductsRequest>,
-    output: __S(1969, __c123, 1) as any as S.Schema<ProductList>,
+    input: __S(272, __c17, 0) as any as S.Schema<ListProductsRequest>,
+    output: __S(1985, __c124, 1) as any as S.Schema<ProductList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8646,8 +8718,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(274, __c17, 2) as any as S.Schema<ProjectList>,
+    input: __S(288, __c18, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(290, __c18, 2) as any as S.Schema<ProjectList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8675,7 +8747,7 @@ export const listPurchaseEntitlements: API.PaginatedOperationMethod<
   Entitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListPurchaseEntitlementsRequest>,
+    input: __S(304, __c19, 0) as any as S.Schema<ListPurchaseEntitlementsRequest>,
     output: __S(993, __c62, 1) as any as S.Schema<EntitlementList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
@@ -8704,8 +8776,8 @@ export const listPurchases: API.PaginatedOperationMethod<
   Purchase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c19, 0) as any as S.Schema<ListPurchasesRequest>,
-    output: __S(321, __c20, 1) as any as S.Schema<PurchaseList>,
+    input: __S(320, __c20, 0) as any as S.Schema<ListPurchasesRequest>,
+    output: __S(337, __c21, 1) as any as S.Schema<PurchaseList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8737,7 +8809,7 @@ export const listSubscriptionEntitlements: API.PaginatedOperationMethod<
   Entitlement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c21, 0) as any as S.Schema<ListSubscriptionEntitlementsRequest>,
+    input: __S(352, __c22, 0) as any as S.Schema<ListSubscriptionEntitlementsRequest>,
     output: __S(993, __c62, 1) as any as S.Schema<EntitlementList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
@@ -8766,8 +8838,8 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   Subscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListSubscriptionsRequest>,
-    output: __S(369, __c23, 1) as any as S.Schema<SubscriptionList>,
+    input: __S(368, __c23, 0) as any as S.Schema<ListSubscriptionsRequest>,
+    output: __S(385, __c24, 1) as any as S.Schema<SubscriptionList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8795,8 +8867,8 @@ export const listVirtualCurrencies: API.PaginatedOperationMethod<
   VirtualCurrency
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c24, 0) as any as S.Schema<ListVirtualCurrenciesRequest>,
-    output: __S(386, __c24, 2) as any as S.Schema<VirtualCurrencyList>,
+    input: __S(400, __c25, 0) as any as S.Schema<ListVirtualCurrenciesRequest>,
+    output: __S(402, __c25, 2) as any as S.Schema<VirtualCurrencyList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8828,8 +8900,8 @@ export const listVirtualCurrenciesBalances: API.PaginatedOperationMethod<
   VirtualCurrencyBalance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(400, __c25, 0) as any as S.Schema<ListVirtualCurrenciesBalancesRequest>,
-    output: __S(1602, __c100, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
+    input: __S(416, __c26, 0) as any as S.Schema<ListVirtualCurrenciesBalancesRequest>,
+    output: __S(1634, __c102, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8857,8 +8929,8 @@ export const listWebhookIntegrations: API.PaginatedOperationMethod<
   WebhookIntegration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c26, 0) as any as S.Schema<ListWebhookIntegrationsRequest>,
-    output: __S(418, __c26, 2) as any as S.Schema<WebhookIntegrationList>,
+    input: __S(448, __c28, 0) as any as S.Schema<ListWebhookIntegrationsRequest>,
+    output: __S(450, __c28, 2) as any as S.Schema<WebhookIntegrationList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: RevenueCatServiceErrors,
     protocol: RevenueCatProtocol,
@@ -8890,8 +8962,8 @@ export const previewAudience: API.OperationMethod<
   PreviewAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<PreviewAudienceRequest2>,
-  output: __S(449, __c28, 1) as any as S.Schema<AudiencePreview>,
+  input: __S(464, __c29, 0) as any as S.Schema<PreviewAudienceRequest2>,
+  output: __S(465, __c29, 1) as any as S.Schema<AudiencePreview>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -8914,7 +8986,7 @@ export const publishPaywall: API.OperationMethod<
   PublishPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<PublishPaywallRequest>,
+  input: __S(480, __c30, 0) as any as S.Schema<PublishPaywallRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -8931,7 +9003,7 @@ export type RefundPlayStoreOrGalaxySubscriptionTransactionError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Refund a Play Store or Galaxy subscription's transaction Refund and cancel a Play Store or Galaxy subscription's transaction. Access to the subscription will be revoked. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Subscription Transactions Refunds</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Refund a Play Store or Galaxy subscription's transaction Refund a Play Store or Galaxy subscription's transaction. By default, the subscription is also cancelled and access to it is revoked. For a Play Store subscription, set `revoke` to false to refund the transaction without revoking access or cancelling the subscription. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Subscription Transactions Refunds</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const refundPlayStoreOrGalaxySubscriptionTransaction: API.OperationMethod<
   RefundPlayStoreOrGalaxySubscriptionTransactionRequest,
   SubscriptionTransaction,
@@ -8939,11 +9011,11 @@ export const refundPlayStoreOrGalaxySubscriptionTransaction: API.OperationMethod
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    480,
-    __c30,
+    496,
+    __c31,
     0,
   ) as any as S.Schema<RefundPlayStoreOrGalaxySubscriptionTransactionRequest>,
-  output: __S(2656, __c166, 0) as any as S.Schema<SubscriptionTransaction>,
+  output: __S(2688, __c168, 0) as any as S.Schema<SubscriptionTransaction>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -8966,8 +9038,8 @@ export const refundPurchase: API.OperationMethod<
   RefundPurchaseError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<RefundPurchaseRequest>,
-  output: __S(2768, __c173, 0) as any as S.Schema<Purchase>,
+  input: __S(512, __c32, 0) as any as S.Schema<RefundPurchaseRequest>,
+  output: __S(2800, __c175, 0) as any as S.Schema<Purchase>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -8990,7 +9062,7 @@ export const refundSubscription: API.OperationMethod<
   RefundSubscriptionError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<RefundSubscriptionRequest>,
+  input: __S(528, __c33, 0) as any as S.Schema<RefundSubscriptionRequest>,
   output: __S(1026, __c64, 2) as any as S.Schema<Subscription>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -9014,8 +9086,8 @@ export const restorePurchaseByOrderId: API.OperationMethod<
   RestorePurchaseByOrderIdError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<RestorePurchaseByOrderIdRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<Customer>,
+  input: __S(544, __c34, 0) as any as S.Schema<RestorePurchaseByOrderIdRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<Customer>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9038,8 +9110,8 @@ export const revokeCustomerGrantedEntitlement: API.OperationMethod<
   RevokeCustomerGrantedEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<RevokeCustomerGrantedEntitlementRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<Customer>,
+  input: __S(560, __c35, 0) as any as S.Schema<RevokeCustomerGrantedEntitlementRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<Customer>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9056,8 +9128,8 @@ export const searchPurchases: API.OperationMethod<
   SearchPurchasesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<SearchPurchasesRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<PurchaseList>,
+  input: __S(576, __c36, 0) as any as S.Schema<SearchPurchasesRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<PurchaseList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9074,8 +9146,8 @@ export const searchSubscriptions: API.OperationMethod<
   SearchSubscriptionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<SearchSubscriptionsRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<SubscriptionList>,
+  input: __S(592, __c37, 0) as any as S.Schema<SearchSubscriptionsRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<SubscriptionList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9098,8 +9170,8 @@ export const setCustomerAttributes: API.OperationMethod<
   SetCustomerAttributesError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(594, __c37, 2) as any as S.Schema<SetCustomerAttributesRequest>,
-  output: __S(1234, __c77, 2) as any as S.Schema<CustomerAttributeList>,
+  input: __S(626, __c39, 2) as any as S.Schema<SetCustomerAttributesRequest>,
+  output: __S(1266, __c79, 2) as any as S.Schema<CustomerAttributeList>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9122,8 +9194,8 @@ export const transferCustomerData: API.OperationMethod<
   TransferCustomerDataError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<TransferCustomerDataRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<Transfer>,
+  input: __S(640, __c40, 0) as any as S.Schema<TransferCustomerDataRequest>,
+  output: __S(641, __c40, 1) as any as S.Schema<Transfer>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9146,8 +9218,8 @@ export const unarchiveEntitlement: API.OperationMethod<
   UnarchiveEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<UnarchiveEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  input: __S(656, __c41, 0) as any as S.Schema<UnarchiveEntitlementRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9170,8 +9242,8 @@ export const unarchiveOffering: API.OperationMethod<
   UnarchiveOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<UnarchiveOfferingRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<Offering>,
+  input: __S(672, __c42, 0) as any as S.Schema<UnarchiveOfferingRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<Offering>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9194,8 +9266,8 @@ export const unarchiveProduct: API.OperationMethod<
   UnarchiveProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<UnarchiveProductRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<Product>,
+  input: __S(688, __c43, 0) as any as S.Schema<UnarchiveProductRequest>,
+  output: __S(2019, __c126, 3) as any as S.Schema<Product>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9218,8 +9290,8 @@ export const unarchiveVirtualCurrency: API.OperationMethod<
   UnarchiveVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<UnarchiveVirtualCurrencyRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<VirtualCurrency>,
+  input: __S(704, __c44, 0) as any as S.Schema<UnarchiveVirtualCurrencyRequest>,
+  output: __S(2722, __c170, 2) as any as S.Schema<VirtualCurrency>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9242,8 +9314,8 @@ export const unblockCustomer: API.OperationMethod<
   UnblockCustomerError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<UnblockCustomerRequest>,
-  output: __S(2912, __c182, 0) as any as S.Schema<UnblockCustomerResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<UnblockCustomerRequest>,
+  output: __S(2928, __c183, 0) as any as S.Schema<UnblockCustomerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9266,7 +9338,7 @@ export const unpublishPaywall: API.OperationMethod<
   UnpublishPaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<UnpublishPaywallRequest>,
+  input: __S(736, __c46, 0) as any as S.Schema<UnpublishPaywallRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -9290,8 +9362,8 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c46, 8) as any as S.Schema<UpdateAppRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<UpdateAppResponse>,
+  input: __S(760, __c47, 8) as any as S.Schema<UpdateAppRequest>,
+  output: __S(1120, __c70, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9314,8 +9386,8 @@ export const updateAudience: API.OperationMethod<
   UpdateAudienceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateAudienceRequest>,
-  output: __S(1146, __c71, 10) as any as S.Schema<Audience>,
+  input: __S(768, __c48, 0) as any as S.Schema<UpdateAudienceRequest>,
+  output: __S(1178, __c73, 10) as any as S.Schema<Audience>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9338,8 +9410,8 @@ export const updateChartAnnotation: API.OperationMethod<
   UpdateChartAnnotationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdateChartAnnotationRequest>,
-  output: __S(1168, __c73, 0) as any as S.Schema<ChartAnnotation>,
+  input: __S(800, __c50, 0) as any as S.Schema<UpdateChartAnnotationRequest>,
+  output: __S(1200, __c75, 0) as any as S.Schema<ChartAnnotation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9362,8 +9434,8 @@ export const updateDiscountOffer: API.OperationMethod<
   UpdateDiscountOfferError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<UpdateDiscountOfferRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<UpdateDiscountOfferResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<UpdateDiscountOfferRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<UpdateDiscountOfferResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9386,8 +9458,8 @@ export const updateEntitlement: API.OperationMethod<
   UpdateEntitlementError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<UpdateEntitlementRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<Entitlement>,
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateEntitlementRequest>,
+  output: __S(2000, __c125, 0) as any as S.Schema<Entitlement>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9410,8 +9482,8 @@ export const updateIamAttributePermissions: API.OperationMethod<
   UpdateIamAttributePermissionsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(836, __c52, 4) as any as S.Schema<UpdateIamAttributePermissionsRequest>,
-  output: __S(2468, __c154, 4) as any as S.Schema<IAMAttributePermissions>,
+  input: __S(852, __c53, 4) as any as S.Schema<UpdateIamAttributePermissionsRequest>,
+  output: __S(2516, __c157, 4) as any as S.Schema<IAMAttributePermissions>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9434,8 +9506,8 @@ export const updateIamAuthenticationMethod: API.OperationMethod<
   UpdateIamAuthenticationMethodError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<UpdateIamAuthenticationMethodRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<UpdateIamAuthenticationMethodResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<UpdateIamAuthenticationMethodRequest>,
+  output: __S(1424, __c89, 0) as any as S.Schema<UpdateIamAuthenticationMethodResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9458,8 +9530,8 @@ export const updateIamSettings: API.OperationMethod<
   UpdateIamSettingsError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<UpdateIamSettingsRequest>,
-  output: __S(2528, __c158, 0) as any as S.Schema<IAMSettings>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateIamSettingsRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<IAMSettings>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9482,8 +9554,8 @@ export const updateOffering: API.OperationMethod<
   UpdateOfferingError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<UpdateOfferingRequest>,
-  output: __S(2256, __c141, 0) as any as S.Schema<Offering>,
+  input: __S(896, __c56, 0) as any as S.Schema<UpdateOfferingRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<Offering>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9506,8 +9578,8 @@ export const updatePackage: API.OperationMethod<
   UpdatePackageError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<UpdatePackageRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<Package>,
+  input: __S(912, __c57, 0) as any as S.Schema<UpdatePackageRequest>,
+  output: __S(2208, __c138, 0) as any as S.Schema<Package>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9530,7 +9602,7 @@ export const updatePaywall: API.OperationMethod<
   UpdatePaywallError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(913, __c57, 1) as any as S.Schema<UpdatePaywallRequest>,
+  input: __S(929, __c58, 1) as any as S.Schema<UpdatePaywallRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<Paywall>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
@@ -9554,8 +9626,8 @@ export const updateProduct: API.OperationMethod<
   UpdateProductError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<UpdateProductRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<Product>,
+  input: __S(944, __c59, 0) as any as S.Schema<UpdateProductRequest>,
+  output: __S(2019, __c126, 3) as any as S.Schema<Product>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9578,8 +9650,8 @@ export const updateVirtualCurrenciesBalance: API.OperationMethod<
   UpdateVirtualCurrenciesBalanceError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<UpdateVirtualCurrenciesBalanceRequest>,
-  output: __S(1602, __c100, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
+  input: __S(1040, __c65, 0) as any as S.Schema<UpdateVirtualCurrenciesBalanceRequest>,
+  output: __S(1634, __c102, 2) as any as S.Schema<VirtualCurrenciesBalancesList>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9602,8 +9674,8 @@ export const updateVirtualCurrency: API.OperationMethod<
   UpdateVirtualCurrencyError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<UpdateVirtualCurrencyRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<VirtualCurrency>,
+  input: __S(1056, __c66, 0) as any as S.Schema<UpdateVirtualCurrencyRequest>,
+  output: __S(2722, __c170, 2) as any as S.Schema<VirtualCurrency>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9626,8 +9698,8 @@ export const updateWebhookIntegration: API.OperationMethod<
   UpdateWebhookIntegrationError,
   RevenueCatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<UpdateWebhookIntegrationRequest>,
-  output: __S(1696, __c106, 0) as any as S.Schema<WebhookIntegration>,
+  input: __S(1072, __c67, 0) as any as S.Schema<UpdateWebhookIntegrationRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<WebhookIntegration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RevenueCatServiceErrors,
   protocol: RevenueCatProtocol,
@@ -9677,7 +9749,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(2224, __c139, 0));
+      return S.Record(S.String, __S(2240, __c140, 0));
     case 1:
       return S.Record(S.String, S.Unknown);
   }
@@ -9688,12 +9760,12 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           revision: S.NullOr(S.Number),
-          components_config: S.NullOr(__S(2224, __c139, 0)),
+          components_config: S.NullOr(__S(2240, __c140, 0)),
           default_locale: S.NullOr(S.String),
           components_localizations: __S(32, __c2, 0),
           automatically_scale_font_size: S.Boolean,
           state_declarations: S.NullOr(__S(33, __c2, 1)),
-          fonts: S.optional(S.NullOr(__S(2224, __c139, 0))),
+          fonts: S.optional(S.NullOr(__S(2240, __c140, 0))),
         }),
       ).annotate({ identifier: "PaywallComponentsVersion" });
     case 1:
@@ -9714,13 +9786,56 @@ function __c3(j: number): any {
           published_at: S.NullOr(S.Number),
           automatically_scale_font_size: S.Boolean,
           revision: S.Number,
-          offering: S.optional(__S(2256, __c141, 0)),
+          offering: S.optional(__S(2272, __c142, 0)),
           components: S.optional(__S(49, __c3, 1)),
         }),
       ).annotate({ identifier: "Paywall" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          environment: S.optional(S.String.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/customers/{customer_id}/events",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCustomerEventsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          app_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          body: __S(2240, __c140, 0),
+          created_at: S.Number,
+          occurred_at: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CustomerEvent" });
+    case 2:
+      return S.Array(__S(65, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(66, __c4, 2),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CustomerEventsList" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9749,33 +9864,33 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "InvoiceLineItem" });
     case 2:
-      return S.Array(__S(65, __c4, 1));
+      return S.Array(__S(81, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           id: S.String,
           total_amount: __S(976, __c61, 0),
-          line_items: __S(66, __c4, 2),
+          line_items: __S(82, __c5, 2),
           issued_at: S.Number,
           paid_at: S.NullOr(S.Number),
           invoice_url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Invoice" });
     case 4:
-      return S.Array(__S(67, __c4, 3));
+      return S.Array(__S(83, __c5, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(68, __c4, 4),
+          items: __S(84, __c5, 4),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerInvoicesList" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9787,19 +9902,19 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/customers", code: 200 })),
       ).annotate({ identifier: "ListCustomersRequest" });
     case 1:
-      return S.Array(__S(1201, __c75, 1));
+      return S.Array(__S(1233, __c77, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(81, __c5, 1),
+          items: __S(97, __c6, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerList" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9820,14 +9935,14 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1313, __c82, 1),
+          items: __S(1345, __c84, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "DiscountCodeList" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9843,24 +9958,11 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(113, __c7, 1),
+          items: __S(129, __c8, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "DiscountList" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/entitlements", code: 200 })),
-      ).annotate({ identifier: "ListEntitlementsRequest" });
   }
 }
 function __c9(j: number): any {
@@ -9871,22 +9973,35 @@ function __c9(j: number): any {
           project_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/entitlements", code: 200 })),
+      ).annotate({ identifier: "ListEntitlementsRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/fonts", code: 200 })),
       ).annotate({ identifier: "ListFontsRequest" });
     case 1:
-      return S.Array(__S(1360, __c85, 0));
+      return S.Array(__S(1392, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(145, __c9, 1),
+          items: __S(161, __c10, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "FontList" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9908,34 +10023,11 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(161, __c10, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ListIAMAuthenticationMethods" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/media_assets", code: 200 })),
-      ).annotate({ identifier: "ListMediaAssetsRequest" });
-    case 1:
-      return S.Array(__S(1426, __c89, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
           items: __S(177, __c11, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "MediaAssetList" });
+      ).annotate({ identifier: "ListIAMAuthenticationMethods" });
   }
 }
 function __c12(j: number): any {
@@ -9946,11 +10038,10 @@ function __c12(j: number): any {
           project_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/offerings", code: 200 })),
-      ).annotate({ identifier: "ListOfferingsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/media_assets", code: 200 })),
+      ).annotate({ identifier: "ListMediaAssetsRequest" });
     case 1:
-      return S.Array(__S(2256, __c141, 0));
+      return S.Array(__S(1458, __c91, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9959,7 +10050,7 @@ function __c12(j: number): any {
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
-      ).annotate({ identifier: "OfferingList" });
+      ).annotate({ identifier: "MediaAssetList" });
   }
 }
 function __c13(j: number): any {
@@ -9968,18 +10059,22 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          offering_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/offerings/{offering_id}/packages",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPackagesRequest" });
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/offerings", code: 200 })),
+      ).annotate({ identifier: "ListOfferingsRequest" });
+    case 1:
+      return S.Array(__S(2272, __c142, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(209, __c13, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "OfferingList" });
   }
 }
 function __c14(j: number): any {
@@ -10006,22 +10101,18 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          offering_id: S.String.pipe(T.Label()),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/paywalls", code: 200 })),
-      ).annotate({ identifier: "ListPaywallsRequest" });
-    case 1:
-      return S.Array(__S(50, __c3, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(241, __c15, 1),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "PaywallList" });
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/offerings/{offering_id}/packages",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPackagesRequest" });
   }
 }
 function __c16(j: number): any {
@@ -10030,15 +10121,39 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/paywalls", code: 200 })),
+      ).annotate({ identifier: "ListPaywallsRequest" });
+    case 1:
+      return S.Array(__S(50, __c3, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(257, __c16, 1),
+          next_page: S.NullOr(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "PaywallList" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           app_id: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/products", code: 200 })),
       ).annotate({ identifier: "ListProductsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10048,19 +10163,19 @@ function __c17(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(1568, __c98, 0));
+      return S.Array(__S(1600, __c100, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(273, __c17, 1),
+          items: __S(289, __c18, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ProjectList" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10079,7 +10194,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListPurchaseEntitlementsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10089,7 +10204,7 @@ function __c19(j: number): any {
           environment: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10100,22 +10215,22 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListPurchasesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2768, __c173, 0));
+      return S.Array(__S(2800, __c175, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(320, __c20, 0),
+          items: __S(336, __c21, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "PurchaseList" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10134,7 +10249,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListSubscriptionEntitlementsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10144,7 +10259,7 @@ function __c22(j: number): any {
           environment: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10155,7 +10270,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListSubscriptionsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1026, __c64, 2));
@@ -10163,14 +10278,14 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(368, __c23, 0),
+          items: __S(384, __c24, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "SubscriptionList" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10183,19 +10298,19 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualCurrenciesRequest" });
     case 1:
-      return S.Array(__S(2706, __c169, 2));
+      return S.Array(__S(2722, __c170, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(385, __c24, 1),
+          items: __S(401, __c25, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "VirtualCurrencyList" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10213,31 +10328,6 @@ function __c25(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListVirtualCurrenciesBalancesRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/projects/{project_id}/integrations/webhooks", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListWebhookIntegrationsRequest" });
-    case 1:
-      return S.Array(__S(1696, __c106, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(417, __c26, 1),
-          next_page: S.optional(S.NullOr(S.String)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "WebhookIntegrationList" });
   }
 }
 function __c27(j: number): any {
@@ -10273,6 +10363,31 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/projects/{project_id}/integrations/webhooks", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListWebhookIntegrationsRequest" });
+    case 1:
+      return S.Array(__S(1728, __c108, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          items: __S(449, __c28, 1),
+          next_page: S.optional(S.NullOr(S.String)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "WebhookIntegrationList" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           sort_by: S.optional(S.String.pipe(T.Query())),
           sort_direction: S.optional(S.String.pipe(T.Query())),
           body: S.Unknown.pipe(T.HttpBody()),
@@ -10288,13 +10403,13 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          stats: __S(1120, __c70, 0),
-          customer_sample: __S(1122, __c70, 2),
+          stats: __S(1152, __c72, 0),
+          customer_sample: __S(1154, __c72, 2),
         }),
       ).annotate({ identifier: "AudiencePreview" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10311,7 +10426,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PublishPaywallRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10319,6 +10434,7 @@ function __c30(j: number): any {
           project_id: S.String.pipe(T.Label()),
           subscription_id: S.String.pipe(T.Label()),
           transaction_id: S.String.pipe(T.Label()),
+          revoke: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10329,7 +10445,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "RefundPlayStoreOrGalaxySubscriptionTransactionRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10346,7 +10462,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "RefundPurchaseRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10363,7 +10479,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RefundSubscriptionRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10381,7 +10497,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "RestorePurchaseByOrderIdRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10399,29 +10515,16 @@ function __c34(j: number): any {
       ).annotate({ identifier: "RevokeCustomerGrantedEntitlementRequest" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          store_purchase_identifier: S.String.pipe(T.Query()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/purchases", code: 200 })),
-      ).annotate({ identifier: "SearchPurchasesRequest" });
-  }
-}
 function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          store_subscription_identifier: S.String.pipe(T.Query()),
-          include_scheduled: S.optional(S.Boolean.pipe(T.Query())),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/subscriptions", code: 200 })),
-      ).annotate({ identifier: "SearchSubscriptionsRequest" });
+          store_purchase_identifier: S.String.pipe(T.Query()),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/purchases", code: 200 })),
+      ).annotate({ identifier: "SearchPurchasesRequest" });
   }
 }
 function __c37(j: number): any {
@@ -10429,26 +10532,12 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.Unknown,
-          value: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "SetCustomerAttributesRequestAttributesItem" });
-    case 1:
-      return S.Array(__S(592, __c37, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          attributes: __S(593, __c37, 1),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/attributes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SetCustomerAttributesRequest" });
+          store_subscription_identifier: S.String.pipe(T.Query()),
+          include_scheduled: S.optional(S.Boolean.pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/subscriptions", code: 200 })),
+      ).annotate({ identifier: "SearchSubscriptionsRequest" });
   }
 }
 function __c38(j: number): any {
@@ -10482,6 +10571,33 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.Unknown,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SetCustomerAttributesRequestAttributesItem" });
+    case 1:
+      return S.Array(__S(624, __c39, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          attributes: __S(625, __c39, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/attributes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetCustomerAttributesRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
           target_customer_id: S.String,
@@ -10498,15 +10614,15 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            source_customer: __S(1201, __c75, 1),
-            target_customer: __S(1201, __c75, 1),
+            source_customer: __S(1233, __c77, 1),
+            target_customer: __S(1233, __c77, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Transfer" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10523,7 +10639,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UnarchiveEntitlementRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10541,7 +10657,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UnarchiveOfferingRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10558,7 +10674,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UnarchiveProductRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10575,7 +10691,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UnarchiveVirtualCurrencyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10592,7 +10708,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UnblockCustomerRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10609,7 +10725,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UnpublishPaywallRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10684,35 +10800,16 @@ function __c46(j: number): any {
           project_id: S.String.pipe(T.Label()),
           app_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          amazon: S.optional(__S(737, __c46, 1)),
-          app_store: S.optional(__S(738, __c46, 2)),
-          mac_app_store: S.optional(__S(739, __c46, 3)),
-          play_store: S.optional(__S(740, __c46, 4)),
-          stripe: S.optional(__S(741, __c46, 5)),
-          rc_billing: S.optional(__S(742, __c46, 6)),
-          roku: S.optional(__S(736, __c46, 0)),
-          paddle: S.optional(__S(743, __c46, 7)),
+          amazon: S.optional(__S(753, __c47, 1)),
+          app_store: S.optional(__S(754, __c47, 2)),
+          mac_app_store: S.optional(__S(755, __c47, 3)),
+          play_store: S.optional(__S(756, __c47, 4)),
+          stripe: S.optional(__S(757, __c47, 5)),
+          rc_billing: S.optional(__S(758, __c47, 6)),
+          roku: S.optional(__S(752, __c47, 0)),
+          paddle: S.optional(__S(759, __c47, 7)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/apps/{app_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          audience_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          rules: S.optional(__S(1140, __c71, 4)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/audiences/{audience_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAudienceRequest" });
   }
 }
 function __c48(j: number): any {
@@ -10721,18 +10818,17 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          annotation_id: S.String.pipe(T.Label()),
-          description: S.String,
-          start_date: S.String,
-          end_date: S.optional(S.NullOr(S.String)),
+          audience_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          rules: S.optional(__S(1172, __c73, 4)),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/projects/{project_id}/annotations/{annotation_id}",
+            uri: "/projects/{project_id}/audiences/{audience_id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "UpdateChartAnnotationRequest" });
+      ).annotate({ identifier: "UpdateAudienceRequest" });
   }
 }
 function __c49(j: number): any {
@@ -10758,11 +10854,31 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          annotation_id: S.String.pipe(T.Label()),
+          description: S.String,
+          start_date: S.String,
+          end_date: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/annotations/{annotation_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateChartAnnotationRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           discount_id: S.String.pipe(T.Label()),
           customer_facing_name: S.optional(S.String),
           type: S.optional(S.String),
           percentage: S.optional(S.Number),
-          fixed_amounts: S.optional(__S(1265, __c79, 1)),
+          fixed_amounts: S.optional(__S(1297, __c81, 1)),
           duration_mode: S.optional(S.String),
           eligibility: S.optional(S.String),
           time_window: S.optional(S.String),
@@ -10777,7 +10893,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UpdateDiscountOfferRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10795,7 +10911,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "UpdateEntitlementRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10819,14 +10935,14 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "UpdateIamAttributePermissionsRequestCustomOverridesItem" });
     case 3:
-      return S.Array(__S(834, __c52, 2));
+      return S.Array(__S(850, __c53, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          reserved_defaults: S.optional(__S(832, __c52, 0)),
-          custom_defaults: S.optional(__S(833, __c52, 1)),
-          custom_overrides: S.optional(__S(835, __c52, 3)),
+          reserved_defaults: S.optional(__S(848, __c53, 0)),
+          custom_defaults: S.optional(__S(849, __c53, 1)),
+          custom_overrides: S.optional(__S(851, __c53, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10837,7 +10953,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateIamAttributePermissionsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10854,7 +10970,7 @@ function __c53(j: number): any {
           client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           requested_scopes: S.optional(S.NullOr(__S(0, __c0, 0))),
           app_user_id_claim: S.optional(S.NullOr(S.String)),
-          authorization_params: S.optional(S.NullOr(__S(2336, __c146, 0))),
+          authorization_params: S.optional(S.NullOr(__S(2368, __c148, 0))),
           id_token_iat_freshness_seconds: S.optional(S.NullOr(S.Number)),
           app_ids: S.optional(S.NullOr(__S(0, __c0, 0))),
           primary_app_id: S.optional(S.NullOr(S.String)),
@@ -10874,7 +10990,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateIamAuthenticationMethodRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10887,7 +11003,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateIamSettingsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10896,7 +11012,7 @@ function __c55(j: number): any {
           offering_id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
           is_current: S.optional(S.Boolean),
-          metadata: S.optional(S.NullOr(__S(2224, __c139, 0))),
+          metadata: S.optional(S.NullOr(__S(2240, __c140, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10907,7 +11023,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateOfferingRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10926,7 +11042,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdatePackageRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -10936,15 +11052,15 @@ function __c57(j: number): any {
           project_id: S.String.pipe(T.Label()),
           paywall_id: S.String.pipe(T.Label()),
           revision: S.Number,
-          components_config: S.optional(__S(2224, __c139, 0)),
+          components_config: S.optional(__S(2240, __c140, 0)),
           components_localizations: S.optional(__S(32, __c2, 0)),
           default_locale: S.optional(S.String),
           offering_id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           automatically_scale_font_size: S.optional(S.Boolean),
-          exit_offers: S.optional(S.NullOr(__S(2224, __c139, 0))),
-          state_declarations: S.optional(S.NullOr(__S(912, __c57, 0))),
-          play_store_product_change_mode: S.optional(S.NullOr(__S(2224, __c139, 0))),
+          exit_offers: S.optional(S.NullOr(__S(2240, __c140, 0))),
+          state_declarations: S.optional(S.NullOr(__S(928, __c58, 0))),
+          play_store_product_change_mode: S.optional(S.NullOr(__S(2240, __c140, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -10955,14 +11071,14 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdatePaywallRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           product_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
           display_name: S.optional(S.String),
           type: S.optional(S.String),
         }).pipe(
@@ -10973,26 +11089,6 @@ function __c58(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateProductRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
-          adjustments: __S(1616, __c101, 0),
-          reference: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/virtual_currencies/update_balance",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateVirtualCurrenciesBalanceRequest" });
   }
 }
 function __c60(j: number): any {
@@ -11032,7 +11128,7 @@ function __c61(j: number): any {
 function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1984, __c124, 0));
+      return S.Array(__S(2000, __c125, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -11061,7 +11157,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            product: S.optional(__S(2003, __c125, 3)),
+            product: S.optional(__S(2019, __c126, 3)),
             current_period_starts_at: S.optional(S.NullOr(S.Number)),
             current_period_ends_at: S.optional(S.NullOr(S.Number)),
             store_subscription_identifier: S.optional(S.NullOr(S.String)),
@@ -11121,10 +11217,30 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
+          adjustments: __S(1648, __c103, 0),
+          reference: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/virtual_currencies/update_balance",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateVirtualCurrenciesBalanceRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           virtual_currency_code: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          product_grants: S.optional(S.NullOr(__S(1649, __c103, 1))),
+          product_grants: S.optional(S.NullOr(__S(1681, __c105, 1))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11135,7 +11251,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateVirtualCurrencyRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11146,7 +11262,7 @@ function __c66(j: number): any {
           url: S.optional(S.String),
           authorization_header: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           environment: S.optional(S.NullOr(S.String)),
-          event_types: S.optional(S.NullOr(__S(1680, __c105, 0))),
+          event_types: S.optional(S.NullOr(__S(1712, __c107, 0))),
           app_id: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
         }).pipe(
@@ -11159,7 +11275,38 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateWebhookIntegrationRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          app_id: S.String.pipe(T.Label()),
+          environment: S.optional(S.String),
+          overwrite: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/apps/{app_id}/actions/configure_app_store_server_notifications",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConfigureAppStoreServerNotificationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            object: S.String,
+            app_id: S.String,
+            environment: S.String,
+            status: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AppStoreServerNotificationsConfiguration" });
+  }
+}
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11170,7 +11317,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -11178,19 +11325,19 @@ function __c68(j: number): any {
       });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.String,
-          rules: __S(1140, __c71, 4),
+          rules: __S(1172, __c73, 4),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/audiences", code: 200 })),
       ).annotate({ identifier: "CreateAudienceRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11219,10 +11366,10 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "AudienceSampleItem" });
     case 2:
-      return S.Array(__S(1121, __c70, 1));
+      return S.Array(__S(1153, __c72, 1));
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11234,19 +11381,19 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "AudienceRuleCondition" });
     case 1:
-      return S.Array(__S(1136, __c71, 0));
+      return S.Array(__S(1168, __c73, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(1137, __c71, 1),
+          conditions: __S(1169, __c73, 1),
         }),
       ).annotate({ identifier: "AudienceRulesGroupsItem" });
     case 3:
-      return S.Array(__S(1138, __c71, 2));
+      return S.Array(__S(1170, __c73, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(1139, __c71, 3),
+          groups: __S(1171, __c73, 3),
         }),
       ).annotate({ identifier: "AudienceRules" });
     case 5:
@@ -11259,7 +11406,7 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "AudienceTargetingRuleReference" });
     case 6:
-      return S.Array(__S(1141, __c71, 5));
+      return S.Array(__S(1173, __c73, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -11270,13 +11417,13 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "AudienceExperimentReference" });
     case 8:
-      return S.Array(__S(1143, __c71, 7));
+      return S.Array(__S(1175, __c73, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          targeting_rules: __S(1142, __c71, 6),
-          experiments: __S(1144, __c71, 8),
+          targeting_rules: __S(1174, __c73, 6),
+          experiments: __S(1176, __c73, 8),
         }),
       ).annotate({ identifier: "AudienceUsedBy" });
     case 10:
@@ -11287,17 +11434,17 @@ function __c71(j: number): any {
           project_id: S.String,
           customer_list_id: S.String,
           name: S.String,
-          rules: __S(1140, __c71, 4),
+          rules: __S(1172, __c73, 4),
           created_at: S.Number,
           updated_at: S.NullOr(S.Number),
-          stats: S.optional(__S(1120, __c70, 0)),
-          customer_sample: S.optional(__S(1122, __c70, 2)),
-          used_by: S.optional(__S(1145, __c71, 9)),
+          stats: S.optional(__S(1152, __c72, 0)),
+          customer_sample: S.optional(__S(1154, __c72, 2)),
+          used_by: S.optional(__S(1177, __c73, 9)),
         }),
       ).annotate({ identifier: "Audience" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11310,7 +11457,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateChartAnnotationRequest" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11324,7 +11471,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ChartAnnotation" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11334,18 +11481,18 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "CreateCustomerRequestAttributesItem" });
     case 1:
-      return S.Array(__S(1184, __c74, 0));
+      return S.Array(__S(1216, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String,
-          attributes: S.optional(__S(1185, __c74, 1)),
+          attributes: S.optional(__S(1217, __c76, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/customers", code: 200 })),
       ).annotate({ identifier: "CreateCustomerRequest" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11368,14 +11515,14 @@ function __c75(j: number): any {
           last_seen_country: S.NullOr(S.String),
           last_seen_platform: S.NullOr(S.String),
           last_seen_platform_version: S.NullOr(S.String),
-          active_entitlements: S.optional(__S(1218, __c76, 2)),
-          experiment: S.optional(S.NullOr(__S(1200, __c75, 0))),
-          attributes: S.optional(__S(1234, __c77, 2)),
+          active_entitlements: S.optional(__S(1250, __c78, 2)),
+          experiment: S.optional(S.NullOr(__S(1232, __c77, 0))),
+          attributes: S.optional(__S(1266, __c79, 2)),
         }),
       ).annotate({ identifier: "Customer" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11386,19 +11533,19 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "CustomerEntitlement" });
     case 1:
-      return S.Array(__S(1216, __c76, 0));
+      return S.Array(__S(1248, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1217, __c76, 1),
+          items: __S(1249, __c78, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerActiveEntitlementList" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11410,19 +11557,19 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "CustomerAttribute" });
     case 1:
-      return S.Array(__S(1232, __c77, 0));
+      return S.Array(__S(1264, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1233, __c77, 1),
+          items: __S(1265, __c79, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerAttributeList" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11432,7 +11579,7 @@ function __c78(j: number): any {
           customer_facing_name: S.String,
           type: S.String,
           percentage: S.optional(S.Number),
-          fixed_amounts: S.optional(__S(1265, __c79, 1)),
+          fixed_amounts: S.optional(__S(1297, __c81, 1)),
           duration_mode: S.String,
           eligibility: S.String,
           time_window: S.optional(S.String),
@@ -11441,7 +11588,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "CreateDiscountRequest" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11451,10 +11598,10 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "CreateDiscountRequestFixedAmountsValue" });
     case 1:
-      return S.Record(S.String, __S(1264, __c79, 0));
+      return S.Record(S.String, __S(1296, __c81, 0));
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -11462,7 +11609,7 @@ function __c80(j: number): any {
       });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11479,12 +11626,12 @@ function __c81(j: number): any {
         ),
       ).annotate({ identifier: "CreateDiscountCodesRequest" });
     case 1:
-      return S.suspend(() => __S(1313, __c82, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1345, __c84, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateDiscountCodesResponse",
       });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11495,10 +11642,10 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "DiscountCode" });
     case 1:
-      return S.Array(__S(1312, __c82, 0));
+      return S.Array(__S(1344, __c84, 0));
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11510,7 +11657,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateEntitlementRequest" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11523,7 +11670,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateFontRequest" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11540,7 +11687,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "Font" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11557,7 +11704,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateIamAuthenticationMethodRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -11565,7 +11712,7 @@ function __c87(j: number): any {
       });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11578,7 +11725,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateMediaAssetRequest" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11591,7 +11738,7 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "MediaAssetFormat" });
     case 1:
-      return S.Record(S.String, __S(1424, __c89, 0));
+      return S.Record(S.String, __S(1456, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11602,18 +11749,18 @@ function __c89(j: number): any {
           original_size: S.Number,
           original_width: S.NullOr(S.Number),
           original_height: S.NullOr(S.Number),
-          formats: S.NullOr(__S(1425, __c89, 1)),
+          formats: S.NullOr(__S(1457, __c91, 1)),
           alt_text: S.NullOr(S.String),
           is_decorative: S.Boolean,
           asset_base_url: S.NullOr(S.String),
           asset_type: S.String,
-          video_metadata: S.NullOr(__S(2224, __c139, 0)),
+          video_metadata: S.NullOr(__S(2240, __c140, 0)),
           transcoding_status: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MediaAsset" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11621,12 +11768,12 @@ function __c90(j: number): any {
           project_id: S.String.pipe(T.Label()),
           lookup_key: S.String,
           display_name: S.String,
-          metadata: S.optional(S.NullOr(__S(2224, __c139, 0))),
+          metadata: S.optional(S.NullOr(__S(2240, __c140, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/offerings", code: 200 })),
       ).annotate({ identifier: "CreateOfferingRequest" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11646,7 +11793,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "CreatePackagesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11657,7 +11804,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreatePaywallRequest2" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11675,7 +11822,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "CreatePaywallVersionRequest" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11686,20 +11833,20 @@ function __c94(j: number): any {
             name: S.String,
             revision: S.Number,
             created_at: S.Number,
-            components_config: S.NullOr(__S(2224, __c139, 0)),
+            components_config: S.NullOr(__S(2240, __c140, 0)),
             components_localizations: S.NullOr(__S(32, __c2, 0)),
             default_locale: S.NullOr(S.String),
             automatically_scale_font_size: S.Boolean,
-            exit_offers: S.NullOr(__S(2224, __c139, 0)),
+            exit_offers: S.NullOr(__S(2240, __c140, 0)),
             state_declarations: S.NullOr(__S(33, __c2, 1)),
-            play_store_product_change_mode: S.NullOr(__S(2224, __c139, 0)),
+            play_store_product_change_mode: S.NullOr(__S(2240, __c140, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PaywallVersion" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11716,13 +11863,13 @@ function __c95(j: number): any {
           app_id: S.String,
           type: S.String,
           display_name: S.optional(S.NullOr(S.String)),
-          subscription: S.optional(S.NullOr(__S(1520, __c95, 0))),
+          subscription: S.optional(S.NullOr(__S(1552, __c97, 0))),
           title: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/products", code: 200 })),
       ).annotate({ identifier: "CreateProductRequest" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11751,14 +11898,14 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            created_product: __S(1537, __c96, 1),
+            created_product: __S(1569, __c98, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "StoreProductCreation" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11769,7 +11916,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11784,7 +11931,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11792,7 +11939,7 @@ function __c99(j: number): any {
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
           include_empty_balances: S.optional(S.Boolean.pipe(T.Query())),
-          adjustments: __S(1616, __c101, 0),
+          adjustments: __S(1648, __c103, 0),
           reference: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -11804,7 +11951,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "CreateVirtualCurrenciesTransactionRequest" });
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11817,25 +11964,25 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "VirtualCurrencyBalance" });
     case 1:
-      return S.Array(__S(1600, __c100, 0));
+      return S.Array(__S(1632, __c102, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1601, __c100, 1),
+          items: __S(1633, __c102, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "VirtualCurrenciesBalancesList" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11844,14 +11991,14 @@ function __c102(j: number): any {
           code: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          product_grants: S.optional(S.NullOr(__S(1649, __c103, 1))),
+          product_grants: S.optional(S.NullOr(__S(1681, __c105, 1))),
         }).pipe(
           T.Http({ method: "POST", uri: "/projects/{project_id}/virtual_currencies", code: 200 }),
         ),
       ).annotate({ identifier: "CreateVirtualCurrencyRequest" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11863,10 +12010,10 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "VirtualCurrencyProductGrantInput" });
     case 1:
-      return S.Array(__S(1648, __c103, 0));
+      return S.Array(__S(1680, __c105, 0));
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11876,7 +12023,7 @@ function __c104(j: number): any {
           url: S.String,
           authorization_header: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           environment: S.optional(S.NullOr(S.String)),
-          event_types: S.optional(S.NullOr(__S(1680, __c105, 0))),
+          event_types: S.optional(S.NullOr(__S(1712, __c107, 0))),
           app_id: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
         }).pipe(
@@ -11889,13 +12036,13 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CreateWebhookIntegrationRequest" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11915,7 +12062,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "WebhookIntegration" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11928,7 +12075,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11940,7 +12087,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeletedObject" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11957,7 +12104,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeleteChartAnnotationRequest" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11974,7 +12121,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeleteCustomerRequest" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11991,7 +12138,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DeleteDiscountRequest" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12009,7 +12156,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DeleteDiscountCodeRequest" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12026,7 +12173,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "DeleteEntitlementRequest" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12043,7 +12190,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "DeleteIamAuthenticationMethodRequest" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12060,7 +12207,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "DeleteOfferingRequest" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12077,7 +12224,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DeletePackageFromOfferingRequest" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12094,7 +12241,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "DeletePaywallRequest" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12111,7 +12258,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "DeleteProductRequest" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12128,7 +12275,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DeleteVirtualCurrencyRequest" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12145,24 +12292,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DeleteWebhookIntegrationRequest" });
   }
 }
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          paywall_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/paywalls/{paywall_id}/actions/detach_offering",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DetachOfferingFromPaywallRequest" });
-  }
-}
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12179,22 +12309,22 @@ function __c122(j: number): any {
       ).annotate({ identifier: "ArchiveEntitlementRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2003, __c125, 3));
+      return S.Array(__S(2019, __c126, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(1968, __c123, 0),
+          items: __S(1984, __c124, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "EntitlementProducts" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12206,12 +12336,12 @@ function __c124(j: number): any {
           lookup_key: S.String,
           display_name: S.String,
           created_at: S.Number,
-          products: S.optional(S.NullOr(__S(1969, __c123, 1))),
+          products: S.optional(S.NullOr(__S(1985, __c124, 1))),
         }),
       ).annotate({ identifier: "Entitlement" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12250,18 +12380,35 @@ function __c125(j: number): any {
           id: S.String,
           store_identifier: S.String,
           type: S.String,
-          subscription: S.optional(S.NullOr(__S(2000, __c125, 0))),
-          one_time: S.optional(S.NullOr(__S(2001, __c125, 1))),
+          subscription: S.optional(S.NullOr(__S(2016, __c126, 0))),
+          one_time: S.optional(S.NullOr(__S(2017, __c126, 1))),
           created_at: S.Number,
           app_id: S.String,
           app: S.optional(S.NullOr(S.Unknown)),
-          indicative_price: S.optional(S.NullOr(__S(2002, __c125, 2))),
+          indicative_price: S.optional(S.NullOr(__S(2018, __c126, 2))),
           display_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Product" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          paywall_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/paywalls/{paywall_id}/actions/detach_offering",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DetachOfferingFromPaywallRequest" });
+  }
+}
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12279,7 +12426,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DetachProductsFromEntitlementRequest" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12297,7 +12444,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DetachProductsFromPackageRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12314,7 +12461,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DisableDiscountRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12330,7 +12477,7 @@ function __c129(j: number): any {
           paywall_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           source_version: S.optional(S.String),
-          offering: S.optional(__S(2064, __c129, 0)),
+          offering: S.optional(__S(2096, __c131, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12341,7 +12488,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DuplicatePaywallRequest" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12358,7 +12505,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "EnableDiscountRequest" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12376,7 +12523,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "ExtendSubscriptionRequest2" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12407,14 +12554,14 @@ function __c132(j: number): any {
         S.Struct({
           object: S.String,
           current_plan: S.String,
-          current_period: __S(2113, __c132, 1),
-          tracked_revenue: __S(2114, __c132, 2),
+          current_period: __S(2145, __c134, 1),
+          tracked_revenue: __S(2146, __c134, 2),
           has_payment_method: S.Boolean,
         }),
       ).annotate({ identifier: "AccountBilling" });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12425,7 +12572,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetAppRequest" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12444,30 +12591,12 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          contents: __S(2224, __c139, 0),
+          contents: __S(2240, __c140, 0),
         }),
       ).annotate({ identifier: "StoreKitConfigFile" });
   }
 }
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          audience_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/audiences/{audience_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAudienceRequest" });
-  }
-}
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12484,7 +12613,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "ArchiveOfferingRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12495,58 +12624,58 @@ function __c137(j: number): any {
           display_name: S.String,
           position: S.NullOr(S.Number),
           created_at: S.Number,
-          products: S.optional(__S(2210, __c138, 2)),
+          products: S.optional(__S(2226, __c139, 2)),
         }),
       ).annotate({ identifier: "Package" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            product: __S(2003, __c125, 3),
+            product: __S(2019, __c126, 3),
             eligibility_criteria: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PackageProductAssociation" });
     case 1:
-      return S.Array(__S(2208, __c138, 0));
+      return S.Array(__S(2224, __c139, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2209, __c138, 1),
+          items: __S(2225, __c139, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "PackageProducts" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2192, __c137, 0));
+      return S.Array(__S(2208, __c138, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2240, __c140, 0),
+          items: __S(2256, __c141, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "OfferingPackages" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12560,13 +12689,31 @@ function __c141(j: number): any {
           created_at: S.Number,
           project_id: S.String,
           paywall_id: S.NullOr(S.String),
-          metadata: S.optional(S.NullOr(__S(2224, __c139, 0))),
-          packages: S.optional(S.NullOr(__S(2241, __c140, 1))),
+          metadata: S.optional(S.NullOr(__S(2240, __c140, 0))),
+          packages: S.optional(S.NullOr(__S(2257, __c141, 1))),
         }),
       ).annotate({ identifier: "Offering" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          audience_id: S.String.pipe(T.Label()),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/audiences/{audience_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAudienceRequest" });
+  }
+}
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -12574,7 +12721,7 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          fields: __S(2272, __c142, 0).pipe(T.Query()),
+          fields: __S(2304, __c144, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12592,30 +12739,30 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "AudienceFilterOption" });
     case 3:
-      return S.Array(__S(2274, __c142, 2));
+      return S.Array(__S(2306, __c144, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           field: S.Unknown,
-          options: __S(2275, __c142, 3),
+          options: __S(2307, __c144, 3),
           cardinality_exceeded: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AudienceFilterFieldOptions" });
     case 5:
-      return S.Array(__S(2276, __c142, 4));
+      return S.Array(__S(2308, __c144, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2277, __c142, 5),
+          items: __S(2309, __c144, 5),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ListAudienceFilterOptions" });
   }
 }
-function __c143(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12639,7 +12786,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "AuthenticatedManagementUrl" });
   }
 }
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12668,17 +12815,17 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "BenchmarkMetric" });
     case 2:
-      return S.Array(__S(2305, __c144, 1));
+      return S.Array(__S(2337, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          metrics: __S(2306, __c144, 2),
+          metrics: __S(2338, __c146, 2),
         }),
       ).annotate({ identifier: "Benchmarks" });
   }
 }
-function __c145(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12688,7 +12835,7 @@ function __c145(j: number): any {
           realtime: S.optional(S.Boolean.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
           selectors: S.optional(S.String.pipe(T.Query())),
-          aggregate: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          aggregate: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
           currency: S.optional(S.String.pipe(T.Query())),
           resolution: S.optional(S.String.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
@@ -12704,7 +12851,7 @@ function __c145(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2323, __c145, 3)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2355, __c147, 3)));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12714,19 +12861,21 @@ function __c145(j: number): any {
             unit: S.optional(S.String),
             decimal_precision: S.optional(S.Number),
             scale: S.optional(S.String),
+            timeframe: S.optional(S.String),
+            effect: S.optional(S.String),
             chartable: S.optional(S.Boolean),
             tabulable: S.optional(S.Boolean),
             is_total: S.optional(S.Boolean),
             is_other: S.optional(S.Boolean),
-            nested_measures: S.optional(S.NullOr(__S(2322, __c145, 2))),
+            nested_measures: S.optional(S.NullOr(__S(2354, __c147, 2))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ChartSeries" });
     case 4:
-      return S.Array(__S(2323, __c145, 3));
+      return S.Array(__S(2355, __c147, 3));
     case 5:
-      return S.Array(__S(2224, __c139, 0));
+      return S.Array(__S(2240, __c140, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -12750,33 +12899,33 @@ function __c145(j: number): any {
           filtering_allowed: S.optional(S.Boolean),
           segmenting_allowed: S.optional(S.Boolean),
           resolution: S.String,
-          values: __S(2321, __c145, 1),
-          summary: S.optional(S.NullOr(__S(2224, __c139, 0))),
+          values: __S(2353, __c147, 1),
+          summary: S.optional(S.NullOr(__S(2240, __c140, 0))),
           yaxis: S.String,
-          segments: S.optional(S.NullOr(__S(2324, __c145, 4))),
+          segments: S.optional(S.NullOr(__S(2356, __c147, 4))),
           segments_limit: S.optional(S.NullOr(S.Number)),
-          periods: S.optional(S.NullOr(__S(2324, __c145, 4))),
-          measures: S.optional(S.NullOr(__S(2325, __c145, 5))),
-          user_selectors: S.optional(S.NullOr(__S(2336, __c146, 0))),
-          unsupported_params: S.optional(S.NullOr(__S(2326, __c145, 6))),
-          annotations: S.optional(__S(2352, __c147, 0)),
+          periods: S.optional(S.NullOr(__S(2356, __c147, 4))),
+          measures: S.optional(S.NullOr(__S(2357, __c147, 5))),
+          user_selectors: S.optional(S.NullOr(__S(2368, __c148, 0))),
+          unsupported_params: S.optional(S.NullOr(__S(2358, __c147, 6))),
+          annotations: S.optional(__S(2384, __c149, 0)),
         }),
       ).annotate({ identifier: "ChartData" });
   }
 }
-function __c146(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1168, __c73, 0));
+      return S.Array(__S(1200, __c75, 0));
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12800,7 +12949,7 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "ChartOptionsResolutionsItem" });
     case 2:
-      return S.Array(__S(2369, __c148, 1));
+      return S.Array(__S(2401, __c150, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12814,7 +12963,7 @@ function __c148(j: number): any {
         ),
       ).annotate({ identifier: "ChartSegmentOption" });
     case 4:
-      return S.Array(__S(2371, __c148, 3));
+      return S.Array(__S(2403, __c150, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12826,7 +12975,7 @@ function __c148(j: number): any {
         ),
       ).annotate({ identifier: "ChartFilterOptionOptionsItem" });
     case 6:
-      return S.Array(__S(2373, __c148, 5));
+      return S.Array(__S(2405, __c150, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
@@ -12835,43 +12984,43 @@ function __c148(j: number): any {
             id: S.String,
             display_name: S.String,
             group_display_name: S.optional(S.NullOr(S.String)),
-            options: __S(2374, __c148, 6),
+            options: __S(2406, __c150, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ChartFilterOption" });
     case 8:
-      return S.Array(__S(2375, __c148, 7));
+      return S.Array(__S(2407, __c150, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.String),
           display_name: S.optional(S.String),
-          options: S.optional(__S(2370, __c148, 2)),
+          options: S.optional(__S(2402, __c150, 2)),
         }),
       ).annotate({ identifier: "ChartOptionsUserSelectorsValue" });
     case 10:
-      return S.Record(S.String, __S(2377, __c148, 9));
+      return S.Record(S.String, __S(2409, __c150, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          resolutions: __S(2370, __c148, 2),
-          segments: __S(2372, __c148, 4),
-          filters: __S(2376, __c148, 8),
-          user_selectors: S.optional(S.NullOr(__S(2378, __c148, 10))),
+          resolutions: __S(2402, __c150, 2),
+          segments: __S(2404, __c150, 4),
+          filters: __S(2408, __c150, 8),
+          user_selectors: S.optional(S.NullOr(__S(2410, __c150, 10))),
         }),
       ).annotate({ identifier: "ChartOptions" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           customer_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12882,7 +13031,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "GetCustomerRequest" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12903,12 +13052,12 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          customer_center: __S(2224, __c139, 0),
+          customer_center: __S(2240, __c140, 0),
         }),
       ).annotate({ identifier: "CustomerCenterConfig" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12925,14 +13074,14 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetDiscountRequest" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           entitlement_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12943,7 +13092,24 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetEntitlementRequest" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          product_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/products/{product_id}/actions/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveProductRequest" });
+  }
+}
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12959,7 +13125,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetIamAttributePermissionsRequest" });
   }
 }
-function __c154(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12997,39 +13163,22 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "IAMCustomAttributeOverride" });
     case 3:
-      return S.Array(__S(2466, __c154, 2));
+      return S.Array(__S(2514, __c157, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             object: S.String,
-            reserved_defaults: __S(2464, __c154, 0),
-            custom_defaults: __S(2465, __c154, 1),
-            custom_overrides: __S(2467, __c154, 3),
+            reserved_defaults: __S(2512, __c157, 0),
+            custom_defaults: __S(2513, __c157, 1),
+            custom_overrides: __S(2515, __c157, 3),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "IAMAttributePermissions" });
   }
 }
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          product_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/products/{product_id}/actions/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ArchiveProductRequest" });
-  }
-}
-function __c156(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13046,7 +13195,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetIamAuthenticationMethodRequest" });
   }
 }
-function __c157(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13056,7 +13205,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetIamSettingsRequest" });
   }
 }
-function __c158(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13073,7 +13222,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "IAMSettings" });
   }
 }
-function __c159(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13091,14 +13240,14 @@ function __c159(j: number): any {
       ).annotate({ identifier: "GetInvoiceRequest" });
   }
 }
-function __c160(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           offering_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13109,7 +13258,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "GetOfferingRequest" });
   }
 }
-function __c161(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13135,46 +13284,46 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "OverviewMetric" });
     case 2:
-      return S.Array(__S(2577, __c161, 1));
+      return S.Array(__S(2609, __c163, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          metrics: __S(2578, __c161, 2),
+          metrics: __S(2610, __c163, 2),
           currency: S.String,
         }),
       ).annotate({ identifier: "OverviewMetrics" });
   }
 }
-function __c162(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           package_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/projects/{project_id}/packages/{package_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetPackageRequest" });
   }
 }
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           paywall_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/projects/{project_id}/paywalls/{paywall_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetPaywallRequest" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13192,7 +13341,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetPaywallVersionRequest" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13212,19 +13361,19 @@ function __c165(j: number): any {
         ),
       ).annotate({ identifier: "GetPlayStoreOrAppStoreSubscriptionTransactionsRequest" });
     case 1:
-      return S.Array(__S(2656, __c166, 0));
+      return S.Array(__S(2688, __c168, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2641, __c165, 1),
+          items: __S(2673, __c167, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ListSubscriptionTransaction" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13241,21 +13390,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "SubscriptionTransaction" });
   }
 }
-function __c167(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          product_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/projects/{project_id}/products/{product_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetProductRequest" });
-  }
-}
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13272,7 +13407,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "ArchiveVirtualCurrencyRequest" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13285,7 +13420,7 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "VirtualCurrencyProductGrant" });
     case 1:
-      return S.Array(__S(2704, __c169, 0));
+      return S.Array(__S(2720, __c170, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13296,12 +13431,26 @@ function __c169(j: number): any {
           name: S.String,
           created_at: S.Number,
           description: S.optional(S.NullOr(S.String)),
-          product_grants: S.optional(S.NullOr(__S(2705, __c169, 1))),
+          product_grants: S.optional(S.NullOr(__S(2721, __c170, 1))),
         }),
       ).annotate({ identifier: "VirtualCurrency" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          product_id: S.String.pipe(T.Label()),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/projects/{project_id}/products/{product_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProductRequest" });
+  }
+}
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13320,7 +13469,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GetProductsFromEntitlementRequest" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13339,14 +13488,14 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetProductsFromPackageRequest" });
   }
 }
-function __c172(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           purchase_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13357,7 +13506,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetPurchaseRequest" });
   }
 }
-function __c173(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13383,7 +13532,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "Purchase" });
   }
 }
-function __c174(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13410,14 +13559,14 @@ function __c174(j: number): any {
       ).annotate({ identifier: "RevenueMetric" });
   }
 }
-function __c175(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           subscription_id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
+          expand: S.optional(__S(1712, __c107, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13428,7 +13577,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "GetSubscriptionRequest" });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13445,7 +13594,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GetVirtualCurrencyRequest" });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13462,7 +13611,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GetWebhookIntegrationRequest" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13481,7 +13630,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GrantCustomerEntitlementRequest" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13502,19 +13651,45 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "AccountBillingInvoice" });
     case 2:
-      return S.Array(__S(2865, __c179, 1));
+      return S.Array(__S(2897, __c181, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2866, __c179, 2),
+          items: __S(2898, __c181, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "AccountBillingInvoicesList" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          customer_id: S.String.pipe(T.Label()),
+          offering_id: S.NullOr(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/projects/{project_id}/customers/{customer_id}/actions/assign_offering",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AssignCustomerOfferingRequest" });
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AssignCustomerOfferingResponse",
+      });
+  }
+}
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13541,45 +13716,19 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "PublicApiKey" });
     case 2:
-      return S.Array(__S(2881, __c180, 1));
+      return S.Array(__S(2945, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2882, __c180, 2),
+          items: __S(2946, __c184, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ListPublicApiKeys" });
   }
 }
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          offering_id: S.NullOr(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/projects/{project_id}/customers/{customer_id}/actions/assign_offering",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AssignCustomerOfferingRequest" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "AssignCustomerOfferingResponse",
-      });
-  }
-}
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13595,14 +13744,14 @@ function __c183(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2929, __c183, 1),
+          items: __S(2961, __c185, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "AppList" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13611,19 +13760,19 @@ function __c184(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects/{project_id}/audiences", code: 200 })),
       ).annotate({ identifier: "ListAudiencesRequest" });
     case 1:
-      return S.Array(__S(1146, __c71, 10));
+      return S.Array(__S(1178, __c73, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2945, __c184, 1),
+          items: __S(2977, __c186, 1),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "AudienceList" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13647,23 +13796,23 @@ function __c185(j: number): any {
           actor_type: S.String,
           actor_identifier: S.String,
           occurred_at: S.Number,
-          additional_data: __S(2224, __c139, 0),
+          additional_data: __S(2240, __c140, 0),
         }),
       ).annotate({ identifier: "AuditLog" });
     case 2:
-      return S.Array(__S(2961, __c185, 1));
+      return S.Array(__S(2993, __c187, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2962, __c185, 2),
+          items: __S(2994, __c187, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "AuditLogList" });
   }
 }
-function __c186(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13688,7 +13837,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "BlockedCustomerList" });
   }
 }
-function __c187(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13704,14 +13853,14 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(2352, __c147, 0),
+          items: __S(2384, __c149, 0),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "ChartAnnotationList" });
   }
 }
-function __c188(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13734,19 +13883,19 @@ function __c188(j: number): any {
         }),
       ).annotate({ identifier: "Collaborator" });
     case 2:
-      return S.Array(__S(3009, __c188, 1));
+      return S.Array(__S(3041, __c190, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(3010, __c188, 2),
+          items: __S(3042, __c190, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CollaboratorList" });
   }
 }
-function __c189(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13765,7 +13914,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "ListCustomerActiveEntitlementsRequest" });
   }
 }
-function __c190(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13791,19 +13940,19 @@ function __c190(j: number): any {
         }),
       ).annotate({ identifier: "CustomerAlias" });
     case 2:
-      return S.Array(__S(3041, __c190, 1));
+      return S.Array(__S(3073, __c192, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          items: __S(3042, __c190, 2),
+          items: __S(3074, __c192, 2),
           next_page: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "CustomerAliasList" });
   }
 }
-function __c191(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13820,49 +13969,6 @@ function __c191(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListCustomerAttributesRequest" });
-  }
-}
-function __c192(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          customer_id: S.String.pipe(T.Label()),
-          environment: S.optional(S.String.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/customers/{customer_id}/events",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCustomerEventsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          app_id: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          body: __S(2224, __c139, 0),
-          created_at: S.Number,
-          occurred_at: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CustomerEvent" });
-    case 2:
-      return S.Array(__S(3073, __c192, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          items: __S(3074, __c192, 2),
-          next_page: S.NullOr(S.String),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CustomerEventsList" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

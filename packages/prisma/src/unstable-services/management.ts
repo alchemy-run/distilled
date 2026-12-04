@@ -399,6 +399,7 @@ export interface CreateDomainRetryResponseData {
   computeServiceId: string;
   status: CreateDomainRetryResponseDataStatus;
   foundryStatus: string;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   failureCategory: CreateDomainRetryResponseDataFailureCategory | null;
   certExpiresAt: string | null;
@@ -582,6 +583,7 @@ export interface CreateServiceDomainResponseData {
   computeServiceId: string;
   status: CreateServiceDomainResponseDataStatus;
   foundryStatus: string;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   failureCategory: CreateServiceDomainResponseDataFailureCategory | null;
   certExpiresAt: string | null;
@@ -626,7 +628,7 @@ export interface CreateServiceUrlRequest {
 }
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type CreateServiceUrlResponseDataStatus = "pending" | "active";
-/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
 export type CreateServiceUrlResponseDataState =
   | "no_domain_ownership"
   | "not_verified"
@@ -700,6 +702,7 @@ export interface CreateServiceUrlResponseDataCustomDomain {
   id: string;
   /** Foundry's status of the custom domain. Null when Foundry's last answer is unknown. */
   status: CreateServiceUrlResponseDataCustomDomainStatus | null;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   certExpiresAt: string | null;
   lastSeenAt: string | null;
@@ -723,8 +726,10 @@ export interface CreateServiceUrlResponseData {
   logicalId: string | null;
   /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
   status: CreateServiceUrlResponseDataStatus;
-  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
   state: CreateServiceUrlResponseDataState;
+  /** While this hostname waits for a slot of the workspace's hourly limit of new certificates: when it expects a slot. It registers on its own at about that time. Null when it is not waiting. The state is then `updating`, or `waiting_for_dns` when Foundry has also refused the hostname's DNS. */
+  certificateLimitResetsAt: string | null;
   /** What the hostname needs to serve, in the order a user meets them. `unknown` means DNS or Foundry has not answered yet. */
   conditions: CreateServiceUrlResponseDataConditions;
   firstUnmetCondition: CreateServiceUrlResponseDataFirstUnmetCondition | null;
@@ -736,7 +741,7 @@ export interface CreateServiceUrlResponseData {
   heldBy: CreateServiceUrlResponseDataHeldBy | null;
   /** The Foundry custom domain the RoutingUrl holds, if any. */
   customDomain: CreateServiceUrlResponseDataCustomDomain | null;
-  /** The error from the last sync with Foundry, also when it left the RoutingUrl without a custom domain. Null when that sync succeeded. */
+  /** Deprecated: always null. It no longer carries the error text; `state` is `update_failed` when the last update failed. */
   customDomainSyncError: string | null;
   /** Foundry's last answer about the hostname's DNS. Null before Foundry has answered. */
   switchboardDns: CreateServiceUrlResponseDataSwitchboardDns | null;
@@ -781,7 +786,7 @@ export interface CreateUrlCheckRequest {
 }
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type CreateUrlCheckResponseDataStatus = "pending" | "active";
-/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
 export type CreateUrlCheckResponseDataState =
   | "no_domain_ownership"
   | "not_verified"
@@ -847,6 +852,7 @@ export interface CreateUrlCheckResponseDataCustomDomain {
   id: string;
   /** Foundry's status of the custom domain. Null when Foundry's last answer is unknown. */
   status: CreateUrlCheckResponseDataCustomDomainStatus | null;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   certExpiresAt: string | null;
   lastSeenAt: string | null;
@@ -866,8 +872,10 @@ export interface CreateUrlCheckResponseData {
   logicalId: string | null;
   /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
   status: CreateUrlCheckResponseDataStatus;
-  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
   state: CreateUrlCheckResponseDataState;
+  /** While this hostname waits for a slot of the workspace's hourly limit of new certificates: when it expects a slot. It registers on its own at about that time. Null when it is not waiting. The state is then `updating`, or `waiting_for_dns` when Foundry has also refused the hostname's DNS. */
+  certificateLimitResetsAt: string | null;
   /** What the hostname needs to serve, in the order a user meets them. `unknown` means DNS or Foundry has not answered yet. */
   conditions: CreateUrlCheckResponseDataConditions;
   firstUnmetCondition: CreateUrlCheckResponseDataFirstUnmetCondition | null;
@@ -879,7 +887,7 @@ export interface CreateUrlCheckResponseData {
   heldBy: CreateServiceUrlResponseDataHeldBy | null;
   /** The Foundry custom domain the RoutingUrl holds, if any. */
   customDomain: CreateUrlCheckResponseDataCustomDomain | null;
-  /** The error from the last sync with Foundry, also when it left the RoutingUrl without a custom domain. Null when that sync succeeded. */
+  /** Deprecated: always null. It no longer carries the error text; `state` is `update_failed` when the last update failed. */
   customDomainSyncError: string | null;
   /** Foundry's last answer about the hostname's DNS. Null before Foundry has answered. */
   switchboardDns: CreateServiceUrlResponseDataSwitchboardDns | null;
@@ -1066,6 +1074,44 @@ export interface GetBuildResponseData {
 export interface GetBuildResponse {
   data: GetBuildResponseData;
 }
+export interface GetBuildLogsRequest {
+  buildId: string;
+  /** How many lines to return from the end of the build's lines. All of them when omitted. */
+  tail?: number | undefined;
+}
+export interface GetBuildLogsResponseDataJobStepsItem {
+  name: string;
+  /** The CI provider's conclusion for the step, such as `success`, `failure` or `skipped`. Null while the step has not finished. */
+  conclusion: string | null;
+}
+export type GetBuildLogsResponseDataJobStepsList = Array<GetBuildLogsResponseDataJobStepsItem>;
+/** The CI job the log belongs to: the first job that failed, or the last job that ran when none failed. */
+export interface GetBuildLogsResponseDataJob {
+  name: string;
+  /** The job's page at the CI provider. */
+  url: string;
+  /** The CI provider's conclusion for the job, such as `failure`. */
+  conclusion: string | null;
+  steps: GetBuildLogsResponseDataJobStepsList;
+}
+/** The build's lines of the job log, oldest first: what the deploy action printed for the build, such as its install, build and deploy steps. GitHub's cleanup after the job is left out. */
+export type GetBuildLogsResponseDataLinesList = Array<string>;
+/** Every line of the build that the CI provider marks as an error, including those before `lines`. */
+export type GetBuildLogsResponseDataErrorsList = Array<string>;
+export interface GetBuildLogsResponseData {
+  buildId: string;
+  /** The CI job the log belongs to: the first job that failed, or the last job that ran when none failed. */
+  job: GetBuildLogsResponseDataJob;
+  /** The build's lines of the job log, oldest first: what the deploy action printed for the build, such as its install, build and deploy steps. GitHub's cleanup after the job is left out. */
+  lines: GetBuildLogsResponseDataLinesList;
+  /** The build has earlier lines that are not in `lines`. */
+  truncated: boolean;
+  /** Every line of the build that the CI provider marks as an error, including those before `lines`. */
+  errors: GetBuildLogsResponseDataErrorsList;
+}
+export interface GetBuildLogsResponse {
+  data: GetBuildLogsResponseData;
+}
 export type GetBuildsRequestState = "pending" | "running" | "succeeded" | "failed" | "cancelled";
 export interface GetBuildsRequest {
   /** Cursor for pagination */
@@ -1173,6 +1219,7 @@ export interface GetDomainResponseData {
   computeServiceId: string;
   status: GetDomainResponseDataStatus;
   foundryStatus: string;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   failureCategory: GetDomainResponseDataFailureCategory | null;
   certExpiresAt: string | null;
@@ -1420,7 +1467,7 @@ export interface GetProjectBranchUrlsRequest {
 }
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type GetProjectBranchUrlsResponseDataItemStatus = "pending" | "active";
-/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
 export type GetProjectBranchUrlsResponseDataItemState =
   | "no_domain_ownership"
   | "not_verified"
@@ -1503,6 +1550,7 @@ export interface GetProjectBranchUrlsResponseDataItemCustomDomain {
   id: string;
   /** Foundry's status of the custom domain. Null when Foundry's last answer is unknown. */
   status: GetProjectBranchUrlsResponseDataItemCustomDomainStatus | null;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   certExpiresAt: string | null;
   lastSeenAt: string | null;
@@ -1523,8 +1571,10 @@ export interface GetProjectBranchUrlsResponseDataItem {
   logicalId: string | null;
   /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
   status: GetProjectBranchUrlsResponseDataItemStatus;
-  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
   state: GetProjectBranchUrlsResponseDataItemState;
+  /** While this hostname waits for a slot of the workspace's hourly limit of new certificates: when it expects a slot. It registers on its own at about that time. Null when it is not waiting. The state is then `updating`, or `waiting_for_dns` when Foundry has also refused the hostname's DNS. */
+  certificateLimitResetsAt: string | null;
   /** What the hostname needs to serve, in the order a user meets them. `unknown` means DNS or Foundry has not answered yet. */
   conditions: GetProjectBranchUrlsResponseDataItemConditions;
   firstUnmetCondition: GetProjectBranchUrlsResponseDataItemFirstUnmetCondition | null;
@@ -1536,7 +1586,7 @@ export interface GetProjectBranchUrlsResponseDataItem {
   heldBy: CreateServiceUrlResponseDataHeldBy | null;
   /** The Foundry custom domain the RoutingUrl holds, if any. */
   customDomain: GetProjectBranchUrlsResponseDataItemCustomDomain | null;
-  /** The error from the last sync with Foundry, also when it left the RoutingUrl without a custom domain. Null when that sync succeeded. */
+  /** Deprecated: always null. It no longer carries the error text; `state` is `update_failed` when the last update failed. */
   customDomainSyncError: string | null;
   /** Foundry's last answer about the hostname's DNS. Null before Foundry has answered. */
   switchboardDns: CreateServiceUrlResponseDataSwitchboardDns | null;
@@ -1668,6 +1718,7 @@ export interface GetServiceDomainsResponseDataItem {
   computeServiceId: string;
   status: GetServiceDomainsResponseDataItemStatus;
   foundryStatus: string;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   failureCategory: GetServiceDomainsResponseDataItemFailureCategory | null;
   certExpiresAt: string | null;
@@ -1705,7 +1756,7 @@ export interface GetServiceUrlsRequest {
 }
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type GetServiceUrlsResponseDataItemStatus = "pending" | "active";
-/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
 export type GetServiceUrlsResponseDataItemState =
   | "no_domain_ownership"
   | "not_verified"
@@ -1773,6 +1824,7 @@ export interface GetServiceUrlsResponseDataItemCustomDomain {
   id: string;
   /** Foundry's status of the custom domain. Null when Foundry's last answer is unknown. */
   status: GetServiceUrlsResponseDataItemCustomDomainStatus | null;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   certExpiresAt: string | null;
   lastSeenAt: string | null;
@@ -1793,8 +1845,10 @@ export interface GetServiceUrlsResponseDataItem {
   logicalId: string | null;
   /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
   status: GetServiceUrlsResponseDataItemStatus;
-  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
   state: GetServiceUrlsResponseDataItemState;
+  /** While this hostname waits for a slot of the workspace's hourly limit of new certificates: when it expects a slot. It registers on its own at about that time. Null when it is not waiting. The state is then `updating`, or `waiting_for_dns` when Foundry has also refused the hostname's DNS. */
+  certificateLimitResetsAt: string | null;
   /** What the hostname needs to serve, in the order a user meets them. `unknown` means DNS or Foundry has not answered yet. */
   conditions: GetServiceUrlsResponseDataItemConditions;
   firstUnmetCondition: GetServiceUrlsResponseDataItemFirstUnmetCondition | null;
@@ -1806,7 +1860,7 @@ export interface GetServiceUrlsResponseDataItem {
   heldBy: CreateServiceUrlResponseDataHeldBy | null;
   /** The Foundry custom domain the RoutingUrl holds, if any. */
   customDomain: GetServiceUrlsResponseDataItemCustomDomain | null;
-  /** The error from the last sync with Foundry, also when it left the RoutingUrl without a custom domain. Null when that sync succeeded. */
+  /** Deprecated: always null. It no longer carries the error text; `state` is `update_failed` when the last update failed. */
   customDomainSyncError: string | null;
   /** Foundry's last answer about the hostname's DNS. Null before Foundry has answered. */
   switchboardDns: CreateServiceUrlResponseDataSwitchboardDns | null;
@@ -1880,7 +1934,7 @@ export interface GetUrlRequest {
 }
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type GetUrlResponseDataStatus = "pending" | "active";
-/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
 export type GetUrlResponseDataState =
   | "no_domain_ownership"
   | "not_verified"
@@ -1937,6 +1991,7 @@ export interface GetUrlResponseDataCustomDomain {
   id: string;
   /** Foundry's status of the custom domain. Null when Foundry's last answer is unknown. */
   status: GetUrlResponseDataCustomDomainStatus | null;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   certExpiresAt: string | null;
   lastSeenAt: string | null;
@@ -1956,8 +2011,10 @@ export interface GetUrlResponseData {
   logicalId: string | null;
   /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
   status: GetUrlResponseDataStatus;
-  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
   state: GetUrlResponseDataState;
+  /** While this hostname waits for a slot of the workspace's hourly limit of new certificates: when it expects a slot. It registers on its own at about that time. Null when it is not waiting. The state is then `updating`, or `waiting_for_dns` when Foundry has also refused the hostname's DNS. */
+  certificateLimitResetsAt: string | null;
   /** What the hostname needs to serve, in the order a user meets them. `unknown` means DNS or Foundry has not answered yet. */
   conditions: GetUrlResponseDataConditions;
   firstUnmetCondition: GetUrlResponseDataFirstUnmetCondition | null;
@@ -1969,7 +2026,7 @@ export interface GetUrlResponseData {
   heldBy: CreateServiceUrlResponseDataHeldBy | null;
   /** The Foundry custom domain the RoutingUrl holds, if any. */
   customDomain: GetUrlResponseDataCustomDomain | null;
-  /** The error from the last sync with Foundry, also when it left the RoutingUrl without a custom domain. Null when that sync succeeded. */
+  /** Deprecated: always null. It no longer carries the error text; `state` is `update_failed` when the last update failed. */
   customDomainSyncError: string | null;
   /** Foundry's last answer about the hostname's DNS. Null before Foundry has answered. */
   switchboardDns: CreateServiceUrlResponseDataSwitchboardDns | null;
@@ -2307,7 +2364,7 @@ export interface UpdateUrlRequest {
 }
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type UpdateUrlResponseDataStatus = "pending" | "active";
-/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+/** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
 export type UpdateUrlResponseDataState =
   | "no_domain_ownership"
   | "not_verified"
@@ -2370,6 +2427,7 @@ export interface UpdateUrlResponseDataCustomDomain {
   id: string;
   /** Foundry's status of the custom domain. Null when Foundry's last answer is unknown. */
   status: UpdateUrlResponseDataCustomDomainStatus | null;
+  /** Why the certificate failed, when the hostname's DNS is the cause. The reason starts with `dns:`. Null for any other cause. */
   failureReason: string | null;
   certExpiresAt: string | null;
   lastSeenAt: string | null;
@@ -2389,8 +2447,10 @@ export interface UpdateUrlResponseData {
   logicalId: string | null;
   /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
   status: UpdateUrlResponseDataStatus;
-  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed. `customDomainSyncError` says why, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. `customDomain.failureReason` says why; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment. - `active`: the hostname serves the service's live deployment with an active certificate. */
+  /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
   state: UpdateUrlResponseDataState;
+  /** While this hostname waits for a slot of the workspace's hourly limit of new certificates: when it expects a slot. It registers on its own at about that time. Null when it is not waiting. The state is then `updating`, or `waiting_for_dns` when Foundry has also refused the hostname's DNS. */
+  certificateLimitResetsAt: string | null;
   /** What the hostname needs to serve, in the order a user meets them. `unknown` means DNS or Foundry has not answered yet. */
   conditions: UpdateUrlResponseDataConditions;
   firstUnmetCondition: UpdateUrlResponseDataFirstUnmetCondition | null;
@@ -2402,7 +2462,7 @@ export interface UpdateUrlResponseData {
   heldBy: CreateServiceUrlResponseDataHeldBy | null;
   /** The Foundry custom domain the RoutingUrl holds, if any. */
   customDomain: UpdateUrlResponseDataCustomDomain | null;
-  /** The error from the last sync with Foundry, also when it left the RoutingUrl without a custom domain. Null when that sync succeeded. */
+  /** Deprecated: always null. It no longer carries the error text; `state` is `update_failed` when the last update failed. */
   customDomainSyncError: string | null;
   /** Foundry's last answer about the hostname's DNS. Null before Foundry has answered. */
   switchboardDns: CreateServiceUrlResponseDataSwitchboardDns | null;
@@ -2841,7 +2901,7 @@ export type CreateServiceUrlError =
   | RoutingUrlInvalidHostname
   | RoutingUrlServiceNotOnABranch
   | PrismaOpError;
-/** Create a RoutingUrl U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Saves a hostname for the service, before its DNS exists, and answers with what is still missing. The RoutingUrl is `pending` until every condition is met, then `active`, and goes live on its own once the DNS records are published and a covering domain ownership is verified. No domain ownership is created unless `createDomainOwnership` is `true`: then a domain ownership for the exact hostname is created when no verified one covers it. While no domain ownership covers the hostname, the RoutingUrl's `state` is `no_domain_ownership`. A custom domain is registered with Foundry only once ownership is verified, and each registration counts against the workspace's hourly limit of new certificates. When the limit is reached, the RoutingUrl waits, `customDomainSyncError` says when the limit resets, and it registers then on its own. */
+/** Create a RoutingUrl U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Saves a hostname for the service, before its DNS exists, and answers with what is still missing. The RoutingUrl is `pending` until every condition is met, then `active`, and goes live on its own once the DNS records are published and a covering domain ownership is verified. No domain ownership is created unless `createDomainOwnership` is `true`: then a domain ownership for the exact hostname is created when no verified one covers it. While no domain ownership covers the hostname, the RoutingUrl's `state` is `no_domain_ownership`. A custom domain is registered with Foundry only once ownership is verified, and each registration counts against the workspace's hourly limit of new certificates. When the limit is reached, the RoutingUrl waits, `certificateLimitResetsAt` says when the limit resets, and it registers then on its own. */
 export const createServiceUrl: API.OperationMethod<
   CreateServiceUrlRequest,
   CreateServiceUrlResponse,
@@ -3208,6 +3268,24 @@ export const getBuild: API.OperationMethod<
   span: "GetBuild",
 }));
 
+export type GetBuildLogsError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
+/** Get a build's log U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Returns the log of the CI run that reported the build, which today is a GitHub Actions run: the first job that failed, or the last job that ran when none failed, with the result of each of its steps. The log holds the lines the deploy action printed for the build, and every line the CI provider marks as an error. The log is read from the CI provider on every request. Builds deployed from the CLI have no log here: the CLI prints it where it ran. */
+export const getBuildLogs: API.OperationMethod<
+  GetBuildLogsRequest,
+  GetBuildLogsResponse,
+  GetBuildLogsError,
+  PrismaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(912, __c57, 0) as any as S.Schema<GetBuildLogsRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<GetBuildLogsResponse>,
+  errors: [BadRequest, NotFound, UnprocessableEntity],
+  serviceErrors: PrismaServiceErrors,
+  protocol: PrismaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBuildLogs",
+}));
+
 export type GetBuildsError = BadRequest | NotFound | PrismaOpError;
 /** List builds U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Lists the builds of the caller's workspace, newest first, filtered by project, branch, or state. `cursor` is opaque: pass back the `nextCursor` the previous page returned. */
 export const getBuilds: API.OperationMethod<
@@ -3216,8 +3294,8 @@ export const getBuilds: API.OperationMethod<
   GetBuildsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<GetBuildsRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<GetBuildsResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<GetBuildsRequest>,
+  output: __S(946, __c59, 2) as any as S.Schema<GetBuildsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3234,8 +3312,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(948, __c59, 4) as any as S.Schema<GetDeploymentResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(980, __c61, 4) as any as S.Schema<GetDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3252,7 +3330,7 @@ export const getDeploymentLogs: API.OperationMethod<
   GetDeploymentLogsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetDeploymentLogsRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetDeploymentLogsRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<GetDeploymentLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3270,7 +3348,7 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<GetDomainRequest>,
+  input: __S(1008, __c63, 0) as any as S.Schema<GetDomainRequest>,
   output: __S(256, __c16, 0) as any as S.Schema<GetDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3288,7 +3366,7 @@ export const getDomainOwnership: API.OperationMethod<
   GetDomainOwnershipError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<GetDomainOwnershipRequest>,
+  input: __S(1024, __c64, 0) as any as S.Schema<GetDomainOwnershipRequest>,
   output: __S(208, __c13, 0) as any as S.Schema<GetDomainOwnershipResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3310,7 +3388,7 @@ export const getEnvironmentVariable: API.OperationMethod<
   GetEnvironmentVariableError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<GetEnvironmentVariableRequest>,
+  input: __S(1040, __c65, 0) as any as S.Schema<GetEnvironmentVariableRequest>,
   output: __S(320, __c20, 0) as any as S.Schema<GetEnvironmentVariableResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
@@ -3332,8 +3410,8 @@ export const getEnvironmentVariables: API.OperationMethod<
   GetEnvironmentVariablesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<GetEnvironmentVariablesRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<GetEnvironmentVariablesResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<GetEnvironmentVariablesRequest>,
+  output: __S(1058, __c66, 2) as any as S.Schema<GetEnvironmentVariablesResponse>,
   errors: [NotFound, BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3354,8 +3432,8 @@ export const getProjectBranchAlchemyStateStateStacks: API.OperationMethod<
   GetProjectBranchAlchemyStateStateStacksError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3377,13 +3455,13 @@ export const getProjectBranchAlchemyStateStateStackStageOutput: API.OperationMet
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1072,
-    __c67,
+    1104,
+    __c69,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageOutputRequest>,
   output: __S(
-    1088,
-    __c68,
+    1120,
+    __c70,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageOutputResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3407,13 +3485,13 @@ export const getProjectBranchAlchemyStateStateStackStageReplacedResources: API.O
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1104,
-    __c69,
+    1136,
+    __c71,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageReplacedResourcesRequest>,
   output: __S(
-    1105,
-    __c69,
+    1137,
+    __c71,
     1,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageReplacedResourcesResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3437,13 +3515,13 @@ export const getProjectBranchAlchemyStateStateStackStageResource: API.OperationM
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1120,
-    __c70,
+    1152,
+    __c72,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourceRequest>,
   output: __S(
-    1088,
-    __c68,
+    1120,
+    __c70,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourceResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3467,14 +3545,14 @@ export const getProjectBranchAlchemyStateStateStackStageResources: API.Operation
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1136,
-    __c71,
+    1168,
+    __c73,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourcesRequest>,
   output: __S(
-    1057,
-    __c66,
-    1,
+    1088,
+    __c68,
+    0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourcesResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
@@ -3497,14 +3575,14 @@ export const getProjectBranchAlchemyStateStateStackStages: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1152,
-    __c72,
+    1184,
+    __c74,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStagesRequest>,
   output: __S(
-    1057,
-    __c66,
-    1,
+    1088,
+    __c68,
+    0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStagesResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
@@ -3522,8 +3600,8 @@ export const getProjectBranchAlchemyStateVersion: API.OperationMethod<
   GetProjectBranchAlchemyStateVersionError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<GetProjectBranchAlchemyStateVersionRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<GetProjectBranchAlchemyStateVersionResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<GetProjectBranchAlchemyStateVersionRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<GetProjectBranchAlchemyStateVersionResponse>,
   errors: [],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3540,8 +3618,8 @@ export const getProjectBranchApplicationTopology: API.OperationMethod<
   GetProjectBranchApplicationTopologyError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<GetProjectBranchApplicationTopologyRequest>,
-  output: __S(1208, __c75, 8) as any as S.Schema<GetProjectBranchApplicationTopologyResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<GetProjectBranchApplicationTopologyRequest>,
+  output: __S(1240, __c77, 8) as any as S.Schema<GetProjectBranchApplicationTopologyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3558,8 +3636,8 @@ export const getProjectBranches: API.OperationMethod<
   GetProjectBranchesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<GetProjectBranchesRequest>,
-  output: __S(1218, __c76, 2) as any as S.Schema<GetProjectBranchesResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<GetProjectBranchesRequest>,
+  output: __S(1250, __c78, 2) as any as S.Schema<GetProjectBranchesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3576,8 +3654,8 @@ export const getProjectBranchUrls: API.OperationMethod<
   GetProjectBranchUrlsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<GetProjectBranchUrlsRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<GetProjectBranchUrlsResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<GetProjectBranchUrlsRequest>,
+  output: __S(1297, __c81, 1) as any as S.Schema<GetProjectBranchUrlsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3598,8 +3676,8 @@ export const getScmInstallationRepositories: API.OperationMethod<
   GetScmInstallationRepositoriesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<GetScmInstallationRepositoriesRequest>,
-  output: __S(1283, __c80, 3) as any as S.Schema<GetScmInstallationRepositoriesResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<GetScmInstallationRepositoriesRequest>,
+  output: __S(1315, __c82, 3) as any as S.Schema<GetScmInstallationRepositoriesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3616,8 +3694,8 @@ export const getScmInstallations: API.OperationMethod<
   GetScmInstallationsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<GetScmInstallationsRequest>,
-  output: __S(1299, __c81, 3) as any as S.Schema<GetScmInstallationsResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<GetScmInstallationsRequest>,
+  output: __S(1331, __c83, 3) as any as S.Schema<GetScmInstallationsResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3634,7 +3712,7 @@ export const getService: API.OperationMethod<
   GetServiceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<GetServiceRequest>,
+  input: __S(1344, __c84, 0) as any as S.Schema<GetServiceRequest>,
   output: __S(464, __c29, 0) as any as S.Schema<GetServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3652,8 +3730,8 @@ export const getServiceDeployments: API.OperationMethod<
   GetServiceDeploymentsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<GetServiceDeploymentsRequest>,
-  output: __S(1331, __c83, 3) as any as S.Schema<GetServiceDeploymentsResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<GetServiceDeploymentsRequest>,
+  output: __S(1363, __c85, 3) as any as S.Schema<GetServiceDeploymentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3670,8 +3748,8 @@ export const getServiceDomains: API.OperationMethod<
   GetServiceDomainsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<GetServiceDomainsRequest>,
-  output: __S(1346, __c84, 2) as any as S.Schema<GetServiceDomainsResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<GetServiceDomainsRequest>,
+  output: __S(1378, __c86, 2) as any as S.Schema<GetServiceDomainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3693,8 +3771,8 @@ export const getServices: API.OperationMethod<
   GetServicesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<GetServicesRequest>,
-  output: __S(1362, __c85, 2) as any as S.Schema<GetServicesResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<GetServicesRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<GetServicesResponse>,
   errors: [BadRequest, NotFound, Forbidden, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3711,8 +3789,8 @@ export const getServiceUrls: API.OperationMethod<
   GetServiceUrlsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<GetServiceUrlsRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<GetServiceUrlsResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<GetServiceUrlsRequest>,
+  output: __S(1297, __c81, 1) as any as S.Schema<GetServiceUrlsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3729,8 +3807,8 @@ export const getSourceRepositories: API.OperationMethod<
   GetSourceRepositoriesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<GetSourceRepositoriesRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<GetSourceRepositoriesResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<GetSourceRepositoriesRequest>,
+  output: __S(1426, __c89, 2) as any as S.Schema<GetSourceRepositoriesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3747,7 +3825,7 @@ export const getSourceRepository: API.OperationMethod<
   GetSourceRepositoryError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<GetSourceRepositoryRequest>,
+  input: __S(1440, __c90, 0) as any as S.Schema<GetSourceRepositoryRequest>,
   output: __S(640, __c40, 0) as any as S.Schema<GetSourceRepositoryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3765,7 +3843,7 @@ export const getUrl: API.OperationMethod<
   GetUrlError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<GetUrlRequest>,
+  input: __S(1456, __c91, 0) as any as S.Schema<GetUrlRequest>,
   output: __S(592, __c37, 0) as any as S.Schema<GetUrlResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3787,8 +3865,8 @@ export const getWorkspaceDomainOwnerships: API.OperationMethod<
   GetWorkspaceDomainOwnershipsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsRequest>,
-  output: __S(1442, __c90, 2) as any as S.Schema<GetWorkspaceDomainOwnershipsResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsRequest>,
+  output: __S(1474, __c92, 2) as any as S.Schema<GetWorkspaceDomainOwnershipsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3809,8 +3887,8 @@ export const getWorkspaceDomainOwnershipsVerification: API.OperationMethod<
   GetWorkspaceDomainOwnershipsVerificationError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationRequest>,
+  output: __S(1489, __c93, 1) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3827,7 +3905,7 @@ export const putBuildResource: API.OperationMethod<
   PutBuildResourceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<PutBuildResourceRequest>,
+  input: __S(1504, __c94, 0) as any as S.Schema<PutBuildResourceRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<PutBuildResourceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -3850,13 +3928,13 @@ export const putProjectBranchAlchemyStateStateStackStageOutput: API.OperationMet
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1488,
-    __c93,
+    1520,
+    __c95,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageOutputRequest>,
   output: __S(
-    1088,
-    __c68,
+    1120,
+    __c70,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageOutputResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3880,13 +3958,13 @@ export const putProjectBranchAlchemyStateStateStackStageResource: API.OperationM
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1504,
-    __c94,
+    1536,
+    __c96,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageResourceRequest>,
   output: __S(
-    1088,
-    __c68,
+    1120,
+    __c70,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageResourceResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3909,8 +3987,8 @@ export const putProjectBranchApplicationTopology: API.OperationMethod<
   PutProjectBranchApplicationTopologyError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<PutProjectBranchApplicationTopologyRequest>,
-  output: __S(1208, __c75, 8) as any as S.Schema<PutProjectBranchApplicationTopologyResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<PutProjectBranchApplicationTopologyRequest>,
+  output: __S(1240, __c77, 8) as any as S.Schema<PutProjectBranchApplicationTopologyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3919,7 +3997,12 @@ export const putProjectBranchApplicationTopology: API.OperationMethod<
   span: "PutProjectBranchApplicationTopology",
 }));
 
-export type UpdateBranchError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
+export type UpdateBranchError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PrismaOpError;
 /** Update a branch U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Promotes a Branch to be the Project's default. Only isDefault is mutable -- gitName rename and role changes are rejected. */
 export const updateBranch: API.OperationMethod<
   UpdateBranchRequest,
@@ -3927,9 +4010,9 @@ export const updateBranch: API.OperationMethod<
   UpdateBranchError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<UpdateBranchRequest>,
+  input: __S(1568, __c98, 0) as any as S.Schema<UpdateBranchRequest>,
   output: __S(368, __c23, 0) as any as S.Schema<UpdateBranchResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -3945,7 +4028,7 @@ export const updateBuild: API.OperationMethod<
   UpdateBuildError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<UpdateBuildRequest>,
+  input: __S(1584, __c99, 0) as any as S.Schema<UpdateBuildRequest>,
   output: __S(128, __c8, 0) as any as S.Schema<UpdateBuildResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
@@ -3967,7 +4050,7 @@ export const updateEnvironmentVariable: API.OperationMethod<
   UpdateEnvironmentVariableError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateEnvironmentVariableRequest>,
+  input: __S(1600, __c100, 0) as any as S.Schema<UpdateEnvironmentVariableRequest>,
   output: __S(320, __c20, 0) as any as S.Schema<UpdateEnvironmentVariableResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
@@ -3985,7 +4068,7 @@ export const updateProjectBranchAlchemyStateLease: API.OperationMethod<
   UpdateProjectBranchAlchemyStateLeaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseRequest>,
+  input: __S(1616, __c101, 0) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseRequest>,
   output: __S(401, __c25, 1) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
@@ -4009,7 +4092,7 @@ export const updateService: API.OperationMethod<
   UpdateServiceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateServiceRequest>,
+  input: __S(1632, __c102, 0) as any as S.Schema<UpdateServiceRequest>,
   output: __S(464, __c29, 0) as any as S.Schema<UpdateServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
@@ -4036,7 +4119,7 @@ export const updateUrl: API.OperationMethod<
   UpdateUrlError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<UpdateUrlRequest>,
+  input: __S(1648, __c103, 0) as any as S.Schema<UpdateUrlRequest>,
   output: __S(592, __c37, 0) as any as S.Schema<UpdateUrlResponse>,
   errors: [
     BadRequest,
@@ -4754,6 +4837,7 @@ function __c36(j: number): any {
           logicalId: S.NullOr(S.String),
           status: S.String,
           state: S.String,
+          certificateLimitResetsAt: S.NullOr(S.String),
           conditions: __S(576, __c36, 0),
           firstUnmetCondition: S.NullOr(S.String),
           ownershipExpiry: S.NullOr(__S(577, __c36, 1)),
@@ -5083,6 +5167,57 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          buildId: S.String.pipe(T.Label()),
+          tail: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{buildId}/logs", code: 200 })),
+      ).annotate({ identifier: "GetBuildLogsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          conclusion: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetBuildLogsResponseDataJobStepsItem" });
+    case 2:
+      return S.Array(__S(913, __c57, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          url: S.String,
+          conclusion: S.NullOr(S.String),
+          steps: __S(914, __c57, 2),
+        }),
+      ).annotate({ identifier: "GetBuildLogsResponseDataJob" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          buildId: S.String,
+          job: __S(915, __c57, 3),
+          lines: __S(928, __c58, 0),
+          truncated: S.Boolean,
+          errors: __S(928, __c58, 0),
+        }),
+      ).annotate({ identifier: "GetBuildLogsResponseData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(916, __c57, 4),
+        }),
+      ).annotate({ identifier: "GetBuildLogsResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
@@ -5095,13 +5230,13 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(913, __c57, 1),
-          pagination: __S(928, __c58, 0),
+          data: __S(945, __c59, 1),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetBuildsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5112,7 +5247,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetBuildsResponsePagination" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5138,20 +5273,20 @@ function __c59(j: number): any {
           foundryVersionId: S.String,
           status: S.String,
           previewDomain: S.NullOr(S.String),
-          envVars: S.optional(__S(945, __c59, 1)),
-          portMapping: S.optional(__S(946, __c59, 2)),
+          envVars: S.optional(__S(977, __c61, 1)),
+          portMapping: S.optional(__S(978, __c61, 2)),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "GetDeploymentResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(947, __c59, 3),
+          data: __S(979, __c61, 3),
         }),
       ).annotate({ identifier: "GetDeploymentResponse" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5164,7 +5299,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetDeploymentLogsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5174,7 +5309,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5186,7 +5321,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetDomainOwnershipRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5196,7 +5331,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetEnvironmentVariableRequest" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5214,13 +5349,13 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1025, __c64, 1),
-          pagination: __S(928, __c58, 0),
+          data: __S(1057, __c66, 1),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetEnvironmentVariablesResponse" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5237,17 +5372,15 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStacksRequest" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() => __S(1056, __c66, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(928, __c58, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectBranchAlchemyStateStateStacksResponse",
       });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5266,7 +5399,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStageOutputRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -5274,7 +5407,7 @@ function __c68(j: number): any {
       });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5299,7 +5432,7 @@ function __c69(j: number): any {
       });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5319,7 +5452,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStageResourceRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5338,7 +5471,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStageResourcesRequest" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5356,7 +5489,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStagesRequest" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5379,7 +5512,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateVersionResponse" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5396,7 +5529,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyRequest" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5408,7 +5541,7 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponseDataNodesItem" });
     case 1:
-      return S.Array(__S(1200, __c75, 0));
+      return S.Array(__S(1232, __c77, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5420,7 +5553,7 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponseDataPortsItem" });
     case 3:
-      return S.Array(__S(1202, __c75, 2));
+      return S.Array(__S(1234, __c77, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5432,20 +5565,20 @@ function __c75(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          from: __S(1204, __c75, 4),
-          to: __S(1204, __c75, 4),
+          from: __S(1236, __c77, 4),
+          to: __S(1236, __c77, 4),
           family: S.String,
           style: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponseDataEdgesItem" });
     case 6:
-      return S.Array(__S(1205, __c75, 5));
+      return S.Array(__S(1237, __c77, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(1201, __c75, 1),
-          ports: __S(1203, __c75, 3),
-          edges: __S(1206, __c75, 6),
+          nodes: __S(1233, __c77, 1),
+          ports: __S(1235, __c77, 3),
+          edges: __S(1238, __c77, 6),
           contentHash: S.optional(S.String),
           writtenAt: S.optional(S.String),
         }),
@@ -5453,12 +5586,12 @@ function __c75(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1207, __c75, 7),
+          data: __S(1239, __c77, 7),
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponse" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5475,13 +5608,13 @@ function __c76(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1217, __c76, 1),
-          pagination: __S(928, __c58, 0),
+          data: __S(1249, __c78, 1),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetProjectBranchesResponse" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5499,7 +5632,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetProjectBranchUrlsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5510,20 +5643,20 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetProjectBranchUrlsResponsePagination" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(583, __c36, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1264, __c79, 0),
-          pagination: __S(1248, __c78, 0),
+          data: __S(1296, __c81, 0),
+          pagination: __S(1280, __c80, 0),
         }),
       ).annotate({ identifier: "GetProjectBranchUrlsResponse" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5550,17 +5683,17 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "GetScmInstallationRepositoriesResponseDataItem" });
     case 2:
-      return S.Array(__S(1281, __c80, 1));
+      return S.Array(__S(1313, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1282, __c80, 2),
-          pagination: __S(928, __c58, 0),
+          data: __S(1314, __c82, 2),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetScmInstallationRepositoriesResponse" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5588,18 +5721,18 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "GetScmInstallationsResponseDataItem" });
     case 2:
-      return S.Array(__S(1297, __c81, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1298, __c81, 2),
-          pagination: __S(928, __c58, 0),
+          data: __S(1330, __c83, 2),
+          pagination: __S(960, __c60, 0),
           hint: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetScmInstallationsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5609,7 +5742,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5631,17 +5764,17 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "GetServiceDeploymentsResponseDataItem" });
     case 2:
-      return S.Array(__S(1329, __c83, 1));
+      return S.Array(__S(1361, __c85, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1330, __c83, 2),
-          pagination: __S(928, __c58, 0),
+          data: __S(1362, __c85, 2),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetServiceDeploymentsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5654,13 +5787,13 @@ function __c84(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1345, __c84, 1),
-          pagination: __S(1248, __c78, 0),
+          data: __S(1377, __c86, 1),
+          pagination: __S(1280, __c80, 0),
         }),
       ).annotate({ identifier: "GetServiceDomainsResponse" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5678,13 +5811,13 @@ function __c85(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1361, __c85, 1),
-          pagination: __S(928, __c58, 0),
+          data: __S(1393, __c87, 1),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetServicesResponse" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5694,7 +5827,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "GetServiceUrlsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5709,13 +5842,13 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1393, __c87, 1),
-          pagination: __S(928, __c58, 0),
+          data: __S(1425, __c89, 1),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetSourceRepositoriesResponse" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5725,7 +5858,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetSourceRepositoryRequest" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5735,7 +5868,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "GetUrlRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5757,13 +5890,13 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1441, __c90, 1),
-          pagination: __S(928, __c58, 0),
+          data: __S(1473, __c92, 1),
+          pagination: __S(960, __c60, 0),
         }),
       ).annotate({ identifier: "GetWorkspaceDomainOwnershipsResponse" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5786,7 +5919,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetWorkspaceDomainOwnershipsVerificationResponse" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5805,7 +5938,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "PutBuildResourceRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5824,7 +5957,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "PutProjectBranchAlchemyStateStateStackStageOutputRequest" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5844,7 +5977,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "PutProjectBranchAlchemyStateStateStackStageResourceRequest" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5852,9 +5985,9 @@ function __c95(j: number): any {
           projectId: S.String.pipe(T.Label()),
           branchId: S.String.pipe(T.Label()),
           contentHash: S.optional(S.String),
-          nodes: __S(1201, __c75, 1),
-          ports: __S(1203, __c75, 3),
-          edges: __S(1206, __c75, 6),
+          nodes: __S(1233, __c77, 1),
+          ports: __S(1235, __c77, 3),
+          edges: __S(1238, __c77, 6),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5865,7 +5998,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "PutProjectBranchApplicationTopologyRequest" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5876,7 +6009,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UpdateBranchRequest" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5895,7 +6028,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateBuildRequest" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5908,7 +6041,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentVariableRequest" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5926,7 +6059,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateProjectBranchAlchemyStateLeaseRequest" });
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5940,7 +6073,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

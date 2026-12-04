@@ -39,6 +39,17 @@ export interface BlockProjectRequest {
 export interface BlockProjectResponse {
   RequestId?: string | undefined;
 }
+export interface CancelDeploymentRequest {
+  ZoneId: string;
+  ProjectId: string;
+  DeploymentId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CancelDeploymentResponse {
+  DeploymentId?: string | null | undefined;
+  RequestId?: string | undefined;
+}
 export interface CreateDeploymentRequest {
   ZoneId: string;
   ProjectId: string;
@@ -90,11 +101,36 @@ export interface CreateProjectRequest {
   EnvVars?: EnvVarList | undefined;
   Namespace?: string | undefined;
   CodingProjectId?: number | undefined;
+  BuildMachine?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface CreateProjectResponse {
   ProjectId?: string | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface CreateTenantTokenRequest {
+  ZoneId: string;
+  Name: string;
+  TenantId: string;
+  Expired: number;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface TenantTokenData {
+  TokenId?: string | null | undefined;
+  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Name?: string | null | undefined;
+  Type?: string | null | undefined;
+  Active?: number | null | undefined;
+  Expired?: number | null | undefined;
+  CreatedOn?: string | null | undefined;
+}
+export interface CreateTenantTokenResponse {
+  TokenData?: TenantTokenData | null | undefined;
+  AppId?: number | null | undefined;
+  Uin?: string | null | undefined;
+  SubAccountUin?: string | null | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateZoneCustomDomainRequest {
@@ -137,6 +173,17 @@ export interface DeleteProjectEnvsRequest {
   region?: string | undefined;
 }
 export interface DeleteProjectEnvsResponse {
+  RequestId?: string | undefined;
+}
+export interface DeleteTokensRequest {
+  ZoneId: string;
+  TokenIds?: StringList | undefined;
+  TenantId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteTokensResponse {
+  DeleteCount?: number | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeCosTempTokenRequest {
@@ -418,6 +465,7 @@ export interface ModifyProjectRequest {
   Framework?: string | undefined;
   CoverUrl?: string | undefined;
   NodeJsVersion?: string | undefined;
+  BuildMachine?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -447,6 +495,17 @@ export interface ModifyZoneCustomDomainEnvResponse {
   Env?: string | null | undefined;
   RequestId?: string | undefined;
 }
+export interface RevertDeploymentRequest {
+  ZoneId: string;
+  ProjectId: string;
+  DeploymentId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface RevertDeploymentResponse {
+  DeploymentId?: string | null | undefined;
+  RequestId?: string | undefined;
+}
 export type BlockProjectError = TencentCloudOpError;
 export const blockProject: API.OperationMethod<
   BlockProjectRequest,
@@ -464,6 +523,23 @@ export const blockProject: API.OperationMethod<
   span: "BlockProject",
 }));
 
+export type CancelDeploymentError = TencentCloudOpError;
+export const cancelDeployment: API.OperationMethod<
+  CancelDeploymentRequest,
+  CancelDeploymentResponse,
+  CancelDeploymentError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<CancelDeploymentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<CancelDeploymentResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelDeployment",
+}));
+
 export type CreateDeploymentError = TencentCloudOpError;
 export const createDeployment: API.OperationMethod<
   CreateDeploymentRequest,
@@ -471,8 +547,8 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateDeploymentRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<CreateDeploymentResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<CreateDeploymentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -488,14 +564,31 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<CreateProjectResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<CreateProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProject",
+}));
+
+export type CreateTenantTokenError = TencentCloudOpError;
+export const createTenantToken: API.OperationMethod<
+  CreateTenantTokenRequest,
+  CreateTenantTokenResponse,
+  CreateTenantTokenError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<CreateTenantTokenRequest>,
+  output: __S(322, __c20, 2) as any as S.Schema<CreateTenantTokenResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateTenantToken",
 }));
 
 export type CreateZoneCustomDomainError = TencentCloudOpError;
@@ -505,8 +598,8 @@ export const createZoneCustomDomain: API.OperationMethod<
   CreateZoneCustomDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CreateZoneCustomDomainRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<CreateZoneCustomDomainResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateZoneCustomDomainRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<CreateZoneCustomDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -522,7 +615,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -539,7 +632,7 @@ export const deleteProjectCustomDomains: API.OperationMethod<
   DeleteProjectCustomDomainsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteProjectCustomDomainsRequest>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteProjectCustomDomainsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteProjectCustomDomainsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -556,7 +649,7 @@ export const deleteProjectEnvs: API.OperationMethod<
   DeleteProjectEnvsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteProjectEnvsRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteProjectEnvsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteProjectEnvsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -566,6 +659,23 @@ export const deleteProjectEnvs: API.OperationMethod<
   span: "DeleteProjectEnvs",
 }));
 
+export type DeleteTokensError = TencentCloudOpError;
+export const deleteTokens: API.OperationMethod<
+  DeleteTokensRequest,
+  DeleteTokensResponse,
+  DeleteTokensError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteTokensRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<DeleteTokensResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTokens",
+}));
+
 export type DescribeCosTempTokenError = TencentCloudOpError;
 export const describeCosTempToken: API.OperationMethod<
   DescribeCosTempTokenRequest,
@@ -573,8 +683,8 @@ export const describeCosTempToken: API.OperationMethod<
   DescribeCosTempTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DescribeCosTempTokenRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<DescribeCosTempTokenResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DescribeCosTempTokenRequest>,
+  output: __S(66, __c4, 2) as any as S.Schema<DescribeCosTempTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -590,8 +700,8 @@ export const describeDeploymentLog: API.OperationMethod<
   DescribeDeploymentLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DescribeDeploymentLogRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<DescribeDeploymentLogResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<DescribeDeploymentLogRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<DescribeDeploymentLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -607,8 +717,8 @@ export const describeDeployments: API.OperationMethod<
   DescribeDeploymentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DescribeDeploymentsRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<DescribeDeploymentsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DescribeDeploymentsRequest>,
+  output: __S(99, __c6, 3) as any as S.Schema<DescribeDeploymentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -624,8 +734,8 @@ export const describeEnvironments: API.OperationMethod<
   DescribeEnvironmentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<DescribeEnvironmentsRequest>,
-  output: __S(53, __c3, 5) as any as S.Schema<DescribeEnvironmentsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DescribeEnvironmentsRequest>,
+  output: __S(133, __c8, 5) as any as S.Schema<DescribeEnvironmentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -641,8 +751,8 @@ export const describeProjectEnvs: API.OperationMethod<
   DescribeProjectEnvsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DescribeProjectEnvsRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<DescribeProjectEnvsResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DescribeProjectEnvsRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<DescribeProjectEnvsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -658,8 +768,8 @@ export const describeProjects: API.OperationMethod<
   DescribeProjectsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DescribeProjectsRequest>,
-  output: __S(89, __c5, 9) as any as S.Schema<DescribeProjectsResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DescribeProjectsRequest>,
+  output: __S(169, __c10, 9) as any as S.Schema<DescribeProjectsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -675,8 +785,8 @@ export const describeZoneCustomDomains: API.OperationMethod<
   DescribeZoneCustomDomainsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c6, 2) as any as S.Schema<DescribeZoneCustomDomainsRequest>,
-  output: __S(108, __c6, 12) as any as S.Schema<DescribeZoneCustomDomainsResponse>,
+  input: __S(178, __c11, 2) as any as S.Schema<DescribeZoneCustomDomainsRequest>,
+  output: __S(188, __c11, 12) as any as S.Schema<DescribeZoneCustomDomainsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -692,7 +802,7 @@ export const modifyProject: API.OperationMethod<
   ModifyProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ModifyProjectRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<ModifyProjectRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -709,7 +819,7 @@ export const modifyProjectEnvs: API.OperationMethod<
   ModifyProjectEnvsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ModifyProjectEnvsRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<ModifyProjectEnvsRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ModifyProjectEnvsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -726,14 +836,31 @@ export const modifyZoneCustomDomainEnv: API.OperationMethod<
   ModifyZoneCustomDomainEnvError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ModifyZoneCustomDomainEnvRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<ModifyZoneCustomDomainEnvResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ModifyZoneCustomDomainEnvRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<ModifyZoneCustomDomainEnvResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ModifyZoneCustomDomainEnv",
+}));
+
+export type RevertDeploymentError = TencentCloudOpError;
+export const revertDeployment: API.OperationMethod<
+  RevertDeploymentRequest,
+  RevertDeploymentResponse,
+  RevertDeploymentError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<RevertDeploymentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<RevertDeploymentResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevertDeployment",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -767,30 +894,150 @@ function __c2(j: number): any {
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          ViaMeta: S.String,
-          Env: S.String,
-          Provider: S.String,
-          DistType: S.optional(S.String),
-          TempBucketPath: S.optional(S.String),
-          RepoBranch: S.optional(S.String),
-          RepoCommitHash: S.optional(S.String),
-          RepoCommitMsg: S.optional(S.String),
-          BuildFrom: S.optional(S.String),
-          TemplateId: S.optional(S.String),
-          CiSpec: S.optional(S.String),
+          DeploymentId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "CreateDeployment" })),
-      ).annotate({ identifier: "CreateDeploymentRequest" });
-    case 1:
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "CancelDeployment" })),
+      ).annotate({ identifier: "CancelDeploymentRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           DeploymentId: S.optional(S.NullOr(S.String)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateDeploymentResponse" });
+      ).annotate({ identifier: "CancelDeploymentResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectName: S.String,
+          ProjectId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "makers", version: "2026-11-13", action: "DescribeCosTempToken" }),
+        ),
+      ).annotate({ identifier: "DescribeCosTempTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TmpSecretId: S.optional(S.NullOr(S.String)),
+          TmpSecretKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          Token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CosCredentials" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Bucket: S.optional(S.NullOr(S.String)),
+          Region: S.optional(S.NullOr(S.String)),
+          TargetPath: S.optional(S.NullOr(S.String)),
+          ExpiredTime: S.optional(S.NullOr(S.Number)),
+          Expiration: S.optional(S.NullOr(S.String)),
+          Credentials: S.optional(S.NullOr(__S(65, __c4, 1))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCosTempTokenResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          DeploymentId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "makers", version: "2026-11-13", action: "DescribeDeploymentLog" }),
+        ),
+      ).annotate({ identifier: "DescribeDeploymentLogRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          LogUrl: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDeploymentLogResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          DeploymentIds: S.optional(__S(288, __c18, 0)),
+          Filters: S.optional(__S(113, __c7, 1)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          OrderBy: S.optional(S.String),
+          OrderType: S.optional(S.String),
+          StartTime: S.optional(S.String),
+          EndTime: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "makers", version: "2026-11-13", action: "DescribeDeployments" }),
+        ),
+      ).annotate({ identifier: "DescribeDeploymentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DeploymentId: S.optional(S.NullOr(S.String)),
+          ProjectId: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.String)),
+          OriginalStatus: S.optional(S.NullOr(S.String)),
+          Code: S.optional(S.NullOr(S.Number)),
+          BuildCost: S.optional(S.NullOr(S.String)),
+          ViaMeta: S.optional(S.NullOr(S.String)),
+          Env: S.optional(S.NullOr(S.String)),
+          RepoBranch: S.optional(S.NullOr(S.String)),
+          RepoCommitHash: S.optional(S.NullOr(S.String)),
+          RepoCommitMsg: S.optional(S.NullOr(S.String)),
+          PreviewUrl: S.optional(S.NullOr(S.String)),
+          ProjectUrl: S.optional(S.NullOr(S.String)),
+          UsedInProd: S.optional(S.NullOr(S.Boolean)),
+          CoverUrl: S.optional(S.NullOr(S.String)),
+          MetaData: S.optional(S.NullOr(S.String)),
+          DplRepoUrl: S.optional(S.NullOr(S.String)),
+          CreatedOn: S.optional(S.NullOr(S.String)),
+          ModifiedOn: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "Deployment" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.NullOr(S.Number)),
+          Deployments: S.optional(S.NullOr(__S(98, __c6, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDeploymentsResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Values: __S(288, __c18, 0),
+        }),
+      ).annotate({ identifier: "DeploymentFilter" });
+    case 1:
+      return S.Array(__S(112, __c7, 0));
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -809,38 +1056,38 @@ function __c3(j: number): any {
           Key: S.optional(S.NullOr(S.String)),
           Value: S.optional(S.NullOr(S.String)),
           Comment: S.optional(S.NullOr(S.String)),
-          Env: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Env: S.optional(S.NullOr(__S(288, __c18, 0))),
         }),
       ).annotate({ identifier: "EnvironmentEnvVar" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Slug: S.optional(S.NullOr(S.String)),
           Name: S.optional(S.NullOr(S.String)),
           Type: S.optional(S.NullOr(S.String)),
-          Branches: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Branches: S.optional(S.NullOr(__S(288, __c18, 0))),
           AutoDeploy: S.optional(S.NullOr(S.Boolean)),
-          CustomDomains: S.optional(S.NullOr(__S(176, __c11, 0))),
-          EnvVars: S.optional(S.NullOr(__S(50, __c3, 2))),
+          CustomDomains: S.optional(S.NullOr(__S(288, __c18, 0))),
+          EnvVars: S.optional(S.NullOr(__S(130, __c8, 2))),
           CreatedOn: S.optional(S.NullOr(S.String)),
           ModifiedOn: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Environment" });
     case 4:
-      return S.Array(__S(51, __c3, 3));
+      return S.Array(__S(131, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          Environments: S.optional(S.NullOr(__S(52, __c3, 4))),
+          Environments: S.optional(S.NullOr(__S(132, __c8, 4))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEnvironmentsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -856,13 +1103,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          EnvVars: S.optional(S.NullOr(__S(193, __c12, 1))),
+          EnvVars: S.optional(S.NullOr(__S(305, __c19, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProjectEnvsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -870,8 +1117,8 @@ function __c5(j: number): any {
           ZoneId: S.String,
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(321, __c20, 1)),
-          ProjectIds: S.optional(__S(176, __c11, 0)),
+          Filters: S.optional(__S(113, __c7, 1)),
+          ProjectIds: S.optional(__S(288, __c18, 0)),
           OrderBy: S.optional(S.String),
           OrderType: S.optional(S.String),
           Source: S.optional(S.String),
@@ -882,8 +1129,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Mainland: S.optional(S.NullOr(__S(176, __c11, 0))),
-          Overseas: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Mainland: S.optional(S.NullOr(__S(288, __c18, 0))),
+          Overseas: S.optional(S.NullOr(__S(288, __c18, 0))),
         }),
       ).annotate({ identifier: "Regions" });
     case 2:
@@ -894,7 +1141,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ProjectEnvVar" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -902,7 +1149,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "CustomDomainItem" });
     case 5:
-      return S.Array(__S(84, __c5, 4));
+      return S.Array(__S(164, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -944,11 +1191,11 @@ function __c5(j: number): any {
           RepoOwner: S.optional(S.NullOr(S.String)),
           RepoName: S.optional(S.NullOr(S.String)),
           RepoBranch: S.optional(S.NullOr(S.String)),
-          RepoPreBranches: S.optional(S.NullOr(__S(176, __c11, 0))),
-          Regions: S.optional(S.NullOr(__S(81, __c5, 1))),
-          EnvVars: S.optional(S.NullOr(__S(83, __c5, 3))),
-          CustomDomains: S.optional(S.NullOr(__S(85, __c5, 5))),
-          Deployment: S.optional(S.NullOr(__S(86, __c5, 6))),
+          RepoPreBranches: S.optional(S.NullOr(__S(288, __c18, 0))),
+          Regions: S.optional(S.NullOr(__S(161, __c10, 1))),
+          EnvVars: S.optional(S.NullOr(__S(163, __c10, 3))),
+          CustomDomains: S.optional(S.NullOr(__S(165, __c10, 5))),
+          Deployment: S.optional(S.NullOr(__S(166, __c10, 6))),
           IsAgent: S.optional(S.NullOr(S.Number)),
           AgentFramework: S.optional(S.NullOr(S.String)),
           IsTld: S.optional(S.NullOr(S.Number)),
@@ -958,18 +1205,18 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "Project" });
     case 8:
-      return S.Array(__S(87, __c5, 7));
+      return S.Array(__S(167, __c10, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          Projects: S.optional(S.NullOr(__S(88, __c5, 8))),
+          Projects: S.optional(S.NullOr(__S(168, __c10, 8))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProjectsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -981,13 +1228,13 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CustomDomainInput" });
     case 1:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          CustomDomains: S.optional(__S(97, __c6, 1)),
+          CustomDomains: S.optional(__S(177, __c11, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1037,15 +1284,15 @@ function __c6(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          NameServers: S.optional(S.NullOr(__S(176, __c11, 0))),
+          NameServers: S.optional(S.NullOr(__S(288, __c18, 0))),
         }),
       ).annotate({ identifier: "NsVerification" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          DnsVerification: S.optional(S.NullOr(__S(102, __c6, 6))),
-          FileVerification: S.optional(S.NullOr(__S(103, __c6, 7))),
-          NsVerification: S.optional(S.NullOr(__S(104, __c6, 8))),
+          DnsVerification: S.optional(S.NullOr(__S(182, __c11, 6))),
+          FileVerification: S.optional(S.NullOr(__S(183, __c11, 7))),
+          NsVerification: S.optional(S.NullOr(__S(184, __c11, 8))),
         }),
       ).annotate({ identifier: "OwnershipVerification" });
     case 10:
@@ -1059,27 +1306,27 @@ function __c6(j: number): any {
           Area: S.optional(S.NullOr(S.String)),
           Cname: S.optional(S.NullOr(S.String)),
           MainDomain: S.optional(S.NullOr(S.String)),
-          Ipv6: S.optional(S.NullOr(__S(99, __c6, 3))),
-          Http2: S.optional(S.NullOr(__S(99, __c6, 3))),
-          OcspStapling: S.optional(S.NullOr(__S(99, __c6, 3))),
-          ForceRedirect: S.optional(S.NullOr(__S(100, __c6, 4))),
-          Hsts: S.optional(S.NullOr(__S(101, __c6, 5))),
-          OwnershipVerification: S.optional(S.NullOr(__S(105, __c6, 9))),
+          Ipv6: S.optional(S.NullOr(__S(179, __c11, 3))),
+          Http2: S.optional(S.NullOr(__S(179, __c11, 3))),
+          OcspStapling: S.optional(S.NullOr(__S(179, __c11, 3))),
+          ForceRedirect: S.optional(S.NullOr(__S(180, __c11, 4))),
+          Hsts: S.optional(S.NullOr(__S(181, __c11, 5))),
+          OwnershipVerification: S.optional(S.NullOr(__S(185, __c11, 9))),
         }),
       ).annotate({ identifier: "ZoneDomain" });
     case 11:
-      return S.Array(__S(106, __c6, 10));
+      return S.Array(__S(186, __c11, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          PagesDomains: S.optional(S.NullOr(__S(107, __c6, 11))),
+          PagesDomains: S.optional(S.NullOr(__S(187, __c11, 11))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeZoneCustomDomainsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1094,19 +1341,20 @@ function __c7(j: number): any {
           Framework: S.optional(S.String),
           CoverUrl: S.optional(S.String),
           NodeJsVersion: S.optional(S.String),
+          BuildMachine: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "ModifyProject" })),
       ).annotate({ identifier: "ModifyProjectRequest" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          EnvVars: __S(193, __c12, 1),
+          EnvVars: __S(305, __c19, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "makers", version: "2026-11-13", action: "ModifyProjectEnvs" }),
@@ -1114,7 +1362,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ModifyProjectEnvsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1142,7 +1390,43 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ModifyZoneCustomDomainEnvResponse" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          ViaMeta: S.String,
+          Env: S.String,
+          Provider: S.String,
+          DistType: S.optional(S.String),
+          TempBucketPath: S.optional(S.String),
+          RepoBranch: S.optional(S.String),
+          RepoCommitHash: S.optional(S.String),
+          RepoCommitMsg: S.optional(S.String),
+          BuildFrom: S.optional(S.String),
+          TemplateId: S.optional(S.String),
+          CiSpec: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "CreateDeployment" })),
+      ).annotate({ identifier: "CreateDeploymentRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          DeploymentId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "RevertDeployment" })),
+      ).annotate({ identifier: "RevertDeploymentRequest" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1164,9 +1448,10 @@ function __c10(j: number): any {
           RepoOwner: S.optional(S.String),
           RepoName: S.optional(S.String),
           RepoBranch: S.optional(S.String),
-          EnvVars: S.optional(__S(193, __c12, 1)),
+          EnvVars: S.optional(__S(305, __c19, 1)),
           Namespace: S.optional(S.String),
           CodingProjectId: S.optional(S.Number),
+          BuildMachine: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "CreateProject" })),
       ).annotate({ identifier: "CreateProjectRequest" });
@@ -1179,13 +1464,13 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1194,14 +1479,52 @@ function __c12(j: number): any {
           Value: S.NullOr(S.String),
           Id: S.optional(S.NullOr(S.Number)),
           Comment: S.optional(S.NullOr(S.String)),
-          Env: S.optional(S.NullOr(__S(176, __c11, 0))),
+          Env: S.optional(S.NullOr(__S(288, __c18, 0))),
         }),
       ).annotate({ identifier: "EnvVar" });
     case 1:
-      return S.Array(__S(192, __c12, 0));
+      return S.Array(__S(304, __c19, 0));
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          Name: S.String,
+          TenantId: S.String,
+          Expired: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "makers", version: "2026-11-13", action: "CreateTenantToken" }),
+        ),
+      ).annotate({ identifier: "CreateTenantTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TokenId: S.optional(S.NullOr(S.String)),
+          Token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          Name: S.optional(S.NullOr(S.String)),
+          Type: S.optional(S.NullOr(S.String)),
+          Active: S.optional(S.NullOr(S.Number)),
+          Expired: S.optional(S.NullOr(S.Number)),
+          CreatedOn: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TenantTokenData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TokenData: S.optional(S.NullOr(__S(321, __c20, 1))),
+          AppId: S.optional(S.NullOr(S.Number)),
+          Uin: S.optional(S.NullOr(S.String)),
+          SubAccountUin: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateTenantTokenResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1225,7 +1548,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateZoneCustomDomainResponse" });
   }
 }
-function __c14(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1237,14 +1560,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c15(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          CustomDomains: __S(176, __c11, 0),
+          CustomDomains: __S(288, __c18, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1256,14 +1579,14 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteProjectCustomDomainsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          EnvVars: __S(193, __c12, 1),
+          EnvVars: __S(305, __c19, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "makers", version: "2026-11-13", action: "DeleteProjectEnvs" }),
@@ -1271,130 +1594,24 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
-          ProjectName: S.String,
-          ProjectId: S.optional(S.String),
+          TokenIds: S.optional(__S(288, __c18, 0)),
+          TenantId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "makers", version: "2026-11-13", action: "DescribeCosTempToken" }),
-        ),
-      ).annotate({ identifier: "DescribeCosTempTokenRequest" });
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "DeleteTokens" })),
+      ).annotate({ identifier: "DeleteTokensRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TmpSecretId: S.optional(S.NullOr(S.String)),
-          TmpSecretKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          Token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CosCredentials" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Bucket: S.optional(S.NullOr(S.String)),
-          Region: S.optional(S.NullOr(S.String)),
-          TargetPath: S.optional(S.NullOr(S.String)),
-          ExpiredTime: S.optional(S.NullOr(S.Number)),
-          Expiration: S.optional(S.NullOr(S.String)),
-          Credentials: S.optional(S.NullOr(__S(273, __c17, 1))),
+          DeleteCount: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeCosTempTokenResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ZoneId: S.String,
-          ProjectId: S.String,
-          DeploymentId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "makers", version: "2026-11-13", action: "DescribeDeploymentLog" }),
-        ),
-      ).annotate({ identifier: "DescribeDeploymentLogRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          LogUrl: S.optional(S.NullOr(S.String)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeDeploymentLogResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ZoneId: S.String,
-          ProjectId: S.String,
-          DeploymentIds: S.optional(__S(176, __c11, 0)),
-          Filters: S.optional(__S(321, __c20, 1)),
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          OrderBy: S.optional(S.String),
-          OrderType: S.optional(S.String),
-          StartTime: S.optional(S.String),
-          EndTime: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "makers", version: "2026-11-13", action: "DescribeDeployments" }),
-        ),
-      ).annotate({ identifier: "DescribeDeploymentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DeploymentId: S.optional(S.NullOr(S.String)),
-          ProjectId: S.optional(S.NullOr(S.String)),
-          Status: S.optional(S.NullOr(S.String)),
-          OriginalStatus: S.optional(S.NullOr(S.String)),
-          Code: S.optional(S.NullOr(S.Number)),
-          BuildCost: S.optional(S.NullOr(S.String)),
-          ViaMeta: S.optional(S.NullOr(S.String)),
-          Env: S.optional(S.NullOr(S.String)),
-          RepoBranch: S.optional(S.NullOr(S.String)),
-          RepoCommitHash: S.optional(S.NullOr(S.String)),
-          RepoCommitMsg: S.optional(S.NullOr(S.String)),
-          PreviewUrl: S.optional(S.NullOr(S.String)),
-          ProjectUrl: S.optional(S.NullOr(S.String)),
-          UsedInProd: S.optional(S.NullOr(S.Boolean)),
-          CoverUrl: S.optional(S.NullOr(S.String)),
-          MetaData: S.optional(S.NullOr(S.String)),
-          DplRepoUrl: S.optional(S.NullOr(S.String)),
-          CreatedOn: S.optional(S.NullOr(S.String)),
-          ModifiedOn: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Deployment" });
-    case 2:
-      return S.Array(__S(305, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.NullOr(S.Number)),
-          Deployments: S.optional(S.NullOr(__S(306, __c19, 2))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeDeploymentsResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Values: __S(176, __c11, 0),
-        }),
-      ).annotate({ identifier: "DeploymentFilter" });
-    case 1:
-      return S.Array(__S(320, __c20, 0));
+      ).annotate({ identifier: "DeleteTokensResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

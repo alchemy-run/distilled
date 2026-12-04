@@ -93,11 +93,6 @@ export interface GetStripeInvoicesRequest {}
 export type GetStripeInvoicesResponse = unknown;
 export interface GetStripeProductsRequest {}
 export type GetStripeProductsResponse = unknown;
-export type StartStripeFreeTrialRequestTier = "hobby" | "startup";
-export interface StartStripeFreeTrialRequest {
-  tier: StartStripeFreeTrialRequestTier | (string & {});
-}
-export type StartStripeFreeTrialResponse = unknown;
 export interface UpdateStripeInvoiceNotificationsRequest {
   enabled: boolean;
 }
@@ -154,8 +149,8 @@ export const canCreateMoreServers: API.OperationMethod<
   CanCreateMoreServersError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CanCreateMoreServersRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<CanCreateMoreServersResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<CanCreateMoreServersRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CanCreateMoreServersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -171,8 +166,8 @@ export const createStripeCheckoutSession: API.OperationMethod<
   CreateStripeCheckoutSessionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateStripeCheckoutSessionRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<CreateStripeCheckoutSessionResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<CreateStripeCheckoutSessionRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateStripeCheckoutSessionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -188,8 +183,8 @@ export const createStripeCustomerPortalSession: API.OperationMethod<
   CreateStripeCustomerPortalSessionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<CreateStripeCustomerPortalSessionRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<CreateStripeCustomerPortalSessionResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<CreateStripeCustomerPortalSessionRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateStripeCustomerPortalSessionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -205,8 +200,8 @@ export const getStripeBillingStatus: API.OperationMethod<
   GetStripeBillingStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetStripeBillingStatusRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetStripeBillingStatusResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetStripeBillingStatusRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetStripeBillingStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -222,8 +217,8 @@ export const getStripeCurrentPlan: API.OperationMethod<
   GetStripeCurrentPlanError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetStripeCurrentPlanRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetStripeCurrentPlanResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetStripeCurrentPlanRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetStripeCurrentPlanResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -239,8 +234,8 @@ export const getStripeInvoices: API.OperationMethod<
   GetStripeInvoicesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetStripeInvoicesRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetStripeInvoicesResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetStripeInvoicesRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetStripeInvoicesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -256,31 +251,14 @@ export const getStripeProducts: API.OperationMethod<
   GetStripeProductsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetStripeProductsRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetStripeProductsResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetStripeProductsRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetStripeProductsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetStripeProducts",
-}));
-
-export type StartStripeFreeTrialError = BadRequest | Forbidden | DokployOpError;
-export const startStripeFreeTrial: API.OperationMethod<
-  StartStripeFreeTrialRequest,
-  StartStripeFreeTrialResponse,
-  StartStripeFreeTrialError,
-  DokployOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<StartStripeFreeTrialRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<StartStripeFreeTrialResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: DokployServiceErrors,
-  protocol: DokployProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "StartStripeFreeTrial",
 }));
 
 export type UpdateStripeInvoiceNotificationsError = BadRequest | Forbidden | DokployOpError;
@@ -290,8 +268,8 @@ export const updateStripeInvoiceNotifications: API.OperationMethod<
   UpdateStripeInvoiceNotificationsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<UpdateStripeInvoiceNotificationsRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<UpdateStripeInvoiceNotificationsResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<UpdateStripeInvoiceNotificationsRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<UpdateStripeInvoiceNotificationsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -307,8 +285,8 @@ export const upgradeStripeSubscription: API.OperationMethod<
   UpgradeStripeSubscriptionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<UpgradeStripeSubscriptionRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<UpgradeStripeSubscriptionResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<UpgradeStripeSubscriptionRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<UpgradeStripeSubscriptionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -343,22 +321,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tier: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/stripe.startFreeTrial", code: 200 })),
-      ).annotate({ identifier: "StartStripeFreeTrialRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           enabled: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/stripe.updateInvoiceNotifications", code: 200 })),
       ).annotate({ identifier: "UpdateStripeInvoiceNotificationsRequest" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -370,7 +338,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpgradeStripeSubscriptionRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -380,7 +348,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CanCreateMoreServersRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -388,7 +356,7 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -402,7 +370,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateStripeCheckoutSessionRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -412,7 +380,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateStripeCustomerPortalSessionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -420,7 +388,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetStripeBillingStatusRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -428,7 +396,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetStripeCurrentPlanRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -436,7 +404,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetStripeInvoicesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

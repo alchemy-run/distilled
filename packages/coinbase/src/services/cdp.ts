@@ -327,7 +327,7 @@ export interface PaymentTargetWallet {
 export interface TransfersAccount {
   /** The ID of the Account. */
   accountId: string;
-  /** The asset symbol. Supported values are `usdc`, `eurc`, `usd`, and `eur`. */
+  /** The asset symbol. Supported values are `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`, `usd`, and `eur`. */
   asset: string;
 }
 /** The target of the payment. */
@@ -431,8 +431,15 @@ export interface RefundWallet {
   /** The onchain crypto address from which to fund the refund. */
   address: string;
 }
-/** The source from which a refund is funded. */
-export type RefundSource = TransfersAccount | RefundWallet;
+/** The merchant's Coinbase retail account the refund is paid from, identified by `coinbaseUserId`. */
+export interface RefundCoinbase {
+  /** The unique identifier of the Coinbase retail account. */
+  coinbaseUserId: string;
+  /** The asset to refund. Currently only `usdc` is supported. */
+  asset: string;
+}
+/** The source from which a refund is funded: a CDP account (`accountId`), an onchain address (`address`), or a Coinbase retail account (`coinbaseUserId`). */
+export type RefundSource = TransfersAccount | RefundWallet | RefundCoinbase;
 /** The onchain transactions associated with this refund. */
 export type RefundOnchainTransactionsList = Array<OnchainTransaction>;
 /** A return of previously captured funds to the payer. Multiple partial refunds are allowed up to the total captured amount. */
@@ -441,7 +448,7 @@ export interface Refund {
   refundId?: string | undefined;
   /** The ID of the payment session this refund belongs to. */
   paymentSessionId?: string | undefined;
-  /** The source from which the refund is funded. Can be a CDP account or an onchain address. */
+  /** The source from which the refund is funded. Can be a CDP account, an onchain address, or a Coinbase retail account. */
   source?: RefundSource | undefined;
   /** The current status of the refund. */
   status?: PaymentActionStatus | undefined;
@@ -949,6 +956,30 @@ export interface EvmSmartAccount {
   /** The UTC ISO 8601 timestamp at which the account was last updated. */
   updatedAt?: string | undefined;
 }
+/** Compliance context for a request. Carries per-request compliance signals, such as the IP address of the individual (i.e., end-customer) that initiated the request. This object is request-only -- it is never echoed back in responses. Inner fields are write-only. */
+export interface Compliance {
+  /** IPv4 or IPv6 address of the individual (i.e., end-customer) that initiated this request. NOT the IP of the partner server making the API call. */
+  requesterIpAddress?: string | undefined;
+}
+export interface CreateFoundationAccountRequest {
+  /** The Owner of the Account to create. * If omitted, the account will be owned by the Entity making the request. * If the account is for a customer, the value will be a Customer ID, e.g. `customer_af2937b0-9846-4fe7-bfe9-ccc22d935114`. * Further, the corresponding Customer must have all of the following capabilities enabled: - `custodyCrypto` - `custodyFiat` - `custodyStablecoin`. */
+  owner?: string | undefined;
+  name?: string | undefined;
+  /** Required when `owner` is a Customer ID; omit for Entity-owned accounts. */
+  compliance?: Compliance | undefined;
+}
+/** The type of the Account. - `prime`: a linked Coinbase Prime account. - `business`: a linked Coinbase Business account. - `cdp`: a CDP-native account created via this API. Used for accounts created on behalf of an Entity and for Customer-owned accounts. */
+export type AccountType = "prime" | "business" | "cdp";
+export interface Account {
+  accountId: string;
+  type: AccountType;
+  owner: string;
+  name?: string | undefined;
+  /** The timestamp when the account was created. */
+  createdAt: string;
+  /** The timestamp when the account was last updated. */
+  updatedAt: string;
+}
 export interface CreateOnrampIosAttestationChallengeRequest {}
 /** A cryptographic challenge for iOS App Attest attestation. Used only by iOS clients - Android uses a different flow with Play Integrity Standard API tokens. */
 export interface IosAttestationChallenge {
@@ -962,6 +993,7 @@ export type OnrampQuotePaymentMethodTypeId =
   | "CARD"
   | "ACH"
   | "APPLE_PAY"
+  | "GOOGLE_PAY"
   | "PAYPAL"
   | "FIAT_WALLET"
   | "CRYPTO_WALLET";
@@ -992,7 +1024,7 @@ export interface CreateOnrampMobileChallengeRequest {
 }
 /** A server-issued challenge for platform attestation in an App2App onramp handoff. */
 export interface OnrampMobileChallenge {
-  /** An opaque server-issued token to be used with platform attestation (iOS App Attest or Android Play Integrity Standard). Treat it as an opaque string -- do not attempt to parse its contents. Pass this value along with the attestation payload to the [Create Onramp Mobile Session](#operation/createOnrampMobileSession) endpoint to complete the App2App handoff. **iOS**: pass this value directly to `DCAppAttestService.generateAssertion(keyId, clientDataHash: SHA256(challenge))`. **Android**: compute `requestHash = base64url(SHA256(challenge))` and pass it to `StandardIntegrityManager.requestToken(requestHash)`. */
+  /** An opaque server-issued token to be used with platform attestation (iOS App Attest or Android Play Integrity Standard). Treat it as an opaque string -- do not attempt to parse its contents. Pass this value along with the attestation payload to the [Create Onramp Mobile Session](#operation/createOnrampMobileSession) endpoint to complete the App2App handoff. **iOS**: pass this value directly to `DCAppAttestService.generateAssertion(keyId, clientDataHash: SHA256(challenge))`. **Android**: pass this value unchanged as `requestHash` to `StandardIntegrityManager.requestToken(requestHash)`. Do not hash it. */
   challenge: string;
   /** The time at which the challenge expires. Challenges are short-lived; submit the attestation to [Create Onramp Mobile Session](#operation/createOnrampMobileSession) before this time or request a new challenge. */
   expiresAt: string;
@@ -1006,7 +1038,7 @@ export interface IosAssertionPayload {
 }
 /** Android Play Integrity Standard API payload for verifying a signed challenge. */
 export interface AndroidIntegrityPayload {
-  /** Play Integrity token (JWT) obtained from `StandardIntegrityManager.requestToken()`, proving this request originates from a genuine, unmodified installation of the partner app. The token must have been requested with `requestHash = base64url(SHA256(challenge))`, where `challenge` is the opaque token issued by the [Create Onramp Mobile Challenge](#operation/createOnrampMobileChallenge) endpoint. */
+  /** Play Integrity token obtained from `StandardIntegrityManager.requestToken()`, proving this request originates from a genuine, unmodified installation of the partner app. Request the token with `requestHash` set to the challenge string returned by [Create Onramp Mobile Challenge](#operation/createOnrampMobileChallenge). Pass that string through unchanged. Do not hash it. */
   integrityToken: string;
 }
 export interface CreateOnrampMobileSessionRequest {
@@ -1216,6 +1248,8 @@ export interface CreatePaymentSessionRequest {
   /** Compliance context for this payment session. Carries buyer information required by some entity configurations to meet regulatory requirements. */
   compliance?: PaymentSessionCompliance | undefined;
 }
+/** Whether policy operations use the entity ID or the project ID from the caller's credential. */
+export type PolicyGroupType = "project" | "entity";
 /** The scope of the policy. */
 export type CreatePolicyRequestScope = "project" | "account";
 /** Whether matching the rule will cause the request to be rejected or accepted. */
@@ -2078,6 +2112,42 @@ export interface CreateEndUserEvmSwapRule {
   operation: CreateEndUserEvmSwapRuleOperation;
   criteria: CreateEndUserEvmSwapCriteria;
 }
+/** Whether matching the rule rejects or accepts the transfer. */
+export type TransferRuleAction = "reject" | "accept";
+/** The custodial operation to which the rule applies. Transfer rules are accepted only in policies for custodial wallets. */
+export type TransferRuleOperation = "transfer";
+/** The type of criterion to use. This should be `transferAmount`. */
+export type TransferAmountCriterionType = "transferAmount";
+/** The currency of the comparison. `usd` covers `usd`, `usdc`, and custom stablecoins backed by USD. `eur` covers `eur`, `eurc`, and custom stablecoins backed by EUR. */
+export type TransferAmountCriterionCurrency = "usd" | "eur";
+/** The operator to use for the comparison. The larger eligible leg of the transfer will be on the left-hand side of the operator, and the `amount` field will be on the right-hand side. */
+export type TransferAmountCriterionOperator = ">" | ">=" | "<" | "<=" | "==";
+/** A schema for specifying a criterion for the amount of a custodial transfer in a given currency. The criterion compares the larger of the transfer's quoted legs whose asset belongs to the specified currency, so fees and spread cannot shrink the compared amount. `usd` covers `usd` and `usdc`. `eur` covers `eur` and `eurc`. A custom stablecoin needs no criterion of its own. Its amount counts toward the currency that backs it, so a criterion with `currency: usd` also applies to a custom stablecoin backed by USD. Each covered asset counts 1:1 toward its currency. Legs in other currencies are never converted at an exchange rate. A transfer with no leg in the specified currency does not match. */
+export interface TransferAmountCriterion {
+  /** The type of criterion to use. This should be `transferAmount`. */
+  type: TransferAmountCriterionType;
+  /** The currency of the comparison. `usd` covers `usd`, `usdc`, and custom stablecoins backed by USD. `eur` covers `eur`, `eurc`, and custom stablecoins backed by EUR. */
+  currency: TransferAmountCriterionCurrency | (string & {});
+  /** The amount, as a decimal string in standard units of `currency` (e.g., "10000.00" for 10,000 USD), that the transfer's eligible leg should be compared to. */
+  amount: string;
+  /** The operator to use for the comparison. The larger eligible leg of the transfer will be on the left-hand side of the operator, and the `amount` field will be on the right-hand side. */
+  operator: TransferAmountCriterionOperator | (string & {});
+}
+export type TransferCriteriaItem =
+  | EvmAddressCriterion
+  | EvmNetworkCriterion
+  | SolAddressCriterion
+  | SolNetworkCriterion
+  | TransferAmountCriterion;
+/** A set of criteria that must all match for the transfer rule to apply. The `evmAddress`, `evmNetwork`, `solAddress`, and `solNetwork` criteria apply only to onchain transfer targets. The `transferAmount` criterion applies to every transfer target. */
+export type TransferCriteria = Array<TransferCriteriaItem>;
+export interface TransferRule {
+  /** Whether matching the rule rejects or accepts the transfer. */
+  action: TransferRuleAction | (string & {});
+  /** The custodial operation to which the rule applies. Transfer rules are accepted only in policies for custodial wallets. */
+  operation: TransferRuleOperation;
+  criteria: TransferCriteria;
+}
 /** A rule that limits the behavior of an account. */
 export type Rule =
   | SignEvmTransactionRule
@@ -2101,10 +2171,13 @@ export type Rule =
   | SendEndUserEvmAssetRule
   | SendEndUserSolAssetRule
   | SendEndUserOperationRule
-  | CreateEndUserEvmSwapRule;
+  | CreateEndUserEvmSwapRule
+  | TransferRule;
 /** A list of rules that comprise the policy. Each policy is limited to 100 rules and a total serialized size of 8 MiB. */
 export type PolicyRules = Array<Rule>;
 export interface CreatePolicyRequest {
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
   /** The scope of the policy. */
   scope: CreatePolicyRequestScope | (string & {});
   /** An optional human-readable description for the policy. Policy descriptions can consist of alphanumeric characters, spaces, commas, and periods, and be 50 characters or less. */
@@ -2211,6 +2284,9 @@ export type EventType =
   | "payments.transfers.expired"
   | "payments.transfers.travel_rule_incomplete"
   | "payments.transfers.travel_rule_completed"
+  | "payments.deposit_destinations.initiated"
+  | "payments.deposit_destinations.activated"
+  | "payments.deposit_destinations.deactivated"
   | "onramp.transaction.created"
   | "onramp.transaction.updated"
   | "onramp.transaction.success"
@@ -2309,9 +2385,16 @@ export interface WebhookSubscriptionResponse {
   target: WebhookTarget;
   labels?: WebhookResponseLabels | undefined;
 }
+export interface DeleteAccountPolicyRequest {
+  /** The ID of the account whose policy to remove. */
+  accountId: string;
+}
+export interface DeleteAccountPolicyResponse {}
 export interface DeletePolicyRequest {
   /** The ID of the policy to delete. */
   policyId: string;
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
 }
 export interface DeletePolicyResponse {}
 export interface DeleteWebhookSubscriptionRequest {
@@ -2319,12 +2402,18 @@ export interface DeleteWebhookSubscriptionRequest {
   subscriptionId: string;
 }
 export interface DeleteWebhookSubscriptionResponse {}
-export interface DepositToVaultWithEvmAccountRequest {
+export interface DepositToVaultWithEndUserAccountRequest {
+  /** The ID of the end user. */
+  userId: string;
   /** The 0x-prefixed address of the EVM account to deposit from. */
   address: string;
-  vaultId: string;
-  amount: string;
+  /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
+  projectID?: string | undefined;
+  vaultId?: string | undefined;
+  amount?: string | undefined;
   receiver?: string | undefined;
+  /** The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
+  walletSecretId?: string | undefined;
   maxSlippageBps?: number | undefined;
 }
 /** The result of a vault deposit from an EOA after broadcast. */
@@ -2332,12 +2421,18 @@ export interface EoaVaultDepositResponse {
   /** The hash of the broadcast deposit transaction, as a 0x-prefixed hex string. */
   transactionHash: string;
 }
-export interface DepositToVaultWithEvmSmartAccountRequest {
+export interface DepositToVaultWithEndUserEvmSmartAccountRequest {
+  /** The ID of the end user. */
+  userId: string;
   /** The 0x-prefixed address of the EVM Smart Account to deposit from. */
   address: string;
-  vaultId: string;
-  amount: string;
+  /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
+  projectID?: string | undefined;
+  vaultId?: string | undefined;
+  amount?: string | undefined;
   receiver?: string | undefined;
+  /** The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
+  walletSecretId?: string | undefined;
   useCdpPaymaster?: boolean | undefined;
   paymasterUrl?: string | undefined;
   paymasterContext?: PaymasterContext | undefined;
@@ -2386,6 +2481,47 @@ export interface ExportSolanaAccountByNameRequest {
 export interface ExportSolanaAccountByNameResponse {
   /** The base64-encoded, encrypted private key of the Solana account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
   encryptedPrivateKey: string | Redacted.Redacted<string>;
+}
+export interface GetAccountPolicyRequest {
+  /** The ID of the account whose policy to get. */
+  accountId: string;
+}
+/** The policy applied to an account, if any. `accountPolicyId` is omitted when no policy is applied. */
+export interface AppliedAccountPolicy {
+  accountId: string;
+  accountPolicyId?: string | undefined;
+}
+export interface GetBalanceByAssetRequest {
+  /** The unique identifier of the account. */
+  accountId: string;
+  /** The symbol of the asset. */
+  asset: string;
+}
+/** The type of the asset. */
+export type AssetType = "fiat" | "crypto";
+/** An asset, e.g. fiat or crypto. */
+export interface BalancesAsset {
+  symbol: string;
+  type: AssetType;
+  /** The name of the asset. */
+  name: string;
+  /** The number of decimals (i.e. significant digits to the right of the decimal point) supported for the asset. */
+  decimals: number;
+}
+/** Available and total amounts for a specific currency. */
+export interface AmountDetail {
+  /** The amount that is currently available to be used. */
+  available: string;
+  /** The total amount, including the amount that is currently on hold. */
+  total: string;
+}
+/** Amount details denominated in different assets. - The keys represent the asset symbols (e.g., "btc", "usd"), - Each value contains available and total amounts. - There will always be an entry for the asset specified in the `asset` field. */
+export type BalanceAmountMap = { [key: string]: AmountDetail | undefined };
+/** A balance of an asset. */
+export interface Balance {
+  asset: BalancesAsset;
+  /** Amount details denominated in different assets. - The keys represent the asset symbols (e.g., "btc", "usd"), - Each value contains available and total amounts. - There will always be an entry for the asset specified in the `asset` field. */
+  amount: BalanceAmountMap;
 }
 export interface GetDelegationForEndUserRequest {
   /** The ID of the end user. */
@@ -2551,6 +2687,10 @@ export interface GetEvmSmartAccountByNameRequest {
   /** The name of the Smart Account. */
   name: string;
 }
+export interface GetFoundationAccountByIdRequest {
+  /** The ID of the account to retrieve. */
+  accountId: string;
+}
 export interface GetOnrampOrderRequest {
   /** The ID of the onramp order to retrieve. */
   orderId: string;
@@ -2646,6 +2786,8 @@ export interface GetPaymentSessionVoidRequest {
 export interface GetPolicyByIdRequest {
   /** The ID of the policy to get. */
   policyId: string;
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
 }
 export interface GetSolanaAccountRequest {
   /** The base58 encoded address of the Solana account. */
@@ -2710,44 +2852,6 @@ export interface GetUserOperationWithEndUserAccountRequest {
   userOpHash: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
-}
-export interface GetVaultRequest {
-  /** The ID of the vault to retrieve. */
-  vaultId: string;
-}
-/** The network on which the lend resource (catalog vault or vault) is deployed. */
-export type LendNetwork = "base";
-/** The lifecycle status of the vault. A vault is `pending` from creation until its deployment user operation succeeds onchain, then `active`. If the deployment user operation fails onchain, then the status is `failed`. */
-export type VaultStatus = "pending" | "active" | "failed";
-/** The current performance metrics of a vault. */
-export interface VaultMetrics {
-  /** The trailing 30-day net APY, in basis points, after all applicable performance fees. For example, `500` equates to 5%. Only present once sufficient history has been observed. */
-  apyBps?: number | undefined;
-  /** The time the APY metrics were last updated, in RFC 3339 format. Only present when `apyBps` is present. */
-  apyUpdatedAt?: string | undefined;
-  /** The total value locked in the vault, equivalent to the amount of funds deposited. It is expressed as a decimal string in standard unit denomination of the underlying asset. For example, `1000` equates to 1000 USDC. Only present once a TVL snapshot has been observed for the vault. */
-  tvl?: string | undefined;
-  /** The time the TVL metrics were last updated, in RFC 3339 format. Only present when `tvl` is present. */
-  tvlUpdatedAt?: string | undefined;
-}
-/** A vault created on top of a catalog vault. */
-export interface Vault {
-  vaultId: string;
-  /** The 0x-prefixed onchain address of the vault. The address is deterministic and known at creation; the vault deploys at this address once the deployment user operation is included onchain. */
-  address: string;
-  catalogVaultId: string;
-  /** Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee. */
-  performanceFeeBps: number;
-  /** The 0x-prefixed address that receives the vault's performance fees. */
-  feeRecipientAddress: string;
-  network: LendNetwork;
-  status: VaultStatus;
-  /** The time the vault was created, in RFC 3339 format. */
-  createdAt: string;
-  /** The symbol of the vault's underlying asset. */
-  underlyingAsset: string;
-  /** The vault's current metrics. Only present once at least one metrics snapshot has been observed for the vault. */
-  metrics?: VaultMetrics | undefined;
 }
 export type GetWalletAuthorizationOptionsRequestAddressesList = Array<string>;
 export interface GetWalletAuthorizationOptionsRequest {
@@ -2871,7 +2975,8 @@ export type WalletAuthorizationOptionsResponseOptionsList = Array<WalletAuthoriz
 /** A machine-readable code indicating why this address has no eligible authorization option. The enum is closed -- any value the server returns must be listed below. Adding a new code is a deliberate, coordinated API change; clients receiving an undocumented value should treat it as a server violating the spec. */
 export type IneligibleWalletAuthorizationAddressCode =
   | "insufficient_funds"
-  | "superseded_by_preferred_option";
+  | "superseded_by_preferred_option"
+  | "option_unavailable";
 /** Describes, for one enabled (network, asset) combination, what the payer would need to fund a source address with so that it becomes eligible to authorize the payment. Appears in the `fundsRequired` list of an ineligible address whose `code` is `insufficient_funds`. All amounts are human-readable decimal strings, formatted the same way as `WalletAuthorizationOption.amount`. */
 export interface WalletAuthorizationFundsRequirement {
   /** The symbol of the asset the payer would fund on this network. */
@@ -2883,7 +2988,7 @@ export interface WalletAuthorizationFundsRequirement {
   /** A decimal representation of the balance of `asset` the payer must hold on this `network` to become eligible to authorize the payment. */
   requiredBalance: string;
 }
-/** The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array. */
+/** The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array. Absent for every other `code`. For `option_unavailable` the address already holds enough funds. For `superseded_by_preferred_option` another option was preferred. */
 export type IneligibleWalletAuthorizationAddressFundsRequiredList =
   Array<WalletAuthorizationFundsRequirement>;
 /** A requested payer wallet address that has no eligible authorization option for this payment session, along with a machine- and human-readable reason. */
@@ -2894,7 +2999,7 @@ export interface IneligibleWalletAuthorizationAddress {
   code: IneligibleWalletAuthorizationAddressCode;
   /** A human-readable, English-language description of why this address has no eligible authorization option. Suitable for surfacing in product UIs -- does not contain personally identifiable information or internal infrastructure details. Clients that need localized strings should dispatch on `code` and provide their own translations. */
   message: string;
-  /** The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array. */
+  /** The funding options for this address, one entry per (network, asset) combination the payer could fund to become eligible. Only present when `code` is `insufficient_funds`, and honors the request's `network` and `asset` filters. May be an empty array. Absent for every other `code`. For `option_unavailable` the address already holds enough funds. For `superseded_by_preferred_option` another option was preferred. */
   fundsRequired?: IneligibleWalletAuthorizationAddressFundsRequiredList | undefined;
 }
 /** Requested payer addresses that have no eligible authorization option, each with a `code` explaining why. Empty when every requested address can authorize the payment. */
@@ -2910,6 +3015,85 @@ export interface WalletAuthorizationOptionsResponse {
 export interface GetWebhookSubscriptionRequest {
   /** Unique identifier for the webhook subscription. */
   subscriptionId: string;
+}
+export interface GetWebhookSubscriptionDeliveryRequest {
+  /** Unique identifier for the webhook subscription. */
+  subscriptionId: string;
+  /** Unique identifier for the webhook delivery attempt. */
+  deliveryId: string;
+}
+/** Outcome of the delivery attempt. The `result` indicates what the webhook system will do next. - `success`: The delivery succeeded. - `retryable_failure`: The delivery encountered a failure that is retryable, such as a timeout, 4xx or 5xx status code, or a transient connection error. - `permanent_failure`: The delivery encountered a non-retryable failure, such as a subscription configuration error or a disabled subscription. It will not be retried. */
+export type WebhookDeliveryAttemptResult = "success" | "retryable_failure" | "permanent_failure";
+export interface WebhookDeliveryAttemptRequestHeadersItem {
+  /** Name of the header. */
+  name: string;
+  /** Header value. User-supplied headers are always redacted. System-supplied headers are redacted only when sensitive. */
+  value: string;
+}
+/** Redacted list of headers sent in the request to the `target` URL. This list contains both: * The list of headers supplied by the user in the subscription's `headers` field (redacted). * The headers added by the system, such as `Content-Type`, `X-Webhook-Auth`, etc. */
+export type WebhookDeliveryAttemptRequestHeadersList =
+  Array<WebhookDeliveryAttemptRequestHeadersItem>;
+/** Outcome and timing of a single webhook delivery attempt. */
+export interface WebhookDeliveryAttempt {
+  /** Outcome of the delivery attempt. The `result` indicates what the webhook system will do next. - `success`: The delivery succeeded. - `retryable_failure`: The delivery encountered a failure that is retryable, such as a timeout, 4xx or 5xx status code, or a transient connection error. - `permanent_failure`: The delivery encountered a non-retryable failure, such as a subscription configuration error or a disabled subscription. It will not be retried. */
+  result: WebhookDeliveryAttemptResult;
+  /** Error message describing the failure, when available. */
+  errorMessage?: string | undefined;
+  /** Timestamp when this delivery was attempted. */
+  attemptedAt: string;
+  /** HTTP status code returned by the webhook target. This is helpful for debugging delivery attempt errors. This value is only supplied if there was a completed outgoing request to the `target` URL and a valid HTTP response was received. If the delivery attempt experienced a network error, subscription configuration error, or other error that prevented a status code from being received, this field is omitted. */
+  statusCode?: number | undefined;
+  /** Monotonically increasing attempt number for this matched event. The initial attempt is 1. A replayed match will have the same `eventId`, a new `matchId`, and a reset `attemptNumber` to 1. */
+  attemptNumber: number;
+  /** Redacted list of headers sent in the request to the `target` URL. This list contains both: * The list of headers supplied by the user in the subscription's `headers` field (redacted). * The headers added by the system, such as `Content-Type`, `X-Webhook-Auth`, etc. */
+  requestHeaders?: WebhookDeliveryAttemptRequestHeadersList | undefined;
+  /** URL of the webhook target. */
+  targetUrl?: string | undefined;
+}
+/** Details of a single webhook delivery attempt for an event and subscription. */
+export interface WebhookDeliveryResponse {
+  /** Unique identifier for this delivery attempt. */
+  deliveryId: string;
+  /** Unique identifier for the webhook match. */
+  matchId: string;
+  /** Unique identifier for the matched webhook event. */
+  eventId: string;
+  /** Unique identifier for the webhook subscription. */
+  subscriptionId: string;
+  attempt: WebhookDeliveryAttempt;
+}
+export interface GetWebhookSubscriptionMatchRequest {
+  /** Unique identifier for the webhook subscription. */
+  subscriptionId: string;
+  /** Unique identifier for the webhook matched event. */
+  matchId: string;
+}
+/** Current state of the matched event. - `retrying`: The event is currently being retried. For when the next attempt will occur, see `nextAttemptAt`. - `abandoned`: The event was abandoned. This means the subscription was disabled during the retry lifecycle. - `succeeded`: The event was successfully delivered to the `target` URL. - `failed`: The event delivery failed due to reaching the maximum number of retry attempts or other non-retryable failure such as a subscription misconfiguration. */
+export type WebhookMatchStatus = "retrying" | "abandoned" | "succeeded" | "failed";
+/** Details of an event that matched a webhook subscription. */
+export interface WebhookMatchResponse {
+  /** Unique identifier for the webhook event. */
+  eventId: string;
+  /** Unique identifier for the webhook match. */
+  matchId: string;
+  /** Unique identifier for the webhook subscription. */
+  subscriptionId: string;
+  /** The type of event that was delivered (e.g., "onchain.activity.detected"). */
+  eventType: string;
+  status: WebhookMatchStatus;
+  /** Timestamp when the underlying event was processed by the webhook system. If an event is replayed, a new `createdAt` will be recorded at the time of replay. */
+  createdAt: string;
+  /** Timestamp when the underlying event actually occurred. This is different from `createdAt`, which is the timestamp the event reached the webhook system and matched the subscription. If an event is replayed, the `occurredAt` timestamp will remain the same. */
+  occurredAt: string;
+  /** Timestamp when the matched event was successfully delivered to the `target` URL. Only present if `status` is `succeeded`. */
+  succeededAt?: string | undefined;
+  /** Number of delivery attempts so far. Includes the initial attempt and all retry attempts. */
+  attemptCount: number;
+  /** The payload of the event. */
+  payload?: unknown | undefined;
+  latestAttempt?: WebhookDeliveryAttempt | undefined;
+  /** Timestamp when the matched event will be retried. Only supplied if the matched event's `status` is `retrying`. */
+  nextAttemptAt?: string | undefined;
 }
 /** The type of key being imported. Determines what type of account will be associated for the end user. */
 export type ImportEndUserRequestKeyType = "evm" | "solana";
@@ -2950,6 +3134,22 @@ export interface OnrampVerificationInitiation {
   verificationId: string;
   /** The deadline for submitting the OTP code (10 minutes from now). */
   otpExpiresAt: string;
+}
+export interface ListBalancesRequest {
+  /** The unique identifier of the account. */
+  accountId: string;
+  /** The number of resources to return per page. */
+  pageSize?: number | undefined;
+  /** The token for the next page of resources, if any. */
+  pageToken?: string | undefined;
+}
+/** The list of balances. */
+export type ListBalancesResponseBalancesList = Array<Balance>;
+export interface ListBalancesResponse {
+  /** The list of balances. */
+  balances: ListBalancesResponseBalancesList;
+  /** The token for the next page of items, if any. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBorrowPositionsWithEndUserAccountRequest {
   /** The ID of the end user. */
@@ -3192,17 +3392,42 @@ export interface ListEvmTokenBalancesResponse {
   /** The token for the next page of items, if any. */
   nextPageToken?: string | undefined;
 }
-export type ListLendPositionsRequestVaultIdsList = Array<string>;
-export interface ListLendPositionsRequest {
-  /** The 0x-prefixed address of the EVM account or EVM Smart Account to list lend positions for. */
-  address: string;
-  /** Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to list positions in the vaults discovered for the address. */
-  vaultIds?: ListLendPositionsRequestVaultIdsList | undefined;
+export type ListFoundationAccountsRequestOwnerList = Array<string>;
+export interface ListFoundationAccountsRequest {
   /** The number of resources to return per page. */
   pageSize?: number | undefined;
   /** The token for the next page of resources, if any. */
   pageToken?: string | undefined;
+  /** Filter accounts by owner. Values can be specific Owner IDs or owner type wildcards. Multiple values can be combined as a comma-separated list. **Specific Owner IDs:** * `entity_<uuid>` - Accounts owned by a specific entity * `customer_<uuid>` - Accounts owned by a specific customer **Owner type wildcards:** * `entity` - All entity-owned accounts * `customer` - All customer-owned accounts **Examples:** * `owner=customer_af29...` - A specific customer's accounts * `owner=customer` - All customer accounts * `owner=entity,customer_af29...` - Entity accounts and a specific customer's accounts * When omitted, accounts with any owner are returned. */
+  owner?: ListFoundationAccountsRequestOwnerList | undefined;
+  /** Filter accounts by account type. When omitted, accounts of any type are returned. Combined with `owner` using AND. */
+  type?: AccountType | (string & {}) | undefined;
 }
+/** The list of accounts. */
+export type ListFoundationAccountsResponseAccountsList = Array<Account>;
+export interface ListFoundationAccountsResponse {
+  /** The list of accounts. */
+  accounts: ListFoundationAccountsResponseAccountsList;
+  /** The token for the next page of items, if any. */
+  nextPageToken?: string | undefined;
+}
+export type ListLendPositionsWithEndUserAccountRequestVaultIdsList = Array<string>;
+export interface ListLendPositionsWithEndUserAccountRequest {
+  /** The ID of the end user. */
+  userId: string;
+  /** The EVM address whose lend positions are requested. Must belong to the end user. */
+  address: string;
+  /** Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to use tracked discovery for the address. */
+  vaultIds?: ListLendPositionsWithEndUserAccountRequestVaultIdsList | undefined;
+  /** The number of resources to return per page. */
+  pageSize?: number | undefined;
+  /** The token for the next page of resources, if any. */
+  pageToken?: string | undefined;
+  /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
+  projectID?: string | undefined;
+}
+/** The network on which the lend resource (catalog vault or vault) is deployed. */
+export type LendNetwork = "base";
 /** An account's current share balance and underlying asset value in a lend vault. */
 export interface LendPosition {
   vaultId: string;
@@ -3215,10 +3440,10 @@ export interface LendPosition {
   assetBalance: string;
 }
 /** The lend positions on this page. Empty when no matching positions remain. */
-export type ListLendPositionsResponseLendPositionsList = Array<LendPosition>;
-export interface ListLendPositionsResponse {
+export type ListLendPositionsWithEndUserAccountResponseLendPositionsList = Array<LendPosition>;
+export interface ListLendPositionsWithEndUserAccountResponse {
   /** The lend positions on this page. Empty when no matching positions remain. */
-  lendPositions: ListLendPositionsResponseLendPositionsList;
+  lendPositions: ListLendPositionsWithEndUserAccountResponseLendPositionsList;
   /** The token for the next page of items, if any. */
   nextPageToken?: string | undefined;
 }
@@ -3302,11 +3527,13 @@ export interface ListPaymentSessionVoidsResponse {
 }
 export type ListPoliciesRequestScope = "project" | "account";
 export interface ListPoliciesRequest {
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
   /** The number of resources to return per page. */
   pageSize?: number | undefined;
   /** The token for the next page of resources, if any. */
   pageToken?: string | undefined;
-  /** The scope of the policies to return. If `project`, the response will include exactly one policy, which is the project-level policy. If `account`, the response will include all account-level policies for the developer's CDP Project. */
+  /** The scope of the policies to return for the group selected by `groupType`. If `project`, the response will include exactly one policy, which is that group's project-level policy. If `account`, the response will include all account-level policies of that group. */
   scope?: ListPoliciesRequestScope | (string & {}) | undefined;
 }
 /** The list of policies. */
@@ -3438,72 +3665,50 @@ export interface AccountTokenAddressesResponse {
   /** Total number of unique token addresses discovered. */
   totalCount?: number | undefined;
 }
-export interface ListVaultsRequest {
-  /** The number of vaults to return per page. */
+export interface ListWebhookSubscriptionDeliveriesRequest {
+  /** Unique identifier for the webhook subscription. */
+  subscriptionId: string;
+  /** The number of deliveries to return per page. */
   pageSize?: number | undefined;
   /** The token for the next page of resources, if any. */
   pageToken?: string | undefined;
+  /** Filter delivery attempts by a specific matched event ID. */
+  matchId?: string | undefined;
 }
-/** The list of vaults created by the project. */
-export type ListVaultsResponseVaultsList = Array<Vault>;
-export interface ListVaultsResponse {
-  /** The list of vaults created by the project. */
-  vaults: ListVaultsResponseVaultsList;
+/** The webhook delivery attempts, ordered by attemptedAt in descending order (most recent first). */
+export type ListWebhookSubscriptionDeliveriesResponseDeliveriesList =
+  Array<WebhookDeliveryResponse>;
+export interface ListWebhookSubscriptionDeliveriesResponse {
+  /** The webhook delivery attempts, ordered by attemptedAt in descending order (most recent first). */
+  deliveries: ListWebhookSubscriptionDeliveriesResponseDeliveriesList;
   /** The token for the next page of items, if any. */
   nextPageToken?: string | undefined;
 }
-export interface ListWebhookSubscriptionEventsRequest {
+export interface ListWebhookSubscriptionMatchesRequest {
   /** Unique identifier for the webhook subscription. */
   subscriptionId: string;
+  /** The number of matches to return per page. */
+  pageSize?: number | undefined;
+  /** The token for the next page of resources, if any. */
+  pageToken?: string | undefined;
   /** Filter by a specific event ID. */
   eventId?: string | undefined;
-  /** Filter events created at or after this timestamp (RFC 3339 format). */
+  /** Filter matched events created at or after this timestamp (RFC 3339 format). */
   minCreatedAt?: string | undefined;
-  /** Filter events created at or before this timestamp (RFC 3339 format). */
+  /** Filter matched events created at or before this timestamp (RFC 3339 format). */
   maxCreatedAt?: string | undefined;
   /** Filter by event type names (comma-separated). */
-  eventTypeNames?: string | undefined;
+  eventTypes?: string | undefined;
+  /** Filter matched events by status. */
+  status?: WebhookMatchStatus | (string & {}) | undefined;
 }
-/** Current delivery status of the event. */
-export type WebhookEventResponseStatus =
-  | "pending"
-  | "processing"
-  | "succeeded"
-  | "failed"
-  | "retrying";
-/** Details of the HTTP response received from the webhook target. */
-export interface WebhookEventResponseDetail {
-  /** HTTP status code returned by the webhook target. */
-  httpCode?: number | undefined;
-  /** Round-trip time of the webhook delivery in milliseconds. */
-  elapsedTimeMs?: number | undefined;
-  /** Response body returned by the webhook target. */
-  body?: string | undefined;
-  /** Error name if the delivery failed (e.g., timeout, connection_refused). */
-  errorName?: string | undefined;
-}
-/** Details of a webhook event delivery attempt for a subscription. */
-export interface WebhookEventResponse {
-  /** Unique identifier for the webhook event. */
-  eventId: string;
-  /** The type of event that was delivered (e.g., "onchain.activity.detected"). */
-  eventTypeName: string;
-  /** Current delivery status of the event. */
-  status: WebhookEventResponseStatus;
-  /** Timestamp when the event delivery attempt was created. */
-  createdAt: string;
-  /** Timestamp when the event was successfully delivered. Only present if status is "succeeded". */
-  succeededAt?: string | undefined;
-  /** Number of delivery retry attempts so far. */
-  retryCount: number;
-  response?: WebhookEventResponseDetail | undefined;
-}
-/** The list of webhook event delivery attempts. */
-export type WebhookEventListResponseEventsList = Array<WebhookEventResponse>;
-/** Response containing a list of webhook event delivery attempts. */
-export interface WebhookEventListResponse {
-  /** The list of webhook event delivery attempts. */
-  events: WebhookEventListResponseEventsList;
+/** The list of webhook events that match the `subscriptionId` specified. Events are sorted by `createdAt` in descending order (most recent first). */
+export type ListWebhookSubscriptionMatchesResponseMatchesList = Array<WebhookMatchResponse>;
+export interface ListWebhookSubscriptionMatchesResponse {
+  /** The list of webhook events that match the `subscriptionId` specified. Events are sorted by `createdAt` in descending order (most recent first). */
+  matches: ListWebhookSubscriptionMatchesResponseMatchesList;
+  /** The token for the next page of items, if any. */
+  nextPageToken?: string | undefined;
 }
 export interface ListWebhookSubscriptionsRequest {
   /** The number of subscriptions to return per page. */
@@ -3540,6 +3745,8 @@ export interface LookupEndUserResponse {
 export interface PausePolicyRequest {
   /** The ID of the policy to pause. */
   policyId: string;
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
   /** Optional future time at which the policy resumes automatically, at most 30 days from the request. If omitted, the policy stays paused until resumed. */
   resumeAt?: string | undefined;
 }
@@ -3569,39 +3776,10 @@ export interface PrepareUserOperationRequest {
   /** The EIP-8021 data suffix (hex-encoded) that enables transaction attribution for the user operation. */
   dataSuffix?: string | undefined;
 }
-export interface RedeemVaultFeesWithEvmAccountRequest {
-  /** The 0x-prefixed address of the EVM account that is the vault's fee recipient. */
-  address: string;
-  vaultId: string;
-  /** The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted. */
-  maxSlippageBps?: number | undefined;
-}
-/** The result of a vault fee redemption from an EVM account after broadcast. */
-export interface EoaVaultRedeemFeesResponse {
-  /** The hash of the broadcast fee redemption transaction, as a 0x-prefixed hex string. */
-  transactionHash: string;
-}
-export interface RedeemVaultFeesWithEvmSmartAccountRequest {
-  /** The 0x-prefixed address of the EVM Smart Account that is the vault's fee recipient. */
-  address: string;
-  vaultId: string;
-  /** The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted. */
-  maxSlippageBps?: number | undefined;
-  /** Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to redeem fees without holding native gas tokens. Cannot be used together with `paymasterUrl`. */
-  useCdpPaymaster?: boolean | undefined;
-  /** Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`. */
-  paymasterUrl?: string | undefined;
-  paymasterContext?: PaymasterContext | undefined;
-}
-/** The result of a vault fee redemption from an EVM Smart Account after broadcast. */
-export interface SmartAccountVaultRedeemFeesResponse {
-  /** The hash of the user operation executing the fee redemption, as a 0x-prefixed hex string. Poll `getUserOperation` for the operation's status. */
-  userOpHash: string;
-}
 export interface RefundPaymentSessionRequest {
   /** The unique identifier of the payment session. */
   paymentSessionId: string;
-  /** The source from which to fund the refund. Can be a CDP account or an onchain address. */
+  /** The source from which to fund the refund. Can be a CDP account, an onchain address, or a Coinbase retail account. */
   source: RefundSource;
   /** A decimal representation of the amount to refund, denominated in the session's `asset`. If omitted, the full remaining refundable amount is refunded. */
   amount?: string | undefined;
@@ -3704,6 +3882,8 @@ export interface RequestSolanaFaucetResponse {
 export interface ResumePolicyRequest {
   /** The ID of the policy to resume. */
   policyId: string;
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
 }
 export interface RevokeDelegationForEndUserRequest {
   /** The ID of the end user. */
@@ -4153,7 +4333,7 @@ export interface SignSolanaTransactionWithEndUserAccountResponse {
 }
 /** The version of the x402 protocol. */
 export type X402Version = 1 | 2;
-/** The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`. */
+/** The scheme of the payment protocol to use. - `exact`: pays exactly the amount the payment requirements ask for. - `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used. - `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction. */
 export type X402V2PaymentRequirementsScheme = "exact" | "upto" | "batch-settlement";
 /** The x402 v2 network identifier in CAIP-2 format. x402 v2 identifies networks by their CAIP-2 chain ID (e.g. `eip155:<chainId>` for EVM networks, `solana:<genesisHash>` for Solana). Supported networks: Base, Polygon, Arbitrum One, World Chain (EVM), Monad (EVM), and Solana. */
 export type X402V2Network =
@@ -4170,7 +4350,7 @@ export type X402V2Network =
 export type X402V2PaymentRequirementsExtraMap = { [key: string]: unknown | undefined };
 /** The x402 v2 payment requirements. Uses CAIP-2 network identifiers and supports `exact`, `upto`, and `batch-settlement` schemes. Carries only the payment fields (no resource metadata -- that is in the enclosing `x402V2PaymentPayload.resource`). */
 export interface X402V2PaymentRequirements {
-  /** The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`. */
+  /** The scheme of the payment protocol to use. - `exact`: pays exactly the amount the payment requirements ask for. - `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used. - `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction. */
   scheme: X402V2PaymentRequirementsScheme | (string & {});
   /** The network of the blockchain to send payment on in CAIP-2 format. */
   network: X402V2Network | (string & {});
@@ -4936,6 +5116,8 @@ export type SimulatePoliciesRequest =
   | SendEndUserSolAssetSimulationInput
   | CreateEndUserEvmSwapSimulationInput;
 export interface SimulatePoliciesRequest2 {
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
   body: SimulatePoliciesRequest;
 }
 /** Whether the real operation would be accepted or rejected. */
@@ -5317,6 +5499,16 @@ export interface OnrampVerificationConfirmation {
   /** The date and time when this verification expires for order placement. */
   verificationExpiresAt: string;
 }
+export interface UpdateAccountPolicyRequest {
+  /** The ID of the account whose policy to update. */
+  accountId: string;
+  accountPolicyId: string;
+}
+/** The policy applied to an account. */
+export interface AccountPolicy {
+  accountId: string;
+  accountPolicyId: string;
+}
 export interface UpdateEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account. The address does not need to be checksummed. */
   address: string;
@@ -5334,6 +5526,8 @@ export interface UpdateEvmSmartAccountRequest {
 export interface UpdatePolicyRequest {
   /** The ID of the policy to update. */
   policyId: string;
+  /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
+  groupType?: PolicyGroupType | (string & {}) | undefined;
   /** An optional human-readable description for the policy. Policy descriptions can consist of alphanumeric characters, spaces, commas, and periods, and be 50 characters or less. */
   description?: string | undefined;
   rules: PolicyRules;
@@ -5373,28 +5567,40 @@ export interface VoidPaymentSessionRequest {
   /** Optional customer-facing display data for this void, shown to the payer. Falls back to the session's `orderCode` when `referenceCode` is omitted. */
   customerDisplay?: OperationCustomerDisplay | undefined;
 }
-export interface WithdrawFromVaultWithEvmAccountRequest {
+export interface WithdrawFromVaultWithEndUserAccountRequest {
+  /** The ID of the end user. */
+  userId: string;
   /** The 0x-prefixed address of the EVM account to withdraw from. */
   address: string;
+  /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
+  projectID?: string | undefined;
   vaultId: string;
   amount?: string | undefined;
   withdrawAll?: boolean | undefined;
   receiver?: string | undefined;
   maxSlippageBps?: number | undefined;
+  /** The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
+  walletSecretId?: string | undefined;
 }
 /** The result of a vault withdrawal from an EOA after broadcast. */
 export interface EoaVaultWithdrawResponse {
   /** The hash of the broadcast withdrawal transaction, as a 0x-prefixed hex string. */
   transactionHash: string;
 }
-export interface WithdrawFromVaultWithEvmSmartAccountRequest {
+export interface WithdrawFromVaultWithEndUserEvmSmartAccountRequest {
+  /** The ID of the end user. */
+  userId: string;
   /** The 0x-prefixed address of the EVM Smart Account to withdraw from. */
   address: string;
+  /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
+  projectID?: string | undefined;
   vaultId: string;
   amount?: string | undefined;
   withdrawAll?: boolean | undefined;
   receiver?: string | undefined;
   maxSlippageBps?: number | undefined;
+  /** The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
+  walletSecretId?: string | undefined;
   useCdpPaymaster?: boolean | undefined;
   paymasterUrl?: string | undefined;
   paymasterContext?: PaymasterContext | undefined;
@@ -5448,8 +5654,8 @@ export const addEndUserSolanaAccount: API.OperationMethod<
   AddEndUserSolanaAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<AddEndUserSolanaAccountRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<AddEndUserSolanaAccountResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<AddEndUserSolanaAccountRequest>,
+  output: __S(1137, __c71, 1) as any as S.Schema<AddEndUserSolanaAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5466,8 +5672,8 @@ export const adjustBorrowPositionWithEndUserAccount: API.OperationMethod<
   AdjustBorrowPositionWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<AdjustBorrowPositionWithEndUserAccountRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(1424, __c89, 0) as any as S.Schema<AdjustBorrowPositionWithEndUserAccountRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5484,8 +5690,8 @@ export const authorizeCoinbasePaymentSession: API.OperationMethod<
   AuthorizeCoinbasePaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<AuthorizeCoinbasePaymentSessionRequest>,
-  output: __S(1584, __c99, 0) as any as S.Schema<Authorization>,
+  input: __S(1696, __c106, 0) as any as S.Schema<AuthorizeCoinbasePaymentSessionRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5502,8 +5708,8 @@ export const authorizeMandatePaymentSession: API.OperationMethod<
   AuthorizeMandatePaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<AuthorizeMandatePaymentSessionRequest>,
-  output: __S(1584, __c99, 0) as any as S.Schema<Authorization>,
+  input: __S(1984, __c124, 0) as any as S.Schema<AuthorizeMandatePaymentSessionRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5520,8 +5726,8 @@ export const authorizeWalletPaymentSession: API.OperationMethod<
   AuthorizeWalletPaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2018, __c126, 2) as any as S.Schema<AuthorizeWalletPaymentSessionRequest>,
-  output: __S(1584, __c99, 0) as any as S.Schema<Authorization>,
+  input: __S(2162, __c135, 2) as any as S.Schema<AuthorizeWalletPaymentSessionRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5538,8 +5744,8 @@ export const authorizeX402PaymentSession: API.OperationMethod<
   AuthorizeX402PaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<AuthorizeX402PaymentSessionRequest>,
-  output: __S(1584, __c99, 0) as any as S.Schema<Authorization>,
+  input: __S(2384, __c149, 0) as any as S.Schema<AuthorizeX402PaymentSessionRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5556,8 +5762,8 @@ export const cancelPaymentSession: API.OperationMethod<
   CancelPaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<CancelPaymentSessionRequest>,
-  output: __S(2549, __c159, 5) as any as S.Schema<PaymentSession>,
+  input: __S(2624, __c164, 0) as any as S.Schema<CancelPaymentSessionRequest>,
+  output: __S(2725, __c170, 5) as any as S.Schema<PaymentSession>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5574,8 +5780,8 @@ export const capturePaymentSession: API.OperationMethod<
   CapturePaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<CapturePaymentSessionRequest>,
-  output: __S(2576, __c161, 0) as any as S.Schema<Capture>,
+  input: __S(2928, __c183, 0) as any as S.Schema<CapturePaymentSessionRequest>,
+  output: __S(2752, __c172, 0) as any as S.Schema<Capture>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5593,7 +5799,7 @@ export const closeBorrowPositionWithEndUserAccount: API.OperationMethod<
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CloseBorrowPositionWithEndUserAccountRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5611,7 +5817,7 @@ export const createBorrowPositionWithEndUserAccount: API.OperationMethod<
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<CreateBorrowPositionWithEndUserAccountRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5628,8 +5834,8 @@ export const createDelegationForEndUserAccount: API.OperationMethod<
   CreateDelegationForEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<CreateDelegationForEndUserAccountRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<CreateDelegationForEndUserAccountResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateDelegationForEndUserAccountRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<CreateDelegationForEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5664,8 +5870,8 @@ export const createEndUser: API.OperationMethod<
   CreateEndUserError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(850, __c53, 2) as any as S.Schema<CreateEndUserRequest>,
-  output: __S(869, __c54, 5) as any as S.Schema<EndUser>,
+  input: __S(898, __c56, 2) as any as S.Schema<CreateEndUserRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<EndUser>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5682,8 +5888,8 @@ export const createEvmAccount: API.OperationMethod<
   CreateEvmAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<CreateEvmAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<EvmAccount>,
+  input: __S(992, __c62, 0) as any as S.Schema<CreateEvmAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<EvmAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5700,8 +5906,8 @@ export const createEvmEip7702Delegation: API.OperationMethod<
   CreateEvmEip7702DelegationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<CreateEvmEip7702DelegationRequest>,
-  output: __S(928, __c58, 0) as any as S.Schema<CreateEvmEip7702DelegationResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<CreateEvmEip7702DelegationRequest>,
+  output: __S(1040, __c65, 0) as any as S.Schema<CreateEvmEip7702DelegationResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5718,10 +5924,14 @@ export const createEvmEip7702DelegationWithEndUserAccount: API.OperationMethod<
   CreateEvmEip7702DelegationWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<CreateEvmEip7702DelegationWithEndUserAccountRequest>,
+  input: __S(
+    1056,
+    __c66,
+    0,
+  ) as any as S.Schema<CreateEvmEip7702DelegationWithEndUserAccountRequest>,
   output: __S(
-    928,
-    __c58,
+    1040,
+    __c65,
     0,
   ) as any as S.Schema<CreateEvmEip7702DelegationWithEndUserAccountResponse>,
   errors: [],
@@ -5740,14 +5950,32 @@ export const createEvmSmartAccount: API.OperationMethod<
   CreateEvmSmartAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<CreateEvmSmartAccountRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<EvmSmartAccount>,
+  input: __S(1072, __c67, 0) as any as S.Schema<CreateEvmSmartAccountRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<EvmSmartAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateEvmSmartAccount",
+}));
+
+export type CreateFoundationAccountError = CoinbaseOpError;
+/** Create account Create an account. Two ownership modes are supported: - **Entity-owned**: when `owner` is omitted, the account is owned by the Entity making the request. Returns an account with `owner: entity_<uuid>`. Omit `compliance`; it has no effect for Entity-owned accounts. - **Customer-owned**: pass a Customer ID as `owner` (e.g. `customer_af2937b0-9846-4fe7-bfe9-ccc22d935114`). The Customer must have the `custodyCrypto`, `custodyFiat`, and `custodyStablecoin` capabilities enabled, otherwise the request is rejected with `customer_not_authorized` (HTTP 403). `compliance.requesterIpAddress` is required; use the IP address of the end-customer who initiated the request (not the partner server's IP). */
+export const createFoundationAccount: API.OperationMethod<
+  CreateFoundationAccountRequest,
+  Account,
+  CreateFoundationAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1105, __c69, 1) as any as S.Schema<CreateFoundationAccountRequest>,
+  output: __S(1120, __c70, 0) as any as S.Schema<Account>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateFoundationAccount",
 }));
 
 export type CreateOnrampIosAttestationChallengeError = CoinbaseOpError;
@@ -5758,8 +5986,8 @@ export const createOnrampIosAttestationChallenge: API.OperationMethod<
   CreateOnrampIosAttestationChallengeError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<CreateOnrampIosAttestationChallengeRequest>,
-  output: __S(1008, __c63, 0) as any as S.Schema<IosAttestationChallenge>,
+  input: __S(1152, __c72, 0) as any as S.Schema<CreateOnrampIosAttestationChallengeRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<IosAttestationChallenge>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5776,8 +6004,8 @@ export const createOnrampMobileChallenge: API.OperationMethod<
   CreateOnrampMobileChallengeError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<CreateOnrampMobileChallengeRequest>,
-  output: __S(1008, __c63, 0) as any as S.Schema<OnrampMobileChallenge>,
+  input: __S(1184, __c74, 0) as any as S.Schema<CreateOnrampMobileChallengeRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<OnrampMobileChallenge>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5794,8 +6022,8 @@ export const createOnrampMobileSession: API.OperationMethod<
   CreateOnrampMobileSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1058, __c66, 2) as any as S.Schema<CreateOnrampMobileSessionRequest>,
-  output: __S(1059, __c66, 3) as any as S.Schema<CreateOnrampMobileSessionResponse>,
+  input: __S(1202, __c75, 2) as any as S.Schema<CreateOnrampMobileSessionRequest>,
+  output: __S(1203, __c75, 3) as any as S.Schema<CreateOnrampMobileSessionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5812,8 +6040,8 @@ export const createOnrampOrder: API.OperationMethod<
   CreateOnrampOrderError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<CreateOnrampOrderRequest>,
-  output: __S(1090, __c68, 2) as any as S.Schema<CreateOnrampOrderResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<CreateOnrampOrderRequest>,
+  output: __S(1234, __c77, 2) as any as S.Schema<CreateOnrampOrderResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5830,8 +6058,8 @@ export const createOnrampSession: API.OperationMethod<
   CreateOnrampSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<CreateOnrampSessionRequest>,
-  output: __S(1138, __c71, 2) as any as S.Schema<CreateOnrampSessionResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateOnrampSessionRequest>,
+  output: __S(1282, __c80, 2) as any as S.Schema<CreateOnrampSessionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5848,8 +6076,8 @@ export const createPaymentSession: API.OperationMethod<
   CreatePaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1153, __c72, 1) as any as S.Schema<CreatePaymentSessionRequest>,
-  output: __S(2549, __c159, 5) as any as S.Schema<PaymentSession>,
+  input: __S(1297, __c81, 1) as any as S.Schema<CreatePaymentSessionRequest>,
+  output: __S(2725, __c170, 5) as any as S.Schema<PaymentSession>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5866,8 +6094,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<Policy>,
+  input: __S(1312, __c82, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5884,8 +6112,8 @@ export const createSolanaAccount: API.OperationMethod<
   CreateSolanaAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CreateSolanaAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<SolanaAccount>,
+  input: __S(1344, __c84, 0) as any as S.Schema<CreateSolanaAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<SolanaAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5902,8 +6130,8 @@ export const createSpendPermission: API.OperationMethod<
   CreateSpendPermissionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<CreateSpendPermissionRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(1360, __c85, 0) as any as S.Schema<CreateSpendPermissionRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5920,14 +6148,32 @@ export const createWebhookSubscription: API.OperationMethod<
   CreateWebhookSubscriptionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<CreateWebhookSubscriptionRequest>,
-  output: __S(1266, __c79, 2) as any as S.Schema<WebhookSubscriptionResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateWebhookSubscriptionRequest>,
+  output: __S(1410, __c88, 2) as any as S.Schema<WebhookSubscriptionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateWebhookSubscription",
+}));
+
+export type DeleteAccountPolicyError = CoinbaseOpError;
+/** Delete account policy Removes the account-scoped policy applied to an account. The account is no longer governed by an account policy. The policy itself is not deleted and remains applied to other accounts. This operation is idempotent: removing the policy from an account that has no policy applied succeeds. */
+export const deleteAccountPolicy: API.OperationMethod<
+  DeleteAccountPolicyRequest,
+  DeleteAccountPolicyResponse,
+  DeleteAccountPolicyError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1472, __c92, 0) as any as S.Schema<DeleteAccountPolicyRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<DeleteAccountPolicyResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAccountPolicy",
 }));
 
 export type DeletePolicyError = CoinbaseOpError;
@@ -5938,8 +6184,8 @@ export const deletePolicy: API.OperationMethod<
   DeletePolicyError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<DeletePolicyRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<DeletePolicyResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<DeletePolicyRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<DeletePolicyResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5956,8 +6202,8 @@ export const deleteWebhookSubscription: API.OperationMethod<
   DeleteWebhookSubscriptionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<DeleteWebhookSubscriptionRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<DeleteWebhookSubscriptionResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<DeleteWebhookSubscriptionRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<DeleteWebhookSubscriptionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -5966,40 +6212,40 @@ export const deleteWebhookSubscription: API.OperationMethod<
   span: "DeleteWebhookSubscription",
 }));
 
-export type DepositToVaultWithEvmAccountError = CoinbaseOpError;
-/** Deposit into a vault with an EVM account Deposits the vault's underlying asset (e.g. USDC) from an EVM account into a vault. The account signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction. The transaction hash is returned in the response. For deposits from EVM Smart Accounts, use `depositToVaultWithEvmSmartAccount` instead. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. */
-export const depositToVaultWithEvmAccount: API.OperationMethod<
-  DepositToVaultWithEvmAccountRequest,
+export type DepositToVaultWithEndUserAccountError = CoinbaseOpError;
+/** Deposit into a vault Deposits the vault's underlying asset (e.g. USDC) from an end user's EVM account into a vault. The end user signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction. The transaction hash is returned in the response. For deposits from EVM Smart Accounts, use `depositToVaultWithEndUserEvmSmartAccount` instead. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. */
+export const depositToVaultWithEndUserAccount: API.OperationMethod<
+  DepositToVaultWithEndUserAccountRequest,
   EoaVaultDepositResponse,
-  DepositToVaultWithEvmAccountError,
+  DepositToVaultWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<DepositToVaultWithEvmAccountRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<EoaVaultDepositResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<DepositToVaultWithEndUserAccountRequest>,
+  output: __S(1552, __c97, 0) as any as S.Schema<EoaVaultDepositResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DepositToVaultWithEvmAccount",
+  span: "DepositToVaultWithEndUserAccount",
 }));
 
-export type DepositToVaultWithEvmSmartAccountError = CoinbaseOpError;
-/** Deposit into a vault with an EVM Smart Account Deposits the vault's underlying asset (e.g. USDC) from an EVM Smart Account into a vault. The Smart Account's owner must be a CDP EVM account. The token approval and deposit are batched into a single user operation, whose hash is returned in `userOpHash`. Because the approval and deposit execute atomically in a single user operation, no share-price guard is required. Poll `getUserOperation` until the user operation reaches a terminal status. For deposits from EVM accounts, use `depositToVaultWithEvmAccount` instead. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. */
-export const depositToVaultWithEvmSmartAccount: API.OperationMethod<
-  DepositToVaultWithEvmSmartAccountRequest,
+export type DepositToVaultWithEndUserEvmSmartAccountError = CoinbaseOpError;
+/** Deposit into a vault from a Smart Account Deposits the vault's underlying asset (e.g. USDC) from an end user's EVM Smart Account into a vault. The token approval and deposit are batched into a single user operation, whose hash is returned in `userOpHash`. Because the approval and deposit execute atomically in a single user operation, no share-price guard is required. Poll `getUserOperationWithEndUserAccount` until the user operation reaches a terminal status. For deposits from EOA accounts, use `depositToVaultWithEndUserAccount` instead. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. */
+export const depositToVaultWithEndUserEvmSmartAccount: API.OperationMethod<
+  DepositToVaultWithEndUserEvmSmartAccountRequest,
   SmartAccountVaultDepositResponse,
-  DepositToVaultWithEvmSmartAccountError,
+  DepositToVaultWithEndUserEvmSmartAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<DepositToVaultWithEvmSmartAccountRequest>,
-  output: __S(1424, __c89, 0) as any as S.Schema<SmartAccountVaultDepositResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<DepositToVaultWithEndUserEvmSmartAccountRequest>,
+  output: __S(1584, __c99, 0) as any as S.Schema<SmartAccountVaultDepositResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DepositToVaultWithEvmSmartAccount",
+  span: "DepositToVaultWithEndUserEvmSmartAccount",
 }));
 
 export type ExportEvmAccountError = CoinbaseOpError;
@@ -6010,8 +6256,8 @@ export const exportEvmAccount: API.OperationMethod<
   ExportEvmAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<ExportEvmAccountRequest>,
-  output: __S(1456, __c91, 0) as any as S.Schema<ExportEvmAccountResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<ExportEvmAccountRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ExportEvmAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6028,8 +6274,8 @@ export const exportEvmAccountByName: API.OperationMethod<
   ExportEvmAccountByNameError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<ExportEvmAccountByNameRequest>,
-  output: __S(1456, __c91, 0) as any as S.Schema<ExportEvmAccountByNameResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<ExportEvmAccountByNameRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ExportEvmAccountByNameResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6046,8 +6292,8 @@ export const exportSolanaAccount: API.OperationMethod<
   ExportSolanaAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<ExportSolanaAccountRequest>,
-  output: __S(1456, __c91, 0) as any as S.Schema<ExportSolanaAccountResponse>,
+  input: __S(1648, __c103, 0) as any as S.Schema<ExportSolanaAccountRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ExportSolanaAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6064,14 +6310,50 @@ export const exportSolanaAccountByName: API.OperationMethod<
   ExportSolanaAccountByNameError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<ExportSolanaAccountByNameRequest>,
-  output: __S(1456, __c91, 0) as any as S.Schema<ExportSolanaAccountByNameResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<ExportSolanaAccountByNameRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ExportSolanaAccountByNameResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExportSolanaAccountByName",
+}));
+
+export type GetAccountPolicyError = CoinbaseOpError;
+/** Get account policy Returns the account-scoped policy applied to an account. `accountPolicyId` is omitted when no policy is applied. */
+export const getAccountPolicy: API.OperationMethod<
+  GetAccountPolicyRequest,
+  AppliedAccountPolicy,
+  GetAccountPolicyError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1680, __c105, 0) as any as S.Schema<GetAccountPolicyRequest>,
+  output: __S(1681, __c105, 1) as any as S.Schema<AppliedAccountPolicy>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAccountPolicy",
+}));
+
+export type GetBalanceByAssetError = CoinbaseOpError;
+/** Get balance for account Get the balance for an account by asset. */
+export const getBalanceByAsset: API.OperationMethod<
+  GetBalanceByAssetRequest,
+  Balance,
+  GetBalanceByAssetError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1776, __c111, 0) as any as S.Schema<GetBalanceByAssetRequest>,
+  output: __S(1795, __c112, 3) as any as S.Schema<Balance>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBalanceByAsset",
 }));
 
 export type GetDelegationForEndUserError = CoinbaseOpError;
@@ -6082,8 +6364,8 @@ export const getDelegationForEndUser: API.OperationMethod<
   GetDelegationForEndUserError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<GetDelegationForEndUserRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetDelegationForEndUserResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<GetDelegationForEndUserRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<GetDelegationForEndUserResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6100,8 +6382,8 @@ export const getDelegationForEndUserAccount: API.OperationMethod<
   GetDelegationForEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<GetDelegationForEndUserAccountRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetDelegationForEndUserAccountResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<GetDelegationForEndUserAccountRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<GetDelegationForEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6118,7 +6400,7 @@ export const getDisbursement: API.OperationMethod<
   GetDisbursementError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<GetDisbursementRequest>,
+  input: __S(1840, __c115, 0) as any as S.Schema<GetDisbursementRequest>,
   output: __S(722, __c45, 2) as any as S.Schema<Disbursement>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
@@ -6136,8 +6418,8 @@ export const getEndUser: API.OperationMethod<
   GetEndUserError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<GetEndUserRequest>,
-  output: __S(869, __c54, 5) as any as S.Schema<EndUser>,
+  input: __S(1856, __c116, 0) as any as S.Schema<GetEndUserRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<EndUser>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6154,8 +6436,8 @@ export const getEvmAccount: API.OperationMethod<
   GetEvmAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<GetEvmAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<EvmAccount>,
+  input: __S(1872, __c117, 0) as any as S.Schema<GetEvmAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<EvmAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6172,8 +6454,8 @@ export const getEvmAccountByName: API.OperationMethod<
   GetEvmAccountByNameError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<GetEvmAccountByNameRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<EvmAccount>,
+  input: __S(1888, __c118, 0) as any as S.Schema<GetEvmAccountByNameRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<EvmAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6190,8 +6472,8 @@ export const getEvmBorrowProduct: API.OperationMethod<
   GetEvmBorrowProductError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<GetEvmBorrowProductRequest>,
-  output: __S(1735, __c108, 7) as any as S.Schema<BorrowProduct>,
+  input: __S(1904, __c119, 0) as any as S.Schema<GetEvmBorrowProductRequest>,
+  output: __S(1943, __c121, 7) as any as S.Schema<BorrowProduct>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6208,8 +6490,8 @@ export const getEvmEip7702DelegationOperation: API.OperationMethod<
   GetEvmEip7702DelegationOperationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<GetEvmEip7702DelegationOperationRequest>,
-  output: __S(1745, __c109, 1) as any as S.Schema<EvmEip7702DelegationOperation>,
+  input: __S(1952, __c122, 0) as any as S.Schema<GetEvmEip7702DelegationOperationRequest>,
+  output: __S(1953, __c122, 1) as any as S.Schema<EvmEip7702DelegationOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6226,8 +6508,8 @@ export const getEvmSmartAccount: API.OperationMethod<
   GetEvmSmartAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<GetEvmSmartAccountRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<EvmSmartAccount>,
+  input: __S(1968, __c123, 0) as any as S.Schema<GetEvmSmartAccountRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<EvmSmartAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6244,14 +6526,32 @@ export const getEvmSmartAccountByName: API.OperationMethod<
   GetEvmSmartAccountByNameError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetEvmSmartAccountByNameRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<EvmSmartAccount>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetEvmSmartAccountByNameRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<EvmSmartAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEvmSmartAccountByName",
+}));
+
+export type GetFoundationAccountByIdError = CoinbaseOpError;
+/** Get account Get an account by its ID. */
+export const getFoundationAccountById: API.OperationMethod<
+  GetFoundationAccountByIdRequest,
+  Account,
+  GetFoundationAccountByIdError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2016, __c126, 0) as any as S.Schema<GetFoundationAccountByIdRequest>,
+  output: __S(1120, __c70, 0) as any as S.Schema<Account>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFoundationAccountById",
 }));
 
 export type GetOnrampOrderError = CoinbaseOpError;
@@ -6262,8 +6562,8 @@ export const getOnrampOrder: API.OperationMethod<
   GetOnrampOrderError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<GetOnrampOrderRequest>,
-  output: __S(1793, __c112, 1) as any as S.Schema<GetOnrampOrderResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<GetOnrampOrderRequest>,
+  output: __S(2033, __c127, 1) as any as S.Schema<GetOnrampOrderResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6280,8 +6580,8 @@ export const getOnrampUserLimits: API.OperationMethod<
   GetOnrampUserLimitsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetOnrampUserLimitsRequest>,
-  output: __S(1815, __c113, 7) as any as S.Schema<GetOnrampUserLimitsResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<GetOnrampUserLimitsRequest>,
+  output: __S(2055, __c128, 7) as any as S.Schema<GetOnrampUserLimitsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6298,8 +6598,8 @@ export const getPaymentSession: API.OperationMethod<
   GetPaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<GetPaymentSessionRequest>,
-  output: __S(2549, __c159, 5) as any as S.Schema<PaymentSession>,
+  input: __S(2064, __c129, 0) as any as S.Schema<GetPaymentSessionRequest>,
+  output: __S(2725, __c170, 5) as any as S.Schema<PaymentSession>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6316,8 +6616,8 @@ export const getPaymentSessionAuthorization: API.OperationMethod<
   GetPaymentSessionAuthorizationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<GetPaymentSessionAuthorizationRequest>,
-  output: __S(1584, __c99, 0) as any as S.Schema<Authorization>,
+  input: __S(2080, __c130, 0) as any as S.Schema<GetPaymentSessionAuthorizationRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6334,8 +6634,8 @@ export const getPaymentSessionCapture: API.OperationMethod<
   GetPaymentSessionCaptureError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<GetPaymentSessionCaptureRequest>,
-  output: __S(2576, __c161, 0) as any as S.Schema<Capture>,
+  input: __S(2096, __c131, 0) as any as S.Schema<GetPaymentSessionCaptureRequest>,
+  output: __S(2752, __c172, 0) as any as S.Schema<Capture>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6352,8 +6652,8 @@ export const getPaymentSessionRefund: API.OperationMethod<
   GetPaymentSessionRefundError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetPaymentSessionRefundRequest>,
-  output: __S(2464, __c154, 0) as any as S.Schema<Refund>,
+  input: __S(2112, __c132, 0) as any as S.Schema<GetPaymentSessionRefundRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<Refund>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6370,8 +6670,8 @@ export const getPaymentSessionVoid: API.OperationMethod<
   GetPaymentSessionVoidError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetPaymentSessionVoidRequest>,
-  output: __S(2480, __c155, 0) as any as S.Schema<Void>,
+  input: __S(2128, __c133, 0) as any as S.Schema<GetPaymentSessionVoidRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<Void>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6388,8 +6688,8 @@ export const getPolicyById: API.OperationMethod<
   GetPolicyByIdError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<GetPolicyByIdRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<Policy>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetPolicyByIdRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6406,8 +6706,8 @@ export const getSolanaAccount: API.OperationMethod<
   GetSolanaAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<GetSolanaAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<SolanaAccount>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetSolanaAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<SolanaAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6424,8 +6724,8 @@ export const getSolanaAccountByName: API.OperationMethod<
   GetSolanaAccountByNameError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetSolanaAccountByNameRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<SolanaAccount>,
+  input: __S(2192, __c137, 0) as any as S.Schema<GetSolanaAccountByNameRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<SolanaAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6442,8 +6742,8 @@ export const getSQLGrammar: API.OperationMethod<
   GetSQLGrammarError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetSQLGrammarRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<GetSQLGrammarResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<GetSQLGrammarRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<GetSQLGrammarResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6460,8 +6760,8 @@ export const getSQLSchema: API.OperationMethod<
   GetSQLSchemaError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<GetSQLSchemaRequest>,
-  output: __S(1989, __c124, 5) as any as S.Schema<OnchainDataSchemaResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<GetSQLSchemaRequest>,
+  output: __S(2229, __c139, 5) as any as S.Schema<OnchainDataSchemaResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6478,8 +6778,8 @@ export const getUserOperation: API.OperationMethod<
   GetUserOperationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetUserOperationRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(2240, __c140, 0) as any as S.Schema<GetUserOperationRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6496,8 +6796,8 @@ export const getUserOperationWithEndUserAccount: API.OperationMethod<
   GetUserOperationWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetUserOperationWithEndUserAccountRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(2256, __c141, 0) as any as S.Schema<GetUserOperationWithEndUserAccountRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6506,34 +6806,16 @@ export const getUserOperationWithEndUserAccount: API.OperationMethod<
   span: "GetUserOperationWithEndUserAccount",
 }));
 
-export type GetVaultError = CoinbaseOpError;
-/** Get a vault Retrieves a vault created by the project, including its current metrics such as APY and TVL. */
-export const getVault: API.OperationMethod<
-  GetVaultRequest,
-  Vault,
-  GetVaultError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<GetVaultRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<Vault>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetVault",
-}));
-
 export type GetWalletAuthorizationOptionsError = CoinbaseOpError;
-/** Get wallet authorization options Returns the available wallet authorization options for a payment session. The session must be in `created` status. Provide one or more payer wallet addresses as query parameters. Each option specifies the currency, amount, network, and payloads the payer must sign to authorize the payment. Present the options to the payer and let them choose one, then call **Authorize Wallet** with the selected option. This is a stateless read operation -- the session is not modified. If a requested address has no eligible authorization options (e.g. insufficient funds), it appears in `ineligibleAddresses` with a `code` and `message` instead of being absent from `options`. When an address is ineligible because of `insufficient_funds`, its `fundsRequired` array lists, per enabled (network, asset) combination, the current balance and required balance the payer needs to become eligible. */
+/** Get wallet authorization options Returns the available wallet authorization options for a payment session. The session must be in `created` status. Provide one or more payer wallet addresses as query parameters. Each option specifies the currency, amount, network, and payloads the payer must sign to authorize the payment. Present the options to the payer and let them choose one, then call **Authorize Wallet** with the selected option. This is a stateless read operation -- the session is not modified. If a requested address has no eligible authorization options (e.g. insufficient funds), it appears in `ineligibleAddresses` with a `code` and `message` instead of being absent from `options`. When an address is ineligible because of `insufficient_funds`, its `fundsRequired` array lists, per enabled (network, asset) combination, the current balance and required balance the payer needs to become eligible. Only the preferred funding route for each asset is quoted. When an address holds enough funds but that route cannot be quoted, for example because the quote rejected the amount, the address appears with `code: option_unavailable` and no `fundsRequired`. A same-network route on the settlement network does not need a cross-chain quote, so it stays available when the quote provider is unavailable. */
 export const getWalletAuthorizationOptions: API.OperationMethod<
   GetWalletAuthorizationOptionsRequest,
   WalletAuthorizationOptionsResponse,
   GetWalletAuthorizationOptionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2081, __c130, 1) as any as S.Schema<GetWalletAuthorizationOptionsRequest>,
-  output: __S(2089, __c130, 9) as any as S.Schema<WalletAuthorizationOptionsResponse>,
+  input: __S(2273, __c142, 1) as any as S.Schema<GetWalletAuthorizationOptionsRequest>,
+  output: __S(2281, __c142, 9) as any as S.Schema<WalletAuthorizationOptionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6550,14 +6832,50 @@ export const getWebhookSubscription: API.OperationMethod<
   GetWebhookSubscriptionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<GetWebhookSubscriptionRequest>,
-  output: __S(1266, __c79, 2) as any as S.Schema<WebhookSubscriptionResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<GetWebhookSubscriptionRequest>,
+  output: __S(1410, __c88, 2) as any as S.Schema<WebhookSubscriptionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWebhookSubscription",
+}));
+
+export type GetWebhookSubscriptionDeliveryError = CoinbaseOpError;
+/** Get webhook subscription delivery Retrieve a single webhook delivery attempt for a subscription, including its event ID, attempt number, and attempt details. */
+export const getWebhookSubscriptionDelivery: API.OperationMethod<
+  GetWebhookSubscriptionDeliveryRequest,
+  WebhookDeliveryResponse,
+  GetWebhookSubscriptionDeliveryError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2304, __c144, 0) as any as S.Schema<GetWebhookSubscriptionDeliveryRequest>,
+  output: __S(2336, __c146, 0) as any as S.Schema<WebhookDeliveryResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWebhookSubscriptionDelivery",
+}));
+
+export type GetWebhookSubscriptionMatchError = CoinbaseOpError;
+/** Get webhook subscription matched event Retrieve a specific webhook matched event for a subscription, including its payload, delivery state, attempt count, and latest delivery attempt details. */
+export const getWebhookSubscriptionMatch: API.OperationMethod<
+  GetWebhookSubscriptionMatchRequest,
+  WebhookMatchResponse,
+  GetWebhookSubscriptionMatchError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2352, __c147, 0) as any as S.Schema<GetWebhookSubscriptionMatchRequest>,
+  output: __S(2368, __c148, 0) as any as S.Schema<WebhookMatchResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWebhookSubscriptionMatch",
 }));
 
 export type ImportEndUserError = CoinbaseOpError;
@@ -6568,8 +6886,8 @@ export const importEndUser: API.OperationMethod<
   ImportEndUserError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<ImportEndUserRequest>,
-  output: __S(869, __c54, 5) as any as S.Schema<EndUser>,
+  input: __S(2400, __c150, 0) as any as S.Schema<ImportEndUserRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<EndUser>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6586,8 +6904,8 @@ export const importEvmAccount: API.OperationMethod<
   ImportEvmAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<ImportEvmAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<EvmAccount>,
+  input: __S(2416, __c151, 0) as any as S.Schema<ImportEvmAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<EvmAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6604,8 +6922,8 @@ export const importSolanaAccount: API.OperationMethod<
   ImportSolanaAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<ImportSolanaAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<SolanaAccount>,
+  input: __S(2432, __c152, 0) as any as S.Schema<ImportSolanaAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<SolanaAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6622,14 +6940,32 @@ export const initiateOnrampVerification: API.OperationMethod<
   InitiateOnrampVerificationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<InitiateOnrampVerificationRequest>,
-  output: __S(2161, __c135, 1) as any as S.Schema<OnrampVerificationInitiation>,
+  input: __S(2448, __c153, 0) as any as S.Schema<InitiateOnrampVerificationRequest>,
+  output: __S(2449, __c153, 1) as any as S.Schema<OnrampVerificationInitiation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InitiateOnrampVerification",
+}));
+
+export type ListBalancesError = CoinbaseOpError;
+/** List balances for account List the balances for an account. Results are sorted by native-fiat equivalent balance in descending order. */
+export const listBalances: API.OperationMethod<
+  ListBalancesRequest,
+  ListBalancesResponse,
+  ListBalancesError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2464, __c154, 0) as any as S.Schema<ListBalancesRequest>,
+  output: __S(2466, __c154, 2) as any as S.Schema<ListBalancesResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListBalances",
 }));
 
 export type ListBorrowPositionsWithEndUserAccountError = CoinbaseOpError;
@@ -6640,8 +6976,8 @@ export const listBorrowPositionsWithEndUserAccount: API.OperationMethod<
   ListBorrowPositionsWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<ListBorrowPositionsWithEndUserAccountRequest>,
-  output: __S(2184, __c136, 8) as any as S.Schema<ListBorrowPositionsWithEndUserAccountResponse>,
+  input: __S(2480, __c155, 0) as any as S.Schema<ListBorrowPositionsWithEndUserAccountRequest>,
+  output: __S(2488, __c155, 8) as any as S.Schema<ListBorrowPositionsWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6658,8 +6994,8 @@ export const listDataTokenBalances: API.OperationMethod<
   ListDataTokenBalancesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<ListDataTokenBalancesRequest>,
-  output: __S(2211, __c138, 3) as any as S.Schema<ListDataTokenBalancesResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<ListDataTokenBalancesRequest>,
+  output: __S(2515, __c157, 3) as any as S.Schema<ListDataTokenBalancesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6676,8 +7012,8 @@ export const listDisbursements: API.OperationMethod<
   ListDisbursementsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<ListDisbursementsRequest>,
-  output: __S(2258, __c141, 2) as any as S.Schema<ListDisbursementsResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<ListDisbursementsRequest>,
+  output: __S(2546, __c159, 2) as any as S.Schema<ListDisbursementsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6694,8 +7030,8 @@ export const listEndUsers: API.OperationMethod<
   ListEndUsersError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<ListEndUsersRequest>,
-  output: __S(2273, __c142, 1) as any as S.Schema<ListEndUsersResponse>,
+  input: __S(2560, __c160, 0) as any as S.Schema<ListEndUsersRequest>,
+  output: __S(2561, __c160, 1) as any as S.Schema<ListEndUsersResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6712,8 +7048,8 @@ export const listEvmAccounts: API.OperationMethod<
   ListEvmAccountsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<ListEvmAccountsRequest>,
-  output: __S(2321, __c145, 1) as any as S.Schema<ListEvmAccountsResponse>,
+  input: __S(2592, __c162, 0) as any as S.Schema<ListEvmAccountsRequest>,
+  output: __S(2609, __c163, 1) as any as S.Schema<ListEvmAccountsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6730,8 +7066,8 @@ export const listEvmBorrowProducts: API.OperationMethod<
   ListEvmBorrowProductsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<ListEvmBorrowProductsRequest>,
-  output: __S(2338, __c146, 2) as any as S.Schema<ListEvmBorrowProductsResponse>,
+  input: __S(2768, __c173, 0) as any as S.Schema<ListEvmBorrowProductsRequest>,
+  output: __S(2770, __c173, 2) as any as S.Schema<ListEvmBorrowProductsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6748,8 +7084,8 @@ export const listEvmSmartAccounts: API.OperationMethod<
   ListEvmSmartAccountsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<ListEvmSmartAccountsRequest>,
-  output: __S(2354, __c147, 2) as any as S.Schema<ListEvmSmartAccountsResponse>,
+  input: __S(2784, __c174, 0) as any as S.Schema<ListEvmSmartAccountsRequest>,
+  output: __S(2786, __c174, 2) as any as S.Schema<ListEvmSmartAccountsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6766,8 +7102,8 @@ export const listEvmTokenBalances: API.OperationMethod<
   ListEvmTokenBalancesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<ListEvmTokenBalancesRequest>,
-  output: __S(2211, __c138, 3) as any as S.Schema<ListEvmTokenBalancesResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<ListEvmTokenBalancesRequest>,
+  output: __S(2515, __c157, 3) as any as S.Schema<ListEvmTokenBalancesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6776,22 +7112,40 @@ export const listEvmTokenBalances: API.OperationMethod<
   span: "ListEvmTokenBalances",
 }));
 
-export type ListLendPositionsError = CoinbaseOpError;
-/** List lend positions Lists non-zero lend positions for an EVM account or EVM Smart Account in the project. Each position reports the account's vault share balance and its current value in the vault's underlying asset. When `vaultIds` is omitted, only vaults where the address received shares through a Lend deposit are listed. Shares received any other way are not discovered, including transfers, deposits made outside the Lend deposit APIs, and fee shares CDP distributes to a vault's fee recipient, so an empty list does not mean the address holds no shares. Supply `vaultIds` to read specific project-owned vaults. Positions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances, so positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur. */
-export const listLendPositions: API.OperationMethod<
-  ListLendPositionsRequest,
-  ListLendPositionsResponse,
-  ListLendPositionsError,
+export type ListFoundationAccountsError = CoinbaseOpError;
+/** List accounts List all accounts. The API will return all accounts that the API Key has Permissions to access. You can filter the results by using query parameters, which will be treated as a single conjunction (i.e. AND). Results are sorted by creation date in descending order (newest first). */
+export const listFoundationAccounts: API.OperationMethod<
+  ListFoundationAccountsRequest,
+  ListFoundationAccountsResponse,
+  ListFoundationAccountsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<ListLendPositionsRequest>,
-  output: __S(2387, __c149, 3) as any as S.Schema<ListLendPositionsResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<ListFoundationAccountsRequest>,
+  output: __S(2818, __c176, 2) as any as S.Schema<ListFoundationAccountsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListLendPositions",
+  span: "ListFoundationAccounts",
+}));
+
+export type ListLendPositionsWithEndUserAccountError = CoinbaseOpError;
+/** List lend positions Lists non-zero lend positions held by an end user's EVM address, which can be an externally owned account or a smart account belonging to the end user. Only positions in vaults belonging to the authenticated project are returned. When `vaultIds` is omitted, discovery uses vaults previously tracked for the address through a successful deposit-calldata request. Deposits or share transfers performed outside that flow do not automatically register new vaults for discovery. Supply `vaultIds` to read specific project-owned vaults. Positions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances. Positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur. */
+export const listLendPositionsWithEndUserAccount: API.OperationMethod<
+  ListLendPositionsWithEndUserAccountRequest,
+  ListLendPositionsWithEndUserAccountResponse,
+  ListLendPositionsWithEndUserAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2832, __c177, 0) as any as S.Schema<ListLendPositionsWithEndUserAccountRequest>,
+  output: __S(2835, __c177, 3) as any as S.Schema<ListLendPositionsWithEndUserAccountResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLendPositionsWithEndUserAccount",
 }));
 
 export type ListPaymentSessionAuthorizationsError = CoinbaseOpError;
@@ -6802,8 +7156,8 @@ export const listPaymentSessionAuthorizations: API.OperationMethod<
   ListPaymentSessionAuthorizationsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<ListPaymentSessionAuthorizationsRequest>,
-  output: __S(2401, __c150, 1) as any as S.Schema<ListPaymentSessionAuthorizationsResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<ListPaymentSessionAuthorizationsRequest>,
+  output: __S(2849, __c178, 1) as any as S.Schema<ListPaymentSessionAuthorizationsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6820,8 +7174,8 @@ export const listPaymentSessionCaptures: API.OperationMethod<
   ListPaymentSessionCapturesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<ListPaymentSessionCapturesRequest>,
-  output: __S(2417, __c151, 1) as any as S.Schema<ListPaymentSessionCapturesResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<ListPaymentSessionCapturesRequest>,
+  output: __S(2865, __c179, 1) as any as S.Schema<ListPaymentSessionCapturesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6838,8 +7192,8 @@ export const listPaymentSessionRefunds: API.OperationMethod<
   ListPaymentSessionRefundsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<ListPaymentSessionRefundsRequest>,
-  output: __S(2433, __c152, 1) as any as S.Schema<ListPaymentSessionRefundsResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<ListPaymentSessionRefundsRequest>,
+  output: __S(2881, __c180, 1) as any as S.Schema<ListPaymentSessionRefundsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6856,8 +7210,8 @@ export const listPaymentSessions: API.OperationMethod<
   ListPaymentSessionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<ListPaymentSessionsRequest>,
-  output: __S(2594, __c162, 2) as any as S.Schema<ListPaymentSessionsResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<ListPaymentSessionsRequest>,
+  output: __S(2898, __c181, 2) as any as S.Schema<ListPaymentSessionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6874,8 +7228,8 @@ export const listPaymentSessionVoids: API.OperationMethod<
   ListPaymentSessionVoidsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<ListPaymentSessionVoidsRequest>,
-  output: __S(2609, __c163, 1) as any as S.Schema<ListPaymentSessionVoidsResponse>,
+  input: __S(2912, __c182, 0) as any as S.Schema<ListPaymentSessionVoidsRequest>,
+  output: __S(2913, __c182, 1) as any as S.Schema<ListPaymentSessionVoidsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6885,15 +7239,15 @@ export const listPaymentSessionVoids: API.OperationMethod<
 }));
 
 export type ListPoliciesError = CoinbaseOpError;
-/** List policies Lists the policies belonging to the developer's CDP Project. Use the `scope` parameter to filter the policies by scope. The response is paginated, and by default, returns 20 policies per page. */
+/** List policies Lists the project's policies by default, or the entity's policies when `groupType=entity`. Use the `scope` parameter to filter the policies by scope. The response is paginated, and by default, returns 20 policies per page. */
 export const listPolicies: API.OperationMethod<
   ListPoliciesRequest,
   ListPoliciesResponse,
   ListPoliciesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(2626, __c164, 2) as any as S.Schema<ListPoliciesResponse>,
+  input: __S(2944, __c184, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(2946, __c184, 2) as any as S.Schema<ListPoliciesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6910,8 +7264,8 @@ export const listSolanaAccounts: API.OperationMethod<
   ListSolanaAccountsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<ListSolanaAccountsRequest>,
-  output: __S(2321, __c145, 1) as any as S.Schema<ListSolanaAccountsResponse>,
+  input: __S(2960, __c185, 0) as any as S.Schema<ListSolanaAccountsRequest>,
+  output: __S(2609, __c163, 1) as any as S.Schema<ListSolanaAccountsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6928,8 +7282,8 @@ export const listSolanaTokenBalances: API.OperationMethod<
   ListSolanaTokenBalancesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<ListSolanaTokenBalancesRequest>,
-  output: __S(2660, __c166, 4) as any as S.Schema<ListSolanaTokenBalancesResponse>,
+  input: __S(2976, __c186, 0) as any as S.Schema<ListSolanaTokenBalancesRequest>,
+  output: __S(2980, __c186, 4) as any as S.Schema<ListSolanaTokenBalancesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6946,8 +7300,8 @@ export const listSpendPermissions: API.OperationMethod<
   ListSpendPermissionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<ListSpendPermissionsRequest>,
-  output: __S(2676, __c167, 4) as any as S.Schema<ListSpendPermissionsResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<ListSpendPermissionsRequest>,
+  output: __S(2996, __c187, 4) as any as S.Schema<ListSpendPermissionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6964,8 +7318,8 @@ export const listTokensForAccount: API.OperationMethod<
   ListTokensForAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<ListTokensForAccountRequest>,
-  output: __S(2689, __c168, 1) as any as S.Schema<AccountTokenAddressesResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<ListTokensForAccountRequest>,
+  output: __S(3009, __c188, 1) as any as S.Schema<AccountTokenAddressesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -6974,40 +7328,40 @@ export const listTokensForAccount: API.OperationMethod<
   span: "ListTokensForAccount",
 }));
 
-export type ListVaultsError = CoinbaseOpError;
-/** List vaults Lists the vaults created by the project. Use `pageSize` and `pageToken` to page through the results. Each vault includes its current metrics, when a metrics snapshot has been observed for it. */
-export const listVaults: API.OperationMethod<
-  ListVaultsRequest,
-  ListVaultsResponse,
-  ListVaultsError,
+export type ListWebhookSubscriptionDeliveriesError = CoinbaseOpError;
+/** List webhook subscription deliveries Retrieve a paginated list of delivery attempts for a webhook subscription, ordered by `attemptedAt` in descending order (most recent first). Each delivery represents one attempt to the `target` URL, including its attempt number and outcome. Use `matchId` to filter attempts for a specific matched event. */
+export const listWebhookSubscriptionDeliveries: API.OperationMethod<
+  ListWebhookSubscriptionDeliveriesRequest,
+  ListWebhookSubscriptionDeliveriesResponse,
+  ListWebhookSubscriptionDeliveriesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<ListVaultsRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<ListVaultsResponse>,
+  input: __S(3024, __c189, 0) as any as S.Schema<ListWebhookSubscriptionDeliveriesRequest>,
+  output: __S(3026, __c189, 2) as any as S.Schema<ListWebhookSubscriptionDeliveriesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListVaults",
+  span: "ListWebhookSubscriptionDeliveries",
 }));
 
-export type ListWebhookSubscriptionEventsError = CoinbaseOpError;
-/** List webhook subscription events Retrieve webhook event delivery attempts for a specific subscription. Returns event deliveries in descending order by creation time (newest first), including delivery status, retry count, and response details. ### Use Cases - Debug webhook delivery failures and inspect response codes - Monitor delivery status and retry counts - Audit event delivery history for a subscription - Verify that expected events were sent to webhook URLs ### Filtering Use optional query parameters to narrow results: - `eventId` -- find a specific event by ID - `minCreatedAt` / `maxCreatedAt` -- filter by time range - `eventTypeNames` -- filter by event type (comma-separated) **Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported. */
-export const listWebhookSubscriptionEvents: API.OperationMethod<
-  ListWebhookSubscriptionEventsRequest,
-  WebhookEventListResponse,
-  ListWebhookSubscriptionEventsError,
+export type ListWebhookSubscriptionMatchesError = CoinbaseOpError;
+/** List webhook subscription matched events Retrieve webhook events that match the `subscriptionId` specified. Returns matches in descending order by creation time (newest first), including delivery status, retry count, next attempt time, and response details. Only matched events are returned. Matched events are events that **both**: * Have the same `eventType` as defined in the subscription's list of `eventTypes`. * Match all `labels` defined in the subscription's `labels`. If an event didn't match the subscription's `labels` or `eventTypes`, it will not be returned by this endpoint. ### Use Cases - View all events for a subscription to inspect subscription health - Confirm that a `target` URL received all matched events successfully Use `eventId` to find all matches for a specific event, including replays. Use `status` to return only matches in a given delivery state, such as `retrying` matches that need attention. Use `pageSize` to control the number of matched events returned and `pageToken` to retrieve subsequent pages. */
+export const listWebhookSubscriptionMatches: API.OperationMethod<
+  ListWebhookSubscriptionMatchesRequest,
+  ListWebhookSubscriptionMatchesResponse,
+  ListWebhookSubscriptionMatchesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<ListWebhookSubscriptionEventsRequest>,
-  output: __S(2724, __c170, 4) as any as S.Schema<WebhookEventListResponse>,
+  input: __S(3040, __c190, 0) as any as S.Schema<ListWebhookSubscriptionMatchesRequest>,
+  output: __S(3042, __c190, 2) as any as S.Schema<ListWebhookSubscriptionMatchesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListWebhookSubscriptionEvents",
+  span: "ListWebhookSubscriptionMatches",
 }));
 
 export type ListWebhookSubscriptionsError = CoinbaseOpError;
@@ -7018,8 +7372,8 @@ export const listWebhookSubscriptions: API.OperationMethod<
   ListWebhookSubscriptionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<ListWebhookSubscriptionsRequest>,
-  output: __S(2738, __c171, 2) as any as S.Schema<ListWebhookSubscriptionsResponse>,
+  input: __S(3056, __c191, 0) as any as S.Schema<ListWebhookSubscriptionsRequest>,
+  output: __S(3058, __c191, 2) as any as S.Schema<ListWebhookSubscriptionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7036,8 +7390,8 @@ export const lookupEndUser: API.OperationMethod<
   LookupEndUserError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<LookupEndUserRequest>,
-  output: __S(2769, __c173, 1) as any as S.Schema<LookupEndUserResponse>,
+  input: __S(3072, __c192, 0) as any as S.Schema<LookupEndUserRequest>,
+  output: __S(3073, __c192, 1) as any as S.Schema<LookupEndUserResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7054,8 +7408,8 @@ export const pausePolicy: API.OperationMethod<
   PausePolicyError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<PausePolicyRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<Policy>,
+  input: __S(3088, __c193, 0) as any as S.Schema<PausePolicyRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7072,8 +7426,8 @@ export const prepareAndSendUserOperation: API.OperationMethod<
   PrepareAndSendUserOperationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<PrepareAndSendUserOperationRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(96, __c6, 0) as any as S.Schema<PrepareAndSendUserOperationRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7090,50 +7444,14 @@ export const prepareUserOperation: API.OperationMethod<
   PrepareUserOperationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<PrepareUserOperationRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(112, __c7, 0) as any as S.Schema<PrepareUserOperationRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PrepareUserOperation",
-}));
-
-export type RedeemVaultFeesWithEvmAccountError = CoinbaseOpError;
-/** Redeem vault fees with an EVM account Redeems every vault share held by the vault's fee recipient EVM account for the vault's underlying asset (e.g. USDC). The account must be the vault's fee recipient. CDP periodically distributes each vault's accrued fees to its fee recipient as vault shares. This API redeems the account's full share balance, including any shares from the account's own deposits into the vault, so use a dedicated fee recipient account. The account signs an EIP-2612 permit over its vault shares, and the share approval and redemption are executed in a single transaction. For fee recipients that are EVM Smart Accounts, use `redeemVaultFeesWithEvmSmartAccount` instead. */
-export const redeemVaultFeesWithEvmAccount: API.OperationMethod<
-  RedeemVaultFeesWithEvmAccountRequest,
-  EoaVaultRedeemFeesResponse,
-  RedeemVaultFeesWithEvmAccountError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<RedeemVaultFeesWithEvmAccountRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<EoaVaultRedeemFeesResponse>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RedeemVaultFeesWithEvmAccount",
-}));
-
-export type RedeemVaultFeesWithEvmSmartAccountError = CoinbaseOpError;
-/** Redeem vault fees with an EVM Smart Account Redeems every vault share held by the vault's fee recipient EVM Smart Account for the vault's underlying asset (e.g. USDC). The Smart Account must be the vault's fee recipient, and its owner must be a CDP EVM account. CDP periodically distributes each vault's accrued fees to its fee recipient as vault shares. This API redeems the Smart Account's full share balance, including any shares from the Smart Account's own deposits into the vault, so use a dedicated fee recipient Smart Account. The share approval and redemption are batched into a single user operation. For fee recipients that are EVM accounts, use `redeemVaultFeesWithEvmAccount` instead. */
-export const redeemVaultFeesWithEvmSmartAccount: API.OperationMethod<
-  RedeemVaultFeesWithEvmSmartAccountRequest,
-  SmartAccountVaultRedeemFeesResponse,
-  RedeemVaultFeesWithEvmSmartAccountError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<RedeemVaultFeesWithEvmSmartAccountRequest>,
-  output: __S(1424, __c89, 0) as any as S.Schema<SmartAccountVaultRedeemFeesResponse>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RedeemVaultFeesWithEvmSmartAccount",
 }));
 
 export type RefundPaymentSessionError = CoinbaseOpError;
@@ -7144,8 +7462,8 @@ export const refundPaymentSession: API.OperationMethod<
   RefundPaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<RefundPaymentSessionRequest>,
-  output: __S(2464, __c154, 0) as any as S.Schema<Refund>,
+  input: __S(128, __c8, 0) as any as S.Schema<RefundPaymentSessionRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<Refund>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7162,8 +7480,8 @@ export const registerOnrampIosAttestation: API.OperationMethod<
   RegisterOnrampIosAttestationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2881, __c180, 1) as any as S.Schema<RegisterOnrampIosAttestationRequest>,
-  output: __S(2882, __c180, 2) as any as S.Schema<IosAttestationRegistrationResponse>,
+  input: __S(145, __c9, 1) as any as S.Schema<RegisterOnrampIosAttestationRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<IosAttestationRegistrationResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7180,8 +7498,8 @@ export const requestEvmFaucet: API.OperationMethod<
   RequestEvmFaucetError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<RequestEvmFaucetRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<RequestEvmFaucetResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<RequestEvmFaucetRequest>,
+  output: __S(1552, __c97, 0) as any as S.Schema<RequestEvmFaucetResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7198,8 +7516,8 @@ export const requestLimitsUpgrade: API.OperationMethod<
   RequestLimitsUpgradeError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2914, __c182, 2) as any as S.Schema<RequestLimitsUpgradeRequest>,
-  output: __S(2915, __c182, 3) as any as S.Schema<OnrampLimitUpgradeEmbeddedResponse>,
+  input: __S(178, __c11, 2) as any as S.Schema<RequestLimitsUpgradeRequest>,
+  output: __S(179, __c11, 3) as any as S.Schema<OnrampLimitUpgradeEmbeddedResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7216,8 +7534,8 @@ export const requestSolanaFaucet: API.OperationMethod<
   RequestSolanaFaucetError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<RequestSolanaFaucetRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<RequestSolanaFaucetResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<RequestSolanaFaucetRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<RequestSolanaFaucetResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7234,8 +7552,8 @@ export const resumePolicy: API.OperationMethod<
   ResumePolicyError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ResumePolicyRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<Policy>,
+  input: __S(224, __c14, 0) as any as S.Schema<ResumePolicyRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7252,8 +7570,8 @@ export const revokeDelegationForEndUser: API.OperationMethod<
   RevokeDelegationForEndUserError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<RevokeDelegationForEndUserRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<RevokeDelegationForEndUserResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<RevokeDelegationForEndUserRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<RevokeDelegationForEndUserResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7270,8 +7588,8 @@ export const revokeDelegationForEndUserAccount: API.OperationMethod<
   RevokeDelegationForEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<RevokeDelegationForEndUserAccountRequest>,
-  output: __S(1296, __c81, 0) as any as S.Schema<RevokeDelegationForEndUserAccountResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<RevokeDelegationForEndUserAccountRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<RevokeDelegationForEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7288,8 +7606,8 @@ export const revokeSpendPermission: API.OperationMethod<
   RevokeSpendPermissionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<RevokeSpendPermissionRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(288, __c18, 0) as any as S.Schema<RevokeSpendPermissionRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7306,8 +7624,8 @@ export const runSQLQuery: API.OperationMethod<
   RunSQLQueryError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c12, 1) as any as S.Schema<RunSQLQueryRequest>,
-  output: __S(199, __c12, 7) as any as S.Schema<OnchainDataResult>,
+  input: __S(305, __c19, 1) as any as S.Schema<RunSQLQueryRequest>,
+  output: __S(311, __c19, 7) as any as S.Schema<OnchainDataResult>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7324,8 +7642,8 @@ export const sendEvmAssetWithEndUserAccount: API.OperationMethod<
   SendEvmAssetWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<SendEvmAssetWithEndUserAccountRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<SendEvmAssetWithEndUserAccountResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<SendEvmAssetWithEndUserAccountRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<SendEvmAssetWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7342,8 +7660,8 @@ export const sendEvmTransaction: API.OperationMethod<
   SendEvmTransactionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<SendEvmTransactionRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<SendEvmTransactionResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<SendEvmTransactionRequest>,
+  output: __S(1552, __c97, 0) as any as S.Schema<SendEvmTransactionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7360,8 +7678,8 @@ export const sendEvmTransactionWithEndUserAccount: API.OperationMethod<
   SendEvmTransactionWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<SendEvmTransactionWithEndUserAccountRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<SendEvmTransactionWithEndUserAccountResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<SendEvmTransactionWithEndUserAccountRequest>,
+  output: __S(1552, __c97, 0) as any as S.Schema<SendEvmTransactionWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7378,8 +7696,8 @@ export const sendSolanaAssetWithEndUserAccount: API.OperationMethod<
   SendSolanaAssetWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<SendSolanaAssetWithEndUserAccountRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SendSolanaAssetWithEndUserAccountResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<SendSolanaAssetWithEndUserAccountRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<SendSolanaAssetWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7396,8 +7714,8 @@ export const sendSolanaTransaction: API.OperationMethod<
   SendSolanaTransactionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<SendSolanaTransactionRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SendSolanaTransactionResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<SendSolanaTransactionRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<SendSolanaTransactionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7414,8 +7732,8 @@ export const sendSolanaTransactionWithEndUserAccount: API.OperationMethod<
   SendSolanaTransactionWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<SendSolanaTransactionWithEndUserAccountRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SendSolanaTransactionWithEndUserAccountResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<SendSolanaTransactionWithEndUserAccountRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<SendSolanaTransactionWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7432,8 +7750,8 @@ export const sendUserOperation: API.OperationMethod<
   SendUserOperationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<SendUserOperationRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(416, __c26, 0) as any as S.Schema<SendUserOperationRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7450,8 +7768,8 @@ export const sendUserOperationWithEndUserAccount: API.OperationMethod<
   SendUserOperationWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<SendUserOperationWithEndUserAccountRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<EvmUserOperation>,
+  input: __S(432, __c27, 0) as any as S.Schema<SendUserOperationWithEndUserAccountRequest>,
+  output: __S(1445, __c90, 5) as any as S.Schema<EvmUserOperation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7468,8 +7786,8 @@ export const signEvmHash: API.OperationMethod<
   SignEvmHashError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<SignEvmHashRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignEvmHashResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<SignEvmHashRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignEvmHashResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7486,8 +7804,8 @@ export const signEvmMessage: API.OperationMethod<
   SignEvmMessageError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<SignEvmMessageRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignEvmMessageResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<SignEvmMessageRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignEvmMessageResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7504,8 +7822,8 @@ export const signEvmMessageWithEndUserAccount: API.OperationMethod<
   SignEvmMessageWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<SignEvmMessageWithEndUserAccountRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignEvmMessageWithEndUserAccountResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<SignEvmMessageWithEndUserAccountRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignEvmMessageWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7522,8 +7840,8 @@ export const signEvmTransaction: API.OperationMethod<
   SignEvmTransactionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<SignEvmTransactionRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SignEvmTransactionResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<SignEvmTransactionRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<SignEvmTransactionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7540,8 +7858,8 @@ export const signEvmTransactionWithEndUserAccount: API.OperationMethod<
   SignEvmTransactionWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<SignEvmTransactionWithEndUserAccountRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SignEvmTransactionWithEndUserAccountResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<SignEvmTransactionWithEndUserAccountRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<SignEvmTransactionWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7558,8 +7876,8 @@ export const signEvmTypedData: API.OperationMethod<
   SignEvmTypedDataError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<SignEvmTypedDataRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignEvmTypedDataResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<SignEvmTypedDataRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignEvmTypedDataResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7576,8 +7894,8 @@ export const signEvmTypedDataWithEndUserAccount: API.OperationMethod<
   SignEvmTypedDataWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(529, __c33, 1) as any as S.Schema<SignEvmTypedDataWithEndUserAccountRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignEvmTypedDataWithEndUserAccountResponse>,
+  input: __S(625, __c39, 1) as any as S.Schema<SignEvmTypedDataWithEndUserAccountRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignEvmTypedDataWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7594,8 +7912,8 @@ export const signSolanaMessage: API.OperationMethod<
   SignSolanaMessageError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<SignSolanaMessageRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignSolanaMessageResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<SignSolanaMessageRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignSolanaMessageResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7612,8 +7930,8 @@ export const signSolanaMessageWithEndUserAccount: API.OperationMethod<
   SignSolanaMessageWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<SignSolanaMessageWithEndUserAccountRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignSolanaMessageWithEndUserAccountResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<SignSolanaMessageWithEndUserAccountRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<SignSolanaMessageWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7630,8 +7948,8 @@ export const signSolanaTransaction: API.OperationMethod<
   SignSolanaTransactionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<SignSolanaTransactionRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SignSolanaTransactionResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<SignSolanaTransactionRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<SignSolanaTransactionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7648,8 +7966,8 @@ export const signSolanaTransactionWithEndUserAccount: API.OperationMethod<
   SignSolanaTransactionWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<SignSolanaTransactionWithEndUserAccountRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<SignSolanaTransactionWithEndUserAccountResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<SignSolanaTransactionWithEndUserAccountRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<SignSolanaTransactionWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7666,8 +7984,8 @@ export const signSolanaX402PaymentWithEndUserAccount: API.OperationMethod<
   SignSolanaX402PaymentWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(611, __c38, 3) as any as S.Schema<SignSolanaX402PaymentWithEndUserAccountRequest>,
-  output: __S(612, __c38, 4) as any as S.Schema<SignSolanaX402PaymentWithEndUserAccountResponse>,
+  input: __S(755, __c47, 3) as any as S.Schema<SignSolanaX402PaymentWithEndUserAccountRequest>,
+  output: __S(756, __c47, 4) as any as S.Schema<SignSolanaX402PaymentWithEndUserAccountResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7684,8 +8002,8 @@ export const simulatePolicies: API.OperationMethod<
   SimulatePoliciesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<SimulatePoliciesRequest2>,
-  output: __S(632, __c39, 8) as any as S.Schema<PolicySimulationResult>,
+  input: __S(768, __c48, 0) as any as S.Schema<SimulatePoliciesRequest2>,
+  output: __S(776, __c48, 8) as any as S.Schema<PolicySimulationResult>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7702,14 +8020,32 @@ export const submitOnrampVerification: API.OperationMethod<
   SubmitOnrampVerificationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<SubmitOnrampVerificationRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<OnrampVerificationConfirmation>,
+  input: __S(784, __c49, 0) as any as S.Schema<SubmitOnrampVerificationRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<OnrampVerificationConfirmation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SubmitOnrampVerification",
+}));
+
+export type UpdateAccountPolicyError = CoinbaseOpError;
+/** Update account policy Applies an account-scoped policy to an account. An account can have at most one policy at a time, so applying a policy replaces any policy already applied to the account. One policy can be applied to many accounts. To remove the account's policy, use `deleteAccountPolicy`. */
+export const updateAccountPolicy: API.OperationMethod<
+  UpdateAccountPolicyRequest,
+  AccountPolicy,
+  UpdateAccountPolicyError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c50, 0) as any as S.Schema<UpdateAccountPolicyRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<AccountPolicy>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAccountPolicy",
 }));
 
 export type UpdateEvmAccountError = CoinbaseOpError;
@@ -7720,8 +8056,8 @@ export const updateEvmAccount: API.OperationMethod<
   UpdateEvmAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<UpdateEvmAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<EvmAccount>,
+  input: __S(816, __c51, 0) as any as S.Schema<UpdateEvmAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<EvmAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7738,8 +8074,8 @@ export const updateEvmSmartAccount: API.OperationMethod<
   UpdateEvmSmartAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<UpdateEvmSmartAccountRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<EvmSmartAccount>,
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateEvmSmartAccountRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<EvmSmartAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7756,8 +8092,8 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<UpdatePolicyRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<Policy>,
+  input: __S(848, __c53, 0) as any as S.Schema<UpdatePolicyRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7774,8 +8110,8 @@ export const updateSolanaAccount: API.OperationMethod<
   UpdateSolanaAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateSolanaAccountRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<SolanaAccount>,
+  input: __S(864, __c54, 0) as any as S.Schema<UpdateSolanaAccountRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<SolanaAccount>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7792,8 +8128,8 @@ export const updateWebhookSubscription: API.OperationMethod<
   UpdateWebhookSubscriptionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdateWebhookSubscriptionRequest>,
-  output: __S(1266, __c79, 2) as any as S.Schema<WebhookSubscriptionResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateWebhookSubscriptionRequest>,
+  output: __S(1410, __c88, 2) as any as S.Schema<WebhookSubscriptionResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7810,8 +8146,8 @@ export const validateEndUserAccessToken: API.OperationMethod<
   ValidateEndUserAccessTokenError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ValidateEndUserAccessTokenRequest>,
-  output: __S(869, __c54, 5) as any as S.Schema<EndUser>,
+  input: __S(928, __c58, 0) as any as S.Schema<ValidateEndUserAccessTokenRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<EndUser>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7828,8 +8164,8 @@ export const voidPaymentSession: API.OperationMethod<
   VoidPaymentSessionError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<VoidPaymentSessionRequest>,
-  output: __S(2480, __c155, 0) as any as S.Schema<Void>,
+  input: __S(944, __c59, 0) as any as S.Schema<VoidPaymentSessionRequest>,
+  output: __S(2656, __c166, 0) as any as S.Schema<Void>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -7838,40 +8174,40 @@ export const voidPaymentSession: API.OperationMethod<
   span: "VoidPaymentSession",
 }));
 
-export type WithdrawFromVaultWithEvmAccountError = CoinbaseOpError;
-/** Withdraw from a vault with an EVM account Withdraws the vault's underlying asset (e.g. USDC) from an EVM account's position in a vault. The account signs an EIP-2612 permit over its vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction. The transaction hash is returned in the response. For withdrawals from EVM Smart Accounts, use `withdrawFromVaultWithEvmSmartAccount` instead. Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution. */
-export const withdrawFromVaultWithEvmAccount: API.OperationMethod<
-  WithdrawFromVaultWithEvmAccountRequest,
+export type WithdrawFromVaultWithEndUserAccountError = CoinbaseOpError;
+/** Withdraw from a vault Withdraws the vault's underlying asset (e.g. USDC) from an end user's EVM account's position in a vault. The end user signs an EIP-2612 permit over their vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction. The transaction hash is returned in the response. For withdrawals from EVM Smart Accounts, use `withdrawFromVaultWithEndUserEvmSmartAccount` instead. Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution. */
+export const withdrawFromVaultWithEndUserAccount: API.OperationMethod<
+  WithdrawFromVaultWithEndUserAccountRequest,
   EoaVaultWithdrawResponse,
-  WithdrawFromVaultWithEvmAccountError,
+  WithdrawFromVaultWithEndUserAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<WithdrawFromVaultWithEvmAccountRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<EoaVaultWithdrawResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<WithdrawFromVaultWithEndUserAccountRequest>,
+  output: __S(1552, __c97, 0) as any as S.Schema<EoaVaultWithdrawResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "WithdrawFromVaultWithEvmAccount",
+  span: "WithdrawFromVaultWithEndUserAccount",
 }));
 
-export type WithdrawFromVaultWithEvmSmartAccountError = CoinbaseOpError;
-/** Withdraw from a vault with an EVM Smart Account Withdraws the vault's underlying asset (e.g. USDC) from an EVM Smart Account's position in a vault. The Smart Account's owner must be a CDP EVM account. The share approval and withdrawal are batched into a single user operation, whose hash is returned in `userOpHash`. The withdrawal reverts if the vault's share price moves beyond `maxSlippageBps` before the user operation is included onchain. Poll `getUserOperation` until the user operation reaches a terminal status. For withdrawals from EVM accounts, use `withdrawFromVaultWithEvmAccount` instead. Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution. */
-export const withdrawFromVaultWithEvmSmartAccount: API.OperationMethod<
-  WithdrawFromVaultWithEvmSmartAccountRequest,
+export type WithdrawFromVaultWithEndUserEvmSmartAccountError = CoinbaseOpError;
+/** Withdraw from a vault from a Smart Account Withdraws the vault's underlying asset (e.g. USDC) from an end user's EVM Smart Account's position in a vault. The share approval and withdrawal are batched into a single user operation, whose hash is returned in `userOpHash`. The withdrawal reverts if the vault's share price moves beyond `maxSlippageBps` before the user operation is included onchain. Poll `getUserOperationWithEndUserAccount` until the user operation reaches a terminal status. For withdrawals from EOA accounts, use `withdrawFromVaultWithEndUserAccount` instead. Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution. */
+export const withdrawFromVaultWithEndUserEvmSmartAccount: API.OperationMethod<
+  WithdrawFromVaultWithEndUserEvmSmartAccountRequest,
   SmartAccountVaultWithdrawResponse,
-  WithdrawFromVaultWithEvmSmartAccountError,
+  WithdrawFromVaultWithEndUserEvmSmartAccountError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<WithdrawFromVaultWithEvmSmartAccountRequest>,
-  output: __S(1424, __c89, 0) as any as S.Schema<SmartAccountVaultWithdrawResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<WithdrawFromVaultWithEndUserEvmSmartAccountRequest>,
+  output: __S(1584, __c99, 0) as any as S.Schema<SmartAccountVaultWithdrawResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "WithdrawFromVaultWithEvmSmartAccount",
+  span: "WithdrawFromVaultWithEndUserEvmSmartAccount",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -7953,7 +8289,7 @@ function __c5(j: number): any {
           walletSecretId: S.String,
           useCdpPaymaster: S.Boolean,
           paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7969,13 +8305,153 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          address: S.String.pipe(T.Label()),
+          network: S.String,
+          calls: __S(1441, __c90, 1),
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/evm/smart-accounts/{address}/user-operations/prepare-and-send",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PrepareAndSendUserOperationRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          network: S.String,
+          calls: __S(1441, __c90, 1),
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
+          dataSuffix: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/evm/smart-accounts/{address}/user-operations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PrepareUserOperationRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          source: S.Unknown,
+          amount: S.optional(S.String),
+          reason: S.optional(S.String),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          externalReferenceId: S.optional(S.String),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/payment-sessions/{paymentSessionId}/refunds",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RefundPaymentSessionRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          keyId: S.String,
+          attestation: S.String,
+          bundleId: S.String,
+        }),
+      ).annotate({ identifier: "IosAttestationPayload" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          challenge: S.String,
+          ios: __S(144, __c9, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/onramp/mobile/attestation/registrations", code: 200 }),
+        ),
+      ).annotate({ identifier: "RegisterOnrampIosAttestationRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          keyId: S.String,
+          platform: S.String,
+          appId: S.String,
+          attestedAt: S.String,
+        }),
+      ).annotate({ identifier: "IosAttestationRegistrationResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          network: S.String,
+          address: S.String,
+          token: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/evm/faucet", code: 200 })),
+      ).annotate({ identifier: "RequestEvmFaucetRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.String),
+          month: S.optional(S.String),
+          year: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DateOfBirth" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ssnLast4: S.optional(S.String),
+          dateOfBirth: S.optional(__S(176, __c11, 0)),
+        }),
+      ).annotate({ identifier: "OnrampLimitUpgradeIdentityFields" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+          userIdType: S.String,
+          interactionMode: S.optional(S.String),
+          fields: S.optional(__S(177, __c11, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/onramp/limits/upgrade", code: 200 })),
+      ).annotate({ identifier: "RequestLimitsUpgradeRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          upgradeUrl: S.String,
+          expiresAt: S.String,
+        }),
+      ).annotate({ identifier: "OnrampLimitUpgradeEmbeddedResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           address: S.String,
           token: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/solana/faucet", code: 200 })),
       ).annotate({ identifier: "RequestSolanaFaucetRequest" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7985,12 +8461,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "RequestSolanaFaucetResponse" });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
+          groupType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8001,7 +8478,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ResumePolicyRequest" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8019,7 +8496,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "RevokeDelegationForEndUserRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8038,7 +8515,32 @@ function __c10(j: number): any {
       ).annotate({ identifier: "RevokeDelegationForEndUserAccountRequest" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          address: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          borrowProductId: S.String,
+          collateralAmount: S.String,
+          loanAmount: S.String,
+          walletSecretId: S.String,
+          useCdpPaymaster: S.Boolean,
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBorrowPositionWithEndUserAccountRequest" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8057,7 +8559,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RevokeSpendPermissionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8069,11 +8571,11 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sql: S.String,
-          cache: S.optional(__S(192, __c12, 0)),
+          cache: S.optional(__S(304, __c19, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/data/query/run", code: 200 })),
       ).annotate({ identifier: "RunSQLQueryRequest" });
     case 2:
-      return S.Array(__S(1344, __c84, 0));
+      return S.Array(__S(1456, __c91, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8082,11 +8584,11 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "OnchainDataResultSchemaColumnsItem" });
     case 4:
-      return S.Array(__S(195, __c12, 3));
+      return S.Array(__S(307, __c19, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(196, __c12, 4)),
+          columns: S.optional(__S(308, __c19, 4)),
         }),
       ).annotate({ identifier: "OnchainDataResultSchema" });
     case 6:
@@ -8101,14 +8603,14 @@ function __c12(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(194, __c12, 2)),
-          schema: S.optional(__S(197, __c12, 5)),
-          metadata: S.optional(__S(198, __c12, 6)),
+          result: S.optional(__S(306, __c19, 2)),
+          schema: S.optional(__S(309, __c19, 5)),
+          metadata: S.optional(__S(310, __c19, 6)),
         }),
       ).annotate({ identifier: "OnchainDataResult" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8122,7 +8624,7 @@ function __c13(j: number): any {
           network: S.String,
           useCdpPaymaster: S.optional(S.Boolean),
           paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
           walletSecretId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -8141,7 +8643,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SendEvmAssetWithEndUserAccountResponse" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8155,7 +8657,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SendEvmTransactionRequest" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8176,7 +8678,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "SendEvmTransactionWithEndUserAccountRequest" });
   }
 }
-function __c16(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8201,32 +8703,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "SendSolanaAssetWithEndUserAccountRequest" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          address: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-          borrowProductId: S.String,
-          collateralAmount: S.String,
-          loanAmount: S.String,
-          walletSecretId: S.String,
-          useCdpPaymaster: S.Boolean,
-          paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateBorrowPositionWithEndUserAccountRequest" });
-  }
-}
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8238,7 +8715,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "SendSolanaTransactionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8260,7 +8737,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SendSolanaTransactionWithEndUserAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8278,7 +8755,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SendUserOperationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8287,10 +8764,10 @@ function __c21(j: number): any {
           address: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
           network: S.String,
-          calls: __S(1329, __c83, 1),
+          calls: __S(1441, __c90, 1),
           useCdpPaymaster: S.Boolean,
           paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
           walletSecretId: S.optional(S.String),
           dataSuffix: S.optional(S.String),
         }).pipe(
@@ -8303,134 +8780,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SendUserOperationWithEndUserAccountRequest" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          hash: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign", code: 200 })),
-      ).annotate({ identifier: "SignEvmHashRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          signature: S.String,
-        }),
-      ).annotate({ identifier: "SignEvmHashResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          message: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/message", code: 200 }),
-        ),
-      ).annotate({ identifier: "SignEvmMessageRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-          address: S.String,
-          message: S.String,
-          walletSecretId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/sign/message",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SignEvmMessageWithEndUserAccountRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          transaction: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/transaction", code: 200 }),
-        ),
-      ).annotate({ identifier: "SignEvmTransactionRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          signedTransaction: S.String,
-        }),
-      ).annotate({ identifier: "SignEvmTransactionResponse" });
-  }
-}
 function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-          address: S.String,
-          transaction: S.String,
-          walletSecretId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/sign/transaction",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SignEvmTransactionWithEndUserAccountRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          domain: __S(480, __c30, 0),
-          types: S.Unknown,
-          primaryType: S.String,
-          message: S.Unknown,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/typed-data", code: 200 }),
-        ),
-      ).annotate({ identifier: "SignEvmTypedDataRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          version: S.optional(S.String),
-          chainId: S.optional(S.Number),
-          verifyingContract: S.optional(S.String),
-          salt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EIP712Domain" });
-  }
-}
-function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8450,7 +8800,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateDelegationForEndUserAccountRequest" });
   }
 }
-function __c32(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8460,12 +8810,139 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CreateDelegationForEndUserAccountResponse" });
   }
 }
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          hash: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign", code: 200 })),
+      ).annotate({ identifier: "SignEvmHashRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+        }),
+      ).annotate({ identifier: "SignEvmHashResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          message: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/message", code: 200 }),
+        ),
+      ).annotate({ identifier: "SignEvmMessageRequest" });
+  }
+}
 function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: __S(480, __c30, 0),
+          userId: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          address: S.String,
+          message: S.String,
+          walletSecretId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/sign/message",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SignEvmMessageWithEndUserAccountRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          transaction: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/transaction", code: 200 }),
+        ),
+      ).annotate({ identifier: "SignEvmTransactionRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          signedTransaction: S.String,
+        }),
+      ).annotate({ identifier: "SignEvmTransactionResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          address: S.String,
+          transaction: S.String,
+          walletSecretId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/sign/transaction",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SignEvmTransactionWithEndUserAccountRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          domain: __S(608, __c38, 0),
+          types: S.Unknown,
+          primaryType: S.String,
+          message: S.Unknown,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/typed-data", code: 200 }),
+        ),
+      ).annotate({ identifier: "SignEvmTypedDataRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          version: S.optional(S.String),
+          chainId: S.optional(S.Number),
+          verifyingContract: S.optional(S.String),
+          salt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EIP712Domain" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: __S(608, __c38, 0),
           types: S.Unknown,
           primaryType: S.String,
           message: S.Unknown,
@@ -8477,7 +8954,7 @@ function __c33(j: number): any {
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
           address: S.String,
-          typedData: __S(528, __c33, 0),
+          typedData: __S(624, __c39, 0),
           walletSecretId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -8489,7 +8966,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "SignEvmTypedDataWithEndUserAccountRequest" });
   }
 }
-function __c34(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8503,7 +8980,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "SignSolanaMessageRequest" });
   }
 }
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8523,7 +9000,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "SignSolanaMessageWithEndUserAccountRequest" });
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8539,183 +9016,6 @@ function __c36(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SignSolanaTransactionRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-          address: S.String,
-          network: S.optional(S.String),
-          transaction: S.String,
-          walletSecretId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/solana/sign/transaction",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SignSolanaTransactionWithEndUserAccountRequest" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          description: S.optional(S.String),
-          mimeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "X402ResourceInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          x402Version: S.Number,
-          accepts: __S(608, __c38, 0),
-          resource: S.optional(__S(609, __c38, 1)),
-          error: S.optional(S.String),
-          extensions: S.optional(__S(1344, __c84, 0)),
-        }),
-      ).annotate({ identifier: "X402PaymentRequired" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-          paymentRequired: __S(610, __c38, 2),
-          acceptsIndex: S.Number,
-          address: S.String,
-          walletSecretId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/solana/sign/x402-payment",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SignSolanaX402PaymentWithEndUserAccountRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          paymentPayload: S.Unknown,
-        }),
-      ).annotate({ identifier: "SignSolanaX402PaymentWithEndUserAccountResponse" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/policy-engine/simulate", code: 200 })),
-      ).annotate({ identifier: "SimulatePoliciesRequest2" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          scope: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "EvaluatedPolicy" });
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          policy: __S(625, __c39, 1),
-          ruleIndex: S.Number,
-          rule: S.Unknown,
-          observations: S.optional(__S(626, __c39, 2)),
-        }),
-      ).annotate({ identifier: "MatchedPolicyRule" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          policy: __S(625, __c39, 1),
-          ruleIndex: S.Number,
-          criterionIndex: S.Number,
-          criterion: S.Unknown,
-          observed: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UnmatchedPolicyRule" });
-    case 5:
-      return S.Array(__S(628, __c39, 4));
-    case 6:
-      return S.Array(__S(625, __c39, 1));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.Number,
-          count: S.Number,
-          address: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvaluatedUnit" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          reason: S.String,
-          matchedRule: S.optional(__S(627, __c39, 3)),
-          unmatchedRules: __S(629, __c39, 5),
-          evaluatedPolicies: __S(630, __c39, 6),
-          evaluatedUnit: S.optional(__S(631, __c39, 7)),
-        }),
-      ).annotate({ identifier: "PolicySimulationResult" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          verificationId: S.String.pipe(T.Label()),
-          otpCode: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/onramp/verifications/{verificationId}/submit",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SubmitOnrampVerificationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          verificationId: S.String,
-          verificationExpiresAt: S.String,
-        }),
-      ).annotate({ identifier: "OnrampVerificationConfirmation" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          accountPolicy: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/v2/evm/accounts/{address}", code: 200 })),
-      ).annotate({ identifier: "UpdateEvmAccountRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/v2/evm/smart-accounts/{address}", code: 200 })),
-      ).annotate({ identifier: "UpdateEvmSmartAccountRequest" });
   }
 }
 function __c43(j: number): any {
@@ -8737,7 +9037,7 @@ function __c43(j: number): any {
           reason: S.optional(S.String),
           externalReferenceId: S.optional(S.String),
           customerDisplay: S.optional(__S(721, __c45, 1)),
-          metadata: S.optional(__S(1600, __c100, 0)),
+          metadata: S.optional(__S(1728, __c108, 0)),
           compliance: S.optional(__S(688, __c43, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/disbursements", code: 200 })),
       ).annotate({ identifier: "CreateDisbursementRequest" });
@@ -8793,9 +9093,9 @@ function __c45(j: number): any {
           reason: S.optional(S.String),
           externalReferenceId: S.optional(S.String),
           customerDisplay: S.optional(__S(721, __c45, 1)),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          error: S.optional(__S(1616, __c101, 0)),
-          onchainTransactions: S.optional(__S(1618, __c101, 2)),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          error: S.optional(__S(1744, __c109, 0)),
+          onchainTransactions: S.optional(__S(1746, __c109, 2)),
           createdAt: S.String,
           updatedAt: S.String,
         }),
@@ -8807,14 +9107,211 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policyId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          address: S.String,
+          network: S.optional(S.String),
+          transaction: S.String,
+          walletSecretId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/solana/sign/transaction",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SignSolanaTransactionWithEndUserAccountRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
           description: S.optional(S.String),
-          rules: __S(1184, __c74, 0),
+          mimeType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "X402ResourceInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          x402Version: S.Number,
+          accepts: __S(752, __c47, 0),
+          resource: S.optional(__S(753, __c47, 1)),
+          error: S.optional(S.String),
+          extensions: S.optional(__S(1456, __c91, 0)),
+        }),
+      ).annotate({ identifier: "X402PaymentRequired" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          paymentRequired: __S(754, __c47, 2),
+          acceptsIndex: S.Number,
+          address: S.String,
+          walletSecretId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/solana/sign/x402-payment",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SignSolanaX402PaymentWithEndUserAccountRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          paymentPayload: S.Unknown,
+        }),
+      ).annotate({ identifier: "SignSolanaX402PaymentWithEndUserAccountResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          groupType: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/policy-engine/simulate", code: 200 })),
+      ).annotate({ identifier: "SimulatePoliciesRequest2" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          scope: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "EvaluatedPolicy" });
+    case 2:
+      return S.Array(S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          policy: __S(769, __c48, 1),
+          ruleIndex: S.Number,
+          rule: S.Unknown,
+          observations: S.optional(__S(770, __c48, 2)),
+        }),
+      ).annotate({ identifier: "MatchedPolicyRule" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          policy: __S(769, __c48, 1),
+          ruleIndex: S.Number,
+          criterionIndex: S.Number,
+          criterion: S.Unknown,
+          observed: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UnmatchedPolicyRule" });
+    case 5:
+      return S.Array(__S(772, __c48, 4));
+    case 6:
+      return S.Array(__S(769, __c48, 1));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.Number,
+          count: S.Number,
+          address: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvaluatedUnit" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          reason: S.String,
+          matchedRule: S.optional(__S(771, __c48, 3)),
+          unmatchedRules: __S(773, __c48, 5),
+          evaluatedPolicies: __S(774, __c48, 6),
+          evaluatedUnit: S.optional(__S(775, __c48, 7)),
+        }),
+      ).annotate({ identifier: "PolicySimulationResult" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          verificationId: S.String.pipe(T.Label()),
+          otpCode: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/onramp/verifications/{verificationId}/submit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SubmitOnrampVerificationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          verificationId: S.String,
+          verificationExpiresAt: S.String,
+        }),
+      ).annotate({ identifier: "OnrampVerificationConfirmation" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label()),
+          accountPolicyId: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/accounts/{accountId}/policy", code: 200 })),
+      ).annotate({ identifier: "UpdateAccountPolicyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String,
+          accountPolicyId: S.String,
+        }),
+      ).annotate({ identifier: "AccountPolicy" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          accountPolicy: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/evm/accounts/{address}", code: 200 })),
+      ).annotate({ identifier: "UpdateEvmAccountRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/evm/smart-accounts/{address}", code: 200 })),
+      ).annotate({ identifier: "UpdateEvmSmartAccountRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          groupType: S.optional(S.String.pipe(T.Query())),
+          description: S.optional(S.String),
+          rules: __S(1328, __c83, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/policy-engine/policies/{policyId}", code: 200 })),
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8826,18 +9323,18 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateSolanaAccountRequest" });
   }
 }
-function __c48(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          eventTypes: __S(1248, __c78, 0),
+          eventTypes: __S(1392, __c87, 0),
           isEnabled: S.Boolean,
-          target: __S(1264, __c79, 0),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          labels: S.optional(__S(1600, __c100, 0)),
+          target: __S(1408, __c88, 0),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          labels: S.optional(__S(1728, __c108, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -8848,77 +9345,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateWebhookSubscriptionRequest" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accessToken: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/end-users/auth/validate-token", code: 200 })),
-      ).annotate({ identifier: "ValidateEndUserAccessTokenRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/payment-sessions/{paymentSessionId}/voids",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "VoidPaymentSessionRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          vaultId: S.String,
-          amount: S.optional(S.String),
-          withdrawAll: S.optional(S.Boolean),
-          receiver: S.optional(S.String),
-          maxSlippageBps: S.optional(S.Number),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/lend/withdraw", code: 200 }),
-        ),
-      ).annotate({ identifier: "WithdrawFromVaultWithEvmAccountRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          vaultId: S.String,
-          amount: S.optional(S.String),
-          withdrawAll: S.optional(S.Boolean),
-          receiver: S.optional(S.String),
-          maxSlippageBps: S.optional(S.Number),
-          useCdpPaymaster: S.optional(S.Boolean),
-          paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/evm/smart-accounts/{address}/lend/withdraw",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "WithdrawFromVaultWithEvmSmartAccountRequest" });
-  }
-}
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8937,14 +9364,14 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.optional(S.String),
-          authenticationMethods: __S(864, __c54, 0),
-          evmAccount: S.optional(__S(848, __c53, 0)),
-          solanaAccount: S.optional(__S(849, __c53, 1)),
+          authenticationMethods: __S(912, __c57, 0),
+          evmAccount: S.optional(__S(896, __c56, 0)),
+          solanaAccount: S.optional(__S(897, __c56, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/end-users", code: 200 })),
       ).annotate({ identifier: "CreateEndUserRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -8958,8 +9385,8 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enrollmentPromptedAt: S.optional(S.String),
-          totp: S.optional(__S(865, __c54, 1)),
-          sms: S.optional(__S(865, __c54, 1)),
+          totp: S.optional(__S(913, __c57, 1)),
+          sms: S.optional(__S(913, __c57, 1)),
         }),
       ).annotate({ identifier: "MFAMethods" });
     case 3:
@@ -8970,20 +9397,100 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String,
-          authenticationMethods: __S(864, __c54, 0),
-          mfaMethods: S.optional(__S(866, __c54, 2)),
+          authenticationMethods: __S(912, __c57, 0),
+          mfaMethods: S.optional(__S(914, __c57, 2)),
           evmAccounts: __S(48, __c3, 0),
-          evmAccountObjects: __S(867, __c54, 3),
+          evmAccountObjects: __S(915, __c57, 3),
           evmSmartAccounts: __S(48, __c3, 0),
-          evmSmartAccountObjects: __S(868, __c54, 4),
+          evmSmartAccountObjects: __S(916, __c57, 4),
           solanaAccounts: __S(48, __c3, 0),
-          solanaAccountObjects: __S(867, __c54, 3),
+          solanaAccountObjects: __S(915, __c57, 3),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "EndUser" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessToken: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/end-users/auth/validate-token", code: 200 })),
+      ).annotate({ identifier: "ValidateEndUserAccessTokenRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          externalReferenceId: S.optional(S.String),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/payment-sessions/{paymentSessionId}/voids",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "VoidPaymentSessionRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          address: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          vaultId: S.String,
+          amount: S.optional(S.String),
+          withdrawAll: S.optional(S.Boolean),
+          receiver: S.optional(S.String),
+          maxSlippageBps: S.optional(S.Number),
+          walletSecretId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/withdraw",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WithdrawFromVaultWithEndUserAccountRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          address: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+          vaultId: S.String,
+          amount: S.optional(S.String),
+          withdrawAll: S.optional(S.Boolean),
+          receiver: S.optional(S.String),
+          maxSlippageBps: S.optional(S.Number),
+          walletSecretId: S.optional(S.String),
+          useCdpPaymaster: S.optional(S.Boolean),
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/withdraw",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WithdrawFromVaultWithEndUserEvmSmartAccountRequest" });
+  }
+}
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8994,7 +9501,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateEvmAccountRequest" });
   }
 }
-function __c56(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9008,7 +9515,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "EvmAccount" });
   }
 }
-function __c57(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9026,7 +9533,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "CreateEvmEip7702DelegationRequest" });
   }
 }
-function __c58(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9036,7 +9543,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateEvmEip7702DelegationResponse" });
   }
 }
-function __c59(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9057,7 +9564,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "CreateEvmEip7702DelegationWithEndUserAccountRequest" });
   }
 }
-function __c60(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9068,7 +9575,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateEvmSmartAccountRequest" });
   }
 }
-function __c61(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9083,28 +9590,40 @@ function __c61(j: number): any {
       ).annotate({ identifier: "EvmSmartAccount" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "POST", uri: "/v2/onramp/mobile/attestation/challenges", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateOnrampIosAttestationChallengeRequest" });
-  }
-}
-function __c63(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          challenge: S.String,
-          expiresAt: S.String,
+          requesterIpAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IosAttestationChallenge" });
+      ).annotate({ identifier: "Compliance" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.optional(S.String),
+          name: S.optional(S.String),
+          compliance: S.optional(__S(1104, __c69, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/accounts", code: 200 })),
+      ).annotate({ identifier: "CreateFoundationAccountRequest" });
   }
 }
-function __c64(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String,
+          type: S.String,
+          owner: S.String,
+          name: S.optional(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "Account" });
+  }
+}
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9120,7 +9639,28 @@ function __c64(j: number): any {
       ).annotate({ identifier: "AddEndUserSolanaAccountResponse" });
   }
 }
-function __c65(j: number): any {
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "POST", uri: "/v2/onramp/mobile/attestation/challenges", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateOnrampIosAttestationChallengeRequest" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          challenge: S.String,
+          expiresAt: S.String,
+        }),
+      ).annotate({ identifier: "IosAttestationChallenge" });
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9143,7 +9683,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateOnrampMobileChallengeRequest" });
   }
 }
-function __c66(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9162,19 +9702,19 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           challenge: S.String,
-          ios: S.optional(__S(1056, __c66, 0)),
-          android: S.optional(__S(1057, __c66, 1)),
+          ios: S.optional(__S(1200, __c75, 0)),
+          android: S.optional(__S(1201, __c75, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/onramp/mobile/sessions", code: 200 })),
       ).annotate({ identifier: "CreateOnrampMobileSessionRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          session: __S(1072, __c67, 0),
+          session: __S(1216, __c76, 0),
         }),
       ).annotate({ identifier: "CreateOnrampMobileSessionResponse" });
   }
 }
-function __c67(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9184,7 +9724,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "OnrampSession" });
   }
 }
-function __c68(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9221,14 +9761,14 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          order: __S(1120, __c70, 0),
-          paymentLink: S.optional(__S(1089, __c68, 1)),
+          order: __S(1264, __c79, 0),
+          paymentLink: S.optional(__S(1233, __c77, 1)),
           userAuthToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOnrampOrderResponse" });
   }
 }
-function __c69(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9239,10 +9779,10 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "OnrampOrderFee" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(1248, __c78, 0));
   }
 }
-function __c70(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9254,7 +9794,7 @@ function __c70(j: number): any {
           paymentMethod: S.String,
           purchaseAmount: S.String,
           purchaseCurrency: S.String,
-          fees: __S(1105, __c69, 1),
+          fees: __S(1249, __c78, 1),
           exchangeRate: S.String,
           destinationAddress: S.String,
           destinationNetwork: S.String,
@@ -9268,7 +9808,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "OnrampOrder" });
   }
 }
-function __c71(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9296,20 +9836,20 @@ function __c71(j: number): any {
           purchaseAmount: S.String,
           purchaseCurrency: S.String,
           destinationNetwork: S.String,
-          fees: __S(1105, __c69, 1),
+          fees: __S(1249, __c78, 1),
           exchangeRate: S.String,
         }),
       ).annotate({ identifier: "OnrampQuote" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          session: __S(1072, __c67, 0),
-          quote: S.optional(__S(1137, __c71, 1)),
+          session: __S(1216, __c76, 0),
+          quote: S.optional(__S(1281, __c80, 1)),
         }),
       ).annotate({ identifier: "CreateOnrampSessionResponse" });
   }
 }
-function __c72(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9324,30 +9864,31 @@ function __c72(j: number): any {
           amount: S.String,
           asset: S.String,
           target: S.Unknown,
-          expiries: S.optional(__S(2544, __c159, 0)),
-          redirect: S.optional(__S(2546, __c159, 2)),
+          expiries: S.optional(__S(2720, __c170, 0)),
+          redirect: S.optional(__S(2722, __c170, 2)),
           autoCapture: S.optional(S.Boolean),
           externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(2548, __c159, 4)),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          compliance: S.optional(__S(1152, __c72, 0)),
+          customerDisplay: S.optional(__S(2724, __c170, 4)),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          compliance: S.optional(__S(1296, __c81, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/payment-sessions", code: 200 })),
       ).annotate({ identifier: "CreatePaymentSessionRequest" });
   }
 }
-function __c73(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          groupType: S.optional(S.String.pipe(T.Query())),
           scope: S.String,
           description: S.optional(S.String),
-          rules: __S(1184, __c74, 0),
+          rules: __S(1328, __c83, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v2/policy-engine/policies", code: 200 })),
       ).annotate({ identifier: "CreatePolicyRequest" });
   }
 }
-function __c74(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -9360,14 +9901,14 @@ function __c74(j: number): any {
           status: S.optional(S.String),
           pausedAt: S.optional(S.String),
           resumeAt: S.optional(S.String),
-          rules: __S(1184, __c74, 0),
+          rules: __S(1328, __c83, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c75(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9378,7 +9919,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateSolanaAccountRequest" });
   }
 }
-function __c76(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9404,34 +9945,34 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateSpendPermissionRequest" });
   }
 }
-function __c77(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          eventTypes: __S(1248, __c78, 0),
+          eventTypes: __S(1392, __c87, 0),
           isEnabled: S.Boolean,
-          target: __S(1264, __c79, 0),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          labels: S.optional(__S(1600, __c100, 0)),
+          target: __S(1408, __c88, 0),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          labels: S.optional(__S(1728, __c108, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/data/webhooks/subscriptions", code: 200 })),
       ).annotate({ identifier: "CreateWebhookSubscriptionRequest" });
   }
 }
-function __c78(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c79(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
-          headers: S.optional(__S(1600, __c100, 0)),
+          headers: S.optional(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "WebhookTarget" });
     case 1:
@@ -9449,36 +9990,18 @@ function __c79(j: number): any {
           createdAt: S.String,
           updatedAt: S.optional(S.String),
           description: S.optional(S.String),
-          eventTypes: __S(1248, __c78, 0),
+          eventTypes: __S(1392, __c87, 0),
           isEnabled: S.Boolean,
-          metadata: S.optional(__S(1265, __c79, 1)),
+          metadata: S.optional(__S(1409, __c88, 1)),
           secret: S.String.pipe(T.SensitiveValue({})),
           subscriptionId: S.String,
-          target: __S(1264, __c79, 0),
-          labels: S.optional(__S(1600, __c100, 0)),
+          target: __S(1408, __c88, 0),
+          labels: S.optional(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "WebhookSubscriptionResponse" });
   }
 }
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policyId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/v2/policy-engine/policies/{policyId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeletePolicyRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeletePolicyResponse" });
-  }
-}
-function __c82(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9494,7 +10017,7 @@ function __c82(j: number): any {
           walletSecretId: S.String,
           useCdpPaymaster: S.Boolean,
           paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9505,7 +10028,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "AdjustBorrowPositionWithEndUserAccountRequest" });
   }
 }
-function __c83(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9517,7 +10040,7 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "EvmCall" });
     case 1:
-      return S.Array(__S(1328, __c83, 0));
+      return S.Array(__S(1440, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9528,7 +10051,7 @@ function __c83(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          revert: S.optional(__S(1330, __c83, 2)),
+          revert: S.optional(__S(1442, __c90, 2)),
           transactionHash: S.optional(S.String),
           blockHash: S.optional(S.String),
           blockNumber: S.optional(S.Number),
@@ -9536,28 +10059,57 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "UserOperationReceipt" });
     case 4:
-      return S.Array(__S(1331, __c83, 3));
+      return S.Array(__S(1443, __c90, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           network: S.String,
           userOpHash: S.String,
-          calls: __S(1329, __c83, 1),
+          calls: __S(1441, __c90, 1),
           status: S.String,
           transactionHash: S.optional(S.String),
-          receipts: S.optional(__S(1332, __c83, 4)),
+          receipts: S.optional(__S(1444, __c90, 4)),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvmUserOperation" });
   }
 }
-function __c84(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c85(j: number): any {
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v2/accounts/{accountId}/policy", code: 200 })),
+      ).annotate({ identifier: "DeleteAccountPolicyRequest" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAccountPolicyResponse" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          groupType: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v2/policy-engine/policies/{policyId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeletePolicyRequest" });
+  }
+}
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9573,23 +10125,30 @@ function __c85(j: number): any {
       ).annotate({ identifier: "DeleteWebhookSubscriptionRequest" });
   }
 }
-function __c86(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
-          vaultId: S.String,
-          amount: S.String,
+          projectID: S.optional(S.String.pipe(T.Query())),
+          vaultId: S.optional(S.String),
+          amount: S.optional(S.String),
           receiver: S.optional(S.String),
+          walletSecretId: S.optional(S.String),
           maxSlippageBps: S.optional(S.Number),
         }).pipe(
-          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/lend/deposit", code: 200 }),
+          T.Http({
+            method: "POST",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/deposit",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "DepositToVaultWithEvmAccountRequest" });
+      ).annotate({ identifier: "DepositToVaultWithEndUserAccountRequest" });
   }
 }
-function __c87(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9599,29 +10158,32 @@ function __c87(j: number): any {
       ).annotate({ identifier: "EoaVaultDepositResponse" });
   }
 }
-function __c88(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
-          vaultId: S.String,
-          amount: S.String,
+          projectID: S.optional(S.String.pipe(T.Query())),
+          vaultId: S.optional(S.String),
+          amount: S.optional(S.String),
           receiver: S.optional(S.String),
+          walletSecretId: S.optional(S.String),
           useCdpPaymaster: S.optional(S.Boolean),
           paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
+          paymasterContext: S.optional(__S(1456, __c91, 0)),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/v2/evm/smart-accounts/{address}/lend/deposit",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/deposit",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DepositToVaultWithEvmSmartAccountRequest" });
+      ).annotate({ identifier: "DepositToVaultWithEndUserEvmSmartAccountRequest" });
   }
 }
-function __c89(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9631,7 +10193,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "SmartAccountVaultDepositResponse" });
   }
 }
-function __c90(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9642,7 +10204,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ExportEvmAccountRequest" });
   }
 }
-function __c91(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9652,7 +10214,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ExportEvmAccountResponse" });
   }
 }
-function __c92(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9665,7 +10227,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ExportEvmAccountByNameRequest" });
   }
 }
-function __c93(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9676,7 +10238,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "ExportSolanaAccountRequest" });
   }
 }
-function __c94(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9689,59 +10251,31 @@ function __c94(j: number): any {
       ).annotate({ identifier: "ExportSolanaAccountByNameRequest" });
   }
 }
-function __c95(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/delegation",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDelegationForEndUserRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
+          accountId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts/{accountId}/policy", code: 200 })),
+      ).annotate({ identifier: "GetAccountPolicyRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
-          address: S.String.pipe(T.Label()),
-          projectID: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v2/embedded-wallet-api/end-users/{userId}/address/{address}/delegation",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDelegationForEndUserAccountRequest" });
+          accountId: S.String,
+          accountPolicyId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppliedAccountPolicy" });
   }
 }
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          disbursementId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/disbursements/{disbursementId}", code: 200 })),
-      ).annotate({ identifier: "GetDisbursementRequest" });
-  }
-}
-function __c98(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
           externalReferenceId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -9753,7 +10287,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "AuthorizeCoinbasePaymentSessionRequest" });
   }
 }
-function __c99(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9762,26 +10296,26 @@ function __c99(j: number): any {
           paymentSessionId: S.optional(S.String),
           status: S.optional(S.String),
           amount: S.optional(S.String),
-          error: S.optional(__S(1616, __c101, 0)),
+          error: S.optional(__S(1744, __c109, 0)),
           message: S.optional(S.String),
-          metadata: S.optional(__S(1600, __c100, 0)),
+          metadata: S.optional(__S(1728, __c108, 0)),
           externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
           source: S.optional(S.Unknown),
-          onchainTransactions: S.optional(__S(1618, __c101, 2)),
+          onchainTransactions: S.optional(__S(1746, __c109, 2)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Authorization" });
   }
 }
-function __c100(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c101(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9799,10 +10333,10 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "OnchainTransaction" });
     case 2:
-      return S.Array(__S(1617, __c101, 1));
+      return S.Array(__S(1745, __c109, 1));
   }
 }
-function __c102(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9812,7 +10346,94 @@ function __c102(j: number): any {
       ).annotate({ identifier: "OperationCustomerDisplay" });
   }
 }
-function __c103(j: number): any {
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label()),
+          asset: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/accounts/{accountId}/balances/{asset}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBalanceByAssetRequest" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          symbol: S.String,
+          type: S.String,
+          name: S.String,
+          decimals: S.Number,
+        }),
+      ).annotate({ identifier: "BalancesAsset" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          available: S.String,
+          total: S.String,
+        }),
+      ).annotate({ identifier: "AmountDetail" });
+    case 2:
+      return S.Record(S.String, __S(1793, __c112, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          asset: __S(1792, __c112, 0),
+          amount: __S(1794, __c112, 2),
+        }),
+      ).annotate({ identifier: "Balance" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/delegation",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDelegationForEndUserRequest" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          address: S.String.pipe(T.Label()),
+          projectID: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/address/{address}/delegation",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDelegationForEndUserAccountRequest" });
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          disbursementId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/disbursements/{disbursementId}", code: 200 })),
+      ).annotate({ identifier: "GetDisbursementRequest" });
+  }
+}
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9822,7 +10443,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "GetEndUserRequest" });
   }
 }
-function __c104(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9832,7 +10453,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "GetEvmAccountRequest" });
   }
 }
-function __c105(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9842,7 +10463,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GetEvmAccountByNameRequest" });
   }
 }
-function __c106(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9859,7 +10480,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetEvmBorrowProductRequest" });
   }
 }
-function __c107(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9880,7 +10501,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "BorrowProductSnapshot" });
   }
 }
-function __c108(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9898,23 +10519,23 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "BorrowProductAssetCapability" });
     case 2:
-      return S.Array(__S(1729, __c108, 1));
+      return S.Array(__S(1937, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           assetId: S.String,
-          token: __S(1712, __c107, 0),
-          capabilities: __S(1730, __c108, 2),
+          token: __S(1920, __c120, 0),
+          capabilities: __S(1938, __c121, 2),
         }),
       ).annotate({ identifier: "BorrowProductAsset" });
     case 4:
-      return S.Array(__S(1731, __c108, 3));
+      return S.Array(__S(1939, __c121, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           onchainMarketId: S.String,
-          loanToken: __S(1712, __c107, 0),
-          collateralToken: __S(1712, __c107, 0),
+          loanToken: __S(1920, __c120, 0),
+          collateralToken: __S(1920, __c120, 0),
           oracleAddress: S.String,
           interestRateModelAddress: S.String,
           lltvBps: S.Number,
@@ -9924,7 +10545,7 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          marketParams: __S(1733, __c108, 5),
+          marketParams: __S(1941, __c121, 5),
         }),
       ).annotate({ identifier: "MorphoBlueProtocolDetails" });
     case 7:
@@ -9933,15 +10554,15 @@ function __c108(j: number): any {
           borrowProductId: S.String,
           network: S.String,
           name: S.String,
-          venue: __S(1728, __c108, 0),
-          assets: __S(1732, __c108, 4),
-          snapshot: __S(1713, __c107, 1),
-          protocolDetails: __S(1734, __c108, 6),
+          venue: __S(1936, __c121, 0),
+          assets: __S(1940, __c121, 4),
+          snapshot: __S(1921, __c120, 1),
+          protocolDetails: __S(1942, __c121, 6),
         }),
       ).annotate({ identifier: "BorrowProduct" });
   }
 }
-function __c109(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9967,7 +10588,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "EvmEip7702DelegationOperation" });
   }
 }
-function __c110(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9977,7 +10598,27 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetEvmSmartAccountRequest" });
   }
 }
-function __c111(j: number): any {
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          mandateId: S.String,
+          metadata: S.optional(__S(1728, __c108, 0)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+          externalReferenceId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations/mandate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AuthorizeMandatePaymentSessionRequest" });
+  }
+}
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9987,7 +10628,17 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetEvmSmartAccountByNameRequest" });
   }
 }
-function __c112(j: number): any {
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts/{accountId}", code: 200 })),
+      ).annotate({ identifier: "GetFoundationAccountByIdRequest" });
+  }
+}
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9998,12 +10649,12 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          order: __S(1120, __c70, 0),
+          order: __S(1264, __c79, 0),
         }),
       ).annotate({ identifier: "GetOnrampOrderResponse" });
   }
 }
-function __c113(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10023,7 +10674,7 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "OnrampUserLimit" });
     case 2:
-      return S.Array(__S(1809, __c113, 1));
+      return S.Array(__S(2049, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10032,27 +10683,27 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "OnrampLimitUpgrade" });
     case 4:
-      return S.Array(__S(1811, __c113, 3));
+      return S.Array(__S(2051, __c128, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          fields: __S(1248, __c78, 0),
-          limitUpgrades: __S(1812, __c113, 4),
+          fields: __S(1392, __c87, 0),
+          limitUpgrades: __S(2052, __c128, 4),
         }),
       ).annotate({ identifier: "OnrampLimitUpgradeOption" });
     case 6:
-      return S.Array(__S(1813, __c113, 5));
+      return S.Array(__S(2053, __c128, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          limits: __S(1810, __c113, 2),
-          limitUpgradeOptions: S.optional(__S(1814, __c113, 6)),
+          limits: __S(2050, __c128, 2),
+          limitUpgradeOptions: S.optional(__S(2054, __c128, 6)),
         }),
       ).annotate({ identifier: "GetOnrampUserLimitsResponse" });
   }
 }
-function __c114(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10064,27 +10715,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetPaymentSessionRequest" });
   }
 }
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          mandateId: S.String,
-          metadata: S.optional(__S(1600, __c100, 0)),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-          externalReferenceId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations/mandate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AuthorizeMandatePaymentSessionRequest" });
-  }
-}
-function __c116(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10101,7 +10732,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetPaymentSessionAuthorizationRequest" });
   }
 }
-function __c117(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10118,7 +10749,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetPaymentSessionCaptureRequest" });
   }
 }
-function __c118(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10135,7 +10766,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetPaymentSessionRefundRequest" });
   }
 }
-function __c119(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10152,17 +10783,48 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetPaymentSessionVoidRequest" });
   }
 }
-function __c120(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
+          groupType: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/policy-engine/policies/{policyId}", code: 200 })),
       ).annotate({ identifier: "GetPolicyByIdRequest" });
   }
 }
-function __c121(j: number): any {
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          payloadId: S.optional(S.String),
+          signature: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OnchainSignedPayload" });
+    case 1:
+      return S.Array(__S(2160, __c135, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          optionId: S.String,
+          signedPayloads: __S(2161, __c135, 1),
+          metadata: S.optional(__S(1728, __c108, 0)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+          externalReferenceId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations/wallet",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AuthorizeWalletPaymentSessionRequest" });
+  }
+}
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10172,7 +10834,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetSolanaAccountRequest" });
   }
 }
-function __c122(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10182,7 +10844,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetSolanaAccountByNameRequest" });
   }
 }
-function __c123(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10194,7 +10856,7 @@ function __c123(j: number): any {
       });
   }
 }
-function __c124(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10214,26 +10876,26 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "OnchainDataColumnSchema" });
     case 2:
-      return S.Array(__S(1985, __c124, 1));
+      return S.Array(__S(2225, __c139, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String),
           table: S.optional(S.String),
-          columns: S.optional(__S(1986, __c124, 2)),
+          columns: S.optional(__S(2226, __c139, 2)),
         }),
       ).annotate({ identifier: "OnchainDataTableSchema" });
     case 4:
-      return S.Array(__S(1987, __c124, 3));
+      return S.Array(__S(2227, __c139, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tables: S.optional(__S(1988, __c124, 4)),
+          tables: S.optional(__S(2228, __c139, 4)),
         }),
       ).annotate({ identifier: "OnchainDataSchemaResponse" });
   }
 }
-function __c125(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10250,37 +10912,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetUserOperationRequest" });
   }
 }
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          payloadId: S.optional(S.String),
-          signature: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OnchainSignedPayload" });
-    case 1:
-      return S.Array(__S(2016, __c126, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          optionId: S.String,
-          signedPayloads: __S(2017, __c126, 1),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-          externalReferenceId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations/wallet",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AuthorizeWalletPaymentSessionRequest" });
-  }
-}
-function __c127(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10299,45 +10931,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetUserOperationWithEndUserAccountRequest" });
   }
 }
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vaultId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/lend/vaults/{vaultId}", code: 200 })),
-      ).annotate({ identifier: "GetVaultRequest" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          apyBps: S.optional(S.Number),
-          apyUpdatedAt: S.optional(S.String),
-          tvl: S.optional(S.String),
-          tvlUpdatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VaultMetrics" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          vaultId: S.String,
-          address: S.String,
-          catalogVaultId: S.String,
-          performanceFeeBps: S.Number,
-          feeRecipientAddress: S.String,
-          network: S.String,
-          status: S.String,
-          createdAt: S.String,
-          underlyingAsset: S.String,
-          metrics: S.optional(__S(2064, __c129, 0)),
-        }),
-      ).annotate({ identifier: "Vault" });
-  }
-}
-function __c130(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10368,15 +10962,15 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           optionId: S.String,
-          source: __S(2080, __c130, 0),
+          source: __S(2272, __c142, 0),
           amount: S.String,
           asset: S.String,
           network: S.String,
-          payloads: __S(2082, __c130, 2),
+          payloads: __S(2274, __c142, 2),
         }),
       ).annotate({ identifier: "WalletAuthorizationOption" });
     case 4:
-      return S.Array(__S(2083, __c130, 3));
+      return S.Array(__S(2275, __c142, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -10387,28 +10981,28 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "WalletAuthorizationFundsRequirement" });
     case 6:
-      return S.Array(__S(2085, __c130, 5));
+      return S.Array(__S(2277, __c142, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           code: S.String,
           message: S.String,
-          fundsRequired: S.optional(__S(2086, __c130, 6)),
+          fundsRequired: S.optional(__S(2278, __c142, 6)),
         }),
       ).annotate({ identifier: "IneligibleWalletAuthorizationAddress" });
     case 8:
-      return S.Array(__S(2087, __c130, 7));
+      return S.Array(__S(2279, __c142, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          options: __S(2084, __c130, 4),
-          ineligibleAddresses: __S(2088, __c130, 8),
+          options: __S(2276, __c142, 4),
+          ineligibleAddresses: __S(2280, __c142, 8),
         }),
       ).annotate({ identifier: "WalletAuthorizationOptionsResponse" });
   }
 }
-function __c131(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10424,20 +11018,130 @@ function __c131(j: number): any {
       ).annotate({ identifier: "GetWebhookSubscriptionRequest" });
   }
 }
-function __c132(j: number): any {
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          deliveryId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries/{deliveryId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetWebhookSubscriptionDeliveryRequest" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "WebhookDeliveryAttemptRequestHeadersItem" });
+    case 1:
+      return S.Array(__S(2320, __c145, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.String,
+          errorMessage: S.optional(S.String),
+          attemptedAt: S.String,
+          statusCode: S.optional(S.Number),
+          attemptNumber: S.Number,
+          requestHeaders: S.optional(__S(2321, __c145, 1)),
+          targetUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebhookDeliveryAttempt" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deliveryId: S.String,
+          matchId: S.String,
+          eventId: S.String,
+          subscriptionId: S.String,
+          attempt: __S(2322, __c145, 2),
+        }),
+      ).annotate({ identifier: "WebhookDeliveryResponse" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          matchId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/data/webhooks/subscriptions/{subscriptionId}/matches/{matchId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetWebhookSubscriptionMatchRequest" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          matchId: S.String,
+          subscriptionId: S.String,
+          eventType: S.String,
+          status: S.String,
+          createdAt: S.String,
+          occurredAt: S.String,
+          succeededAt: S.optional(S.String),
+          attemptCount: S.Number,
+          payload: S.optional(S.Unknown),
+          latestAttempt: S.optional(__S(2322, __c145, 2)),
+          nextAttemptAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebhookMatchResponse" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations/x402",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AuthorizeX402PaymentSessionRequest" });
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           userId: S.String,
-          authenticationMethods: __S(864, __c54, 0),
+          authenticationMethods: __S(912, __c57, 0),
           encryptedPrivateKey: S.String.pipe(T.SensitiveValue({})),
           keyType: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/end-users/import", code: 200 })),
       ).annotate({ identifier: "ImportEndUserRequest" });
   }
 }
-function __c133(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10449,7 +11153,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ImportEvmAccountRequest" });
   }
 }
-function __c134(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10460,7 +11164,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "ImportSolanaAccountRequest" });
   }
 }
-function __c135(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10478,7 +11182,28 @@ function __c135(j: number): any {
       ).annotate({ identifier: "OnrampVerificationInitiation" });
   }
 }
-function __c136(j: number): any {
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts/{accountId}/balances", code: 200 })),
+      ).annotate({ identifier: "ListBalancesRequest" });
+    case 1:
+      return S.Array(__S(1795, __c112, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          balances: __S(2465, __c154, 1),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListBalancesResponse" });
+  }
+}
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10500,29 +11225,29 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           assetId: S.String,
-          token: __S(1712, __c107, 0),
+          token: __S(1920, __c120, 0),
           amount: S.String,
         }),
       ).annotate({ identifier: "BorrowPositionAssetAmount" });
     case 2:
-      return S.Array(__S(2177, __c136, 1));
+      return S.Array(__S(2481, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           assetId: S.String,
-          token: __S(1712, __c107, 0),
+          token: __S(1920, __c120, 0),
           amount: S.String,
           borrowApyBps: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BorrowPositionDebt" });
     case 4:
-      return S.Array(__S(2179, __c136, 3));
+      return S.Array(__S(2483, __c155, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          collateral: __S(2178, __c136, 2),
-          debt: __S(2180, __c136, 4),
+          collateral: __S(2482, __c155, 2),
+          debt: __S(2484, __c155, 4),
           healthFactor: S.optional(S.String),
           currentLtvBps: S.optional(S.Number),
           liquidationThresholdBps: S.optional(S.Number),
@@ -10535,22 +11260,22 @@ function __c136(j: number): any {
           borrowProductId: S.String,
           address: S.String,
           network: S.String,
-          snapshot: __S(1713, __c107, 1),
-          onchainState: __S(2181, __c136, 5),
+          snapshot: __S(1921, __c120, 1),
+          onchainState: __S(2485, __c155, 5),
         }),
       ).annotate({ identifier: "BorrowPosition" });
     case 7:
-      return S.Array(__S(2182, __c136, 6));
+      return S.Array(__S(2486, __c155, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          borrowPositions: __S(2183, __c136, 7),
+          borrowPositions: __S(2487, __c155, 7),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBorrowPositionsWithEndUserAccountResponse" });
   }
 }
-function __c137(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10569,7 +11294,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "ListDataTokenBalancesRequest" });
   }
 }
-function __c138(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10583,22 +11308,22 @@ function __c138(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(2224, __c139, 0),
-          token: __S(2208, __c138, 0),
+          amount: __S(2528, __c158, 0),
+          token: __S(2512, __c157, 0),
         }),
       ).annotate({ identifier: "TokenBalance" });
     case 2:
-      return S.Array(__S(2209, __c138, 1));
+      return S.Array(__S(2513, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          balances: __S(2210, __c138, 2),
+          balances: __S(2514, __c157, 2),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDataTokenBalancesResponse" });
   }
 }
-function __c139(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10609,23 +11334,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "TokenAmount" });
   }
 }
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations/x402",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AuthorizeX402PaymentSessionRequest" });
-  }
-}
-function __c141(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10642,38 +11351,38 @@ function __c141(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          disbursements: __S(2257, __c141, 1),
+          disbursements: __S(2545, __c159, 1),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDisbursementsResponse" });
   }
 }
-function __c142(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(1248, __c78, 0).pipe(T.Query())),
+          sort: S.optional(__S(1392, __c87, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/end-users", code: 200 })),
       ).annotate({ identifier: "ListEndUsersRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          endUsers: __S(2288, __c143, 0),
+          endUsers: __S(2576, __c161, 0),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEndUsersResponse" });
   }
 }
-function __c143(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(869, __c54, 5));
+      return S.Array(__S(917, __c57, 5));
   }
 }
-function __c144(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10684,187 +11393,20 @@ function __c144(j: number): any {
       ).annotate({ identifier: "ListEvmAccountsRequest" });
   }
 }
-function __c145(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(896, __c56, 0));
+      return S.Array(__S(1008, __c63, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(2320, __c145, 0),
+          accounts: __S(2608, __c163, 0),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEvmAccountsResponse" });
   }
 }
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectID: S.optional(S.String.pipe(T.Query())),
-          network: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v2/embedded-wallet-api/evm/borrow-products", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListEvmBorrowProductsRequest" });
-    case 1:
-      return S.Array(__S(1735, __c108, 7));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          borrowProducts: __S(2337, __c146, 1),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListEvmBorrowProductsResponse" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/evm/smart-accounts", code: 200 })),
-      ).annotate({ identifier: "ListEvmSmartAccountsRequest" });
-    case 1:
-      return S.Array(__S(976, __c61, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accounts: __S(2353, __c147, 1),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListEvmSmartAccountsResponse" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          network: S.String.pipe(T.Label()),
-          address: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v2/evm/token-balances/{network}/{address}", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListEvmTokenBalancesRequest" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Query()),
-          vaultIds: S.optional(__S(48, __c3, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/lend/positions", code: 200 })),
-      ).annotate({ identifier: "ListLendPositionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          vaultId: S.String,
-          network: S.String,
-          underlyingAsset: S.String,
-          vaultShares: S.String,
-          assetBalance: S.String,
-        }),
-      ).annotate({ identifier: "LendPosition" });
-    case 2:
-      return S.Array(__S(2385, __c149, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          lendPositions: __S(2386, __c149, 2),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListLendPositionsResponse" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPaymentSessionAuthorizationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          authorizations: __S(2496, __c156, 0),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListPaymentSessionAuthorizationsResponse" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v2/payment-sessions/{paymentSessionId}/captures",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPaymentSessionCapturesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          captures: __S(2512, __c157, 0),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListPaymentSessionCapturesResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v2/payment-sessions/{paymentSessionId}/refunds",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPaymentSessionRefundsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          refunds: __S(2528, __c158, 0),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListPaymentSessionRefundsResponse" });
-  }
-}
-function __c153(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10881,7 +11423,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "CancelPaymentSessionRequest" });
   }
 }
-function __c154(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10892,18 +11434,18 @@ function __c154(j: number): any {
           status: S.optional(S.String),
           amount: S.optional(S.String),
           reason: S.optional(S.String),
-          error: S.optional(__S(1616, __c101, 0)),
-          metadata: S.optional(__S(1600, __c100, 0)),
+          error: S.optional(__S(1744, __c109, 0)),
+          metadata: S.optional(__S(1728, __c108, 0)),
           externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-          onchainTransactions: S.optional(__S(1618, __c101, 2)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+          onchainTransactions: S.optional(__S(1746, __c109, 2)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Refund" });
   }
 }
-function __c155(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10912,36 +11454,36 @@ function __c155(j: number): any {
           paymentSessionId: S.optional(S.String),
           status: S.optional(S.String),
           amount: S.optional(S.String),
-          error: S.optional(__S(1616, __c101, 0)),
-          metadata: S.optional(__S(1600, __c100, 0)),
+          error: S.optional(__S(1744, __c109, 0)),
+          metadata: S.optional(__S(1728, __c108, 0)),
           externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-          onchainTransactions: S.optional(__S(1618, __c101, 2)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+          onchainTransactions: S.optional(__S(1746, __c109, 2)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Void" });
   }
 }
-function __c156(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1584, __c99, 0));
+      return S.Array(__S(1712, __c107, 0));
   }
 }
-function __c157(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2576, __c161, 0));
+      return S.Array(__S(2752, __c172, 0));
   }
 }
-function __c158(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2464, __c154, 0));
+      return S.Array(__S(2640, __c165, 0));
   }
 }
-function __c159(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10978,7 +11520,7 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           merchantName: S.optional(S.String),
-          displayAmount: S.optional(__S(2547, __c159, 3)),
+          displayAmount: S.optional(__S(2723, __c170, 3)),
           orderCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerDisplay" });
@@ -10991,19 +11533,19 @@ function __c159(j: number): any {
           asset: S.optional(S.String),
           target: S.optional(S.Unknown),
           autoCapture: S.optional(S.Boolean),
-          expiries: S.optional(__S(2544, __c159, 0)),
+          expiries: S.optional(__S(2720, __c170, 0)),
           source: S.optional(S.Unknown),
           status: S.optional(S.String),
-          balances: S.optional(__S(2545, __c159, 1)),
-          authorizations: S.optional(__S(2496, __c156, 0)),
-          captures: S.optional(__S(2512, __c157, 0)),
-          voids: S.optional(__S(2560, __c160, 0)),
-          refunds: S.optional(__S(2528, __c158, 0)),
+          balances: S.optional(__S(2721, __c170, 1)),
+          authorizations: S.optional(__S(2672, __c167, 0)),
+          captures: S.optional(__S(2688, __c168, 0)),
+          voids: S.optional(__S(2736, __c171, 0)),
+          refunds: S.optional(__S(2704, __c169, 0)),
           url: S.optional(S.String),
           x402Url: S.optional(S.String),
-          redirect: S.optional(__S(2546, __c159, 2)),
-          customerDisplay: S.optional(__S(2548, __c159, 4)),
-          metadata: S.optional(__S(1600, __c100, 0)),
+          redirect: S.optional(__S(2722, __c170, 2)),
+          customerDisplay: S.optional(__S(2724, __c170, 4)),
+          metadata: S.optional(__S(1728, __c108, 0)),
           externalReferenceId: S.optional(S.String),
           cancellationReason: S.optional(S.String),
           createdAt: S.optional(S.String),
@@ -11012,13 +11554,13 @@ function __c159(j: number): any {
       ).annotate({ identifier: "PaymentSession" });
   }
 }
-function __c160(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2480, __c155, 0));
+      return S.Array(__S(2656, __c166, 0));
   }
 }
-function __c161(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11028,18 +11570,215 @@ function __c161(j: number): any {
           status: S.optional(S.String),
           amount: S.optional(S.String),
           finalCapture: S.Boolean,
-          error: S.optional(__S(1616, __c101, 0)),
-          metadata: S.optional(__S(1600, __c100, 0)),
+          error: S.optional(__S(1744, __c109, 0)),
+          metadata: S.optional(__S(1728, __c108, 0)),
           externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-          onchainTransactions: S.optional(__S(1618, __c101, 2)),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+          onchainTransactions: S.optional(__S(1746, __c109, 2)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Capture" });
   }
 }
-function __c162(j: number): any {
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectID: S.optional(S.String.pipe(T.Query())),
+          network: S.optional(S.String.pipe(T.Query())),
+          protocol: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/embedded-wallet-api/evm/borrow-products", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListEvmBorrowProductsRequest" });
+    case 1:
+      return S.Array(__S(1943, __c121, 7));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          borrowProducts: __S(2769, __c173, 1),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListEvmBorrowProductsResponse" });
+  }
+}
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/evm/smart-accounts", code: 200 })),
+      ).annotate({ identifier: "ListEvmSmartAccountsRequest" });
+    case 1:
+      return S.Array(__S(1088, __c68, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accounts: __S(2785, __c174, 1),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListEvmSmartAccountsResponse" });
+  }
+}
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          network: S.String.pipe(T.Label()),
+          address: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/evm/token-balances/{network}/{address}", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListEvmTokenBalancesRequest" });
+  }
+}
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          owner: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts", code: 200 })),
+      ).annotate({ identifier: "ListFoundationAccountsRequest" });
+    case 1:
+      return S.Array(__S(1120, __c70, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accounts: __S(2817, __c176, 1),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFoundationAccountsResponse" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          address: S.String.pipe(T.Label()),
+          vaultIds: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          projectID: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/positions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListLendPositionsWithEndUserAccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          vaultId: S.String,
+          network: S.String,
+          underlyingAsset: S.String,
+          vaultShares: S.String,
+          assetBalance: S.String,
+        }),
+      ).annotate({ identifier: "LendPosition" });
+    case 2:
+      return S.Array(__S(2833, __c177, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lendPositions: __S(2834, __c177, 2),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListLendPositionsWithEndUserAccountResponse" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/payment-sessions/{paymentSessionId}/authorizations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPaymentSessionAuthorizationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          authorizations: __S(2672, __c167, 0),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListPaymentSessionAuthorizationsResponse" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/payment-sessions/{paymentSessionId}/captures",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPaymentSessionCapturesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          captures: __S(2688, __c168, 0),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListPaymentSessionCapturesResponse" });
+  }
+}
+function __c180(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/payment-sessions/{paymentSessionId}/refunds",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPaymentSessionRefundsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          refunds: __S(2704, __c169, 0),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListPaymentSessionRefundsResponse" });
+  }
+}
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11049,17 +11788,17 @@ function __c162(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/payment-sessions", code: 200 })),
       ).annotate({ identifier: "ListPaymentSessionsRequest" });
     case 1:
-      return S.Array(__S(2549, __c159, 5));
+      return S.Array(__S(2725, __c170, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paymentSessions: __S(2593, __c162, 1),
+          paymentSessions: __S(2897, __c181, 1),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPaymentSessionsResponse" });
   }
 }
-function __c163(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11078,34 +11817,56 @@ function __c163(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          voids: __S(2560, __c160, 0),
+          voids: __S(2736, __c171, 0),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPaymentSessionVoidsResponse" });
   }
 }
-function __c164(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          paymentSessionId: S.String.pipe(T.Label()),
+          amount: S.optional(S.String),
+          finalCapture: S.Boolean,
+          metadata: S.optional(__S(1728, __c108, 0)),
+          externalReferenceId: S.optional(S.String),
+          customerDisplay: S.optional(__S(1760, __c110, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/payment-sessions/{paymentSessionId}/captures",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CapturePaymentSessionRequest" });
+  }
+}
+function __c184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          groupType: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           scope: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/policy-engine/policies", code: 200 })),
       ).annotate({ identifier: "ListPoliciesRequest" });
     case 1:
-      return S.Array(__S(1185, __c74, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policies: __S(2625, __c164, 1),
+          policies: __S(2945, __c184, 1),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c165(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11116,7 +11877,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "ListSolanaAccountsRequest" });
   }
 }
-function __c166(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11144,22 +11905,22 @@ function __c166(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(2224, __c139, 0),
-          token: __S(2657, __c166, 1),
+          amount: __S(2528, __c158, 0),
+          token: __S(2977, __c186, 1),
         }),
       ).annotate({ identifier: "SolanaTokenBalance" });
     case 3:
-      return S.Array(__S(2658, __c166, 2));
+      return S.Array(__S(2978, __c186, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          balances: __S(2659, __c166, 3),
+          balances: __S(2979, __c186, 3),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSolanaTokenBalancesResponse" });
   }
 }
-function __c167(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11192,7 +11953,7 @@ function __c167(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          permission: __S(2673, __c167, 1),
+          permission: __S(2993, __c187, 1),
           permissionHash: S.String,
           revoked: S.Boolean,
           revokedAt: S.optional(S.String),
@@ -11201,17 +11962,17 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "SpendPermissionResponseObject" });
     case 3:
-      return S.Array(__S(2674, __c167, 2));
+      return S.Array(__S(2994, __c187, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          spendPermissions: __S(2675, __c167, 3),
+          spendPermissions: __S(2995, __c187, 3),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSpendPermissionsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11236,76 +11997,67 @@ function __c168(j: number): any {
       ).annotate({ identifier: "AccountTokenAddressesResponse" });
   }
 }
-function __c169(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/lend/vaults", code: 200 })),
-      ).annotate({ identifier: "ListVaultsRequest" });
-    case 1:
-      return S.Array(__S(2065, __c129, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          vaults: __S(2705, __c169, 1),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListVaultsResponse" });
-  }
-}
-function __c170(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
-          eventId: S.optional(S.String.pipe(T.Query())),
-          minCreatedAt: S.optional(S.String.pipe(T.Query())),
-          maxCreatedAt: S.optional(S.String.pipe(T.Query())),
-          eventTypeNames: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          matchId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/v2/data/webhooks/subscriptions/{subscriptionId}/events",
+            uri: "/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListWebhookSubscriptionEventsRequest" });
+      ).annotate({ identifier: "ListWebhookSubscriptionDeliveriesRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          httpCode: S.optional(S.Number),
-          elapsedTimeMs: S.optional(S.Number),
-          body: S.optional(S.String),
-          errorName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WebhookEventResponseDetail" });
+      return S.Array(__S(2336, __c146, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          eventId: S.String,
-          eventTypeName: S.String,
-          status: S.String,
-          createdAt: S.String,
-          succeededAt: S.optional(S.String),
-          retryCount: S.Number,
-          response: S.optional(__S(2721, __c170, 1)),
+          deliveries: __S(3025, __c189, 1),
+          nextPageToken: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WebhookEventResponse" });
-    case 3:
-      return S.Array(__S(2722, __c170, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          events: __S(2723, __c170, 3),
-        }),
-      ).annotate({ identifier: "WebhookEventListResponse" });
+      ).annotate({ identifier: "ListWebhookSubscriptionDeliveriesResponse" });
   }
 }
-function __c171(j: number): any {
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          eventId: S.optional(S.String.pipe(T.Query())),
+          minCreatedAt: S.optional(S.String.pipe(T.Query())),
+          maxCreatedAt: S.optional(S.String.pipe(T.Query())),
+          eventTypes: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/data/webhooks/subscriptions/{subscriptionId}/matches",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListWebhookSubscriptionMatchesRequest" });
+    case 1:
+      return S.Array(__S(2368, __c148, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          matches: __S(3041, __c190, 1),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListWebhookSubscriptionMatchesResponse" });
+  }
+}
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11315,38 +12067,17 @@ function __c171(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/data/webhooks/subscriptions", code: 200 })),
       ).annotate({ identifier: "ListWebhookSubscriptionsRequest" });
     case 1:
-      return S.Array(__S(1266, __c79, 2));
+      return S.Array(__S(1410, __c88, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subscriptions: __S(2737, __c171, 1),
+          subscriptions: __S(3057, __c191, 1),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWebhookSubscriptionsResponse" });
   }
 }
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          amount: S.optional(S.String),
-          finalCapture: S.Boolean,
-          metadata: S.optional(__S(1600, __c100, 0)),
-          externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/payment-sessions/{paymentSessionId}/captures",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CapturePaymentSessionRequest" });
-  }
-}
-function __c173(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11361,197 +12092,23 @@ function __c173(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          endUsers: __S(2288, __c143, 0),
+          endUsers: __S(2576, __c161, 0),
         }),
       ).annotate({ identifier: "LookupEndUserResponse" });
   }
 }
-function __c174(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
+          groupType: S.optional(S.String.pipe(T.Query())),
           resumeAt: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/policy-engine/policies/{policyId}/pause", code: 200 }),
         ),
       ).annotate({ identifier: "PausePolicyRequest" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          network: S.String,
-          calls: __S(1329, __c83, 1),
-          paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/evm/smart-accounts/{address}/user-operations/prepare-and-send",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PrepareAndSendUserOperationRequest" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          network: S.String,
-          calls: __S(1329, __c83, 1),
-          paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
-          dataSuffix: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/evm/smart-accounts/{address}/user-operations",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PrepareUserOperationRequest" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          vaultId: S.String,
-          maxSlippageBps: S.optional(S.Number),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/lend/redeem-fees", code: 200 }),
-        ),
-      ).annotate({ identifier: "RedeemVaultFeesWithEvmAccountRequest" });
-  }
-}
-function __c178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String.pipe(T.Label()),
-          vaultId: S.String,
-          maxSlippageBps: S.optional(S.Number),
-          useCdpPaymaster: S.optional(S.Boolean),
-          paymasterUrl: S.optional(S.String),
-          paymasterContext: S.optional(__S(1344, __c84, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/evm/smart-accounts/{address}/lend/redeem-fees",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RedeemVaultFeesWithEvmSmartAccountRequest" });
-  }
-}
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          paymentSessionId: S.String.pipe(T.Label()),
-          source: S.Unknown,
-          amount: S.optional(S.String),
-          reason: S.optional(S.String),
-          metadata: S.optional(__S(1600, __c100, 0)),
-          externalReferenceId: S.optional(S.String),
-          customerDisplay: S.optional(__S(1632, __c102, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/payment-sessions/{paymentSessionId}/refunds",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RefundPaymentSessionRequest" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          keyId: S.String,
-          attestation: S.String,
-          bundleId: S.String,
-        }),
-      ).annotate({ identifier: "IosAttestationPayload" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          challenge: S.String,
-          ios: __S(2880, __c180, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/onramp/mobile/attestation/registrations", code: 200 }),
-        ),
-      ).annotate({ identifier: "RegisterOnrampIosAttestationRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          keyId: S.String,
-          platform: S.String,
-          appId: S.String,
-          attestedAt: S.String,
-        }),
-      ).annotate({ identifier: "IosAttestationRegistrationResponse" });
-  }
-}
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          network: S.String,
-          address: S.String,
-          token: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/evm/faucet", code: 200 })),
-      ).annotate({ identifier: "RequestEvmFaucetRequest" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.String),
-          month: S.optional(S.String),
-          year: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateOfBirth" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ssnLast4: S.optional(S.String),
-          dateOfBirth: S.optional(__S(2912, __c182, 0)),
-        }),
-      ).annotate({ identifier: "OnrampLimitUpgradeIdentityFields" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String,
-          userIdType: S.String,
-          interactionMode: S.optional(S.String),
-          fields: S.optional(__S(2913, __c182, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/onramp/limits/upgrade", code: 200 })),
-      ).annotate({ identifier: "RequestLimitsUpgradeRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          upgradeUrl: S.String,
-          expiresAt: S.String,
-        }),
-      ).annotate({ identifier: "OnrampLimitUpgradeEmbeddedResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

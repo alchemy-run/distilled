@@ -44,6 +44,20 @@ export class KuduDeploymentInProgress
     [{ status: 409 }],
   ) {}
 
+/** The deployment service could not write the package to the app's deployment storage (HTTP 400 `{"error":"BlobUploadFailedException: ... 403 (This request is not authorized to perform this operation using this permission.)"}`). A new app's identity is granted its storage role first, and the grant takes minutes to propagate; retry until it does. */
+export class KuduDeploymentStorageForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<KuduDeploymentStorageForbidden>()(
+      "KuduDeploymentStorageForbidden",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/error": { includes: "BlobUploadFailedException" } } }],
+  ) {}
+
 export interface DeployArtifactRequest {
   /** The site's SCM host: the default host name with `scm` after the first label (`my-app.scm.azurewebsites.net`, `my-app-abc123.scm.eastus-01.azurewebsites.net`). */
   scmHostName: string;
@@ -220,7 +234,10 @@ export interface DeployResult {
 }
 export type DeployResultList = Array<DeployResult>;
 export type ListDeploymentsResponse = DeployResultList;
-export type DeployArtifactError = KuduDeploymentInProgress | AzureOpError;
+export type DeployArtifactError =
+  | KuduDeploymentInProgress
+  | KuduDeploymentStorageForbidden
+  | AzureOpError;
 /** Deploy an artifact with OneDeploy (`POST /api/publish?type=...`): a zip package, a static file, a WAR/JAR/EAR, a library or a startup script. */
 export const DeployArtifact: API.OperationMethod<
   DeployArtifactRequest,
@@ -230,7 +247,7 @@ export const DeployArtifact: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeployArtifactRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeployArtifactResponse>,
-  errors: [KuduDeploymentInProgress],
+  errors: [KuduDeploymentInProgress, KuduDeploymentStorageForbidden],
   serviceErrors: AzureServiceErrors,
   protocol: AzureDataPlaneProtocol,
   retry: Retry.Retry,
@@ -238,7 +255,10 @@ export const DeployArtifact: API.OperationMethod<
   span: "DeployArtifact",
 }));
 
-export type DeployZipError = KuduDeploymentInProgress | AzureOpError;
+export type DeployZipError =
+  | KuduDeploymentInProgress
+  | KuduDeploymentStorageForbidden
+  | AzureOpError;
 /** Deploy a zip package (`POST /api/zipdeploy`). With `isAsync`, the service answers once the upload is in, and `location` names the status URL. */
 export const DeployZip: API.OperationMethod<
   DeployZipRequest,
@@ -248,7 +268,7 @@ export const DeployZip: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<DeployZipRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeployZipResponse>,
-  errors: [KuduDeploymentInProgress],
+  errors: [KuduDeploymentInProgress, KuduDeploymentStorageForbidden],
   serviceErrors: AzureServiceErrors,
   protocol: AzureDataPlaneProtocol,
   retry: Retry.Retry,

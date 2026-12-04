@@ -399,6 +399,13 @@ export type ManagedWarehouseReadinessStateEnum =
   | "sync_paused";
 /** * `events` - events * `persons` - persons */
 export type DatasetEnum = "events" | "persons";
+/** * `in_sync` - in_sync * `behind` - behind * `failing` - failing * `not_in_warehouse` - not_in_warehouse * `paused` - paused */
+export type ManagedWarehouseLandingStateEnum =
+  | "in_sync"
+  | "behind"
+  | "failing"
+  | "not_in_warehouse"
+  | "paused";
 export interface ManagedWarehouseDatasetStatus {
   /** Warehouse dataset represented by this status. * `events` - events * `persons` - persons */
   dataset: DatasetEnum;
@@ -414,6 +421,28 @@ export interface ManagedWarehouseDatasetStatus {
   current_partition: string | null;
   /** When the durable backfill status last changed. */
   last_updated_at: string | null;
+  /** Whether this dataset's data has landed in the warehouse: in_sync, behind, failing or not_in_warehouse. * `in_sync` - in_sync * `behind` - behind * `failing` - failing * `not_in_warehouse` - not_in_warehouse * `paused` - paused */
+  landing_state: ManagedWarehouseLandingStateEnum;
+  /** Number of backfill partitions whose latest run failed. */
+  failed_partitions: number;
+  /** Error from the failed partition named in current_partition, when one failed. */
+  last_error: string | null;
+  /** When a backfill partition most recently completed, or null if none completed. */
+  last_completed_at: string | null;
+  /** Most recent day covered by a completed daily backfill partition, or null if none completed. */
+  latest_day_loaded: string | null;
+}
+export interface ManagedWarehouseLandingCounts {
+  /** Schemas whose latest import is applied to the warehouse. */
+  in_sync: number;
+  /** Schemas with an import waiting or being applied. */
+  behind: number;
+  /** Schemas whose latest warehouse workflow failed. */
+  failing: number;
+  /** Schemas never applied to the warehouse. */
+  not_in_warehouse: number;
+  /** Schemas with sync paused. */
+  paused: number;
 }
 export interface ManagedWarehouseSourceSummary {
   /** Imported source connection identifier. */
@@ -434,6 +463,14 @@ export interface ManagedWarehouseSourceSummary {
   last_applied_at: string | null;
   /** Most recent upstream source import completion across this source's schemas. */
   last_synced_at: string | null;
+  /** Rolled-up landing state across this source's schemas, worst first: failing, behind, not_in_warehouse, in_sync, paused. * `in_sync` - in_sync * `behind` - behind * `failing` - failing * `not_in_warehouse` - not_in_warehouse * `paused` - paused */
+  landing_state: ManagedWarehouseLandingStateEnum;
+  /** Number of this source's schemas in each landing state. */
+  landing_counts: ManagedWarehouseLandingCounts;
+  /** Oldest time an upstream import started waiting for the warehouse, or null if nothing is waiting. */
+  pending_since: string | null;
+  /** Number of active schemas whose upstream source sync is currently failing. */
+  sync_failed_schemas: number;
 }
 /** Per-source rollup of copy and register workflow statuses for configured warehouse source imports. */
 export type ManagedWarehouseSourcesStatusSourcesList = Array<ManagedWarehouseSourceSummary>;
@@ -456,6 +493,34 @@ export interface ManagedWarehouseDataStatusResponse {
   sources: ManagedWarehouseSourcesStatus;
   /** When this status snapshot was generated. */
   generated_at: string;
+}
+export type GetDataWarehouseManagedWarehouseLandingHistoryRequestDays = 7 | 30;
+export interface GetDataWarehouseManagedWarehouseLandingHistoryRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Number of calendar days to return, ending today in the project timezone. * `7` - 7 * `30` - 30 */
+  days?: GetDataWarehouseManagedWarehouseLandingHistoryRequestDays | (number & {}) | undefined;
+}
+export interface ManagedWarehouseLandingHistoryBucket {
+  /** Calendar day in the project timezone. */
+  date: string;
+  /** Copy or register workflow attempts for imported sources that completed on this day. */
+  source_succeeded: number;
+  /** Copy or register workflow attempts for imported sources that failed on this day. */
+  source_failed: number;
+  /** Events and persons backfill partitions whose latest outcome was completed on this day. A partition row is overwritten on retry, so each partition counts once, at its latest outcome. */
+  backfill_succeeded: number;
+  /** Events and persons backfill partitions whose latest outcome was failed on this day. A partition row is overwritten on retry, so each partition counts once, at its latest outcome. */
+  backfill_failed: number;
+}
+/** One bucket per calendar day, oldest first, zero filled. */
+export type ManagedWarehouseLandingHistoryResponseBucketsList =
+  Array<ManagedWarehouseLandingHistoryBucket>;
+export interface ManagedWarehouseLandingHistoryResponse {
+  /** Number of days covered by the buckets. */
+  days: number;
+  /** One bucket per calendar day, oldest first, zero filled. */
+  buckets: ManagedWarehouseLandingHistoryResponseBucketsList;
 }
 export interface GetDataWarehouseManagedWarehouseMonitoringRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -657,6 +722,20 @@ export interface ManagedWarehouseSourceTableStatus {
   last_applied_at: string | null;
   /** When PostHog most recently completed the upstream source import. */
   last_synced_at: string | null;
+  /** Whether the latest upstream import has landed in the warehouse: in_sync, behind, failing, not_in_warehouse or paused. * `in_sync` - in_sync * `behind` - behind * `failing` - failing * `not_in_warehouse` - not_in_warehouse * `paused` - paused */
+  landing_state: ManagedWarehouseLandingStateEnum;
+  /** When an upstream import started waiting for the warehouse to apply it, or null if nothing is waiting. */
+  pending_since: string | null;
+  /** When the latest copy or register workflow finished, or null if it has not. */
+  workflow_finished_at: string | null;
+  /** Error from the latest copy or register workflow, only when that workflow failed. */
+  workflow_error: string | null;
+  /** Status of the upstream source sync for this table. */
+  sync_status: string | null;
+  /** Error from the upstream source sync, only when that sync is failing. */
+  sync_error: string | null;
+  /** Rows imported by the most recent completed upstream sync, or null if none. */
+  last_sync_rows: number | null;
 }
 /** Per-schema copy or register workflow status for the requested source. */
 export type ManagedWarehouseSourceSchemasResponseSchemasList =
@@ -831,12 +910,8 @@ export interface PipelineRowsStatsResponse {
   billing_period_start: string | null;
   /** End of the current billing period. */
   billing_period_end: string | null;
-  /** Rows synced in the billing period, billed and not yet billed. */
+  /** Billable rows this project synced in the billing period. Other projects in the organization are not counted. */
   total_rows: number;
-  /** Rows billing has already counted. */
-  tracked_billing_rows: number;
-  /** Rows synced since billing last counted. */
-  pending_billing_rows: number;
   /** Rows written by materialized view runs in the billing period. */
   materialized_rows_in_billing_period: number;
   /** Rows synced in the billing period, keyed by source id. */
@@ -972,8 +1047,8 @@ export const createDataWarehouseHoglakeCredentials: API.OperationMethod<
   CreateDataWarehouseHoglakeCredentialsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateDataWarehouseHoglakeCredentialsRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HoglakeCredentialIssued>,
+  input: __S(544, __c34, 0) as any as S.Schema<CreateDataWarehouseHoglakeCredentialsRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<HoglakeCredentialIssued>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -990,8 +1065,8 @@ export const createDataWarehouseMyHoglakeCredentials: API.OperationMethod<
   CreateDataWarehouseMyHoglakeCredentialsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<CreateDataWarehouseMyHoglakeCredentialsRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HoglakeCredentialIssued>,
+  input: __S(576, __c36, 0) as any as S.Schema<CreateDataWarehouseMyHoglakeCredentialsRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<HoglakeCredentialIssued>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1008,8 +1083,8 @@ export const createDataWarehouseOnboardTeam: API.OperationMethod<
   CreateDataWarehouseOnboardTeamError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<CreateDataWarehouseOnboardTeamRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<OnboardWarehouseTeamResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<CreateDataWarehouseOnboardTeamRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<OnboardWarehouseTeamResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1026,7 +1101,7 @@ export const createDataWarehouseProvision: API.OperationMethod<
   CreateDataWarehouseProvisionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CreateDataWarehouseProvisionRequest>,
+  input: __S(624, __c39, 0) as any as S.Schema<CreateDataWarehouseProvisionRequest>,
   output: __S(448, __c28, 0) as any as S.Schema<CreateDataWarehouseProvisionResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1044,8 +1119,8 @@ export const dataWarehouseHoglakeCredentialsDestroy: API.OperationMethod<
   DataWarehouseHoglakeCredentialsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<DataWarehouseHoglakeCredentialsDestroyRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<HoglakeCredentialRevoked>,
+  input: __S(640, __c40, 0) as any as S.Schema<DataWarehouseHoglakeCredentialsDestroyRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<HoglakeCredentialRevoked>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1062,8 +1137,8 @@ export const dataWarehouseHoglakeCredentialsRotateCreate: API.OperationMethod<
   DataWarehouseHoglakeCredentialsRotateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DataWarehouseHoglakeCredentialsRotateCreateRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HoglakeCredentialIssued>,
+  input: __S(672, __c42, 0) as any as S.Schema<DataWarehouseHoglakeCredentialsRotateCreateRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<HoglakeCredentialIssued>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1081,7 +1156,7 @@ export const dataWarehouseMyHoglakeCredentialsDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<DataWarehouseMyHoglakeCredentialsDestroyRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<HoglakeCredentialRevoked>,
+  output: __S(656, __c41, 0) as any as S.Schema<HoglakeCredentialRevoked>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1099,7 +1174,7 @@ export const dataWarehouseMyHoglakeCredentialsRotateCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<DataWarehouseMyHoglakeCredentialsRotateCreateRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<HoglakeCredentialIssued>,
+  output: __S(560, __c35, 0) as any as S.Schema<HoglakeCredentialIssued>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1297,13 +1372,35 @@ export const getDataWarehouseManagedWarehouseDataStatus: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<GetDataWarehouseManagedWarehouseDataStatusRequest>,
-  output: __S(293, __c18, 5) as any as S.Schema<ManagedWarehouseDataStatusResponse>,
+  output: __S(294, __c18, 6) as any as S.Schema<ManagedWarehouseDataStatusResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDataWarehouseManagedWarehouseDataStatus",
+}));
+
+export type GetDataWarehouseManagedWarehouseLandingHistoryError = PosthogOpError;
+/** Get daily landing history for the managed warehouse Per-day counts of completed and failed source workflow attempts and backfill partitions over the last 7 or 30 days, oldest first. */
+export const getDataWarehouseManagedWarehouseLandingHistory: API.OperationMethod<
+  GetDataWarehouseManagedWarehouseLandingHistoryRequest,
+  ManagedWarehouseLandingHistoryResponse,
+  GetDataWarehouseManagedWarehouseLandingHistoryError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    304,
+    __c19,
+    0,
+  ) as any as S.Schema<GetDataWarehouseManagedWarehouseLandingHistoryRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<ManagedWarehouseLandingHistoryResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDataWarehouseManagedWarehouseLandingHistory",
 }));
 
 export type GetDataWarehouseManagedWarehouseMonitoringError =
@@ -1318,8 +1415,8 @@ export const getDataWarehouseManagedWarehouseMonitoring: API.OperationMethod<
   GetDataWarehouseManagedWarehouseMonitoringError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetDataWarehouseManagedWarehouseMonitoringRequest>,
-  output: __S(312, __c19, 8) as any as S.Schema<ManagedWarehouseMonitoringSnapshotResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetDataWarehouseManagedWarehouseMonitoringRequest>,
+  output: __S(328, __c20, 8) as any as S.Schema<ManagedWarehouseMonitoringSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1341,11 +1438,11 @@ export const getDataWarehouseManagedWarehouseMonitoringTimeseries: API.Operation
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c20,
+    336,
+    __c21,
     0,
   ) as any as S.Schema<GetDataWarehouseManagedWarehouseMonitoringTimeseriesRequest>,
-  output: __S(341, __c21, 5) as any as S.Schema<ManagedWarehouseMonitoringSeriesResponse>,
+  output: __S(357, __c22, 5) as any as S.Schema<ManagedWarehouseMonitoringSeriesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1362,8 +1459,8 @@ export const getDataWarehouseManagedWarehouseSourceSchema: API.OperationMethod<
   GetDataWarehouseManagedWarehouseSourceSchemaError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetDataWarehouseManagedWarehouseSourceSchemaRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<ManagedWarehouseSourceSchemasResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetDataWarehouseManagedWarehouseSourceSchemaRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<ManagedWarehouseSourceSchemasResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1385,11 +1482,11 @@ export const getDataWarehouseManagedWarehouseTrinoMonitoring: API.OperationMetho
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    368,
-    __c23,
+    384,
+    __c24,
     0,
   ) as any as S.Schema<GetDataWarehouseManagedWarehouseTrinoMonitoringRequest>,
-  output: __S(374, __c23, 6) as any as S.Schema<ManagedWarehouseTrinoMonitoringSnapshotResponse>,
+  output: __S(390, __c24, 6) as any as S.Schema<ManagedWarehouseTrinoMonitoringSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1411,11 +1508,11 @@ export const getDataWarehouseManagedWarehouseTrinoMonitoringTimeseries: API.Oper
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
-    __c24,
+    400,
+    __c25,
     0,
   ) as any as S.Schema<GetDataWarehouseManagedWarehouseTrinoMonitoringTimeseriesRequest>,
-  output: __S(341, __c21, 5) as any as S.Schema<ManagedWarehouseMonitoringSeriesResponse>,
+  output: __S(357, __c22, 5) as any as S.Schema<ManagedWarehouseMonitoringSeriesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1432,8 +1529,8 @@ export const getDataWarehouseMyHoglakeCredentials: API.OperationMethod<
   GetDataWarehouseMyHoglakeCredentialsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetDataWarehouseMyHoglakeCredentialsRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<MyHoglakeCredentialListResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetDataWarehouseMyHoglakeCredentialsRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<MyHoglakeCredentialListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1450,7 +1547,7 @@ export const getDataWarehousePropertyValue: API.OperationMethod<
   GetDataWarehousePropertyValueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetDataWarehousePropertyValueRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetDataWarehousePropertyValueRequest>,
   output: __S(448, __c28, 0) as any as S.Schema<GetDataWarehousePropertyValueResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1468,7 +1565,7 @@ export const getDataWarehouseRunningActivity: API.OperationMethod<
   GetDataWarehouseRunningActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetDataWarehouseRunningActivityRequest>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetDataWarehouseRunningActivityRequest>,
   output: __S(162, __c10, 2) as any as S.Schema<PipelineActivityResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1479,15 +1576,15 @@ export const getDataWarehouseRunningActivity: API.OperationMethod<
 }));
 
 export type GetDataWarehouseTotalRowsStatError = PosthogOpError;
-/** Returns aggregated statistics for the data warehouse total rows processed within the current billing period. Used by the frontend data warehouse scene to display usage information. */
+/** Returns this team's data warehouse rows processed within the organization's current billing period. Used by the frontend data warehouse scene to display usage information. */
 export const getDataWarehouseTotalRowsStat: API.OperationMethod<
   GetDataWarehouseTotalRowsStatRequest,
   PipelineRowsStatsResponse,
   GetDataWarehouseTotalRowsStatError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetDataWarehouseTotalRowsStatRequest>,
-  output: __S(482, __c30, 2) as any as S.Schema<PipelineRowsStatsResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetDataWarehouseTotalRowsStatRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<PipelineRowsStatsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1504,8 +1601,8 @@ export const getDataWarehouseWarehouseStatus: API.OperationMethod<
   GetDataWarehouseWarehouseStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetDataWarehouseWarehouseStatusRequest>,
-  output: __S(500, __c31, 4) as any as S.Schema<WarehouseStatusResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetDataWarehouseWarehouseStatusRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<WarehouseStatusResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1522,7 +1619,7 @@ export const updateDataWarehouseDataQualityGatePartial: API.OperationMethod<
   UpdateDataWarehouseDataQualityGatePartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<UpdateDataWarehouseDataQualityGatePartialRequest>,
+  input: __S(528, __c33, 0) as any as S.Schema<UpdateDataWarehouseDataQualityGatePartialRequest>,
   output: __S(224, __c14, 0) as any as S.Schema<DataQualityGateConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1849,7 +1946,7 @@ function __c16(j: number): any {
           owner_user_uuid: S.optional(S.String),
           owner_email: S.optional(S.String),
           owner_name: S.optional(S.String),
-          team_ids: S.optional(__S(576, __c36, 0)),
+          team_ids: S.optional(__S(592, __c37, 0)),
           created_at: S.String,
           last_rotated_at: S.String,
           expires_at: S.String,
@@ -1940,9 +2037,24 @@ function __c18(j: number): any {
           total_partitions: S.NullOr(S.Number),
           current_partition: S.NullOr(S.String),
           last_updated_at: S.NullOr(S.String),
+          landing_state: S.String,
+          failed_partitions: S.Number,
+          last_error: S.NullOr(S.String),
+          last_completed_at: S.NullOr(S.String),
+          latest_day_loaded: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ManagedWarehouseDatasetStatus" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          in_sync: S.Number,
+          behind: S.Number,
+          failing: S.Number,
+          not_in_warehouse: S.Number,
+          paused: S.Number,
+        }),
+      ).annotate({ identifier: "ManagedWarehouseLandingCounts" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           source_id: S.String,
@@ -1954,31 +2066,71 @@ function __c18(j: number): any {
           applied_schemas: S.Number,
           last_applied_at: S.NullOr(S.String),
           last_synced_at: S.NullOr(S.String),
+          landing_state: S.String,
+          landing_counts: __S(290, __c18, 2),
+          pending_since: S.NullOr(S.String),
+          sync_failed_schemas: S.Number,
         }),
       ).annotate({ identifier: "ManagedWarehouseSourceSummary" });
-    case 3:
-      return S.Array(__S(290, __c18, 2));
     case 4:
+      return S.Array(__S(291, __c18, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           readiness_state: S.String,
           detail: S.String,
-          sources: __S(291, __c18, 3),
+          sources: __S(292, __c18, 4),
         }),
       ).annotate({ identifier: "ManagedWarehouseSourcesStatus" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           overall_readiness_state: S.String,
           events: __S(289, __c18, 1),
           persons: __S(289, __c18, 1),
-          sources: __S(292, __c18, 4),
+          sources: __S(293, __c18, 5),
           generated_at: S.String,
         }),
       ).annotate({ identifier: "ManagedWarehouseDataStatusResponse" });
   }
 }
 function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          days: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/data_warehouse/managed-warehouse-landing-history/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDataWarehouseManagedWarehouseLandingHistoryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          source_succeeded: S.Number,
+          source_failed: S.Number,
+          backfill_succeeded: S.Number,
+          backfill_failed: S.Number,
+        }),
+      ).annotate({ identifier: "ManagedWarehouseLandingHistoryBucket" });
+    case 2:
+      return S.Array(__S(305, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          days: S.Number,
+          buckets: __S(306, __c19, 2),
+        }),
+      ).annotate({ identifier: "ManagedWarehouseLandingHistoryResponse" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2042,11 +2194,11 @@ function __c19(j: number): any {
           ttl_seconds: S.Number,
           created_at: S.String,
           last_heartbeat_at: S.String,
-          session: S.optional(S.NullOr(__S(308, __c19, 4))),
+          session: S.optional(S.NullOr(__S(324, __c20, 4))),
         }),
       ).annotate({ identifier: "ManagedWarehouseMonitoringWorker" });
     case 6:
-      return S.Array(__S(309, __c19, 5));
+      return S.Array(__S(325, __c20, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2061,16 +2213,16 @@ function __c19(j: number): any {
           schema_version: S.Number,
           org_id: S.String,
           as_of: S.String,
-          warehouse: __S(305, __c19, 1),
-          limits: __S(306, __c19, 2),
-          totals: __S(307, __c19, 3),
-          workers: __S(310, __c19, 6),
-          coverage: __S(311, __c19, 7),
+          warehouse: __S(321, __c20, 1),
+          limits: __S(322, __c20, 2),
+          totals: __S(323, __c20, 3),
+          workers: __S(326, __c20, 6),
+          coverage: __S(327, __c20, 7),
         }),
       ).annotate({ identifier: "ManagedWarehouseMonitoringSnapshotResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2088,7 +2240,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetDataWarehouseManagedWarehouseMonitoringTimeseriesRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -2100,16 +2252,16 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ManagedWarehouseMonitoringPoint" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(336, __c21, 0),
-          points: __S(338, __c21, 2),
+          labels: __S(352, __c22, 0),
+          points: __S(354, __c22, 2),
         }),
       ).annotate({ identifier: "ManagedWarehouseMonitoringSeries" });
     case 4:
-      return S.Array(__S(339, __c21, 3));
+      return S.Array(__S(355, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2120,12 +2272,12 @@ function __c21(j: number): any {
           start: S.String,
           end: S.String,
           step_seconds: S.Number,
-          series: __S(340, __c21, 4),
+          series: __S(356, __c22, 4),
         }),
       ).annotate({ identifier: "ManagedWarehouseMonitoringSeriesResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2156,19 +2308,26 @@ function __c22(j: number): any {
           applied: S.Boolean,
           last_applied_at: S.NullOr(S.String),
           last_synced_at: S.NullOr(S.String),
+          landing_state: S.String,
+          pending_since: S.NullOr(S.String),
+          workflow_finished_at: S.NullOr(S.String),
+          workflow_error: S.NullOr(S.String),
+          sync_status: S.NullOr(S.String),
+          sync_error: S.NullOr(S.String),
+          last_sync_rows: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ManagedWarehouseSourceTableStatus" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(369, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schemas: __S(354, __c22, 2),
+          schemas: __S(370, __c23, 2),
         }),
       ).annotate({ identifier: "ManagedWarehouseSourceSchemasResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2228,24 +2387,24 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ManagedWarehouseTrinoMonitoringQuery" });
     case 5:
-      return S.Array(__S(372, __c23, 4));
+      return S.Array(__S(388, __c24, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           schema_version: S.Number,
           org_id: S.String,
           as_of: S.String,
-          trino: __S(369, __c23, 1),
+          trino: __S(385, __c24, 1),
           available: S.Boolean,
-          limits: __S(370, __c23, 2),
-          totals: __S(371, __c23, 3),
-          queries: __S(373, __c23, 5),
+          limits: __S(386, __c24, 2),
+          totals: __S(387, __c24, 3),
+          queries: __S(389, __c24, 5),
           queries_truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ManagedWarehouseTrinoMonitoringSnapshotResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2265,7 +2424,7 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2288,31 +2447,15 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "HoglakeProject" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           hoglake_credentials: __S(257, __c16, 1),
           connect: __S(258, __c16, 2),
-          projects: __S(402, __c25, 2),
+          projects: __S(418, __c26, 2),
         }),
       ).annotate({ identifier: "MyHoglakeCredentialListResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/data_warehouse/property_values/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDataWarehousePropertyValueRequest" });
   }
 }
 function __c27(j: number): any {
@@ -2345,6 +2488,22 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/data_warehouse/property_values/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDataWarehousePropertyValueRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           cutoff_days: S.optional(S.Number.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2359,7 +2518,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetDataWarehouseRunningActivityRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2383,15 +2542,13 @@ function __c30(j: number): any {
           billing_period_start: S.NullOr(S.String),
           billing_period_end: S.NullOr(S.String),
           total_rows: S.Number,
-          tracked_billing_rows: S.Number,
-          pending_billing_rows: S.Number,
           materialized_rows_in_billing_period: S.Number,
-          breakdown_of_rows_by_source: __S(481, __c30, 1),
+          breakdown_of_rows_by_source: __S(497, __c31, 1),
         }),
       ).annotate({ identifier: "PipelineRowsStatsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2429,7 +2586,7 @@ function __c31(j: number): any {
           state: S.String,
           ready_at: S.NullOr(S.String),
           hoglake: S.Boolean,
-          connection: S.NullOr(__S(498, __c31, 2)),
+          connection: S.NullOr(__S(514, __c32, 2)),
         }),
       ).annotate({ identifier: "WarehouseTrinoStatus" });
     case 4:
@@ -2444,8 +2601,8 @@ function __c31(j: number): any {
           secrets_state: S.String,
           ready_at: S.NullOr(S.String),
           failed_at: S.NullOr(S.String),
-          connection: S.optional(S.NullOr(__S(497, __c31, 1))),
-          trino: S.optional(S.NullOr(__S(499, __c31, 3))),
+          connection: S.optional(S.NullOr(__S(513, __c32, 1))),
+          trino: S.optional(S.NullOr(__S(515, __c32, 3))),
           has_backfill: S.Boolean,
           table_suffix: S.NullOr(S.String),
           team_onboarded: S.Boolean,
@@ -2454,7 +2611,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "WarehouseStatusResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2471,7 +2628,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UpdateDataWarehouseDataQualityGatePartialRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2490,7 +2647,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateDataWarehouseHoglakeCredentialsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2505,7 +2662,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "HoglakeCredentialIssued" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2514,7 +2671,7 @@ function __c35(j: number): any {
           name: S.String,
           scope: S.String,
           ttl_seconds: S.optional(S.Number),
-          team_ids: __S(576, __c36, 0),
+          team_ids: __S(592, __c37, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2525,13 +2682,13 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateDataWarehouseMyHoglakeCredentialsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2555,7 +2712,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "OnboardWarehouseTeamResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2573,7 +2730,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateDataWarehouseProvisionRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2590,7 +2747,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DataWarehouseHoglakeCredentialsDestroyRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2600,7 +2757,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "HoglakeCredentialRevoked" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

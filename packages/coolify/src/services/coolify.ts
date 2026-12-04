@@ -4554,6 +4554,8 @@ export interface GetPrivateKeyByUuidRequest {
   /** Private Key UUID */
   uuid: string;
 }
+/** The type of the key. Null when the key cannot be loaded. */
+export type PrivateKeyKeyType = "ed25519" | "ecdsa" | "rsa" | "dsa";
 /** Private Key model */
 export interface PrivateKey {
   id?: number | undefined;
@@ -4565,6 +4567,12 @@ export interface PrivateKey {
   public_key?: string | undefined;
   /** The fingerprint of the private key. */
   fingerprint?: string | undefined;
+  /** The type of the key. Null when the key cannot be loaded. */
+  key_type?: PrivateKeyKeyType | null | undefined;
+  /** The size of the key in bits. Null when the key cannot be loaded. */
+  key_bits?: number | null | undefined;
+  /** True for RSA keys with fewer than 3072 bits and for DSA keys. Rotate these keys. */
+  is_weak?: boolean | undefined;
   is_git_related?: boolean | undefined;
   team_id?: number | undefined;
   created_at?: string | undefined;
@@ -15397,6 +15405,9 @@ function __c80(j: number): any {
           private_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           public_key: S.optional(S.String),
           fingerprint: S.optional(S.String),
+          key_type: S.optional(S.NullOr(S.String)),
+          key_bits: S.optional(S.NullOr(S.Number)),
+          is_weak: S.optional(S.Boolean),
           is_git_related: S.optional(S.Boolean),
           team_id: S.optional(S.Number),
           created_at: S.optional(S.String),

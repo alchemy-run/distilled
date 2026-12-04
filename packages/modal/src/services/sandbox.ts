@@ -152,7 +152,7 @@ export interface SchedulerPlacement {
   /** Functions only */
   nonpreemptible?: boolean | undefined;
 }
-export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2";
+export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2" | "TUNNEL_TYPE_H3";
 export interface PortSpec {
   port?: number | undefined;
   unencrypted?: boolean | undefined;
@@ -279,6 +279,7 @@ export interface OutboundPolicy {
 }
 /** Layout of the `sub` claim in a sandbox's OIDC identity tokens. Customer trust policies match on the layout, so each value's layout is fixed once released. See server/modal_server/oidc/README.md. */
 export type OidcSubjectVersion = "OIDC_SUBJECT_VERSION_LEGACY" | "OIDC_SUBJECT_VERSION_V2";
+export type GPUConfigList = Array<GPUConfig>;
 export interface Sandbox {
   entrypointArgs?: StringList | undefined;
   mountIds?: StringList | undefined;
@@ -350,6 +351,12 @@ export interface Sandbox {
   outboundPolicy?: OutboundPolicy | undefined;
   /** Layout of the `sub` claim in the sandbox's OIDC identity tokens. Values other than those of OidcSubjectVersion are rejected. Sidecars added to a sandbox use the value from the sandbox's create request, and the value on a sidecar's own definition is ignored. */
   oidcSubjectVersion?: OidcSubjectVersion | (string & {}) | undefined;
+  /** How long the Sandbox drains before it stops at its timeout or when idle: it refuses new exec commands and lets running ones finish for up to this long. Only persistent Sandboxes accept it for now. */
+  drainTimeoutSecs?: number | undefined;
+  /** GPUs the Sandbox may run on, in order of preference. When set, `resources.gpu_config` must be one of the entries and every entry must request a GPU. */
+  rankedGpus?: GPUConfigList | undefined;
+  /** If set, a paused Sandbox resumes when a client connects to one of its encrypted tunnels. Only persistent Sandboxes accept it, and only with an encrypted port, network access that isn't blocked, and no custom domain. */
+  resumeOnConnect?: boolean | undefined;
 }
 export interface SandboxTag {
   tagName?: string | undefined;
@@ -1887,7 +1894,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
-          definition: S.optional(__S(786, __c24, 18)),
+          definition: S.optional(__S(787, __c24, 19)),
           ephemeralSecrets: S.optional(__S(782, __c24, 14)),
           tags: S.optional(__S(641, __c20, 1)),
           cloudBucketMountCredentials: S.optional(__S(2208, __c69, 0)),
@@ -2143,7 +2150,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
-          definition: S.optional(__S(786, __c24, 18)),
+          definition: S.optional(__S(787, __c24, 19)),
           environmentName: S.optional(S.String),
           tags: S.optional(__S(641, __c20, 1)),
         }).pipe(
@@ -2392,6 +2399,8 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentalOutboundPolicy" });
     case 18:
+      return S.Array(__S(704, __c22, 0));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           entrypointArgs: S.optional(__S(576, __c18, 0)),
@@ -2437,6 +2446,9 @@ function __c24(j: number): any {
           includeX509Svid: S.optional(S.Boolean),
           outboundPolicy: S.optional(__S(814, __c25, 14)),
           oidcSubjectVersion: S.optional(S.String),
+          drainTimeoutSecs: S.optional(S.Number),
+          rankedGpus: S.optional(__S(786, __c24, 18)),
+          resumeOnConnect: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Sandbox" });
   }
@@ -3337,7 +3349,7 @@ function __c68(j: number): any {
         S.Struct({
           sandboxId: S.optional(S.String),
           containerName: S.optional(S.String),
-          definition: S.optional(__S(786, __c24, 18)),
+          definition: S.optional(__S(787, __c24, 19)),
           ephemeralSecrets: S.optional(__S(782, __c24, 14)),
           cloudBucketMountCredentials: S.optional(__S(2208, __c69, 0)),
           secretSources: S.optional(__S(2210, __c69, 2)),

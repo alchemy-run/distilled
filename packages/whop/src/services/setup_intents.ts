@@ -179,12 +179,24 @@ export interface PaymentInstrumentCard {
   exp_year: number | null;
   /** The issuer identification number, also called the BIN: the card's leading six or eight digits, which identify the issuing bank. Null when the processor did not report it. */
   issuer_identification_number: string | null;
+  /** The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as `US`. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known. */
+  issuing_country: string | null;
   /** The card's last four digits, when captured. */
   last4: string | null;
   /** The network transaction id this account uses for the card. It's this account's own id, from its first customer-present charge or verification on the card, when Whop has one. Otherwise it's an earlier network transaction id for this card, which can come from another account's transaction or be one brought with the card. Cite it as the prior transaction on a later merchant-initiated charge of this card at this account. Null until there is one. A webhook sent as a payment is first recorded can carry `null`, so retrieve the payment to read it. */
   network_transaction_id: string | null;
 }
 export interface PaymentInstrumentCrypto {
+  /** Address that the buyer was asked to send `token` to on `network`. Null when the payment provider has not reported it. */
+  deposit_address: string | null;
+  /** Name of the blockchain network that the buyer paid on, for example `Base` or `Solana`. Null when the payment provider has not reported it. */
+  network: string | null;
+  /** Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it. */
+  sender_address: string | null;
+  /** Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it. */
+  token: string | Redacted.Redacted<string> | null;
+  /** Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it. */
+  token_amount: string | null;
   /** The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction. */
   transaction_hash: string | null;
 }
@@ -211,9 +223,9 @@ export interface PaymentMethodIcons {
   square: PaymentMethodIconVariants;
 }
 export interface PaymentInstrument {
-  /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id. */
+  /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id. */
   card: PaymentInstrumentCard | null;
-  /** Crypto payments only: the on-chain transaction that the buyer sent. */
+  /** Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`. */
   crypto: PaymentInstrumentCrypto | null;
   /** Buyer-facing instrument name -- "Visa **** 4242" when the card surfaced, else the method's own name ("Klarna"). */
   display_name: string;
@@ -412,7 +424,7 @@ export interface SetupIntent {
   member_id: string | null;
   /** Your own key-value data attached when the setup intent was created. */
   metadata: unknown | null;
-  /** The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected. */
+  /** The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected. */
   payment_instrument: PaymentInstrument | null;
   /** The saved payment method, prefixed `payt_`, ready to charge with Create Payment. Null until the setup has `succeeded`. */
   payment_method_id: string | null;
@@ -642,15 +654,15 @@ export interface PaymentNextActionAwaitConfirmation {
   type: PaymentNextActionAwaitConfirmationType;
 }
 export interface PaymentNextActionCollectCardPresentData {
-  /** The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment. */
+  /** The client secret the reader collects and confirms this payment with. Treat it as a secret. */
   client_secret: string | Redacted.Redacted<string>;
 }
-/** Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves. */
+/** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
 export type PaymentNextActionCollectCardPresentType = "collect_card_present";
 export interface PaymentNextActionCollectCardPresent {
-  /** What the Terminal SDK needs to collect this payment. */
+  /** What the reader needs to collect this payment. */
   data: PaymentNextActionCollectCardPresentData;
-  /** Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves. */
+  /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
   type: PaymentNextActionCollectCardPresentType;
 }
 /** What the buyer must do to finish. `type` picks the shape and each type carries only its own `data`, so switching on `type` gives you exactly that step's payload. */
@@ -961,6 +973,7 @@ function __c4(j: number): any {
           exp_month: S.NullOr(S.Number),
           exp_year: S.NullOr(S.Number),
           issuer_identification_number: S.NullOr(S.String),
+          issuing_country: S.NullOr(S.String),
           last4: S.NullOr(S.String),
           network_transaction_id: S.NullOr(S.String),
         }),
@@ -968,6 +981,11 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          deposit_address: S.NullOr(S.String),
+          network: S.NullOr(S.String),
+          sender_address: S.NullOr(S.String),
+          token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          token_amount: S.NullOr(S.String),
           transaction_hash: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PaymentInstrumentCrypto" });

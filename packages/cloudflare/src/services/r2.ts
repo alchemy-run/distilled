@@ -78,6 +78,18 @@ export class BucketNotFound
     [{ code: 10085 }],
   ) {}
 
+/** R2 blocks creating a bucket under a name deleted less than a minute ago (409 "same-name recreation is blocked until <time>"). */
+export class BucketRecreationBlocked
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<BucketRecreationBlocked>()("BucketRecreationBlocked", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 409, message: { includes: "same-name recreation is blocked" } }],
+  ) {}
+
 export class CustomDomainInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CustomDomainInUse>()("CustomDomainInUse", {
@@ -2557,6 +2569,7 @@ export type CreateBucketError =
   | InvalidBucketName
   | BucketAlreadyExists
   | InvalidRoute
+  | BucketRecreationBlocked
   | CloudflareOpError;
 /** Creates an R2 bucket in the account and selected jurisdiction, with an optional location hint and default storage class. */
 export const createBucket: API.OperationMethod<
@@ -2567,7 +2580,7 @@ export const createBucket: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<CreateBucketRequest>,
   output: __S(160, __c10, 0) as any as S.Schema<CreateBucketResponse>,
-  errors: [InvalidBucketName, BucketAlreadyExists, InvalidRoute],
+  errors: [InvalidBucketName, BucketAlreadyExists, InvalidRoute, BucketRecreationBlocked],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,

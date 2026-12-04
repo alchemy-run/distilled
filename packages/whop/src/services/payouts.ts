@@ -110,6 +110,36 @@ export interface CancelPayoutResponseConversion {
   /** The conversion rate, in units of the payout currency for each unit of `from_currency`. Any conversion charge is included in this rate. */
   rate: number;
 }
+export interface Money {
+  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
+  amount: string;
+  /** Three-letter ISO 4217 currency code, lowercase. */
+  currency: string;
+  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
+  decimals: number;
+  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
+  display_decimals: number;
+}
+/** Always `amount`. The provider limit is a monetary cap. */
+export type PayoutFailureLimitAmountType = "amount";
+export interface PayoutFailureLimitAmount {
+  /** Maximum payout volume allowed by the provider limit. */
+  amount: Money;
+  /** Always `amount`. The provider limit is a monetary cap. */
+  type: PayoutFailureLimitAmountType;
+}
+/** Always `count`. The provider limit is a transaction count cap. */
+export type PayoutFailureLimitCountType = "count";
+export interface PayoutFailureLimitCount {
+  /** Maximum number of payouts allowed by the provider limit. */
+  count: number;
+  /** Three-letter ISO 4217 currency code, lowercase, for the counted payouts. */
+  currency: string;
+  /** Always `count`. The provider limit is a transaction count cap. */
+  type: PayoutFailureLimitCountType;
+}
+/** The provider limit that stopped the payout. `type` is `amount` for a monetary cap or `count` for a transaction count cap. */
+export type PayoutFailureLimit = PayoutFailureLimitAmount | PayoutFailureLimitCount;
 /** What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout. */
 export type CancelPayoutResponseFailureNextStep =
   | "update_payout_method"
@@ -124,6 +154,8 @@ export interface CancelPayoutResponseFailure {
   code: string | null;
   /** The effective time of the reversal that put the funds back in the balance -- `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time. */
   funds_returned_at: string | null;
+  /** The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit. */
+  limit: PayoutFailureLimit | null;
   /** Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message. */
   message: string | null;
   /** What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout. */
@@ -284,6 +316,8 @@ export interface CreatePayoutResponseFailure {
   code: string | null;
   /** The effective time of the reversal that put the funds back in the balance -- `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time. */
   funds_returned_at: string | null;
+  /** The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit. */
+  limit: PayoutFailureLimit | null;
   /** Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message. */
   message: string | null;
   /** What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout. */
@@ -565,16 +599,6 @@ export interface CreatePayoutQuoteRequest {
   /** A unique key that makes this quote request safe to retry. */
   idempotency_key?: string | undefined;
 }
-export interface Money {
-  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
-  amount: string;
-  /** Three-letter ISO 4217 currency code, lowercase. */
-  currency: string;
-  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
-  decimals: number;
-  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
-  display_decimals: number;
-}
 /** How a USD balance pays a bank in another currency: it converts into the payout method's currency, and the payout leaves from the balance in that currency. Null when the payout is paid from the requested balance directly. */
 export interface CreatePayoutQuoteResponseConversion {
   /** What the requested amount converts into, in the payout method's currency. This is an estimate when the account's USD has to settle before payout. The payout is then for what the conversion produces. `POST /payouts` answers with the payout request until that payout exists. */
@@ -685,6 +709,8 @@ export interface GetPayoutResponseFailure {
   code: string | null;
   /** The effective time of the reversal that put the funds back in the balance -- `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time. */
   funds_returned_at: string | null;
+  /** The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit. */
+  limit: PayoutFailureLimit | null;
   /** Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message. */
   message: string | null;
   /** What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout. */
@@ -1024,6 +1050,7 @@ export type ListPayoutMethodsResponseLimitsStandardErrorCode =
   | "rmi_clear"
   | "identity_rfi_clear"
   | "guardian_id_clear"
+  | "payout_providers_verified"
   | "block_move_money_out"
   | "block_move_money_out_set_by_parent"
   | "no_available_balance";
@@ -1110,6 +1137,8 @@ export interface ListPayoutsResponseDataItemFailure {
   code: string | null;
   /** The effective time of the reversal that put the funds back in the balance -- `null` if they never left it or have not returned yet. Set only once the return is confirmed in the ledger; the ledger posting itself can land moments after this time. */
   funds_returned_at: string | null;
+  /** The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit. */
+  limit: PayoutFailureLimit | null;
   /** Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message. */
   message: string | null;
   /** What to do before a new payout can succeed. `withdraw_again` means that the payout method needs no change. `null` when the failure has no code from the error catalog, or when the account owner canceled the payout. */
@@ -2172,6 +2201,7 @@ function __c9(j: number): any {
         S.Struct({
           code: S.NullOr(S.String),
           funds_returned_at: S.NullOr(S.String),
+          limit: S.NullOr(S.Unknown),
           message: S.NullOr(S.String),
           next_step: S.NullOr(S.String),
         }),

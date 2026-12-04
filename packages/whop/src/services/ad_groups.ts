@@ -213,6 +213,8 @@ export interface CreateAdGroupRequestKeywordsItem {
 export type CreateAdGroupRequestKeywordsList = Array<CreateAdGroupRequestKeywordsItem>;
 /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
 export type CreateAdGroupRequestLanguagesList = Array<string>;
+/** The object that shows the ad group's ads. Required in a `physical` campaign. */
+export type CreateAdGroupRequestMedium = "billboard" | "screen" | "poster" | "bus" | "truck";
 export interface AdGroupGeoLocationsBodyCitiesItem {
   /** The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid. */
   key: string;
@@ -307,6 +309,8 @@ export interface CreateAdGroupRequest {
   keywords?: CreateAdGroupRequestKeywordsList | undefined;
   /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
   languages?: CreateAdGroupRequestLanguagesList | undefined;
+  /** The object that shows the ad group's ads. Required in a `physical` campaign. */
+  medium?: CreateAdGroupRequestMedium | (string & {}) | undefined;
   /** Locations to target and exclude. */
   regions?: AdGroupRegionsBody | undefined;
   /** When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active. */
@@ -434,6 +438,8 @@ export interface AdGroupLearningProgress {
   /** Conversions divided by the threshold, as a percentage clamped to 0-100. The ad group's `delivery_status` remains authoritative. */
   progress_percent: number;
 }
+/** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
+export type AdGroupMedium = "billboard" | "screen" | "poster" | "bus" | "truck" | "blimp";
 export interface AdGroupCity {
   /** The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid. */
   key: string;
@@ -584,6 +590,8 @@ export interface AdGroup {
   learning_progress: AdGroupLearningProgress | null;
   /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
   link_clicks: number;
+  /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
+  medium: AdGroupMedium | null;
   /** USD value of pixel-attributed purchases. */
   purchase_value: number;
   /** Whop pixel-attributed purchases, last-click. */
@@ -815,6 +823,8 @@ export interface UpdateAdGroupRequestKeywordsItem {
 export type UpdateAdGroupRequestKeywordsList = Array<UpdateAdGroupRequestKeywordsItem>;
 /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
 export type UpdateAdGroupRequestLanguagesList = Array<string>;
+/** The object that shows the ad group's ads. Required in a `physical` campaign. */
+export type UpdateAdGroupRequestMedium = "billboard" | "screen" | "poster" | "bus" | "truck";
 /** Initial status (default: `active`). */
 export type UpdateAdGroupRequestStatus = "active" | "paused";
 export interface UpdateAdGroupRequest {
@@ -845,9 +855,11 @@ export interface UpdateAdGroupRequest {
   keywords?: UpdateAdGroupRequestKeywordsList | undefined;
   /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
   languages?: UpdateAdGroupRequestLanguagesList | undefined;
+  /** The object that shows the ad group's ads. Required in a `physical` campaign. */
+  medium?: UpdateAdGroupRequestMedium | (string & {}) | undefined;
   /** Locations to target and exclude. */
   regions?: AdGroupRegionsBody | undefined;
-  /** When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active. */
+  /** When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier. */
   starts_at?: string | undefined;
   /** Initial status (default: `active`). */
   status?: UpdateAdGroupRequestStatus | (string & {}) | undefined;
@@ -968,7 +980,7 @@ export const listAdGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseAdGroupError = Conflict | WhopOpError;
-/** Pause an Ad Group Pauses delivery of an ad group. */
+/** Pause an Ad Group Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused. */
 export const pauseAdGroup: API.OperationMethod<
   PauseAdGroupRequest,
   AdGroup,
@@ -986,7 +998,7 @@ export const pauseAdGroup: API.OperationMethod<
 }));
 
 export type UnpauseAdGroupError = Conflict | WhopOpError;
-/** Unpause an Ad Group Resumes delivery of a paused ad group. */
+/** Unpause an Ad Group Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too. */
 export const unpauseAdGroup: API.OperationMethod<
   UnpauseAdGroupRequest,
   AdGroup,
@@ -1059,6 +1071,7 @@ function __c1(j: number): any {
           ends_at: S.optional(S.String),
           keywords: S.optional(__S(100, __c3, 4)),
           languages: S.optional(__S(128, __c4, 0)),
+          medium: S.optional(S.String),
           regions: S.optional(__S(105, __c3, 9)),
           starts_at: S.optional(S.String),
           status: S.optional(S.String),
@@ -1086,6 +1099,7 @@ function __c2(j: number): any {
           ends_at: S.optional(S.String),
           keywords: S.optional(__S(100, __c3, 4)),
           languages: S.optional(__S(128, __c4, 0)),
+          medium: S.optional(S.String),
           regions: S.optional(__S(105, __c3, 9)),
           starts_at: S.optional(S.String),
           status: S.optional(S.String),
@@ -1354,6 +1368,7 @@ function __c4(j: number): any {
           leads: S.Number,
           learning_progress: S.NullOr(__S(145, __c4, 17)),
           link_clicks: S.Number,
+          medium: S.NullOr(S.String),
           purchase_value: S.Number,
           purchases: S.Number,
           reach: S.Number,

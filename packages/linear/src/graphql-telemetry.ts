@@ -89,6 +89,8 @@ export const TELEMETRY: GraphQLTelemetry = {
     "query.slaConfigurations": { teamId: [{ name: "linear.team_id" }] },
     "query.team": { id: [{ name: "linear.team_id" }] },
     "query.teamMembership": { id: [{ name: "linear.team_membership_id" }] },
+    "query.teamPinnedResources": { teamId: [{ name: "linear.team_id" }] },
+    "query.teamResourceSections": { teamId: [{ name: "linear.team_id" }] },
     "query.template": { id: [{ name: "linear.template_id" }] },
     "query.timeSchedule": { id: [{ name: "linear.time_schedule_id" }] },
     "query.triageResponsibility": { id: [{ name: "linear.triage_responsibility_id" }] },
@@ -455,6 +457,14 @@ export const TELEMETRY: GraphQLTelemetry = {
     "mutation.teamKeyDelete": { id: [{ name: "linear.delete_payload_id" }] },
     "mutation.teamMembershipDelete": { id: [{ name: "linear.delete_payload_id" }] },
     "mutation.teamMembershipUpdate": { id: [{ name: "linear.team_membership_payload_id" }] },
+    "mutation.teamPinnedResourceDelete": { id: [{ name: "linear.delete_payload_id" }] },
+    "mutation.teamPinnedResourceUpdate": {
+      id: [{ name: "linear.team_pinned_resource_payload_id" }],
+    },
+    "mutation.teamResourceSectionDelete": { id: [{ name: "linear.delete_payload_id" }] },
+    "mutation.teamResourceSectionUpdate": {
+      id: [{ name: "linear.team_resource_section_payload_id" }],
+    },
     "mutation.teamUnarchive": { id: [{ name: "linear.team_archive_payload_id" }] },
     "mutation.teamUpdate": { id: [{ name: "linear.team_payload_id" }] },
     "mutation.templateDelete": { id: [{ name: "linear.delete_payload_id" }] },
@@ -490,6 +500,14 @@ export const TELEMETRY: GraphQLTelemetry = {
     "mutation.webhookUpdate": { id: [{ name: "linear.webhook_payload_id" }] },
     "mutation.workflowStateArchive": { id: [{ name: "linear.workflow_state_archive_payload_id" }] },
     "mutation.workflowStateUpdate": { id: [{ name: "linear.workflow_state_payload_id" }] },
+    "mutation.workspacePinnedResourceDelete": { id: [{ name: "linear.delete_payload_id" }] },
+    "mutation.workspacePinnedResourceUpdate": {
+      id: [{ name: "linear.workspace_pinned_resource_payload_id" }],
+    },
+    "mutation.workspaceResourceSectionDelete": { id: [{ name: "linear.delete_payload_id" }] },
+    "mutation.workspaceResourceSectionUpdate": {
+      id: [{ name: "linear.workspace_resource_section_payload_id" }],
+    },
   },
   propagate: "w3c",
 };

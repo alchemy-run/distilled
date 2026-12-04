@@ -102,11 +102,21 @@ interface ChosenSpec {
   readonly slug: string;
 }
 
+/**
+ * The mirror's workflow sets GITHUB_TOKEN. Without it the tree listing is an
+ * anonymous api.github.com call, which shares a 60-per-hour limit per runner
+ * IP and fails with 403.
+ */
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+
 async function fetchOk(url: string, accept: string): Promise<Response> {
   const response = await fetch(url, {
     headers: {
       "user-agent": USER_AGENT,
       accept,
+      ...(GITHUB_TOKEN && url.startsWith("https://api.github.com/")
+        ? { authorization: `Bearer ${GITHUB_TOKEN}` }
+        : {}),
     },
   });
   if (!response.ok) {

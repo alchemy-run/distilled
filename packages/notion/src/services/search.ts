@@ -25,7 +25,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. Search skips names or IDs that don't exist on a page. */
+/** Property names or IDs to include in each page's `properties` object. Other properties are left out. Repeat the parameter to pass more than one value, for example `filter_properties=title&filter_properties=Status`. Pages that aren't in a data source always return only `title`. From `2026-12-01`, a request without `filter_properties` returns only each page's title property. Search skips names or IDs that don't exist on a page. */
 export type SearchByTitleRequestFilterPropertiesList = Array<string>;
 export type SearchByTitleRequestSortCase0Timestamp = "last_edited_time";
 export type SearchByTitleRequestSortCase0Direction = "ascending" | "descending";

@@ -42,6 +42,7 @@ export class BadRequest
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
         ]),
       ),
@@ -50,7 +51,13 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
-  declare readonly body?: Error400Body2 | Error400Body | Error400Body4 | Error400Body3 | string;
+  declare readonly body?:
+    | Error400Body3
+    | Error400Body2
+    | Error400Body
+    | Error400Body5
+    | Error400Body4
+    | string;
 }
 
 /** The manifest names asset blobs that are not uploaded. `body.missing` lists up to 100 of their digests, `body.missing_count` how many there are. Upload them with `putAssetBlob`, then the manifest again. */
@@ -207,6 +214,7 @@ export class PayloadTooLarge
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
         ]),
       ),
@@ -215,7 +223,7 @@ export class PayloadTooLarge
     [{ status: 413 }],
   )
 {
-  declare readonly body?: Error413Body | Error413Body2 | string;
+  declare readonly body?: Error413Body | Error413Body2 | Error413Body3 | string;
 }
 
 /** Another app of the team (or of another team) already holds one of the routes. Remove it there first, or pick another route. */
@@ -354,15 +362,41 @@ export interface Build {
   stats?: BuildStats | undefined;
   [key: string]: unknown;
 }
-export type CreateBuildRequestKind = "generated";
+export type CreateBuildRequestKind = "bundle" | "generated";
+/** How the module is read. */
+export type CreateBuildRequestBundleModulesItemType = "esm" | "cjs" | "text" | "sourcemap";
+export interface CreateBuildRequestBundleModulesItem {
+  /** The module's path, as the import specifiers name it. */
+  name: string;
+  /** How the module is read. */
+  type: CreateBuildRequestBundleModulesItemType | (string & {});
+  sha256: string;
+}
+/** At most 256 modules; 4 MiB of code (`esm`, `cjs`, `text`) and 8 MiB of source maps in all. `data`, `wasm` and Python modules are refused. */
+export type CreateBuildRequestBundleModulesList = Array<CreateBuildRequestBundleModulesItem>;
+/** Cloudflare's script-upload metadata: `main_module`, `compatibility_date`, `compatibility_flags`, `bindings` (`kv_namespace`, `d1`, `r2_bucket`, `queue`, `durable_object_namespace`, `service`, `plain_text`, `secret_text`, `assets`...), `triggers` (crons), `queue_consumers`, `migrations`. A `secret_text` binding's `text` is the secret's value: it is sealed on receipt and never stored in the build, a log or the cache key. */
+export type CreateBuildRequestBundleMetadataMap = { [key: string]: unknown | undefined };
+/** For `kind: bundle` only. Every module must be uploaded with `PUT /v1/sources/{sha256}` first. */
+export interface CreateBuildRequestBundle {
+  /** The name of the entry module, one of `modules`. */
+  main_module: string;
+  /** At most 256 modules; 4 MiB of code (`esm`, `cjs`, `text`) and 8 MiB of source maps in all. `data`, `wasm` and Python modules are refused. */
+  modules: CreateBuildRequestBundleModulesList;
+  /** Cloudflare's script-upload metadata: `main_module`, `compatibility_date`, `compatibility_flags`, `bindings` (`kv_namespace`, `d1`, `r2_bucket`, `queue`, `durable_object_namespace`, `service`, `plain_text`, `secret_text`, `assets`...), `triggers` (crons), `queue_consumers`, `migrations`. A `secret_text` binding's `text` is the secret's value: it is sealed on receipt and never stored in the build, a log or the cache key. */
+  metadata: CreateBuildRequestBundleMetadataMap;
+}
 /** What produced the source: `{version, runtime?, toolchain?}`. Recorded and part of the cache key. Whole `build` object: at most 16 KiB. */
 export type CreateBuildRequestBuildCliMap = { [key: string]: unknown | undefined };
+/** What sent a bundle, for a provider or another tool: `{name, version?}`. Recorded and part of the cache key. */
+export type CreateBuildRequestBuildClientMap = { [key: string]: unknown | undefined };
 export interface CreateBuildRequestBuild {
   v: number;
   /** Must equal the project in the path. */
   name: string;
   /** What produced the source: `{version, runtime?, toolchain?}`. Recorded and part of the cache key. Whole `build` object: at most 16 KiB. */
   cli?: CreateBuildRequestBuildCliMap | undefined;
+  /** What sent a bundle, for a provider or another tool: `{name, version?}`. Recorded and part of the cache key. */
+  client?: CreateBuildRequestBuildClientMap | undefined;
 }
 /** The app's whole route list. Exclusive with `hosts_patch`. */
 export type SpecSharedHostsList = Array<string>;
@@ -435,8 +469,11 @@ export interface SpecShared {
 export interface CreateBuildRequest {
   /** The app's name, unique within the team. 3 to 51 characters (or 1), lowercase letters, digits and dashes, not starting or ending with a dash. */
   project: string;
-  source_sha256: string;
   kind?: CreateBuildRequestKind | (string & {}) | undefined;
+  /** For `kind: generated` only (400 with a bundle): the digest of the uploaded generated JavaScript. */
+  source_sha256?: string | undefined;
+  /** For `kind: bundle` only. Every module must be uploaded with `PUT /v1/sources/{sha256}` first. */
+  bundle?: CreateBuildRequestBundle | undefined;
   build: CreateBuildRequestBuild;
   spec?: SpecShared | undefined;
 }
@@ -860,6 +897,8 @@ export interface GetLimitsResponseLimits {
   source_mb_per_day?: number | null | undefined;
   /** MiB of new static asset blobs the team may upload in a rolling 24 hours. */
   asset_mb_per_day?: number | null | undefined;
+  /** Custom domains the team may hold, pending or verified (429 `domain-limit` over it). */
+  domains?: number | null | undefined;
 }
 export type GetLimitsResponseOverriddenItem =
   | "apps"
@@ -871,7 +910,8 @@ export type GetLimitsResponseOverriddenItem =
   | "rate_rps"
   | "ops_per_sec"
   | "source_mb_per_day"
-  | "asset_mb_per_day";
+  | "asset_mb_per_day"
+  | "domains";
 /** The limits raised (or lowered) for this team. */
 export type GetLimitsResponseOverriddenList = Array<GetLimitsResponseOverriddenItem>;
 export type GetLimitsResponseNewAppRefusalReason = "quota-apps";
@@ -882,6 +922,8 @@ export interface GetLimitsResponseNewAppRefusal {
 }
 export interface GetLimitsResponseUsage {
   apps?: number | undefined;
+  /** Custom domains the team holds (against `limits.domains`). */
+  domains?: number | undefined;
   /** Builds that compiled in the last 24 hours (against `limits.builds_per_day`); cache hits and prebuilds are free. */
   builds_24h?: number | undefined;
   /** Seconds until the oldest counted build is 24 hours old and frees one build (never under 60; the `retry_after_s` of a 429 `quota-builds`). Null when no build counts. Room comes back one build at a time, not at a fixed hour. */
@@ -1394,7 +1436,7 @@ export interface Error {
   retry_after_s?: number | undefined;
   [key: string]: unknown;
 }
-export type Error400Body2 = ErrorInvalidHost | Error;
+export type Error400Body3 = ErrorInvalidHost | Error;
 export type ErrorInvalidReason = "invalid";
 /** A field is malformed, unknown or out of range. `path` names it when one field is at fault. */
 export interface ErrorInvalid {
@@ -1402,6 +1444,23 @@ export interface ErrorInvalid {
   error: string;
   reason: ErrorInvalidReason;
 }
+export type ErrorBindingInvalidReason = "binding-invalid";
+/** A binding of a bundle's metadata cannot be used: a service binding names an app that is not deployed in this team (deploy it first), or the app itself, or the compatibility date is older than service bindings need (2026-11-18). */
+export interface ErrorBindingInvalid {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorBindingInvalidReason;
+  path?: string | undefined;
+}
+export type ErrorModuleTypeUnsupportedReason = "module-type-unsupported";
+/** A module of a bundle has a type the Cloud does not take: `data` (the upload carries UTF-8 text only), `wasm` or Python. `esm`, `cjs`, `text` and `sourcemap` are the types. */
+export interface ErrorModuleTypeUnsupported {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorModuleTypeUnsupportedReason;
+  path?: string | undefined;
+}
+export type Error400Body2 = ErrorInvalid | ErrorBindingInvalid | ErrorModuleTypeUnsupported | Error;
 export type Error400Body = ErrorInvalid | Error;
 export type ErrorRefusedReason = "refused";
 /** D1: the statement is refused (the first-filter guard, or SQLite refused it); `error` says why. */
@@ -1419,7 +1478,7 @@ export interface ErrorSqlError {
   /** The index of the failing statement in `statements`. */
   statement?: number | undefined;
 }
-export type Error400Body4 = ErrorInvalid | ErrorRefused | ErrorSqlError | Error;
+export type Error400Body5 = ErrorInvalid | ErrorRefused | ErrorSqlError | Error;
 export type ErrorTxtMissingReason = "txt-missing";
 export interface DnsTxtRecord {
   type: string;
@@ -1445,7 +1504,7 @@ export interface ErrorTxtUnconfirmed {
   /** What went wrong. */
   detail: string;
 }
-export type Error400Body3 = ErrorTxtMissing | ErrorTxtUnconfirmed | Error;
+export type Error400Body4 = ErrorTxtMissing | ErrorTxtUnconfirmed | Error;
 export type ErrorBlobsMissingReason = "blobs-missing";
 /** Up to 100 of the missing digests. */
 export type ErrorBlobsMissingMissingList = Array<string>;
@@ -1467,11 +1526,19 @@ export interface ErrorHostClaimed {
   reason: ErrorHostClaimedReason;
 }
 export type ErrorSourceMissingReason = "source-missing";
-/** The build names a `source_sha256` this team has not uploaded (a source another team holds does not count). Upload it with `PUT /v1/sources/{sha256}`, then start the build again. */
+export interface ErrorSourceMissingMissingItem {
+  name: string;
+  sha256: string;
+}
+/** For a bundle: the modules not uploaded, as `{name, sha256}`. */
+export type ErrorSourceMissingMissingList = Array<ErrorSourceMissingMissingItem>;
+/** The build names a `source_sha256`, or a bundle module, that this team has not uploaded (one another team holds does not count). Upload it with `PUT /v1/sources/{sha256}`, then start the build again. */
 export interface ErrorSourceMissing {
   /** A message for people. Do not parse it. */
   error: string;
   reason: ErrorSourceMissingReason;
+  /** For a bundle: the modules not uploaded, as `{name, sha256}`. */
+  missing?: ErrorSourceMissingMissingList | undefined;
 }
 export type ErrorRouteTakenReason = "route-taken";
 export type ErrorRouteTakenPath = "hosts";
@@ -1671,6 +1738,15 @@ export interface ErrorTooLarge {
   reason: ErrorTooLargeReason;
 }
 export type Error413Body = ErrorTooLarge | Error;
+export type ErrorLimitExceededReason = "limit-exceeded";
+/** A bundle is over a size cap: 4 MiB of code (`esm`, `cjs`, `text`), 8 MiB of source maps or 16 MiB of modules in all. */
+export interface ErrorLimitExceeded {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorLimitExceededReason;
+  path?: string | undefined;
+}
+export type Error413Body2 = ErrorTooLarge | ErrorLimitExceeded | Error;
 export type ErrorResultTooLargeReason = "result-too-large";
 /** D1: the result is larger than 8 MiB. Select fewer rows or columns. */
 export interface ErrorResultTooLarge {
@@ -1678,7 +1754,7 @@ export interface ErrorResultTooLarge {
   error: string;
   reason: ErrorResultTooLargeReason;
 }
-export type Error413Body2 = ErrorTooLarge | ErrorResultTooLarge | Error;
+export type Error413Body3 = ErrorTooLarge | ErrorResultTooLarge | Error;
 export type ErrorMemoryLimitReason = "memory-limit";
 /** D1: the statement needs more memory than the host allows. */
 export interface ErrorMemoryLimit {
@@ -1736,14 +1812,14 @@ export type CreateBuildError =
   | RouteTaken
   | SourceMissing
   | SproutboatOpError;
-/** Start a build Validates the request, then either answers from the cache (HTTP 200, a `ready` build with `cached: true`) or queues a build (HTTP 202, `state: queued`). When the build finishes the Cloud writes the app with the new module and `spec`, and sets `record_generation` on the build; a host then applies it (see `GET /v1/apps/{project}`). A newer build of the same project cancels an older queued one. `spec` takes the same keys as `PUT /v1/apps/{project}` **except** `module`, `secrets` and `secrets_patch` (400 `invalid`, `path: spec.<key>`): it is stored in plain text, so set secrets with `PATCH /v1/apps/{project}/secrets` after the build is `ready`. Use `hosts_patch` rather than `hosts` to leave an app's other routes alone. Route ownership and conflicts are checked up front, and again when the build lands, and so are the `limits` the spec asks for against the account's ceilings (403 `quota-*`, as for `PUT /v1/apps/{project}`). The source must be one this team uploaded (a digest another team holds is 409 `source-missing`). The build quota is 429 `quota-builds`. `build` is `{"v": 1, "name": "<project>", "cli": {"version": "...", "runtime": "...", "toolchain": "..."}}`; `name` must equal the project. `kind` must be `generated` (the only kind that exists). The source must already be uploaded (409 `source-missing`). */
+/** Start a build Validates the request, then either answers from the cache (HTTP 200, a `ready` build with `cached: true`) or queues a build (HTTP 202, `state: queued`). When the build finishes the Cloud writes the app with the new module and `spec`, and sets `record_generation` on the build; a host then applies it (see `GET /v1/apps/{project}`). A newer build of the same project cancels an older queued one. `spec` takes the same keys as `PUT /v1/apps/{project}` **except** `module`, `secrets` and `secrets_patch` (400 `invalid`, `path: spec.<key>`): it is stored in plain text, so set secrets with `PATCH /v1/apps/{project}/secrets` after the build is `ready`. Use `hosts_patch` rather than `hosts` to leave an app's other routes alone. Route ownership and conflicts are checked up front, and again when the build lands, and so are the `limits` the spec asks for against the account's ceilings (403 `quota-*`, as for `PUT /v1/apps/{project}`). The source must be one this team uploaded (a digest another team holds is 409 `source-missing`). The build quota is 429 `quota-builds`. `kind` is `bundle` (what a new client sends) or `generated` (the default when `kind` is absent). With `bundle`, name the uploaded modules and send the script-upload metadata in `bundle`; every module must already be uploaded (409 `source-missing`, with `missing` listing the names and digests). The Cloud checks the bundle before it queues anything: the metadata (400, in Cloudflare's `{success: false, errors}` shape beside `error`, `reason` and `path`; reasons such as `binding-type-unsupported`, `flag-unsupported`, `compat-date-invalid`, `migration-unsupported`, `module-type-unsupported`, `syntax-error`, `no-such-module`) and its size (413 `limit-exceeded`: 4 MiB of code). Bindings the Cloud does not offer (`ai`, `browser`, `hyperdrive`, `vectorize`, `workflow`) and `wasm` and Python modules are refused by name. `spec` may not carry `bindings`, `crons`, `queue_consumers` or `services` with this kind: they come from the metadata. A bundle that carries `secret_text` values needs `secret:write` as well as `app:write` (403 `forbidden`, also when the answer would come from the cache). A `503` with `no-bundle-builder` means no builder can take bundles right now. With `generated`, `source_sha256` names one uploaded file of generated JavaScript (409 `source-missing`). `build` is `{"v": 1, "name": "<project>", "cli": {"version": "...", "runtime": "...", "toolchain": "..."}}` (a bundle client may send `client: {name, version}` instead of `cli`); `name` must equal the project. */
 export const createBuild: API.OperationMethod<
   CreateBuildRequest,
   Build,
   CreateBuildError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c6, 2) as any as S.Schema<CreateBuildRequest>,
+  input: __S(101, __c6, 5) as any as S.Schema<CreateBuildRequest>,
   output: __S(83, __c5, 3) as any as S.Schema<Build>,
   errors: [
     BadRequest,
@@ -2343,7 +2419,7 @@ export const putSecret: API.OperationMethod<
 }));
 
 export type PutSourceError = BadRequest | Forbidden | PayloadTooLarge | SproutboatOpError;
-/** Upload a source bundle The bytes of the app's generated JavaScript, as `application/octet-stream`. At most 8 MiB, non-empty, valid UTF-8, and `sha256` must be the lowercase hex SHA-256 of exactly these bytes (else 400 `digest mismatch`). Idempotent. Not tied to an app until a build names it. The source belongs to the uploading team: another team's build cannot name it. New bytes count against the team's 24-hour budget (429 `quota-upload`), and uploads are rate-limited per team (429 `upload-rate`). A source no build used is deleted after a grace period of at least 48 hours. */
+/** Upload a module or a source The bytes of one module of a bundle build (or of the generated JavaScript of a `generated` build), as `application/octet-stream`. At most 8 MiB, non-empty, valid UTF-8, and `sha256` must be the lowercase hex SHA-256 of exactly these bytes (else 400 `digest mismatch`). Idempotent. Not tied to an app until a build names it. The source belongs to the uploading team: another team's build cannot name it. New bytes count against the team's 24-hour budget (429 `quota-upload`), and uploads are rate-limited per team (429 `upload-rate`). A source no build used is deleted after a grace period of at least 48 hours. */
 export const putSource: API.OperationMethod<
   PutSourceRequest,
   Stored,
@@ -2593,12 +2669,31 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          type: S.String,
+          sha256: S.String,
+        }),
+      ).annotate({ identifier: "CreateBuildRequestBundleModulesItem" });
+    case 1:
+      return S.Array(__S(96, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          main_module: S.String,
+          modules: __S(97, __c6, 1),
+          metadata: __S(112, __c7, 0),
+        }),
+      ).annotate({ identifier: "CreateBuildRequestBundle" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           v: S.Number,
           name: S.String,
           cli: S.optional(__S(112, __c7, 0)),
+          client: S.optional(__S(112, __c7, 0)),
         }),
       ).annotate({ identifier: "CreateBuildRequestBuild" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.Boolean),
@@ -2613,14 +2708,15 @@ function __c6(j: number): any {
           assets_manifest_ref: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SpecShared" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           project: S.String.pipe(T.Label()),
-          source_sha256: S.String,
           kind: S.optional(S.String),
-          build: __S(96, __c6, 0),
-          spec: S.optional(__S(97, __c6, 1)),
+          source_sha256: S.optional(S.String),
+          bundle: S.optional(__S(98, __c6, 2)),
+          build: __S(99, __c6, 3),
+          spec: S.optional(__S(100, __c6, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/apps/{project}/builds", code: 200 })),
       ).annotate({ identifier: "CreateBuildRequest" });
   }
@@ -3211,6 +3307,7 @@ function __c30(j: number): any {
           ops_per_sec: S.optional(S.NullOr(S.Number)),
           source_mb_per_day: S.optional(S.NullOr(S.Number)),
           asset_mb_per_day: S.optional(S.NullOr(S.Number)),
+          domains: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GetLimitsResponseLimits" });
     case 2:
@@ -3224,6 +3321,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           apps: S.optional(S.Number),
+          domains: S.optional(S.Number),
           builds_24h: S.optional(S.Number),
           builds_next_slot_s: S.optional(S.NullOr(S.Number)),
           assets_mb: S.optional(S.Number),

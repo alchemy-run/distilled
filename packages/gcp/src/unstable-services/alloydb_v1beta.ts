@@ -90,35 +90,16 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type BackupStateEnum = "STATE_UNSPECIFIED" | "READY" | "CREATING" | "FAILED" | "DELETING";
 /** EncryptionConfig describes the encryption config of a cluster or a backup that is encrypted with a CMEK (customer-managed encryption key). */
 export interface EncryptionConfig {
   /** The fully-qualified resource name of the KMS key. Each Cloud KMS key is regionalized and has the following format: projects/[PROJECT]/locations/[REGION]/keyRings/[RING]/cryptoKeys/[KEY_NAME] */
   kmsKeyName?: string | undefined;
 }
-export type EncryptionInfoEncryptionTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "GOOGLE_DEFAULT_ENCRYPTION"
-  | "CUSTOMER_MANAGED_ENCRYPTION";
-export type StringList = Array<string>;
-/** EncryptionInfo describes the encryption information of a cluster or a backup. */
-export interface EncryptionInfo {
-  /** Output only. Type of encryption. */
-  encryptionType?: EncryptionInfoEncryptionTypeEnum | (string & {}) | undefined;
-  /** Output only. Cloud KMS key versions that are being used to protect the database or the backup. */
-  kmsKeyVersions?: StringList | undefined;
-}
-export type BackupTypeEnum = "TYPE_UNSPECIFIED" | "ON_DEMAND" | "AUTOMATED" | "CONTINUOUS";
-export type StringMap = { [key: string]: string | undefined };
 /** Configuration that allows the user to create an AlloyDB Express cluster. */
 export interface ExpressConfig {
   /** Optional. Whether Express configuration is enabled for the cluster. */
   enabled?: boolean | undefined;
 }
-export type BackupEditionEnum =
-  | "EDITION_UNSPECIFIED"
-  | "EDITION_ALLOYDB"
-  | "EDITION_ALLOYDB_DEVELOPER";
 /** A backup's position in a quantity-based retention queue, of backups with the same source cluster and type, with length, retention, specified by the backup's retention policy. Once the position is greater than the retention, the backup is eligible to be garbage collected. Example: 5 backups from the same source cluster and type with a quantity-based retention of 3 and denoted by backup_id (position, retention). Safe: backup_5 (1, 3), backup_4, (2, 3), backup_3 (3, 3). Awaiting garbage collection: backup_2 (4, 3), backup_1 (5, 3) */
 export interface QuantityBasedExpiry {
   /** Output only. The backup's position among its backups with the same source cluster and type, by descending chronological order create time(i.e. newest first). */
@@ -135,70 +116,89 @@ export type BackupDatabaseVersionEnum =
   | "POSTGRES_17"
   | "POSTGRES_18"
   | "POSTGRES_19";
+export type StringMap = { [key: string]: string | undefined };
+export type StringList = Array<string>;
+export type EncryptionInfoEncryptionTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "GOOGLE_DEFAULT_ENCRYPTION"
+  | "CUSTOMER_MANAGED_ENCRYPTION";
+/** EncryptionInfo describes the encryption information of a cluster or a backup. */
+export interface EncryptionInfo {
+  /** Output only. Cloud KMS key versions that are being used to protect the database or the backup. */
+  kmsKeyVersions?: StringList | undefined;
+  /** Output only. Type of encryption. */
+  encryptionType?: EncryptionInfoEncryptionTypeEnum | (string & {}) | undefined;
+}
+export type BackupStateEnum = "STATE_UNSPECIFIED" | "READY" | "CREATING" | "FAILED" | "DELETING";
+export type BackupEditionEnum =
+  | "EDITION_UNSPECIFIED"
+  | "EDITION_ALLOYDB"
+  | "EDITION_ALLOYDB_DEVELOPER";
+export type BackupTypeEnum = "TYPE_UNSPECIFIED" | "ON_DEMAND" | "AUTOMATED" | "CONTINUOUS";
 /** Message describing Backup object */
 export interface Backup {
-  /** For Resource freshness validation (https://google.aip.dev/154) */
-  etag?: string | undefined;
-  /** Output only. The current state of the backup. */
-  state?: BackupStateEnum | (string & {}) | undefined;
-  /** Optional. The encryption config can be specified to encrypt the backup with a customer-managed encryption key (CMEK). When this field is not specified, the backup will then use default encryption scheme to protect the user data. */
-  encryptionConfig?: EncryptionConfig | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The encryption information for the backup. */
-  encryptionInfo?: EncryptionInfo | undefined;
-  /** The backup type, which suggests the trigger for the backup. */
-  type?: BackupTypeEnum | (string & {}) | undefined;
-  /** Required. The full resource name of the backup source cluster (e.g., projects/{project}/locations/{region}/clusters/{cluster_id}). */
-  clusterName?: string | undefined;
-  /** User-settable and human-readable display name for the Backup. */
-  displayName?: string | undefined;
-  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
-  uid?: string | undefined;
-  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation), if true, indicates that the service is actively updating the resource. This can happen due to user-triggered updates or system actions like failover or maintenance. */
-  reconciling?: boolean | undefined;
-  /** Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Output only. The Express configuration of the cluster this backup was created from. Any restored cluster created from this backup will have the same Express configuration. */
-  expressConfig?: ExpressConfig | undefined;
   /** Output only. Timestamp when the resource finished being created. */
   createCompletionTime?: string | undefined;
-  /** Output only. Set to true if the cluster corresponding to this backup is deleted. This field is only populated for when using the BACKUP_VIEW_CLUSTER_DELETED view. */
-  clusterDeleted?: boolean | undefined;
-  /** Output only. The time at which after the backup is eligible to be garbage collected. It is the duration specified by the backup's retention policy, added to the backup's create_time. */
-  expiryTime?: string | undefined;
-  /** Output only. The name of the backup resource with the format: * projects/{project}/locations/{region}/backups/{backup_id} where the cluster and backup ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the backup resource name is the name of the parent resource: * projects/{project}/locations/{region} */
-  name?: string | undefined;
-  /** Output only. Update time stamp Users should not infer any meaning from this field. Its value is generally unrelated to the timing of the backup creation operation. */
-  updateTime?: string | undefined;
-  /** Output only. Deprecated: Use `express_config` instead. Output only. The edition of the cluster this backup was created from. Any restored cluster created from this backup will have the same edition. */
-  edition?: BackupEditionEnum | (string & {}) | undefined;
+  /** Optional. The encryption config can be specified to encrypt the backup with a customer-managed encryption key (CMEK). When this field is not specified, the backup will then use default encryption scheme to protect the user data. */
+  encryptionConfig?: EncryptionConfig | undefined;
+  /** For Resource freshness validation (https://google.aip.dev/154) */
+  etag?: string | undefined;
+  /** Required. The full resource name of the backup source cluster (e.g., projects/{project}/locations/{region}/clusters/{cluster_id}). */
+  clusterName?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
   /** User-provided description of the backup. */
   description?: string | undefined;
-  /** Output only. The size of the backup in bytes. */
-  sizeBytes?: string | undefined;
+  /** Output only. The Express configuration of the cluster this backup was created from. Any restored cluster created from this backup will have the same Express configuration. */
+  expressConfig?: ExpressConfig | undefined;
   /** Output only. Delete time stamp */
   deleteTime?: string | undefined;
+  /** Output only. Set to true if the cluster corresponding to this backup is deleted. This field is only populated for when using the BACKUP_VIEW_CLUSTER_DELETED view. */
+  clusterDeleted?: boolean | undefined;
   /** Output only. Create time stamp */
   createTime?: string | undefined;
   /** Output only. The QuantityBasedExpiry of the backup, specified by the backup's retention policy. Once the expiry quantity is over retention, the backup is eligible to be garbage collected. */
   expiryQuantity?: QuantityBasedExpiry | undefined;
   /** Output only. The database engine major version of the cluster this backup was created from. Any restored cluster created from this backup will have the same database version. */
   databaseVersion?: BackupDatabaseVersionEnum | (string & {}) | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: ``` "123/environment": "production", "123/costCenter": "marketing" ``` */
+  tags?: StringMap | undefined;
+  /** Output only. The encryption information for the backup. */
+  encryptionInfo?: EncryptionInfo | undefined;
+  /** Output only. The current state of the backup. */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Output only. Deprecated: Use `express_config` instead. Output only. The edition of the cluster this backup was created from. Any restored cluster created from this backup will have the same edition. */
+  edition?: BackupEditionEnum | (string & {}) | undefined;
   /** Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128 */
   annotations?: StringMap | undefined;
   /** Output only. The system-generated UID of the cluster which was used to create this resource. */
   clusterUid?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: ``` "123/environment": "production", "123/costCenter": "marketing" ``` */
-  tags?: StringMap | undefined;
+  /** Output only. Update time stamp Users should not infer any meaning from this field. Its value is generally unrelated to the timing of the backup creation operation. */
+  updateTime?: string | undefined;
+  /** Output only. The name of the backup resource with the format: * projects/{project}/locations/{region}/backups/{backup_id} where the cluster and backup ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the backup resource name is the name of the parent resource: * projects/{project}/locations/{region} */
+  name?: string | undefined;
+  /** The backup type, which suggests the trigger for the backup. */
+  type?: BackupTypeEnum | (string & {}) | undefined;
+  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation), if true, indicates that the service is actively updating the resource. This can happen due to user-triggered updates or system actions like failover or maintenance. */
+  reconciling?: boolean | undefined;
+  /** Output only. The time at which after the backup is eligible to be garbage collected. It is the duration specified by the backup's retention policy, added to the backup's create_time. */
+  expiryTime?: string | undefined;
+  /** Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
+  uid?: string | undefined;
+  /** Output only. The size of the backup in bytes. */
+  sizeBytes?: string | undefined;
+  /** User-settable and human-readable display name for the Backup. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupsRequest extends Backup {
   /** Required. Value for parent. */
   parent: string;
-  /** Required. ID of the requesting object. */
-  backupId?: string | undefined;
   /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
   validateOnly?: boolean | undefined;
+  /** Required. ID of the requesting object. */
+  backupId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -206,62 +206,26 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
-/** Deprecated and unused. This message will be removed in the near future. */
-export interface GeminiClusterConfig {
-  /** Output only. Deprecated and unused. This field will be removed in the near future. */
-  entitled?: boolean | undefined;
-}
-/** Message describing a BackupSource. */
-export interface BackupSource {
-  /** Output only. The system-generated UID of the backup which was used to create this resource. The UID is generated when the backup is created, and it is retained until the backup is deleted. */
-  backupUid?: string | undefined;
-  /** Required. The name of the backup resource with the format: * projects/{project}/locations/{region}/backups/{backup_id} */
-  backupName?: string | undefined;
-}
-/** Configuration for Dataplex integration. */
-export interface DataplexConfig {
-  /** Dataplex is enabled by default for resources such as clusters and instances. This flag controls the integration of AlloyDB PG resources (like databases, schemas, and tables) with Dataplex." */
-  enabled?: boolean | undefined;
-}
-export type ClusterClusterTypeEnum = "CLUSTER_TYPE_UNSPECIFIED" | "PRIMARY" | "SECONDARY";
-/** Certificate Authority (CA) information for the cluster. */
-export interface CertificateAuthorityInfo {
-  /** Output only. The PEM-encoded root CA certificate of the cluster. Save this to a file (conventionally `root.crt`) and point the PostgreSQL client at it to authenticate by connecting with `sslmode=verify-full` or `sslmode=verify-ca`. */
-  rootCaCert?: string | undefined;
-}
-/** Metadata related to network configuration. */
-export interface NetworkConfig {
-  /** Optional. The resource link for the VPC network in which cluster resources are created and from which they are accessible via Private IP. The network must belong to the same project as the cluster. It is specified in the form: `projects/{project_number}/global/networks/{network_id}`. This is required to create a cluster. */
-  network?: string | undefined;
-  /** Optional. Name of the allocated IP range for the private IP AlloyDB cluster, for example: "google-managed-services-default". If set, the instance IPs for this cluster will be created in the allocated range. The range name must comply with RFC 1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. Field name is intended to be consistent with Cloud SQL. */
-  allocatedIpRange?: string | undefined;
-}
-/** Configuration for the primary cluster. It has the list of clusters that are replicating from this cluster. This should be set if and only if the cluster is of type PRIMARY. */
-export interface PrimaryConfig {
-  /** Output only. Names of the clusters that are replicating from this cluster. */
-  secondaryClusterNames?: StringList | undefined;
-}
-export type ClusterSubscriptionTypeEnum = "SUBSCRIPTION_TYPE_UNSPECIFIED" | "STANDARD" | "TRIAL";
 export type ContinuousBackupInfoScheduleItemEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -276,90 +240,30 @@ export type ContinuousBackupInfoScheduleItemEnumList = Array<
 >;
 /** ContinuousBackupInfo describes the continuous backup properties of a cluster. */
 export interface ContinuousBackupInfo {
-  /** Output only. The earliest restorable time that can be restored to. If continuous backups and recovery was recently enabled, the earliest restorable time is the creation time of the earliest eligible backup within this cluster's continuous backup recovery window. After a cluster has had continuous backups enabled for the duration of its recovery window, the earliest restorable time becomes "now minus the recovery window". For example, assuming a point in time recovery is attempted at 04/16/2025 3:23:00PM with a 14d recovery window, the earliest restorable time would be 04/02/2025 3:23:00PM. This field is only visible if the CLUSTER_VIEW_CONTINUOUS_BACKUP cluster view is provided. */
-  earliestRestorableTime?: string | undefined;
-  /** Output only. Days of the week on which a continuous backup is taken. */
-  schedule?: ContinuousBackupInfoScheduleItemEnumList | undefined;
   /** Output only. When ContinuousBackup was most recently enabled. Set to null if ContinuousBackup is not enabled. */
   enabledTime?: string | undefined;
+  /** Output only. The earliest restorable time that can be restored to. If continuous backups and recovery was recently enabled, the earliest restorable time is the creation time of the earliest eligible backup within this cluster's continuous backup recovery window. After a cluster has had continuous backups enabled for the duration of its recovery window, the earliest restorable time becomes "now minus the recovery window". For example, assuming a point in time recovery is attempted at 04/16/2025 3:23:00PM with a 14d recovery window, the earliest restorable time would be 04/02/2025 3:23:00PM. This field is only visible if the CLUSTER_VIEW_CONTINUOUS_BACKUP cluster view is provided. */
+  earliestRestorableTime?: string | undefined;
   /** Output only. The encryption information for the WALs and backups required for ContinuousBackup. */
   encryptionInfo?: EncryptionInfo | undefined;
+  /** Output only. Days of the week on which a continuous backup is taken. */
+  schedule?: ContinuousBackupInfoScheduleItemEnumList | undefined;
 }
-export type MigrationSourceSourceTypeEnum = "MIGRATION_SOURCE_TYPE_UNSPECIFIED" | "DMS";
-/** Subset of the source instance configuration that is available when reading the cluster resource. */
-export interface MigrationSource {
-  /** Output only. The host and port of the on-premises instance in host:port format */
-  hostPort?: string | undefined;
-  /** Output only. Place holder for the external source identifier(e.g DMS job name) that created the cluster. */
-  referenceId?: string | undefined;
-  /** Output only. Type of migration source. */
-  sourceType?: MigrationSourceSourceTypeEnum | (string & {}) | undefined;
+/** Contains information and all metadata related to TRIAL clusters. */
+export interface TrialMetadata {
+  /** start time of the trial cluster. */
+  startTime?: string | undefined;
+  /** Upgrade time of trial cluster to Standard cluster. */
+  upgradeTime?: string | undefined;
+  /** grace end time of the cluster. */
+  graceEndTime?: string | undefined;
+  /** End time of the trial cluster. */
+  endTime?: string | undefined;
 }
-/** ContinuousBackupConfig describes the continuous backups recovery configurations of a cluster. */
-export interface ContinuousBackupConfig {
-  /** The number of days that are eligible to restore from using PITR. To support the entire recovery window, backups and logs are retained for one day more than the recovery window. If not set, defaults to 14 days. */
-  recoveryWindowDays?: number | undefined;
-  /** Whether ContinuousBackup is enabled. */
-  enabled?: boolean | undefined;
-  /** The encryption config can be specified to encrypt the backups with a customer-managed encryption key (CMEK). When this field is not specified, the backup will use the cluster's encryption config. */
-  encryptionConfig?: EncryptionConfig | undefined;
-}
-export type SslConfigCaSourceEnum = "CA_SOURCE_UNSPECIFIED" | "CA_SOURCE_MANAGED";
-export type SslConfigSslModeEnum =
-  | "SSL_MODE_UNSPECIFIED"
-  | "SSL_MODE_ALLOW"
-  | "SSL_MODE_REQUIRE"
-  | "SSL_MODE_VERIFY_CA"
-  | "ALLOW_UNENCRYPTED_AND_ENCRYPTED"
-  | "ENCRYPTED_ONLY";
-/** SSL configuration. */
-export interface SslConfig {
-  /** Optional. Certificate Authority (CA) source. Only CA_SOURCE_MANAGED is supported currently, and is the default value. */
-  caSource?: SslConfigCaSourceEnum | (string & {}) | undefined;
-  /** Optional. SSL mode. Specifies client-server SSL/TLS connection behavior. */
-  sslMode?: SslConfigSslModeEnum | (string & {}) | undefined;
-}
-export type ClusterDatabaseVersionEnum =
-  | "DATABASE_VERSION_UNSPECIFIED"
-  | "POSTGRES_13"
-  | "POSTGRES_14"
-  | "POSTGRES_15"
-  | "POSTGRES_16"
-  | "POSTGRES_17"
-  | "POSTGRES_18"
-  | "POSTGRES_19";
-/** The source CloudSQL backup resource. */
-export interface CloudSQLBackupRunSource {
-  /** The project ID of the source CloudSQL instance. This should be the same as the AlloyDB cluster's project. */
-  project?: string | undefined;
-  /** Required. The CloudSQL backup run ID. */
-  backupRunId?: string | undefined;
-  /** Required. The CloudSQL instance ID. */
-  instanceId?: string | undefined;
-}
-/** The username/password for a database user. Used for specifying initial users at cluster creation time. */
-export interface UserPassword {
-  /** The database username. */
-  user?: string | undefined;
-  /** The initial password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
-}
-/** Configuration information for the secondary cluster. This should be set if and only if the cluster is of type SECONDARY. */
-export interface SecondaryConfig {
-  /** The name of the primary cluster name with the format: * projects/{project}/locations/{region}/clusters/{cluster_id} */
-  primaryClusterName?: string | undefined;
-}
-/** PscConfig contains PSC related configuration at a cluster level. */
-export interface PscConfig {
-  /** Optional. Create an instance that allows connections from Private Service Connect endpoints to the instance. */
-  pscEnabled?: boolean | undefined;
-  /** Output only. The project number that needs to be allowlisted on the network attachment to enable outbound connectivity. */
-  serviceOwnedProjectNumber?: string | undefined;
-}
-/** A quantity based policy specifies that a certain number of the most recent successful backups should be retained. */
-export interface QuantityBasedRetention {
-  /** The number of backups to retain. */
-  count?: number | undefined;
+/** Configuration for the primary cluster. It has the list of clusters that are replicating from this cluster. This should be set if and only if the cluster is of type PRIMARY. */
+export interface PrimaryConfig {
+  /** Output only. Names of the clusters that are replicating from this cluster. */
+  secondaryClusterNames?: StringList | undefined;
 }
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface GoogleTypeTimeOfDay {
@@ -397,126 +301,81 @@ export interface TimeBasedRetention {
   /** The retention period. */
   retentionPeriod?: string | undefined;
 }
+/** A quantity based policy specifies that a certain number of the most recent successful backups should be retained. */
+export interface QuantityBasedRetention {
+  /** The number of backups to retain. */
+  count?: number | undefined;
+}
 /** Message describing the user-specified automated backup policy. All fields in the automated backup policy are optional. Defaults for each field are provided if they are not set. */
 export interface AutomatedBackupPolicy {
+  /** Weekly schedule for the Backup. */
+  weeklySchedule?: WeeklySchedule | undefined;
+  /** Optional. The encryption config can be specified to encrypt the backups with a customer-managed encryption key (CMEK). When this field is not specified, the backup will use the cluster's encryption config. */
+  encryptionConfig?: EncryptionConfig | undefined;
+  /** Labels to apply to backups created using this configuration. */
+  labels?: StringMap | undefined;
+  /** Whether automated automated backups are enabled. If not set, defaults to true. */
+  enabled?: boolean | undefined;
+  /** The location where the backup will be stored. Currently, the only supported option is to store the backup in the same region as the cluster. If empty, defaults to the region of the cluster. */
+  location?: string | undefined;
+  /** Time-based Backup retention policy. */
+  timeBasedRetention?: TimeBasedRetention | undefined;
   /** The length of the time window during which a backup can be taken. If a backup does not succeed within this time window, it will be canceled and considered failed. The backup window must be at least 5 minutes long. There is no upper bound on the window. If not set, it defaults to 1 hour. */
   backupWindow?: string | undefined;
   /** Quantity-based Backup retention policy to retain recent backups. */
   quantityBasedRetention?: QuantityBasedRetention | undefined;
-  /** The location where the backup will be stored. Currently, the only supported option is to store the backup in the same region as the cluster. If empty, defaults to the region of the cluster. */
-  location?: string | undefined;
-  /** Whether automated automated backups are enabled. If not set, defaults to true. */
-  enabled?: boolean | undefined;
-  /** Optional. The encryption config can be specified to encrypt the backups with a customer-managed encryption key (CMEK). When this field is not specified, the backup will use the cluster's encryption config. */
-  encryptionConfig?: EncryptionConfig | undefined;
-  /** Weekly schedule for the Backup. */
-  weeklySchedule?: WeeklySchedule | undefined;
-  /** Labels to apply to backups created using this configuration. */
-  labels?: StringMap | undefined;
-  /** Time-based Backup retention policy. */
-  timeBasedRetention?: TimeBasedRetention | undefined;
-}
-/** Message describing a BackupDrBackupSource. */
-export interface BackupDrBackupSource {
-  /** Required. The name of the backup resource with the format: * projects/{project}/locations/{location}/backupVaults/{backupvault_id}/dataSources/{datasource_id}/backups/{backup_id} */
-  backup?: string | undefined;
-}
-/** Information about a single window when BackupDR was enabled for this cluster. */
-export interface BackupDrEnabledWindow {
-  /** The retention period for logs generated by BackupDR for this cluster. */
-  logRetentionPeriod?: string | undefined;
-  /** The DataSource resource that represents the cluster in BackupDR. */
-  dataSource?: string | undefined;
-  /** Whether automated backup was previously enabled prior to enabling BackupDR protection for this cluster. */
-  automatedBackupPreviouslyEnabled?: boolean | undefined;
-  /** Whether continuous backup was previously enabled prior to enabling BackupDR protection for this cluster. */
-  continuousBackupPreviouslyEnabled?: boolean | undefined;
-  /** The retention set for the continuous backup that was previously enabled prior to enabling BackupDR protection for this cluster. */
-  continuousBackupPreviousRecoveryWindowDays?: number | undefined;
-  /** Time when the BackupDR protection for this cluster was disabled. This field will be empty if this BackupDR window is the `current_window`. */
-  disabledTime?: string | undefined;
-  /** Time when the BackupDR protection for this cluster was enabled. */
-  enabledTime?: string | undefined;
-  /** The BackupPlanAssociation resource that was used to enable BackupDR protection for this cluster. */
-  backupPlanAssociation?: string | undefined;
-  /** The time when continuous backup was previously enabled prior to enabling BackupDR protection for this cluster. */
-  continuousBackupPreviouslyEnabledTime?: string | undefined;
-}
-export type BackupDrEnabledWindowList = Array<BackupDrEnabledWindow>;
-/** Information about BackupDR protection for this cluster. */
-export interface BackupDrInfo {
-  /** Windows during which BackupDR was enabled for this cluster, along with associated configuration for that window. These are used to determine points-in-time for which restores can be performed. The windows are ordered with the most recent window last. Windows are mutally exclusive. Windows which closed more than 1 year ago will be removed from this list. */
-  previousWindows?: BackupDrEnabledWindowList | undefined;
-  /** The current BackupDR configuration for this cluster. If BackupDR protection is not enabled for this cluster, this field will be empty. */
-  currentWindow?: BackupDrEnabledWindow | undefined;
-}
-export type ClusterMaintenanceVersionSelectionPolicyEnum =
-  | "MAINTENANCE_VERSION_SELECTION_POLICY_UNSPECIFIED"
-  | "MAINTENANCE_VERSION_SELECTION_POLICY_LATEST"
-  | "MAINTENANCE_VERSION_SELECTION_POLICY_DEFAULT";
-/** MaintenanceSchedule stores the maintenance schedule generated from the MaintenanceUpdatePolicy, once a maintenance rollout is triggered, if MaintenanceWindow is set, and if there is no conflicting DenyPeriod. The schedule is cleared once the update takes place. This field cannot be manually changed; modify the MaintenanceUpdatePolicy instead. */
-export interface MaintenanceSchedule {
-  /** Output only. The scheduled start time for the maintenance. */
-  startTime?: string | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface GoogleTypeDate {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** DenyMaintenancePeriod definition. Excepting emergencies, maintenance will not be scheduled to start within this deny period. The start_date must be less than the end_date. */
-export interface DenyMaintenancePeriod {
-  /** Deny period end date. This can be: * A full date, with non-zero year, month and day values OR * A month and day value, with a zero year for recurring */
-  endDate?: GoogleTypeDate | undefined;
-  /** Time in UTC when the deny period starts on start_date and ends on end_date. This can be: * Full time OR * All zeros for 00:00:00 UTC */
-  time?: GoogleTypeTimeOfDay | undefined;
-  /** Deny period start date. This can be: * A full date, with non-zero year, month and day values OR * A month and day value, with a zero year for recurring */
-  startDate?: GoogleTypeDate | undefined;
-}
-export type DenyMaintenancePeriodList = Array<DenyMaintenancePeriod>;
-export type MaintenanceWindowDayEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** MaintenanceWindow specifies a preferred day and time for maintenance. */
-export interface MaintenanceWindow {
-  /** Preferred day of the week for maintenance, e.g. MONDAY, TUESDAY, etc. */
-  day?: MaintenanceWindowDayEnum | (string & {}) | undefined;
-  /** Preferred time to start the maintenance operation on the specified day. Maintenance will start within 1 hour of this time. */
-  startTime?: GoogleTypeTimeOfDay | undefined;
-}
-export type MaintenanceWindowList = Array<MaintenanceWindow>;
-/** MaintenanceUpdatePolicy defines the policy for system updates. */
-export interface MaintenanceUpdatePolicy {
-  /** Periods to deny maintenance. Currently limited to 1. */
-  denyMaintenancePeriods?: DenyMaintenancePeriodList | undefined;
-  /** Preferred windows to perform maintenance. Currently limited to 1. */
-  maintenanceWindows?: MaintenanceWindowList | undefined;
 }
 export type ClusterEditionEnum =
   | "EDITION_UNSPECIFIED"
   | "EDITION_ALLOYDB"
   | "EDITION_ALLOYDB_DEVELOPER";
-/** Contains information and all metadata related to TRIAL clusters. */
-export interface TrialMetadata {
-  /** start time of the trial cluster. */
-  startTime?: string | undefined;
-  /** End time of the trial cluster. */
-  endTime?: string | undefined;
-  /** Upgrade time of trial cluster to Standard cluster. */
-  upgradeTime?: string | undefined;
-  /** grace end time of the cluster. */
-  graceEndTime?: string | undefined;
+/** Certificate Authority (CA) information for the cluster. */
+export interface CertificateAuthorityInfo {
+  /** Output only. The PEM-encoded root CA certificate of the cluster. Save this to a file (conventionally `root.crt`) and point the PostgreSQL client at it to authenticate by connecting with `sslmode=verify-full` or `sslmode=verify-ca`. */
+  rootCaCert?: string | undefined;
 }
+export type ClusterMaintenanceVersionSelectionPolicyEnum =
+  | "MAINTENANCE_VERSION_SELECTION_POLICY_UNSPECIFIED"
+  | "MAINTENANCE_VERSION_SELECTION_POLICY_LATEST"
+  | "MAINTENANCE_VERSION_SELECTION_POLICY_DEFAULT";
+export type MigrationSourceSourceTypeEnum = "MIGRATION_SOURCE_TYPE_UNSPECIFIED" | "DMS";
+/** Subset of the source instance configuration that is available when reading the cluster resource. */
+export interface MigrationSource {
+  /** Output only. Type of migration source. */
+  sourceType?: MigrationSourceSourceTypeEnum | (string & {}) | undefined;
+  /** Output only. The host and port of the on-premises instance in host:port format */
+  hostPort?: string | undefined;
+  /** Output only. Place holder for the external source identifier(e.g DMS job name) that created the cluster. */
+  referenceId?: string | undefined;
+}
+export type SslConfigSslModeEnum =
+  | "SSL_MODE_UNSPECIFIED"
+  | "SSL_MODE_ALLOW"
+  | "SSL_MODE_REQUIRE"
+  | "SSL_MODE_VERIFY_CA"
+  | "ALLOW_UNENCRYPTED_AND_ENCRYPTED"
+  | "ENCRYPTED_ONLY";
+export type SslConfigCaSourceEnum = "CA_SOURCE_UNSPECIFIED" | "CA_SOURCE_MANAGED";
+/** SSL configuration. */
+export interface SslConfig {
+  /** Optional. SSL mode. Specifies client-server SSL/TLS connection behavior. */
+  sslMode?: SslConfigSslModeEnum | (string & {}) | undefined;
+  /** Optional. Certificate Authority (CA) source. Only CA_SOURCE_MANAGED is supported currently, and is the default value. */
+  caSource?: SslConfigCaSourceEnum | (string & {}) | undefined;
+}
+/** The username/password for a database user. Used for specifying initial users at cluster creation time. */
+export interface UserPassword {
+  /** The database username. */
+  user?: string | undefined;
+  /** The initial password for the user. */
+  password?: string | Redacted.Redacted<string> | undefined;
+}
+/** MaintenanceSchedule stores the maintenance schedule generated from the MaintenanceUpdatePolicy, once a maintenance rollout is triggered, if MaintenanceWindow is set, and if there is no conflicting DenyPeriod. The schedule is cleared once the update takes place. This field cannot be manually changed; modify the MaintenanceUpdatePolicy instead. */
+export interface MaintenanceSchedule {
+  /** Output only. The scheduled start time for the maintenance. */
+  startTime?: string | undefined;
+}
+export type ClusterSubscriptionTypeEnum = "SUBSCRIPTION_TYPE_UNSPECIFIED" | "STANDARD" | "TRIAL";
 export type ClusterStateEnum =
   | "STATE_UNSPECIFIED"
   | "READY"
@@ -530,114 +389,264 @@ export type ClusterStateEnum =
   | "PROMOTING"
   | "SWITCHOVER"
   | "RECREATING";
+export type ClusterDatabaseVersionEnum =
+  | "DATABASE_VERSION_UNSPECIFIED"
+  | "POSTGRES_13"
+  | "POSTGRES_14"
+  | "POSTGRES_15"
+  | "POSTGRES_16"
+  | "POSTGRES_17"
+  | "POSTGRES_18"
+  | "POSTGRES_19";
+/** ContinuousBackupConfig describes the continuous backups recovery configurations of a cluster. */
+export interface ContinuousBackupConfig {
+  /** The number of days that are eligible to restore from using PITR. To support the entire recovery window, backups and logs are retained for one day more than the recovery window. If not set, defaults to 14 days. */
+  recoveryWindowDays?: number | undefined;
+  /** Whether ContinuousBackup is enabled. */
+  enabled?: boolean | undefined;
+  /** The encryption config can be specified to encrypt the backups with a customer-managed encryption key (CMEK). When this field is not specified, the backup will use the cluster's encryption config. */
+  encryptionConfig?: EncryptionConfig | undefined;
+}
+/** PscConfig contains PSC related configuration at a cluster level. */
+export interface PscConfig {
+  /** Optional. Create an instance that allows connections from Private Service Connect endpoints to the instance. */
+  pscEnabled?: boolean | undefined;
+  /** Output only. The project number that needs to be allowlisted on the network attachment to enable outbound connectivity. */
+  serviceOwnedProjectNumber?: string | undefined;
+}
+/** Configuration information for the secondary cluster. This should be set if and only if the cluster is of type SECONDARY. */
+export interface SecondaryConfig {
+  /** The name of the primary cluster name with the format: * projects/{project}/locations/{region}/clusters/{cluster_id} */
+  primaryClusterName?: string | undefined;
+}
+export type ClusterClusterTypeEnum = "CLUSTER_TYPE_UNSPECIFIED" | "PRIMARY" | "SECONDARY";
+/** Message describing a BackupSource. */
+export interface BackupSource {
+  /** Required. The name of the backup resource with the format: * projects/{project}/locations/{region}/backups/{backup_id} */
+  backupName?: string | undefined;
+  /** Output only. The system-generated UID of the backup which was used to create this resource. The UID is generated when the backup is created, and it is retained until the backup is deleted. */
+  backupUid?: string | undefined;
+}
+/** Configuration for Dataplex integration. */
+export interface DataplexConfig {
+  /** Dataplex is enabled by default for resources such as clusters and instances. This flag controls the integration of AlloyDB PG resources (like databases, schemas, and tables) with Dataplex." */
+  enabled?: boolean | undefined;
+}
+/** Message describing a BackupDrBackupSource. */
+export interface BackupDrBackupSource {
+  /** Required. The name of the backup resource with the format: * projects/{project}/locations/{location}/backupVaults/{backupvault_id}/dataSources/{datasource_id}/backups/{backup_id} */
+  backup?: string | undefined;
+}
+/** The source CloudSQL backup resource. */
+export interface CloudSQLBackupRunSource {
+  /** Required. The CloudSQL instance ID. */
+  instanceId?: string | undefined;
+  /** The project ID of the source CloudSQL instance. This should be the same as the AlloyDB cluster's project. */
+  project?: string | undefined;
+  /** Required. The CloudSQL backup run ID. */
+  backupRunId?: string | undefined;
+}
+export type MaintenanceWindowDayEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** MaintenanceWindow specifies a preferred day and time for maintenance. */
+export interface MaintenanceWindow {
+  /** Preferred time to start the maintenance operation on the specified day. Maintenance will start within 1 hour of this time. */
+  startTime?: GoogleTypeTimeOfDay | undefined;
+  /** Preferred day of the week for maintenance, e.g. MONDAY, TUESDAY, etc. */
+  day?: MaintenanceWindowDayEnum | (string & {}) | undefined;
+}
+export type MaintenanceWindowList = Array<MaintenanceWindow>;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface GoogleTypeDate {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** DenyMaintenancePeriod definition. Excepting emergencies, maintenance will not be scheduled to start within this deny period. The start_date must be less than the end_date. */
+export interface DenyMaintenancePeriod {
+  /** Deny period end date. This can be: * A full date, with non-zero year, month and day values OR * A month and day value, with a zero year for recurring */
+  endDate?: GoogleTypeDate | undefined;
+  /** Deny period start date. This can be: * A full date, with non-zero year, month and day values OR * A month and day value, with a zero year for recurring */
+  startDate?: GoogleTypeDate | undefined;
+  /** Time in UTC when the deny period starts on start_date and ends on end_date. This can be: * Full time OR * All zeros for 00:00:00 UTC */
+  time?: GoogleTypeTimeOfDay | undefined;
+}
+export type DenyMaintenancePeriodList = Array<DenyMaintenancePeriod>;
+/** MaintenanceUpdatePolicy defines the policy for system updates. */
+export interface MaintenanceUpdatePolicy {
+  /** Preferred windows to perform maintenance. Currently limited to 1. */
+  maintenanceWindows?: MaintenanceWindowList | undefined;
+  /** Periods to deny maintenance. Currently limited to 1. */
+  denyMaintenancePeriods?: DenyMaintenancePeriodList | undefined;
+}
+/** Metadata related to network configuration. */
+export interface NetworkConfig {
+  /** Optional. The resource link for the VPC network in which cluster resources are created and from which they are accessible via Private IP. The network must belong to the same project as the cluster. It is specified in the form: `projects/{project_number}/global/networks/{network_id}`. This is required to create a cluster. */
+  network?: string | undefined;
+  /** Optional. Name of the allocated IP range for the private IP AlloyDB cluster, for example: "google-managed-services-default". If set, the instance IPs for this cluster will be created in the allocated range. The range name must comply with RFC 1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?`. Field name is intended to be consistent with Cloud SQL. */
+  allocatedIpRange?: string | undefined;
+}
+/** Deprecated and unused. This message will be removed in the near future. */
+export interface GeminiClusterConfig {
+  /** Output only. Deprecated and unused. This field will be removed in the near future. */
+  entitled?: boolean | undefined;
+}
+/** Information about a single window when BackupDR was enabled for this cluster. */
+export interface BackupDrEnabledWindow {
+  /** Whether continuous backup was previously enabled prior to enabling BackupDR protection for this cluster. */
+  continuousBackupPreviouslyEnabled?: boolean | undefined;
+  /** The time when continuous backup was previously enabled prior to enabling BackupDR protection for this cluster. */
+  continuousBackupPreviouslyEnabledTime?: string | undefined;
+  /** Time when the BackupDR protection for this cluster was enabled. */
+  enabledTime?: string | undefined;
+  /** The retention period for logs generated by BackupDR for this cluster. */
+  logRetentionPeriod?: string | undefined;
+  /** The retention set for the continuous backup that was previously enabled prior to enabling BackupDR protection for this cluster. */
+  continuousBackupPreviousRecoveryWindowDays?: number | undefined;
+  /** The DataSource resource that represents the cluster in BackupDR. */
+  dataSource?: string | undefined;
+  /** The BackupPlanAssociation resource that was used to enable BackupDR protection for this cluster. */
+  backupPlanAssociation?: string | undefined;
+  /** Time when the BackupDR protection for this cluster was disabled. This field will be empty if this BackupDR window is the `current_window`. */
+  disabledTime?: string | undefined;
+  /** Whether automated backup was previously enabled prior to enabling BackupDR protection for this cluster. */
+  automatedBackupPreviouslyEnabled?: boolean | undefined;
+}
+export type BackupDrEnabledWindowList = Array<BackupDrEnabledWindow>;
+/** Information about BackupDR protection for this cluster. */
+export interface BackupDrInfo {
+  /** The current BackupDR configuration for this cluster. If BackupDR protection is not enabled for this cluster, this field will be empty. */
+  currentWindow?: BackupDrEnabledWindow | undefined;
+  /** Windows during which BackupDR was enabled for this cluster, along with associated configuration for that window. These are used to determine points-in-time for which restores can be performed. The windows are ordered with the most recent window last. Windows are mutally exclusive. Windows which closed more than 1 year ago will be removed from this list. */
+  previousWindows?: BackupDrEnabledWindowList | undefined;
+}
 /** A cluster is a collection of regional AlloyDB resources. It can include a primary instance and one or more read pool instances. All cluster resources share a storage layer, which scales as needed. */
 export interface Cluster {
-  /** Optional. Deprecated and unused. This field will be removed in the near future. */
-  geminiConfig?: GeminiClusterConfig | undefined;
-  /** Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Output only. Cluster created from backup. */
-  backupSource?: BackupSource | undefined;
-  /** Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128 */
-  annotations?: StringMap | undefined;
-  /** Optional. Configuration for Dataplex integration. */
-  dataplexConfig?: DataplexConfig | undefined;
-  /** Output only. The type of the cluster. This is an output-only field and it's populated at the Cluster creation time or the Cluster promotion time. The cluster type is determined by which RPC was used to create the cluster (i.e. `CreateCluster` vs. `CreateSecondaryCluster` */
-  clusterType?: ClusterClusterTypeEnum | (string & {}) | undefined;
-  /** Output only. Certificate Authority (CA) information for the cluster. */
-  certificateAuthorityInfo?: CertificateAuthorityInfo | undefined;
-  /** Optional. */
-  networkConfig?: NetworkConfig | undefined;
-  /** Output only. Cross Region replication config specific to PRIMARY cluster. */
-  primaryConfig?: PrimaryConfig | undefined;
-  /** Optional. Subscription type of the cluster. */
-  subscriptionType?: ClusterSubscriptionTypeEnum | (string & {}) | undefined;
-  /** Output only. Continuous backup properties for this cluster. */
-  continuousBackupInfo?: ContinuousBackupInfo | undefined;
-  /** For Resource freshness validation (https://google.aip.dev/154) */
-  etag?: string | undefined;
-  /** Output only. Cluster created via DMS migration. */
-  migrationSource?: MigrationSource | undefined;
-  /** Optional. Continuous backup configuration for this cluster. */
-  continuousBackupConfig?: ContinuousBackupConfig | undefined;
-  /** SSL configuration for this AlloyDB cluster. */
-  sslConfig?: SslConfig | undefined;
-  /** Optional. The database engine major version. This is an optional field and it is populated at the Cluster creation time. If a database version is not supplied at cluster creation time, then a default database version will be used. */
-  databaseVersion?: ClusterDatabaseVersionEnum | (string & {}) | undefined;
-  /** Output only. Cluster created from CloudSQL snapshot. */
-  cloudsqlBackupRunSource?: CloudSQLBackupRunSource | undefined;
-  /** Input only. Initial user to setup during cluster creation. Required. If used in `RestoreCluster` this is ignored. */
-  initialUser?: UserPassword | undefined;
-  /** Cross Region replication config specific to SECONDARY cluster. */
-  secondaryConfig?: SecondaryConfig | undefined;
-  /** Output only. The encryption information for the cluster. */
-  encryptionInfo?: EncryptionInfo | undefined;
-  /** User-settable and human-readable display name for the Cluster. */
-  displayName?: string | undefined;
-  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
-  uid?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: ``` "123/environment": "production", "123/costCenter": "marketing" ``` */
-  tags?: StringMap | undefined;
-  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of Cluster does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
-  reconciling?: boolean | undefined;
-  /** Optional. The configuration for Private Service Connect (PSC) for the cluster. */
-  pscConfig?: PscConfig | undefined;
-  /** The automated backup policy for this cluster. If no policy is provided then the default policy will be used. If backups are supported for the cluster, the default policy takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for the message type. */
-  automatedBackupPolicy?: AutomatedBackupPolicy | undefined;
   /** Output only. Create time stamp */
   createTime?: string | undefined;
-  /** Output only. Cluster created from a BackupDR backup. */
-  backupdrBackupSource?: BackupDrBackupSource | undefined;
-  /** Output only. Output only information about BackupDR protection for this cluster. */
-  backupdrInfo?: BackupDrInfo | undefined;
+  /** Output only. The encryption information for the cluster. */
+  encryptionInfo?: EncryptionInfo | undefined;
+  /** Output only. Continuous backup properties for this cluster. */
+  continuousBackupInfo?: ContinuousBackupInfo | undefined;
+  /** Output only. Metadata for free trial clusters */
+  trialMetadata?: TrialMetadata | undefined;
+  /** Output only. The name of the cluster resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id} where the cluster ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the cluster resource name is the name of the parent resource: * projects/{project}/locations/{region} */
+  name?: string | undefined;
+  /** Output only. Cross Region replication config specific to PRIMARY cluster. */
+  primaryConfig?: PrimaryConfig | undefined;
+  /** The automated backup policy for this cluster. If no policy is provided then the default policy will be used. If backups are supported for the cluster, the default policy takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for the message type. */
+  automatedBackupPolicy?: AutomatedBackupPolicy | undefined;
+  /** Optional. Deprecated: Use `express_config` instead. Edition of the cluster. If left unspecified, the cluster behaves as `EDITION_ALLOYDB`. */
+  edition?: ClusterEditionEnum | (string & {}) | undefined;
+  /** Output only. Certificate Authority (CA) information for the cluster. */
+  certificateAuthorityInfo?: CertificateAuthorityInfo | undefined;
   /** Input only. Policy to use to automatically select the maintenance version to which to update the cluster's instances. */
   maintenanceVersionSelectionPolicy?:
     | ClusterMaintenanceVersionSelectionPolicyEnum
     | (string & {})
     | undefined;
-  /** Output only. The maintenance schedule for the cluster, generated for a specific rollout if a maintenance window is set. */
-  maintenanceSchedule?: MaintenanceSchedule | undefined;
-  /** Optional. Configuration that allows the customer to create an AlloyDB Express cluster. */
-  expressConfig?: ExpressConfig | undefined;
-  /** Output only. Delete time stamp */
-  deleteTime?: string | undefined;
-  /** Required. The resource link for the VPC network in which cluster resources are created and from which they are accessible via Private IP. The network must belong to the same project as the cluster. It is specified in the form: `projects/{project}/global/networks/{network_id}`. This is required to create a cluster. Deprecated, use network_config.network instead. */
-  network?: string | undefined;
-  /** Optional. The encryption config can be specified to encrypt the data disks and other persistent data resources of a cluster with a customer-managed encryption key (CMEK). When this field is not specified, the cluster will then use default encryption scheme to protect the user data. */
-  encryptionConfig?: EncryptionConfig | undefined;
-  /** Optional. The maintenance update policy determines when to allow or deny updates. */
-  maintenanceUpdatePolicy?: MaintenanceUpdatePolicy | undefined;
-  /** Output only. AlloyDB per-cluster service account. This service account is created per-cluster per-project, and is different from the per-project service account. The per-cluster service account naming format is subject to change. */
-  serviceAccountEmail?: string | undefined;
-  /** Output only. The name of the cluster resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id} where the cluster ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the cluster resource name is the name of the parent resource: * projects/{project}/locations/{region} */
-  name?: string | undefined;
-  /** Optional. Deprecated: Use `express_config` instead. Edition of the cluster. If left unspecified, the cluster behaves as `EDITION_ALLOYDB`. */
-  edition?: ClusterEditionEnum | (string & {}) | undefined;
-  /** Output only. Update time stamp */
-  updateTime?: string | undefined;
-  /** Output only. Metadata for free trial clusters */
-  trialMetadata?: TrialMetadata | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
+  /** Output only. Cluster created via DMS migration. */
+  migrationSource?: MigrationSource | undefined;
+  /** SSL configuration for this AlloyDB cluster. */
+  sslConfig?: SslConfig | undefined;
+  /** Input only. Initial user to setup during cluster creation. Required. If used in `RestoreCluster` this is ignored. */
+  initialUser?: UserPassword | undefined;
+  /** Output only. The maintenance schedule for the cluster, generated for a specific rollout if a maintenance window is set. */
+  maintenanceSchedule?: MaintenanceSchedule | undefined;
+  /** Optional. Subscription type of the cluster. */
+  subscriptionType?: ClusterSubscriptionTypeEnum | (string & {}) | undefined;
   /** Output only. The current serving state of the cluster. */
   state?: ClusterStateEnum | (string & {}) | undefined;
+  /** Optional. The database engine major version. This is an optional field and it is populated at the Cluster creation time. If a database version is not supplied at cluster creation time, then a default database version will be used. */
+  databaseVersion?: ClusterDatabaseVersionEnum | (string & {}) | undefined;
+  /** Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. Delete time stamp */
+  deleteTime?: string | undefined;
+  /** Optional. Continuous backup configuration for this cluster. */
+  continuousBackupConfig?: ContinuousBackupConfig | undefined;
+  /** Required. The resource link for the VPC network in which cluster resources are created and from which they are accessible via Private IP. The network must belong to the same project as the cluster. It is specified in the form: `projects/{project}/global/networks/{network_id}`. This is required to create a cluster. Deprecated, use network_config.network instead. */
+  network?: string | undefined;
+  /** Optional. Configuration that allows the customer to create an AlloyDB Express cluster. */
+  expressConfig?: ExpressConfig | undefined;
+  /** Optional. The configuration for Private Service Connect (PSC) for the cluster. */
+  pscConfig?: PscConfig | undefined;
+  /** Cross Region replication config specific to SECONDARY cluster. */
+  secondaryConfig?: SecondaryConfig | undefined;
+  /** Output only. The type of the cluster. This is an output-only field and it's populated at the Cluster creation time or the Cluster promotion time. The cluster type is determined by which RPC was used to create the cluster (i.e. `CreateCluster` vs. `CreateSecondaryCluster` */
+  clusterType?: ClusterClusterTypeEnum | (string & {}) | undefined;
+  /** For Resource freshness validation (https://google.aip.dev/154) */
+  etag?: string | undefined;
+  /** Output only. AlloyDB per-cluster service account. This service account is created per-cluster per-project, and is different from the per-project service account. The per-cluster service account naming format is subject to change. */
+  serviceAccountEmail?: string | undefined;
+  /** User-settable and human-readable display name for the Cluster. */
+  displayName?: string | undefined;
+  /** Output only. Cluster created from backup. */
+  backupSource?: BackupSource | undefined;
+  /** Optional. Configuration for Dataplex integration. */
+  dataplexConfig?: DataplexConfig | undefined;
+  /** Output only. Cluster created from a BackupDR backup. */
+  backupdrBackupSource?: BackupDrBackupSource | undefined;
+  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of Cluster does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
+  reconciling?: boolean | undefined;
+  /** Output only. Cluster created from CloudSQL snapshot. */
+  cloudsqlBackupRunSource?: CloudSQLBackupRunSource | undefined;
+  /** Optional. The maintenance update policy determines when to allow or deny updates. */
+  maintenanceUpdatePolicy?: MaintenanceUpdatePolicy | undefined;
+  /** Optional. */
+  networkConfig?: NetworkConfig | undefined;
+  /** Output only. Update time stamp */
+  updateTime?: string | undefined;
+  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
+  uid?: string | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: ``` "123/environment": "production", "123/costCenter": "marketing" ``` */
+  tags?: StringMap | undefined;
+  /** Optional. Deprecated and unused. This field will be removed in the near future. */
+  geminiConfig?: GeminiClusterConfig | undefined;
+  /** Output only. Output only information about BackupDR protection for this cluster. */
+  backupdrInfo?: BackupDrInfo | undefined;
+  /** Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128 */
+  annotations?: StringMap | undefined;
+  /** Optional. The encryption config can be specified to encrypt the data disks and other persistent data resources of a cluster with a customer-managed encryption key (CMEK). When this field is not specified, the cluster will then use default encryption scheme to protect the user data. */
+  encryptionConfig?: EncryptionConfig | undefined;
 }
 export interface CreateProjectsLocationsClustersRequest extends Cluster {
-  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
-  validateOnly?: boolean | undefined;
-  /** Required. ID of the requesting object. */
-  clusterId?: string | undefined;
   /** Required. The location of the new cluster. For the required format, see the comment on the Cluster.name field. */
   parent: string;
+  /** Required. ID of the requesting object. */
+  clusterId?: string | undefined;
+  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
+  validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
+export type InstanceActivationPolicyEnum = "ACTIVATION_POLICY_UNSPECIFIED" | "ALWAYS" | "NEVER";
 /** Client connection configuration */
 export interface ClientConnectionConfig {
-  /** Optional. SSL configuration option for this instance. */
-  sslConfig?: SslConfig | undefined;
   /** Optional. Configuration to enforce connectors only (ex: AuthProxy) connections to the database. */
   requireConnectors?: boolean | undefined;
+  /** Optional. SSL configuration option for this instance. */
+  sslConfig?: SslConfig | undefined;
+}
+export type GCAInstanceConfigGcaEntitlementEnum =
+  | "GCA_ENTITLEMENT_TYPE_UNSPECIFIED"
+  | "GCA_STANDARD";
+/** Instance level configuration parameters related to the Gemini Cloud Assist product. */
+export interface GCAInstanceConfig {
+  /** Output only. Represents the GCA entitlement state of the instance. */
+  gcaEntitlement?: GCAInstanceConfigGcaEntitlementEnum | (string & {}) | undefined;
 }
 export type ConnectionPoolConfigPoolerScalingTypeEnum =
   | "POOLER_SCALING_TYPE_UNSPECIFIED"
@@ -653,84 +662,59 @@ export type ConnectionPoolConfigAuthproxyPoolerScalingTypeEnum =
 export interface ConnectionPoolConfig {
   /** Optional. The scaling type of the regular pooler. */
   poolerScalingType?: ConnectionPoolConfigPoolerScalingTypeEnum | (string & {}) | undefined;
+  /** Output only. The number of running AuthProxy poolers per instance. */
+  authproxyPoolerCount?: number | undefined;
   /** Optional. The scaling type of the AuthProxy pooler. */
   authproxyPoolerScalingType?:
     | ConnectionPoolConfigAuthproxyPoolerScalingTypeEnum
     | (string & {})
     | undefined;
+  /** Optional. Whether to enable Managed Connection Pool (MCP). */
+  enabled?: boolean | undefined;
   /** Output only. The number of running poolers per instance. */
   poolerCount?: number | undefined;
   /** Optional. Connection Pool flags, as a list of "key": "value" pairs. */
   flags?: StringMap | undefined;
-  /** Optional. Whether to enable Managed Connection Pool (MCP). */
-  enabled?: boolean | undefined;
-  /** Output only. The number of running AuthProxy poolers per instance. */
-  authproxyPoolerCount?: number | undefined;
-}
-/** Observability Instance specific configuration. */
-export interface ObservabilityInstanceConfig {
-  /** Number of query execution plans captured by Insights per minute for all queries combined. The default value is 200. Any integer between 0 to 200 is considered valid. */
-  queryPlansPerMinute?: number | undefined;
-  /** Preserve comments in query string for an instance. This flag is turned "off" by default. */
-  preserveComments?: boolean | undefined;
-  /** Track wait events during query execution for an instance. This flag is turned "on" by default but tracking is enabled only after observability enabled flag is also turned on. */
-  trackWaitEvents?: boolean | undefined;
-  /** Observability feature status for an instance. This flag is turned "off" by default. */
-  enabled?: boolean | undefined;
-  /** Record application tags for an instance. This flag is turned "off" by default. */
-  recordApplicationTags?: boolean | undefined;
-  /** Track client address for an instance. If not set, default value is "off". */
-  trackClientAddress?: boolean | undefined;
-  /** Track actively running queries on the instance. If not set, this flag is "off" by default. */
-  trackActiveQueries?: boolean | undefined;
-  /** Query string length. The default value is 10k. */
-  maxQueryStringLength?: number | undefined;
-  /** Indicates whether to track active query plans for an instance. If not set, the default value is "off". Can only be enabled if track_active_queries is enabled. Deprecated: Use track_active_queries instead. */
-  trackActiveQueryPlan?: boolean | undefined;
-  /** Whether assistive experiences are enabled for this AlloyDB instance. */
-  assistiveExperiencesEnabled?: boolean | undefined;
-  /** Output only. Track wait event types during query execution for an instance. This flag is turned "on" by default but tracking is enabled only after observability enabled flag is also turned on. This is read-only flag and only modifiable by internal API. */
-  trackWaitEventTypes?: boolean | undefined;
-}
-/** CPU utilization policy for the autoscaler. */
-export interface CpuUtilization {
-  /** Target CPU utilization as a float between 0 and 1. */
-  utilizationTarget?: number | undefined;
 }
 /** Connections count policy for the autoscaler. */
 export interface ConnectionsCount {
   /** Optional. The target number of connections for the autoscaler to scale the instance to. */
   targetCount?: string | undefined;
 }
+/** CPU utilization policy for the autoscaler. */
+export interface CpuUtilization {
+  /** Target CPU utilization as a float between 0 and 1. */
+  utilizationTarget?: number | undefined;
+}
 /** Policy for the autoscaler. */
 export interface Policy {
-  /** CPU utilization policy for the autoscaler. */
-  cpuUtilization?: CpuUtilization | undefined;
-  /** Optional. Connections count policy for the autoscaler. If not set, the autoscaler will not use connection count for scaling. */
-  connectionsCount?: ConnectionsCount | undefined;
-  /** Maximum number of nodes for the autoscaler. */
-  maxNodeCount?: string | undefined;
   /** The period of time in seconds after a new node is created before the autoscaler will incorporate its resource usage (e.g. CPU utilization) into the autoscaling recommendation algorithm. */
   coolDownPeriodSec?: string | undefined;
+  /** Optional. Connections count policy for the autoscaler. If not set, the autoscaler will not use connection count for scaling. */
+  connectionsCount?: ConnectionsCount | undefined;
+  /** CPU utilization policy for the autoscaler. */
+  cpuUtilization?: CpuUtilization | undefined;
+  /** Maximum number of nodes for the autoscaler. */
+  maxNodeCount?: string | undefined;
   /** If true, autoscaling is enabled for the instance. If not set, the default value is false. */
   enabled?: boolean | undefined;
 }
 /** A schedule for the autoscaler. */
 export interface Schedule {
-  /** The location-based IANA time zone for interpreting the schedule's start time. If no time zone is provided, UTC is used by default. */
-  timeZone?: string | undefined;
-  /** If true, the schedule is disabled. */
-  disabled?: boolean | undefined;
-  /** Name of the schedule. */
-  name?: string | undefined;
-  /** Description of the schedule. */
-  description?: string | undefined;
-  /** Duration of the schedule. */
-  durationSec?: string | undefined;
   /** Minimum number of nodes in while the schedule is active. */
   minNodeCount?: string | undefined;
   /** Cron expression for the triggering the schedule. See https://cloud.google.com/compute/docs/autoscaler/scaling-schedules#cron_expressions for the syntax. */
   cronExpression?: string | undefined;
+  /** Name of the schedule. */
+  name?: string | undefined;
+  /** If true, the schedule is disabled. */
+  disabled?: boolean | undefined;
+  /** Duration of the schedule. */
+  durationSec?: string | undefined;
+  /** Description of the schedule. */
+  description?: string | undefined;
+  /** The location-based IANA time zone for interpreting the schedule's start time. If no time zone is provided, UTC is used by default. */
+  timeZone?: string | undefined;
 }
 export type ScheduleList = Array<Schedule>;
 /** Configuration for autoscaling. */
@@ -742,10 +726,185 @@ export interface AutoScalingConfig {
 }
 /** Configuration for a read pool instance. */
 export interface ReadPoolConfig {
-  /** Read capacity, i.e. number of nodes in a read pool instance. */
-  nodeCount?: number | undefined;
   /** Optional. Autoscaling configuration for the read pool instance. If not set, the read pool instance will not be autoscaled. */
   autoScalingConfig?: AutoScalingConfig | undefined;
+  /** Read capacity, i.e. number of nodes in a read pool instance. */
+  nodeCount?: number | undefined;
+}
+/** Output-only metadata related to instance-level network information. */
+export interface InstanceNetworkInfo {
+  /** Output only. The DNS name of the instance for public connectivity. */
+  publicDnsName?: string | undefined;
+}
+export type InstanceDataApiAccessEnum =
+  | "DEFAULT_DATA_API_ENABLED_FOR_GOOGLE_CLOUD_SERVICES"
+  | "DISABLED"
+  | "ENABLED";
+export type InstanceAvailabilityTypeEnum = "AVAILABILITY_TYPE_UNSPECIFIED" | "ZONAL" | "REGIONAL";
+/** Deprecated and unused. This message will be removed in the near future. */
+export type GeminiInstanceConfig = GeminiClusterConfig;
+/** Information about the Private Service Connect (PSC) for the instance. */
+export interface PscInstanceInfo {
+  /** Output only. Indicates if the PSC auto connection policy is enabled for the instance. For older instances, this will be off by default, but for newer instances, this will be auto-enabled. */
+  effectivePscAutoConnectionPolicy?: boolean | undefined;
+  /** Output only. The PSC service connection policy name. The format is "projects//regions//serviceConnectionPolicies/" */
+  serviceConnectionPolicy?: string | undefined;
+  /** Output only. The effective state of the PSC auto DNS for the instance. */
+  effectivePscAutoDnsEnabled?: boolean | undefined;
+  /** Output only. Specifies the auto DNS names for the instance. */
+  pscAutoDnsNames?: StringList | undefined;
+}
+/** Details of a single node in the instance. Nodes in an AlloyDB instance are ephemeral, they can change during update, failover, autohealing and resize operations. */
+export interface Node {
+  /** Output only. Determined by state of the compute VM and postgres-service health. Compute VM state can have values listed in https://cloud.google.com/compute/docs/instances/instance-life-cycle and postgres-service health can have values: HEALTHY and UNHEALTHY. */
+  state?: string | undefined;
+  /** Output only. The private IP address of the VM e.g. "10.57.0.34". */
+  ip?: string | undefined;
+  /** Output only. The identifier of the VM e.g. "test-read-0601-407e52be-ms3l". */
+  id?: string | undefined;
+  /** Output only. The Compute Engine zone of the VM e.g. "us-central1-b". */
+  zoneId?: string | undefined;
+  /** Output only. Indicates whether the node set up to be configured as a hot standby. */
+  isHotStandby?: boolean | undefined;
+}
+/** QueryInsights Instance specific configuration. */
+export interface QueryInsightsInstanceConfig {
+  /** Record client address for an instance. Client address is PII information. This flag is turned "on" by default. */
+  recordClientAddress?: boolean | undefined;
+  /** Record application tags for an instance. This flag is turned "on" by default. */
+  recordApplicationTags?: boolean | undefined;
+  /** Query string length. The default value is 1024. Any integer between 256 and 4500 is considered valid. */
+  queryStringLength?: number | undefined;
+  /** Number of query execution plans captured by Insights per minute for all queries combined. The default value is 5. Any integer between 0 and 20 is considered valid. */
+  queryPlansPerMinute?: number | undefined;
+}
+/** Instance level Query Insights information, which is read-only and available in the output only. */
+export interface QueryInsightsInstanceInfo {
+  /** Output only. Whether to record application tags. */
+  recordApplicationTags?: boolean | undefined;
+  /** Output only. Maximum query string length. */
+  queryStringLength?: number | undefined;
+  /** Output only. Whether to record client address. */
+  recordClientAddress?: boolean | undefined;
+  /** Output only. Whether Query Insights is enabled. */
+  enabled?: boolean | undefined;
+  /** Output only. Number of query execution plans captured per minute. */
+  queryPlansPerMinute?: number | undefined;
+}
+export type DnsAutomationInfoStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING_CREATE"
+  | "ACTIVE"
+  | "PENDING_DELETE"
+  | "CREATE_FAILED"
+  | "DELETE_FAILED";
+/** DnsAutomationInfo contains information about the DNS automation for the instance. */
+export interface DnsAutomationInfo {
+  /** Output only. The state of the DNS automation. */
+  state?: DnsAutomationInfoStateEnum | (string & {}) | undefined;
+  /** Output only. The fully qualified domain name of the instance for DNS automation. Example: "...alloydb.goog.". Note: The AUDIT directive is intentionally omitted because this field contains sensitive network topology information. */
+  fullyQualifiedDomainName?: string | undefined;
+}
+export type DnsAutomationInfoList = Array<DnsAutomationInfo>;
+/** Configuration for setting up PSC service automation. Consumer projects in the configs will be allowlisted automatically for the instance. */
+export interface PscAutoConnectionConfig {
+  /** Output only. The IP address of the PSC service automation endpoint. */
+  ipAddress?: string | undefined;
+  /** Output only. The status of the service connection policy. Possible values: "STATE_UNSPECIFIED" - Default state, when Connection Map is created initially. "VALID" - Set when policy and map configuration is valid, and their matching can lead to allowing creation of PSC Connections subject to other constraints like connections limit. "CONNECTION_POLICY_MISSING" - No Service Connection Policy found for this network and Service Class "POLICY_LIMIT_REACHED" - Service Connection Policy limit reached for this network and Service Class "CONSUMER_INSTANCE_PROJECT_NOT_ALLOWLISTED" - The consumer instance project is not in AllowedGoogleProducersResourceHierarchyLevels of the matching ServiceConnectionPolicy. */
+  consumerNetworkStatus?: string | undefined;
+  /** Output only. The PSC service connection policy name. The format is "projects//regions//serviceConnectionPolicies/" */
+  serviceConnectionPolicy?: string | undefined;
+  /** The consumer project to which the PSC service automation endpoint will be created. */
+  consumerProject?: string | undefined;
+  /** The consumer network for the PSC service automation, example: "projects/vpc-host-project/global/networks/default". The consumer network might be hosted a different project than the consumer project. */
+  consumerNetwork?: string | undefined;
+  /** Output only. List of DNS automation info for the PSC auto connection. */
+  dnsAutomationInfos?: DnsAutomationInfoList | undefined;
+  /** Output only. The creation state or result of the connection policy. Possible values include: - `ACTIVE`: The policy was created successfully. - `PERMISSION_DENIED`: Sufficient permissions were not provided. Note that this field is an unstructured output and customers should not rely on the specific string value or error message directly. */
+  serviceConnectionPolicyCreationState?: string | undefined;
+  /** Output only. The status of the PSC service automation connection. Possible values: "STATE_UNSPECIFIED" - An invalid state as the default case. "ACTIVE" - The connection has been created successfully. "FAILED" - The connection is not functional since some resources on the connection fail to be created. "CREATING" - The connection is being created. "DELETING" - The connection is being deleted. "CREATE_REPAIRING" - The connection is being repaired to complete creation. "DELETE_REPAIRING" - The connection is being repaired to complete deletion. */
+  status?: string | undefined;
+}
+export type PscAutoConnectionConfigList = Array<PscAutoConnectionConfig>;
+export type PscInstanceConfigPscAutoDnsStateEnum =
+  | "PSC_AUTO_DNS_STATE_UNSPECIFIED"
+  | "PSC_AUTO_DNS_STATE_ENABLED"
+  | "PSC_AUTO_DNS_STATE_DISABLED";
+/** Configuration for setting up a PSC interface to enable outbound connectivity. */
+export interface PscInterfaceConfig {
+  /** The network attachment resource created in the consumer network to which the PSC interface will be linked. This is of the format: "projects/${CONSUMER_PROJECT}/regions/${REGION}/networkAttachments/${NETWORK_ATTACHMENT_NAME}". The network attachment must be in the same region as the instance. */
+  networkAttachmentResource?: string | undefined;
+}
+export type PscInterfaceConfigList = Array<PscInterfaceConfig>;
+export type PscInstanceConfigPscAutoConnectionPolicyStateEnum =
+  | "PSC_AUTO_CONNECTION_POLICY_STATE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
+/** PscInstanceConfig contains PSC related configuration at an instance level. */
+export interface PscInstanceConfig {
+  /** Output only. The DNS name of the instance for PSC connectivity. Name convention: ...alloydb-psc.goog */
+  pscDnsName?: string | undefined;
+  /** Optional. Configurations for setting up PSC service automation. */
+  pscAutoConnections?: PscAutoConnectionConfigList | undefined;
+  /** Optional. Configuration for setting up PSC auto DNS for the instance. */
+  pscAutoDnsState?: PscInstanceConfigPscAutoDnsStateEnum | (string & {}) | undefined;
+  /** Optional. Configurations for setting up PSC interfaces attached to the instance which are used for outbound connectivity. Only primary instances can have PSC interface attached. Currently we only support 0 or 1 PSC interface. */
+  pscInterfaceConfigs?: PscInterfaceConfigList | undefined;
+  /** Optional. Configuration for setting up PSC auto connection for the instance. */
+  pscAutoConnectionPolicyState?:
+    | PscInstanceConfigPscAutoConnectionPolicyStateEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The service attachment created when Private Service Connect (PSC) is enabled for the instance. The name of the resource will be in the format of `projects//regions//serviceAttachments/` */
+  serviceAttachmentLink?: string | undefined;
+  /** Optional. List of consumer projects that are allowed to create PSC endpoints to service-attachments to this instance. */
+  allowedConsumerProjects?: StringList | undefined;
+}
+/** AuthorizedNetwork contains metadata for an authorized network. */
+export interface AuthorizedNetwork {
+  /** CIDR range for one authorzied network of the instance. */
+  cidrRange?: string | undefined;
+}
+export type AuthorizedNetworkList = Array<AuthorizedNetwork>;
+/** Metadata related to instance-level network configuration. */
+export interface InstanceNetworkConfig {
+  /** Optional. Name of the allocated IP range for the private IP AlloyDB instance, for example: "google-managed-services-default". If set, the instance IPs will be created from this allocated range and will override the IP range used by the parent cluster. The range name must comply with [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035). Specifically, the name must be 1-63 characters long and match the regular expression [a-z]([-a-z0-9]*[a-z0-9])?. */
+  allocatedIpRangeOverride?: string | undefined;
+  /** Optional. Enabling an outbound public IP address to support a database server sending requests out into the internet. */
+  enableOutboundPublicIp?: boolean | undefined;
+  /** Optional. A list of external network authorized to access this instance. */
+  authorizedExternalNetworks?: AuthorizedNetworkList | undefined;
+  /** Optional. Whether Public DNS is enabled for the instance. */
+  publicDnsEnabled?: boolean | undefined;
+  /** Output only. The resource link for the VPC network in which instance resources are created and from which they are accessible via Private IP. This will be the same value as the parent cluster's network. It is specified in the form: // `projects/{project_number}/global/networks/{network_id}`. */
+  network?: string | undefined;
+  /** Optional. Enabling public ip for the instance. */
+  enablePublicIp?: boolean | undefined;
+}
+/** Observability Instance specific configuration. */
+export interface ObservabilityInstanceConfig {
+  /** Track client address for an instance. If not set, default value is "off". */
+  trackClientAddress?: boolean | undefined;
+  /** Number of query execution plans captured by Insights per minute for all queries combined. The default value is 200. Any integer between 0 to 200 is considered valid. */
+  queryPlansPerMinute?: number | undefined;
+  /** Query string length. The default value is 10k. */
+  maxQueryStringLength?: number | undefined;
+  /** Whether assistive experiences are enabled for this AlloyDB instance. */
+  assistiveExperiencesEnabled?: boolean | undefined;
+  /** Track wait events during query execution for an instance. This flag is turned "on" by default but tracking is enabled only after observability enabled flag is also turned on. */
+  trackWaitEvents?: boolean | undefined;
+  /** Observability feature status for an instance. This flag is turned "off" by default. */
+  enabled?: boolean | undefined;
+  /** Preserve comments in query string for an instance. This flag is turned "off" by default. */
+  preserveComments?: boolean | undefined;
+  /** Track actively running queries on the instance. If not set, this flag is "off" by default. */
+  trackActiveQueries?: boolean | undefined;
+  /** Output only. Track wait event types during query execution for an instance. This flag is turned "on" by default but tracking is enabled only after observability enabled flag is also turned on. This is read-only flag and only modifiable by internal API. */
+  trackWaitEventTypes?: boolean | undefined;
+  /** Record application tags for an instance. This flag is turned "off" by default. */
+  recordApplicationTags?: boolean | undefined;
+  /** Indicates whether to track active query plans for an instance. If not set, the default value is "off". Can only be enabled if track_active_queries is enabled. Deprecated: Use track_active_queries instead. */
+  trackActiveQueryPlan?: boolean | undefined;
 }
 export type UpdatePolicyModeEnum = "MODE_UNSPECIFIED" | "DEFAULT" | "FORCE_APPLY";
 /** Policy to be used while updating the instance. */
@@ -753,6 +912,19 @@ export interface UpdatePolicy {
   /** Mode for updating the instance. */
   mode?: UpdatePolicyModeEnum | (string & {}) | undefined;
 }
+export type NodeList = Array<Node>;
+/** MachineConfig describes the configuration of a machine. */
+export interface MachineConfig {
+  /** Machine type of the VM instance. E.g. "n2-highmem-4", "n2-highmem-8", "c4a-highmem-4-lssd". cpu_count must match the number of vCPUs in the machine type. */
+  machineType?: string | undefined;
+  /** The number of CPU's in the VM instance. */
+  cpuCount?: number | undefined;
+}
+export type InstanceInstanceTypeEnum =
+  | "INSTANCE_TYPE_UNSPECIFIED"
+  | "PRIMARY"
+  | "READ_POOL"
+  | "SECONDARY";
 export type InstanceStateEnum =
   | "STATE_UNSPECIFIED"
   | "READY"
@@ -766,290 +938,118 @@ export type InstanceStateEnum =
   | "SWITCHOVER"
   | "STOPPING"
   | "STARTING";
-export type InstanceInstanceTypeEnum =
-  | "INSTANCE_TYPE_UNSPECIFIED"
-  | "PRIMARY"
-  | "READ_POOL"
-  | "SECONDARY";
-/** Configuration for setting up a PSC interface to enable outbound connectivity. */
-export interface PscInterfaceConfig {
-  /** The network attachment resource created in the consumer network to which the PSC interface will be linked. This is of the format: "projects/${CONSUMER_PROJECT}/regions/${REGION}/networkAttachments/${NETWORK_ATTACHMENT_NAME}". The network attachment must be in the same region as the instance. */
-  networkAttachmentResource?: string | undefined;
-}
-export type PscInterfaceConfigList = Array<PscInterfaceConfig>;
-export type PscInstanceConfigPscAutoConnectionPolicyStateEnum =
-  | "PSC_AUTO_CONNECTION_POLICY_STATE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-export type DnsAutomationInfoStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING_CREATE"
-  | "ACTIVE"
-  | "PENDING_DELETE"
-  | "CREATE_FAILED"
-  | "DELETE_FAILED";
-/** DnsAutomationInfo contains information about the DNS automation for the instance. */
-export interface DnsAutomationInfo {
-  /** Output only. The fully qualified domain name of the instance for DNS automation. Example: "...alloydb.goog.". Note: The AUDIT directive is intentionally omitted because this field contains sensitive network topology information. */
-  fullyQualifiedDomainName?: string | undefined;
-  /** Output only. The state of the DNS automation. */
-  state?: DnsAutomationInfoStateEnum | (string & {}) | undefined;
-}
-export type DnsAutomationInfoList = Array<DnsAutomationInfo>;
-/** Configuration for setting up PSC service automation. Consumer projects in the configs will be allowlisted automatically for the instance. */
-export interface PscAutoConnectionConfig {
-  /** Output only. The status of the service connection policy. Possible values: "STATE_UNSPECIFIED" - Default state, when Connection Map is created initially. "VALID" - Set when policy and map configuration is valid, and their matching can lead to allowing creation of PSC Connections subject to other constraints like connections limit. "CONNECTION_POLICY_MISSING" - No Service Connection Policy found for this network and Service Class "POLICY_LIMIT_REACHED" - Service Connection Policy limit reached for this network and Service Class "CONSUMER_INSTANCE_PROJECT_NOT_ALLOWLISTED" - The consumer instance project is not in AllowedGoogleProducersResourceHierarchyLevels of the matching ServiceConnectionPolicy. */
-  consumerNetworkStatus?: string | undefined;
-  /** Output only. The PSC service connection policy name. The format is "projects//regions//serviceConnectionPolicies/" */
-  serviceConnectionPolicy?: string | undefined;
-  /** Output only. The IP address of the PSC service automation endpoint. */
-  ipAddress?: string | undefined;
-  /** Output only. The creation state or result of the connection policy. Possible values include: - `ACTIVE`: The policy was created successfully. - `PERMISSION_DENIED`: Sufficient permissions were not provided. Note that this field is an unstructured output and customers should not rely on the specific string value or error message directly. */
-  serviceConnectionPolicyCreationState?: string | undefined;
-  /** Output only. List of DNS automation info for the PSC auto connection. */
-  dnsAutomationInfos?: DnsAutomationInfoList | undefined;
-  /** The consumer project to which the PSC service automation endpoint will be created. */
-  consumerProject?: string | undefined;
-  /** The consumer network for the PSC service automation, example: "projects/vpc-host-project/global/networks/default". The consumer network might be hosted a different project than the consumer project. */
-  consumerNetwork?: string | undefined;
-  /** Output only. The status of the PSC service automation connection. Possible values: "STATE_UNSPECIFIED" - An invalid state as the default case. "ACTIVE" - The connection has been created successfully. "FAILED" - The connection is not functional since some resources on the connection fail to be created. "CREATING" - The connection is being created. "DELETING" - The connection is being deleted. "CREATE_REPAIRING" - The connection is being repaired to complete creation. "DELETE_REPAIRING" - The connection is being repaired to complete deletion. */
-  status?: string | undefined;
-}
-export type PscAutoConnectionConfigList = Array<PscAutoConnectionConfig>;
-export type PscInstanceConfigPscAutoDnsStateEnum =
-  | "PSC_AUTO_DNS_STATE_UNSPECIFIED"
-  | "PSC_AUTO_DNS_STATE_ENABLED"
-  | "PSC_AUTO_DNS_STATE_DISABLED";
-/** PscInstanceConfig contains PSC related configuration at an instance level. */
-export interface PscInstanceConfig {
-  /** Optional. List of consumer projects that are allowed to create PSC endpoints to service-attachments to this instance. */
-  allowedConsumerProjects?: StringList | undefined;
-  /** Output only. The service attachment created when Private Service Connect (PSC) is enabled for the instance. The name of the resource will be in the format of `projects//regions//serviceAttachments/` */
-  serviceAttachmentLink?: string | undefined;
-  /** Output only. The DNS name of the instance for PSC connectivity. Name convention: ...alloydb-psc.goog */
-  pscDnsName?: string | undefined;
-  /** Optional. Configurations for setting up PSC interfaces attached to the instance which are used for outbound connectivity. Only primary instances can have PSC interface attached. Currently we only support 0 or 1 PSC interface. */
-  pscInterfaceConfigs?: PscInterfaceConfigList | undefined;
-  /** Optional. Configuration for setting up PSC auto connection for the instance. */
-  pscAutoConnectionPolicyState?:
-    | PscInstanceConfigPscAutoConnectionPolicyStateEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Configurations for setting up PSC service automation. */
-  pscAutoConnections?: PscAutoConnectionConfigList | undefined;
-  /** Optional. Configuration for setting up PSC auto DNS for the instance. */
-  pscAutoDnsState?: PscInstanceConfigPscAutoDnsStateEnum | (string & {}) | undefined;
-}
 export interface ObservabilityInstanceInfo {
-  /** Output only. Track actively running queries on the instance. */
-  trackActiveQueries?: boolean | undefined;
-  /** Output only. Observability feature status for an instance. */
-  enabled?: boolean | undefined;
-  /** Output only. Preserve comments in query string for an instance. */
-  preserveComments?: boolean | undefined;
-  /** Output only. Track client address for an instance. */
-  trackClientAddress?: boolean | undefined;
-  /** Output only. Record application tags for an instance. */
-  recordApplicationTags?: boolean | undefined;
   /** Output only. Whether assistive experiences are enabled for this AlloyDB instance. */
   assistiveExperiencesEnabled?: boolean | undefined;
-  /** Output only. Track wait event types during query execution for an instance. */
-  trackWaitEventTypes?: boolean | undefined;
+  /** Output only. Number of query execution plans captured by Insights per minute for all queries combined. */
+  queryPlansPerMinute?: number | undefined;
+  /** Output only. Track actively running queries on the instance. */
+  trackActiveQueries?: boolean | undefined;
+  /** Output only. Record application tags for an instance. */
+  recordApplicationTags?: boolean | undefined;
+  /** Output only. Query string length. The default value is 10k. */
+  maxQueryStringLength?: number | undefined;
   /** Output only. Track wait events during query execution for an instance. */
   trackWaitEvents?: boolean | undefined;
   /** Output only. Indicates whether to track active query plans for an instance. Deprecated: Use track_active_queries instead. */
   trackActiveQueryPlan?: boolean | undefined;
-  /** Output only. Query string length. The default value is 10k. */
-  maxQueryStringLength?: number | undefined;
-  /** Output only. Number of query execution plans captured by Insights per minute for all queries combined. */
-  queryPlansPerMinute?: number | undefined;
-}
-/** Details of a single node in the instance. Nodes in an AlloyDB instance are ephemeral, they can change during update, failover, autohealing and resize operations. */
-export interface Node {
-  /** Output only. The identifier of the VM e.g. "test-read-0601-407e52be-ms3l". */
-  id?: string | undefined;
-  /** Output only. Indicates whether the node set up to be configured as a hot standby. */
-  isHotStandby?: boolean | undefined;
-  /** Output only. Determined by state of the compute VM and postgres-service health. Compute VM state can have values listed in https://cloud.google.com/compute/docs/instances/instance-life-cycle and postgres-service health can have values: HEALTHY and UNHEALTHY. */
-  state?: string | undefined;
-  /** Output only. The private IP address of the VM e.g. "10.57.0.34". */
-  ip?: string | undefined;
-  /** Output only. The Compute Engine zone of the VM e.g. "us-central1-b". */
-  zoneId?: string | undefined;
-}
-export type NodeList = Array<Node>;
-/** Deprecated and unused. This message will be removed in the near future. */
-export type GeminiInstanceConfig = GeminiClusterConfig;
-/** AuthorizedNetwork contains metadata for an authorized network. */
-export interface AuthorizedNetwork {
-  /** CIDR range for one authorzied network of the instance. */
-  cidrRange?: string | undefined;
-}
-export type AuthorizedNetworkList = Array<AuthorizedNetwork>;
-/** Metadata related to instance-level network configuration. */
-export interface InstanceNetworkConfig {
-  /** Optional. Enabling an outbound public IP address to support a database server sending requests out into the internet. */
-  enableOutboundPublicIp?: boolean | undefined;
-  /** Output only. The resource link for the VPC network in which instance resources are created and from which they are accessible via Private IP. This will be the same value as the parent cluster's network. It is specified in the form: // `projects/{project_number}/global/networks/{network_id}`. */
-  network?: string | undefined;
-  /** Optional. Name of the allocated IP range for the private IP AlloyDB instance, for example: "google-managed-services-default". If set, the instance IPs will be created from this allocated range and will override the IP range used by the parent cluster. The range name must comply with [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035). Specifically, the name must be 1-63 characters long and match the regular expression [a-z]([-a-z0-9]*[a-z0-9])?. */
-  allocatedIpRangeOverride?: string | undefined;
-  /** Optional. A list of external network authorized to access this instance. */
-  authorizedExternalNetworks?: AuthorizedNetworkList | undefined;
-  /** Optional. Enabling public ip for the instance. */
-  enablePublicIp?: boolean | undefined;
-  /** Optional. Whether Public DNS is enabled for the instance. */
-  publicDnsEnabled?: boolean | undefined;
-}
-/** Information about the Private Service Connect (PSC) for the instance. */
-export interface PscInstanceInfo {
-  /** Output only. Specifies the auto DNS names for the instance. */
-  pscAutoDnsNames?: StringList | undefined;
-  /** Output only. The PSC service connection policy name. The format is "projects//regions//serviceConnectionPolicies/" */
-  serviceConnectionPolicy?: string | undefined;
-  /** Output only. Indicates if the PSC auto connection policy is enabled for the instance. For older instances, this will be off by default, but for newer instances, this will be auto-enabled. */
-  effectivePscAutoConnectionPolicy?: boolean | undefined;
-  /** Output only. The effective state of the PSC auto DNS for the instance. */
-  effectivePscAutoDnsEnabled?: boolean | undefined;
-}
-/** Output-only metadata related to instance-level network information. */
-export interface InstanceNetworkInfo {
-  /** Output only. The DNS name of the instance for public connectivity. */
-  publicDnsName?: string | undefined;
-}
-export type InstanceDataApiAccessEnum =
-  | "DEFAULT_DATA_API_ENABLED_FOR_GOOGLE_CLOUD_SERVICES"
-  | "DISABLED"
-  | "ENABLED";
-/** MachineConfig describes the configuration of a machine. */
-export interface MachineConfig {
-  /** The number of CPU's in the VM instance. */
-  cpuCount?: number | undefined;
-  /** Machine type of the VM instance. E.g. "n2-highmem-4", "n2-highmem-8", "c4a-highmem-4-lssd". cpu_count must match the number of vCPUs in the machine type. */
-  machineType?: string | undefined;
-}
-/** QueryInsights Instance specific configuration. */
-export interface QueryInsightsInstanceConfig {
-  /** Record application tags for an instance. This flag is turned "on" by default. */
-  recordApplicationTags?: boolean | undefined;
-  /** Record client address for an instance. Client address is PII information. This flag is turned "on" by default. */
-  recordClientAddress?: boolean | undefined;
-  /** Number of query execution plans captured by Insights per minute for all queries combined. The default value is 5. Any integer between 0 and 20 is considered valid. */
-  queryPlansPerMinute?: number | undefined;
-  /** Query string length. The default value is 1024. Any integer between 256 and 4500 is considered valid. */
-  queryStringLength?: number | undefined;
-}
-export type InstanceActivationPolicyEnum = "ACTIVATION_POLICY_UNSPECIFIED" | "ALWAYS" | "NEVER";
-export type GCAInstanceConfigGcaEntitlementEnum =
-  | "GCA_ENTITLEMENT_TYPE_UNSPECIFIED"
-  | "GCA_STANDARD";
-/** Instance level configuration parameters related to the Gemini Cloud Assist product. */
-export interface GCAInstanceConfig {
-  /** Output only. Represents the GCA entitlement state of the instance. */
-  gcaEntitlement?: GCAInstanceConfigGcaEntitlementEnum | (string & {}) | undefined;
-}
-/** Instance level Query Insights information, which is read-only and available in the output only. */
-export interface QueryInsightsInstanceInfo {
-  /** Output only. Whether Query Insights is enabled. */
+  /** Output only. Track client address for an instance. */
+  trackClientAddress?: boolean | undefined;
+  /** Output only. Observability feature status for an instance. */
   enabled?: boolean | undefined;
-  /** Output only. Number of query execution plans captured per minute. */
-  queryPlansPerMinute?: number | undefined;
-  /** Output only. Whether to record client address. */
-  recordClientAddress?: boolean | undefined;
-  /** Output only. Maximum query string length. */
-  queryStringLength?: number | undefined;
-  /** Output only. Whether to record application tags. */
-  recordApplicationTags?: boolean | undefined;
+  /** Output only. Preserve comments in query string for an instance. */
+  preserveComments?: boolean | undefined;
+  /** Output only. Track wait event types during query execution for an instance. */
+  trackWaitEventTypes?: boolean | undefined;
 }
-export type InstanceAvailabilityTypeEnum = "AVAILABILITY_TYPE_UNSPECIFIED" | "ZONAL" | "REGIONAL";
 /** An Instance is a computing unit that an end customer can connect to. It's the main unit of computing resources in AlloyDB. */
 export interface Instance {
-  /** Optional. Client connection specific configurations */
-  clientConnectionConfig?: ClientConnectionConfig | undefined;
-  /** Optional. The configuration for Managed Connection Pool (MCP). */
-  connectionPoolConfig?: ConnectionPoolConfig | undefined;
-  /** Output only. The name of the instance resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id}/instances/{instance_id} where the cluster and instance ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the instance resource name is the name of the parent resource: * projects/{project}/locations/{region}/clusters/{cluster_id} */
-  name?: string | undefined;
-  /** Configuration for observability. */
-  observabilityConfig?: ObservabilityInstanceConfig | undefined;
-  /** Read pool instance configuration. This is required if the value of instanceType is READ_POOL. */
-  readPoolConfig?: ReadPoolConfig | undefined;
-  /** Output only. Create time stamp */
-  createTime?: string | undefined;
-  /** Update policy that will be applied during instance update. This field is not persisted when you update the instance. To use a non-default update policy, you must specify explicitly specify the value in each update request. */
-  updatePolicy?: UpdatePolicy | undefined;
-  /** Output only. The current serving state of the instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Output only. Delete time stamp */
-  deleteTime?: string | undefined;
-  /** Required. The type of the instance. Specified at creation time. */
-  instanceType?: InstanceInstanceTypeEnum | (string & {}) | undefined;
-  /** Output only. The public IP address for the Instance. This is available ONLY when `enable_public_ip` is set or when you have upgraded from an Express Instance that has public DNS enabled. This field is not available for Express Instances. This is the connection endpoint for an end-user application. */
-  publicIpAddress?: string | undefined;
-  /** Optional. The configuration for Private Service Connect (PSC) for the instance. */
-  pscInstanceConfig?: PscInstanceConfig | undefined;
-  /** User-settable and human-readable display name for the Instance. */
-  displayName?: string | undefined;
-  /** Output only. Instance level observability information, contains the effective values of observability settings for this instance, by merging customer's provided `ObservabilityInstanceConfig` with the Observability defaults. */
-  observabilityInstanceInfo?: ObservabilityInstanceInfo | undefined;
-  /** Output only. List of available read-only VMs in this instance, including the standby for a PRIMARY instance. */
-  nodes?: NodeList | undefined;
-  /** Optional. Deprecated and unused. This field will be removed in the near future. */
-  geminiConfig?: GeminiClusterConfig | undefined;
-  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of Instance does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
-  reconciling?: boolean | undefined;
-  /** Database flags. Set at the instance level. They are copied from the primary instance on secondary instance creation. Flags that have restrictions default to the value at primary instance on read instances during creation. Read instances can set new flags or override existing flags that are relevant for reads, for example, for enabling columnar cache on a read instance. Flags set on read instance might or might not be present on the primary instance. This is a list of "key": "value" pairs. "key": The name of the flag. These flags are passed at instance setup time, so include both server options and system variables for Postgres. Flags are specified with underscores, not hyphens. "value": The value of the flag. Booleans are set to **on** for true and **off** for false. This field must be omitted if the flag doesn't take a value. */
-  databaseFlags?: StringMap | undefined;
-  /** Output only. Maintenance version of the instance, for example: POSTGRES_15.2025_07_15.04_00. Output only. Update this field via the parent cluster's maintenance_version field(s). */
-  maintenanceVersionName?: string | undefined;
-  /** Output only. Update time stamp */
-  updateTime?: string | undefined;
-  /** Optional. Instance-level network configuration. */
-  networkConfig?: InstanceNetworkConfig | undefined;
-  /** Output only. Information about the Private Service Connect (PSC) for the instance. */
-  pscInstanceInfo?: PscInstanceInfo | undefined;
-  /** Output only. Instance-level network information. */
-  networkInfo?: InstanceNetworkInfo | undefined;
-  /** For Resource freshness validation (https://google.aip.dev/154) */
-  etag?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Optional. Controls whether the Data API is enabled for this instance. When enabled, this allows authorized users to connect to the instance from the public internet using the `executeSql` API, even for private IP instances. If this is not specified, the data API is enabled by default for Google internal services like AlloyDB Studio. Disable it explicitly to disallow Google internal services as well. */
-  dataApiAccess?: InstanceDataApiAccessEnum | (string & {}) | undefined;
-  /** Configurations for the machines that host the underlying database engine. */
-  machineConfig?: MachineConfig | undefined;
-  /** Configuration for query insights. */
-  queryInsightsConfig?: QueryInsightsInstanceConfig | undefined;
   /** Optional. Specifies whether an instance needs to spin up. Once the instance is active, the activation policy can be updated to the `NEVER` to stop the instance. Likewise, the activation policy can be updated to `ALWAYS` to start the instance. There are restrictions around when an instance can/cannot be activated (for example, a read pool instance should be stopped before stopping primary etc.). Please refer to the API documentation for more details. */
   activationPolicy?: InstanceActivationPolicyEnum | (string & {}) | undefined;
+  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of Instance does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
+  reconciling?: boolean | undefined;
+  /** Output only. Delete time stamp */
+  deleteTime?: string | undefined;
+  /** Database flags. Set at the instance level. They are copied from the primary instance on secondary instance creation. Flags that have restrictions default to the value at primary instance on read instances during creation. Read instances can set new flags or override existing flags that are relevant for reads, for example, for enabling columnar cache on a read instance. Flags set on read instance might or might not be present on the primary instance. This is a list of "key": "value" pairs. "key": The name of the flag. These flags are passed at instance setup time, so include both server options and system variables for Postgres. Flags are specified with underscores, not hyphens. "value": The value of the flag. Booleans are set to **on** for true and **off** for false. This field must be omitted if the flag doesn't take a value. */
+  databaseFlags?: StringMap | undefined;
+  /** Optional. Client connection specific configurations */
+  clientConnectionConfig?: ClientConnectionConfig | undefined;
   /** Output only. Configuration parameters related to Gemini Cloud Assist. */
   gcaConfig?: GCAInstanceConfig | undefined;
-  /** Output only. Instance level Query Insights information, which is read-only and available in the output only. Contains the effective query insights settings for this instance, by merging customer's provided `QueryInsightsInstanceConfig` with the Query Insights defaults. */
-  queryInsightsInfo?: QueryInsightsInstanceInfo | undefined;
-  /** Output only. All outbound public IP addresses configured for the instance. */
-  outboundPublicIpAddresses?: StringList | undefined;
-  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
-  uid?: string | undefined;
-  /** Availability type of an Instance. If empty, defaults to REGIONAL for primary instances. For read pools, availability_type is always UNSPECIFIED. Instances in the read pools are evenly distributed across available zones within the region (i.e. read pools with more than one node will have a node in at least two zones). */
-  availabilityType?: InstanceAvailabilityTypeEnum | (string & {}) | undefined;
-  /** Output only. The IP address for the Instance. This is the connection endpoint for an end-user application. */
-  ipAddress?: string | undefined;
-  /** The Compute Engine zone that the instance should serve from, per https://cloud.google.com/compute/docs/regions-zones This can ONLY be specified for ZONAL instances. If present for a REGIONAL instance, an error will be thrown. If this is absent for a ZONAL instance, instance is created in a random zone with available capacity. */
-  gceZone?: string | undefined;
+  /** Optional. The configuration for Managed Connection Pool (MCP). */
+  connectionPoolConfig?: ConnectionPoolConfig | undefined;
+  /** Read pool instance configuration. This is required if the value of instanceType is READ_POOL. */
+  readPoolConfig?: ReadPoolConfig | undefined;
   /** Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128 */
   annotations?: StringMap | undefined;
+  /** Output only. Instance-level network information. */
+  networkInfo?: InstanceNetworkInfo | undefined;
+  /** Optional. Controls whether the Data API is enabled for this instance. When enabled, this allows authorized users to connect to the instance from the public internet using the `executeSql` API, even for private IP instances. If this is not specified, the data API is enabled by default for Google internal services like AlloyDB Studio. Disable it explicitly to disallow Google internal services as well. */
+  dataApiAccess?: InstanceDataApiAccessEnum | (string & {}) | undefined;
+  /** Availability type of an Instance. If empty, defaults to REGIONAL for primary instances. For read pools, availability_type is always UNSPECIFIED. Instances in the read pools are evenly distributed across available zones within the region (i.e. read pools with more than one node will have a node in at least two zones). */
+  availabilityType?: InstanceAvailabilityTypeEnum | (string & {}) | undefined;
+  /** Optional. Deprecated and unused. This field will be removed in the near future. */
+  geminiConfig?: GeminiClusterConfig | undefined;
+  /** Output only. Information about the Private Service Connect (PSC) for the instance. */
+  pscInstanceInfo?: PscInstanceInfo | undefined;
+  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
+  uid?: string | undefined;
   /** Output only. This is set for the read-write VM of the PRIMARY instance only. */
   writableNode?: Node | undefined;
+  /** The Compute Engine zone that the instance should serve from, per https://cloud.google.com/compute/docs/regions-zones This can ONLY be specified for ZONAL instances. If present for a REGIONAL instance, an error will be thrown. If this is absent for a ZONAL instance, instance is created in a random zone with available capacity. */
+  gceZone?: string | undefined;
+  /** User-settable and human-readable display name for the Instance. */
+  displayName?: string | undefined;
+  /** Configuration for query insights. */
+  queryInsightsConfig?: QueryInsightsInstanceConfig | undefined;
+  /** For Resource freshness validation (https://google.aip.dev/154) */
+  etag?: string | undefined;
+  /** Output only. Instance level Query Insights information, which is read-only and available in the output only. Contains the effective query insights settings for this instance, by merging customer's provided `QueryInsightsInstanceConfig` with the Query Insights defaults. */
+  queryInsightsInfo?: QueryInsightsInstanceInfo | undefined;
+  /** Output only. Create time stamp */
+  createTime?: string | undefined;
+  /** Optional. The configuration for Private Service Connect (PSC) for the instance. */
+  pscInstanceConfig?: PscInstanceConfig | undefined;
+  /** Optional. Instance-level network configuration. */
+  networkConfig?: InstanceNetworkConfig | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Configuration for observability. */
+  observabilityConfig?: ObservabilityInstanceConfig | undefined;
+  /** Output only. Update time stamp */
+  updateTime?: string | undefined;
+  /** Output only. The IP address for the Instance. This is the connection endpoint for an end-user application. */
+  ipAddress?: string | undefined;
+  /** Update policy that will be applied during instance update. This field is not persisted when you update the instance. To use a non-default update policy, you must specify explicitly specify the value in each update request. */
+  updatePolicy?: UpdatePolicy | undefined;
+  /** Output only. The public IP address for the Instance. This is available ONLY when `enable_public_ip` is set or when you have upgraded from an Express Instance that has public DNS enabled. This field is not available for Express Instances. This is the connection endpoint for an end-user application. */
+  publicIpAddress?: string | undefined;
+  /** Output only. All outbound public IP addresses configured for the instance. */
+  outboundPublicIpAddresses?: StringList | undefined;
+  /** Output only. List of available read-only VMs in this instance, including the standby for a PRIMARY instance. */
+  nodes?: NodeList | undefined;
+  /** Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. Maintenance version of the instance, for example: POSTGRES_15.2025_07_15.04_00. Output only. Update this field via the parent cluster's maintenance_version field(s). */
+  maintenanceVersionName?: string | undefined;
+  /** Output only. The name of the instance resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id}/instances/{instance_id} where the cluster and instance ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the instance resource name is the name of the parent resource: * projects/{project}/locations/{region}/clusters/{cluster_id} */
+  name?: string | undefined;
+  /** Configurations for the machines that host the underlying database engine. */
+  machineConfig?: MachineConfig | undefined;
+  /** Required. The type of the instance. Specified at creation time. */
+  instanceType?: InstanceInstanceTypeEnum | (string & {}) | undefined;
+  /** Output only. The current serving state of the instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Output only. Instance level observability information, contains the effective values of observability settings for this instance, by merging customer's provided `ObservabilityInstanceConfig` with the Observability defaults. */
+  observabilityInstanceInfo?: ObservabilityInstanceInfo | undefined;
 }
 export interface CreateProjectsLocationsClustersInstancesRequest extends Instance {
-  /** Required. ID of the requesting object. */
-  instanceId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of the parent resource. For the required format, see the comment on the Instance.name field. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. ID of the requesting object. */
+  instanceId?: string | undefined;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
 }
@@ -1062,33 +1062,26 @@ export type UserUserTypeEnum =
   | "ALLOYDB_IAM_GROUP_SERVICE_ACCOUNT";
 /** Message describing User object. */
 export interface User {
-  /** Input only. Password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. Type of this user. */
-  userType?: UserUserTypeEnum | (string & {}) | undefined;
   /** Input only. If the user already exists and it has additional roles, keep them granted. */
   keepExtraRoles?: boolean | undefined;
-  /** Optional. List of database roles this user has. The database role strings are subject to the PostgreSQL naming conventions. */
-  databaseRoles?: StringList | undefined;
   /** Output only. Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}. */
   name?: string | undefined;
+  /** Optional. Type of this user. */
+  userType?: UserUserTypeEnum | (string & {}) | undefined;
+  /** Optional. List of database roles this user has. The database role strings are subject to the PostgreSQL naming conventions. */
+  databaseRoles?: StringList | undefined;
+  /** Input only. Password for the user. */
+  password?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CreateProjectsLocationsClustersUsersRequest extends User {
-  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
-  validateOnly?: boolean | undefined;
   /** Required. ID of the requesting object. */
   userId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
+  validateOnly?: boolean | undefined;
   /** Required. Value for parent. */
   parent: string;
-}
-/** The DNS config for the endpoint, containing the DNS record name, type and targets. */
-export interface DNSConfig {
-  /** The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog". */
-  dnsName?: string | undefined;
-  /** The type of the DNS record, e.g., "A", "AAAA", "CNAME". */
-  dnsRecordType?: string | undefined;
 }
 export type EndpointStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1096,110 +1089,117 @@ export type EndpointStateEnum =
   | "CREATING"
   | "UPDATING"
   | "DELETING";
+/** The DNS config for the endpoint, containing the DNS record name, type and targets. */
+export interface DNSConfig {
+  /** The type of the DNS record, e.g., "A", "AAAA", "CNAME". */
+  dnsRecordType?: string | undefined;
+  /** The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog". */
+  dnsName?: string | undefined;
+}
 export type EndpointEndpointTypeEnum =
   | "ENDPOINT_TYPE_UNSPECIFIED"
   | "WRITE_ENDPOINT"
   | "READ_ENDPOINT";
 /** Endpoint resource. */
 export interface Endpoint {
-  /** Output only. Update time stamp */
-  updateTime?: string | undefined;
-  /** For Resource freshness validation (https://google.aip.dev/154) */
-  etag?: string | undefined;
-  /** The names of the target instances for the endpoint, should be of format projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write endpoint, there is only one target instance which has to be a primary instance. For read endpoint, there can be multiple target instances which can be read or secondary instances. After a cross-region failover or switchover operation, the endpoint will be associated with a different target instance. This change will be reflected in the effective_target_instances field. */
-  targetInstances?: StringList | undefined;
-  /** Output only. Identifier. The name of the endpoint resource with the format: * projects/{project}/locations/{region}/endpoints/{endpoint_id} where the endpoint ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the endpoint resource name is the name of the parent resource: * projects/{project}/locations/{region} */
-  name?: string | undefined;
-  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
-  uid?: string | undefined;
-  /** Output only. Delete time stamp */
-  deleteTime?: string | undefined;
-  /** Output only. The effective target instances that the endpoint is associated with. This is a list of target instance names, e.g. projects/{project_number}/locations/{location}/clusters/{cluster_id}/instances/{instance_id} For write endpoint, there is only one effective target instance which has to be a primary instance. Effective target instances are only different from target instances after a switchover or cross-region failover operation. Otherwise, effective_target_instances are the same as target_instances. Note that after a cross-region failover operation, the effective_target_instances can be stale until the operation to update the endpoint is complete. */
-  effectiveTargetInstances?: StringList | undefined;
-  /** Output only. The DNS config for the endpoint. Each endpoint is associated with a specific DNS name and the DNS type. The DNS targets are the IP addresses of the target instances. The dns_type is the type of the DNS record, eg. Type "A" or Type "CNAME". This field is not configurable by the user, and it is updated when user specifies the target instances. */
-  dnsConfig?: DNSConfig | undefined;
-  /** Output only. The state of the endpoint. */
-  state?: EndpointStateEnum | (string & {}) | undefined;
-  /** User-settable and human-readable display name for the Endpoint. */
-  displayName?: string | undefined;
-  /** Output only. Create time stamp */
-  createTime?: string | undefined;
-  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of Endpoint does not match the user's intended state, and the service is actively updating the Endpoint to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
-  reconciling?: boolean | undefined;
   /** Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128 */
   annotations?: StringMap | undefined;
+  /** Output only. The state of the endpoint. */
+  state?: EndpointStateEnum | (string & {}) | undefined;
+  /** The names of the target instances for the endpoint, should be of format projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write endpoint, there is only one target instance which has to be a primary instance. For read endpoint, there can be multiple target instances which can be read or secondary instances. After a cross-region failover or switchover operation, the endpoint will be associated with a different target instance. This change will be reflected in the effective_target_instances field. */
+  targetInstances?: StringList | undefined;
+  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of Endpoint does not match the user's intended state, and the service is actively updating the Endpoint to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
+  reconciling?: boolean | undefined;
+  /** Output only. Create time stamp */
+  createTime?: string | undefined;
+  /** Output only. The DNS config for the endpoint. Each endpoint is associated with a specific DNS name and the DNS type. The DNS targets are the IP addresses of the target instances. The dns_type is the type of the DNS record, eg. Type "A" or Type "CNAME". This field is not configurable by the user, and it is updated when user specifies the target instances. */
+  dnsConfig?: DNSConfig | undefined;
+  /** Output only. The system-generated UID of the resource. The UID is assigned when the resource is created, and it is retained until it is deleted. */
+  uid?: string | undefined;
+  /** User-settable and human-readable display name for the Endpoint. */
+  displayName?: string | undefined;
+  /** Output only. Delete time stamp */
+  deleteTime?: string | undefined;
+  /** For Resource freshness validation (https://google.aip.dev/154) */
+  etag?: string | undefined;
+  /** Output only. Identifier. The name of the endpoint resource with the format: * projects/{project}/locations/{region}/endpoints/{endpoint_id} where the endpoint ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the endpoint resource name is the name of the parent resource: * projects/{project}/locations/{region} */
+  name?: string | undefined;
+  /** Output only. The effective target instances that the endpoint is associated with. This is a list of target instance names, e.g. projects/{project_number}/locations/{location}/clusters/{cluster_id}/instances/{instance_id} For write endpoint, there is only one effective target instance which has to be a primary instance. Effective target instances are only different from target instances after a switchover or cross-region failover operation. Otherwise, effective_target_instances are the same as target_instances. Note that after a cross-region failover operation, the effective_target_instances can be stale until the operation to update the endpoint is complete. */
+  effectiveTargetInstances?: StringList | undefined;
   /** The type of the endpoint, either write or read. */
   endpointType?: EndpointEndpointTypeEnum | (string & {}) | undefined;
+  /** Output only. Update time stamp */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsEndpointsRequest extends Endpoint {
-  /** Required. ID of the requesting object. */
-  endpointId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
   validateOnly?: boolean | undefined;
   /** Required. The location of the new endpoint. For the required format, see the comment on the Endpoint.name field. */
   parent: string;
+  /** Required. ID of the requesting object. */
+  endpointId?: string | undefined;
 }
 export interface CreatesecondaryProjectsLocationsClustersRequest extends Cluster {
-  /** Required. The location of the new cluster. For the required format, see the comment on the Cluster.name field. */
-  parent: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
+  /** Required. The location of the new cluster. For the required format, see the comment on the Cluster.name field. */
+  parent: string;
   /** Required. ID of the requesting object (the secondary cluster). */
   clusterId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface CreatesecondaryProjectsLocationsClustersInstancesRequest extends Instance {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the parent resource. For the required format, see the comment on the Instance.name field. */
+  parent: string;
   /** Required. ID of the requesting object. */
   instanceId?: string | undefined;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
-  /** Required. The name of the parent resource. For the required format, see the comment on the Instance.name field. */
-  parent: string;
 }
 export interface DeleteProjectsLocationsBackupsRequest {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. The current etag of the Backup. If an etag is provided and does not match the current etag of the Backup, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
-  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
-  validateOnly?: boolean | undefined;
   /** Required. Name of the resource. For the required format, see the comment on the Backup.name field. */
   name: string;
+  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
+  validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsClustersRequest {
+  /** Optional. Whether to cascade delete child instances for given cluster. */
+  force?: boolean | undefined;
+  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
+  validateOnly?: boolean | undefined;
   /** Optional. The current etag of the Cluster. If an etag is provided and does not match the current etag of the Cluster, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Required. The name of the resource. For the required format, see the comment on the Cluster.name field. */
   name: string;
-  /** Optional. Whether to cascade delete child instances for given cluster. */
-  force?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
-  validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsClustersInstancesRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
-  validateOnly?: boolean | undefined;
-  /** Required. The name of the resource. For the required format, see the comment on the Instance.name field. */
-  name: string;
   /** Optional. The current etag of the Instance. If an etag is provided and does not match the current etag of the Instance, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
+  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
+  validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The name of the resource. For the required format, see the comment on the Instance.name field. */
+  name: string;
 }
 export interface DeleteProjectsLocationsClustersUsersRequest {
+  /** Required. The name of the resource. For the required format, see the comment on the User.name field. */
+  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
   validateOnly?: boolean | undefined;
-  /** Required. The name of the resource. For the required format, see the comment on the User.name field. */
-  name: string;
 }
 export interface DeleteProjectsLocationsEndpointsRequest {
   /** Optional. The current etag of the Endpoint. If an etag is provided and does not match the current etag of the Endpoint, deletion will be blocked and an ABORTED error will be returned. */
@@ -1217,41 +1217,41 @@ export interface DeleteProjectsLocationsOperationsRequest {
 }
 /** Options for exporting data in CSV format. */
 export interface CsvExportOptions {
-  /** Optional. Specifies the character that should appear before a data character that needs to be escaped. The default is the same as quote character. The value of this argument has to be a character in Hex ASCII Code. */
-  escapeCharacter?: string | undefined;
   /** Required. The SELECT query used to extract the data. */
   selectQuery?: string | undefined;
+  /** Optional. Specifies the character that should appear before a data character that needs to be escaped. The default is the same as quote character. The value of this argument has to be a character in Hex ASCII Code. */
+  escapeCharacter?: string | undefined;
   /** Optional. Specifies the character that separates columns within each row (line) of the file. The default is comma. The value of this argument has to be a character in Hex ASCII Code. */
   fieldDelimiter?: string | undefined;
   /** Optional. Specifies the quoting character to be used when a data value is quoted. The default is double-quote. The value of this argument has to be a character in Hex ASCII Code. */
   quoteCharacter?: string | undefined;
+}
+/** Options for exporting data in SQL format. */
+export interface SqlExportOptions {
+  /** Optional. If true, only export the schema. */
+  schemaOnly?: boolean | undefined;
+  /** Optional. If true, output commands to DROP all the dumped database objects prior to outputting the commands for creating them. */
+  cleanTargetObjects?: boolean | undefined;
+  /** Optional. If true, use DROP ... IF EXISTS commands to check for the object's existence before dropping it in clean_target_objects mode. */
+  ifExistTargetObjects?: boolean | undefined;
+  /** Optional. Tables to export from. */
+  tables?: StringList | undefined;
 }
 /** Destination for Export. Export will be done to cloud storage. */
 export interface GcsDestination {
   /** Required. The path to the file in Google Cloud Storage where the export will be stored. The URI is in the form `gs://bucketName/fileName`. */
   uri?: string | undefined;
 }
-/** Options for exporting data in SQL format. */
-export interface SqlExportOptions {
-  /** Optional. If true, output commands to DROP all the dumped database objects prior to outputting the commands for creating them. */
-  cleanTargetObjects?: boolean | undefined;
-  /** Optional. If true, only export the schema. */
-  schemaOnly?: boolean | undefined;
-  /** Optional. If true, use DROP ... IF EXISTS commands to check for the object's existence before dropping it in clean_target_objects mode. */
-  ifExistTargetObjects?: boolean | undefined;
-  /** Optional. Tables to export from. */
-  tables?: StringList | undefined;
-}
 /** Export cluster request. */
 export interface ExportClusterRequest {
-  /** Options for exporting data in CSV format. Required field to be set for CSV file type. */
-  csvExportOptions?: CsvExportOptions | undefined;
-  /** Required. Option to export data to cloud storage. */
-  gcsDestination?: GcsDestination | undefined;
-  /** Options for exporting data in SQL format. Required field to be set for SQL file type. */
-  sqlExportOptions?: SqlExportOptions | undefined;
   /** Required. Name of the database where the export command will be executed. Note - Value provided should be the same as expected from `SELECT current_database();` and NOT as a resource reference. */
   database?: string | undefined;
+  /** Options for exporting data in CSV format. Required field to be set for CSV file type. */
+  csvExportOptions?: CsvExportOptions | undefined;
+  /** Options for exporting data in SQL format. Required field to be set for SQL file type. */
+  sqlExportOptions?: SqlExportOptions | undefined;
+  /** Required. Option to export data to cloud storage. */
+  gcsDestination?: GcsDestination | undefined;
 }
 export interface ExportProjectsLocationsClustersRequest extends ExportClusterRequest {
   /** Required. The resource name of the cluster. */
@@ -1276,18 +1276,18 @@ export interface GetConnectionInfoProjectsLocationsClustersInstancesRequest {
 }
 /** ConnectionInfo singleton resource. https://google.aip.dev/156 */
 export interface ConnectionInfo {
-  /** Output only. Specifies the DNS name to use with PSC service automation for the Instance. */
-  pscAutoDnsName?: string | undefined;
-  /** Output only. The DNS name to use with PSC for the Instance. */
-  pscDnsName?: string | undefined;
-  /** Output only. The pem-encoded chain that may be used to verify the X.509 certificate. Expected to be in issuer-to-root order according to RFC 5246. */
-  pemCertificateChain?: StringList | undefined;
-  /** Output only. The private network IP address for the Instance. This is the default IP for the instance and is always created (even if enable_public_ip is set). This is the connection endpoint for an end-user application. */
-  ipAddress?: string | undefined;
-  /** Output only. The public IP addresses for the Instance. This is available ONLY when enable_public_ip is set. This is the connection endpoint for an end-user application. */
-  publicIpAddress?: string | undefined;
   /** The name of the ConnectionInfo singleton resource, e.g.: projects/{project}/locations/{location}/clusters/*\/instances/*\/connectionInfo This field currently has no semantic meaning. */
   name?: string | undefined;
+  /** Output only. The pem-encoded chain that may be used to verify the X.509 certificate. Expected to be in issuer-to-root order according to RFC 5246. */
+  pemCertificateChain?: StringList | undefined;
+  /** Output only. The DNS name to use with PSC for the Instance. */
+  pscDnsName?: string | undefined;
+  /** Output only. The public IP addresses for the Instance. This is available ONLY when enable_public_ip is set. This is the connection endpoint for an end-user application. */
+  publicIpAddress?: string | undefined;
+  /** Output only. The private network IP address for the Instance. This is the default IP for the instance and is always created (even if enable_public_ip is set). This is the connection endpoint for an end-user application. */
+  ipAddress?: string | undefined;
+  /** Output only. Specifies the DNS name to use with PSC service automation for the Instance. */
+  pscAutoDnsName?: string | undefined;
   /** Output only. The unique ID of the Instance. */
   instanceUid?: string | undefined;
 }
@@ -1297,16 +1297,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface GoogleCloudLocationLocation {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export type GetProjectsLocationsBackupsViewEnum =
   | "BACKUP_VIEW_UNSPECIFIED"
@@ -1350,33 +1350,33 @@ export interface GetProjectsLocationsOperationsRequest {
   /** The name of the operation resource. */
   name: string;
 }
-/** Options for importing data in SQL format. */
-export interface SqlImportOptions {}
 /** Options for importing data in CSV format. */
 export interface CsvImportOptions {
   /** Optional. Specifies the character that separates columns within each row (line) of the file. The default is comma. The value of this argument has to be a character in Hex ASCII Code. */
   fieldDelimiter?: string | undefined;
-  /** Optional. Specifies the character that should appear before a data character that needs to be escaped. The default is same as quote character. The value of this argument has to be a character in Hex ASCII Code. */
-  escapeCharacter?: string | undefined;
-  /** Required. The database table to import CSV file into. */
-  table?: string | undefined;
   /** Optional. The columns to which CSV data is imported. If not specified, all columns of the database table are loaded with CSV data. */
   columns?: StringList | undefined;
+  /** Required. The database table to import CSV file into. */
+  table?: string | undefined;
+  /** Optional. Specifies the character that should appear before a data character that needs to be escaped. The default is same as quote character. The value of this argument has to be a character in Hex ASCII Code. */
+  escapeCharacter?: string | undefined;
   /** Optional. Specifies the quoting character to be used when a data value is quoted. The default is double-quote. The value of this argument has to be a character in Hex ASCII Code. */
   quoteCharacter?: string | undefined;
 }
+/** Options for importing data in SQL format. */
+export interface SqlImportOptions {}
 /** Import cluster request. */
 export interface ImportClusterRequest {
-  /** Required. The path to the file in Google Cloud Storage where the source file for import will be stored. The URI is in the form `gs://bucketName/fileName`. */
-  gcsUri?: string | undefined;
-  /** Optional. Name of the database to which the import will be done. For import from SQL file, this is required only if the file does not specify a database. Note - Value provided should be the same as expected from `SELECT current_database();` and NOT as a resource reference. */
-  database?: string | undefined;
-  /** Options for importing data in SQL format. */
-  sqlImportOptions?: SqlImportOptions | undefined;
   /** Options for importing data in CSV format. */
   csvImportOptions?: CsvImportOptions | undefined;
   /** Optional. Database user to be used for importing the data. Note - Value provided should be the same as expected from `SELECT current_user;` and NOT as a resource reference. */
   user?: string | undefined;
+  /** Optional. Name of the database to which the import will be done. For import from SQL file, this is required only if the file does not specify a database. Note - Value provided should be the same as expected from `SELECT current_database();` and NOT as a resource reference. */
+  database?: string | undefined;
+  /** Options for importing data in SQL format. */
+  sqlImportOptions?: SqlImportOptions | undefined;
+  /** Required. The path to the file in Google Cloud Storage where the source file for import will be stored. The URI is in the form `gs://bucketName/fileName`. */
+  gcsUri?: string | undefined;
 }
 export interface ImportProjectsLocationsClustersRequest extends ImportClusterRequest {
   /** Required. The resource name of the cluster. */
@@ -1385,12 +1385,12 @@ export interface ImportProjectsLocationsClustersRequest extends ImportClusterReq
 export type InjectFaultRequestFaultTypeEnum = "FAULT_TYPE_UNSPECIFIED" | "STOP_VM";
 /** Message for triggering fault injection on an instance */
 export interface InjectFaultRequest {
+  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
+  validateOnly?: boolean | undefined;
   /** Required. The type of fault to be injected in an instance. */
   faultType?: InjectFaultRequestFaultTypeEnum | (string & {}) | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
-  validateOnly?: boolean | undefined;
 }
 export interface InjectFaultProjectsLocationsClustersInstancesRequest extends InjectFaultRequest {
   /** Required. The name of the resource. For the required format, see the comment on the Instance.name field. */
@@ -1399,14 +1399,14 @@ export interface InjectFaultProjectsLocationsClustersInstancesRequest extends In
 export interface ListProjectsLocationsRequest {
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudLocationLocationList = Array<GoogleCloudLocationLocation>;
 /** The response message for Locations.ListLocations. */
@@ -1421,72 +1421,72 @@ export type ListProjectsLocationsBackupsViewEnum =
   | "BACKUP_VIEW_BASIC"
   | "BACKUP_VIEW_CLUSTER_DELETED";
 export interface ListProjectsLocationsBackupsRequest {
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. The view of the backup to return. */
-  view?: ListProjectsLocationsBackupsViewEnum | (string & {}) | undefined;
-  /** Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** Required. Parent value for ListBackupsRequest */
-  parent: string;
   /** Filtering results */
   filter?: string | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Hint for how to order the results */
+  orderBy?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Required. Parent value for ListBackupsRequest */
+  parent: string;
+  /** Optional. The view of the backup to return. */
+  view?: ListProjectsLocationsBackupsViewEnum | (string & {}) | undefined;
 }
 export type BackupList = Array<Backup>;
 /** Message for response to listing Backups */
 export interface ListBackupsResponse {
   /** The list of Backup */
   backups?: BackupList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsClustersRequest {
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. The name of the parent resource. For the required format, see the comment on the Cluster.name field. Additionally, you can perform an aggregated list operation by specifying a value with the following format: * projects/{project}/locations/- */
   parent: string;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type ClusterList = Array<Cluster>;
 /** Message for response to listing Clusters */
 export interface ListClustersResponse {
-  /** The list of Cluster */
-  clusters?: ClusterList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of Cluster */
+  clusters?: ClusterList | undefined;
 }
 export interface ListProjectsLocationsClustersInstancesRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
   /** Required. The name of the parent resource. For the required format, see the comment on the Instance.name field. Additionally, you can perform an aggregated list operation by specifying a value with one of the following formats: * projects/{project}/locations/-/clusters/- * projects/{project}/locations/{region}/clusters/- */
   parent: string;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type InstanceList = Array<Instance>;
 /** Message for response to listing Instances */
 export interface ListInstancesResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** The list of Instance */
   instances?: InstanceList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsClustersUsersRequest {
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
@@ -1503,12 +1503,12 @@ export interface ListProjectsLocationsClustersUsersRequest {
 export type UserList = Array<User>;
 /** Message for response to listing Users */
 export interface ListUsersResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
-  /** The list of User */
-  users?: UserList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of User */
+  users?: UserList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsEndpointsRequest {
   /** Optional. Hint for how to order the results */
@@ -1517,10 +1517,10 @@ export interface ListProjectsLocationsEndpointsRequest {
   pageToken?: string | undefined;
   /** Required. The name of the parent resource. For the required format, see the comment on the Endpoint.name field. Additionally, you can perform an aggregated list operation by specifying a value with the following format: * projects/{project}/locations/- */
   parent: string;
-  /** Optional. Filtering results. This field is currently not supported, its value will be ignored if passed. */
-  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Filtering results. This field is currently not supported, its value will be ignored if passed. */
+  filter?: string | undefined;
 }
 export type EndpointList = Array<Endpoint>;
 /** Message for response to listing Endpoints */
@@ -1535,14 +1535,14 @@ export interface ListEndpointsResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -1559,14 +1559,14 @@ export type ListProjectsLocationsSupportedDatabaseFlagsScopeEnum =
   | "DATABASE"
   | "CONNECTION_POOL";
 export interface ListProjectsLocationsSupportedDatabaseFlagsRequest {
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Required. The name of the parent resource. The required format is: * projects/{project}/locations/{location} Regardless of the parent specified here, as long it is contains a valid project and location, the service will return a static list of supported flags resources. Note that we do not yet support region-specific flags. */
   parent: string;
   /** Optional. The scope for which supported flags are requested. If not specified, default is DATABASE. */
   scope?: ListProjectsLocationsSupportedDatabaseFlagsScopeEnum | (string & {}) | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Restrictions on INTEGER type values. */
 export interface IntegerRestrictions {
@@ -1575,7 +1575,12 @@ export interface IntegerRestrictions {
   /** The maximum value that can be specified, if applicable. */
   maxValue?: string | undefined;
 }
-export type SupportedDatabaseFlagScopeEnum = "SCOPE_UNSPECIFIED" | "DATABASE" | "CONNECTION_POOL";
+export type SupportedDatabaseFlagValueTypeEnum =
+  | "VALUE_TYPE_UNSPECIFIED"
+  | "STRING"
+  | "INTEGER"
+  | "FLOAT"
+  | "NONE";
 export type SupportedDatabaseFlagSupportedDbVersionsItemEnum =
   | "DATABASE_VERSION_UNSPECIFIED"
   | "POSTGRES_13"
@@ -1587,40 +1592,35 @@ export type SupportedDatabaseFlagSupportedDbVersionsItemEnum =
   | "POSTGRES_19";
 export type SupportedDatabaseFlagSupportedDbVersionsItemEnumList =
   Array<SupportedDatabaseFlagSupportedDbVersionsItemEnum>;
-export type SupportedDatabaseFlagValueTypeEnum =
-  | "VALUE_TYPE_UNSPECIFIED"
-  | "STRING"
-  | "INTEGER"
-  | "FLOAT"
-  | "NONE";
+export type SupportedDatabaseFlagScopeEnum = "SCOPE_UNSPECIFIED" | "DATABASE" | "CONNECTION_POOL";
 /** Restrictions on STRING type values */
 export interface StringRestrictions {
-  /** The list of allowed values, if bounded. This field will be empty if there is a unbounded number of allowed values. */
-  allowedValues?: StringList | undefined;
   /** Output only. Whether the allowed values are case agnostic. */
   caseAgnostic?: boolean | undefined;
+  /** The list of allowed values, if bounded. This field will be empty if there is a unbounded number of allowed values. */
+  allowedValues?: StringList | undefined;
 }
 /** SupportedDatabaseFlag gives general information about a database flag, like type and allowed values. This is a static value that is defined on the server side, and it cannot be modified by callers. To set the Database flags on a particular Instance, a caller should modify the Instance.database_flags field. */
 export interface SupportedDatabaseFlag {
-  /** The recommended value for an INTEGER flag. */
-  recommendedIntegerValue?: string | undefined;
-  /** Restriction on INTEGER type value. */
-  integerRestrictions?: IntegerRestrictions | undefined;
-  /** Whether the database flag accepts multiple values. If true, a comma-separated list of stringified values may be specified. */
-  acceptsMultipleValues?: boolean | undefined;
-  /** The scope of the flag. */
-  scope?: SupportedDatabaseFlagScopeEnum | undefined;
-  /** Whether setting or updating this flag on an Instance requires a database restart. If a flag that requires database restart is set, the backend will automatically restart the database (making sure to satisfy any availability SLO's). */
-  requiresDbRestart?: boolean | undefined;
-  /** The recommended value for a STRING flag. */
-  recommendedStringValue?: string | undefined;
-  /** The name of the database flag, e.g. "max_allowed_packets". The is a possibly key for the Instance.database_flags map field. */
-  flagName?: string | undefined;
-  /** Major database engine versions for which this flag is supported. */
-  supportedDbVersions?: SupportedDatabaseFlagSupportedDbVersionsItemEnumList | undefined;
   /** The name of the flag resource, following Google Cloud conventions, e.g.: * projects/{project}/locations/{location}/flags/{flag} This field currently has no semantic meaning. */
   name?: string | undefined;
+  /** The recommended value for a STRING flag. */
+  recommendedStringValue?: string | undefined;
+  /** Whether setting or updating this flag on an Instance requires a database restart. If a flag that requires database restart is set, the backend will automatically restart the database (making sure to satisfy any availability SLO's). */
+  requiresDbRestart?: boolean | undefined;
+  /** The name of the database flag, e.g. "max_allowed_packets". The is a possibly key for the Instance.database_flags map field. */
+  flagName?: string | undefined;
+  /** Restriction on INTEGER type value. */
+  integerRestrictions?: IntegerRestrictions | undefined;
   valueType?: SupportedDatabaseFlagValueTypeEnum | undefined;
+  /** Whether the database flag accepts multiple values. If true, a comma-separated list of stringified values may be specified. */
+  acceptsMultipleValues?: boolean | undefined;
+  /** The recommended value for an INTEGER flag. */
+  recommendedIntegerValue?: string | undefined;
+  /** Major database engine versions for which this flag is supported. */
+  supportedDbVersions?: SupportedDatabaseFlagSupportedDbVersionsItemEnumList | undefined;
+  /** The scope of the flag. */
+  scope?: SupportedDatabaseFlagScopeEnum | undefined;
   /** Restriction on STRING type value. */
   stringRestrictions?: StringRestrictions | undefined;
 }
@@ -1633,75 +1633,75 @@ export interface ListSupportedDatabaseFlagsResponse {
   supportedDatabaseFlags?: SupportedDatabaseFlagList | undefined;
 }
 export interface PatchProjectsLocationsBackupsRequest extends Omit<Backup, "name"> {
+  /** Output only. The name of the backup resource with the format: * projects/{project}/locations/{region}/backups/{backup_id} where the cluster and backup ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the backup resource name is the name of the parent resource: * projects/{project}/locations/{region} */
+  name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. If set to true, update succeeds even if instance is not found. In that case, a new backup is created and `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Backup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Output only. The name of the backup resource with the format: * projects/{project}/locations/{region}/backups/{backup_id} where the cluster and backup ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the backup resource name is the name of the parent resource: * projects/{project}/locations/{region} */
-  name: string;
   /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
   validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsClustersRequest extends Omit<Cluster, "name"> {
   /** Optional. If set to true, update succeeds even if cluster is not found. In that case, a new cluster is created and `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Output only. The name of the cluster resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id} where the cluster ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the cluster resource name is the name of the parent resource: * projects/{project}/locations/{region} */
   name: string;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Cluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsClustersInstancesRequest extends Omit<Instance, "name"> {
+  /** Optional. If set to true, update succeeds even if instance is not found. In that case, a new instance is created and `update_mask` is ignored. */
+  allowMissing?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Output only. The name of the instance resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id}/instances/{instance_id} where the cluster and instance ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the instance resource name is the name of the parent resource: * projects/{project}/locations/{region}/clusters/{cluster_id} */
+  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Instance resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set to true, update succeeds even if instance is not found. In that case, a new instance is created and `update_mask` is ignored. */
-  allowMissing?: boolean | undefined;
-  /** Output only. The name of the instance resource with the format: * projects/{project}/locations/{region}/clusters/{cluster_id}/instances/{instance_id} where the cluster and instance ID segments should satisfy the regex expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, e.g. 1-63 characters of lowercase letters, numbers, and dashes, starting with a letter, and ending with a letter or number. For more details see https://google.aip.dev/122. The prefix of the instance resource name is the name of the parent resource: * projects/{project}/locations/{region}/clusters/{cluster_id} */
-  name: string;
 }
 export interface PatchProjectsLocationsClustersUsersRequest extends Omit<User, "name"> {
-  /** Output only. Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}. */
-  name: string;
+  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
+  validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Allow missing fields in the update mask. */
   allowMissing?: boolean | undefined;
+  /** Output only. Name of the resource in the form of projects/{project}/locations/{location}/cluster/{cluster}/users/{user}. */
+  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the User resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
-  validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsEndpointsRequest extends Omit<Endpoint, "name"> {
-  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
-  validateOnly?: boolean | undefined;
-  /** Optional. If set to true, update succeeds even if endpoint is not found. In that case, a new endpoint is created and `update_mask` is ignored. */
-  allowMissing?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Output only. Identifier. The name of the endpoint resource with the format: * projects/{project}/locations/{region}/endpoints/{endpoint_id} where the endpoint ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the endpoint resource name is the name of the parent resource: * projects/{project}/locations/{region} */
-  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Endpoint resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Output only. Identifier. The name of the endpoint resource with the format: * projects/{project}/locations/{region}/endpoints/{endpoint_id} where the endpoint ID segment should satisfy the regex expression `[a-z0-9-]+`. For more details see https://google.aip.dev/122. The prefix of the endpoint resource name is the name of the parent resource: * projects/{project}/locations/{region} */
+  name: string;
+  /** Optional. If set to true, update succeeds even if endpoint is not found. In that case, a new endpoint is created and `update_mask` is ignored. */
+  allowMissing?: boolean | undefined;
+  /** Optional. If set, the backend validates the request, but doesn't actually execute it. */
+  validateOnly?: boolean | undefined;
 }
 /** Message for promoting a Cluster */
 export interface PromoteClusterRequest {
-  /** Optional. If set, the promote operation will attempt to recreate the original primary cluster as a secondary cluster when it comes back online. Otherwise, the promoted cluster will be a standalone cluster. Currently only supported when there is a single secondary cluster. */
-  failover?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. The current etag of the Cluster. If an etag is provided and does not match the current etag of the Cluster, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Optional. If set, the promote operation will attempt to recreate the original primary cluster as a secondary cluster when it comes back online. Otherwise, the promoted cluster will be a standalone cluster. Currently only supported when there is a single secondary cluster. */
+  failover?: boolean | undefined;
 }
 export interface PromoteProjectsLocationsClustersRequest extends PromoteClusterRequest {
   /** Required. The name of the resource. For the required format, see the comment on the Cluster.name field */
@@ -1721,23 +1721,16 @@ export interface RestartProjectsLocationsClustersInstancesRequest extends Restar
 }
 /** Message for registering Restoring from CloudSQL resource. */
 export interface RestoreFromCloudSQLRequest {
+  /** Cluster created from CloudSQL backup run. */
+  cloudsqlBackupRunSource?: CloudSQLBackupRunSource | undefined;
   /** Required. ID of the requesting object. */
   clusterId?: string | undefined;
   /** Required. The resource being created */
   cluster?: Cluster | undefined;
-  /** Cluster created from CloudSQL backup run. */
-  cloudsqlBackupRunSource?: CloudSQLBackupRunSource | undefined;
 }
 export interface RestoreFromCloudSQLProjectsLocationsClustersRequest extends RestoreFromCloudSQLRequest {
   /** Required. The location of the new cluster. For the required format, see the comment on Cluster.name field. */
   parent: string;
-}
-/** Message describing a BackupDrPitrSource. */
-export interface BackupDrPitrSource {
-  /** Required. The name of the backup resource with the format: * projects/{project}/locations/{location}/backupVaults/{backupvault_id}/dataSources/{datasource_id} */
-  dataSource?: string | undefined;
-  /** Required. The point in time to restore to. */
-  pointInTime?: string | undefined;
 }
 /** Message describing a ContinuousBackupSource. */
 export interface ContinuousBackupSource {
@@ -1746,37 +1739,39 @@ export interface ContinuousBackupSource {
   /** Required. The point in time to restore to. */
   pointInTime?: string | undefined;
 }
+/** Message describing a BackupDrPitrSource. */
+export interface BackupDrPitrSource {
+  /** Required. The point in time to restore to. */
+  pointInTime?: string | undefined;
+  /** Required. The name of the backup resource with the format: * projects/{project}/locations/{location}/backupVaults/{backupvault_id}/dataSources/{datasource_id} */
+  dataSource?: string | undefined;
+}
 /** Message for restoring a Cluster from a backup or another cluster at a given point in time. NEXT_ID: 11 */
 export interface RestoreClusterRequest {
-  /** BackupDR source used for point in time recovery. */
-  backupdrPitrSource?: BackupDrPitrSource | undefined;
+  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
+  validateOnly?: boolean | undefined;
+  /** Required. ID of the requesting object. */
+  clusterId?: string | undefined;
+  /** Backup source. */
+  backupSource?: BackupSource | undefined;
+  /** ContinuousBackup source. Continuous backup needs to be enabled in the source cluster for this operation to succeed. */
+  continuousBackupSource?: ContinuousBackupSource | undefined;
+  /** Required. The resource being created */
+  cluster?: Cluster | undefined;
   /** BackupDR backup source. */
   backupdrBackupSource?: BackupDrBackupSource | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Backup source. */
-  backupSource?: BackupSource | undefined;
-  /** Required. The resource being created */
-  cluster?: Cluster | undefined;
-  /** ContinuousBackup source. Continuous backup needs to be enabled in the source cluster for this operation to succeed. */
-  continuousBackupSource?: ContinuousBackupSource | undefined;
-  /** Required. ID of the requesting object. */
-  clusterId?: string | undefined;
-  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
-  validateOnly?: boolean | undefined;
+  /** BackupDR source used for point in time recovery. */
+  backupdrPitrSource?: BackupDrPitrSource | undefined;
 }
 export interface RestoreProjectsLocationsClustersRequest extends RestoreClusterRequest {
   /** Required. The name of the parent resource. For the required format, see the comment on the Cluster.name field. */
   parent: string;
 }
 /** Message for switching over to a cluster */
-export interface SwitchoverClusterRequest {
-  /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
-  validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-}
-export interface SwitchoverProjectsLocationsClustersRequest extends SwitchoverClusterRequest {
+export type SwitchoverClusterRequest = FailoverInstanceRequest;
+export interface SwitchoverProjectsLocationsClustersRequest extends FailoverInstanceRequest {
   /** Required. The name of the resource. For the required format, see the comment on the Cluster.name field */
   name: string;
 }
@@ -1793,12 +1788,12 @@ export type UpgradeClusterRequestVersionEnum =
 export interface UpgradeClusterRequest {
   /** Required. The version the cluster is going to be upgraded to. */
   version?: UpgradeClusterRequestVersionEnum | (string & {}) | undefined;
-  /** Optional. The current etag of the Cluster. If an etag is provided and does not match the current etag of the Cluster, upgrade will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
   /** Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. */
   validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. The current etag of the Cluster. If an etag is provided and does not match the current etag of the Cluster, upgrade will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
 }
 export interface UpgradeProjectsLocationsClustersRequest extends UpgradeClusterRequest {
   /** Required. The resource name of the cluster. */
@@ -1817,8 +1812,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<Empty>,
+  input: __S(1024, __c32, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1840,8 +1835,8 @@ export const createProjectsLocationsBackups: API.OperationMethod<
   CreateProjectsLocationsBackupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<CreateProjectsLocationsBackupsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1376, __c43, 0) as any as S.Schema<CreateProjectsLocationsBackupsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1864,8 +1859,8 @@ export const createProjectsLocationsClusters: API.OperationMethod<
   CreateProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CreateProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1888,8 +1883,8 @@ export const createProjectsLocationsClustersInstances: API.OperationMethod<
   CreateProjectsLocationsClustersInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<CreateProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1728, __c54, 0) as any as S.Schema<CreateProjectsLocationsClustersInstancesRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1912,8 +1907,8 @@ export const createProjectsLocationsClustersUsers: API.OperationMethod<
   CreateProjectsLocationsClustersUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<CreateProjectsLocationsClustersUsersRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<User>,
+  input: __S(1792, __c56, 0) as any as S.Schema<CreateProjectsLocationsClustersUsersRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1936,8 +1931,8 @@ export const createProjectsLocationsEndpoints: API.OperationMethod<
   CreateProjectsLocationsEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<CreateProjectsLocationsEndpointsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1856, __c58, 0) as any as S.Schema<CreateProjectsLocationsEndpointsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1960,7 +1955,7 @@ export const createsecondaryProjectsLocationsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatesecondaryProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1988,7 +1983,7 @@ export const createsecondaryProjectsLocationsClustersInstances: API.OperationMet
     __c1,
     0,
   ) as any as S.Schema<CreatesecondaryProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2012,7 +2007,7 @@ export const deleteProjectsLocationsBackups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectsLocationsBackupsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2036,7 +2031,7 @@ export const deleteProjectsLocationsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2060,7 +2055,7 @@ export const deleteProjectsLocationsClustersInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2084,7 +2079,7 @@ export const deleteProjectsLocationsClustersUsers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<DeleteProjectsLocationsClustersUsersRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<Empty>,
+  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2108,7 +2103,7 @@ export const deleteProjectsLocationsEndpoints: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteProjectsLocationsEndpointsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2131,7 +2126,7 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<Empty>,
+  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2154,7 +2149,7 @@ export const exportProjectsLocationsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(260, __c8, 4) as any as S.Schema<ExportProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2177,8 +2172,8 @@ export const failoverProjectsLocationsClustersInstances: API.OperationMethod<
   FailoverProjectsLocationsClustersInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c9, 1) as any as S.Schema<FailoverProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(288, __c9, 0) as any as S.Schema<FailoverProjectsLocationsClustersInstancesRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2200,11 +2195,11 @@ export const getConnectionInfoProjectsLocationsClustersInstances: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c10,
+    352,
+    __c11,
     0,
   ) as any as S.Schema<GetConnectionInfoProjectsLocationsClustersInstancesRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<ConnectionInfo>,
+  output: __S(353, __c11, 1) as any as S.Schema<ConnectionInfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2221,8 +2216,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<GoogleCloudLocationLocation>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GoogleCloudLocationLocation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2239,8 +2234,8 @@ export const getProjectsLocationsBackups: API.OperationMethod<
   GetProjectsLocationsBackupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetProjectsLocationsBackupsRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<Backup>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetProjectsLocationsBackupsRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<Backup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2257,8 +2252,8 @@ export const getProjectsLocationsClusters: API.OperationMethod<
   GetProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetProjectsLocationsClustersRequest>,
-  output: __S(1661, __c51, 29) as any as S.Schema<Cluster>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetProjectsLocationsClustersRequest>,
+  output: __S(1693, __c52, 29) as any as S.Schema<Cluster>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2275,8 +2270,8 @@ export const getProjectsLocationsClustersInstances: API.OperationMethod<
   GetProjectsLocationsClustersInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetProjectsLocationsClustersInstancesRequest>,
-  output: __S(1758, __c54, 30) as any as S.Schema<Instance>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetProjectsLocationsClustersInstancesRequest>,
+  output: __S(1790, __c55, 30) as any as S.Schema<Instance>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2293,8 +2288,8 @@ export const getProjectsLocationsClustersUsers: API.OperationMethod<
   GetProjectsLocationsClustersUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetProjectsLocationsClustersUsersRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<User>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetProjectsLocationsClustersUsersRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2311,8 +2306,8 @@ export const getProjectsLocationsEndpoints: API.OperationMethod<
   GetProjectsLocationsEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetProjectsLocationsEndpointsRequest>,
-  output: __S(1857, __c58, 1) as any as S.Schema<Endpoint>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetProjectsLocationsEndpointsRequest>,
+  output: __S(1889, __c59, 1) as any as S.Schema<Endpoint>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2329,8 +2324,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2352,8 +2347,8 @@ export const importProjectsLocationsClusters: API.OperationMethod<
   ImportProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(610, __c19, 2) as any as S.Schema<ImportProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(642, __c20, 2) as any as S.Schema<ImportProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2377,11 +2372,11 @@ export const injectFaultProjectsLocationsClustersInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    641,
-    __c20,
+    673,
+    __c21,
     1,
   ) as any as S.Schema<InjectFaultProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2400,8 +2395,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudLocationListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(674, __c21, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2420,8 +2415,8 @@ export const listProjectsLocationsBackups: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBackupsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListProjectsLocationsBackupsRequest>,
-  output: __S(706, __c22, 2) as any as S.Schema<ListBackupsResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ListProjectsLocationsBackupsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<ListBackupsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2440,8 +2435,8 @@ export const listProjectsLocationsClusters: API.PaginatedOperationMethod<
   GcpOpContext,
   ListClustersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListProjectsLocationsClustersRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<ListClustersResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListProjectsLocationsClustersRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<ListClustersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2460,8 +2455,8 @@ export const listProjectsLocationsClustersInstances: API.PaginatedOperationMetho
   GcpOpContext,
   ListInstancesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListProjectsLocationsClustersInstancesRequest>,
-  output: __S(770, __c24, 2) as any as S.Schema<ListInstancesResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListProjectsLocationsClustersInstancesRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<ListInstancesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2480,8 +2475,8 @@ export const listProjectsLocationsClustersUsers: API.PaginatedOperationMethod<
   GcpOpContext,
   ListUsersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<ListProjectsLocationsClustersUsersRequest>,
-  output: __S(802, __c25, 2) as any as S.Schema<ListUsersResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<ListProjectsLocationsClustersUsersRequest>,
+  output: __S(834, __c26, 2) as any as S.Schema<ListUsersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2500,8 +2495,8 @@ export const listProjectsLocationsEndpoints: API.PaginatedOperationMethod<
   GcpOpContext,
   ListEndpointsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListProjectsLocationsEndpointsRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<ListEndpointsResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<ListProjectsLocationsEndpointsRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<ListEndpointsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2520,8 +2515,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(866, __c27, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2540,8 +2535,8 @@ export const listProjectsLocationsSupportedDatabaseFlags: API.PaginatedOperation
   GcpOpContext,
   ListSupportedDatabaseFlagsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ListProjectsLocationsSupportedDatabaseFlagsRequest>,
-  output: __S(901, __c28, 5) as any as S.Schema<ListSupportedDatabaseFlagsResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<ListProjectsLocationsSupportedDatabaseFlagsRequest>,
+  output: __S(933, __c29, 5) as any as S.Schema<ListSupportedDatabaseFlagsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2564,8 +2559,8 @@ export const patchProjectsLocationsBackups: API.OperationMethod<
   PatchProjectsLocationsBackupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<PatchProjectsLocationsBackupsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(960, __c30, 0) as any as S.Schema<PatchProjectsLocationsBackupsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2588,8 +2583,8 @@ export const patchProjectsLocationsClusters: API.OperationMethod<
   PatchProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<PatchProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(992, __c31, 0) as any as S.Schema<PatchProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2612,8 +2607,8 @@ export const patchProjectsLocationsClustersInstances: API.OperationMethod<
   PatchProjectsLocationsClustersInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<PatchProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1088, __c34, 0) as any as S.Schema<PatchProjectsLocationsClustersInstancesRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2636,8 +2631,8 @@ export const patchProjectsLocationsClustersUsers: API.OperationMethod<
   PatchProjectsLocationsClustersUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<PatchProjectsLocationsClustersUsersRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<User>,
+  input: __S(1120, __c35, 0) as any as S.Schema<PatchProjectsLocationsClustersUsersRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2660,8 +2655,8 @@ export const patchProjectsLocationsEndpoints: API.OperationMethod<
   PatchProjectsLocationsEndpointsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<PatchProjectsLocationsEndpointsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1152, __c36, 0) as any as S.Schema<PatchProjectsLocationsEndpointsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2683,8 +2678,8 @@ export const promoteProjectsLocationsClusters: API.OperationMethod<
   PromoteProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1153, __c36, 1) as any as S.Schema<PromoteProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1185, __c37, 1) as any as S.Schema<PromoteProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2707,8 +2702,8 @@ export const restartProjectsLocationsClustersInstances: API.OperationMethod<
   RestartProjectsLocationsClustersInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1185, __c37, 1) as any as S.Schema<RestartProjectsLocationsClustersInstancesRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1217, __c38, 1) as any as S.Schema<RestartProjectsLocationsClustersInstancesRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2732,11 +2727,11 @@ export const restoreFromCloudSQLProjectsLocationsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1217,
-    __c38,
+    1249,
+    __c39,
     1,
   ) as any as S.Schema<RestoreFromCloudSQLProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2758,8 +2753,8 @@ export const restoreProjectsLocationsClusters: API.OperationMethod<
   RestoreProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1251, __c39, 3) as any as S.Schema<RestoreProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1283, __c40, 3) as any as S.Schema<RestoreProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2782,8 +2777,8 @@ export const switchoverProjectsLocationsClusters: API.OperationMethod<
   SwitchoverProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1281, __c40, 1) as any as S.Schema<SwitchoverProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1312, __c41, 0) as any as S.Schema<SwitchoverProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2806,8 +2801,8 @@ export const upgradeProjectsLocationsClusters: API.OperationMethod<
   UpgradeProjectsLocationsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1313, __c41, 1) as any as S.Schema<UpgradeProjectsLocationsClustersRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<Operation>,
+  input: __S(1345, __c42, 1) as any as S.Schema<UpgradeProjectsLocationsClustersRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2823,12 +2818,12 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1661, __c51, 29),
+          __S(1693, __c52, 29),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             clusterId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2845,12 +2840,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1758, __c54, 30),
+          __S(1790, __c55, 30),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             instanceId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2869,8 +2864,8 @@ function __c2(j: number): any {
         S.Struct({
           requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2886,11 +2881,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          force: S.optional(S.Boolean.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          force: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2906,10 +2901,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2925,9 +2920,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2978,8 +2973,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          escapeCharacter: S.optional(S.String),
           selectQuery: S.optional(S.String),
+          escapeCharacter: S.optional(S.String),
           fieldDelimiter: S.optional(S.String),
           quoteCharacter: S.optional(S.String),
         }),
@@ -2987,25 +2982,25 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
+          schemaOnly: S.optional(S.Boolean),
+          cleanTargetObjects: S.optional(S.Boolean),
+          ifExistTargetObjects: S.optional(S.Boolean),
+          tables: S.optional(__S(1472, __c46, 0)),
         }),
-      ).annotate({ identifier: "GcsDestination" });
+      ).annotate({ identifier: "SqlExportOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cleanTargetObjects: S.optional(S.Boolean),
-          schemaOnly: S.optional(S.Boolean),
-          ifExistTargetObjects: S.optional(S.Boolean),
-          tables: S.optional(__S(1440, __c45, 0)),
+          uri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SqlExportOptions" });
+      ).annotate({ identifier: "GcsDestination" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          csvExportOptions: S.optional(__S(256, __c8, 0)),
-          gcsDestination: S.optional(__S(257, __c8, 1)),
-          sqlExportOptions: S.optional(__S(258, __c8, 2)),
           database: S.optional(S.String),
+          csvExportOptions: S.optional(__S(256, __c8, 0)),
+          sqlExportOptions: S.optional(__S(257, __c8, 1)),
+          gcsDestination: S.optional(__S(258, __c8, 2)),
         }),
       ).annotate({ identifier: "ExportClusterRequest" });
     case 4:
@@ -3029,15 +3024,8 @@ function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          requestId: S.optional(S.String),
-          validateOnly: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "FailoverInstanceRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(288, __c9, 0),
+          __S(320, __c10, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3056,6 +3044,17 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          requestId: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FailoverInstanceRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           parent: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3069,18 +3068,18 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pscAutoDnsName: S.optional(S.String),
-          pscDnsName: S.optional(S.String),
-          pemCertificateChain: S.optional(__S(1440, __c45, 0)),
-          ipAddress: S.optional(S.String),
-          publicIpAddress: S.optional(S.String),
           name: S.optional(S.String),
+          pemCertificateChain: S.optional(__S(1472, __c46, 0)),
+          pscDnsName: S.optional(S.String),
+          publicIpAddress: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          pscAutoDnsName: S.optional(S.String),
           instanceUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionInfo" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3096,35 +3095,18 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          labels: S.optional(__S(1536, __c48, 0)),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(1472, __c46, 0)),
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudLocationLocation" });
-  }
-}
 function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta/{+name}",
-            baseUrl: "https://alloydb.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsBackupsRequest" });
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(1504, __c47, 0)),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(1568, __c49, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudLocationLocation" });
   }
 }
 function __c14(j: number): any {
@@ -3141,7 +3123,7 @@ function __c14(j: number): any {
             baseUrl: "https://alloydb.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsClustersRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsBackupsRequest" });
   }
 }
 function __c15(j: number): any {
@@ -3158,7 +3140,7 @@ function __c15(j: number): any {
             baseUrl: "https://alloydb.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsClustersInstancesRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsClustersRequest" });
   }
 }
 function __c16(j: number): any {
@@ -3167,6 +3149,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3174,7 +3157,7 @@ function __c16(j: number): any {
             baseUrl: "https://alloydb.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsClustersUsersRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsClustersInstancesRequest" });
   }
 }
 function __c17(j: number): any {
@@ -3190,7 +3173,7 @@ function __c17(j: number): any {
             baseUrl: "https://alloydb.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsEndpointsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsClustersUsersRequest" });
   }
 }
 function __c18(j: number): any {
@@ -3206,7 +3189,7 @@ function __c18(j: number): any {
             baseUrl: "https://alloydb.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsEndpointsRequest" });
   }
 }
 function __c19(j: number): any {
@@ -3214,27 +3197,43 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/{+name}",
+            baseUrl: "https://alloydb.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fieldDelimiter: S.optional(S.String),
-          escapeCharacter: S.optional(S.String),
+          columns: S.optional(__S(1472, __c46, 0)),
           table: S.optional(S.String),
-          columns: S.optional(__S(1440, __c45, 0)),
+          escapeCharacter: S.optional(S.String),
           quoteCharacter: S.optional(S.String),
         }),
       ).annotate({ identifier: "CsvImportOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gcsUri: S.optional(S.String),
-          database: S.optional(S.String),
-          sqlImportOptions: S.optional(__S(1024, __c32, 0)),
-          csvImportOptions: S.optional(__S(608, __c19, 0)),
+          csvImportOptions: S.optional(__S(640, __c20, 0)),
           user: S.optional(S.String),
+          database: S.optional(S.String),
+          sqlImportOptions: S.optional(__S(1056, __c33, 0)),
+          gcsUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportClusterRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(609, __c19, 1),
+          __S(641, __c20, 1),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3248,20 +3247,20 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsClustersRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          validateOnly: S.optional(S.Boolean),
           faultType: S.optional(S.String),
           requestId: S.optional(S.String),
-          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InjectFaultRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(640, __c20, 0),
+          __S(672, __c21, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3275,16 +3274,16 @@ function __c20(j: number): any {
       ).annotate({ identifier: "InjectFaultProjectsLocationsClustersInstancesRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3294,27 +3293,27 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(673, __c21, 1)),
+          locations: S.optional(__S(705, __c22, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudLocationListLocationsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3324,27 +3323,27 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsBackupsRequest" });
     case 1:
-      return S.Array(__S(1377, __c43, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: S.optional(__S(705, __c22, 1)),
+          backups: S.optional(__S(737, __c23, 1)),
+          unreachable: S.optional(__S(1472, __c46, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3354,27 +3353,27 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsClustersRequest" });
     case 1:
-      return S.Array(__S(1661, __c51, 29));
+      return S.Array(__S(1693, __c52, 29));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: S.optional(__S(737, __c23, 1)),
-          unreachable: S.optional(__S(1440, __c45, 0)),
+          unreachable: S.optional(__S(1472, __c46, 0)),
           nextPageToken: S.optional(S.String),
+          clusters: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3384,18 +3383,18 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsClustersInstancesRequest" });
     case 1:
-      return S.Array(__S(1758, __c54, 30));
+      return S.Array(__S(1790, __c55, 30));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1440, __c45, 0)),
           nextPageToken: S.optional(S.String),
-          instances: S.optional(__S(769, __c24, 1)),
+          instances: S.optional(__S(801, __c25, 1)),
+          unreachable: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3414,18 +3413,18 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsClustersUsersRequest" });
     case 1:
-      return S.Array(__S(1792, __c56, 0));
+      return S.Array(__S(1824, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1472, __c46, 0)),
+          users: S.optional(__S(833, __c26, 1)),
           nextPageToken: S.optional(S.String),
-          users: S.optional(__S(801, __c25, 1)),
-          unreachable: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3433,8 +3432,8 @@ function __c26(j: number): any {
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3444,27 +3443,27 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsEndpointsRequest" });
     case 1:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(1889, __c59, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1440, __c45, 0)),
+          unreachable: S.optional(__S(1472, __c46, 0)),
           nextPageToken: S.optional(S.String),
-          endpoints: S.optional(__S(833, __c26, 1)),
+          endpoints: S.optional(__S(865, __c27, 1)),
         }),
       ).annotate({ identifier: "ListEndpointsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3474,26 +3473,26 @@ function __c27(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
     case 1:
-      return S.Array(__S(1506, __c47, 2));
+      return S.Array(__S(1538, __c48, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1440, __c45, 0)),
-          operations: S.optional(__S(865, __c27, 1)),
+          unreachable: S.optional(__S(1472, __c46, 0)),
+          operations: S.optional(__S(897, __c28, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           scope: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3512,48 +3511,48 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          allowedValues: S.optional(__S(1440, __c45, 0)),
           caseAgnostic: S.optional(S.Boolean),
+          allowedValues: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "StringRestrictions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          recommendedIntegerValue: S.optional(S.String),
-          integerRestrictions: S.optional(__S(897, __c28, 1)),
-          acceptsMultipleValues: S.optional(S.Boolean),
-          scope: S.optional(S.String),
-          requiresDbRestart: S.optional(S.Boolean),
-          recommendedStringValue: S.optional(S.String),
-          flagName: S.optional(S.String),
-          supportedDbVersions: S.optional(__S(1600, __c50, 0)),
           name: S.optional(S.String),
+          recommendedStringValue: S.optional(S.String),
+          requiresDbRestart: S.optional(S.Boolean),
+          flagName: S.optional(S.String),
+          integerRestrictions: S.optional(__S(929, __c29, 1)),
           valueType: S.optional(S.String),
-          stringRestrictions: S.optional(__S(898, __c28, 2)),
+          acceptsMultipleValues: S.optional(S.Boolean),
+          recommendedIntegerValue: S.optional(S.String),
+          supportedDbVersions: S.optional(__S(1632, __c51, 0)),
+          scope: S.optional(S.String),
+          stringRestrictions: S.optional(__S(930, __c29, 2)),
         }),
       ).annotate({ identifier: "SupportedDatabaseFlag" });
     case 4:
-      return S.Array(__S(899, __c28, 3));
+      return S.Array(__S(931, __c29, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          supportedDatabaseFlags: S.optional(__S(900, __c28, 4)),
+          supportedDatabaseFlags: S.optional(__S(932, __c29, 4)),
         }),
       ).annotate({ identifier: "ListSupportedDatabaseFlagsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1377, __c43, 1),
+          __S(1409, __c44, 1),
           S.Struct({
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -3566,18 +3565,18 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsBackupsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1661, __c51, 29),
+          __S(1693, __c52, 29),
           S.Struct({
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3589,7 +3588,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsClustersRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3605,24 +3604,24 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1758, __c54, 30),
+          __S(1790, __c55, 30),
           S.Struct({
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3634,18 +3633,18 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsClustersInstancesRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1824, __c57, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3657,18 +3656,18 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsClustersUsersRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1857, __c58, 1),
+          __S(1889, __c59, 1),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3680,21 +3679,21 @@ function __c35(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsEndpointsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          failover: S.optional(S.Boolean),
-          requestId: S.optional(S.String),
           etag: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          requestId: S.optional(S.String),
+          failover: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PromoteClusterRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1152, __c36, 0),
+          __S(1184, __c37, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3708,20 +3707,20 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PromoteProjectsLocationsClustersRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
-          nodeIds: S.optional(__S(1440, __c45, 0)),
+          nodeIds: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "RestartInstanceRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1184, __c37, 0),
+          __S(1216, __c38, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3735,20 +3734,20 @@ function __c37(j: number): any {
       ).annotate({ identifier: "RestartProjectsLocationsClustersInstancesRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cloudsqlBackupRunSource: S.optional(__S(1682, __c52, 18)),
           clusterId: S.optional(S.String),
-          cluster: S.optional(__S(1661, __c51, 29)),
-          cloudsqlBackupRunSource: S.optional(__S(1639, __c51, 7)),
+          cluster: S.optional(__S(1693, __c52, 29)),
         }),
       ).annotate({ identifier: "RestoreFromCloudSQLRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1216, __c38, 0),
+          __S(1248, __c39, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -3762,39 +3761,39 @@ function __c38(j: number): any {
       ).annotate({ identifier: "RestoreFromCloudSQLProjectsLocationsClustersRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dataSource: S.optional(S.String),
-          pointInTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupDrPitrSource" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           cluster: S.optional(S.String),
           pointInTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContinuousBackupSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pointInTime: S.optional(S.String),
+          dataSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupDrPitrSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backupdrPitrSource: S.optional(__S(1248, __c39, 0)),
-          backupdrBackupSource: S.optional(__S(1649, __c51, 17)),
-          requestId: S.optional(S.String),
-          backupSource: S.optional(__S(1632, __c51, 0)),
-          cluster: S.optional(__S(1661, __c51, 29)),
-          continuousBackupSource: S.optional(__S(1249, __c39, 1)),
-          clusterId: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          clusterId: S.optional(S.String),
+          backupSource: S.optional(__S(1680, __c52, 16)),
+          continuousBackupSource: S.optional(__S(1280, __c40, 0)),
+          cluster: S.optional(__S(1693, __c52, 29)),
+          backupdrBackupSource: S.optional(__S(1681, __c52, 17)),
+          requestId: S.optional(S.String),
+          backupdrPitrSource: S.optional(__S(1281, __c40, 1)),
         }),
       ).annotate({ identifier: "RestoreClusterRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(1250, __c39, 2),
+          __S(1282, __c40, 2),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -3808,19 +3807,12 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RestoreProjectsLocationsClustersRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          validateOnly: S.optional(S.Boolean),
-          requestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SwitchoverClusterRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Extend(
-          __S(1280, __c40, 0),
+          __S(320, __c10, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3834,21 +3826,21 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SwitchoverProjectsLocationsClustersRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          etag: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
           requestId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeClusterRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c41, 0),
+          __S(1344, __c42, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3862,16 +3854,16 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpgradeProjectsLocationsClustersRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1377, __c43, 1),
+          __S(1409, __c44, 1),
           S.Struct({
             parent: S.String.pipe(T.Label()),
-            backupId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            backupId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3884,7 +3876,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsBackupsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3896,38 +3888,38 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          state: S.optional(S.String),
-          encryptionConfig: S.optional(__S(1408, __c44, 0)),
-          satisfiesPzs: S.optional(S.Boolean),
-          encryptionInfo: S.optional(__S(1409, __c44, 1)),
-          type: S.optional(S.String),
-          clusterName: S.optional(S.String),
-          displayName: S.optional(S.String),
-          uid: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          labels: S.optional(__S(1536, __c48, 0)),
-          expressConfig: S.optional(__S(1410, __c44, 2)),
           createCompletionTime: S.optional(S.String),
-          clusterDeleted: S.optional(S.Boolean),
-          expiryTime: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          edition: S.optional(S.String),
+          encryptionConfig: S.optional(__S(1440, __c45, 0)),
+          etag: S.optional(S.String),
+          clusterName: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
           description: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          expressConfig: S.optional(__S(1441, __c45, 1)),
           deleteTime: S.optional(S.String),
+          clusterDeleted: S.optional(S.Boolean),
           createTime: S.optional(S.String),
-          expiryQuantity: S.optional(__S(1376, __c43, 0)),
+          expiryQuantity: S.optional(__S(1408, __c44, 0)),
           databaseVersion: S.optional(S.String),
-          annotations: S.optional(__S(1536, __c48, 0)),
+          tags: S.optional(__S(1568, __c49, 0)),
+          encryptionInfo: S.optional(__S(1442, __c45, 2)),
+          state: S.optional(S.String),
+          edition: S.optional(S.String),
+          annotations: S.optional(__S(1568, __c49, 0)),
           clusterUid: S.optional(S.String),
-          tags: S.optional(__S(1536, __c48, 0)),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          expiryTime: S.optional(S.String),
+          labels: S.optional(__S(1568, __c49, 0)),
+          uid: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3938,70 +3930,70 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          encryptionType: S.optional(S.String),
-          kmsKeyVersions: S.optional(__S(1440, __c45, 0)),
-        }),
-      ).annotate({ identifier: "EncryptionInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExpressConfig" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kmsKeyVersions: S.optional(__S(1472, __c46, 0)),
+          encryptionType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EncryptionInfo" });
   }
 }
 function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c47(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1472, __c46, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(__S(1504, __c47, 0)),
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(1505, __c47, 1)),
-          metadata: S.optional(__S(1472, __c46, 0)),
-          response: S.optional(__S(1472, __c46, 0)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Operation" });
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c48(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(__S(1504, __c47, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.Number),
+          details: S.optional(__S(1536, __c48, 0)),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          done: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          response: S.optional(__S(1504, __c47, 0)),
+          error: S.optional(__S(1537, __c48, 1)),
+          metadata: S.optional(__S(1504, __c47, 0)),
+        }),
+      ).annotate({ identifier: "Operation" });
   }
 }
 function __c49(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1661, __c51, 29),
+          __S(1693, __c52, 29),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            clusterId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            clusterId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4014,100 +4006,39 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsClustersRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupUid: S.optional(S.String),
-          backupName: S.optional(S.String),
+          enabledTime: S.optional(S.String),
+          earliestRestorableTime: S.optional(S.String),
+          encryptionInfo: S.optional(__S(1442, __c45, 2)),
+          schedule: S.optional(__S(1632, __c51, 0)),
         }),
-      ).annotate({ identifier: "BackupSource" });
+      ).annotate({ identifier: "ContinuousBackupInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rootCaCert: S.optional(S.String),
+          startTime: S.optional(S.String),
+          upgradeTime: S.optional(S.String),
+          graceEndTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CertificateAuthorityInfo" });
+      ).annotate({ identifier: "TrialMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          network: S.optional(S.String),
-          allocatedIpRange: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetworkConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          secondaryClusterNames: S.optional(__S(1440, __c45, 0)),
+          secondaryClusterNames: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "PrimaryConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          earliestRestorableTime: S.optional(S.String),
-          schedule: S.optional(__S(1600, __c50, 0)),
-          enabledTime: S.optional(S.String),
-          encryptionInfo: S.optional(__S(1409, __c44, 1)),
-        }),
-      ).annotate({ identifier: "ContinuousBackupInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          hostPort: S.optional(S.String),
-          referenceId: S.optional(S.String),
-          sourceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MigrationSource" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          recoveryWindowDays: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-          encryptionConfig: S.optional(__S(1408, __c44, 0)),
-        }),
-      ).annotate({ identifier: "ContinuousBackupConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          project: S.optional(S.String),
-          backupRunId: S.optional(S.String),
-          instanceId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudSQLBackupRunSource" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "UserPassword" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          primaryClusterName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecondaryConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          pscEnabled: S.optional(S.Boolean),
-          serviceOwnedProjectNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PscConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "QuantityBasedRetention" });
-    case 12:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           minutes: S.optional(S.Number),
@@ -4116,34 +4047,95 @@ function __c51(j: number): any {
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeTimeOfDay" });
-    case 13:
-      return S.Array(__S(1644, __c51, 12));
-    case 14:
+    case 4:
+      return S.Array(__S(1667, __c52, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          startTimes: S.optional(__S(1645, __c51, 13)),
-          daysOfWeek: S.optional(__S(1600, __c50, 0)),
+          startTimes: S.optional(__S(1668, __c52, 4)),
+          daysOfWeek: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "WeeklySchedule" });
-    case 15:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           retentionPeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeBasedRetention" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QuantityBasedRetention" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          weeklySchedule: S.optional(__S(1669, __c52, 5)),
+          encryptionConfig: S.optional(__S(1440, __c45, 0)),
+          labels: S.optional(__S(1568, __c49, 0)),
+          enabled: S.optional(S.Boolean),
+          location: S.optional(S.String),
+          timeBasedRetention: S.optional(__S(1670, __c52, 6)),
+          backupWindow: S.optional(S.String),
+          quantityBasedRetention: S.optional(__S(1671, __c52, 7)),
+        }),
+      ).annotate({ identifier: "AutomatedBackupPolicy" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          rootCaCert: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CertificateAuthorityInfo" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          sourceType: S.optional(S.String),
+          hostPort: S.optional(S.String),
+          referenceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MigrationSource" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          user: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "UserPassword" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceSchedule" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          recoveryWindowDays: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+          encryptionConfig: S.optional(__S(1440, __c45, 0)),
+        }),
+      ).annotate({ identifier: "ContinuousBackupConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          pscEnabled: S.optional(S.Boolean),
+          serviceOwnedProjectNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PscConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          primaryClusterName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecondaryConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          backupWindow: S.optional(S.String),
-          quantityBasedRetention: S.optional(__S(1643, __c51, 11)),
-          location: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          encryptionConfig: S.optional(__S(1408, __c44, 0)),
-          weeklySchedule: S.optional(__S(1646, __c51, 14)),
-          labels: S.optional(__S(1536, __c48, 0)),
-          timeBasedRetention: S.optional(__S(1647, __c51, 15)),
+          backupName: S.optional(S.String),
+          backupUid: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutomatedBackupPolicy" });
+      ).annotate({ identifier: "BackupSource" });
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -4153,33 +4145,21 @@ function __c51(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          logRetentionPeriod: S.optional(S.String),
-          dataSource: S.optional(S.String),
-          automatedBackupPreviouslyEnabled: S.optional(S.Boolean),
-          continuousBackupPreviouslyEnabled: S.optional(S.Boolean),
-          continuousBackupPreviousRecoveryWindowDays: S.optional(S.Number),
-          disabledTime: S.optional(S.String),
-          enabledTime: S.optional(S.String),
-          backupPlanAssociation: S.optional(S.String),
-          continuousBackupPreviouslyEnabledTime: S.optional(S.String),
+          instanceId: S.optional(S.String),
+          project: S.optional(S.String),
+          backupRunId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BackupDrEnabledWindow" });
+      ).annotate({ identifier: "CloudSQLBackupRunSource" });
     case 19:
-      return S.Array(__S(1650, __c51, 18));
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(__S(1667, __c52, 3)),
+          day: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceWindow" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          previousWindows: S.optional(__S(1651, __c51, 19)),
-          currentWindow: S.optional(__S(1650, __c51, 18)),
-        }),
-      ).annotate({ identifier: "BackupDrInfo" });
+      return S.Array(__S(1683, __c52, 19));
     case 21:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaintenanceSchedule" });
-    case 22:
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.Number),
@@ -4187,118 +4167,130 @@ function __c51(j: number): any {
           year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeDate" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          endDate: S.optional(__S(1654, __c51, 22)),
-          time: S.optional(__S(1644, __c51, 12)),
-          startDate: S.optional(__S(1654, __c51, 22)),
+          endDate: S.optional(__S(1685, __c52, 21)),
+          startDate: S.optional(__S(1685, __c52, 21)),
+          time: S.optional(__S(1667, __c52, 3)),
         }),
       ).annotate({ identifier: "DenyMaintenancePeriod" });
+    case 23:
+      return S.Array(__S(1686, __c52, 22));
     case 24:
-      return S.Array(__S(1655, __c51, 23));
+      return S.suspend(() =>
+        S.Struct({
+          maintenanceWindows: S.optional(__S(1684, __c52, 20)),
+          denyMaintenancePeriods: S.optional(__S(1687, __c52, 23)),
+        }),
+      ).annotate({ identifier: "MaintenanceUpdatePolicy" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          startTime: S.optional(__S(1644, __c51, 12)),
+          network: S.optional(S.String),
+          allocatedIpRange: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaintenanceWindow" });
+      ).annotate({ identifier: "NetworkConfig" });
     case 26:
-      return S.Array(__S(1657, __c51, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
-          denyMaintenancePeriods: S.optional(__S(1656, __c51, 24)),
-          maintenanceWindows: S.optional(__S(1658, __c51, 26)),
+          continuousBackupPreviouslyEnabled: S.optional(S.Boolean),
+          continuousBackupPreviouslyEnabledTime: S.optional(S.String),
+          enabledTime: S.optional(S.String),
+          logRetentionPeriod: S.optional(S.String),
+          continuousBackupPreviousRecoveryWindowDays: S.optional(S.Number),
+          dataSource: S.optional(S.String),
+          backupPlanAssociation: S.optional(S.String),
+          disabledTime: S.optional(S.String),
+          automatedBackupPreviouslyEnabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "MaintenanceUpdatePolicy" });
+      ).annotate({ identifier: "BackupDrEnabledWindow" });
+    case 27:
+      return S.Array(__S(1690, __c52, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          upgradeTime: S.optional(S.String),
-          graceEndTime: S.optional(S.String),
+          currentWindow: S.optional(__S(1690, __c52, 26)),
+          previousWindows: S.optional(__S(1691, __c52, 27)),
         }),
-      ).annotate({ identifier: "TrialMetadata" });
+      ).annotate({ identifier: "BackupDrInfo" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          geminiConfig: S.optional(__S(1664, __c52, 0)),
-          labels: S.optional(__S(1536, __c48, 0)),
-          backupSource: S.optional(__S(1632, __c51, 0)),
-          annotations: S.optional(__S(1536, __c48, 0)),
-          dataplexConfig: S.optional(__S(1410, __c44, 2)),
-          clusterType: S.optional(S.String),
-          certificateAuthorityInfo: S.optional(__S(1633, __c51, 1)),
-          networkConfig: S.optional(__S(1634, __c51, 2)),
-          primaryConfig: S.optional(__S(1635, __c51, 3)),
-          subscriptionType: S.optional(S.String),
-          continuousBackupInfo: S.optional(__S(1636, __c51, 4)),
-          etag: S.optional(S.String),
-          migrationSource: S.optional(__S(1637, __c51, 5)),
-          continuousBackupConfig: S.optional(__S(1638, __c51, 6)),
-          sslConfig: S.optional(__S(1665, __c52, 1)),
-          databaseVersion: S.optional(S.String),
-          cloudsqlBackupRunSource: S.optional(__S(1639, __c51, 7)),
-          initialUser: S.optional(__S(1640, __c51, 8)),
-          secondaryConfig: S.optional(__S(1641, __c51, 9)),
-          encryptionInfo: S.optional(__S(1409, __c44, 1)),
-          displayName: S.optional(S.String),
-          uid: S.optional(S.String),
-          tags: S.optional(__S(1536, __c48, 0)),
-          reconciling: S.optional(S.Boolean),
-          pscConfig: S.optional(__S(1642, __c51, 10)),
-          automatedBackupPolicy: S.optional(__S(1648, __c51, 16)),
           createTime: S.optional(S.String),
-          backupdrBackupSource: S.optional(__S(1649, __c51, 17)),
-          backupdrInfo: S.optional(__S(1652, __c51, 20)),
-          maintenanceVersionSelectionPolicy: S.optional(S.String),
-          maintenanceSchedule: S.optional(__S(1653, __c51, 21)),
-          expressConfig: S.optional(__S(1410, __c44, 2)),
-          deleteTime: S.optional(S.String),
-          network: S.optional(S.String),
-          encryptionConfig: S.optional(__S(1408, __c44, 0)),
-          maintenanceUpdatePolicy: S.optional(__S(1659, __c51, 27)),
-          serviceAccountEmail: S.optional(S.String),
+          encryptionInfo: S.optional(__S(1442, __c45, 2)),
+          continuousBackupInfo: S.optional(__S(1664, __c52, 0)),
+          trialMetadata: S.optional(__S(1665, __c52, 1)),
           name: S.optional(S.String),
+          primaryConfig: S.optional(__S(1666, __c52, 2)),
+          automatedBackupPolicy: S.optional(__S(1672, __c52, 8)),
           edition: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          trialMetadata: S.optional(__S(1660, __c51, 28)),
+          certificateAuthorityInfo: S.optional(__S(1673, __c52, 9)),
+          maintenanceVersionSelectionPolicy: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
+          migrationSource: S.optional(__S(1674, __c52, 10)),
+          sslConfig: S.optional(__S(1696, __c53, 0)),
+          initialUser: S.optional(__S(1675, __c52, 11)),
+          maintenanceSchedule: S.optional(__S(1676, __c52, 12)),
+          subscriptionType: S.optional(S.String),
           state: S.optional(S.String),
+          databaseVersion: S.optional(S.String),
+          labels: S.optional(__S(1568, __c49, 0)),
+          deleteTime: S.optional(S.String),
+          continuousBackupConfig: S.optional(__S(1677, __c52, 13)),
+          network: S.optional(S.String),
+          expressConfig: S.optional(__S(1441, __c45, 1)),
+          pscConfig: S.optional(__S(1678, __c52, 14)),
+          secondaryConfig: S.optional(__S(1679, __c52, 15)),
+          clusterType: S.optional(S.String),
+          etag: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
+          displayName: S.optional(S.String),
+          backupSource: S.optional(__S(1680, __c52, 16)),
+          dataplexConfig: S.optional(__S(1441, __c45, 1)),
+          backupdrBackupSource: S.optional(__S(1681, __c52, 17)),
+          reconciling: S.optional(S.Boolean),
+          cloudsqlBackupRunSource: S.optional(__S(1682, __c52, 18)),
+          maintenanceUpdatePolicy: S.optional(__S(1688, __c52, 24)),
+          networkConfig: S.optional(__S(1689, __c52, 25)),
+          updateTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          tags: S.optional(__S(1568, __c49, 0)),
+          geminiConfig: S.optional(__S(1697, __c53, 1)),
+          backupdrInfo: S.optional(__S(1692, __c52, 28)),
+          annotations: S.optional(__S(1568, __c49, 0)),
+          encryptionConfig: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "Cluster" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          entitled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GeminiClusterConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          caSource: S.optional(S.String),
-          sslMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SslConfig" });
   }
 }
 function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          sslMode: S.optional(S.String),
+          caSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SslConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          entitled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GeminiClusterConfig" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1758, __c54, 30),
+          __S(1790, __c55, 30),
           S.Struct({
-            instanceId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            instanceId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -4311,292 +4303,292 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsClustersInstancesRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sslConfig: S.optional(__S(1665, __c52, 1)),
           requireConnectors: S.optional(S.Boolean),
+          sslConfig: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ClientConnectionConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          poolerScalingType: S.optional(S.String),
-          authproxyPoolerScalingType: S.optional(S.String),
-          poolerCount: S.optional(S.Number),
-          flags: S.optional(__S(1536, __c48, 0)),
-          enabled: S.optional(S.Boolean),
-          authproxyPoolerCount: S.optional(S.Number),
+          gcaEntitlement: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConnectionPoolConfig" });
+      ).annotate({ identifier: "GCAInstanceConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          queryPlansPerMinute: S.optional(S.Number),
-          preserveComments: S.optional(S.Boolean),
-          trackWaitEvents: S.optional(S.Boolean),
+          poolerScalingType: S.optional(S.String),
+          authproxyPoolerCount: S.optional(S.Number),
+          authproxyPoolerScalingType: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          recordApplicationTags: S.optional(S.Boolean),
-          trackClientAddress: S.optional(S.Boolean),
-          trackActiveQueries: S.optional(S.Boolean),
-          maxQueryStringLength: S.optional(S.Number),
-          trackActiveQueryPlan: S.optional(S.Boolean),
-          assistiveExperiencesEnabled: S.optional(S.Boolean),
-          trackWaitEventTypes: S.optional(S.Boolean),
+          poolerCount: S.optional(S.Number),
+          flags: S.optional(__S(1568, __c49, 0)),
         }),
-      ).annotate({ identifier: "ObservabilityInstanceConfig" });
+      ).annotate({ identifier: "ConnectionPoolConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          utilizationTarget: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CpuUtilization" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           targetCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionsCount" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          utilizationTarget: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CpuUtilization" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilization: S.optional(__S(1731, __c54, 3)),
-          connectionsCount: S.optional(__S(1732, __c54, 4)),
-          maxNodeCount: S.optional(S.String),
           coolDownPeriodSec: S.optional(S.String),
+          connectionsCount: S.optional(__S(1763, __c55, 3)),
+          cpuUtilization: S.optional(__S(1764, __c55, 4)),
+          maxNodeCount: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Policy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          durationSec: S.optional(S.String),
           minNodeCount: S.optional(S.String),
           cronExpression: S.optional(S.String),
+          name: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          durationSec: S.optional(S.String),
+          description: S.optional(S.String),
+          timeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "Schedule" });
     case 7:
-      return S.Array(__S(1734, __c54, 6));
+      return S.Array(__S(1766, __c55, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(1733, __c54, 5)),
-          schedules: S.optional(__S(1735, __c54, 7)),
+          policy: S.optional(__S(1765, __c55, 5)),
+          schedules: S.optional(__S(1767, __c55, 7)),
         }),
       ).annotate({ identifier: "AutoScalingConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
+          autoScalingConfig: S.optional(__S(1768, __c55, 8)),
           nodeCount: S.optional(S.Number),
-          autoScalingConfig: S.optional(__S(1736, __c54, 8)),
         }),
       ).annotate({ identifier: "ReadPoolConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
+          publicDnsName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpdatePolicy" });
+      ).annotate({ identifier: "InstanceNetworkInfo" });
     case 11:
+      return S.suspend(() =>
+        S.Struct({
+          effectivePscAutoConnectionPolicy: S.optional(S.Boolean),
+          serviceConnectionPolicy: S.optional(S.String),
+          effectivePscAutoDnsEnabled: S.optional(S.Boolean),
+          pscAutoDnsNames: S.optional(__S(1472, __c46, 0)),
+        }),
+      ).annotate({ identifier: "PscInstanceInfo" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          ip: S.optional(S.String),
+          id: S.optional(S.String),
+          zoneId: S.optional(S.String),
+          isHotStandby: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Node" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          recordClientAddress: S.optional(S.Boolean),
+          recordApplicationTags: S.optional(S.Boolean),
+          queryStringLength: S.optional(S.Number),
+          queryPlansPerMinute: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QueryInsightsInstanceConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          recordApplicationTags: S.optional(S.Boolean),
+          queryStringLength: S.optional(S.Number),
+          recordClientAddress: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+          queryPlansPerMinute: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QueryInsightsInstanceInfo" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          fullyQualifiedDomainName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DnsAutomationInfo" });
+    case 16:
+      return S.Array(__S(1775, __c55, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          ipAddress: S.optional(S.String),
+          consumerNetworkStatus: S.optional(S.String),
+          serviceConnectionPolicy: S.optional(S.String),
+          consumerProject: S.optional(S.String),
+          consumerNetwork: S.optional(S.String),
+          dnsAutomationInfos: S.optional(__S(1776, __c55, 16)),
+          serviceConnectionPolicyCreationState: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PscAutoConnectionConfig" });
+    case 18:
+      return S.Array(__S(1777, __c55, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           networkAttachmentResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "PscInterfaceConfig" });
-    case 12:
-      return S.Array(__S(1739, __c54, 11));
-    case 13:
+    case 20:
+      return S.Array(__S(1779, __c55, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          fullyQualifiedDomainName: S.optional(S.String),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsAutomationInfo" });
-    case 14:
-      return S.Array(__S(1741, __c54, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          consumerNetworkStatus: S.optional(S.String),
-          serviceConnectionPolicy: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          serviceConnectionPolicyCreationState: S.optional(S.String),
-          dnsAutomationInfos: S.optional(__S(1742, __c54, 14)),
-          consumerProject: S.optional(S.String),
-          consumerNetwork: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PscAutoConnectionConfig" });
-    case 16:
-      return S.Array(__S(1743, __c54, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          allowedConsumerProjects: S.optional(__S(1440, __c45, 0)),
-          serviceAttachmentLink: S.optional(S.String),
           pscDnsName: S.optional(S.String),
-          pscInterfaceConfigs: S.optional(__S(1740, __c54, 12)),
-          pscAutoConnectionPolicyState: S.optional(S.String),
-          pscAutoConnections: S.optional(__S(1744, __c54, 16)),
+          pscAutoConnections: S.optional(__S(1778, __c55, 18)),
           pscAutoDnsState: S.optional(S.String),
+          pscInterfaceConfigs: S.optional(__S(1780, __c55, 20)),
+          pscAutoConnectionPolicyState: S.optional(S.String),
+          serviceAttachmentLink: S.optional(S.String),
+          allowedConsumerProjects: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "PscInstanceConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          trackActiveQueries: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          preserveComments: S.optional(S.Boolean),
-          trackClientAddress: S.optional(S.Boolean),
-          recordApplicationTags: S.optional(S.Boolean),
-          assistiveExperiencesEnabled: S.optional(S.Boolean),
-          trackWaitEventTypes: S.optional(S.Boolean),
-          trackWaitEvents: S.optional(S.Boolean),
-          trackActiveQueryPlan: S.optional(S.Boolean),
-          maxQueryStringLength: S.optional(S.Number),
-          queryPlansPerMinute: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ObservabilityInstanceInfo" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          isHotStandby: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          ip: S.optional(S.String),
-          zoneId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Node" });
-    case 20:
-      return S.Array(__S(1747, __c54, 19));
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           cidrRange: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthorizedNetwork" });
-    case 22:
-      return S.Array(__S(1749, __c54, 21));
     case 23:
-      return S.suspend(() =>
-        S.Struct({
-          enableOutboundPublicIp: S.optional(S.Boolean),
-          network: S.optional(S.String),
-          allocatedIpRangeOverride: S.optional(S.String),
-          authorizedExternalNetworks: S.optional(__S(1750, __c54, 22)),
-          enablePublicIp: S.optional(S.Boolean),
-          publicDnsEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "InstanceNetworkConfig" });
+      return S.Array(__S(1782, __c55, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          pscAutoDnsNames: S.optional(__S(1440, __c45, 0)),
-          serviceConnectionPolicy: S.optional(S.String),
-          effectivePscAutoConnectionPolicy: S.optional(S.Boolean),
-          effectivePscAutoDnsEnabled: S.optional(S.Boolean),
+          allocatedIpRangeOverride: S.optional(S.String),
+          enableOutboundPublicIp: S.optional(S.Boolean),
+          authorizedExternalNetworks: S.optional(__S(1783, __c55, 23)),
+          publicDnsEnabled: S.optional(S.Boolean),
+          network: S.optional(S.String),
+          enablePublicIp: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PscInstanceInfo" });
+      ).annotate({ identifier: "InstanceNetworkConfig" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          publicDnsName: S.optional(S.String),
+          trackClientAddress: S.optional(S.Boolean),
+          queryPlansPerMinute: S.optional(S.Number),
+          maxQueryStringLength: S.optional(S.Number),
+          assistiveExperiencesEnabled: S.optional(S.Boolean),
+          trackWaitEvents: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+          preserveComments: S.optional(S.Boolean),
+          trackActiveQueries: S.optional(S.Boolean),
+          trackWaitEventTypes: S.optional(S.Boolean),
+          recordApplicationTags: S.optional(S.Boolean),
+          trackActiveQueryPlan: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "InstanceNetworkInfo" });
+      ).annotate({ identifier: "ObservabilityInstanceConfig" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          cpuCount: S.optional(S.Number),
-          machineType: S.optional(S.String),
+          mode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MachineConfig" });
+      ).annotate({ identifier: "UpdatePolicy" });
     case 27:
-      return S.suspend(() =>
-        S.Struct({
-          recordApplicationTags: S.optional(S.Boolean),
-          recordClientAddress: S.optional(S.Boolean),
-          queryPlansPerMinute: S.optional(S.Number),
-          queryStringLength: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "QueryInsightsInstanceConfig" });
+      return S.Array(__S(1772, __c55, 12));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          gcaEntitlement: S.optional(S.String),
+          machineType: S.optional(S.String),
+          cpuCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GCAInstanceConfig" });
+      ).annotate({ identifier: "MachineConfig" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          assistiveExperiencesEnabled: S.optional(S.Boolean),
           queryPlansPerMinute: S.optional(S.Number),
-          recordClientAddress: S.optional(S.Boolean),
-          queryStringLength: S.optional(S.Number),
+          trackActiveQueries: S.optional(S.Boolean),
           recordApplicationTags: S.optional(S.Boolean),
+          maxQueryStringLength: S.optional(S.Number),
+          trackWaitEvents: S.optional(S.Boolean),
+          trackActiveQueryPlan: S.optional(S.Boolean),
+          trackClientAddress: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+          preserveComments: S.optional(S.Boolean),
+          trackWaitEventTypes: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "QueryInsightsInstanceInfo" });
+      ).annotate({ identifier: "ObservabilityInstanceInfo" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          clientConnectionConfig: S.optional(__S(1728, __c54, 0)),
-          connectionPoolConfig: S.optional(__S(1729, __c54, 1)),
-          name: S.optional(S.String),
-          observabilityConfig: S.optional(__S(1730, __c54, 2)),
-          readPoolConfig: S.optional(__S(1737, __c54, 9)),
-          createTime: S.optional(S.String),
-          updatePolicy: S.optional(__S(1738, __c54, 10)),
-          state: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          instanceType: S.optional(S.String),
-          publicIpAddress: S.optional(S.String),
-          pscInstanceConfig: S.optional(__S(1745, __c54, 17)),
-          displayName: S.optional(S.String),
-          observabilityInstanceInfo: S.optional(__S(1746, __c54, 18)),
-          nodes: S.optional(__S(1748, __c54, 20)),
-          geminiConfig: S.optional(__S(1664, __c52, 0)),
-          reconciling: S.optional(S.Boolean),
-          databaseFlags: S.optional(__S(1536, __c48, 0)),
-          maintenanceVersionName: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          networkConfig: S.optional(__S(1751, __c54, 23)),
-          pscInstanceInfo: S.optional(__S(1752, __c54, 24)),
-          networkInfo: S.optional(__S(1753, __c54, 25)),
-          etag: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          labels: S.optional(__S(1536, __c48, 0)),
-          dataApiAccess: S.optional(S.String),
-          machineConfig: S.optional(__S(1754, __c54, 26)),
-          queryInsightsConfig: S.optional(__S(1755, __c54, 27)),
           activationPolicy: S.optional(S.String),
-          gcaConfig: S.optional(__S(1756, __c54, 28)),
-          queryInsightsInfo: S.optional(__S(1757, __c54, 29)),
-          outboundPublicIpAddresses: S.optional(__S(1440, __c45, 0)),
-          uid: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          deleteTime: S.optional(S.String),
+          databaseFlags: S.optional(__S(1568, __c49, 0)),
+          clientConnectionConfig: S.optional(__S(1760, __c55, 0)),
+          gcaConfig: S.optional(__S(1761, __c55, 1)),
+          connectionPoolConfig: S.optional(__S(1762, __c55, 2)),
+          readPoolConfig: S.optional(__S(1769, __c55, 9)),
+          annotations: S.optional(__S(1568, __c49, 0)),
+          networkInfo: S.optional(__S(1770, __c55, 10)),
+          dataApiAccess: S.optional(S.String),
           availabilityType: S.optional(S.String),
-          ipAddress: S.optional(S.String),
+          geminiConfig: S.optional(__S(1697, __c53, 1)),
+          pscInstanceInfo: S.optional(__S(1771, __c55, 11)),
+          uid: S.optional(S.String),
+          writableNode: S.optional(__S(1772, __c55, 12)),
           gceZone: S.optional(S.String),
-          annotations: S.optional(__S(1536, __c48, 0)),
-          writableNode: S.optional(__S(1747, __c54, 19)),
+          displayName: S.optional(S.String),
+          queryInsightsConfig: S.optional(__S(1773, __c55, 13)),
+          etag: S.optional(S.String),
+          queryInsightsInfo: S.optional(__S(1774, __c55, 14)),
+          createTime: S.optional(S.String),
+          pscInstanceConfig: S.optional(__S(1781, __c55, 21)),
+          networkConfig: S.optional(__S(1784, __c55, 24)),
+          satisfiesPzs: S.optional(S.Boolean),
+          observabilityConfig: S.optional(__S(1785, __c55, 25)),
+          updateTime: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          updatePolicy: S.optional(__S(1786, __c55, 26)),
+          publicIpAddress: S.optional(S.String),
+          outboundPublicIpAddresses: S.optional(__S(1472, __c46, 0)),
+          nodes: S.optional(__S(1787, __c55, 27)),
+          labels: S.optional(__S(1568, __c49, 0)),
+          maintenanceVersionName: S.optional(S.String),
+          name: S.optional(S.String),
+          machineConfig: S.optional(__S(1788, __c55, 28)),
+          instanceType: S.optional(S.String),
+          state: S.optional(S.String),
+          observabilityInstanceInfo: S.optional(__S(1789, __c55, 29)),
         }),
       ).annotate({ identifier: "Instance" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1824, __c57, 0),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             userId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4609,31 +4601,31 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsClustersUsersRequest" });
   }
 }
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          userType: S.optional(S.String),
-          keepExtraRoles: S.optional(S.Boolean),
-          databaseRoles: S.optional(__S(1440, __c45, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "User" });
-  }
-}
 function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          keepExtraRoles: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          userType: S.optional(S.String),
+          databaseRoles: S.optional(__S(1472, __c46, 0)),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "User" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1857, __c58, 1),
+          __S(1889, __c59, 1),
           S.Struct({
-            endpointId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            endpointId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4645,32 +4637,32 @@ function __c57(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsEndpointsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dnsName: S.optional(S.String),
           dnsRecordType: S.optional(S.String),
+          dnsName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DNSConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          targetInstances: S.optional(__S(1440, __c45, 0)),
-          name: S.optional(S.String),
-          uid: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          effectiveTargetInstances: S.optional(__S(1440, __c45, 0)),
-          dnsConfig: S.optional(__S(1856, __c58, 0)),
+          annotations: S.optional(__S(1568, __c49, 0)),
           state: S.optional(S.String),
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
+          targetInstances: S.optional(__S(1472, __c46, 0)),
           reconciling: S.optional(S.Boolean),
-          annotations: S.optional(__S(1536, __c48, 0)),
+          createTime: S.optional(S.String),
+          dnsConfig: S.optional(__S(1888, __c59, 0)),
+          uid: S.optional(S.String),
+          displayName: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          name: S.optional(S.String),
+          effectiveTargetInstances: S.optional(__S(1472, __c46, 0)),
           endpointType: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Endpoint" });
   }

@@ -1,0 +1,66 @@
+{
+  "description": "The spec leaves out the 401 \"Integration must generate a public key\" that GitHub returns for an App JWT while it holds no public key for the App, as for a few seconds after the App is created from a manifest (observed live on 2026-12-04 on GET /app/installations and GET /app/installations/{installation_id}).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#AppKeyNotReady",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 401,
+          "smithy.api#documentation": "GitHub holds no public key for the App that signed the JWT, so it refuses the JWT with a 401. A freshly created App gets this for a few seconds until its key propagates; retry the request.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 401,
+              "message": {
+                "includes": "Integration must generate a public key"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#ListInstallations/errors",
+      "value": [
+        {
+          "target": "com.github.apps#AppKeyNotReady"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#GetInstallation/errors",
+      "value": [
+        {
+          "target": "com.github.apps#AppKeyNotReady"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#SuspendInstallation/errors",
+      "value": [
+        {
+          "target": "com.github.apps#AppKeyNotReady"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#UnsuspendInstallation/errors",
+      "value": [
+        {
+          "target": "com.github.apps#AppKeyNotReady"
+        }
+      ]
+    }
+  ]
+}

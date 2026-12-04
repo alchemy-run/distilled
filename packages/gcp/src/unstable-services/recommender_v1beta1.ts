@@ -87,20 +87,14 @@ export interface GetBillingAccountsLocationsInsightTypesInsightsRequest {
   /** Required. Name of the insight. */
   name: string;
 }
-export type GoogleCloudRecommenderV1beta1InsightStateInfoStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "ACCEPTED"
-  | "DISMISSED";
-export type StringMap = { [key: string]: string | undefined };
-/** Information related to insight state. */
-export interface GoogleCloudRecommenderV1beta1InsightStateInfo {
-  /** Insight state. */
-  state?: GoogleCloudRecommenderV1beta1InsightStateInfoStateEnum | undefined;
-  /** A map of metadata for the state, provided by user or automations systems. */
-  stateMetadata?: StringMap | undefined;
-}
 export type StringList = Array<string>;
+/** Reference to an associated recommendation. */
+export interface GoogleCloudRecommenderV1beta1InsightRecommendationReference {
+  /** Recommendation resource name, e.g. projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/recommendations/[RECOMMENDATION_ID] */
+  recommendation?: string | undefined;
+}
+export type GoogleCloudRecommenderV1beta1InsightRecommendationReferenceList =
+  Array<GoogleCloudRecommenderV1beta1InsightRecommendationReference>;
 export type GoogleCloudRecommenderV1beta1InsightCategoryEnum =
   | "CATEGORY_UNSPECIFIED"
   | "COST"
@@ -109,13 +103,6 @@ export type GoogleCloudRecommenderV1beta1InsightCategoryEnum =
   | "MANAGEABILITY"
   | "SUSTAINABILITY"
   | "RELIABILITY";
-/** Reference to an associated recommendation. */
-export interface GoogleCloudRecommenderV1beta1InsightRecommendationReference {
-  /** Recommendation resource name, e.g. projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/recommendations/[RECOMMENDATION_ID] */
-  recommendation?: string | undefined;
-}
-export type GoogleCloudRecommenderV1beta1InsightRecommendationReferenceList =
-  Array<GoogleCloudRecommenderV1beta1InsightRecommendationReference>;
 export type GoogleCloudRecommenderV1beta1InsightSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "LOW"
@@ -123,39 +110,138 @@ export type GoogleCloudRecommenderV1beta1InsightSeverityEnum =
   | "HIGH"
   | "CRITICAL";
 export type DocumentMap = { [key: string]: unknown | undefined };
+export type StringMap = { [key: string]: string | undefined };
+export type GoogleCloudRecommenderV1beta1InsightStateInfoStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "ACCEPTED"
+  | "DISMISSED";
+/** Information related to insight state. */
+export interface GoogleCloudRecommenderV1beta1InsightStateInfo {
+  /** A map of metadata for the state, provided by user or automations systems. */
+  stateMetadata?: StringMap | undefined;
+  /** Insight state. */
+  state?: GoogleCloudRecommenderV1beta1InsightStateInfoStateEnum | undefined;
+}
 /** An insight along with the information used to derive the insight. The insight may have associated recommendations as well. */
 export interface GoogleCloudRecommenderV1beta1Insight {
-  /** Information state and metadata. */
-  stateInfo?: GoogleCloudRecommenderV1beta1InsightStateInfo | undefined;
-  /** Free-form human readable summary in English. The maximum length is 500 characters. */
-  description?: string | undefined;
-  /** Fully qualified resource names that this insight is targeting. */
-  targetResources?: StringList | undefined;
-  /** Category being targeted by the insight. */
-  category?: GoogleCloudRecommenderV1beta1InsightCategoryEnum | undefined;
-  /** Observation period that led to the insight. The source data used to generate the insight ends at last_refresh_time and begins at (last_refresh_time - observation_period). */
-  observationPeriod?: string | undefined;
   /** Identifier. Name of the insight. */
   name?: string | undefined;
-  /** Timestamp of the latest data used to generate the insight. */
-  lastRefreshTime?: string | undefined;
-  /** Fingerprint of the Insight. Provides optimistic locking when updating states. */
-  etag?: string | undefined;
+  /** Observation period that led to the insight. The source data used to generate the insight ends at last_refresh_time and begins at (last_refresh_time - observation_period). */
+  observationPeriod?: string | undefined;
+  /** Insight subtype. Insight content schema will be stable for a given subtype. */
+  insightSubtype?: string | undefined;
+  /** Fully qualified resource names that this insight is targeting. */
+  targetResources?: StringList | undefined;
   /** Recommendations derived from this insight. */
   associatedRecommendations?:
     | GoogleCloudRecommenderV1beta1InsightRecommendationReferenceList
     | undefined;
+  /** Free-form human readable summary in English. The maximum length is 500 characters. */
+  description?: string | undefined;
+  /** Fingerprint of the Insight. Provides optimistic locking when updating states. */
+  etag?: string | undefined;
+  /** Category being targeted by the insight. */
+  category?: GoogleCloudRecommenderV1beta1InsightCategoryEnum | undefined;
   /** Insight's severity. */
   severity?: GoogleCloudRecommenderV1beta1InsightSeverityEnum | undefined;
-  /** Insight subtype. Insight content schema will be stable for a given subtype. */
-  insightSubtype?: string | undefined;
+  /** Timestamp of the latest data used to generate the insight. */
+  lastRefreshTime?: string | undefined;
   /** A struct of custom fields to explain the insight. Example: "grantedPermissionsCount": "1000" */
   content?: DocumentMap | undefined;
+  /** Information state and metadata. */
+  stateInfo?: GoogleCloudRecommenderV1beta1InsightStateInfo | undefined;
 }
 export interface GetBillingAccountsLocationsRecommendersRecommendationsRequest {
   /** Required. Name of the recommendation. */
   name: string;
 }
+/** Contains metadata about how much sustainability a recommendation can save or incur. */
+export interface GoogleCloudRecommenderV1beta1SustainabilityProjection {
+  /** Carbon Footprint generated in kg of CO2 equivalent. Chose kg_c_o2e so that the name renders correctly in camelCase (kgCO2e). */
+  kgCO2e?: number | undefined;
+  /** Duration for which this sustanability applies. */
+  duration?: string | undefined;
+}
+/** Contains various ways of describing the impact on Security. */
+export interface GoogleCloudRecommenderV1beta1SecurityProjection {
+  /** This field can be used by the recommender to define details specific to security impact. */
+  details?: DocumentMap | undefined;
+}
+export type GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnum =
+  | "RISK_TYPE_UNSPECIFIED"
+  | "SERVICE_DISRUPTION"
+  | "DATA_LOSS"
+  | "ACCESS_DENY";
+export type GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnumList =
+  Array<GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnum>;
+/** Contains information on the impact of a reliability recommendation. */
+export interface GoogleCloudRecommenderV1beta1ReliabilityProjection {
+  /** Reliability risks mitigated by this recommendation. */
+  risks?: GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnumList | undefined;
+  /** Per-recommender projection. */
+  details?: DocumentMap | undefined;
+}
+/** Represents an amount of money with its currency type. */
+export interface GoogleTypeMoney {
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+}
+export type GoogleCloudRecommenderV1beta1CostProjectionPricingTypeEnum =
+  | "PRICING_TYPE_UNSPECIFIED"
+  | "LIST_PRICE"
+  | "CUSTOM_PRICE";
+/** Contains metadata about how much money a recommendation can save or incur. */
+export interface GoogleCloudRecommenderV1beta1CostProjection {
+  /** An approximate projection on amount saved or amount incurred. Negative cost units indicate cost savings and positive cost units indicate increase. See google.type.Money documentation for positive/negative units. A user's permissions may affect whether the cost is computed using list prices or custom contract prices. */
+  cost?: GoogleTypeMoney | undefined;
+  /** How the cost is calculated. */
+  pricingType?: GoogleCloudRecommenderV1beta1CostProjectionPricingTypeEnum | undefined;
+  /** Duration for which this cost applies. */
+  duration?: string | undefined;
+  /** The approximate cost savings in the billing account's local currency. */
+  costInLocalCurrency?: GoogleTypeMoney | undefined;
+}
+export type GoogleCloudRecommenderV1beta1ImpactCategoryEnum =
+  | "CATEGORY_UNSPECIFIED"
+  | "COST"
+  | "SECURITY"
+  | "PERFORMANCE"
+  | "MANAGEABILITY"
+  | "SUSTAINABILITY"
+  | "RELIABILITY";
+/** Contains the impact a recommendation can have for a given category. */
+export interface GoogleCloudRecommenderV1beta1Impact {
+  /** The service that this impact is associated with. */
+  service?: string | undefined;
+  /** Use with CategoryType.SUSTAINABILITY */
+  sustainabilityProjection?: GoogleCloudRecommenderV1beta1SustainabilityProjection | undefined;
+  /** Use with CategoryType.SECURITY */
+  securityProjection?: GoogleCloudRecommenderV1beta1SecurityProjection | undefined;
+  /** Use with CategoryType.RELIABILITY */
+  reliabilityProjection?: GoogleCloudRecommenderV1beta1ReliabilityProjection | undefined;
+  /** Use with CategoryType.COST */
+  costProjection?: GoogleCloudRecommenderV1beta1CostProjection | undefined;
+  /** Category that is being targeted. */
+  category?: GoogleCloudRecommenderV1beta1ImpactCategoryEnum | undefined;
+}
+export type GoogleCloudRecommenderV1beta1RecommendationPriorityEnum =
+  | "PRIORITY_UNSPECIFIED"
+  | "P4"
+  | "P3"
+  | "P2"
+  | "P1";
+/** Reference to an associated insight. */
+export interface GoogleCloudRecommenderV1beta1RecommendationInsightReference {
+  /** Insight resource name, e.g. projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/insights/[INSIGHT_ID] */
+  insight?: string | undefined;
+}
+export type GoogleCloudRecommenderV1beta1RecommendationInsightReferenceList =
+  Array<GoogleCloudRecommenderV1beta1RecommendationInsightReference>;
 /** Contains various matching options for values for a GCP resource field. */
 export interface GoogleCloudRecommenderV1beta1ValueMatcher {
   /** To be used for full regex matching. The regular expression is using the Google RE2 syntax (https://github.com/google/re2/wiki/Syntax), so to be used with RE2::FullMatch */
@@ -166,26 +252,26 @@ export type GoogleCloudRecommenderV1beta1ValueMatcherMap = {
 };
 /** Contains an operation for a resource loosely based on the JSON-PATCH format with support for: * Custom filters for describing partial array patch. * Extended path values for describing nested arrays. * Custom fields for describing the resource for which the operation is being described. * Allows extension to custom operations not natively supported by RFC6902. See https://tools.ietf.org/html/rfc6902 for details on the original RFC. */
 export interface GoogleCloudRecommenderV1beta1Operation {
-  /** Can be set with action 'copy' or 'move' to indicate the source field within resource or source_resource, ignored if provided for other operation types. */
-  sourcePath?: string | undefined;
+  /** Path to the target field being operated on. If the operation is at the resource level, then path should be "/". This field is always populated. */
+  path?: string | undefined;
   /** Set of filters to apply if `path` refers to array elements or nested array elements in order to narrow down to a single unique element that is being tested/modified. This is intended to be an exact match per filter. To perform advanced matching, use path_value_matchers. * Example: ``` { "/versions/*\/name" : "it-123" "/versions/*\/targetSize/percent": 20 } ``` * Example: ``` { "/bindings/*\/role": "roles/owner" "/bindings/*\/condition" : null } ``` * Example: ``` { "/bindings/*\/role": "roles/owner" "/bindings/*\/members/*" : ["x@example.com", "y@example.com"] } ``` When both path_filters and path_value_matchers are set, an implicit AND must be performed. */
   pathFilters?: DocumentMap | undefined;
   /** Type of GCP resource being modified/tested. This field is always populated. Example: cloudresourcemanager.googleapis.com/Project, compute.googleapis.com/Instance */
   resourceType?: string | undefined;
-  /** Similar to path_filters, this contains set of filters to apply if `path` field refers to array elements. This is meant to support value matching beyond exact match. To perform exact match, use path_filters. When both path_filters and path_value_matchers are set, an implicit AND must be performed. */
-  pathValueMatchers?: GoogleCloudRecommenderV1beta1ValueMatcherMap | undefined;
-  /** Value for the `path` field. Will be set for actions:'add'/'replace'. Maybe set for action: 'test'. Either this or `value_matcher` will be set for 'test' operation. An exact match must be performed. */
-  value?: unknown | undefined;
-  /** Can be set for action 'test' for advanced matching for the value of 'path' field. Either this or `value` will be set for 'test' operation. */
-  valueMatcher?: GoogleCloudRecommenderV1beta1ValueMatcher | undefined;
-  /** Contains the fully qualified resource name. This field is always populated. ex: //cloudresourcemanager.googleapis.com/projects/foo. */
-  resource?: string | undefined;
   /** Can be set with action 'copy' to copy resource configuration across different resources of the same type. Example: A resource clone can be done via action = 'copy', path = "/", from = "/", source_resource = and resource_name = . This field is empty for all other values of `action`. */
   sourceResource?: string | undefined;
+  /** Can be set with action 'copy' or 'move' to indicate the source field within resource or source_resource, ignored if provided for other operation types. */
+  sourcePath?: string | undefined;
   /** Type of this operation. Contains one of 'add', 'remove', 'replace', 'move', 'copy', 'test' and 'custom' operations. This field is case-insensitive and always populated. */
   action?: string | undefined;
-  /** Path to the target field being operated on. If the operation is at the resource level, then path should be "/". This field is always populated. */
-  path?: string | undefined;
+  /** Contains the fully qualified resource name. This field is always populated. ex: //cloudresourcemanager.googleapis.com/projects/foo. */
+  resource?: string | undefined;
+  /** Value for the `path` field. Will be set for actions:'add'/'replace'. Maybe set for action: 'test'. Either this or `value_matcher` will be set for 'test' operation. An exact match must be performed. */
+  value?: unknown | undefined;
+  /** Similar to path_filters, this contains set of filters to apply if `path` field refers to array elements. This is meant to support value matching beyond exact match. To perform exact match, use path_filters. When both path_filters and path_value_matchers are set, an implicit AND must be performed. */
+  pathValueMatchers?: GoogleCloudRecommenderV1beta1ValueMatcherMap | undefined;
+  /** Can be set for action 'test' for advanced matching for the value of 'path' field. Either this or `value` will be set for 'test' operation. */
+  valueMatcher?: GoogleCloudRecommenderV1beta1ValueMatcher | undefined;
 }
 export type GoogleCloudRecommenderV1beta1OperationList =
   Array<GoogleCloudRecommenderV1beta1Operation>;
@@ -203,13 +289,7 @@ export interface GoogleCloudRecommenderV1beta1RecommendationContent {
   /** Operations to one or more Google Cloud resources grouped in such a way that, all operations within one group are expected to be performed atomically and in an order. */
   operationGroups?: GoogleCloudRecommenderV1beta1OperationGroupList | undefined;
 }
-/** Reference to an associated insight. */
-export interface GoogleCloudRecommenderV1beta1RecommendationInsightReference {
-  /** Insight resource name, e.g. projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/insights/[INSIGHT_ID] */
-  insight?: string | undefined;
-}
-export type GoogleCloudRecommenderV1beta1RecommendationInsightReferenceList =
-  Array<GoogleCloudRecommenderV1beta1RecommendationInsightReference>;
+export type GoogleCloudRecommenderV1beta1ImpactList = Array<GoogleCloudRecommenderV1beta1Impact>;
 export type GoogleCloudRecommenderV1beta1RecommendationStateInfoStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -219,119 +299,39 @@ export type GoogleCloudRecommenderV1beta1RecommendationStateInfoStateEnum =
   | "DISMISSED";
 /** Information for state. Contains state and metadata. */
 export interface GoogleCloudRecommenderV1beta1RecommendationStateInfo {
-  /** A map of metadata for the state, provided by user or automations systems. */
-  stateMetadata?: StringMap | undefined;
   /** The state of the recommendation, Eg ACTIVE, SUCCEEDED, FAILED. */
   state?: GoogleCloudRecommenderV1beta1RecommendationStateInfoStateEnum | undefined;
+  /** A map of metadata for the state, provided by user or automations systems. */
+  stateMetadata?: StringMap | undefined;
 }
-/** Represents an amount of money with its currency type. */
-export interface GoogleTypeMoney {
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-}
-export type GoogleCloudRecommenderV1beta1CostProjectionPricingTypeEnum =
-  | "PRICING_TYPE_UNSPECIFIED"
-  | "LIST_PRICE"
-  | "CUSTOM_PRICE";
-/** Contains metadata about how much money a recommendation can save or incur. */
-export interface GoogleCloudRecommenderV1beta1CostProjection {
-  /** An approximate projection on amount saved or amount incurred. Negative cost units indicate cost savings and positive cost units indicate increase. See google.type.Money documentation for positive/negative units. A user's permissions may affect whether the cost is computed using list prices or custom contract prices. */
-  cost?: GoogleTypeMoney | undefined;
-  /** How the cost is calculated. */
-  pricingType?: GoogleCloudRecommenderV1beta1CostProjectionPricingTypeEnum | undefined;
-  /** Duration for which this cost applies. */
-  duration?: string | undefined;
-  /** The approximate cost savings in the billing account's local currency. */
-  costInLocalCurrency?: GoogleTypeMoney | undefined;
-}
-/** Contains various ways of describing the impact on Security. */
-export interface GoogleCloudRecommenderV1beta1SecurityProjection {
-  /** This field can be used by the recommender to define details specific to security impact. */
-  details?: DocumentMap | undefined;
-}
-export type GoogleCloudRecommenderV1beta1ImpactCategoryEnum =
-  | "CATEGORY_UNSPECIFIED"
-  | "COST"
-  | "SECURITY"
-  | "PERFORMANCE"
-  | "MANAGEABILITY"
-  | "SUSTAINABILITY"
-  | "RELIABILITY";
-export type GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnum =
-  | "RISK_TYPE_UNSPECIFIED"
-  | "SERVICE_DISRUPTION"
-  | "DATA_LOSS"
-  | "ACCESS_DENY";
-export type GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnumList =
-  Array<GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnum>;
-/** Contains information on the impact of a reliability recommendation. */
-export interface GoogleCloudRecommenderV1beta1ReliabilityProjection {
-  /** Per-recommender projection. */
-  details?: DocumentMap | undefined;
-  /** Reliability risks mitigated by this recommendation. */
-  risks?: GoogleCloudRecommenderV1beta1ReliabilityProjectionRisksItemEnumList | undefined;
-}
-/** Contains metadata about how much sustainability a recommendation can save or incur. */
-export interface GoogleCloudRecommenderV1beta1SustainabilityProjection {
-  /** Duration for which this sustanability applies. */
-  duration?: string | undefined;
-  /** Carbon Footprint generated in kg of CO2 equivalent. Chose kg_c_o2e so that the name renders correctly in camelCase (kgCO2e). */
-  kgCO2e?: number | undefined;
-}
-/** Contains the impact a recommendation can have for a given category. */
-export interface GoogleCloudRecommenderV1beta1Impact {
-  /** Use with CategoryType.COST */
-  costProjection?: GoogleCloudRecommenderV1beta1CostProjection | undefined;
-  /** Use with CategoryType.SECURITY */
-  securityProjection?: GoogleCloudRecommenderV1beta1SecurityProjection | undefined;
-  /** Category that is being targeted. */
-  category?: GoogleCloudRecommenderV1beta1ImpactCategoryEnum | undefined;
-  /** Use with CategoryType.RELIABILITY */
-  reliabilityProjection?: GoogleCloudRecommenderV1beta1ReliabilityProjection | undefined;
-  /** Use with CategoryType.SUSTAINABILITY */
-  sustainabilityProjection?: GoogleCloudRecommenderV1beta1SustainabilityProjection | undefined;
-  /** The service that this impact is associated with. */
-  service?: string | undefined;
-}
-export type GoogleCloudRecommenderV1beta1ImpactList = Array<GoogleCloudRecommenderV1beta1Impact>;
-export type GoogleCloudRecommenderV1beta1RecommendationPriorityEnum =
-  | "PRIORITY_UNSPECIFIED"
-  | "P4"
-  | "P3"
-  | "P2"
-  | "P1";
 /** A recommendation along with a suggested action. E.g., a rightsizing recommendation for an underutilized VM, IAM role recommendations, etc */
 export interface GoogleCloudRecommenderV1beta1Recommendation {
-  /** Content of the recommendation describing recommended changes to resources. */
-  content?: GoogleCloudRecommenderV1beta1RecommendationContent | undefined;
-  /** Insights that led to this recommendation. */
-  associatedInsights?: GoogleCloudRecommenderV1beta1RecommendationInsightReferenceList | undefined;
   /** Fully qualified resource names that this recommendation is targeting. */
   targetResources?: StringList | undefined;
-  /** Identifier. Name of recommendation. */
-  name?: string | undefined;
-  /** Information for state. Contains state and metadata. */
-  stateInfo?: GoogleCloudRecommenderV1beta1RecommendationStateInfo | undefined;
-  /** Fingerprint of the Recommendation. Provides optimistic locking when updating states. */
-  etag?: string | undefined;
-  /** Corresponds to a mutually exclusive group ID within a recommender. A non-empty ID indicates that the recommendation belongs to a mutually exclusive group. This means that only one recommendation within the group is suggested to be applied. */
-  xorGroupId?: string | undefined;
-  /** Optional set of additional impact that this recommendation may have when trying to optimize for the primary category. These may be positive or negative. */
-  additionalImpact?: GoogleCloudRecommenderV1beta1ImpactList | undefined;
   /** Last time this recommendation was refreshed by the system that created it in the first place. */
   lastRefreshTime?: string | undefined;
-  /** Recommendation's priority. */
-  priority?: GoogleCloudRecommenderV1beta1RecommendationPriorityEnum | undefined;
+  /** Corresponds to a mutually exclusive group ID within a recommender. A non-empty ID indicates that the recommendation belongs to a mutually exclusive group. This means that only one recommendation within the group is suggested to be applied. */
+  xorGroupId?: string | undefined;
+  /** Identifier. Name of recommendation. */
+  name?: string | undefined;
   /** Free-form human readable summary in English. The maximum length is 500 characters. */
   description?: string | undefined;
-  /** Contains an identifier for a subtype of recommendations produced for the same recommender. Subtype is a function of content and impact, meaning a new subtype might be added when significant changes to `content` or `primary_impact.category` are introduced. See the Recommenders section to see a list of subtypes for a given Recommender. Examples: For recommender = "google.iam.policy.Recommender", recommender_subtype can be one of "REMOVE_ROLE"/"REPLACE_ROLE" */
-  recommenderSubtype?: string | undefined;
   /** The primary impact that this recommendation can have while trying to optimize for one category. */
   primaryImpact?: GoogleCloudRecommenderV1beta1Impact | undefined;
+  /** Recommendation's priority. */
+  priority?: GoogleCloudRecommenderV1beta1RecommendationPriorityEnum | undefined;
+  /** Insights that led to this recommendation. */
+  associatedInsights?: GoogleCloudRecommenderV1beta1RecommendationInsightReferenceList | undefined;
+  /** Contains an identifier for a subtype of recommendations produced for the same recommender. Subtype is a function of content and impact, meaning a new subtype might be added when significant changes to `content` or `primary_impact.category` are introduced. See the Recommenders section to see a list of subtypes for a given Recommender. Examples: For recommender = "google.iam.policy.Recommender", recommender_subtype can be one of "REMOVE_ROLE"/"REPLACE_ROLE" */
+  recommenderSubtype?: string | undefined;
+  /** Fingerprint of the Recommendation. Provides optimistic locking when updating states. */
+  etag?: string | undefined;
+  /** Content of the recommendation describing recommended changes to resources. */
+  content?: GoogleCloudRecommenderV1beta1RecommendationContent | undefined;
+  /** Optional set of additional impact that this recommendation may have when trying to optimize for the primary category. These may be positive or negative. */
+  additionalImpact?: GoogleCloudRecommenderV1beta1ImpactList | undefined;
+  /** Information for state. Contains state and metadata. */
+  stateInfo?: GoogleCloudRecommenderV1beta1RecommendationStateInfo | undefined;
 }
 export interface GetConfigBillingAccountsLocationsInsightTypesRequest {
   /** Required. Name of the InsightTypeConfig to get. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` */
@@ -344,22 +344,22 @@ export interface GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig {
 }
 /** Configuration for an InsightType. */
 export interface GoogleCloudRecommenderV1beta1InsightTypeConfig {
-  /** Last time when the config was updated. */
-  updateTime?: string | undefined;
   /** Fingerprint of the InsightTypeConfig. Provides optimistic locking when updating. */
   etag?: string | undefined;
-  /** InsightTypeGenerationConfig which configures the generation of insights for this insight type. */
-  insightTypeGenerationConfig?:
-    | GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig
-    | undefined;
+  /** Identifier. Name of insight type config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config */
+  name?: string | undefined;
   /** Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
   annotations?: StringMap | undefined;
   /** Output only. Immutable. The revision ID of the config. A new revision is committed whenever the config is changed in any way. The format is an 8-character hexadecimal string. */
   revisionId?: string | undefined;
-  /** Identifier. Name of insight type config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config */
-  name?: string | undefined;
+  /** InsightTypeGenerationConfig which configures the generation of insights for this insight type. */
+  insightTypeGenerationConfig?:
+    | GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig
+    | undefined;
   /** A user-settable field to provide a human-readable name to be used in user interfaces. */
   displayName?: string | undefined;
+  /** Last time when the config was updated. */
+  updateTime?: string | undefined;
 }
 export interface GetConfigBillingAccountsLocationsRecommendersRequest {
   /** Required. Name of the Recommendation Config to get. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config` * `projects/[PROJECT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config` */
@@ -372,22 +372,22 @@ export interface GoogleCloudRecommenderV1beta1RecommenderGenerationConfig {
 }
 /** Configuration for a Recommender. */
 export interface GoogleCloudRecommenderV1beta1RecommenderConfig {
-  /** Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
-  annotations?: StringMap | undefined;
-  /** Last time when the config was updated. */
-  updateTime?: string | undefined;
-  /** A user-settable field to provide a human-readable name to be used in user interfaces. */
-  displayName?: string | undefined;
-  /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
-  name?: string | undefined;
-  /** Fingerprint of the RecommenderConfig. Provides optimistic locking when updating. */
-  etag?: string | undefined;
   /** RecommenderGenerationConfig which configures the Generation of recommendations for this recommender. */
   recommenderGenerationConfig?:
     | GoogleCloudRecommenderV1beta1RecommenderGenerationConfig
     | undefined;
   /** Output only. Immutable. The revision ID of the config. A new revision is committed whenever the config is changed in any way. The format is an 8-character hexadecimal string. */
   revisionId?: string | undefined;
+  /** Allows clients to store small amounts of arbitrary data. Annotations must follow the Kubernetes syntax. The total size of all keys and values combined is limited to 256k. Key can have 2 segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS subdomain. Name must be 63 characters or less, begin and end with alphanumerics, with dashes (-), underscores (_), dots (.), and alphanumerics between. */
+  annotations?: StringMap | undefined;
+  /** A user-settable field to provide a human-readable name to be used in user interfaces. */
+  displayName?: string | undefined;
+  /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
+  name?: string | undefined;
+  /** Last time when the config was updated. */
+  updateTime?: string | undefined;
+  /** Fingerprint of the RecommenderConfig. Provides optimistic locking when updating. */
+  etag?: string | undefined;
 }
 export interface GetConfigOrganizationsLocationsInsightTypesRequest {
   /** Required. Name of the InsightTypeConfig to get. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config` */
@@ -430,47 +430,47 @@ export interface GetProjectsLocationsRecommendersRecommendationsRequest {
   name: string;
 }
 export interface ListBillingAccountsLocationsRequest {
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
 }
 /** A resource that represents a Google Cloud location. */
 export interface GoogleCloudLocationLocation {
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
 }
 export type GoogleCloudLocationLocationList = Array<GoogleCloudLocationLocation>;
 /** The response message for Locations.ListLocations. */
 export interface GoogleCloudLocationListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: GoogleCloudLocationLocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsLocationsInsightTypesInsightsRequest {
-  /** Optional. Filter expression to restrict the insights returned. Supported filter fields: * `stateInfo.state` * `insightSubtype` * `severity` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `insightSubtype = PERMISSIONS_USAGE` * `severity = CRITICAL OR severity = HIGH` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (severity = CRITICAL OR severity = HIGH)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
-  filter?: string | undefined;
-  /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
-  parent: string;
   /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
   pageToken?: string | undefined;
+  /** Optional. Filter expression to restrict the insights returned. Supported filter fields: * `stateInfo.state` * `insightSubtype` * `severity` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `insightSubtype = PERMISSIONS_USAGE` * `severity = CRITICAL OR severity = HIGH` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (severity = CRITICAL OR severity = HIGH)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
+  filter?: string | undefined;
   /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
   pageSize?: number | undefined;
+  /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
+  parent: string;
 }
 export type GoogleCloudRecommenderV1beta1InsightList = Array<GoogleCloudRecommenderV1beta1Insight>;
 /** Response to the `ListInsights` method. */
@@ -481,43 +481,43 @@ export interface GoogleCloudRecommenderV1beta1ListInsightsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsLocationsRecommendersRecommendationsRequest {
-  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
-  pageSize?: number | undefined;
-  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
-  pageToken?: string | undefined;
   /** Filter expression to restrict the recommendations returned. Supported filter fields: * `state_info.state` * `recommenderSubtype` * `priority` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `recommenderSubtype = REMOVE_ROLE OR recommenderSubtype = REPLACE_ROLE` * `priority = P1 OR priority = P2` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (priority = P1 OR priority = P2)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
   filter?: string | undefined;
   /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ RECOMMENDER_ID refers to supported recommenders: https://cloud.google.com/recommender/docs/recommenders. */
   parent: string;
+  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudRecommenderV1beta1RecommendationList =
   Array<GoogleCloudRecommenderV1beta1Recommendation>;
 /** Response to the `ListRecommendations` method. */
 export interface GoogleCloudRecommenderV1beta1ListRecommendationsResponse {
-  /** A token that can be used to request the next page of results. This field is empty if there are no additional results. */
-  nextPageToken?: string | undefined;
   /** The set of recommendations for the `parent` resource. */
   recommendations?: GoogleCloudRecommenderV1beta1RecommendationList | undefined;
+  /** A token that can be used to request the next page of results. This field is empty if there are no additional results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListFoldersLocationsRequest {
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
 }
 export interface ListFoldersLocationsInsightTypesInsightsRequest {
+  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
+  pageToken?: string | undefined;
   /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
   parent: string;
   /** Optional. Filter expression to restrict the insights returned. Supported filter fields: * `stateInfo.state` * `insightSubtype` * `severity` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `insightSubtype = PERMISSIONS_USAGE` * `severity = CRITICAL OR severity = HIGH` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (severity = CRITICAL OR severity = HIGH)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
   filter?: string | undefined;
-  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
   pageSize?: number | undefined;
 }
@@ -532,10 +532,10 @@ export interface ListFoldersLocationsRecommendersRecommendationsRequest {
   pageToken?: string | undefined;
 }
 export interface ListInsightTypesRequest {
-  /** Optional. A page token, received from a previous `ListRecommenders` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. The number of InsightTypes to return per page. The service may return fewer than this value. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListRecommenders` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 /** The type of insight. */
 export interface GoogleCloudRecommenderV1beta1InsightType {
@@ -546,72 +546,72 @@ export type GoogleCloudRecommenderV1beta1InsightTypeList =
   Array<GoogleCloudRecommenderV1beta1InsightType>;
 /** Response for the `ListInsightTypes` method. Next ID: 3 */
 export interface GoogleCloudRecommenderV1beta1ListInsightTypesResponse {
-  /** The set of recommenders available */
-  insightTypes?: GoogleCloudRecommenderV1beta1InsightTypeList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The set of recommenders available */
+  insightTypes?: GoogleCloudRecommenderV1beta1InsightTypeList | undefined;
 }
 export interface ListOrganizationsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
 }
 export interface ListOrganizationsLocationsInsightTypesInsightsRequest {
-  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
-  pageSize?: number | undefined;
-  /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
-  parent: string;
   /** Optional. Filter expression to restrict the insights returned. Supported filter fields: * `stateInfo.state` * `insightSubtype` * `severity` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `insightSubtype = PERMISSIONS_USAGE` * `severity = CRITICAL OR severity = HIGH` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (severity = CRITICAL OR severity = HIGH)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
   filter?: string | undefined;
+  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
+  pageToken?: string | undefined;
+  /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
+  parent: string;
+  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
+  pageSize?: number | undefined;
 }
 export interface ListOrganizationsLocationsRecommendersRecommendationsRequest {
+  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
+  pageSize?: number | undefined;
   /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ RECOMMENDER_ID refers to supported recommenders: https://cloud.google.com/recommender/docs/recommenders. */
   parent: string;
-  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
-  pageToken?: string | undefined;
   /** Filter expression to restrict the recommendations returned. Supported filter fields: * `state_info.state` * `recommenderSubtype` * `priority` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `recommenderSubtype = REMOVE_ROLE OR recommenderSubtype = REPLACE_ROLE` * `priority = P1 OR priority = P2` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (priority = P1 OR priority = P2)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
   filter?: string | undefined;
-  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
-  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export interface ListProjectsLocationsInsightTypesInsightsRequest {
-  /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
-  parent: string;
   /** Optional. Filter expression to restrict the insights returned. Supported filter fields: * `stateInfo.state` * `insightSubtype` * `severity` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `insightSubtype = PERMISSIONS_USAGE` * `severity = CRITICAL OR severity = HIGH` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (severity = CRITICAL OR severity = HIGH)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
   filter?: string | undefined;
-  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
-  pageToken?: string | undefined;
+  /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ INSIGHT_TYPE_ID refers to supported insight types: https://cloud.google.com/recommender/docs/insights/insight-types. */
+  parent: string;
   /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
   pageSize?: number | undefined;
+  /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRecommendersRecommendationsRequest {
-  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
-  pageSize?: number | undefined;
-  /** Filter expression to restrict the recommendations returned. Supported filter fields: * `state_info.state` * `recommenderSubtype` * `priority` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `recommenderSubtype = REMOVE_ROLE OR recommenderSubtype = REPLACE_ROLE` * `priority = P1 OR priority = P2` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (priority = P1 OR priority = P2)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
-  filter?: string | undefined;
   /** Optional. If present, retrieves the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters must be identical to those in the previous call. */
   pageToken?: string | undefined;
+  /** Filter expression to restrict the recommendations returned. Supported filter fields: * `state_info.state` * `recommenderSubtype` * `priority` * `targetResources` Examples: * `stateInfo.state = ACTIVE OR stateInfo.state = DISMISSED` * `recommenderSubtype = REMOVE_ROLE OR recommenderSubtype = REPLACE_ROLE` * `priority = P1 OR priority = P2` * `targetResources : //compute.googleapis.com/projects/1234/zones/us-central1-a/instances/instance-1` * `stateInfo.state = ACTIVE AND (priority = P1 OR priority = P2)` The max allowed filter length is 500 characters. (These expressions are based on the filter language described at https://google.aip.dev/160) */
+  filter?: string | undefined;
+  /** Optional. The maximum number of results to return from this request. Non-positive values are ignored. If not specified, the server will determine the number of results to return. */
+  pageSize?: number | undefined;
   /** Required. The container resource on which to execute the request. Acceptable formats: * `projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]` LOCATION here refers to GCP Locations: https://cloud.google.com/about/locations/ RECOMMENDER_ID refers to supported recommenders: https://cloud.google.com/recommender/docs/recommenders. */
   parent: string;
 }
@@ -722,21 +722,25 @@ export interface MarkFailedProjectsLocationsRecommendersRecommendationsRequest e
   name: string;
 }
 /** Request for the `MarkRecommendationSucceeded` Method. */
-export type GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest =
-  GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest;
-export interface MarkSucceededBillingAccountsLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest {
+export interface GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest {
+  /** Required. Fingerprint of the Recommendation. Provides optimistic locking. */
+  etag?: string | undefined;
+  /** State properties to include with this state. Overwrites any existing `state_metadata`. Keys must match the regex `/^a-z0-9{0,62}$/`. Values must match the regex `/^[a-zA-Z0-9_./-]{0,255}$/`. */
+  stateMetadata?: StringMap | undefined;
+}
+export interface MarkSucceededBillingAccountsLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest {
   /** Required. Name of the recommendation. */
   name: string;
 }
-export interface MarkSucceededFoldersLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest {
+export interface MarkSucceededFoldersLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest {
   /** Required. Name of the recommendation. */
   name: string;
 }
-export interface MarkSucceededOrganizationsLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest {
+export interface MarkSucceededOrganizationsLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest {
   /** Required. Name of the recommendation. */
   name: string;
 }
-export interface MarkSucceededProjectsLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationClaimedRequest {
+export interface MarkSucceededProjectsLocationsRecommendersRecommendationsRequest extends GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest {
   /** Required. Name of the recommendation. */
   name: string;
 }
@@ -744,10 +748,10 @@ export interface UpdateConfigBillingAccountsLocationsInsightTypesRequest extends
   GoogleCloudRecommenderV1beta1InsightTypeConfig,
   "name"
 > {
-  /** Identifier. Name of insight type config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config */
-  name: string;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
+  /** Identifier. Name of insight type config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config */
+  name: string;
   /** If true, validate the request and preview the change, but do not actually update it. */
   validateOnly?: boolean | undefined;
 }
@@ -757,32 +761,32 @@ export interface UpdateConfigBillingAccountsLocationsRecommendersRequest extends
 > {
   /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
   name: string;
-  /** The list of fields to be updated. */
-  updateMask?: string | undefined;
   /** If true, validate the request and preview the change, but do not actually update it. */
   validateOnly?: boolean | undefined;
+  /** The list of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export interface UpdateConfigOrganizationsLocationsInsightTypesRequest extends Omit<
   GoogleCloudRecommenderV1beta1InsightTypeConfig,
   "name"
 > {
+  /** The list of fields to be updated. */
+  updateMask?: string | undefined;
   /** If true, validate the request and preview the change, but do not actually update it. */
   validateOnly?: boolean | undefined;
   /** Identifier. Name of insight type config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/insightTypes/[INSIGHT_TYPE_ID]/config */
   name: string;
-  /** The list of fields to be updated. */
-  updateMask?: string | undefined;
 }
 export interface UpdateConfigOrganizationsLocationsRecommendersRequest extends Omit<
   GoogleCloudRecommenderV1beta1RecommenderConfig,
   "name"
 > {
-  /** If true, validate the request and preview the change, but do not actually update it. */
-  validateOnly?: boolean | undefined;
-  /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
-  name: string;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
+  /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
+  name: string;
+  /** If true, validate the request and preview the change, but do not actually update it. */
+  validateOnly?: boolean | undefined;
 }
 export interface UpdateConfigProjectsLocationsInsightTypesRequest extends Omit<
   GoogleCloudRecommenderV1beta1InsightTypeConfig,
@@ -799,10 +803,10 @@ export interface UpdateConfigProjectsLocationsRecommendersRequest extends Omit<
   GoogleCloudRecommenderV1beta1RecommenderConfig,
   "name"
 > {
-  /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
-  name: string;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
+  /** Identifier. Name of recommender config. Eg, projects/[PROJECT_NUMBER]/locations/[LOCATION]/recommenders/[RECOMMENDER_ID]/config */
+  name: string;
   /** If true, validate the request and preview the change, but do not actually update it. */
   validateOnly?: boolean | undefined;
 }
@@ -843,11 +847,11 @@ export const getBillingAccountsLocationsRecommendersRecommendations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1600,
-    __c50,
+    1632,
+    __c51,
     0,
   ) as any as S.Schema<GetBillingAccountsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -865,11 +869,11 @@ export const getConfigBillingAccountsLocationsInsightTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1920,
-    __c60,
+    1952,
+    __c61,
     0,
   ) as any as S.Schema<GetConfigBillingAccountsLocationsInsightTypesRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -887,11 +891,11 @@ export const getConfigBillingAccountsLocationsRecommenders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2016,
-    __c63,
+    2048,
+    __c64,
     0,
   ) as any as S.Schema<GetConfigBillingAccountsLocationsRecommendersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -908,8 +912,8 @@ export const getConfigOrganizationsLocationsInsightTypes: API.OperationMethod<
   GetConfigOrganizationsLocationsInsightTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetConfigOrganizationsLocationsInsightTypesRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetConfigOrganizationsLocationsInsightTypesRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -926,8 +930,8 @@ export const getConfigOrganizationsLocationsRecommenders: API.OperationMethod<
   GetConfigOrganizationsLocationsRecommendersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetConfigOrganizationsLocationsRecommendersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetConfigOrganizationsLocationsRecommendersRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -945,7 +949,7 @@ export const getConfigProjectsLocationsInsightTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetConfigProjectsLocationsInsightTypesRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -963,7 +967,7 @@ export const getConfigProjectsLocationsRecommenders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<GetConfigProjectsLocationsRecommendersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -999,7 +1003,7 @@ export const getFoldersLocationsRecommendersRecommendations: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetFoldersLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1042,7 +1046,7 @@ export const getOrganizationsLocationsRecommendersRecommendations: API.Operation
     __c5,
     0,
   ) as any as S.Schema<GetOrganizationsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1085,7 +1089,7 @@ export const getProjectsLocationsRecommendersRecommendations: API.OperationMetho
     __c7,
     0,
   ) as any as S.Schema<GetProjectsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1567,7 +1571,7 @@ export const markClaimedBillingAccountsLocationsRecommendersRecommendations: API
     __c31,
     0,
   ) as any as S.Schema<MarkClaimedBillingAccountsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1595,7 +1599,7 @@ export const markClaimedFoldersLocationsRecommendersRecommendations: API.Operati
     __c32,
     0,
   ) as any as S.Schema<MarkClaimedFoldersLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1623,7 +1627,7 @@ export const markClaimedOrganizationsLocationsRecommendersRecommendations: API.O
     __c33,
     0,
   ) as any as S.Schema<MarkClaimedOrganizationsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1651,7 +1655,7 @@ export const markClaimedProjectsLocationsRecommendersRecommendations: API.Operat
     __c34,
     0,
   ) as any as S.Schema<MarkClaimedProjectsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1679,7 +1683,7 @@ export const markDismissedBillingAccountsLocationsRecommendersRecommendations: A
     __c39,
     0,
   ) as any as S.Schema<MarkDismissedBillingAccountsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1706,7 +1710,7 @@ export const markDismissedFoldersLocationsRecommendersRecommendations: API.Opera
     __c41,
     0,
   ) as any as S.Schema<MarkDismissedFoldersLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1733,7 +1737,7 @@ export const markDismissedOrganizationsLocationsRecommendersRecommendations: API
     __c42,
     0,
   ) as any as S.Schema<MarkDismissedOrganizationsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1760,7 +1764,7 @@ export const markDismissedProjectsLocationsRecommendersRecommendations: API.Oper
     __c43,
     0,
   ) as any as S.Schema<MarkDismissedProjectsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1787,7 +1791,7 @@ export const markFailedBillingAccountsLocationsRecommendersRecommendations: API.
     __c44,
     0,
   ) as any as S.Schema<MarkFailedBillingAccountsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1815,7 +1819,7 @@ export const markFailedFoldersLocationsRecommendersRecommendations: API.Operatio
     __c45,
     0,
   ) as any as S.Schema<MarkFailedFoldersLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1843,7 +1847,7 @@ export const markFailedOrganizationsLocationsRecommendersRecommendations: API.Op
     __c46,
     0,
   ) as any as S.Schema<MarkFailedOrganizationsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1871,7 +1875,7 @@ export const markFailedProjectsLocationsRecommendersRecommendations: API.Operati
     __c47,
     0,
   ) as any as S.Schema<MarkFailedProjectsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1899,7 +1903,7 @@ export const markSucceededBillingAccountsLocationsRecommendersRecommendations: A
     __c48,
     0,
   ) as any as S.Schema<MarkSucceededBillingAccountsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1923,11 +1927,11 @@ export const markSucceededFoldersLocationsRecommendersRecommendations: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c49,
+    1600,
+    __c50,
     0,
   ) as any as S.Schema<MarkSucceededFoldersLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1951,11 +1955,11 @@ export const markSucceededOrganizationsLocationsRecommendersRecommendations: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<MarkSucceededOrganizationsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1979,11 +1983,11 @@ export const markSucceededProjectsLocationsRecommendersRecommendations: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1696,
-    __c53,
+    1728,
+    __c54,
     0,
   ) as any as S.Schema<MarkSucceededProjectsLocationsRecommendersRecommendationsRequest>,
-  output: __S(1650, __c51, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
+  output: __S(1682, __c52, 18) as any as S.Schema<GoogleCloudRecommenderV1beta1Recommendation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2007,11 +2011,11 @@ export const updateConfigBillingAccountsLocationsInsightTypes: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<UpdateConfigBillingAccountsLocationsInsightTypesRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2034,11 +2038,11 @@ export const updateConfigBillingAccountsLocationsRecommenders: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1760,
-    __c55,
+    1792,
+    __c56,
     0,
   ) as any as S.Schema<UpdateConfigBillingAccountsLocationsRecommendersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2061,11 +2065,11 @@ export const updateConfigOrganizationsLocationsInsightTypes: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1792,
-    __c56,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<UpdateConfigOrganizationsLocationsInsightTypesRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2088,11 +2092,11 @@ export const updateConfigOrganizationsLocationsRecommenders: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1824,
-    __c57,
+    1856,
+    __c58,
     0,
   ) as any as S.Schema<UpdateConfigOrganizationsLocationsRecommendersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2114,8 +2118,8 @@ export const updateConfigProjectsLocationsInsightTypes: API.OperationMethod<
   UpdateConfigProjectsLocationsInsightTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateConfigProjectsLocationsInsightTypesRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UpdateConfigProjectsLocationsInsightTypesRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1InsightTypeConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2137,8 +2141,8 @@ export const updateConfigProjectsLocationsRecommenders: API.OperationMethod<
   UpdateConfigProjectsLocationsRecommendersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UpdateConfigProjectsLocationsRecommendersRequest>,
-  output: __S(2048, __c64, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateConfigProjectsLocationsRecommendersRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<GoogleCloudRecommenderV1beta1RecommenderConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2281,11 +2285,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2302,10 +2306,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
+          metadata: S.optional(__S(1216, __c38, 0)),
           locationId: S.optional(S.String),
           name: S.optional(S.String),
-          labels: S.optional(__S(1216, __c38, 0)),
-          metadata: S.optional(__S(1217, __c38, 1)),
+          labels: S.optional(__S(1217, __c38, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudLocationLocation" });
     case 1:
@@ -2313,8 +2317,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(289, __c9, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudLocationListLocationsResponse" });
   }
@@ -2324,10 +2328,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2356,10 +2360,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2373,12 +2377,12 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1650, __c51, 18));
+      return S.Array(__S(1682, __c52, 18));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           recommendations: S.optional(__S(416, __c13, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1ListRecommendationsResponse" });
   }
@@ -2388,9 +2392,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2408,9 +2412,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2446,8 +2450,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2459,8 +2463,8 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          insightTypes: S.optional(__S(577, __c18, 1)),
           nextPageToken: S.optional(S.String),
+          insightTypes: S.optional(__S(577, __c18, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1ListInsightTypesResponse" });
   }
@@ -2482,9 +2486,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2502,10 +2506,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2521,10 +2525,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2540,11 +2544,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1184, __c37, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2560,10 +2564,10 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2579,9 +2583,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2641,7 +2645,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateMetadata: S.optional(__S(1216, __c38, 0)),
+          stateMetadata: S.optional(__S(1217, __c38, 1)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1MarkInsightAcceptedRequest" });
@@ -2805,33 +2809,33 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          stateMetadata: S.optional(__S(1216, __c38, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1InsightStateInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           recommendation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1InsightRecommendationReference" });
+    case 1:
+      return S.Array(__S(1152, __c36, 0));
     case 2:
-      return S.Array(__S(1153, __c36, 1));
+      return S.suspend(() =>
+        S.Struct({
+          stateMetadata: S.optional(__S(1217, __c38, 1)),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1InsightStateInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          stateInfo: S.optional(__S(1152, __c36, 0)),
-          description: S.optional(S.String),
-          targetResources: S.optional(__S(1184, __c37, 0)),
-          category: S.optional(S.String),
-          observationPeriod: S.optional(S.String),
           name: S.optional(S.String),
-          lastRefreshTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          associatedRecommendations: S.optional(__S(1154, __c36, 2)),
-          severity: S.optional(S.String),
+          observationPeriod: S.optional(S.String),
           insightSubtype: S.optional(S.String),
-          content: S.optional(__S(1217, __c38, 1)),
+          targetResources: S.optional(__S(1184, __c37, 0)),
+          associatedRecommendations: S.optional(__S(1153, __c36, 1)),
+          description: S.optional(S.String),
+          etag: S.optional(S.String),
+          category: S.optional(S.String),
+          severity: S.optional(S.String),
+          lastRefreshTime: S.optional(S.String),
+          content: S.optional(__S(1216, __c38, 0)),
+          stateInfo: S.optional(__S(1154, __c36, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1Insight" });
   }
@@ -2845,9 +2849,9 @@ function __c37(j: number): any {
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Record(S.String, S.String);
   }
 }
 function __c39(j: number): any {
@@ -3027,7 +3031,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(864, __c27, 0),
+          __S(1568, __c49, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3047,8 +3051,19 @@ function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          etag: S.optional(S.String),
+          stateMetadata: S.optional(__S(1217, __c38, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1MarkRecommendationSucceededRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(864, __c27, 0),
+          __S(1568, __c49, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3062,7 +3077,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "MarkSucceededFoldersLocationsRecommendersRecommendationsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3078,48 +3093,58 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetBillingAccountsLocationsRecommendersRecommendationsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matchesPattern: S.optional(S.String),
+          kgCO2e: S.optional(S.Number),
+          duration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1ValueMatcher" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1SustainabilityProjection" });
     case 1:
-      return S.Record(S.String, __S(1632, __c51, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          sourcePath: S.optional(S.String),
-          pathFilters: S.optional(__S(1217, __c38, 1)),
-          resourceType: S.optional(S.String),
-          pathValueMatchers: S.optional(__S(1633, __c51, 1)),
-          value: S.optional(S.Unknown),
-          valueMatcher: S.optional(__S(1632, __c51, 0)),
-          resource: S.optional(S.String),
-          sourceResource: S.optional(S.String),
-          action: S.optional(S.String),
-          path: S.optional(S.String),
+          details: S.optional(__S(1216, __c38, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1Operation" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1SecurityProjection" });
+    case 2:
+      return S.Array(S.String);
     case 3:
-      return S.Array(__S(1634, __c51, 2));
+      return S.suspend(() =>
+        S.Struct({
+          risks: S.optional(__S(1666, __c52, 2)),
+          details: S.optional(__S(1216, __c38, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1ReliabilityProjection" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(1635, __c51, 3)),
+          units: S.optional(S.String),
+          nanos: S.optional(S.Number),
+          currencyCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1OperationGroup" });
+      ).annotate({ identifier: "GoogleTypeMoney" });
     case 5:
-      return S.Array(__S(1636, __c51, 4));
+      return S.suspend(() =>
+        S.Struct({
+          cost: S.optional(__S(1668, __c52, 4)),
+          pricingType: S.optional(S.String),
+          duration: S.optional(S.String),
+          costInLocalCurrency: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1CostProjection" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          overview: S.optional(__S(1217, __c38, 1)),
-          operationGroups: S.optional(__S(1637, __c51, 5)),
+          service: S.optional(S.String),
+          sustainabilityProjection: S.optional(__S(1664, __c52, 0)),
+          securityProjection: S.optional(__S(1665, __c52, 1)),
+          reliabilityProjection: S.optional(__S(1667, __c52, 3)),
+          costProjection: S.optional(__S(1669, __c52, 5)),
+          category: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1RecommendationContent" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1Impact" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3127,92 +3152,82 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1RecommendationInsightReference" });
     case 8:
-      return S.Array(__S(1639, __c51, 7));
+      return S.Array(__S(1671, __c52, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          stateMetadata: S.optional(__S(1216, __c38, 0)),
-          state: S.optional(S.String),
+          matchesPattern: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1RecommendationStateInfo" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1ValueMatcher" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          nanos: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleTypeMoney" });
+      return S.Record(S.String, __S(1673, __c52, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          cost: S.optional(__S(1642, __c51, 10)),
-          pricingType: S.optional(S.String),
-          duration: S.optional(S.String),
-          costInLocalCurrency: S.optional(__S(1642, __c51, 10)),
+          path: S.optional(S.String),
+          pathFilters: S.optional(__S(1216, __c38, 0)),
+          resourceType: S.optional(S.String),
+          sourceResource: S.optional(S.String),
+          sourcePath: S.optional(S.String),
+          action: S.optional(S.String),
+          resource: S.optional(S.String),
+          value: S.optional(S.Unknown),
+          pathValueMatchers: S.optional(__S(1674, __c52, 10)),
+          valueMatcher: S.optional(__S(1673, __c52, 9)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1CostProjection" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1Operation" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(__S(1217, __c38, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1SecurityProjection" });
+      return S.Array(__S(1675, __c52, 11));
     case 13:
-      return S.Array(S.String);
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(1217, __c38, 1)),
-          risks: S.optional(__S(1645, __c51, 13)),
+          operations: S.optional(__S(1676, __c52, 12)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1ReliabilityProjection" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1OperationGroup" });
+    case 14:
+      return S.Array(__S(1677, __c52, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
-          kgCO2e: S.optional(S.Number),
+          overview: S.optional(__S(1216, __c38, 0)),
+          operationGroups: S.optional(__S(1678, __c52, 14)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1SustainabilityProjection" });
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1RecommendationContent" });
     case 16:
+      return S.Array(__S(1670, __c52, 6));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          costProjection: S.optional(__S(1643, __c51, 11)),
-          securityProjection: S.optional(__S(1644, __c51, 12)),
-          category: S.optional(S.String),
-          reliabilityProjection: S.optional(__S(1646, __c51, 14)),
-          sustainabilityProjection: S.optional(__S(1647, __c51, 15)),
-          service: S.optional(S.String),
+          state: S.optional(S.String),
+          stateMetadata: S.optional(__S(1217, __c38, 1)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1Impact" });
-    case 17:
-      return S.Array(__S(1648, __c51, 16));
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1RecommendationStateInfo" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(1638, __c51, 6)),
-          associatedInsights: S.optional(__S(1640, __c51, 8)),
           targetResources: S.optional(__S(1184, __c37, 0)),
-          name: S.optional(S.String),
-          stateInfo: S.optional(__S(1641, __c51, 9)),
-          etag: S.optional(S.String),
-          xorGroupId: S.optional(S.String),
-          additionalImpact: S.optional(__S(1649, __c51, 17)),
           lastRefreshTime: S.optional(S.String),
-          priority: S.optional(S.String),
+          xorGroupId: S.optional(S.String),
+          name: S.optional(S.String),
           description: S.optional(S.String),
+          primaryImpact: S.optional(__S(1670, __c52, 6)),
+          priority: S.optional(S.String),
+          associatedInsights: S.optional(__S(1672, __c52, 8)),
           recommenderSubtype: S.optional(S.String),
-          primaryImpact: S.optional(__S(1648, __c51, 16)),
+          etag: S.optional(S.String),
+          content: S.optional(__S(1679, __c52, 15)),
+          additionalImpact: S.optional(__S(1680, __c52, 16)),
+          stateInfo: S.optional(__S(1681, __c52, 17)),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1Recommendation" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(864, __c27, 0),
+          __S(1568, __c49, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3228,12 +3243,12 @@ function __c52(j: number): any {
       });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(864, __c27, 0),
+          __S(1568, __c49, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -3249,15 +3264,15 @@ function __c53(j: number): any {
       });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -3270,16 +3285,16 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateConfigBillingAccountsLocationsInsightTypesRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2048, __c64, 0),
+          __S(2080, __c65, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3291,16 +3306,16 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateConfigBillingAccountsLocationsRecommendersRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3312,16 +3327,16 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateConfigOrganizationsLocationsInsightTypesRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2048, __c64, 0),
+          __S(2080, __c65, 0),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3333,12 +3348,12 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateConfigOrganizationsLocationsRecommendersRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1984, __c62, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -3354,15 +3369,15 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdateConfigProjectsLocationsInsightTypesRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2048, __c64, 0),
+          __S(2080, __c65, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -3375,7 +3390,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateConfigProjectsLocationsRecommendersRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3391,33 +3406,33 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetConfigBillingAccountsLocationsInsightTypesRequest" });
   }
 }
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          params: S.optional(__S(1217, __c38, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig" });
-  }
-}
 function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
+          params: S.optional(__S(1216, __c38, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecommenderV1beta1InsightTypeGenerationConfig" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           etag: S.optional(S.String),
-          insightTypeGenerationConfig: S.optional(__S(1952, __c61, 0)),
-          annotations: S.optional(__S(1216, __c38, 0)),
-          revisionId: S.optional(S.String),
           name: S.optional(S.String),
+          annotations: S.optional(__S(1217, __c38, 1)),
+          revisionId: S.optional(S.String),
+          insightTypeGenerationConfig: S.optional(__S(1984, __c62, 0)),
           displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1InsightTypeConfig" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3433,23 +3448,23 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetConfigBillingAccountsLocationsRecommendersRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(1216, __c38, 0)),
-          updateTime: S.optional(S.String),
+          recommenderGenerationConfig: S.optional(__S(1984, __c62, 0)),
+          revisionId: S.optional(S.String),
+          annotations: S.optional(__S(1217, __c38, 1)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
           etag: S.optional(S.String),
-          recommenderGenerationConfig: S.optional(__S(1952, __c61, 0)),
-          revisionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecommenderV1beta1RecommenderConfig" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3465,7 +3480,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetConfigOrganizationsLocationsInsightTypesRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

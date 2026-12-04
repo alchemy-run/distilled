@@ -1157,7 +1157,14 @@ export interface ConfigProviderSettings {
   [key: string]: unknown;
 }
 export type ConfigProviderEncodedHeadersMap = { [key: string]: string | undefined };
-export type ModelTypeCase0 = "chat" | "decision" | "image" | "video";
+export type ModelTypeCase0 =
+  | "chat"
+  | "decision"
+  | "image"
+  | "video"
+  | "realtime"
+  | "embedding"
+  | "transcription";
 export type ModelType = ModelTypeCase0 | string;
 export interface ModelCompatibility {
   reasoningField?: ModelReasoningField | undefined;
@@ -1170,6 +1177,7 @@ export interface ModelCompatibility {
   cacheFormat?: ModelCacheFormat | undefined;
   supportsThinkingBlockBinding?: boolean | undefined;
   supportsEffortUpdates?: boolean | undefined;
+  supportsSystemUpdates?: boolean | undefined;
   mediaInput?: ModelMediaInput | undefined;
 }
 export interface ConfigModelSettings {
@@ -1318,7 +1326,6 @@ export interface ConfigInfoEncodedExperimental {
   media_blob?: boolean | undefined;
   artifacts?: boolean | undefined;
   console_watches?: boolean | undefined;
-  recommended_api?: boolean | undefined;
   model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
   codemode_agents?: boolean | undefined;
@@ -1326,9 +1333,11 @@ export interface ConfigInfoEncodedExperimental {
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   opencode_api?: boolean | undefined;
+  mcp_resilience?: boolean | undefined;
   mcp_skills?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
+  google_ai_plan?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
@@ -5123,7 +5132,7 @@ export const sessionBackground: API.OperationMethod<
 }));
 
 export type SessionCommandError = BadRequest | NotFound | OpencodeOpError;
-/** Run command Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes. An archived session is unarchived. */
+/** Run command Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes. */
 export const sessionCommand: API.OperationMethod<
   SessionCommandRequest,
   SessionCommandResponse,
@@ -5213,7 +5222,7 @@ export const sessionInterrupt: API.OperationMethod<
 }));
 
 export type SessionPromptError = BadRequest | NotFound | Conflict | OpencodeOpError;
-/** Send message Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message. An archived session is unarchived. */
+/** Send message Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message. */
 export const sessionPrompt: API.OperationMethod<
   SessionPromptRequest,
   SessionPromptResponse,
@@ -5249,7 +5258,7 @@ export const sessionRevertStage: API.OperationMethod<
 }));
 
 export type SessionShellError = BadRequest | NotFound | OpencodeOpError;
-/** Run shell command Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after. An archived session is unarchived. */
+/** Run shell command Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after. */
 export const sessionShell: API.OperationMethod<
   SessionShellRequest,
   SessionShellResponse,
@@ -7489,6 +7498,7 @@ function __c104(j: number): any {
           cacheFormat: S.optional(S.String),
           supportsThinkingBlockBinding: S.optional(S.Boolean),
           supportsEffortUpdates: S.optional(S.Boolean),
+          supportsSystemUpdates: S.optional(S.Boolean),
           mediaInput: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelCompatibility" });

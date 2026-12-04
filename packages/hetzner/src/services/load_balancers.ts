@@ -48,7 +48,7 @@ export interface CreateLoadBalancerRequestAlgorithm {
 export type ServiceTCPProtocol = "tcp" | "http" | "https";
 /** Type of the health check. */
 export type ServiceTCPHealthCheckProtocol = "tcp" | "http";
-/** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. */
+/** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not contain both `? and `*`, or two `*` in a row. */
 export type ServiceTCPHealthCheckHttpStatusCodesList = Array<string>;
 /** Additional configuration for protocol http. */
 export interface ServiceTCPHealthCheckHttp {
@@ -58,7 +58,7 @@ export interface ServiceTCPHealthCheckHttp {
   path: string;
   /** String that must be contained in HTTP response in order to pass the health check. */
   response?: string | undefined;
-  /** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. */
+  /** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not contain both `? and `*`, or two `*` in a row. */
   status_codes?: ServiceTCPHealthCheckHttpStatusCodesList | undefined;
   /** Use HTTPS for health check. */
   tls?: boolean | undefined;
@@ -94,7 +94,7 @@ export interface ServiceTCP {
 export type ServiceHTTPProtocolProtocol = "tcp" | "http" | "https";
 /** Type of the health check. */
 export type ServiceHTTPProtocolHealthCheckProtocol = "tcp" | "http";
-/** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. */
+/** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not contain both `? and `*`, or two `*` in a row. */
 export type ServiceHTTPProtocolHealthCheckHttpStatusCodesList = Array<string>;
 /** Additional configuration for protocol http. */
 export interface ServiceHTTPProtocolHealthCheckHttp {
@@ -104,7 +104,7 @@ export interface ServiceHTTPProtocolHealthCheckHttp {
   path: string;
   /** String that must be contained in HTTP response in order to pass the health check. */
   response?: string | undefined;
-  /** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. */
+  /** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not contain both `? and `*`, or two `*` in a row. */
   status_codes?: ServiceHTTPProtocolHealthCheckHttpStatusCodesList | undefined;
   /** Use HTTPS for health check. */
   tls?: boolean | undefined;
@@ -153,7 +153,7 @@ export interface ServiceHTTPProtocol {
 export type ServiceHTTPSProtocolProtocol = "tcp" | "http" | "https";
 /** Type of the health check. */
 export type ServiceHTTPSProtocolHealthCheckProtocol = "tcp" | "http";
-/** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. */
+/** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not contain both `? and `*`, or two `*` in a row. */
 export type ServiceHTTPSProtocolHealthCheckHttpStatusCodesList = Array<string>;
 /** Additional configuration for protocol http. */
 export interface ServiceHTTPSProtocolHealthCheckHttp {
@@ -163,7 +163,7 @@ export interface ServiceHTTPSProtocolHealthCheckHttp {
   path: string;
   /** String that must be contained in HTTP response in order to pass the health check. */
   response?: string | undefined;
-  /** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. */
+  /** List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not contain both `? and `*`, or two `*` in a row. */
   status_codes?: ServiceHTTPSProtocolHealthCheckHttpStatusCodesList | undefined;
   /** Use HTTPS for health check. */
   tls?: boolean | undefined;

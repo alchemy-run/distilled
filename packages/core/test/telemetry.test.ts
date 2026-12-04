@@ -645,3 +645,99 @@ describe("GraphQL documents", () => {
     expect(spans).toEqual([]);
   });
 });
+
+// Effect's tracing switches apply to a call as Effect's HttpClient applies
+// them (issue #1942).
+describe("Effect's tracing switches", () => {
+  const w3c = propagatingOp("w3c");
+  const recording = () => {
+    const spans: Tracer.NativeSpan[] = [];
+    const tracer = Tracer.make({
+      span(options) {
+        const span = new Tracer.NativeSpan(options);
+        spans.push(span);
+        return span;
+      },
+    });
+    return { spans, tracer };
+  };
+  const noPropagation = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+    Effect.provideService(effect, HttpClient.TracerPropagationEnabled, false);
+
+  test("tracer off, no exporter: no trace header", async () => {
+    const headers = await sentHeaders(w3c, (effect) =>
+      Effect.withParentSpan(effect, PARENT).pipe(Effect.withTracerEnabled(false)),
+    );
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("tracer off with an exporter: no span and no trace header", async () => {
+    const { spans, tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      Effect.withParentSpan(effect, PARENT).pipe(
+        Effect.withTracerEnabled(false),
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(spans).toEqual([]);
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("DisablePropagation with an exporter: no span and no trace header", async () => {
+    const { spans, tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      Effect.withParentSpan(effect, PARENT).pipe(
+        Effect.provideService(Tracer.DisablePropagation, true),
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(spans).toEqual([]);
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("propagation off, no exporter: no trace header", async () => {
+    const headers = await sentHeaders(w3c, (effect) =>
+      noPropagation(Effect.withParentSpan(effect, PARENT)),
+    );
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("propagation off with an exporter: the span is recorded, no trace header", async () => {
+    const { spans, tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      noPropagation(Effect.withParentSpan(effect, PARENT)).pipe(
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(spans).toHaveLength(1);
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("propagation off with debug spans: no header from Effect's HTTP span either", async () => {
+    const { tracer } = recording();
+    const headers = await sentHeaders(w3c, (effect) =>
+      noPropagation(Effect.withParentSpan(effect, PARENT)).pipe(
+        Effect.provide(TelemetryDebug.layer),
+        Effect.provideService(Tracer.Tracer, tracer),
+      ),
+    );
+    expect(headers.traceparent).toBeUndefined();
+    expect(headers.b3).toBeUndefined();
+  });
+
+  test("an operation bound under a switch keeps it when called elsewhere", async () => {
+    const bind = (w3c as any).asEffect() as Effect.Effect<
+      (input: Record<string, unknown>) => Effect.Effect<any, any, any>
+    >;
+    const bound = await Effect.runPromise(noPropagation(bind));
+    const headers = await sentHeaders(bound, (effect) => Effect.withParentSpan(effect, PARENT));
+    expect(headers.traceparent).toBeUndefined();
+  });
+
+  test("propagation off: no trace context written into the messages", async () => {
+    const input = { queue: "orders", MessageAttributes: { kind: { DataType: "String" } } };
+    const { spans, bodies } = await runQueue((i) => noPropagation(sendMessage(i)), input);
+    expect(spans).toHaveLength(1);
+    expect((bodies[0] as any).MessageAttributes).toEqual({ kind: { DataType: "String" } });
+  });
+});

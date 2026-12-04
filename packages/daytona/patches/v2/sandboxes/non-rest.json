@@ -1,0 +1,24 @@
+{
+  "description": "Remove `GET /events/{region}` (get_sandbox_event_stream): it answers only `101 Switching Protocols` to a WebSocket upgrade authenticated by a ticket from `POST /events/{region}/ticket` (contract/sandbox-events-protocol.json), so a REST call can never succeed. `src/events.ts` implements the stream; the ticket mint stays generated.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.daytona.sandboxes#Sandboxes/operations/0",
+      "value": {
+        "target": "com.daytona.sandboxes#GetSandboxEventStream"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.sandboxes#Sandboxes/operations/0"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.sandboxes#GetSandboxEventStream"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.sandboxes#GetSandboxEventStreamRequest"
+    }
+  ]
+}

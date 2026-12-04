@@ -1431,6 +1431,8 @@ export interface AccountEmailThreadParticipant {
 }
 /** Participants included in the email thread. */
 export type AccountEmailThreadParticipantsList = Array<AccountEmailThreadParticipant>;
+/** Participants who sent at least one captured message in the thread. */
+export type AccountEmailThreadSendersList = Array<AccountEmailThreadParticipant>;
 export interface AccountEmailThread {
   /** UUID of the captured email thread. */
   id: string;
@@ -1450,6 +1452,8 @@ export interface AccountEmailThread {
   message_count: number;
   /** Participants included in the email thread. */
   participants: AccountEmailThreadParticipantsList;
+  /** Participants who sent at least one captured message in the thread. */
+  senders: AccountEmailThreadSendersList;
 }
 export type PaginatedAccountEmailThreadListResultsList = Array<AccountEmailThread>;
 export interface PaginatedAccountEmailThreadList {
@@ -2223,6 +2227,7 @@ function __c5(j: number): any {
           last_message: S.NullOr(__S(193, __c6, 1)),
           message_count: S.Number,
           participants: __S(162, __c5, 2),
+          senders: __S(162, __c5, 2),
         }),
       ).annotate({ identifier: "AccountEmailThread" });
     case 4:

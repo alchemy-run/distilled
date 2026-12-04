@@ -83,13 +83,13 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type AppendSpreadsheetsValuesResponseDateTimeRenderOptionEnum =
-  | "SERIAL_NUMBER"
-  | "FORMATTED_STRING";
 export type AppendSpreadsheetsValuesResponseValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
   | "FORMULA";
+export type AppendSpreadsheetsValuesResponseDateTimeRenderOptionEnum =
+  | "SERIAL_NUMBER"
+  | "FORMATTED_STRING";
 export type AppendSpreadsheetsValuesValueInputOptionEnum =
   | "INPUT_VALUE_OPTION_UNSPECIFIED"
   | "RAW"
@@ -100,60 +100,60 @@ export type DocumentList = Array<unknown>;
 export type DocumentListList = Array<DocumentList>;
 /** Data within a range of the spreadsheet. */
 export interface ValueRange {
-  /** The range the values cover, in [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell). For output, this range indicates the entire requested range, even though the values will exclude trailing rows and columns. When appending values, this field represents the range to search for a table, after which values will be appended. */
-  range?: string | undefined;
   /** The major dimension of the values. For output, if the spreadsheet data is: `A1=1,B1=2,A2=3,B2=4`, then requesting `range=A1:B2,majorDimension=ROWS` will return `[[1,2],[3,4]]`, whereas requesting `range=A1:B2,majorDimension=COLUMNS` will return `[[1,3],[2,4]]`. For input, with `range=A1:B2,majorDimension=ROWS` then `[[1,2],[3,4]]` will set `A1=1,B1=2,A2=3,B2=4`. With `range=A1:B2,majorDimension=COLUMNS` then `[[1,2],[3,4]]` will set `A1=1,B1=3,A2=2,B2=4`. When writing, if this field is not set, it defaults to ROWS. */
   majorDimension?: ValueRangeMajorDimensionEnum | (string & {}) | undefined;
+  /** The range the values cover, in [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell). For output, this range indicates the entire requested range, even though the values will exclude trailing rows and columns. When appending values, this field represents the range to search for a table, after which values will be appended. */
+  range?: string | undefined;
   /** The data that was read or to be written. This is an array of arrays, the outer array representing all the data and each inner array representing a major dimension. Each item in the inner array corresponds with one cell. For output, empty trailing rows and columns will not be included. For input, supported value types are: bool, string, and double. Null values will be skipped. To set a cell to an empty value, set the string value to an empty string. */
   values?: DocumentListList | undefined;
 }
 export interface AppendSpreadsheetsValuesRequest extends Omit<ValueRange, "range"> {
-  /** The ID of the spreadsheet to update. */
-  spreadsheetId: string;
-  /** Determines how dates, times, and durations in the response should be rendered. This is ignored if response_value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
-  responseDateTimeRenderOption?:
-    | AppendSpreadsheetsValuesResponseDateTimeRenderOptionEnum
-    | (string & {})
-    | undefined;
   /** Determines how values in the response should be rendered. The default render option is FORMATTED_VALUE. */
   responseValueRenderOption?:
     | AppendSpreadsheetsValuesResponseValueRenderOptionEnum
     | (string & {})
     | undefined;
+  /** Determines how dates, times, and durations in the response should be rendered. This is ignored if response_value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
+  responseDateTimeRenderOption?:
+    | AppendSpreadsheetsValuesResponseDateTimeRenderOptionEnum
+    | (string & {})
+    | undefined;
+  /** The [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of a range to search for a logical table of data. Values are appended after the last row of the table. */
+  range: string;
   /** How the input data should be interpreted. */
   valueInputOption?: AppendSpreadsheetsValuesValueInputOptionEnum | (string & {}) | undefined;
   /** How the input data should be inserted. */
   insertDataOption?: AppendSpreadsheetsValuesInsertDataOptionEnum | (string & {}) | undefined;
   /** Determines if the update response should include the values of the cells that were appended. By default, responses do not include the updated values. */
   includeValuesInResponse?: boolean | undefined;
-  /** The [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of a range to search for a logical table of data. Values are appended after the last row of the table. */
-  range: string;
+  /** The ID of the spreadsheet to update. */
+  spreadsheetId: string;
 }
 /** The response when updating a range of values in a spreadsheet. */
 export interface UpdateValuesResponse {
-  /** The range (in A1 notation) that updates were applied to. */
-  updatedRange?: string | undefined;
-  /** The spreadsheet the updates were applied to. */
-  spreadsheetId?: string | undefined;
-  /** The number of cells updated. */
-  updatedCells?: number | undefined;
-  /** The number of columns where at least one cell in the column was updated. */
-  updatedColumns?: number | undefined;
-  /** The number of rows where at least one cell in the row was updated. */
-  updatedRows?: number | undefined;
   /** The values of the cells after updates were applied. This is only included if the request's `includeValuesInResponse` field was `true`. */
   updatedData?: ValueRange | undefined;
+  /** The number of rows where at least one cell in the row was updated. */
+  updatedRows?: number | undefined;
+  /** The range (in A1 notation) that updates were applied to. */
+  updatedRange?: string | undefined;
+  /** The number of cells updated. */
+  updatedCells?: number | undefined;
+  /** The spreadsheet the updates were applied to. */
+  spreadsheetId?: string | undefined;
+  /** The number of columns where at least one cell in the column was updated. */
+  updatedColumns?: number | undefined;
 }
 /** The response when updating a range of values in a spreadsheet. */
 export interface AppendValuesResponse {
-  /** Information about the updates that were applied. */
-  updates?: UpdateValuesResponse | undefined;
-  /** The range (in A1 notation) of the table that values are being appended to (before the values were appended). Empty if no table was found. */
-  tableRange?: string | undefined;
   /** The spreadsheet the updates were applied to. */
   spreadsheetId?: string | undefined;
+  /** The range (in A1 notation) of the table that values are being appended to (before the values were appended). Empty if no table was found. */
+  tableRange?: string | undefined;
+  /** Information about the updates that were applied. */
+  updates?: UpdateValuesResponse | undefined;
 }
-export type DeveloperMetadataLocationLocationTypeEnum =
+export type DeveloperMetadataLookupLocationTypeEnum =
   | "DEVELOPER_METADATA_LOCATION_TYPE_UNSPECIFIED"
   | "ROW"
   | "COLUMN"
@@ -162,48 +162,46 @@ export type DeveloperMetadataLocationLocationTypeEnum =
 export type DimensionRangeDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
 /** A range along a single dimension on a sheet. All indexes are zero-based. Indexes are half open: the start index is inclusive and the end index is exclusive. Missing indexes indicate the range is unbounded on that side. */
 export interface DimensionRange {
-  /** The start (inclusive) of the span, or not set if unbounded. */
-  startIndex?: number | undefined;
-  /** The end (exclusive) of the span, or not set if unbounded. */
-  endIndex?: number | undefined;
-  /** The dimension of the span. */
-  dimension?: DimensionRangeDimensionEnum | (string & {}) | undefined;
   /** The sheet this span is on. */
   sheetId?: number | undefined;
+  /** The dimension of the span. */
+  dimension?: DimensionRangeDimensionEnum | (string & {}) | undefined;
+  /** The end (exclusive) of the span, or not set if unbounded. */
+  endIndex?: number | undefined;
+  /** The start (inclusive) of the span, or not set if unbounded. */
+  startIndex?: number | undefined;
 }
-/** A location where metadata may be associated in a spreadsheet. */
-export interface DeveloperMetadataLocation {
-  /** The ID of the sheet when metadata is associated with an entire sheet. */
-  sheetId?: number | undefined;
-  /** The type of location this object represents. This field is read-only. */
-  locationType?: DeveloperMetadataLocationLocationTypeEnum | (string & {}) | undefined;
-  /** True when metadata is associated with an entire spreadsheet. */
-  spreadsheet?: boolean | undefined;
-  /** Represents the row or column when metadata is associated with a dimension. The specified DimensionRange must represent a single row or column. It cannot be unbounded or span multiple rows or columns. */
-  dimensionRange?: DimensionRange | undefined;
-}
-export type DeveloperMetadataLookupVisibilityEnum =
-  | "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED"
-  | "DOCUMENT"
-  | "PROJECT";
-export type DeveloperMetadataLookupLocationMatchingStrategyEnum =
-  | "DEVELOPER_METADATA_LOCATION_MATCHING_STRATEGY_UNSPECIFIED"
-  | "EXACT_LOCATION"
-  | "INTERSECTING_LOCATION";
-export type DeveloperMetadataLookupLocationTypeEnum =
+export type DeveloperMetadataLocationLocationTypeEnum =
   | "DEVELOPER_METADATA_LOCATION_TYPE_UNSPECIFIED"
   | "ROW"
   | "COLUMN"
   | "SHEET"
   | "SPREADSHEET";
+/** A location where metadata may be associated in a spreadsheet. */
+export interface DeveloperMetadataLocation {
+  /** The ID of the sheet when metadata is associated with an entire sheet. */
+  sheetId?: number | undefined;
+  /** True when metadata is associated with an entire spreadsheet. */
+  spreadsheet?: boolean | undefined;
+  /** Represents the row or column when metadata is associated with a dimension. The specified DimensionRange must represent a single row or column. It cannot be unbounded or span multiple rows or columns. */
+  dimensionRange?: DimensionRange | undefined;
+  /** The type of location this object represents. This field is read-only. */
+  locationType?: DeveloperMetadataLocationLocationTypeEnum | (string & {}) | undefined;
+}
+export type DeveloperMetadataLookupLocationMatchingStrategyEnum =
+  | "DEVELOPER_METADATA_LOCATION_MATCHING_STRATEGY_UNSPECIFIED"
+  | "EXACT_LOCATION"
+  | "INTERSECTING_LOCATION";
+export type DeveloperMetadataLookupVisibilityEnum =
+  | "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED"
+  | "DOCUMENT"
+  | "PROJECT";
 /** Selects DeveloperMetadata that matches all of the specified fields. For example, if only a metadata ID is specified this considers the DeveloperMetadata with that particular unique ID. If a metadata key is specified, this considers all developer metadata with that key. If a key, visibility, and location type are all specified, this considers all developer metadata with that key and visibility that are associated with a location of that type. In general, this selects all DeveloperMetadata that match the intersection of all the specified fields; any field or combination of fields may be specified. */
 export interface DeveloperMetadataLookup {
+  /** Limits the selected developer metadata to those entries which are associated with locations of the specified type. For example, when this field is specified as ROW this lookup only considers developer metadata associated on rows. If the field is left unspecified, all location types are considered. This field cannot be specified as SPREADSHEET when the locationMatchingStrategy is specified as INTERSECTING or when the metadataLocation is specified as a non-spreadsheet location. Spreadsheet metadata cannot intersect any other developer metadata location. This field also must be left unspecified when the locationMatchingStrategy is specified as EXACT. */
+  locationType?: DeveloperMetadataLookupLocationTypeEnum | (string & {}) | undefined;
   /** Limits the selected developer metadata to those entries associated with the specified location. This field either matches exact locations or all intersecting locations according the specified locationMatchingStrategy. */
   metadataLocation?: DeveloperMetadataLocation | undefined;
-  /** Limits the selected developer metadata to that which has a matching DeveloperMetadata.metadata_id. */
-  metadataId?: number | undefined;
-  /** Limits the selected developer metadata to that which has a matching DeveloperMetadata.visibility. If left unspecified, all developer metadata visible to the requesting project is considered. */
-  visibility?: DeveloperMetadataLookupVisibilityEnum | (string & {}) | undefined;
   /** Determines how this lookup matches the location. If this field is specified as EXACT, only developer metadata associated on the exact location specified is matched. If this field is specified to INTERSECTING, developer metadata associated on intersecting locations is also matched. If left unspecified, this field assumes a default value of INTERSECTING. If this field is specified, a metadataLocation must also be specified. */
   locationMatchingStrategy?:
     | DeveloperMetadataLookupLocationMatchingStrategyEnum
@@ -211,23 +209,25 @@ export interface DeveloperMetadataLookup {
     | undefined;
   /** Limits the selected developer metadata to that which has a matching DeveloperMetadata.metadata_value. */
   metadataValue?: string | undefined;
-  /** Limits the selected developer metadata to those entries which are associated with locations of the specified type. For example, when this field is specified as ROW this lookup only considers developer metadata associated on rows. If the field is left unspecified, all location types are considered. This field cannot be specified as SPREADSHEET when the locationMatchingStrategy is specified as INTERSECTING or when the metadataLocation is specified as a non-spreadsheet location. Spreadsheet metadata cannot intersect any other developer metadata location. This field also must be left unspecified when the locationMatchingStrategy is specified as EXACT. */
-  locationType?: DeveloperMetadataLookupLocationTypeEnum | (string & {}) | undefined;
   /** Limits the selected developer metadata to that which has a matching DeveloperMetadata.metadata_key. */
   metadataKey?: string | undefined;
+  /** Limits the selected developer metadata to that which has a matching DeveloperMetadata.metadata_id. */
+  metadataId?: number | undefined;
+  /** Limits the selected developer metadata to that which has a matching DeveloperMetadata.visibility. If left unspecified, all developer metadata visible to the requesting project is considered. */
+  visibility?: DeveloperMetadataLookupVisibilityEnum | (string & {}) | undefined;
 }
 /** A range on a sheet. All indexes are zero-based. Indexes are half open, i.e. the start index is inclusive and the end index is exclusive -- [start_index, end_index). Missing indexes indicate the range is unbounded on that side. For example, if `"Sheet1"` is sheet ID 123456, then: `Sheet1!A1:A1 == sheet_id: 123456, start_row_index: 0, end_row_index: 1, start_column_index: 0, end_column_index: 1` `Sheet1!A3:B4 == sheet_id: 123456, start_row_index: 2, end_row_index: 4, start_column_index: 0, end_column_index: 2` `Sheet1!A:B == sheet_id: 123456, start_column_index: 0, end_column_index: 2` `Sheet1!A5:B == sheet_id: 123456, start_row_index: 4, start_column_index: 0, end_column_index: 2` `Sheet1 == sheet_id: 123456` The start index must always be less than or equal to the end index. If the start index equals the end index, then the range is empty. Empty ranges are typically not meaningful and are usually rendered in the UI as `#REF!`. */
 export interface GridRange {
-  /** The start row (inclusive) of the range, or not set if unbounded. */
-  startRowIndex?: number | undefined;
-  /** The end column (exclusive) of the range, or not set if unbounded. */
-  endColumnIndex?: number | undefined;
   /** The sheet this range is on. */
   sheetId?: number | undefined;
-  /** The start column (inclusive) of the range, or not set if unbounded. */
-  startColumnIndex?: number | undefined;
+  /** The start row (inclusive) of the range, or not set if unbounded. */
+  startRowIndex?: number | undefined;
   /** The end row (exclusive) of the range, or not set if unbounded. */
   endRowIndex?: number | undefined;
+  /** The end column (exclusive) of the range, or not set if unbounded. */
+  endColumnIndex?: number | undefined;
+  /** The start column (inclusive) of the range, or not set if unbounded. */
+  startColumnIndex?: number | undefined;
 }
 /** Filter that describes what data should be selected or returned from a request. For more information, see [Read, write, and search metadata](https://developers.google.com/workspace/sheets/api/guides/metadata). */
 export interface DataFilter {
@@ -276,22 +276,17 @@ export type BatchGetValuesByDataFilterRequestMajorDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "ROWS"
   | "COLUMNS";
+export type BatchGetValuesByDataFilterRequestDateTimeRenderOptionEnum =
+  | "SERIAL_NUMBER"
+  | "FORMATTED_STRING";
 export type BatchGetValuesByDataFilterRequestValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
   | "FORMULA";
-export type BatchGetValuesByDataFilterRequestDateTimeRenderOptionEnum =
-  | "SERIAL_NUMBER"
-  | "FORMATTED_STRING";
 /** The request for retrieving a range of values in a spreadsheet selected by a set of DataFilters. */
 export interface BatchGetValuesByDataFilterRequest {
   /** The major dimension that results should use. For example, if the spreadsheet data is: `A1=1,B1=2,A2=3,B2=4`, then a request that selects that range and sets `majorDimension=ROWS` returns `[[1,2],[3,4]]`, whereas a request that sets `majorDimension=COLUMNS` returns `[[1,3],[2,4]]`. */
   majorDimension?: BatchGetValuesByDataFilterRequestMajorDimensionEnum | (string & {}) | undefined;
-  /** How values should be represented in the output. The default render option is FORMATTED_VALUE. */
-  valueRenderOption?:
-    | BatchGetValuesByDataFilterRequestValueRenderOptionEnum
-    | (string & {})
-    | undefined;
   /** How dates, times, and durations should be represented in the output. This is ignored if value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
   dateTimeRenderOption?:
     | BatchGetValuesByDataFilterRequestDateTimeRenderOptionEnum
@@ -299,6 +294,11 @@ export interface BatchGetValuesByDataFilterRequest {
     | undefined;
   /** The data filters used to match the ranges of values to retrieve. Ranges that match any of the specified data filters are included in the response. */
   dataFilters?: DataFilterList | undefined;
+  /** How values should be represented in the output. The default render option is FORMATTED_VALUE. */
+  valueRenderOption?:
+    | BatchGetValuesByDataFilterRequestValueRenderOptionEnum
+    | (string & {})
+    | undefined;
 }
 export interface BatchGetByDataFilterSpreadsheetsValuesRequest extends BatchGetValuesByDataFilterRequest {
   /** The ID of the spreadsheet to retrieve data from. */
@@ -306,10 +306,10 @@ export interface BatchGetByDataFilterSpreadsheetsValuesRequest extends BatchGetV
 }
 /** A value range that was matched by one or more data filers. */
 export interface MatchedValueRange {
-  /** The DataFilters from the request that matched the range of values. */
-  dataFilters?: DataFilterList | undefined;
   /** The values matched by the DataFilter. */
   valueRange?: ValueRange | undefined;
+  /** The DataFilters from the request that matched the range of values. */
+  dataFilters?: DataFilterList | undefined;
 }
 export type MatchedValueRangeList = Array<MatchedValueRange>;
 /** The response when retrieving more than one range of values in a spreadsheet selected by DataFilters. */
@@ -323,58 +323,58 @@ export type BatchGetSpreadsheetsValuesValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
   | "FORMULA";
-export type BatchGetSpreadsheetsValuesDateTimeRenderOptionEnum =
-  | "SERIAL_NUMBER"
-  | "FORMATTED_STRING";
 export type BatchGetSpreadsheetsValuesMajorDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "ROWS"
   | "COLUMNS";
+export type BatchGetSpreadsheetsValuesDateTimeRenderOptionEnum =
+  | "SERIAL_NUMBER"
+  | "FORMATTED_STRING";
 export interface BatchGetSpreadsheetsValuesRequest {
   /** The [A1 notation or R1C1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the range to retrieve values from. */
   ranges?: StringList | undefined;
   /** How values should be represented in the output. The default render option is ValueRenderOption.FORMATTED_VALUE. */
   valueRenderOption?: BatchGetSpreadsheetsValuesValueRenderOptionEnum | (string & {}) | undefined;
+  /** The major dimension that results should use. For example, if the spreadsheet data is: `A1=1,B1=2,A2=3,B2=4`, then requesting `ranges=["A1:B2"],majorDimension=ROWS` returns `[[1,2],[3,4]]`, whereas requesting `ranges=["A1:B2"],majorDimension=COLUMNS` returns `[[1,3],[2,4]]`. */
+  majorDimension?: BatchGetSpreadsheetsValuesMajorDimensionEnum | (string & {}) | undefined;
   /** How dates, times, and durations should be represented in the output. This is ignored if value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
   dateTimeRenderOption?:
     | BatchGetSpreadsheetsValuesDateTimeRenderOptionEnum
     | (string & {})
     | undefined;
-  /** The major dimension that results should use. For example, if the spreadsheet data is: `A1=1,B1=2,A2=3,B2=4`, then requesting `ranges=["A1:B2"],majorDimension=ROWS` returns `[[1,2],[3,4]]`, whereas requesting `ranges=["A1:B2"],majorDimension=COLUMNS` returns `[[1,3],[2,4]]`. */
-  majorDimension?: BatchGetSpreadsheetsValuesMajorDimensionEnum | (string & {}) | undefined;
   /** The ID of the spreadsheet to retrieve data from. */
   spreadsheetId: string;
 }
 export type ValueRangeList = Array<ValueRange>;
 /** The response when retrieving more than one range of values in a spreadsheet. */
 export interface BatchGetValuesResponse {
-  /** The requested values. The order of the ValueRanges is the same as the order of the requested ranges. */
-  valueRanges?: ValueRangeList | undefined;
   /** The ID of the spreadsheet the data was retrieved from. */
   spreadsheetId?: string | undefined;
+  /** The requested values. The order of the ValueRanges is the same as the order of the requested ranges. */
+  valueRanges?: ValueRangeList | undefined;
 }
 export type DataFilterValueRangeMajorDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
 /** A range of values whose location is specified by a DataFilter. */
 export interface DataFilterValueRange {
-  /** The major dimension of the values. */
-  majorDimension?: DataFilterValueRangeMajorDimensionEnum | (string & {}) | undefined;
   /** The data to be written. If the provided values exceed any of the ranges matched by the data filter then the request fails. If the provided values are less than the matched ranges only the specified values are written, existing values in the matched ranges remain unaffected. */
   values?: DocumentListList | undefined;
   /** The data filter describing the location of the values in the spreadsheet. */
   dataFilter?: DataFilter | undefined;
+  /** The major dimension of the values. */
+  majorDimension?: DataFilterValueRangeMajorDimensionEnum | (string & {}) | undefined;
 }
 export type DataFilterValueRangeList = Array<DataFilterValueRange>;
 export type BatchUpdateValuesByDataFilterRequestResponseDateTimeRenderOptionEnum =
   | "SERIAL_NUMBER"
   | "FORMATTED_STRING";
-export type BatchUpdateValuesByDataFilterRequestValueInputOptionEnum =
-  | "INPUT_VALUE_OPTION_UNSPECIFIED"
-  | "RAW"
-  | "USER_ENTERED";
 export type BatchUpdateValuesByDataFilterRequestResponseValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
   | "FORMULA";
+export type BatchUpdateValuesByDataFilterRequestValueInputOptionEnum =
+  | "INPUT_VALUE_OPTION_UNSPECIFIED"
+  | "RAW"
+  | "USER_ENTERED";
 /** The request for updating more than one range of values in a spreadsheet. */
 export interface BatchUpdateValuesByDataFilterRequest {
   /** The new values to apply to the spreadsheet. If more than one range is matched by the specified DataFilter the specified values are applied to all of those ranges. */
@@ -384,11 +384,6 @@ export interface BatchUpdateValuesByDataFilterRequest {
     | BatchUpdateValuesByDataFilterRequestResponseDateTimeRenderOptionEnum
     | (string & {})
     | undefined;
-  /** How the input data should be interpreted. */
-  valueInputOption?:
-    | BatchUpdateValuesByDataFilterRequestValueInputOptionEnum
-    | (string & {})
-    | undefined;
   /** Determines how values in the response should be rendered. The default render option is FORMATTED_VALUE. */
   responseValueRenderOption?:
     | BatchUpdateValuesByDataFilterRequestResponseValueRenderOptionEnum
@@ -396,6 +391,11 @@ export interface BatchUpdateValuesByDataFilterRequest {
     | undefined;
   /** Determines if the update response should include the values of the cells that were updated. By default, responses do not include the updated values. The `updatedData` field within each of the BatchUpdateValuesResponse.responses contains the updated values. If the range to write was larger than the range actually written, the response includes all values in the requested range (excluding trailing empty rows and columns). */
   includeValuesInResponse?: boolean | undefined;
+  /** How the input data should be interpreted. */
+  valueInputOption?:
+    | BatchUpdateValuesByDataFilterRequestValueInputOptionEnum
+    | (string & {})
+    | undefined;
 }
 export interface BatchUpdateByDataFilterSpreadsheetsValuesRequest extends BatchUpdateValuesByDataFilterRequest {
   /** The ID of the spreadsheet to update. */
@@ -403,83 +403,70 @@ export interface BatchUpdateByDataFilterSpreadsheetsValuesRequest extends BatchU
 }
 /** The response when updating a range of values by a data filter in a spreadsheet. */
 export interface UpdateValuesByDataFilterResponse {
-  /** The number of columns where at least one cell in the column was updated. */
-  updatedColumns?: number | undefined;
-  /** The values of the cells in the range matched by the dataFilter after all updates were applied. This is only included if the request's `includeValuesInResponse` field was `true`. */
-  updatedData?: ValueRange | undefined;
-  /** The number of cells updated. */
-  updatedCells?: number | undefined;
   /** The number of rows where at least one cell in the row was updated. */
   updatedRows?: number | undefined;
-  /** The data filter that selected the range that was updated. */
-  dataFilter?: DataFilter | undefined;
   /** The range (in [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell)) that updates were applied to. */
   updatedRange?: string | undefined;
+  /** The number of cells updated. */
+  updatedCells?: number | undefined;
+  /** The number of columns where at least one cell in the column was updated. */
+  updatedColumns?: number | undefined;
+  /** The data filter that selected the range that was updated. */
+  dataFilter?: DataFilter | undefined;
+  /** The values of the cells in the range matched by the dataFilter after all updates were applied. This is only included if the request's `includeValuesInResponse` field was `true`. */
+  updatedData?: ValueRange | undefined;
 }
 export type UpdateValuesByDataFilterResponseList = Array<UpdateValuesByDataFilterResponse>;
 /** The response when updating a range of values in a spreadsheet. */
 export interface BatchUpdateValuesByDataFilterResponse {
-  /** The total number of columns where at least one cell in the column was updated. */
-  totalUpdatedColumns?: number | undefined;
   /** The spreadsheet the updates were applied to. */
   spreadsheetId?: string | undefined;
+  /** The total number of cells updated. */
+  totalUpdatedCells?: number | undefined;
   /** The total number of sheets where at least one cell in the sheet was updated. */
   totalUpdatedSheets?: number | undefined;
+  /** The total number of columns where at least one cell in the column was updated. */
+  totalUpdatedColumns?: number | undefined;
   /** The response for each range updated. */
   responses?: UpdateValuesByDataFilterResponseList | undefined;
   /** The total number of rows where at least one cell in the row was updated. */
   totalUpdatedRows?: number | undefined;
-  /** The total number of cells updated. */
-  totalUpdatedCells?: number | undefined;
 }
-export type BatchUpdateSpreadsheetRequestCommentsViewModeEnum =
-  | "COMMENTS_VIEW_MODE_UNSPECIFIED"
-  | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
-  | "COMMENTS_VIEW_MODE_OMITTED"
-  | "COMMENTS_VIEW_MODE_INCLUDED";
-/** Deletes the protected range with the given ID. */
-export interface DeleteProtectedRangeRequest {
-  /** The ID of the protected range to delete. */
-  protectedRangeId?: number | undefined;
+/** Settings to control how circular dependencies are resolved with iterative calculation. */
+export interface IterativeCalculationSettings {
+  /** When iterative calculation is enabled, the maximum number of calculation rounds to perform. */
+  maxIterations?: number | undefined;
+  /** When iterative calculation is enabled and successive results differ by less than this threshold value, the calculation rounds stop. */
+  convergenceThreshold?: number | undefined;
 }
-/** Inserts rows or columns in a sheet at a particular index. */
-export interface InsertDimensionRequest {
-  /** The dimensions to insert. Both the start and end indexes must be bounded. */
-  range?: DimensionRange | undefined;
-  /** Whether dimension properties should be extended from the dimensions before or after the newly inserted dimensions. True to inherit from the dimensions before (in which case the start index must be greater than 0), and false to inherit from the dimensions after. For example, if row index 0 has red background and row index 1 has a green background, then inserting 2 rows at index 1 can inherit either the green or red background. If `inheritFromBefore` is true, the two new rows will be red (because the row before the insertion point was red), whereas if `inheritFromBefore` is false, the two new rows will be green (because the row after the insertion point was green). */
-  inheritFromBefore?: boolean | undefined;
+/** The rotation applied to text in a cell. */
+export interface TextRotation {
+  /** The angle between the standard orientation and the desired orientation. Measured in degrees. Valid values are between -90 and 90. Positive angles are angled upwards, negative are angled downwards. Note: For LTR text direction positive angles are in the counterclockwise direction, whereas for RTL they are in the clockwise direction */
+  angle?: number | undefined;
+  /** If true, text reads top to bottom, but the orientation of individual characters is unchanged. For example: | V | | e | | r | | t | | i | | c | | a | | l | */
+  vertical?: boolean | undefined;
 }
-/** Duplicates a particular filter view. */
-export interface DuplicateFilterViewRequest {
-  /** The ID of the filter being duplicated. */
-  filterId?: number | undefined;
-}
-export type DimensionRangeList = Array<DimensionRange>;
-/** Removes rows within this range that contain values in the specified columns that are duplicates of values in any previous row. Rows with identical values but different letter cases, formatting, or formulas are considered to be duplicates. This request also removes duplicate rows hidden from view (for example, due to a filter). When removing duplicates, the first instance of each duplicate row scanning from the top downwards is kept in the resulting range. Content outside of the specified range isn't removed, and rows considered duplicates do not have to be adjacent to each other in the range. */
-export interface DeleteDuplicatesRequest {
-  /** The range to remove duplicates rows from. */
-  range?: GridRange | undefined;
-  /** The columns in the range to analyze for duplicate values. If no columns are selected then all columns are analyzed for duplicates. */
-  comparisonColumns?: DimensionRangeList | undefined;
-}
-export type MergeCellsRequestMergeTypeEnum = "MERGE_ALL" | "MERGE_COLUMNS" | "MERGE_ROWS";
-/** Merges all cells in the range. */
-export interface MergeCellsRequest {
-  /** How the cells should be merged. */
-  mergeType?: MergeCellsRequestMergeTypeEnum | (string & {}) | undefined;
-  /** The range of cells to merge. */
-  range?: GridRange | undefined;
-}
+export type CellFormatWrapStrategyEnum =
+  | "WRAP_STRATEGY_UNSPECIFIED"
+  | "OVERFLOW_CELL"
+  | "LEGACY_WRAP"
+  | "CLIP"
+  | "WRAP";
 /** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
 export interface Color {
-  /** The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0). */
-  alpha?: number | undefined;
-  /** The amount of red in the color as a value in the interval [0, 1]. */
-  red?: number | undefined;
   /** The amount of blue in the color as a value in the interval [0, 1]. */
   blue?: number | undefined;
   /** The amount of green in the color as a value in the interval [0, 1]. */
   green?: number | undefined;
+  /** The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0). */
+  alpha?: number | undefined;
+  /** The amount of red in the color as a value in the interval [0, 1]. */
+  red?: number | undefined;
+}
+/** An external or local reference. */
+export interface Link {
+  /** The link identifier. */
+  uri?: string | undefined;
 }
 export type ColorStyleThemeColorEnum =
   | "THEME_COLOR_TYPE_UNSPECIFIED"
@@ -494,670 +481,53 @@ export type ColorStyleThemeColorEnum =
   | "LINK";
 /** A color value. */
 export interface ColorStyle {
-  /** RGB color. The [`alpha`](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/other#Color.FIELDS.alpha) value in the [`Color`](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/other#color) object isn't generally supported. */
-  rgbColor?: Color | undefined;
   /** Theme color. */
   themeColor?: ColorStyleThemeColorEnum | (string & {}) | undefined;
-}
-/** A border along an embedded object. */
-export interface EmbeddedObjectBorder {
-  /** The color of the border. Deprecated: Use color_style. */
-  color?: Color | undefined;
-  /** The color of the border. If color is also set, this field takes precedence. */
-  colorStyle?: ColorStyle | undefined;
-}
-/** Updates an embedded object's border property. */
-export interface UpdateEmbeddedObjectBorderRequest {
-  /** The border that applies to the embedded object. */
-  border?: EmbeddedObjectBorder | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `border` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The ID of the embedded object to update. */
-  objectId?: number | undefined;
-}
-/** Finds and replaces data in cells over a range, sheet, or all sheets. */
-export interface FindReplaceRequest {
-  /** True if the find value should match the entire cell. */
-  matchEntireCell?: boolean | undefined;
-  /** True if the find value is a regex. The regular expression and replacement should follow Java regex rules at https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html. The replacement string is allowed to refer to capturing groups. For example, if one cell has the contents `"Google Sheets"` and another has `"Google Docs"`, then searching for `"o.* (.*)"` with a replacement of `"$1 Rocks"` would change the contents of the cells to `"GSheets Rocks"` and `"GDocs Rocks"` respectively. */
-  searchByRegex?: boolean | undefined;
-  /** The value to use as the replacement. */
-  replacement?: string | undefined;
-  /** The value to search. */
-  find?: string | undefined;
-  /** The sheet to find/replace over. */
-  sheetId?: number | undefined;
-  /** True if the search should include cells with formulas. False to skip cells with formulas. */
-  includeFormulas?: boolean | undefined;
-  /** True if the search is case sensitive. */
-  matchCase?: boolean | undefined;
-  /** The range to find/replace over. */
-  range?: GridRange | undefined;
-  /** True to find/replace over all sheets. */
-  allSheets?: boolean | undefined;
-}
-/** The editors of a protected range. */
-export interface Editors {
-  /** The email addresses of groups with edit access to the protected range. */
-  groups?: StringList | undefined;
-  /** The email addresses of users with edit access to the protected range. */
-  users?: StringList | undefined;
-  /** True if anyone in the document's domain has edit access to the protected range. Domain protection is only supported on documents within a domain. */
-  domainUsersCanEdit?: boolean | undefined;
-}
-export type GridRangeList = Array<GridRange>;
-/** A protected range. */
-export interface ProtectedRange {
-  /** True if this protected range will show a warning when editing. Warning-based protection means that every user can edit data in the protected range, except editing will prompt a warning asking the user to confirm the edit. When writing: if this field is true, then editors are ignored. Additionally, if this field is changed from true to false and the `editors` field is not set (nor included in the field mask), then the editors will be set to all the editors in the document. */
-  warningOnly?: boolean | undefined;
-  /** The users and groups with edit access to the protected range. This field is only visible to users with edit access to the protected range and the document. Editors are not supported with warning_only protection. */
-  editors?: Editors | undefined;
-  /** The table this protected range is backed by, if any. When writing, only one of range or named_range_id or table_id may be set. */
-  tableId?: string | undefined;
-  /** True if the user who requested this protected range can edit the protected area. This field is read-only. */
-  requestingUserCanEdit?: boolean | undefined;
-  /** The description of this protected range. */
-  description?: string | undefined;
-  /** The named range this protected range is backed by, if any. When writing, only one of range or named_range_id or table_id may be set. */
-  namedRangeId?: string | undefined;
-  /** The list of unprotected ranges within a protected sheet. Unprotected ranges are only supported on protected sheets. */
-  unprotectedRanges?: GridRangeList | undefined;
-  /** The range that is being protected. The range may be fully unbounded, in which case this is considered a protected sheet. When writing, only one of range or named_range_id or table_id may be set. */
-  range?: GridRange | undefined;
-  /** The ID of the protected range. This field is read-only. */
-  protectedRangeId?: number | undefined;
-}
-/** Updates an existing protected range with the specified protectedRangeId. */
-export interface UpdateProtectedRangeRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `protectedRange` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The protected range to update with the new properties. */
-  protectedRange?: ProtectedRange | undefined;
-}
-export type CopyPasteRequestPasteTypeEnum =
-  | "PASTE_NORMAL"
-  | "PASTE_VALUES"
-  | "PASTE_FORMAT"
-  | "PASTE_NO_BORDERS"
-  | "PASTE_FORMULA"
-  | "PASTE_DATA_VALIDATION"
-  | "PASTE_CONDITIONAL_FORMATTING";
-export type CopyPasteRequestPasteOrientationEnum = "NORMAL" | "TRANSPOSE";
-/** Copies data from the source to the destination. */
-export interface CopyPasteRequest {
-  /** The source range to copy. */
-  source?: GridRange | undefined;
-  /** The location to paste to. If the range covers a span that's a multiple of the source's height or width, then the data will be repeated to fill in the destination range. If the range is smaller than the source range, the entire source data will still be copied (beyond the end of the destination range). */
-  destination?: GridRange | undefined;
-  /** What kind of data to paste. */
-  pasteType?: CopyPasteRequestPasteTypeEnum | (string & {}) | undefined;
-  /** How that data should be oriented when pasting. */
-  pasteOrientation?: CopyPasteRequestPasteOrientationEnum | (string & {}) | undefined;
-}
-export type ConditionValueRelativeDateEnum =
-  | "RELATIVE_DATE_UNSPECIFIED"
-  | "PAST_YEAR"
-  | "PAST_MONTH"
-  | "PAST_WEEK"
-  | "YESTERDAY"
-  | "TODAY"
-  | "TOMORROW";
-/** The value of the condition. */
-export interface ConditionValue {
-  /** A value the condition is based on. The value is parsed as if the user typed into a cell. Formulas are supported (and must begin with an `=` or a '+'). */
-  userEnteredValue?: string | undefined;
-  /** A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are supported only in conditional formatting and conditional filters. */
-  relativeDate?: ConditionValueRelativeDateEnum | (string & {}) | undefined;
-}
-export type ConditionValueList = Array<ConditionValue>;
-export type BooleanConditionTypeEnum =
-  | "CONDITION_TYPE_UNSPECIFIED"
-  | "NUMBER_GREATER"
-  | "NUMBER_GREATER_THAN_EQ"
-  | "NUMBER_LESS"
-  | "NUMBER_LESS_THAN_EQ"
-  | "NUMBER_EQ"
-  | "NUMBER_NOT_EQ"
-  | "NUMBER_BETWEEN"
-  | "NUMBER_NOT_BETWEEN"
-  | "TEXT_CONTAINS"
-  | "TEXT_NOT_CONTAINS"
-  | "TEXT_STARTS_WITH"
-  | "TEXT_ENDS_WITH"
-  | "TEXT_EQ"
-  | "TEXT_IS_EMAIL"
-  | "TEXT_IS_URL"
-  | "DATE_EQ"
-  | "DATE_BEFORE"
-  | "DATE_AFTER"
-  | "DATE_ON_OR_BEFORE"
-  | "DATE_ON_OR_AFTER"
-  | "DATE_BETWEEN"
-  | "DATE_NOT_BETWEEN"
-  | "DATE_IS_VALID"
-  | "ONE_OF_RANGE"
-  | "ONE_OF_LIST"
-  | "BLANK"
-  | "NOT_BLANK"
-  | "CUSTOM_FORMULA"
-  | "BOOLEAN"
-  | "TEXT_NOT_EQ"
-  | "DATE_NOT_EQ"
-  | "FILTER_EXPRESSION";
-/** A condition that can evaluate to true or false. BooleanConditions are used by conditional formatting, data validation, and the criteria in filters. */
-export interface BooleanCondition {
-  /** The values of the condition. The number of supported values depends on the condition type. Some support zero values, others one or two values, and ConditionType.ONE_OF_LIST supports an arbitrary number of values. */
-  values?: ConditionValueList | undefined;
-  /** The type of condition. */
-  type?: BooleanConditionTypeEnum | (string & {}) | undefined;
-}
-/** Criteria for showing or hiding rows in a filter or filter view. */
-export interface FilterCriteria {
-  /** A condition that must be `true` for values to be shown. (This does not override hidden_values -- if a value is listed there, it will still be hidden.) */
-  condition?: BooleanCondition | undefined;
-  /** Values that should be hidden. */
-  hiddenValues?: StringList | undefined;
-  /** The foreground color to filter by; only cells with this foreground color are shown. Mutually exclusive with visible_background_color. Deprecated: Use visible_foreground_color_style. */
-  visibleForegroundColor?: Color | undefined;
-  /** The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence. */
-  visibleBackgroundColorStyle?: ColorStyle | undefined;
-  /** The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence. */
-  visibleForegroundColorStyle?: ColorStyle | undefined;
-  /** The background fill color to filter by; only cells with this fill color are shown. Mutually exclusive with visible_foreground_color. Deprecated: Use visible_background_color_style. */
-  visibleBackgroundColor?: Color | undefined;
-}
-export type FilterCriteriaMap = { [key: string]: FilterCriteria | undefined };
-/** An unique identifier that references a data source column. */
-export interface DataSourceColumnReference {
-  /** The display name of the column. It should be unique within a data source. */
-  name?: string | undefined;
-}
-/** The filter criteria associated with a specific column. */
-export interface FilterSpec {
-  /** Reference to a data source column. */
-  dataSourceColumnReference?: DataSourceColumnReference | undefined;
-  /** The criteria for the column. */
-  filterCriteria?: FilterCriteria | undefined;
-  /** The zero-based column index. */
-  columnIndex?: number | undefined;
-}
-export type FilterSpecList = Array<FilterSpec>;
-export type SortSpecSortOrderEnum = "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
-/** A sort order associated with a specific column or row. */
-export interface SortSpec {
-  /** The order data should be sorted. */
-  sortOrder?: SortSpecSortOrderEnum | (string & {}) | undefined;
-  /** The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence. */
-  foregroundColorStyle?: ColorStyle | undefined;
-  /** The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence. */
-  backgroundColorStyle?: ColorStyle | undefined;
-  /** The dimension the sort should be applied to. */
-  dimensionIndex?: number | undefined;
-  /** The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color. Deprecated: Use background_color_style. */
-  backgroundColor?: Color | undefined;
-  /** Reference to a data source column. */
-  dataSourceColumnReference?: DataSourceColumnReference | undefined;
-  /** The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color. Deprecated: Use foreground_color_style. */
-  foregroundColor?: Color | undefined;
-}
-export type SortSpecList = Array<SortSpec>;
-/** The default filter associated with a sheet. For more information, see [Manage data visibility with filters](https://developers.google.com/workspace/sheets/api/guides/filters). */
-export interface BasicFilter {
-  /** The table this filter is backed by, if any. When writing, only one of range or table_id may be set. */
-  tableId?: string | undefined;
-  /** The criteria for showing/hiding values per column. The map's key is the column index, and the value is the criteria for that column. This field is deprecated in favor of filter_specs. */
-  criteria?: FilterCriteriaMap | undefined;
-  /** The filter criteria per column. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. */
-  filterSpecs?: FilterSpecList | undefined;
-  /** The sort order per column. Later specifications are used when values are equal in the earlier specifications. */
-  sortSpecs?: SortSpecList | undefined;
-  /** The range the filter covers. */
-  range?: GridRange | undefined;
-}
-/** Sets the basic filter associated with a sheet. */
-export interface SetBasicFilterRequest {
-  /** The filter to set. */
-  filter?: BasicFilter | undefined;
-}
-/** Unmerges cells in the given range. */
-export interface UnmergeCellsRequest {
-  /** The range within which all cells should be unmerged. If the range spans multiple merges, all will be unmerged. The range must not partially span any merge. */
-  range?: GridRange | undefined;
-}
-export type DeveloperMetadataVisibilityEnum =
-  | "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED"
-  | "DOCUMENT"
-  | "PROJECT";
-/** Developer metadata associated with a location or object in a spreadsheet. For more information, see [Read, write, and search metadata](https://developers.google.com/workspace/sheets/api/guides/metadata). Developer metadata may be used to associate arbitrary data with various parts of a spreadsheet and it will remain associated at those locations as they move around and the spreadsheet is edited. For example, if developer metadata is associated with row 5 and another row is then subsequently inserted above row 5, that original metadata is still associated with the row it was first associated with (what is now row 6). If the associated object is deleted then its metadata is deleted too. */
-export interface DeveloperMetadata {
-  /** The metadata key. There may be multiple metadata in a spreadsheet with the same key. Developer metadata must always have a key specified. */
-  metadataKey?: string | undefined;
-  /** The spreadsheet-scoped unique ID that identifies the metadata. IDs may be specified when metadata is created, otherwise one will be randomly generated and assigned. Must be positive. */
-  metadataId?: number | undefined;
-  /** The metadata visibility. Developer metadata must always have visibility specified. */
-  visibility?: DeveloperMetadataVisibilityEnum | (string & {}) | undefined;
-  /** Data associated with the metadata's key. */
-  metadataValue?: string | undefined;
-  /** The location where the metadata is associated. */
-  location?: DeveloperMetadataLocation | undefined;
-}
-/** A request to create developer metadata. */
-export interface CreateDeveloperMetadataRequest {
-  /** The developer metadata to create. */
-  developerMetadata?: DeveloperMetadata | undefined;
-}
-/** Properties referring a single dimension (either row or column). If both BandedRange.row_properties and BandedRange.column_properties are set, the fill colors are applied to cells according to the following rules: * header_color and footer_color take priority over band colors. * first_band_color takes priority over second_band_color. * row_properties takes priority over column_properties. For example, the first row color takes priority over the first column color, but the first column color takes priority over the second row color. Similarly, the row header takes priority over the column header in the top left cell, but the column header takes priority over the first row color if the row header is not set. */
-export interface BandingProperties {
-  /** The color of the first row or column. If this field is set, the first row or column is filled with this color and the colors alternate between first_band_color and second_band_color starting from the second row or column. Otherwise, the first row or column is filled with first_band_color and the colors proceed to alternate as they normally would. If header_color is also set, this field takes precedence. */
-  headerColorStyle?: ColorStyle | undefined;
-  /** The color of the last row or column. If this field is not set, the last row or column is filled with either first_band_color or second_band_color, depending on the color of the previous row or column. Deprecated: Use footer_color_style. */
-  footerColor?: Color | undefined;
-  /** The second color that is alternating. (Required) If second_band_color is also set, this field takes precedence. */
-  secondBandColorStyle?: ColorStyle | undefined;
-  /** The color of the last row or column. If this field is not set, the last row or column is filled with either first_band_color or second_band_color, depending on the color of the previous row or column. If footer_color is also set, this field takes precedence. */
-  footerColorStyle?: ColorStyle | undefined;
-  /** The second color that is alternating. (Required) Deprecated: Use second_band_color_style. */
-  secondBandColor?: Color | undefined;
-  /** The first color that is alternating. (Required) If first_band_color is also set, this field takes precedence. */
-  firstBandColorStyle?: ColorStyle | undefined;
-  /** The color of the first row or column. If this field is set, the first row or column is filled with this color and the colors alternate between first_band_color and second_band_color starting from the second row or column. Otherwise, the first row or column is filled with first_band_color and the colors proceed to alternate as they normally would. Deprecated: Use header_color_style. */
-  headerColor?: Color | undefined;
-  /** The first color that is alternating. (Required) Deprecated: Use first_band_color_style. */
-  firstBandColor?: Color | undefined;
-}
-/** A banded (alternating colors) range in a sheet. */
-export interface BandedRange {
-  /** Properties for column bands. These properties are applied on a column- by-column basis throughout all the columns in the range. At least one of row_properties or column_properties must be specified. */
-  columnProperties?: BandingProperties | undefined;
-  /** The ID of the banded range. If unset, refer to banded_range_reference. */
-  bandedRangeId?: number | undefined;
-  /** The range over which these properties are applied. */
-  range?: GridRange | undefined;
-  /** Output only. The reference of the banded range, used to identify the ID that is not supported by the banded_range_id. */
-  bandedRangeReference?: string | undefined;
-  /** Properties for row bands. These properties are applied on a row-by-row basis throughout all the rows in the range. At least one of row_properties or column_properties must be specified. */
-  rowProperties?: BandingProperties | undefined;
-}
-/** Adds a new banded range to the spreadsheet. */
-export interface AddBandingRequest {
-  /** The banded range to add. The bandedRangeId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a range that already exists.) */
-  bandedRange?: BandedRange | undefined;
-}
-/** Deletes a group over the specified range by decrementing the depth of the dimensions in the range. For example, assume the sheet has a depth-1 group over B:E and a depth-2 group over C:D. Deleting a group over D:E leaves the sheet with a depth-1 group over B:D and a depth-2 group over C:C. */
-export interface DeleteDimensionGroupRequest {
-  /** The range of the group to be deleted. */
-  range?: DimensionRange | undefined;
-}
-export type TextToColumnsRequestDelimiterTypeEnum =
-  | "DELIMITER_TYPE_UNSPECIFIED"
-  | "COMMA"
-  | "SEMICOLON"
-  | "PERIOD"
-  | "SPACE"
-  | "CUSTOM"
-  | "AUTODETECT";
-/** Splits a column of text into multiple columns, based on a delimiter in each cell. */
-export interface TextToColumnsRequest {
-  /** The source data range. This must span exactly one column. */
-  source?: GridRange | undefined;
-  /** The delimiter to use. Used only if delimiterType is CUSTOM. */
-  delimiter?: string | undefined;
-  /** The delimiter type to use. */
-  delimiterType?: TextToColumnsRequestDelimiterTypeEnum | (string & {}) | undefined;
-}
-/** A coordinate in a sheet. All indexes are zero-based. */
-export interface GridCoordinate {
-  /** The column index of the coordinate. */
-  columnIndex?: number | undefined;
-  /** The row index of the coordinate. */
-  rowIndex?: number | undefined;
-  /** The sheet this coordinate is on. */
-  sheetId?: number | undefined;
-}
-/** Inserts a CommentThread into the spreadsheet. */
-export interface InsertCommentRequest {
-  /** Optional. The email address of the assignee of the comment. Leave empty for a non-assigned comment. May not exceed 2048 UTF-8 code units. */
-  assigneeEmailAddress?: string | undefined;
-  /** The GridCoordinate in the sheet that is tied to this comment. */
-  coordinate?: GridCoordinate | undefined;
-  /** The text of the comment, as plain text. This text content will be handled similarly to comments created in the Sheets editor. It will have similar behaviors for formatting, notifications, etc. This field cannot be empty, and must not exceed 2048 UTF-8 code units. */
-  content?: string | undefined;
-}
-/** A column in a data source. */
-export interface DataSourceColumn {
-  /** The formula of the calculated column. */
-  formula?: string | undefined;
-  /** The column reference. */
-  reference?: DataSourceColumnReference | undefined;
-}
-export type DataSourceColumnList = Array<DataSourceColumn>;
-/** A parameter in a data source's query. The parameter allows the user to pass in values from the spreadsheet into a query. */
-export interface DataSourceParameter {
-  /** A range that contains the value of the parameter. Its size must be 1x1. */
-  range?: GridRange | undefined;
-  /** Named parameter. Must be a legitimate identifier for the DataSource that supports it. For example, [BigQuery identifier](https://cloud.google.com/bigquery/docs/reference/standard-sql/lexical#identifiers). */
-  name?: string | undefined;
-  /** ID of a NamedRange. Its size must be 1x1. */
-  namedRangeId?: string | undefined;
-}
-export type DataSourceParameterList = Array<DataSourceParameter>;
-/** Specifies a custom BigQuery query. */
-export interface BigQueryQuerySpec {
-  /** The raw query string. */
-  rawQuery?: string | undefined;
-}
-/** Specifies a BigQuery table definition. Only [native tables](https://cloud.google.com/bigquery/docs/tables-intro) are allowed. */
-export interface BigQueryTableSpec {
-  /** The BigQuery table id. */
-  tableId?: string | undefined;
-  /** The ID of a BigQuery project the table belongs to. If not specified, the project_id is assumed. */
-  tableProjectId?: string | undefined;
-  /** The BigQuery dataset id. */
-  datasetId?: string | undefined;
-}
-/** The specification of a BigQuery data source that's connected to a sheet. */
-export interface BigQueryDataSourceSpec {
-  /** The ID of a BigQuery enabled Google Cloud project with a billing account attached. For any queries executed against the data source, the project is charged. */
-  projectId?: string | undefined;
-  /** A BigQueryQuerySpec. */
-  querySpec?: BigQueryQuerySpec | undefined;
-  /** A BigQueryTableSpec. */
-  tableSpec?: BigQueryTableSpec | undefined;
-}
-/** The specification of a Looker data source. */
-export interface LookerDataSourceSpec {
-  /** Name of a Looker model. */
-  model?: string | undefined;
-  /** Name of a Looker model explore. */
-  explore?: string | undefined;
-  /** A Looker instance URL. */
-  instanceUri?: string | undefined;
-}
-/** This specifies the details of the data source. For example, for BigQuery, this specifies information about the BigQuery source. */
-export interface DataSourceSpec {
-  /** The parameters of the data source, used when querying the data source. */
-  parameters?: DataSourceParameterList | undefined;
-  /** A BigQueryDataSourceSpec. */
-  bigQuery?: BigQueryDataSourceSpec | undefined;
-  /** A LookerDatasourceSpec. */
-  looker?: LookerDataSourceSpec | undefined;
-}
-/** Information about an external data source in the spreadsheet. */
-export interface DataSource {
-  /** The spreadsheet-scoped unique ID that identifies the data source. Example: 1080547365. */
-  dataSourceId?: string | undefined;
-  /** The ID of the Sheet connected with the data source. The field cannot be changed once set. When creating a data source, an associated DATA_SOURCE sheet is also created, if the field is not specified, the ID of the created sheet will be randomly generated. */
-  sheetId?: number | undefined;
-  /** All calculated columns in the data source. */
-  calculatedColumns?: DataSourceColumnList | undefined;
-  /** The DataSourceSpec for the data source connected with this spreadsheet. */
-  spec?: DataSourceSpec | undefined;
-}
-/** Updates a data source. After the data source is updated successfully, an execution is triggered to refresh the associated DATA_SOURCE sheet to read data from the updated data source. The request requires an additional `bigquery.readonly` OAuth scope if you are updating a BigQuery data source. */
-export interface UpdateDataSourceRequest {
-  /** The data source to update. */
-  dataSource?: DataSource | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `dataSource` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-}
-/** Clears the basic filter, if any exists on the sheet. */
-export interface ClearBasicFilterRequest {
-  /** The sheet ID on which the basic filter should be cleared. */
-  sheetId?: number | undefined;
-}
-export type AppendDimensionRequestDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
-/** Appends rows or columns to the end of a sheet. */
-export interface AppendDimensionRequest {
-  /** Whether rows or columns should be appended. */
-  dimension?: AppendDimensionRequestDimensionEnum | (string & {}) | undefined;
-  /** The number of rows or columns to append. */
-  length?: number | undefined;
-  /** The sheet to append rows or columns to. */
-  sheetId?: number | undefined;
-}
-export type PostCommentActionEnum =
-  | "COMMENT_ACTION_TYPE_UNSPECIFIED"
-  | "NO_COMMENT_ACTION_CHANGE"
-  | "RESOLVE"
-  | "REOPEN";
-/** Represents a user who authored a comment post. */
-export interface PostAuthor {
-  /** Whether the user is the authenticated user making the request. */
-  me?: boolean | undefined;
-  /** Whether the user is anonymous. */
-  anonymous?: boolean | undefined;
-  /** The display name of the user. May be absent if the author is anonymous. */
-  displayName?: string | undefined;
-  /** The resource name of the post author user, which can also be used to identify the user in the [Google People API](https://developers.google.com/people/api/rest/v1/people). Format: `users/{user}`. Will not be populated if the anonymous field is `true` or if the post is from an imported spreadsheet. */
-  user?: string | undefined;
-}
-/** Represents a single post in a comment thread. */
-export interface Post {
-  /** Action taken as part of creating the post. */
-  commentAction?: PostCommentActionEnum | (string & {}) | undefined;
-  /** Output only. The content of the post as HTML. */
-  contentHtml?: string | undefined;
-  /** Output only. The time the post was created. */
-  createTime?: string | undefined;
-  /** The content of the post. Required to be non-empty if comment_action is not `RESOLVE` or `REOPEN`. This text content will be handled similarly to comments created in the Sheets editor. It will have similar behaviors for formatting, notifications, etc. May not exceed 2048 UTF-8 code units. */
-  content?: string | undefined;
-  /** Optional. The email of the user who is being newly assigned to the thread as part of this post. Returns a 400 bad request error if: - The parent thread is a CommentThread whose headPost does not have an assignee. - commentAction is specified as `RESOLVE` or `REOPEN`. - `assignee_email` exceeds 2048 UTF-8 code units. */
-  assigneeEmail?: string | undefined;
-  /** Output only. Whether the post is from a copied spreadsheet. This field cannot be set directly by callers. */
-  fromCopiedSpreadsheet?: boolean | undefined;
-  /** Output only. Whether the post is from an imported spreadsheet. This field cannot be set directly by callers. */
-  fromImportedSpreadsheet?: boolean | undefined;
-  /** Output only. The time the post was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Whether the post is deleted. If `true`, content and author fields will be empty. */
-  deleted?: boolean | undefined;
-  /** Output only. The user who created the post. */
-  author?: PostAuthor | undefined;
-  /** Output only. The unique ID of the post. */
-  postId?: string | undefined;
-}
-/** Inserts a reply Post into a CommentThread. */
-export interface AddCommentReplyRequest {
-  /** The Post representing the reply. */
-  post?: Post | undefined;
-  /** The ID of the CommentThread to add the reply to. */
-  commentId?: string | undefined;
-}
-/** The location an object is overlaid on top of a grid. */
-export interface OverlayPosition {
-  /** The height of the object, in pixels. Defaults to 371. */
-  heightPixels?: number | undefined;
-  /** The horizontal offset, in pixels, that the object is offset from the anchor cell. */
-  offsetXPixels?: number | undefined;
-  /** The width of the object, in pixels. Defaults to 600. */
-  widthPixels?: number | undefined;
-  /** The cell the object is anchored to. */
-  anchorCell?: GridCoordinate | undefined;
-  /** The vertical offset, in pixels, that the object is offset from the anchor cell. */
-  offsetYPixels?: number | undefined;
-}
-/** The position of an embedded object such as a chart. */
-export interface EmbeddedObjectPosition {
-  /** The position at which the object is overlaid on top of a grid. */
-  overlayPosition?: OverlayPosition | undefined;
-  /** The sheet this is on. Set only if the embedded object is on its own sheet. Must be non-negative. */
-  sheetId?: number | undefined;
-  /** If true, the embedded object is put on a new sheet whose ID is chosen for you. Used only when writing. */
-  newSheet?: boolean | undefined;
-}
-/** An external or local reference. */
-export interface Link {
-  /** The link identifier. */
-  uri?: string | undefined;
+  /** RGB color. The [`alpha`](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/other#Color.FIELDS.alpha) value in the [`Color`](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/other#color) object isn't generally supported. */
+  rgbColor?: Color | undefined;
 }
 /** The format of a run of text in a cell. Absent values indicate that the field isn't specified. */
 export interface TextFormat {
   /** The link destination of the text, if any. Setting the link field in a TextFormatRun will clear the cell's existing links or a cell-level link set in the same request. When a link is set, the text foreground color will be set to the default link color and the text will be underlined. If these fields are modified in the same request, those values will be used instead of the link defaults. */
   link?: Link | undefined;
-  /** The foreground color of the text. Deprecated: Use foreground_color_style. */
-  foregroundColor?: Color | undefined;
-  /** The font family. */
-  fontFamily?: string | undefined;
-  /** The size of the font. */
-  fontSize?: number | undefined;
-  /** The foreground color of the text. If foreground_color is also set, this field takes precedence. */
-  foregroundColorStyle?: ColorStyle | undefined;
   /** True if the text is bold. */
   bold?: boolean | undefined;
-  /** True if the text has a strikethrough. */
-  strikethrough?: boolean | undefined;
-  /** True if the text is italicized. */
-  italic?: boolean | undefined;
+  /** The font family. */
+  fontFamily?: string | undefined;
   /** True if the text is underlined. */
   underline?: boolean | undefined;
+  /** The size of the font. */
+  fontSize?: number | undefined;
+  /** The foreground color of the text. Deprecated: Use foreground_color_style. */
+  foregroundColor?: Color | undefined;
+  /** True if the text is italicized. */
+  italic?: boolean | undefined;
+  /** The foreground color of the text. If foreground_color is also set, this field takes precedence. */
+  foregroundColorStyle?: ColorStyle | undefined;
+  /** True if the text has a strikethrough. */
+  strikethrough?: boolean | undefined;
 }
-export type SlicerSpecHorizontalAlignmentEnum =
-  | "HORIZONTAL_ALIGN_UNSPECIFIED"
-  | "LEFT"
-  | "CENTER"
-  | "RIGHT";
-/** The specifications of a slicer. */
-export interface SlicerSpec {
-  /** The background color of the slicer. Deprecated: Use background_color_style. */
-  backgroundColor?: Color | undefined;
-  /** The zero-based column index in the data table on which the filter is applied to. */
-  columnIndex?: number | undefined;
-  /** The title of the slicer. */
-  title?: string | undefined;
-  /** True if the filter should apply to pivot tables. If not set, default to `True`. */
-  applyToPivotTables?: boolean | undefined;
-  /** The filtering criteria of the slicer. */
-  filterCriteria?: FilterCriteria | undefined;
-  /** The background color of the slicer. If background_color is also set, this field takes precedence. */
-  backgroundColorStyle?: ColorStyle | undefined;
-  /** The text format of title in the slicer. The link field is not supported. */
-  textFormat?: TextFormat | undefined;
-  /** The data range of the slicer. */
-  dataRange?: GridRange | undefined;
-  /** The horizontal alignment of title in the slicer. If unspecified, defaults to `LEFT` */
-  horizontalAlignment?: SlicerSpecHorizontalAlignmentEnum | (string & {}) | undefined;
+export type CellFormatHyperlinkDisplayTypeEnum =
+  | "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED"
+  | "LINKED"
+  | "PLAIN_TEXT";
+export type NumberFormatTypeEnum =
+  | "NUMBER_FORMAT_TYPE_UNSPECIFIED"
+  | "TEXT"
+  | "NUMBER"
+  | "PERCENT"
+  | "CURRENCY"
+  | "DATE"
+  | "TIME"
+  | "DATE_TIME"
+  | "SCIENTIFIC";
+/** The number format of a cell. */
+export interface NumberFormat {
+  /** The type of the number format. When writing, this field must be set. */
+  type?: NumberFormatTypeEnum | (string & {}) | undefined;
+  /** Pattern string used for formatting. If not set, a default pattern based on the spreadsheet's locale will be used if necessary for the given type. See the [Date and Number Formats guide](https://developers.google.com/workspace/sheets/api/guides/formats) for more information about the supported patterns. */
+  pattern?: string | undefined;
 }
-/** A slicer in a sheet. */
-export interface Slicer {
-  /** The position of the slicer. Note that slicer can be positioned only on existing sheet. Also, width and height of slicer can be automatically adjusted to keep it within permitted limits. */
-  position?: EmbeddedObjectPosition | undefined;
-  /** The specification of the slicer. */
-  spec?: SlicerSpec | undefined;
-  /** The ID of the slicer. */
-  slicerId?: number | undefined;
-}
-/** Adds a slicer to a sheet in the spreadsheet. */
-export interface AddSlicerRequest {
-  /** The slicer that should be added to the spreadsheet, including the position where it should be placed. The slicerId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a slicer that already exists.) */
-  slicer?: Slicer | undefined;
-}
-export type InsertRangeRequestShiftDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
-/** Inserts cells into a range, shifting the existing cells over or down. */
-export interface InsertRangeRequest {
-  /** The range to insert new cells into. The range is constrained to the current sheet boundaries. */
-  range?: GridRange | undefined;
-  /** The dimension which will be shifted when inserting cells. If ROWS, existing cells will be shifted down. If COLUMNS, existing cells will be shifted right. */
-  shiftDimension?: InsertRangeRequestShiftDimensionEnum | (string & {}) | undefined;
-}
-export type DeleteRangeRequestShiftDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
-/** Deletes a range of cells, shifting other cells into the deleted area. */
-export interface DeleteRangeRequest {
-  /** The dimension from which deleted cells will be replaced with. If ROWS, existing cells will be shifted upward to replace the deleted cells. If COLUMNS, existing cells will be shifted left to replace the deleted cells. */
-  shiftDimension?: DeleteRangeRequestShiftDimensionEnum | (string & {}) | undefined;
-  /** The range of cells to delete. */
-  range?: GridRange | undefined;
-}
-export type DataSourceTableColumnSelectionTypeEnum =
-  | "DATA_SOURCE_TABLE_COLUMN_SELECTION_TYPE_UNSPECIFIED"
-  | "SELECTED"
-  | "SYNC_ALL";
-export type DataExecutionStatusStateEnum =
-  | "DATA_EXECUTION_STATE_UNSPECIFIED"
-  | "NOT_STARTED"
-  | "RUNNING"
-  | "CANCELLING"
-  | "SUCCEEDED"
-  | "FAILED";
-export type DataExecutionStatusErrorCodeEnum =
-  | "DATA_EXECUTION_ERROR_CODE_UNSPECIFIED"
-  | "TIMED_OUT"
-  | "TOO_MANY_ROWS"
-  | "TOO_MANY_COLUMNS"
-  | "TOO_MANY_CELLS"
-  | "ENGINE"
-  | "PARAMETER_INVALID"
-  | "UNSUPPORTED_DATA_TYPE"
-  | "DUPLICATE_COLUMN_NAMES"
-  | "INTERRUPTED"
-  | "CONCURRENT_QUERY"
-  | "OTHER"
-  | "TOO_MANY_CHARS_PER_CELL"
-  | "DATA_NOT_FOUND"
-  | "PERMISSION_DENIED"
-  | "MISSING_COLUMN_ALIAS"
-  | "OBJECT_NOT_FOUND"
-  | "OBJECT_IN_ERROR_STATE"
-  | "OBJECT_SPEC_INVALID"
-  | "DATA_EXECUTION_CANCELLED";
-/** The data execution status. A data execution is created to sync a data source object with the latest data from a DataSource. It is usually scheduled to run at background, you can check its state to tell if an execution completes There are several scenarios where a data execution is triggered to run: * Adding a data source creates an associated data source sheet as well as a data execution to sync the data from the data source to the sheet. * Updating a data source creates a data execution to refresh the associated data source sheet similarly. * You can send refresh request to explicitly refresh one or multiple data source objects. */
-export interface DataExecutionStatus {
-  /** The error message, which may be empty. */
-  errorMessage?: string | undefined;
-  /** The state of the data execution. */
-  state?: DataExecutionStatusStateEnum | (string & {}) | undefined;
-  /** Gets the time the data last successfully refreshed. */
-  lastRefreshTime?: string | undefined;
-  /** The error code. */
-  errorCode?: DataExecutionStatusErrorCodeEnum | (string & {}) | undefined;
-}
-export type DataSourceColumnReferenceList = Array<DataSourceColumnReference>;
-/** A data source table, which allows the user to import a static table of data from the DataSource into Sheets. This is also known as "Extract" in the Sheets editor. */
-export interface DataSourceTable {
-  /** The type to select columns for the data source table. Defaults to SELECTED. */
-  columnSelectionType?: DataSourceTableColumnSelectionTypeEnum | (string & {}) | undefined;
-  /** The limit of rows to return. If not set, a default limit is applied. Please refer to the Sheets editor for the default and max limit. */
-  rowLimit?: number | undefined;
-  /** Output only. The data execution status. */
-  dataExecutionStatus?: DataExecutionStatus | undefined;
-  /** Sort specifications in the data source table. The result of the data source table is sorted based on the sort specifications in order. */
-  sortSpecs?: SortSpecList | undefined;
-  /** Filter specifications in the data source table. */
-  filterSpecs?: FilterSpecList | undefined;
-  /** The ID of the data source the data source table is associated with. */
-  dataSourceId?: string | undefined;
-  /** Columns selected for the data source table. The column_selection_type must be SELECTED. */
-  columns?: DataSourceColumnReferenceList | undefined;
-}
-/** A run of a text format. The format of this run continues until the start index of the next run. When updating, all fields must be set. */
-export interface TextFormatRun {
-  /** The zero-based character index where this run starts, in UTF-16 code units. */
-  startIndex?: number | undefined;
-  /** The format of this run. Absent values inherit the cell's format. */
-  format?: TextFormat | undefined;
-}
-export type TextFormatRunList = Array<TextFormatRun>;
-export type CellFormatWrapStrategyEnum =
-  | "WRAP_STRATEGY_UNSPECIFIED"
-  | "OVERFLOW_CELL"
-  | "LEGACY_WRAP"
-  | "CLIP"
-  | "WRAP";
-/** The rotation applied to text in a cell. */
-export interface TextRotation {
-  /** The angle between the standard orientation and the desired orientation. Measured in degrees. Valid values are between -90 and 90. Positive angles are angled upwards, negative are angled downwards. Note: For LTR text direction positive angles are in the counterclockwise direction, whereas for RTL they are in the clockwise direction */
-  angle?: number | undefined;
-  /** If true, text reads top to bottom, but the orientation of individual characters is unchanged. For example: | V | | e | | r | | t | | i | | c | | a | | l | */
-  vertical?: boolean | undefined;
-}
-export type CellFormatTextDirectionEnum =
-  | "TEXT_DIRECTION_UNSPECIFIED"
-  | "LEFT_TO_RIGHT"
-  | "RIGHT_TO_LEFT";
-export type CellFormatVerticalAlignmentEnum =
-  | "VERTICAL_ALIGN_UNSPECIFIED"
-  | "TOP"
-  | "MIDDLE"
-  | "BOTTOM";
 export type BorderStyleEnum =
   | "STYLE_UNSPECIFIED"
   | "DOTTED"
@@ -1180,89 +550,145 @@ export interface Border {
 }
 /** The borders of the cell. */
 export interface Borders {
-  /** The left border of the cell. */
-  left?: Border | undefined;
-  /** The top border of the cell. */
-  top?: Border | undefined;
-  /** The right border of the cell. */
-  right?: Border | undefined;
   /** The bottom border of the cell. */
   bottom?: Border | undefined;
+  /** The right border of the cell. */
+  right?: Border | undefined;
+  /** The top border of the cell. */
+  top?: Border | undefined;
+  /** The left border of the cell. */
+  left?: Border | undefined;
 }
+/** The amount of padding around the cell, in pixels. When updating padding, every field must be specified. */
+export interface Padding {
+  /** The bottom padding of the cell. */
+  bottom?: number | undefined;
+  /** The right padding of the cell. */
+  right?: number | undefined;
+  /** The left padding of the cell. */
+  left?: number | undefined;
+  /** The top padding of the cell. */
+  top?: number | undefined;
+}
+export type CellFormatVerticalAlignmentEnum =
+  | "VERTICAL_ALIGN_UNSPECIFIED"
+  | "TOP"
+  | "MIDDLE"
+  | "BOTTOM";
+export type CellFormatTextDirectionEnum =
+  | "TEXT_DIRECTION_UNSPECIFIED"
+  | "LEFT_TO_RIGHT"
+  | "RIGHT_TO_LEFT";
 export type CellFormatHorizontalAlignmentEnum =
   | "HORIZONTAL_ALIGN_UNSPECIFIED"
   | "LEFT"
   | "CENTER"
   | "RIGHT";
-/** The amount of padding around the cell, in pixels. When updating padding, every field must be specified. */
-export interface Padding {
-  /** The right padding of the cell. */
-  right?: number | undefined;
-  /** The left padding of the cell. */
-  left?: number | undefined;
-  /** The bottom padding of the cell. */
-  bottom?: number | undefined;
-  /** The top padding of the cell. */
-  top?: number | undefined;
-}
-export type NumberFormatTypeEnum =
-  | "NUMBER_FORMAT_TYPE_UNSPECIFIED"
-  | "TEXT"
-  | "NUMBER"
-  | "PERCENT"
-  | "CURRENCY"
-  | "DATE"
-  | "TIME"
-  | "DATE_TIME"
-  | "SCIENTIFIC";
-/** The number format of a cell. */
-export interface NumberFormat {
-  /** Pattern string used for formatting. If not set, a default pattern based on the spreadsheet's locale will be used if necessary for the given type. See the [Date and Number Formats guide](https://developers.google.com/workspace/sheets/api/guides/formats) for more information about the supported patterns. */
-  pattern?: string | undefined;
-  /** The type of the number format. When writing, this field must be set. */
-  type?: NumberFormatTypeEnum | (string & {}) | undefined;
-}
-export type CellFormatHyperlinkDisplayTypeEnum =
-  | "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED"
-  | "LINKED"
-  | "PLAIN_TEXT";
 /** The format of a cell. */
 export interface CellFormat {
-  /** The wrap strategy for the value in the cell. */
-  wrapStrategy?: CellFormatWrapStrategyEnum | (string & {}) | undefined;
   /** The rotation applied to text in the cell. */
   textRotation?: TextRotation | undefined;
-  /** The direction of the text in the cell. */
-  textDirection?: CellFormatTextDirectionEnum | (string & {}) | undefined;
-  /** The background color of the cell. If background_color is also set, this field takes precedence. */
-  backgroundColorStyle?: ColorStyle | undefined;
-  /** The vertical alignment of the value in the cell. */
-  verticalAlignment?: CellFormatVerticalAlignmentEnum | (string & {}) | undefined;
-  /** The borders of the cell. */
-  borders?: Borders | undefined;
-  /** The horizontal alignment of the value in the cell. */
-  horizontalAlignment?: CellFormatHorizontalAlignmentEnum | (string & {}) | undefined;
-  /** The padding of the cell. */
-  padding?: Padding | undefined;
+  /** The wrap strategy for the value in the cell. */
+  wrapStrategy?: CellFormatWrapStrategyEnum | (string & {}) | undefined;
   /** The background color of the cell. Deprecated: Use background_color_style. */
   backgroundColor?: Color | undefined;
-  /** A format describing how number values should be represented to the user. */
-  numberFormat?: NumberFormat | undefined;
   /** The format of the text in the cell (unless overridden by a format run). Setting a cell-level link here clears the cell's existing links. Setting the link field in a TextFormatRun takes precedence over the cell-level link. */
   textFormat?: TextFormat | undefined;
+  /** The background color of the cell. If background_color is also set, this field takes precedence. */
+  backgroundColorStyle?: ColorStyle | undefined;
   /** If one exists, how a hyperlink should be displayed in the cell. */
   hyperlinkDisplayType?: CellFormatHyperlinkDisplayTypeEnum | (string & {}) | undefined;
+  /** A format describing how number values should be represented to the user. */
+  numberFormat?: NumberFormat | undefined;
+  /** The borders of the cell. */
+  borders?: Borders | undefined;
+  /** The padding of the cell. */
+  padding?: Padding | undefined;
+  /** The vertical alignment of the value in the cell. */
+  verticalAlignment?: CellFormatVerticalAlignmentEnum | (string & {}) | undefined;
+  /** The direction of the text in the cell. */
+  textDirection?: CellFormatTextDirectionEnum | (string & {}) | undefined;
+  /** The horizontal alignment of the value in the cell. */
+  horizontalAlignment?: CellFormatHorizontalAlignmentEnum | (string & {}) | undefined;
 }
-/** A data validation rule. */
-export interface DataValidationRule {
-  /** The condition that data in the cell must match. */
-  condition?: BooleanCondition | undefined;
-  /** True if the UI should be customized based on the kind of condition. If true, "List" conditions will show a dropdown. */
-  showCustomUi?: boolean | undefined;
-  /** True if invalid data should be rejected. */
-  strict?: boolean | undefined;
-  /** A message to show the user when adding data to the cell. */
-  inputMessage?: string | undefined;
+export type SpreadsheetPropertiesAutoRecalcEnum =
+  | "RECALCULATION_INTERVAL_UNSPECIFIED"
+  | "ON_CHANGE"
+  | "MINUTE"
+  | "HOUR";
+export type ThemeColorPairColorTypeEnum =
+  | "THEME_COLOR_TYPE_UNSPECIFIED"
+  | "TEXT"
+  | "BACKGROUND"
+  | "ACCENT1"
+  | "ACCENT2"
+  | "ACCENT3"
+  | "ACCENT4"
+  | "ACCENT5"
+  | "ACCENT6"
+  | "LINK";
+/** A pair mapping a spreadsheet theme color type to the concrete color it represents. */
+export interface ThemeColorPair {
+  /** The concrete color corresponding to the theme color type. */
+  color?: ColorStyle | undefined;
+  /** The type of the spreadsheet theme color. */
+  colorType?: ThemeColorPairColorTypeEnum | (string & {}) | undefined;
+}
+export type ThemeColorPairList = Array<ThemeColorPair>;
+/** Represents spreadsheet theme */
+export interface SpreadsheetTheme {
+  /** Name of the primary font family. */
+  primaryFontFamily?: string | undefined;
+  /** The spreadsheet theme color pairs. To update you must provide all theme color pairs. */
+  themeColors?: ThemeColorPairList | undefined;
+}
+/** Properties of a spreadsheet. */
+export interface SpreadsheetProperties {
+  /** The time zone of the spreadsheet, in CLDR format such as `America/New_York`. If the time zone isn't recognized, this may be a custom time zone such as `GMT-07:00`. */
+  timeZone?: string | undefined;
+  /** Whether to allow external URL access for image and import functions. Read only when true. When false, you can set to true. This value will be bypassed and always return true if the admin has enabled the [allowlisting feature](https://support.google.com/a?p=url_allowlist). */
+  importFunctionsExternalUrlAccessAllowed?: boolean | undefined;
+  /** The locale of the spreadsheet in one of the following formats: * an ISO 639-1 language code such as `en` * an ISO 639-2 language code such as `fil`, if no 639-1 code exists * a combination of the ISO language code and country code, such as `en_US` Note: when updating this field, not all locales/languages are supported. */
+  locale?: string | undefined;
+  /** The title of the spreadsheet. */
+  title?: string | undefined;
+  /** Determines whether and how circular references are resolved with iterative calculation. Absence of this field means that circular references result in calculation errors. */
+  iterativeCalculationSettings?: IterativeCalculationSettings | undefined;
+  /** The default format of all cells in the spreadsheet. CellData.effectiveFormat will not be set if the cell's format is equal to this default format. This field is read-only. */
+  defaultFormat?: CellFormat | undefined;
+  /** The amount of time to wait before volatile functions are recalculated. */
+  autoRecalc?: SpreadsheetPropertiesAutoRecalcEnum | (string & {}) | undefined;
+  /** Theme applied to the spreadsheet. */
+  spreadsheetTheme?: SpreadsheetTheme | undefined;
+}
+/** Updates properties of a spreadsheet. */
+export interface UpdateSpreadsheetPropertiesRequest {
+  /** The fields that should be updated. At least one field must be specified. The root 'properties' is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The properties to update. */
+  properties?: SpreadsheetProperties | undefined;
+}
+/** Updates the borders of a range. If a field is not set in the request, that means the border remains as-is. For example, with two subsequent UpdateBordersRequest: 1. range: A1:A5 `{ top: RED, bottom: WHITE }` 2. range: A1:A5 `{ left: BLUE }` That would result in A1:A5 having a borders of `{ top: RED, bottom: WHITE, left: BLUE }`. If you want to clear a border, explicitly set the style to NONE. */
+export interface UpdateBordersRequest {
+  /** The border to put at the left of the range. */
+  left?: Border | undefined;
+  /** The range whose borders should be updated. */
+  range?: GridRange | undefined;
+  /** The horizontal border to put within the range. */
+  innerHorizontal?: Border | undefined;
+  /** The border to put at the bottom of the range. */
+  bottom?: Border | undefined;
+  /** The vertical border to put within the range. */
+  innerVertical?: Border | undefined;
+  /** The border to put at the right of the range. */
+  right?: Border | undefined;
+  /** The border to put at the top of the range. */
+  top?: Border | undefined;
+}
+/** Deletes the dimensions from the sheet. */
+export interface DeleteDimensionRequest {
+  /** The dimensions to delete from the sheet. */
+  range?: DimensionRange | undefined;
 }
 export type ErrorValueTypeEnum =
   | "ERROR_TYPE_UNSPECIFIED"
@@ -1284,205 +710,25 @@ export interface ErrorValue {
 }
 /** The kinds of value that a cell in a spreadsheet can have. */
 export interface ExtendedValue {
-  /** Represents a formula. */
-  formulaValue?: string | undefined;
-  /** Represents an error. This field is read-only. */
-  errorValue?: ErrorValue | undefined;
-  /** Represents a boolean value. */
-  boolValue?: boolean | undefined;
-  /** Represents a double value. Note: Dates, Times and DateTimes are represented as doubles in SERIAL_NUMBER format. */
-  numberValue?: number | undefined;
   /** Represents a string value. Leading single quotes are not included. For example, if the user typed `'123` into the UI, this would be represented as a `stringValue` of `"123"`. */
   stringValue?: string | undefined;
+  /** Represents a boolean value. */
+  boolValue?: boolean | undefined;
+  /** Represents a formula. */
+  formulaValue?: string | undefined;
+  /** Represents a double value. Note: Dates, Times and DateTimes are represented as doubles in SERIAL_NUMBER format. */
+  numberValue?: number | undefined;
+  /** Represents an error. This field is read-only. */
+  errorValue?: ErrorValue | undefined;
 }
-export type PivotGroupSortOrderEnum = "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
-export type ExtendedValueList = Array<ExtendedValue>;
-/** A group name and a list of items from the source data that should be placed in the group with this name. */
-export interface ManualRuleGroup {
-  /** The items in the source data that should be placed into this group. Each item may be a string, number, or boolean. Items may appear in at most one group within a given ManualRule. Items that do not appear in any group will appear on their own. */
-  items?: ExtendedValueList | undefined;
-  /** The group name, which must be a string. Each group in a given ManualRule must have a unique group name. */
-  groupName?: ExtendedValue | undefined;
+/** A run of a text format. The format of this run continues until the start index of the next run. When updating, all fields must be set. */
+export interface TextFormatRun {
+  /** The zero-based character index where this run starts, in UTF-16 code units. */
+  startIndex?: number | undefined;
+  /** The format of this run. Absent values inherit the cell's format. */
+  format?: TextFormat | undefined;
 }
-export type ManualRuleGroupList = Array<ManualRuleGroup>;
-/** Allows you to manually organize the values in a source data column into buckets with names of your choosing. For example, a pivot table that aggregates population by state: +-------+-------------------+ | State | SUM of Population | +-------+-------------------+ | AK | 0.7 | | AL | 4.8 | | AR | 2.9 | ... +-------+-------------------+ could be turned into a pivot table that aggregates population by time zone by providing a list of groups (for example, groupName = 'Central', items = ['AL', 'AR', 'IA', ...]) to a manual group rule. Note that a similar effect could be achieved by adding a time zone column to the source data and adjusting the pivot table. +-----------+-------------------+ | Time Zone | SUM of Population | +-----------+-------------------+ | Central | 106.3 | | Eastern | 151.9 | | Mountain | 17.4 | ... +-----------+-------------------+ */
-export interface ManualRule {
-  /** The list of group names and the corresponding items from the source data that map to each group name. */
-  groups?: ManualRuleGroupList | undefined;
-}
-/** Allows you to organize the numeric values in a source data column into buckets of a constant size. All values from HistogramRule.start to HistogramRule.end are placed into groups of size HistogramRule.interval. In addition, all values below HistogramRule.start are placed in one group, and all values above HistogramRule.end are placed in another. Only HistogramRule.interval is required, though if HistogramRule.start and HistogramRule.end are both provided, HistogramRule.start must be less than HistogramRule.end. For example, a pivot table showing average purchase amount by age that has 50+ rows: +-----+-------------------+ | Age | AVERAGE of Amount | +-----+-------------------+ | 16 | $27.13 | | 17 | $5.24 | | 18 | $20.15 | ... +-----+-------------------+ could be turned into a pivot table that looks like the one below by applying a histogram group rule with a HistogramRule.start of 25, an HistogramRule.interval of 20, and an HistogramRule.end of 65. +-------------+-------------------+ | Grouped Age | AVERAGE of Amount | +-------------+-------------------+ | < 25 | $19.34 | | 25-45 | $31.43 | | 45-65 | $35.87 | | > 65 | $27.55 | +-------------+-------------------+ | Grand Total | $29.12 | +-------------+-------------------+ */
-export interface HistogramRule {
-  /** The minimum value at which items are placed into buckets of constant size. Values below start are lumped into a single bucket. This field is optional. */
-  start?: number | undefined;
-  /** The maximum value at which items are placed into buckets of constant size. Values above end are lumped into a single bucket. This field is optional. */
-  end?: number | undefined;
-  /** The size of the buckets that are created. Must be positive. */
-  interval?: number | undefined;
-}
-export type DateTimeRuleTypeEnum =
-  | "DATE_TIME_RULE_TYPE_UNSPECIFIED"
-  | "SECOND"
-  | "MINUTE"
-  | "HOUR"
-  | "HOUR_MINUTE"
-  | "HOUR_MINUTE_AMPM"
-  | "DAY_OF_WEEK"
-  | "DAY_OF_YEAR"
-  | "DAY_OF_MONTH"
-  | "DAY_MONTH"
-  | "MONTH"
-  | "QUARTER"
-  | "YEAR"
-  | "YEAR_MONTH"
-  | "YEAR_QUARTER"
-  | "YEAR_MONTH_DAY";
-/** Allows you to organize the date-time values in a source data column into buckets based on selected parts of their date or time values. For example, consider a pivot table showing sales transactions by date: +----------+--------------+ | Date | SUM of Sales | +----------+--------------+ | 1/1/2017 | $621.14 | | 2/3/2017 | $708.84 | | 5/8/2017 | $326.84 | ... +----------+--------------+ Applying a date-time group rule with a DateTimeRuleType of YEAR_MONTH results in the following pivot table. +--------------+--------------+ | Grouped Date | SUM of Sales | +--------------+--------------+ | 2017-Jan | $53,731.78 | | 2017-Feb | $83,475.32 | | 2017-Mar | $94,385.05 | ... +--------------+--------------+ */
-export interface DateTimeRule {
-  /** The type of date-time grouping to apply. */
-  type?: DateTimeRuleTypeEnum | (string & {}) | undefined;
-}
-/** An optional setting on a PivotGroup that defines buckets for the values in the source data column rather than breaking out each individual value. Only one PivotGroup with a group rule may be added for each column in the source data, though on any given column you may add both a PivotGroup that has a rule and a PivotGroup that does not. */
-export interface PivotGroupRule {
-  /** A ManualRule. */
-  manualRule?: ManualRule | undefined;
-  /** A HistogramRule. */
-  histogramRule?: HistogramRule | undefined;
-  /** A DateTimeRule. */
-  dateTimeRule?: DateTimeRule | undefined;
-}
-/** The count limit on rows or columns in the pivot group. */
-export interface PivotGroupLimit {
-  /** The count limit. */
-  countLimit?: number | undefined;
-  /** The order in which the group limit is applied to the pivot table. Pivot group limits are applied from lower to higher order number. Order numbers are normalized to consecutive integers from 0. For write request, to fully customize the applying orders, all pivot group limits should have this field set with an unique number. Otherwise, the order is determined by the index in the PivotTable.rows list and then the PivotTable.columns list. */
-  applyOrder?: number | undefined;
-}
-/** Information about which values in a pivot group should be used for sorting. */
-export interface PivotGroupSortValueBucket {
-  /** The offset in the PivotTable.values list which the values in this grouping should be sorted by. */
-  valuesIndex?: number | undefined;
-  /** Determines the bucket from which values are chosen to sort. For example, in a pivot table with one row group & two column groups, the row group can list up to two values. The first value corresponds to a value within the first column group, and the second value corresponds to a value in the second column group. If no values are listed, this would indicate that the row should be sorted according to the "Grand Total" over the column groups. If a single value is listed, this would correspond to using the "Total" of that bucket. */
-  buckets?: ExtendedValueList | undefined;
-}
-/** Metadata about a value in a pivot grouping. */
-export interface PivotGroupValueMetadata {
-  /** The calculated value the metadata corresponds to. (Note that formulaValue is not valid, because the values will be calculated.) */
-  value?: ExtendedValue | undefined;
-  /** True if the data corresponding to the value is collapsed. */
-  collapsed?: boolean | undefined;
-}
-export type PivotGroupValueMetadataList = Array<PivotGroupValueMetadata>;
-/** A single grouping (either row or column) in a pivot table. */
-export interface PivotGroup {
-  /** The labels to use for the row/column groups which can be customized. For example, in the following pivot table, the row label is `Region` (which could be renamed to `State`) and the column label is `Product` (which could be renamed `Item`). Pivot tables created before December 2017 do not have header labels. If you'd like to add header labels to an existing pivot table, please delete the existing pivot table and then create a new pivot table with same parameters. +--------------+---------+-------+ | SUM of Units | Product | | | Region | Pen | Paper | +--------------+---------+-------+ | New York | 345 | 98 | | Oregon | 234 | 123 | | Tennessee | 531 | 415 | +--------------+---------+-------+ | Grand Total | 1110 | 636 | +--------------+---------+-------+ */
-  label?: string | undefined;
-  /** The reference to the data source column this grouping is based on. */
-  dataSourceColumnReference?: DataSourceColumnReference | undefined;
-  /** The order the values in this group should be sorted. */
-  sortOrder?: PivotGroupSortOrderEnum | (string & {}) | undefined;
-  /** True if the pivot table should include the totals for this grouping. */
-  showTotals?: boolean | undefined;
-  /** The group rule to apply to this row/column group. */
-  groupRule?: PivotGroupRule | undefined;
-  /** The count limit on rows or columns to apply to this pivot group. */
-  groupLimit?: PivotGroupLimit | undefined;
-  /** The bucket of the opposite pivot group to sort by. If not specified, sorting is alphabetical by this group's values. */
-  valueBucket?: PivotGroupSortValueBucket | undefined;
-  /** Metadata about values in the grouping. */
-  valueMetadata?: PivotGroupValueMetadataList | undefined;
-  /** True if the headings in this pivot group should be repeated. This is only valid for row groupings and is ignored by columns. By default, we minimize repetition of headings by not showing higher level headings where they are the same. For example, even though the third row below corresponds to "Q1 Mar", "Q1" is not shown because it is redundant with previous rows. Setting repeat_headings to true would cause "Q1" to be repeated for "Feb" and "Mar". +--------------+ | Q1 | Jan | | | Feb | | | Mar | +--------+-----+ | Q1 Total | +--------------+ */
-  repeatHeadings?: boolean | undefined;
-  /** The column offset of the source range that this grouping is based on. For example, if the source was `C10:E15`, a `sourceColumnOffset` of `0` means this group refers to column `C`, whereas the offset `1` would refer to column `D`. */
-  sourceColumnOffset?: number | undefined;
-}
-export type PivotGroupList = Array<PivotGroup>;
-/** Criteria for showing/hiding rows in a pivot table. */
-export interface PivotFilterCriteria {
-  /** Whether values are visible by default. If true, the visible_values are ignored, all values that meet condition (if specified) are shown. If false, values that are both in visible_values and meet condition are shown. */
-  visibleByDefault?: boolean | undefined;
-  /** A condition that must be true for values to be shown. (`visibleValues` does not override this -- even if a value is listed there, it is still hidden if it does not meet the condition.) Condition values that refer to ranges in A1-notation are evaluated relative to the pivot table sheet. References are treated absolutely, so are not filled down the pivot table. For example, a condition value of `=A1` on "Pivot Table 1" is treated as `'Pivot Table 1'!$A$1`. The source data of the pivot table can be referenced by column header name. For example, if the source data has columns named "Revenue" and "Cost" and a condition is applied to the "Revenue" column with type `NUMBER_GREATER` and value `=Cost`, then only columns where "Revenue" > "Cost" are included. */
-  condition?: BooleanCondition | undefined;
-  /** Values that should be included. Values not listed here are excluded. */
-  visibleValues?: StringList | undefined;
-}
-export type PivotFilterCriteriaMap = { [key: string]: PivotFilterCriteria | undefined };
-/** The pivot table filter criteria associated with a specific source column offset. */
-export interface PivotFilterSpec {
-  /** The reference to the data source column. */
-  dataSourceColumnReference?: DataSourceColumnReference | undefined;
-  /** The zero-based column offset of the source range. */
-  columnOffsetIndex?: number | undefined;
-  /** The criteria for the column. */
-  filterCriteria?: PivotFilterCriteria | undefined;
-}
-export type PivotFilterSpecList = Array<PivotFilterSpec>;
-export type PivotValueCalculatedDisplayTypeEnum =
-  | "PIVOT_VALUE_CALCULATED_DISPLAY_TYPE_UNSPECIFIED"
-  | "PERCENT_OF_ROW_TOTAL"
-  | "PERCENT_OF_COLUMN_TOTAL"
-  | "PERCENT_OF_GRAND_TOTAL";
-export type PivotValueSummarizeFunctionEnum =
-  | "PIVOT_STANDARD_VALUE_FUNCTION_UNSPECIFIED"
-  | "SUM"
-  | "COUNTA"
-  | "COUNT"
-  | "COUNTUNIQUE"
-  | "AVERAGE"
-  | "MAX"
-  | "MIN"
-  | "MEDIAN"
-  | "PRODUCT"
-  | "STDEV"
-  | "STDEVP"
-  | "VAR"
-  | "VARP"
-  | "CUSTOM"
-  | "NONE";
-/** The definition of how a value in a pivot table should be calculated. */
-export interface PivotValue {
-  /** If specified, indicates that pivot values should be displayed as the result of a calculation with another pivot value. For example, if calculated_display_type is specified as PERCENT_OF_GRAND_TOTAL, all the pivot values are displayed as the percentage of the grand total. In the Sheets editor, this is referred to as "Show As" in the value section of a pivot table. */
-  calculatedDisplayType?: PivotValueCalculatedDisplayTypeEnum | (string & {}) | undefined;
-  /** A function to summarize the value. If formula is set, the only supported values are SUM and CUSTOM. If sourceColumnOffset is set, then `CUSTOM` is not supported. */
-  summarizeFunction?: PivotValueSummarizeFunctionEnum | (string & {}) | undefined;
-  /** The column offset of the source range that this value reads from. For example, if the source was `C10:E15`, a `sourceColumnOffset` of `0` means this value refers to column `C`, whereas the offset `1` would refer to column `D`. */
-  sourceColumnOffset?: number | undefined;
-  /** The reference to the data source column that this value reads from. */
-  dataSourceColumnReference?: DataSourceColumnReference | undefined;
-  /** A name to use for the value. */
-  name?: string | undefined;
-  /** A custom formula to calculate the value. The formula must start with an `=` character. */
-  formula?: string | undefined;
-}
-export type PivotValueList = Array<PivotValue>;
-export type PivotTableValueLayoutEnum = "HORIZONTAL" | "VERTICAL";
-/** A pivot table. */
-export interface PivotTable {
-  /** Each row grouping in the pivot table. */
-  rows?: PivotGroupList | undefined;
-  /** An optional mapping of filters per source column offset. The filters are applied before aggregating data into the pivot table. The map's key is the column offset of the source range that you want to filter, and the value is the criteria for that column. For example, if the source was `C10:E15`, a key of `0` will have the filter for column `C`, whereas the key `1` is for column `D`. This field is deprecated in favor of filter_specs. */
-  criteria?: PivotFilterCriteriaMap | undefined;
-  /** The filters applied to the source columns before aggregating data for the pivot table. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. */
-  filterSpecs?: PivotFilterSpecList | undefined;
-  /** A list of values to include in the pivot table. */
-  values?: PivotValueList | undefined;
-  /** Each column grouping in the pivot table. */
-  columns?: PivotGroupList | undefined;
-  /** Output only. The data execution status for data source pivot tables. */
-  dataExecutionStatus?: DataExecutionStatus | undefined;
-  /** Whether values should be listed horizontally (as columns) or vertically (as rows). */
-  valueLayout?: PivotTableValueLayoutEnum | (string & {}) | undefined;
-  /** The ID of the data source the pivot table is reading data from. */
-  dataSourceId?: string | undefined;
-  /** The range the pivot table is reading data from. */
-  source?: GridRange | undefined;
-}
-/** A data source formula. */
-export interface DataSourceFormula {
-  /** The ID of the data source the formula is associated with. */
-  dataSourceId?: string | undefined;
-  /** Output only. The data execution status. */
-  dataExecutionStatus?: DataExecutionStatus | undefined;
-}
+export type TextFormatRunList = Array<TextFormatRun>;
 export type PersonPropertiesDisplayFormatEnum =
   | "DISPLAY_FORMAT_UNSPECIFIED"
   | "DEFAULT"
@@ -1517,32 +763,398 @@ export interface ChipRun {
   chip?: Chip | undefined;
 }
 export type ChipRunList = Array<ChipRun>;
+export type DataExecutionStatusStateEnum =
+  | "DATA_EXECUTION_STATE_UNSPECIFIED"
+  | "NOT_STARTED"
+  | "RUNNING"
+  | "CANCELLING"
+  | "SUCCEEDED"
+  | "FAILED";
+export type DataExecutionStatusErrorCodeEnum =
+  | "DATA_EXECUTION_ERROR_CODE_UNSPECIFIED"
+  | "TIMED_OUT"
+  | "TOO_MANY_ROWS"
+  | "TOO_MANY_COLUMNS"
+  | "TOO_MANY_CELLS"
+  | "ENGINE"
+  | "PARAMETER_INVALID"
+  | "UNSUPPORTED_DATA_TYPE"
+  | "DUPLICATE_COLUMN_NAMES"
+  | "INTERRUPTED"
+  | "CONCURRENT_QUERY"
+  | "OTHER"
+  | "TOO_MANY_CHARS_PER_CELL"
+  | "DATA_NOT_FOUND"
+  | "PERMISSION_DENIED"
+  | "MISSING_COLUMN_ALIAS"
+  | "OBJECT_NOT_FOUND"
+  | "OBJECT_IN_ERROR_STATE"
+  | "OBJECT_SPEC_INVALID"
+  | "DATA_EXECUTION_CANCELLED";
+/** The data execution status. A data execution is created to sync a data source object with the latest data from a DataSource. It is usually scheduled to run at background, you can check its state to tell if an execution completes There are several scenarios where a data execution is triggered to run: * Adding a data source creates an associated data source sheet as well as a data execution to sync the data from the data source to the sheet. * Updating a data source creates a data execution to refresh the associated data source sheet similarly. * You can send refresh request to explicitly refresh one or multiple data source objects. */
+export interface DataExecutionStatus {
+  /** The state of the data execution. */
+  state?: DataExecutionStatusStateEnum | (string & {}) | undefined;
+  /** Gets the time the data last successfully refreshed. */
+  lastRefreshTime?: string | undefined;
+  /** The error code. */
+  errorCode?: DataExecutionStatusErrorCodeEnum | (string & {}) | undefined;
+  /** The error message, which may be empty. */
+  errorMessage?: string | undefined;
+}
+/** A data source formula. */
+export interface DataSourceFormula {
+  /** The ID of the data source the formula is associated with. */
+  dataSourceId?: string | undefined;
+  /** Output only. The data execution status. */
+  dataExecutionStatus?: DataExecutionStatus | undefined;
+}
+/** An unique identifier that references a data source column. */
+export interface DataSourceColumnReference {
+  /** The display name of the column. It should be unique within a data source. */
+  name?: string | undefined;
+}
+export type PivotValueSummarizeFunctionEnum =
+  | "PIVOT_STANDARD_VALUE_FUNCTION_UNSPECIFIED"
+  | "SUM"
+  | "COUNTA"
+  | "COUNT"
+  | "COUNTUNIQUE"
+  | "AVERAGE"
+  | "MAX"
+  | "MIN"
+  | "MEDIAN"
+  | "PRODUCT"
+  | "STDEV"
+  | "STDEVP"
+  | "VAR"
+  | "VARP"
+  | "CUSTOM"
+  | "NONE";
+export type PivotValueCalculatedDisplayTypeEnum =
+  | "PIVOT_VALUE_CALCULATED_DISPLAY_TYPE_UNSPECIFIED"
+  | "PERCENT_OF_ROW_TOTAL"
+  | "PERCENT_OF_COLUMN_TOTAL"
+  | "PERCENT_OF_GRAND_TOTAL";
+/** The definition of how a value in a pivot table should be calculated. */
+export interface PivotValue {
+  /** The reference to the data source column that this value reads from. */
+  dataSourceColumnReference?: DataSourceColumnReference | undefined;
+  /** A function to summarize the value. If formula is set, the only supported values are SUM and CUSTOM. If sourceColumnOffset is set, then `CUSTOM` is not supported. */
+  summarizeFunction?: PivotValueSummarizeFunctionEnum | (string & {}) | undefined;
+  /** A custom formula to calculate the value. The formula must start with an `=` character. */
+  formula?: string | undefined;
+  /** The column offset of the source range that this value reads from. For example, if the source was `C10:E15`, a `sourceColumnOffset` of `0` means this value refers to column `C`, whereas the offset `1` would refer to column `D`. */
+  sourceColumnOffset?: number | undefined;
+  /** A name to use for the value. */
+  name?: string | undefined;
+  /** If specified, indicates that pivot values should be displayed as the result of a calculation with another pivot value. For example, if calculated_display_type is specified as PERCENT_OF_GRAND_TOTAL, all the pivot values are displayed as the percentage of the grand total. In the Sheets editor, this is referred to as "Show As" in the value section of a pivot table. */
+  calculatedDisplayType?: PivotValueCalculatedDisplayTypeEnum | (string & {}) | undefined;
+}
+export type PivotValueList = Array<PivotValue>;
+export type DateTimeRuleTypeEnum =
+  | "DATE_TIME_RULE_TYPE_UNSPECIFIED"
+  | "SECOND"
+  | "MINUTE"
+  | "HOUR"
+  | "HOUR_MINUTE"
+  | "HOUR_MINUTE_AMPM"
+  | "DAY_OF_WEEK"
+  | "DAY_OF_YEAR"
+  | "DAY_OF_MONTH"
+  | "DAY_MONTH"
+  | "MONTH"
+  | "QUARTER"
+  | "YEAR"
+  | "YEAR_MONTH"
+  | "YEAR_QUARTER"
+  | "YEAR_MONTH_DAY";
+/** Allows you to organize the date-time values in a source data column into buckets based on selected parts of their date or time values. For example, consider a pivot table showing sales transactions by date: +----------+--------------+ | Date | SUM of Sales | +----------+--------------+ | 1/1/2017 | $621.14 | | 2/3/2017 | $708.84 | | 5/8/2017 | $326.84 | ... +----------+--------------+ Applying a date-time group rule with a DateTimeRuleType of YEAR_MONTH results in the following pivot table. +--------------+--------------+ | Grouped Date | SUM of Sales | +--------------+--------------+ | 2017-Jan | $53,731.78 | | 2017-Feb | $83,475.32 | | 2017-Mar | $94,385.05 | ... +--------------+--------------+ */
+export interface DateTimeRule {
+  /** The type of date-time grouping to apply. */
+  type?: DateTimeRuleTypeEnum | (string & {}) | undefined;
+}
+export type ExtendedValueList = Array<ExtendedValue>;
+/** A group name and a list of items from the source data that should be placed in the group with this name. */
+export interface ManualRuleGroup {
+  /** The items in the source data that should be placed into this group. Each item may be a string, number, or boolean. Items may appear in at most one group within a given ManualRule. Items that do not appear in any group will appear on their own. */
+  items?: ExtendedValueList | undefined;
+  /** The group name, which must be a string. Each group in a given ManualRule must have a unique group name. */
+  groupName?: ExtendedValue | undefined;
+}
+export type ManualRuleGroupList = Array<ManualRuleGroup>;
+/** Allows you to manually organize the values in a source data column into buckets with names of your choosing. For example, a pivot table that aggregates population by state: +-------+-------------------+ | State | SUM of Population | +-------+-------------------+ | AK | 0.7 | | AL | 4.8 | | AR | 2.9 | ... +-------+-------------------+ could be turned into a pivot table that aggregates population by time zone by providing a list of groups (for example, groupName = 'Central', items = ['AL', 'AR', 'IA', ...]) to a manual group rule. Note that a similar effect could be achieved by adding a time zone column to the source data and adjusting the pivot table. +-----------+-------------------+ | Time Zone | SUM of Population | +-----------+-------------------+ | Central | 106.3 | | Eastern | 151.9 | | Mountain | 17.4 | ... +-----------+-------------------+ */
+export interface ManualRule {
+  /** The list of group names and the corresponding items from the source data that map to each group name. */
+  groups?: ManualRuleGroupList | undefined;
+}
+/** Allows you to organize the numeric values in a source data column into buckets of a constant size. All values from HistogramRule.start to HistogramRule.end are placed into groups of size HistogramRule.interval. In addition, all values below HistogramRule.start are placed in one group, and all values above HistogramRule.end are placed in another. Only HistogramRule.interval is required, though if HistogramRule.start and HistogramRule.end are both provided, HistogramRule.start must be less than HistogramRule.end. For example, a pivot table showing average purchase amount by age that has 50+ rows: +-----+-------------------+ | Age | AVERAGE of Amount | +-----+-------------------+ | 16 | $27.13 | | 17 | $5.24 | | 18 | $20.15 | ... +-----+-------------------+ could be turned into a pivot table that looks like the one below by applying a histogram group rule with a HistogramRule.start of 25, an HistogramRule.interval of 20, and an HistogramRule.end of 65. +-------------+-------------------+ | Grouped Age | AVERAGE of Amount | +-------------+-------------------+ | < 25 | $19.34 | | 25-45 | $31.43 | | 45-65 | $35.87 | | > 65 | $27.55 | +-------------+-------------------+ | Grand Total | $29.12 | +-------------+-------------------+ */
+export interface HistogramRule {
+  /** The maximum value at which items are placed into buckets of constant size. Values above end are lumped into a single bucket. This field is optional. */
+  end?: number | undefined;
+  /** The minimum value at which items are placed into buckets of constant size. Values below start are lumped into a single bucket. This field is optional. */
+  start?: number | undefined;
+  /** The size of the buckets that are created. Must be positive. */
+  interval?: number | undefined;
+}
+/** An optional setting on a PivotGroup that defines buckets for the values in the source data column rather than breaking out each individual value. Only one PivotGroup with a group rule may be added for each column in the source data, though on any given column you may add both a PivotGroup that has a rule and a PivotGroup that does not. */
+export interface PivotGroupRule {
+  /** A DateTimeRule. */
+  dateTimeRule?: DateTimeRule | undefined;
+  /** A ManualRule. */
+  manualRule?: ManualRule | undefined;
+  /** A HistogramRule. */
+  histogramRule?: HistogramRule | undefined;
+}
+/** Metadata about a value in a pivot grouping. */
+export interface PivotGroupValueMetadata {
+  /** True if the data corresponding to the value is collapsed. */
+  collapsed?: boolean | undefined;
+  /** The calculated value the metadata corresponds to. (Note that formulaValue is not valid, because the values will be calculated.) */
+  value?: ExtendedValue | undefined;
+}
+export type PivotGroupValueMetadataList = Array<PivotGroupValueMetadata>;
+/** The count limit on rows or columns in the pivot group. */
+export interface PivotGroupLimit {
+  /** The count limit. */
+  countLimit?: number | undefined;
+  /** The order in which the group limit is applied to the pivot table. Pivot group limits are applied from lower to higher order number. Order numbers are normalized to consecutive integers from 0. For write request, to fully customize the applying orders, all pivot group limits should have this field set with an unique number. Otherwise, the order is determined by the index in the PivotTable.rows list and then the PivotTable.columns list. */
+  applyOrder?: number | undefined;
+}
+/** Information about which values in a pivot group should be used for sorting. */
+export interface PivotGroupSortValueBucket {
+  /** The offset in the PivotTable.values list which the values in this grouping should be sorted by. */
+  valuesIndex?: number | undefined;
+  /** Determines the bucket from which values are chosen to sort. For example, in a pivot table with one row group & two column groups, the row group can list up to two values. The first value corresponds to a value within the first column group, and the second value corresponds to a value in the second column group. If no values are listed, this would indicate that the row should be sorted according to the "Grand Total" over the column groups. If a single value is listed, this would correspond to using the "Total" of that bucket. */
+  buckets?: ExtendedValueList | undefined;
+}
+export type PivotGroupSortOrderEnum = "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
+/** A single grouping (either row or column) in a pivot table. */
+export interface PivotGroup {
+  /** The labels to use for the row/column groups which can be customized. For example, in the following pivot table, the row label is `Region` (which could be renamed to `State`) and the column label is `Product` (which could be renamed `Item`). Pivot tables created before December 2017 do not have header labels. If you'd like to add header labels to an existing pivot table, please delete the existing pivot table and then create a new pivot table with same parameters. +--------------+---------+-------+ | SUM of Units | Product | | | Region | Pen | Paper | +--------------+---------+-------+ | New York | 345 | 98 | | Oregon | 234 | 123 | | Tennessee | 531 | 415 | +--------------+---------+-------+ | Grand Total | 1110 | 636 | +--------------+---------+-------+ */
+  label?: string | undefined;
+  /** The reference to the data source column this grouping is based on. */
+  dataSourceColumnReference?: DataSourceColumnReference | undefined;
+  /** The group rule to apply to this row/column group. */
+  groupRule?: PivotGroupRule | undefined;
+  /** True if the headings in this pivot group should be repeated. This is only valid for row groupings and is ignored by columns. By default, we minimize repetition of headings by not showing higher level headings where they are the same. For example, even though the third row below corresponds to "Q1 Mar", "Q1" is not shown because it is redundant with previous rows. Setting repeat_headings to true would cause "Q1" to be repeated for "Feb" and "Mar". +--------------+ | Q1 | Jan | | | Feb | | | Mar | +--------+-----+ | Q1 Total | +--------------+ */
+  repeatHeadings?: boolean | undefined;
+  /** The column offset of the source range that this grouping is based on. For example, if the source was `C10:E15`, a `sourceColumnOffset` of `0` means this group refers to column `C`, whereas the offset `1` would refer to column `D`. */
+  sourceColumnOffset?: number | undefined;
+  /** Metadata about values in the grouping. */
+  valueMetadata?: PivotGroupValueMetadataList | undefined;
+  /** The count limit on rows or columns to apply to this pivot group. */
+  groupLimit?: PivotGroupLimit | undefined;
+  /** The bucket of the opposite pivot group to sort by. If not specified, sorting is alphabetical by this group's values. */
+  valueBucket?: PivotGroupSortValueBucket | undefined;
+  /** True if the pivot table should include the totals for this grouping. */
+  showTotals?: boolean | undefined;
+  /** The order the values in this group should be sorted. */
+  sortOrder?: PivotGroupSortOrderEnum | (string & {}) | undefined;
+}
+export type PivotGroupList = Array<PivotGroup>;
+export type PivotTableValueLayoutEnum = "HORIZONTAL" | "VERTICAL";
+export type BooleanConditionTypeEnum =
+  | "CONDITION_TYPE_UNSPECIFIED"
+  | "NUMBER_GREATER"
+  | "NUMBER_GREATER_THAN_EQ"
+  | "NUMBER_LESS"
+  | "NUMBER_LESS_THAN_EQ"
+  | "NUMBER_EQ"
+  | "NUMBER_NOT_EQ"
+  | "NUMBER_BETWEEN"
+  | "NUMBER_NOT_BETWEEN"
+  | "TEXT_CONTAINS"
+  | "TEXT_NOT_CONTAINS"
+  | "TEXT_STARTS_WITH"
+  | "TEXT_ENDS_WITH"
+  | "TEXT_EQ"
+  | "TEXT_IS_EMAIL"
+  | "TEXT_IS_URL"
+  | "DATE_EQ"
+  | "DATE_BEFORE"
+  | "DATE_AFTER"
+  | "DATE_ON_OR_BEFORE"
+  | "DATE_ON_OR_AFTER"
+  | "DATE_BETWEEN"
+  | "DATE_NOT_BETWEEN"
+  | "DATE_IS_VALID"
+  | "ONE_OF_RANGE"
+  | "ONE_OF_LIST"
+  | "BLANK"
+  | "NOT_BLANK"
+  | "CUSTOM_FORMULA"
+  | "BOOLEAN"
+  | "TEXT_NOT_EQ"
+  | "DATE_NOT_EQ"
+  | "FILTER_EXPRESSION";
+export type ConditionValueRelativeDateEnum =
+  | "RELATIVE_DATE_UNSPECIFIED"
+  | "PAST_YEAR"
+  | "PAST_MONTH"
+  | "PAST_WEEK"
+  | "YESTERDAY"
+  | "TODAY"
+  | "TOMORROW";
+/** The value of the condition. */
+export interface ConditionValue {
+  /** A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are supported only in conditional formatting and conditional filters. */
+  relativeDate?: ConditionValueRelativeDateEnum | (string & {}) | undefined;
+  /** A value the condition is based on. The value is parsed as if the user typed into a cell. Formulas are supported (and must begin with an `=` or a '+'). */
+  userEnteredValue?: string | undefined;
+}
+export type ConditionValueList = Array<ConditionValue>;
+/** A condition that can evaluate to true or false. BooleanConditions are used by conditional formatting, data validation, and the criteria in filters. */
+export interface BooleanCondition {
+  /** The type of condition. */
+  type?: BooleanConditionTypeEnum | (string & {}) | undefined;
+  /** The values of the condition. The number of supported values depends on the condition type. Some support zero values, others one or two values, and ConditionType.ONE_OF_LIST supports an arbitrary number of values. */
+  values?: ConditionValueList | undefined;
+}
+/** Criteria for showing/hiding rows in a pivot table. */
+export interface PivotFilterCriteria {
+  /** A condition that must be true for values to be shown. (`visibleValues` does not override this -- even if a value is listed there, it is still hidden if it does not meet the condition.) Condition values that refer to ranges in A1-notation are evaluated relative to the pivot table sheet. References are treated absolutely, so are not filled down the pivot table. For example, a condition value of `=A1` on "Pivot Table 1" is treated as `'Pivot Table 1'!$A$1`. The source data of the pivot table can be referenced by column header name. For example, if the source data has columns named "Revenue" and "Cost" and a condition is applied to the "Revenue" column with type `NUMBER_GREATER` and value `=Cost`, then only columns where "Revenue" > "Cost" are included. */
+  condition?: BooleanCondition | undefined;
+  /** Values that should be included. Values not listed here are excluded. */
+  visibleValues?: StringList | undefined;
+  /** Whether values are visible by default. If true, the visible_values are ignored, all values that meet condition (if specified) are shown. If false, values that are both in visible_values and meet condition are shown. */
+  visibleByDefault?: boolean | undefined;
+}
+/** The pivot table filter criteria associated with a specific source column offset. */
+export interface PivotFilterSpec {
+  /** The zero-based column offset of the source range. */
+  columnOffsetIndex?: number | undefined;
+  /** The criteria for the column. */
+  filterCriteria?: PivotFilterCriteria | undefined;
+  /** The reference to the data source column. */
+  dataSourceColumnReference?: DataSourceColumnReference | undefined;
+}
+export type PivotFilterSpecList = Array<PivotFilterSpec>;
+export type PivotFilterCriteriaMap = { [key: string]: PivotFilterCriteria | undefined };
+/** A pivot table. */
+export interface PivotTable {
+  /** A list of values to include in the pivot table. */
+  values?: PivotValueList | undefined;
+  /** Each column grouping in the pivot table. */
+  columns?: PivotGroupList | undefined;
+  /** The range the pivot table is reading data from. */
+  source?: GridRange | undefined;
+  /** Whether values should be listed horizontally (as columns) or vertically (as rows). */
+  valueLayout?: PivotTableValueLayoutEnum | (string & {}) | undefined;
+  /** The ID of the data source the pivot table is reading data from. */
+  dataSourceId?: string | undefined;
+  /** Each row grouping in the pivot table. */
+  rows?: PivotGroupList | undefined;
+  /** The filters applied to the source columns before aggregating data for the pivot table. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. */
+  filterSpecs?: PivotFilterSpecList | undefined;
+  /** An optional mapping of filters per source column offset. The filters are applied before aggregating data into the pivot table. The map's key is the column offset of the source range that you want to filter, and the value is the criteria for that column. For example, if the source was `C10:E15`, a key of `0` will have the filter for column `C`, whereas the key `1` is for column `D`. This field is deprecated in favor of filter_specs. */
+  criteria?: PivotFilterCriteriaMap | undefined;
+  /** Output only. The data execution status for data source pivot tables. */
+  dataExecutionStatus?: DataExecutionStatus | undefined;
+}
+/** A data validation rule. */
+export interface DataValidationRule {
+  /** A message to show the user when adding data to the cell. */
+  inputMessage?: string | undefined;
+  /** True if the UI should be customized based on the kind of condition. If true, "List" conditions will show a dropdown. */
+  showCustomUi?: boolean | undefined;
+  /** The condition that data in the cell must match. */
+  condition?: BooleanCondition | undefined;
+  /** True if invalid data should be rejected. */
+  strict?: boolean | undefined;
+}
+/** Criteria for showing or hiding rows in a filter or filter view. */
+export interface FilterCriteria {
+  /** The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence. */
+  visibleForegroundColorStyle?: ColorStyle | undefined;
+  /** Values that should be hidden. */
+  hiddenValues?: StringList | undefined;
+  /** The foreground color to filter by; only cells with this foreground color are shown. Mutually exclusive with visible_background_color. Deprecated: Use visible_foreground_color_style. */
+  visibleForegroundColor?: Color | undefined;
+  /** A condition that must be `true` for values to be shown. (This does not override hidden_values -- if a value is listed there, it will still be hidden.) */
+  condition?: BooleanCondition | undefined;
+  /** The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence. */
+  visibleBackgroundColorStyle?: ColorStyle | undefined;
+  /** The background fill color to filter by; only cells with this fill color are shown. Mutually exclusive with visible_foreground_color. Deprecated: Use visible_background_color_style. */
+  visibleBackgroundColor?: Color | undefined;
+}
+/** The filter criteria associated with a specific column. */
+export interface FilterSpec {
+  /** The zero-based column index. */
+  columnIndex?: number | undefined;
+  /** The criteria for the column. */
+  filterCriteria?: FilterCriteria | undefined;
+  /** Reference to a data source column. */
+  dataSourceColumnReference?: DataSourceColumnReference | undefined;
+}
+export type FilterSpecList = Array<FilterSpec>;
+export type SortSpecSortOrderEnum = "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
+/** A sort order associated with a specific column or row. */
+export interface SortSpec {
+  /** The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence. */
+  foregroundColorStyle?: ColorStyle | undefined;
+  /** The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence. */
+  backgroundColorStyle?: ColorStyle | undefined;
+  /** Reference to a data source column. */
+  dataSourceColumnReference?: DataSourceColumnReference | undefined;
+  /** The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color. Deprecated: Use background_color_style. */
+  backgroundColor?: Color | undefined;
+  /** The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color. Deprecated: Use foreground_color_style. */
+  foregroundColor?: Color | undefined;
+  /** The dimension the sort should be applied to. */
+  dimensionIndex?: number | undefined;
+  /** The order data should be sorted. */
+  sortOrder?: SortSpecSortOrderEnum | (string & {}) | undefined;
+}
+export type SortSpecList = Array<SortSpec>;
+export type DataSourceTableColumnSelectionTypeEnum =
+  | "DATA_SOURCE_TABLE_COLUMN_SELECTION_TYPE_UNSPECIFIED"
+  | "SELECTED"
+  | "SYNC_ALL";
+export type DataSourceColumnReferenceList = Array<DataSourceColumnReference>;
+/** A data source table, which allows the user to import a static table of data from the DataSource into Sheets. This is also known as "Extract" in the Sheets editor. */
+export interface DataSourceTable {
+  /** Filter specifications in the data source table. */
+  filterSpecs?: FilterSpecList | undefined;
+  /** Sort specifications in the data source table. The result of the data source table is sorted based on the sort specifications in order. */
+  sortSpecs?: SortSpecList | undefined;
+  /** The limit of rows to return. If not set, a default limit is applied. Please refer to the Sheets editor for the default and max limit. */
+  rowLimit?: number | undefined;
+  /** The type to select columns for the data source table. Defaults to SELECTED. */
+  columnSelectionType?: DataSourceTableColumnSelectionTypeEnum | (string & {}) | undefined;
+  /** Columns selected for the data source table. The column_selection_type must be SELECTED. */
+  columns?: DataSourceColumnReferenceList | undefined;
+  /** Output only. The data execution status. */
+  dataExecutionStatus?: DataExecutionStatus | undefined;
+  /** The ID of the data source the data source table is associated with. */
+  dataSourceId?: string | undefined;
+}
 /** Data about a specific cell. */
 export interface CellData {
-  /** A hyperlink this cell points to, if any. If the cell contains multiple hyperlinks, this field will be empty. This field is read-only. To set it, use a `=HYPERLINK` formula in the userEnteredValue.formulaValue field. A cell-level link can also be set from the userEnteredFormat.textFormat field. Alternatively, set a hyperlink in the textFormatRun.format.link field that spans the entire cell. */
-  hyperlink?: string | undefined;
-  /** A data source table anchored at this cell. The size of data source table itself is computed dynamically based on its configuration. Only the first cell of the data source table contains the data source table definition. The other cells will contain the display values of the data source table result in their effective_value fields. */
-  dataSourceTable?: DataSourceTable | undefined;
-  /** Runs of rich text applied to subsections of the cell. Runs are only valid on user entered strings, not formulas, bools, or numbers. Properties of a run start at a specific index in the text and continue until the next run. Runs will inherit the properties of the cell unless explicitly changed. When writing, the new runs will overwrite any prior runs. When writing a new user_entered_value, previous runs are erased. */
-  textFormatRuns?: TextFormatRunList | undefined;
-  /** The format the user entered for the cell. When writing, the new format will be merged with the existing format. */
-  userEnteredFormat?: CellFormat | undefined;
-  /** Any note on the cell. */
-  note?: string | undefined;
-  /** A data validation rule on the cell, if any. When writing, the new data validation rule will overwrite any prior rule. */
-  dataValidation?: DataValidationRule | undefined;
   /** The value the user entered in the cell. e.g., `1234`, `'Hello'`, or `=NOW()` Note: Dates, Times and DateTimes are represented as doubles in serial number format. */
   userEnteredValue?: ExtendedValue | undefined;
-  /** A pivot table anchored at this cell. The size of pivot table itself is computed dynamically based on its data, grouping, filters, values, etc. Only the top-left cell of the pivot table contains the pivot table definition. The other cells will contain the calculated values of the results of the pivot in their effective_value fields. */
-  pivotTable?: PivotTable | undefined;
-  /** Output only. Information about a data source formula on the cell. The field is set if user_entered_value is a formula referencing some DATA_SOURCE sheet, e.g. `=SUM(DataSheet!Column)`. */
-  dataSourceFormula?: DataSourceFormula | undefined;
-  /** The effective format being used by the cell. This includes the results of applying any conditional formatting and, if the cell contains a formula, the computed number format. If the effective format is the default format, effective format will not be written. This field is read-only. */
-  effectiveFormat?: CellFormat | undefined;
-  /** The formatted value of the cell. This is the value as it's shown to the user. This field is read-only. */
-  formattedValue?: string | undefined;
+  /** Runs of rich text applied to subsections of the cell. Runs are only valid on user entered strings, not formulas, bools, or numbers. Properties of a run start at a specific index in the text and continue until the next run. Runs will inherit the properties of the cell unless explicitly changed. When writing, the new runs will overwrite any prior runs. When writing a new user_entered_value, previous runs are erased. */
+  textFormatRuns?: TextFormatRunList | undefined;
   /** Optional. Runs of chips applied to subsections of the cell. Properties of a run start at a specific index in the text and continue until the next run. When reading, all chipped and non-chipped runs are included. Non-chipped runs will have an empty Chip. When writing, only runs with chips are included. Runs containing chips are of length 1 and are represented in the user-entered text by an "@" placeholder symbol. New runs will overwrite any prior runs. Writing a new user_entered_value will erase previous runs. */
   chipRuns?: ChipRunList | undefined;
+  /** The effective format being used by the cell. This includes the results of applying any conditional formatting and, if the cell contains a formula, the computed number format. If the effective format is the default format, effective format will not be written. This field is read-only. */
+  effectiveFormat?: CellFormat | undefined;
+  /** Output only. Information about a data source formula on the cell. The field is set if user_entered_value is a formula referencing some DATA_SOURCE sheet, e.g. `=SUM(DataSheet!Column)`. */
+  dataSourceFormula?: DataSourceFormula | undefined;
+  /** A hyperlink this cell points to, if any. If the cell contains multiple hyperlinks, this field will be empty. This field is read-only. To set it, use a `=HYPERLINK` formula in the userEnteredValue.formulaValue field. A cell-level link can also be set from the userEnteredFormat.textFormat field. Alternatively, set a hyperlink in the textFormatRun.format.link field that spans the entire cell. */
+  hyperlink?: string | undefined;
+  /** Any note on the cell. */
+  note?: string | undefined;
+  /** The format the user entered for the cell. When writing, the new format will be merged with the existing format. */
+  userEnteredFormat?: CellFormat | undefined;
+  /** A pivot table anchored at this cell. The size of pivot table itself is computed dynamically based on its data, grouping, filters, values, etc. Only the top-left cell of the pivot table contains the pivot table definition. The other cells will contain the calculated values of the results of the pivot in their effective_value fields. */
+  pivotTable?: PivotTable | undefined;
+  /** The formatted value of the cell. This is the value as it's shown to the user. This field is read-only. */
+  formattedValue?: string | undefined;
+  /** A data validation rule on the cell, if any. When writing, the new data validation rule will overwrite any prior rule. */
+  dataValidation?: DataValidationRule | undefined;
+  /** A data source table anchored at this cell. The size of data source table itself is computed dynamically based on its configuration. Only the first cell of the data source table contains the data source table definition. The other cells will contain the display values of the data source table result in their effective_value fields. */
+  dataSourceTable?: DataSourceTable | undefined;
   /** The effective value of the cell. For cells with formulas, this is the calculated value. For cells with literals, this is the same as the user_entered_value. This field is read-only. */
   effectiveValue?: ExtendedValue | undefined;
 }
@@ -1553,152 +1165,94 @@ export interface RowData {
   values?: CellDataList | undefined;
 }
 export type RowDataList = Array<RowData>;
-/** Updates all cells in a range with new data. */
-export interface UpdateCellsRequest {
-  /** The data to write. */
+/** Adds new cells after the last row with data in a sheet, inserting new rows into the sheet if necessary. */
+export interface AppendCellsRequest {
+  /** The ID of the table to append data to. The data will be only appended to the table body. This field also takes precedence over the `sheet_id` field. */
+  tableId?: string | undefined;
+  /** The sheet ID to append the data to. */
+  sheetId?: number | undefined;
+  /** The data to append. */
   rows?: RowDataList | undefined;
   /** The fields of CellData that should be updated. At least one field must be specified. The root is the CellData; 'row.values.' should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
-  /** The coordinate to start writing data at. Any number of rows and columns (including a different number of columns per row) may be written. */
-  start?: GridCoordinate | undefined;
-  /** The range to write data to. If the data in rows does not cover the entire requested range, the fields matching those set in fields will be cleared. */
+}
+/** Randomizes the order of the rows in a range. */
+export interface RandomizeRangeRequest {
+  /** The range to randomize. */
   range?: GridRange | undefined;
 }
-/** Updates a slicer's specifications. (This does not move or resize a slicer. To move or resize a slicer use UpdateEmbeddedObjectPositionRequest. */
-export interface UpdateSlicerSpecRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `SlicerSpec` is implied and should not be specified. A single "*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The id of the slicer to update. */
-  slicerId?: number | undefined;
-  /** The specification to apply to the slicer. */
-  spec?: SlicerSpec | undefined;
+/** A coordinate in a sheet. All indexes are zero-based. */
+export interface GridCoordinate {
+  /** The sheet this coordinate is on. */
+  sheetId?: number | undefined;
+  /** The column index of the coordinate. */
+  columnIndex?: number | undefined;
+  /** The row index of the coordinate. */
+  rowIndex?: number | undefined;
 }
-/** A filter view. For more information, see [Manage data visibility with filters](https://developers.google.com/workspace/sheets/api/guides/filters). */
-export interface FilterView {
-  /** The sort order per column. Later specifications are used when values are equal in the earlier specifications. */
-  sortSpecs?: SortSpecList | undefined;
-  /** The ID of the filter view. */
-  filterViewId?: number | undefined;
-  /** The table this filter view is backed by, if any. When writing, only one of range, named_range_id, or table_id may be set. */
+/** Reference to a data source object. */
+export interface DataSourceObjectReference {
+  /** References to a DataSourceTable anchored at the cell. */
+  dataSourceTableAnchorCell?: GridCoordinate | undefined;
+  /** References to a DATA_SOURCE sheet. */
+  sheetId?: string | undefined;
+  /** References to a cell containing DataSourceFormula. */
+  dataSourceFormulaCell?: GridCoordinate | undefined;
+  /** References to a data source PivotTable anchored at the cell. */
+  dataSourcePivotTableAnchorCell?: GridCoordinate | undefined;
+  /** References to a data source chart. */
+  chartId?: number | undefined;
+}
+export type DataSourceObjectReferenceList = Array<DataSourceObjectReference>;
+/** A list of references to data source objects. */
+export interface DataSourceObjectReferences {
+  /** The references. */
+  references?: DataSourceObjectReferenceList | undefined;
+}
+/** Cancels one or multiple refreshes of data source objects in the spreadsheet by the specified references. The request requires an additional `bigquery.readonly` OAuth scope if you are cancelling a refresh on a BigQuery data source. */
+export interface CancelDataSourceRefreshRequest {
+  /** Cancels all existing data source object refreshes for all data sources in the spreadsheet. */
+  isAll?: boolean | undefined;
+  /** References to data source objects whose refreshes are to be cancelled. */
+  references?: DataSourceObjectReferences | undefined;
+  /** Reference to a DataSource. If specified, cancels all associated data source object refreshes for this data source. */
+  dataSourceId?: string | undefined;
+}
+/** Clears the basic filter, if any exists on the sheet. */
+export interface ClearBasicFilterRequest {
+  /** The sheet ID on which the basic filter should be cleared. */
+  sheetId?: number | undefined;
+}
+/** Updates a Post in a CommentThread. Returns a 400 bad request error if: - The requesting user is not the author of the post. */
+export interface UpdateCommentPostRequest {
+  /** The new text of the comment, as plain text. This text content will be handled similarly to comments created in the Sheets editor. It will have similar behaviors for formatting, notifications, etc. This field cannot be empty, and must not exceed 2048 UTF-8 code units. */
+  content?: string | undefined;
+  /** The ID of the CommentThread which the post belongs to. */
+  commentId?: string | undefined;
+  /** The ID of the post being updated. */
+  postId?: string | undefined;
+}
+/** Deletes a conditional format rule at the given index. All subsequent rules' indexes are decremented. */
+export interface DeleteConditionalFormatRuleRequest {
+  /** The zero-based index of the rule to be deleted. */
+  index?: number | undefined;
+  /** The sheet the rule is being deleted from. */
+  sheetId?: number | undefined;
+}
+/** Removes the table with the given ID from the spreadsheet. */
+export interface DeleteTableRequest {
+  /** The ID of the table to delete. */
   tableId?: string | undefined;
-  /** The range this filter view covers. When writing, only one of range, named_range_id, or table_id may be set. */
+}
+/** Trims the whitespace (such as spaces, tabs, or new lines) in every cell in the specified range. This request removes all whitespace from the start and end of each cell's text, and reduces any subsequence of remaining whitespace characters to a single space. If the resulting trimmed text starts with a '+' or '=' character, the text remains as a string value and isn't interpreted as a formula. */
+export interface TrimWhitespaceRequest {
+  /** The range whose cells to trim. */
   range?: GridRange | undefined;
-  /** The filter criteria for showing or hiding values per column. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. */
-  filterSpecs?: FilterSpecList | undefined;
-  /** The named range this filter view is backed by, if any. When writing, only one of range, named_range_id, or table_id may be set. */
-  namedRangeId?: string | undefined;
-  /** The criteria for showing/hiding values per column. The map's key is the column index, and the value is the criteria for that column. This field is deprecated in favor of filter_specs. */
-  criteria?: FilterCriteriaMap | undefined;
-  /** The name of the filter view. */
-  title?: string | undefined;
 }
-/** Adds a filter view. */
-export interface AddFilterViewRequest {
-  /** The filter to add. The filterViewId field is optional. If one is not set, an ID will be randomly generated. (It is an error to specify the ID of a filter that already exists.) */
-  filter?: FilterView | undefined;
-}
-/** A range along a single dimension on a DATA_SOURCE sheet. */
-export interface DataSourceSheetDimensionRange {
-  /** The columns on the data source sheet. */
-  columnReferences?: DataSourceColumnReferenceList | undefined;
-  /** The ID of the data source sheet the range is on. */
-  sheetId?: number | undefined;
-}
-export type DeveloperMetadataList = Array<DeveloperMetadata>;
-/** Properties about a dimension. */
-export interface DimensionProperties {
-  /** True if this dimension is explicitly hidden. */
-  hiddenByUser?: boolean | undefined;
-  /** Output only. If set, this is a column in a data source sheet. */
-  dataSourceColumnReference?: DataSourceColumnReference | undefined;
-  /** The developer metadata associated with a single row or column. */
-  developerMetadata?: DeveloperMetadataList | undefined;
-  /** True if this dimension is being filtered. This field is read-only. */
-  hiddenByFilter?: boolean | undefined;
-  /** The height (if a row) or width (if a column) of the dimension in pixels. */
-  pixelSize?: number | undefined;
-}
-/** Updates properties of dimensions within the specified range. */
-export interface UpdateDimensionPropertiesRequest {
-  /** The rows or columns to update. */
-  range?: DimensionRange | undefined;
-  /** The columns on a data source sheet to update. */
-  dataSourceSheetRange?: DataSourceSheetDimensionRange | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** Properties to update. */
-  properties?: DimensionProperties | undefined;
-}
-export type InterpolationPointTypeEnum =
-  | "INTERPOLATION_POINT_TYPE_UNSPECIFIED"
-  | "MIN"
-  | "MAX"
-  | "NUMBER"
-  | "PERCENT"
-  | "PERCENTILE";
-/** A single interpolation point on a gradient conditional format. These pin the gradient color scale according to the color, type and value chosen. */
-export interface InterpolationPoint {
-  /** The value this interpolation point uses. May be a formula. Unused if type is MIN or MAX. */
-  value?: string | undefined;
-  /** The color this interpolation point should use. If color is also set, this field takes precedence. */
-  colorStyle?: ColorStyle | undefined;
-  /** How the value should be interpreted. */
-  type?: InterpolationPointTypeEnum | (string & {}) | undefined;
-  /** The color this interpolation point should use. Deprecated: Use color_style. */
-  color?: Color | undefined;
-}
-/** A rule that applies a gradient color scale format, based on the interpolation points listed. The format of a cell will vary based on its contents as compared to the values of the interpolation points. */
-export interface GradientRule {
-  /** An optional midway interpolation point. */
-  midpoint?: InterpolationPoint | undefined;
-  /** The starting interpolation point. */
-  minpoint?: InterpolationPoint | undefined;
-  /** The final interpolation point. */
-  maxpoint?: InterpolationPoint | undefined;
-}
-/** A rule that may or may not match, depending on the condition. */
-export interface BooleanRule {
-  /** The format to apply. Conditional formatting can only apply a subset of formatting: bold, italic, strikethrough, foreground color and, background color. */
-  format?: CellFormat | undefined;
-  /** The condition of the rule. If the condition evaluates to true, the format is applied. */
+/** A data validation rule for a column in a table. */
+export interface TableColumnDataValidationRule {
+  /** The condition that data in the cell must match. Valid only if the [BooleanCondition.type] is ONE_OF_LIST. */
   condition?: BooleanCondition | undefined;
-}
-/** A rule describing a conditional format. */
-export interface ConditionalFormatRule {
-  /** The formatting will vary based on the gradients in the rule. */
-  gradientRule?: GradientRule | undefined;
-  /** The formatting is either "on" or "off" according to the rule. */
-  booleanRule?: BooleanRule | undefined;
-  /** The ranges that are formatted if the condition is true. All the ranges must be on the same grid. */
-  ranges?: GridRangeList | undefined;
-}
-/** Updates a conditional format rule at the given index, or moves a conditional format rule to another index. */
-export interface UpdateConditionalFormatRuleRequest {
-  /** The zero-based index of the rule that should be replaced or moved. */
-  index?: number | undefined;
-  /** The zero-based new index the rule should end up at. */
-  newIndex?: number | undefined;
-  /** The rule that should replace the rule at the given index. */
-  rule?: ConditionalFormatRule | undefined;
-  /** The sheet of the rule to move. Required if new_index is set, unused otherwise. */
-  sheetId?: number | undefined;
-}
-/** Removes the banded range with the given ID from the spreadsheet. */
-export interface DeleteBandingRequest {
-  /** The ID of the banded range to delete. */
-  bandedRangeId?: number | undefined;
-}
-/** Adds a new conditional format rule at the given index. All subsequent rules' indexes are incremented. */
-export interface AddConditionalFormatRuleRequest {
-  /** The zero-based index where the rule should be inserted. */
-  index?: number | undefined;
-  /** The rule to add. */
-  rule?: ConditionalFormatRule | undefined;
-}
-/** Adds a new protected range. */
-export interface AddProtectedRangeRequest {
-  /** The protected range to be added. The protectedRangeId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a range that already exists.) */
-  protectedRange?: ProtectedRange | undefined;
 }
 export type TableColumnPropertiesColumnTypeEnum =
   | "COLUMN_TYPE_UNSPECIFIED"
@@ -1716,42 +1270,37 @@ export type TableColumnPropertiesColumnTypeEnum =
   | "FINANCE_CHIP"
   | "PLACE_CHIP"
   | "RATINGS_CHIP";
-/** A data validation rule for a column in a table. */
-export interface TableColumnDataValidationRule {
-  /** The condition that data in the cell must match. Valid only if the [BooleanCondition.type] is ONE_OF_LIST. */
-  condition?: BooleanCondition | undefined;
-}
 /** The table column. */
 export interface TableColumnProperties {
+  /** The column data validation rule. Only set for dropdown column type. */
+  dataValidationRule?: TableColumnDataValidationRule | undefined;
+  /** The 0-based column index. This index is relative to its position in the table and is not necessarily the same as the column index in the sheet. */
+  columnIndex?: number | undefined;
   /** The column name. */
   columnName?: string | undefined;
   /** The column type. */
   columnType?: TableColumnPropertiesColumnTypeEnum | (string & {}) | undefined;
-  /** The 0-based column index. This index is relative to its position in the table and is not necessarily the same as the column index in the sheet. */
-  columnIndex?: number | undefined;
-  /** The column data validation rule. Only set for dropdown column type. */
-  dataValidationRule?: TableColumnDataValidationRule | undefined;
 }
 export type TableColumnPropertiesList = Array<TableColumnProperties>;
 /** The table row properties. */
 export interface TableRowsProperties {
-  /** The first color that is alternating. If this field is set, the first banded row is filled with the specified color. Otherwise, the first banded row is filled with a default color. */
-  firstBandColorStyle?: ColorStyle | undefined;
-  /** The second color that is alternating. If this field is set, the second banded row is filled with the specified color. Otherwise, the second banded row is filled with a default color. */
-  secondBandColorStyle?: ColorStyle | undefined;
   /** The color of the last row. If this field is not set a footer is not added, the last row is filled with either first_band_color_style or second_band_color_style, depending on the color of the previous row. If updating an existing table without a footer to have a footer, the range will be expanded by 1 row. If updating an existing table with a footer and removing a footer, the range will be shrunk by 1 row. */
   footerColorStyle?: ColorStyle | undefined;
+  /** The second color that is alternating. If this field is set, the second banded row is filled with the specified color. Otherwise, the second banded row is filled with a default color. */
+  secondBandColorStyle?: ColorStyle | undefined;
   /** The color of the header row. If this field is set, the header row is filled with the specified color. Otherwise, the header row is filled with a default color. */
   headerColorStyle?: ColorStyle | undefined;
+  /** The first color that is alternating. If this field is set, the first banded row is filled with the specified color. Otherwise, the first banded row is filled with a default color. */
+  firstBandColorStyle?: ColorStyle | undefined;
 }
 /** A table. */
 export interface Table {
   /** The table column properties. */
   columnProperties?: TableColumnPropertiesList | undefined;
-  /** The table range. */
-  range?: GridRange | undefined;
   /** The table rows properties. */
   rowsProperties?: TableRowsProperties | undefined;
+  /** The table range. */
+  range?: GridRange | undefined;
   /** The id of the table. */
   tableId?: string | undefined;
   /** The table name. This is unique to all tables in the same spreadsheet. */
@@ -1759,19 +1308,279 @@ export interface Table {
 }
 /** Updates a table in the spreadsheet. */
 export interface UpdateTableRequest {
-  /** Required. The table to update. */
-  table?: Table | undefined;
   /** Required. The fields that should be updated. At least one field must be specified. The root `table` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
+  /** Required. The table to update. */
+  table?: Table | undefined;
 }
-/** Updates all cells in the range to the values in the given Cell object. Only the fields listed in the fields field are updated; others are unchanged. If writing a cell with a formula, the formula's ranges will automatically increment for each field in the range. For example, if writing a cell with formula `=A1` into range B2:C4, B2 would be `=A1`, B3 would be `=A2`, B4 would be `=A3`, C2 would be `=B1`, C3 would be `=B2`, C4 would be `=B3`. To keep the formula's ranges static, use the `$` indicator. For example, use the formula `=$A$1` to prevent both the row and the column from incrementing. */
-export interface RepeatCellRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `cell` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+export type SheetPropertiesSheetTypeEnum =
+  | "SHEET_TYPE_UNSPECIFIED"
+  | "GRID"
+  | "OBJECT"
+  | "DATA_SOURCE";
+/** Properties of a grid. */
+export interface GridProperties {
+  /** True if the row grouping control toggle is shown after the group. */
+  rowGroupControlAfter?: boolean | undefined;
+  /** The number of rows in the grid. */
+  rowCount?: number | undefined;
+  /** The number of rows that are frozen in the grid. */
+  frozenRowCount?: number | undefined;
+  /** The number of columns in the grid. */
+  columnCount?: number | undefined;
+  /** The number of columns that are frozen in the grid. */
+  frozenColumnCount?: number | undefined;
+  /** True if the column grouping control toggle is shown after the group. */
+  columnGroupControlAfter?: boolean | undefined;
+  /** True if the grid isn't showing gridlines in the UI. */
+  hideGridlines?: boolean | undefined;
+}
+/** A column in a data source. */
+export interface DataSourceColumn {
+  /** The formula of the calculated column. */
+  formula?: string | undefined;
+  /** The column reference. */
+  reference?: DataSourceColumnReference | undefined;
+}
+export type DataSourceColumnList = Array<DataSourceColumn>;
+/** Additional properties of a DATA_SOURCE sheet. */
+export interface DataSourceSheetProperties {
+  /** ID of the DataSource the sheet is connected to. */
+  dataSourceId?: string | undefined;
+  /** The data execution status. */
+  dataExecutionStatus?: DataExecutionStatus | undefined;
+  /** The columns displayed on the sheet, corresponding to the values in RowData. */
+  columns?: DataSourceColumnList | undefined;
+}
+/** Properties of a sheet. */
+export interface SheetProperties {
+  /** The color of the tab in the UI. If tab_color is also set, this field takes precedence. */
+  tabColorStyle?: ColorStyle | undefined;
+  /** The type of sheet. Defaults to GRID. This field cannot be changed once set. */
+  sheetType?: SheetPropertiesSheetTypeEnum | (string & {}) | undefined;
+  /** The index of the sheet within the spreadsheet. When adding or updating sheet properties, if this field is excluded then the sheet is added or moved to the end of the sheet list. When updating sheet indices or inserting sheets, movement is considered in "before the move" indexes. For example, if there were three sheets (S1, S2, S3) in order to move S1 ahead of S2 the index would have to be set to 2. A sheet index update request is ignored if the requested index is identical to the sheets current index or if the requested new index is equal to the current sheet index + 1. */
+  index?: number | undefined;
+  /** True if the sheet is an RTL sheet instead of an LTR sheet. */
+  rightToLeft?: boolean | undefined;
+  /** The ID of the sheet. Must be non-negative. This field cannot be changed once set. */
+  sheetId?: number | undefined;
+  /** The name of the sheet. */
+  title?: string | undefined;
+  /** The color of the tab in the UI. Deprecated: Use tab_color_style. */
+  tabColor?: Color | undefined;
+  /** Additional properties of the sheet if this sheet is a grid. (If the sheet is an object sheet, containing a chart or image, then this field will be absent.) When writing it is an error to set any grid properties on non-grid sheets. If this sheet is a DATA_SOURCE sheet, this field is output only but contains the properties that reflect how a data source sheet is rendered in the UI, e.g. row_count. */
+  gridProperties?: GridProperties | undefined;
+  /** Output only. If present, the field contains DATA_SOURCE sheet specific properties. */
+  dataSourceSheetProperties?: DataSourceSheetProperties | undefined;
+  /** True if the sheet is hidden in the UI, false if it's visible. */
+  hidden?: boolean | undefined;
+}
+/** Updates properties of the sheet with the specified sheetId. */
+export interface UpdateSheetPropertiesRequest {
+  /** The properties to update. */
+  properties?: SheetProperties | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
-  /** The range to repeat the cell in. */
+}
+/** A parameter in a data source's query. The parameter allows the user to pass in values from the spreadsheet into a query. */
+export interface DataSourceParameter {
+  /** ID of a NamedRange. Its size must be 1x1. */
+  namedRangeId?: string | undefined;
+  /** Named parameter. Must be a legitimate identifier for the DataSource that supports it. For example, [BigQuery identifier](https://cloud.google.com/bigquery/docs/reference/standard-sql/lexical#identifiers). */
+  name?: string | undefined;
+  /** A range that contains the value of the parameter. Its size must be 1x1. */
   range?: GridRange | undefined;
-  /** The data to write. */
-  cell?: CellData | undefined;
+}
+export type DataSourceParameterList = Array<DataSourceParameter>;
+/** The specification of a Looker data source. */
+export interface LookerDataSourceSpec {
+  /** Name of a Looker model. */
+  model?: string | undefined;
+  /** Name of a Looker model explore. */
+  explore?: string | undefined;
+  /** A Looker instance URL. */
+  instanceUri?: string | undefined;
+}
+/** Specifies a custom BigQuery query. */
+export interface BigQueryQuerySpec {
+  /** The raw query string. */
+  rawQuery?: string | undefined;
+}
+/** Specifies a BigQuery table definition. Only [native tables](https://cloud.google.com/bigquery/docs/tables-intro) are allowed. */
+export interface BigQueryTableSpec {
+  /** The ID of a BigQuery project the table belongs to. If not specified, the project_id is assumed. */
+  tableProjectId?: string | undefined;
+  /** The BigQuery table id. */
+  tableId?: string | undefined;
+  /** The BigQuery dataset id. */
+  datasetId?: string | undefined;
+}
+/** The specification of a BigQuery data source that's connected to a sheet. */
+export interface BigQueryDataSourceSpec {
+  /** A BigQueryQuerySpec. */
+  querySpec?: BigQueryQuerySpec | undefined;
+  /** A BigQueryTableSpec. */
+  tableSpec?: BigQueryTableSpec | undefined;
+  /** The ID of a BigQuery enabled Google Cloud project with a billing account attached. For any queries executed against the data source, the project is charged. */
+  projectId?: string | undefined;
+}
+/** This specifies the details of the data source. For example, for BigQuery, this specifies information about the BigQuery source. */
+export interface DataSourceSpec {
+  /** The parameters of the data source, used when querying the data source. */
+  parameters?: DataSourceParameterList | undefined;
+  /** A LookerDatasourceSpec. */
+  looker?: LookerDataSourceSpec | undefined;
+  /** A BigQueryDataSourceSpec. */
+  bigQuery?: BigQueryDataSourceSpec | undefined;
+}
+/** Information about an external data source in the spreadsheet. */
+export interface DataSource {
+  /** The spreadsheet-scoped unique ID that identifies the data source. Example: 1080547365. */
+  dataSourceId?: string | undefined;
+  /** The DataSourceSpec for the data source connected with this spreadsheet. */
+  spec?: DataSourceSpec | undefined;
+  /** All calculated columns in the data source. */
+  calculatedColumns?: DataSourceColumnList | undefined;
+  /** The ID of the Sheet connected with the data source. The field cannot be changed once set. When creating a data source, an associated DATA_SOURCE sheet is also created, if the field is not specified, the ID of the created sheet will be randomly generated. */
+  sheetId?: number | undefined;
+}
+/** Updates a data source. After the data source is updated successfully, an execution is triggered to refresh the associated DATA_SOURCE sheet to read data from the updated data source. The request requires an additional `bigquery.readonly` OAuth scope if you are updating a BigQuery data source. */
+export interface UpdateDataSourceRequest {
+  /** The fields that should be updated. At least one field must be specified. The root `dataSource` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The data source to update. */
+  dataSource?: DataSource | undefined;
+}
+/** A group over an interval of rows or columns on a sheet, which can contain or be contained within other groups. A group can be collapsed or expanded as a unit on the sheet. */
+export interface DimensionGroup {
+  /** The range over which this group exists. */
+  range?: DimensionRange | undefined;
+  /** The depth of the group, representing how many groups have a range that wholly contains the range of this group. */
+  depth?: number | undefined;
+  /** This field is true if this group is collapsed. A collapsed group remains collapsed if an overlapping group at a shallower depth is expanded. A true value does not imply that all dimensions within the group are hidden, since a dimension's visibility can change independently from this group property. However, when this property is updated, all dimensions within it are set to hidden if this field is true, or set to visible if this field is false. */
+  collapsed?: boolean | undefined;
+}
+/** Updates the state of the specified group. */
+export interface UpdateDimensionGroupRequest {
+  /** The group whose state should be updated. The range and depth of the group should specify a valid group on the sheet, and all other fields updated. */
+  dimensionGroup?: DimensionGroup | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `dimensionGroup` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+}
+/** Unmerges cells in the given range. */
+export interface UnmergeCellsRequest {
+  /** The range within which all cells should be unmerged. If the range spans multiple merges, all will be unmerged. The range must not partially span any merge. */
+  range?: GridRange | undefined;
+}
+/** Removes the named range with the given ID from the spreadsheet. */
+export interface DeleteNamedRangeRequest {
+  /** The ID of the named range to delete. */
+  namedRangeId?: string | undefined;
+}
+export type InterpolationPointTypeEnum =
+  | "INTERPOLATION_POINT_TYPE_UNSPECIFIED"
+  | "MIN"
+  | "MAX"
+  | "NUMBER"
+  | "PERCENT"
+  | "PERCENTILE";
+/** A single interpolation point on a gradient conditional format. These pin the gradient color scale according to the color, type and value chosen. */
+export interface InterpolationPoint {
+  /** How the value should be interpreted. */
+  type?: InterpolationPointTypeEnum | (string & {}) | undefined;
+  /** The color this interpolation point should use. If color is also set, this field takes precedence. */
+  colorStyle?: ColorStyle | undefined;
+  /** The color this interpolation point should use. Deprecated: Use color_style. */
+  color?: Color | undefined;
+  /** The value this interpolation point uses. May be a formula. Unused if type is MIN or MAX. */
+  value?: string | undefined;
+}
+/** A rule that applies a gradient color scale format, based on the interpolation points listed. The format of a cell will vary based on its contents as compared to the values of the interpolation points. */
+export interface GradientRule {
+  /** An optional midway interpolation point. */
+  midpoint?: InterpolationPoint | undefined;
+  /** The starting interpolation point. */
+  minpoint?: InterpolationPoint | undefined;
+  /** The final interpolation point. */
+  maxpoint?: InterpolationPoint | undefined;
+}
+/** A rule that may or may not match, depending on the condition. */
+export interface BooleanRule {
+  /** The condition of the rule. If the condition evaluates to true, the format is applied. */
+  condition?: BooleanCondition | undefined;
+  /** The format to apply. Conditional formatting can only apply a subset of formatting: bold, italic, strikethrough, foreground color and, background color. */
+  format?: CellFormat | undefined;
+}
+export type GridRangeList = Array<GridRange>;
+/** A rule describing a conditional format. */
+export interface ConditionalFormatRule {
+  /** The formatting will vary based on the gradients in the rule. */
+  gradientRule?: GradientRule | undefined;
+  /** The formatting is either "on" or "off" according to the rule. */
+  booleanRule?: BooleanRule | undefined;
+  /** The ranges that are formatted if the condition is true. All the ranges must be on the same grid. */
+  ranges?: GridRangeList | undefined;
+}
+/** Adds a new conditional format rule at the given index. All subsequent rules' indexes are incremented. */
+export interface AddConditionalFormatRuleRequest {
+  /** The rule to add. */
+  rule?: ConditionalFormatRule | undefined;
+  /** The zero-based index where the rule should be inserted. */
+  index?: number | undefined;
+}
+/** Adds a data source. After the data source is added successfully, an associated DATA_SOURCE sheet is created and an execution is triggered to refresh the sheet to read data from the data source. The request requires an additional `bigquery.readonly` OAuth scope if you are adding a BigQuery data source. */
+export interface AddDataSourceRequest {
+  /** The data source to add. */
+  dataSource?: DataSource | undefined;
+}
+export type DeveloperMetadataVisibilityEnum =
+  | "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED"
+  | "DOCUMENT"
+  | "PROJECT";
+/** Developer metadata associated with a location or object in a spreadsheet. For more information, see [Read, write, and search metadata](https://developers.google.com/workspace/sheets/api/guides/metadata). Developer metadata may be used to associate arbitrary data with various parts of a spreadsheet and it will remain associated at those locations as they move around and the spreadsheet is edited. For example, if developer metadata is associated with row 5 and another row is then subsequently inserted above row 5, that original metadata is still associated with the row it was first associated with (what is now row 6). If the associated object is deleted then its metadata is deleted too. */
+export interface DeveloperMetadata {
+  /** The metadata key. There may be multiple metadata in a spreadsheet with the same key. Developer metadata must always have a key specified. */
+  metadataKey?: string | undefined;
+  /** The location where the metadata is associated. */
+  location?: DeveloperMetadataLocation | undefined;
+  /** The spreadsheet-scoped unique ID that identifies the metadata. IDs may be specified when metadata is created, otherwise one will be randomly generated and assigned. Must be positive. */
+  metadataId?: number | undefined;
+  /** The metadata visibility. Developer metadata must always have visibility specified. */
+  visibility?: DeveloperMetadataVisibilityEnum | (string & {}) | undefined;
+  /** Data associated with the metadata's key. */
+  metadataValue?: string | undefined;
+}
+export type DeveloperMetadataList = Array<DeveloperMetadata>;
+/** Properties about a dimension. */
+export interface DimensionProperties {
+  /** True if this dimension is explicitly hidden. */
+  hiddenByUser?: boolean | undefined;
+  /** The height (if a row) or width (if a column) of the dimension in pixels. */
+  pixelSize?: number | undefined;
+  /** True if this dimension is being filtered. This field is read-only. */
+  hiddenByFilter?: boolean | undefined;
+  /** Output only. If set, this is a column in a data source sheet. */
+  dataSourceColumnReference?: DataSourceColumnReference | undefined;
+  /** The developer metadata associated with a single row or column. */
+  developerMetadata?: DeveloperMetadataList | undefined;
+}
+/** A range along a single dimension on a DATA_SOURCE sheet. */
+export interface DataSourceSheetDimensionRange {
+  /** The columns on the data source sheet. */
+  columnReferences?: DataSourceColumnReferenceList | undefined;
+  /** The ID of the data source sheet the range is on. */
+  sheetId?: number | undefined;
+}
+/** Updates properties of dimensions within the specified range. */
+export interface UpdateDimensionPropertiesRequest {
+  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** Properties to update. */
+  properties?: DimensionProperties | undefined;
+  /** The rows or columns to update. */
+  range?: DimensionRange | undefined;
+  /** The columns on a data source sheet to update. */
+  dataSourceSheetRange?: DataSourceSheetDimensionRange | undefined;
 }
 export type ChartSpecHiddenDimensionStrategyEnum =
   | "CHART_HIDDEN_DIMENSION_STRATEGY_UNSPECIFIED"
@@ -1779,13 +1588,6 @@ export type ChartSpecHiddenDimensionStrategyEnum =
   | "SKIP_HIDDEN_ROWS"
   | "SKIP_HIDDEN_COLUMNS"
   | "SHOW_ALL";
-/** Properties of a data source chart. */
-export interface DataSourceChartProperties {
-  /** ID of the data source that the chart is associated with. */
-  dataSourceId?: string | undefined;
-  /** Output only. The data execution status. */
-  dataExecutionStatus?: DataExecutionStatus | undefined;
-}
 export type ChartDateTimeRuleTypeEnum =
   | "CHART_DATE_TIME_RULE_TYPE_UNSPECIFIED"
   | "SECOND"
@@ -1810,12 +1612,12 @@ export interface ChartDateTimeRule {
 }
 /** Allows you to organize numeric values in a source data column into buckets of constant size. */
 export interface ChartHistogramRule {
+  /** The minimum value at which items are placed into buckets. Values that are less than the minimum are grouped into a single bucket. If omitted, it is determined by the minimum item value. */
+  minValue?: number | undefined;
   /** The size of the buckets that are created. Must be positive. */
   intervalSize?: number | undefined;
   /** The maximum value at which items are placed into buckets. Values greater than the maximum are grouped into a single bucket. If omitted, it is determined by the maximum item value. */
   maxValue?: number | undefined;
-  /** The minimum value at which items are placed into buckets. Values that are less than the minimum are grouped into a single bucket. If omitted, it is determined by the minimum item value. */
-  minValue?: number | undefined;
 }
 /** An optional setting on the ChartData of the domain of a data source chart that defines buckets for the values in the domain rather than breaking out each individual value. For example, when plotting a data source chart, you can specify a histogram rule on the domain (it should only contain numeric values), grouping its values into buckets. Any values of a chart series that fall into the same bucket are aggregated based on the aggregate_type. */
 export interface ChartGroupRule {
@@ -1839,331 +1641,82 @@ export interface ChartSourceRange {
 }
 /** The data included in a domain or series. */
 export interface ChartData {
-  /** The reference to the data source column that the data reads from. */
-  columnReference?: DataSourceColumnReference | undefined;
   /** The rule to group the data by if the ChartData backs the domain of a data source chart. Only supported for data source charts. */
   groupRule?: ChartGroupRule | undefined;
+  /** The reference to the data source column that the data reads from. */
+  columnReference?: DataSourceColumnReference | undefined;
   /** The aggregation type for the series of a data source chart. Only supported for data source charts. */
   aggregateType?: ChartDataAggregateTypeEnum | (string & {}) | undefined;
   /** The source ranges of the data. */
   sourceRange?: ChartSourceRange | undefined;
 }
-/** A color scale for a treemap chart. */
-export interface TreemapChartColorScale {
-  /** The background color for cells with a color value greater than or equal to maxValue. Defaults to #109618 if not specified. If max_value_color is also set, this field takes precedence. */
-  maxValueColorStyle?: ColorStyle | undefined;
-  /** The background color for cells that have no color data associated with them. Defaults to #000000 if not specified. Deprecated: Use no_data_color_style. */
-  noDataColor?: Color | undefined;
-  /** The background color for cells with a color value less than or equal to minValue. Defaults to #dc3912 if not specified. Deprecated: Use min_value_color_style. */
-  minValueColor?: Color | undefined;
-  /** The background color for cells with a color value at the midpoint between minValue and maxValue. Defaults to #efe6dc if not specified. Deprecated: Use mid_value_color_style. */
-  midValueColor?: Color | undefined;
-  /** The background color for cells with a color value greater than or equal to maxValue. Defaults to #109618 if not specified. Deprecated: Use max_value_color_style. */
-  maxValueColor?: Color | undefined;
-  /** The background color for cells with a color value at the midpoint between minValue and maxValue. Defaults to #efe6dc if not specified. If mid_value_color is also set, this field takes precedence. */
-  midValueColorStyle?: ColorStyle | undefined;
-  /** The background color for cells with a color value less than or equal to minValue. Defaults to #dc3912 if not specified. If min_value_color is also set, this field takes precedence. */
-  minValueColorStyle?: ColorStyle | undefined;
-  /** The background color for cells that have no color data associated with them. Defaults to #000000 if not specified. If no_data_color is also set, this field takes precedence. */
-  noDataColorStyle?: ColorStyle | undefined;
-}
-/** A Treemap chart. */
-export interface TreemapChartSpec {
-  /** The number of additional data levels beyond the labeled levels to be shown on the treemap chart. These levels are not interactive and are shown without their labels. Defaults to 0 if not specified. */
-  hintedLevels?: number | undefined;
-  /** The text format for all labels on the chart. The link field is not supported. */
-  textFormat?: TextFormat | undefined;
-  /** The background color for header cells. If header_color is also set, this field takes precedence. */
-  headerColorStyle?: ColorStyle | undefined;
-  /** The data the contains the treemap cells' parent labels. */
-  parentLabels?: ChartData | undefined;
-  /** The minimum possible data value. Cells with values less than this will have the same color as cells with this value. If not specified, defaults to the actual minimum value from color_data, or the minimum value from size_data if color_data is not specified. */
-  minValue?: number | undefined;
-  /** The data that contains the treemap cell labels. */
-  labels?: ChartData | undefined;
-  /** The color scale for data cells in the treemap chart. Data cells are assigned colors based on their color values. These color values come from color_data, or from size_data if color_data is not specified. Cells with color values less than or equal to min_value will have minValueColor as their background color. Cells with color values greater than or equal to max_value will have maxValueColor as their background color. Cells with color values between min_value and max_value will have background colors on a gradient between minValueColor and maxValueColor, the midpoint of the gradient being midValueColor. Cells with missing or non-numeric color values will have noDataColor as their background color. */
-  colorScale?: TreemapChartColorScale | undefined;
-  /** The data that determines the background color of each treemap data cell. This field is optional. If not specified, size_data is used to determine background colors. If specified, the data is expected to be numeric. color_scale will determine how the values in this data map to data cell background colors. */
-  colorData?: ChartData | undefined;
-  /** The data that determines the size of each treemap data cell. This data is expected to be numeric. The cells corresponding to non-numeric or missing data will not be rendered. If color_data is not specified, this data is used to determine data cell background colors as well. */
-  sizeData?: ChartData | undefined;
-  /** The maximum possible data value. Cells with values greater than this will have the same color as cells with this value. If not specified, defaults to the actual maximum value from color_data, or the maximum value from size_data if color_data is not specified. */
-  maxValue?: number | undefined;
-  /** The background color for header cells. Deprecated: Use header_color_style. */
-  headerColor?: Color | undefined;
-  /** True to hide tooltips. */
-  hideTooltips?: boolean | undefined;
-  /** The number of data levels to show on the treemap chart. These levels are interactive and are shown with their labels. Defaults to 2 if not specified. */
-  levels?: number | undefined;
-}
-/** The domain of a CandlestickChart. */
-export interface CandlestickDomain {
-  /** True to reverse the order of the domain values (horizontal axis). */
-  reversed?: boolean | undefined;
-  /** The data of the CandlestickDomain. */
-  data?: ChartData | undefined;
-}
-/** The series of a CandlestickData. */
-export interface CandlestickSeries {
-  /** The data of the CandlestickSeries. */
-  data?: ChartData | undefined;
-}
-/** The Candlestick chart data, each containing the low, open, close, and high values for a series. */
-export interface CandlestickData {
-  /** The range data (vertical axis) for the open/initial value for each candle. This is the bottom of the candle body. If less than the close value the candle will be filled. Otherwise the candle will be hollow. */
-  openSeries?: CandlestickSeries | undefined;
-  /** The range data (vertical axis) for the close/final value for each candle. This is the top of the candle body. If greater than the open value the candle will be filled. Otherwise the candle will be hollow. */
-  closeSeries?: CandlestickSeries | undefined;
-  /** The range data (vertical axis) for the low/minimum value for each candle. This is the bottom of the candle's center line. */
-  lowSeries?: CandlestickSeries | undefined;
-  /** The range data (vertical axis) for the high/maximum value for each candle. This is the top of the candle's center line. */
-  highSeries?: CandlestickSeries | undefined;
-}
-export type CandlestickDataList = Array<CandlestickData>;
-/** A candlestick chart. */
-export interface CandlestickChartSpec {
-  /** The domain data (horizontal axis) for the candlestick chart. String data will be treated as discrete labels, other data will be treated as continuous values. */
-  domain?: CandlestickDomain | undefined;
-  /** The Candlestick chart data. Only one CandlestickData is supported. */
-  data?: CandlestickDataList | undefined;
-}
-export type OrgChartSpecNodeSizeEnum =
-  | "ORG_CHART_LABEL_SIZE_UNSPECIFIED"
-  | "SMALL"
-  | "MEDIUM"
-  | "LARGE";
-/** An org chart. Org charts require a unique set of labels in labels and may optionally include parent_labels and tooltips. parent_labels contain, for each node, the label identifying the parent node. tooltips contain, for each node, an optional tooltip. For example, to describe an OrgChart with Alice as the CEO, Bob as the President (reporting to Alice) and Cathy as VP of Sales (also reporting to Alice), have labels contain "Alice", "Bob", "Cathy", parent_labels contain "", "Alice", "Alice" and tooltips contain "CEO", "President", "VP Sales". */
-export interface OrgChartSpec {
-  /** The size of the org chart nodes. */
-  nodeSize?: OrgChartSpecNodeSizeEnum | (string & {}) | undefined;
-  /** The data containing the labels for all the nodes in the chart. Labels must be unique. */
-  labels?: ChartData | undefined;
-  /** The data containing the label of the parent for the corresponding node. A blank value indicates that the node has no parent and is a top-level node. This field is optional. */
-  parentLabels?: ChartData | undefined;
-  /** The data containing the tooltip for the corresponding node. A blank value results in no tooltip being displayed for the node. This field is optional. */
-  tooltips?: ChartData | undefined;
-  /** The color of the selected org chart nodes. Deprecated: Use selected_node_color_style. */
-  selectedNodeColor?: Color | undefined;
-  /** The color of the org chart nodes. If node_color is also set, this field takes precedence. */
-  nodeColorStyle?: ColorStyle | undefined;
-  /** The color of the org chart nodes. Deprecated: Use node_color_style. */
-  nodeColor?: Color | undefined;
-  /** The color of the selected org chart nodes. If selected_node_color is also set, this field takes precedence. */
-  selectedNodeColorStyle?: ColorStyle | undefined;
-}
-/** A histogram series containing the series color and data. */
-export interface HistogramSeries {
-  /** The data for this histogram series. */
-  data?: ChartData | undefined;
-  /** The color of the column representing this series in each bucket. This field is optional. If bar_color is also set, this field takes precedence. */
-  barColorStyle?: ColorStyle | undefined;
-  /** The color of the column representing this series in each bucket. This field is optional. Deprecated: Use bar_color_style. */
-  barColor?: Color | undefined;
-}
-export type HistogramSeriesList = Array<HistogramSeries>;
-export type HistogramChartSpecLegendPositionEnum =
-  | "HISTOGRAM_CHART_LEGEND_POSITION_UNSPECIFIED"
+export type BubbleChartSpecLegendPositionEnum =
+  | "BUBBLE_CHART_LEGEND_POSITION_UNSPECIFIED"
   | "BOTTOM_LEGEND"
   | "LEFT_LEGEND"
   | "RIGHT_LEGEND"
   | "TOP_LEGEND"
   | "NO_LEGEND"
   | "INSIDE_LEGEND";
-/** A histogram chart. A histogram chart groups data items into bins, displaying each bin as a column of stacked items. Histograms are used to display the distribution of a dataset. Each column of items represents a range into which those items fall. The number of bins can be chosen automatically or specified explicitly. */
-export interface HistogramChartSpec {
-  /** Whether horizontal divider lines should be displayed between items in each column. */
-  showItemDividers?: boolean | undefined;
-  /** The series for a histogram may be either a single series of values to be bucketed or multiple series, each of the same length, containing the name of the series followed by the values to be bucketed for that series. */
-  series?: HistogramSeriesList | undefined;
-  /** The outlier percentile is used to ensure that outliers do not adversely affect the calculation of bucket sizes. For example, setting an outlier percentile of 0.05 indicates that the top and bottom 5% of values when calculating buckets. The values are still included in the chart, they will be added to the first or last buckets instead of their own buckets. Must be between 0.0 and 0.5. */
-  outlierPercentile?: number | undefined;
-  /** The position of the chart legend. */
-  legendPosition?: HistogramChartSpecLegendPositionEnum | (string & {}) | undefined;
-  /** By default the bucket size (the range of values stacked in a single column) is chosen automatically, but it may be overridden here. E.g., A bucket size of 1.5 results in buckets from 0 - 1.5, 1.5 - 3.0, etc. Cannot be negative. This field is optional. */
-  bucketSize?: number | undefined;
-}
-export type TextPositionHorizontalAlignmentEnum =
-  | "HORIZONTAL_ALIGN_UNSPECIFIED"
-  | "LEFT"
-  | "CENTER"
-  | "RIGHT";
-/** Position settings for text. */
-export interface TextPosition {
-  /** Horizontal alignment setting for the piece of text. */
-  horizontalAlignment?: TextPositionHorizontalAlignmentEnum | (string & {}) | undefined;
-}
-export type DataLabelPlacementEnum =
-  | "DATA_LABEL_PLACEMENT_UNSPECIFIED"
-  | "CENTER"
-  | "LEFT"
-  | "RIGHT"
-  | "ABOVE"
-  | "BELOW"
-  | "INSIDE_END"
-  | "INSIDE_BASE"
-  | "OUTSIDE_END";
-export type DataLabelTypeEnum = "DATA_LABEL_TYPE_UNSPECIFIED" | "NONE" | "DATA" | "CUSTOM";
-/** Settings for one set of data labels. Data labels are annotations that appear next to a set of data, such as the points on a line chart, and provide additional information about what the data represents, such as a text representation of the value behind that point on the graph. */
-export interface DataLabel {
-  /** The text format used for the data label. The link field is not supported. */
-  textFormat?: TextFormat | undefined;
-  /** Data to use for custom labels. Only used if type is set to CUSTOM. This data must be the same length as the series or other element this data label is applied to. In addition, if the series is split into multiple source ranges, this source data must come from the next column in the source data. For example, if the series is B2:B4,E6:E8 then this data must come from C2:C4,F6:F8. */
-  customLabelData?: ChartData | undefined;
-  /** The placement of the data label relative to the labeled data. */
-  placement?: DataLabelPlacementEnum | (string & {}) | undefined;
-  /** The type of the data label. */
-  type?: DataLabelTypeEnum | (string & {}) | undefined;
-}
-export type WaterfallChartSpecStackedTypeEnum =
-  | "WATERFALL_STACKED_TYPE_UNSPECIFIED"
-  | "STACKED"
-  | "SEQUENTIAL";
-/** Styles for a waterfall chart column. */
-export interface WaterfallChartColumnStyle {
-  /** The label of the column's legend. */
-  label?: string | undefined;
-  /** The color of the column. Deprecated: Use color_style. */
-  color?: Color | undefined;
-  /** The color of the column. If color is also set, this field takes precedence. */
-  colorStyle?: ColorStyle | undefined;
-}
-/** A custom subtotal column for a waterfall chart series. */
-export interface WaterfallChartCustomSubtotal {
-  /** True if the data point at subtotal_index is the subtotal. If false, the subtotal will be computed and appear after the data point. */
-  dataIsSubtotal?: boolean | undefined;
-  /** A label for the subtotal column. */
-  label?: string | undefined;
-  /** The zero-based index of a data point within the series. If data_is_subtotal is true, the data point at this index is the subtotal. Otherwise, the subtotal appears after the data point with this index. A series can have multiple subtotals at arbitrary indices, but subtotals do not affect the indices of the data points. For example, if a series has three data points, their indices will always be 0, 1, and 2, regardless of how many subtotals exist on the series or what data points they are associated with. */
-  subtotalIndex?: number | undefined;
-}
-export type WaterfallChartCustomSubtotalList = Array<WaterfallChartCustomSubtotal>;
-/** A single series of data for a waterfall chart. */
-export interface WaterfallChartSeries {
-  /** The data being visualized in this series. */
-  data?: ChartData | undefined;
-  /** Styles for all columns in this series with positive values. */
-  positiveColumnsStyle?: WaterfallChartColumnStyle | undefined;
-  /** True to hide the subtotal column from the end of the series. By default, a subtotal column will appear at the end of each series. Setting this field to true will hide that subtotal column for this series. */
-  hideTrailingSubtotal?: boolean | undefined;
-  /** Information about the data labels for this series. */
-  dataLabel?: DataLabel | undefined;
-  /** Styles for all subtotal columns in this series. */
-  subtotalColumnsStyle?: WaterfallChartColumnStyle | undefined;
-  /** Custom subtotal columns appearing in this series. The order in which subtotals are defined is not significant. Only one subtotal may be defined for each data point. */
-  customSubtotals?: WaterfallChartCustomSubtotalList | undefined;
-  /** Styles for all columns in this series with negative values. */
-  negativeColumnsStyle?: WaterfallChartColumnStyle | undefined;
-}
-export type WaterfallChartSeriesList = Array<WaterfallChartSeries>;
-export type LineStyleTypeEnum =
-  | "LINE_DASH_TYPE_UNSPECIFIED"
-  | "INVISIBLE"
-  | "CUSTOM"
-  | "SOLID"
-  | "DOTTED"
-  | "MEDIUM_DASHED"
-  | "MEDIUM_DASHED_DOTTED"
-  | "LONG_DASHED"
-  | "LONG_DASHED_DOTTED";
-/** Properties that describe the style of a line. */
-export interface LineStyle {
-  /** The thickness of the line, in px. */
-  width?: number | undefined;
-  /** The dash type of the line. */
-  type?: LineStyleTypeEnum | (string & {}) | undefined;
-}
-/** The domain of a waterfall chart. */
-export interface WaterfallChartDomain {
-  /** True to reverse the order of the domain values (horizontal axis). */
-  reversed?: boolean | undefined;
-  /** The data of the WaterfallChartDomain. */
-  data?: ChartData | undefined;
-}
-/** A waterfall chart. */
-export interface WaterfallChartSpec {
-  /** True to interpret the first value as a total. */
-  firstValueIsTotal?: boolean | undefined;
-  /** Controls whether to display additional data labels on stacked charts which sum the total value of all stacked values at each value along the domain axis. stacked_type must be STACKED and neither CUSTOM nor placement can be set on the total_data_label. */
-  totalDataLabel?: DataLabel | undefined;
-  /** The stacked type. */
-  stackedType?: WaterfallChartSpecStackedTypeEnum | (string & {}) | undefined;
-  /** True to hide connector lines between columns. */
-  hideConnectorLines?: boolean | undefined;
-  /** The data this waterfall chart is visualizing. */
-  series?: WaterfallChartSeriesList | undefined;
-  /** The line style for the connector lines. */
-  connectorLineStyle?: LineStyle | undefined;
-  /** The domain data (horizontal axis) for the waterfall chart. */
-  domain?: WaterfallChartDomain | undefined;
-}
-/** The domain of a chart. For example, if charting stock prices over time, this would be the date. */
-export interface BasicChartDomain {
-  /** True to reverse the order of the domain values (horizontal axis). */
-  reversed?: boolean | undefined;
-  /** The data of the domain. For example, if charting stock prices over time, this is the data representing the dates. */
+/** A bubble chart. */
+export interface BubbleChartSpec {
+  /** The data containing the bubble y-values. These values locate the bubbles in the chart vertically. */
+  series?: ChartData | undefined;
+  /** The bubble border color. Deprecated: Use bubble_border_color_style. */
+  bubbleBorderColor?: Color | undefined;
+  /** The minimum radius size of the bubbles, in pixels. If specific, the field must be a positive value. */
+  bubbleMinRadiusSize?: number | undefined;
+  /** The data containing the bubble x-values. These values locate the bubbles in the chart horizontally. */
   domain?: ChartData | undefined;
+  /** Where the legend of the chart should be drawn. */
+  legendPosition?: BubbleChartSpecLegendPositionEnum | (string & {}) | undefined;
+  /** The max radius size of the bubbles, in pixels. If specified, the field must be a positive value. */
+  bubbleMaxRadiusSize?: number | undefined;
+  /** The opacity of the bubbles between 0 and 1.0. 0 is fully transparent and 1 is fully opaque. */
+  bubbleOpacity?: number | undefined;
+  /** The data containing the bubble sizes. Bubble sizes are used to draw the bubbles at different sizes relative to each other. If specified, group_ids must also be specified. This field is optional. */
+  bubbleSizes?: ChartData | undefined;
+  /** The format of the text inside the bubbles. Strikethrough, underline, and link are not supported. */
+  bubbleTextStyle?: TextFormat | undefined;
+  /** The bubble border color. If bubble_border_color is also set, this field takes precedence. */
+  bubbleBorderColorStyle?: ColorStyle | undefined;
+  /** The data containing the bubble group IDs. All bubbles with the same group ID are drawn in the same color. If bubble_sizes is specified then this field must also be specified but may contain blank values. This field is optional. */
+  groupIds?: ChartData | undefined;
+  /** The data containing the bubble labels. These do not need to be unique. */
+  bubbleLabels?: ChartData | undefined;
 }
-export type BasicChartDomainList = Array<BasicChartDomain>;
-export type BasicChartAxisPositionEnum =
-  | "BASIC_CHART_AXIS_POSITION_UNSPECIFIED"
-  | "BOTTOM_AXIS"
-  | "LEFT_AXIS"
-  | "RIGHT_AXIS";
-export type ChartAxisViewWindowOptionsViewWindowModeEnum =
-  | "DEFAULT_VIEW_WINDOW_MODE"
-  | "VIEW_WINDOW_MODE_UNSUPPORTED"
-  | "EXPLICIT"
-  | "PRETTY";
-/** The options that define a "view window" for a chart (such as the visible values in an axis). */
-export interface ChartAxisViewWindowOptions {
-  /** The minimum numeric value to be shown in this view window. If unset, will automatically determine a minimum value that looks good for the data. */
-  viewWindowMin?: number | undefined;
-  /** The maximum numeric value to be shown in this view window. If unset, will automatically determine a maximum value that looks good for the data. */
-  viewWindowMax?: number | undefined;
-  /** The view window's mode. */
-  viewWindowMode?: ChartAxisViewWindowOptionsViewWindowModeEnum | (string & {}) | undefined;
+/** Properties of a data source chart. */
+export interface DataSourceChartProperties {
+  /** ID of the data source that the chart is associated with. */
+  dataSourceId?: string | undefined;
+  /** Output only. The data execution status. */
+  dataExecutionStatus?: DataExecutionStatus | undefined;
 }
-/** An axis of the chart. A chart may not have more than one axis per axis position. */
-export interface BasicChartAxis {
-  /** The position of this axis. */
-  position?: BasicChartAxisPositionEnum | (string & {}) | undefined;
-  /** The format of the title. Only valid if the axis is not associated with the domain. The link field is not supported. */
-  format?: TextFormat | undefined;
-  /** The axis title text position. */
-  titleTextPosition?: TextPosition | undefined;
-  /** The view window options for this axis. */
-  viewWindowOptions?: ChartAxisViewWindowOptions | undefined;
-  /** The title of this axis. If set, this overrides any title inferred from headers of the data. */
-  title?: string | undefined;
+export type PieChartSpecLegendPositionEnum =
+  | "PIE_CHART_LEGEND_POSITION_UNSPECIFIED"
+  | "BOTTOM_LEGEND"
+  | "LEFT_LEGEND"
+  | "RIGHT_LEGEND"
+  | "TOP_LEGEND"
+  | "NO_LEGEND"
+  | "LABELED_LEGEND";
+/** A pie chart. */
+export interface PieChartSpec {
+  /** The size of the hole in the pie chart. */
+  pieHole?: number | undefined;
+  /** The data that covers the domain of the pie chart. */
+  domain?: ChartData | undefined;
+  /** True if the pie is three dimensional. */
+  threeDimensional?: boolean | undefined;
+  /** Where the legend of the pie chart should be drawn. */
+  legendPosition?: PieChartSpecLegendPositionEnum | (string & {}) | undefined;
+  /** The data that covers the one and only series of the pie chart. */
+  series?: ChartData | undefined;
 }
-export type BasicChartAxisList = Array<BasicChartAxis>;
 export type BasicChartSpecCompareModeEnum =
   | "BASIC_CHART_COMPARE_MODE_UNSPECIFIED"
   | "DATUM"
   | "CATEGORY";
-export type BasicChartSpecChartTypeEnum =
-  | "BASIC_CHART_TYPE_UNSPECIFIED"
-  | "BAR"
-  | "LINE"
-  | "AREA"
-  | "COLUMN"
-  | "SCATTER"
-  | "COMBO"
-  | "STEPPED_AREA";
-export type BasicChartSeriesTargetAxisEnum =
-  | "BASIC_CHART_AXIS_POSITION_UNSPECIFIED"
-  | "BOTTOM_AXIS"
-  | "LEFT_AXIS"
-  | "RIGHT_AXIS";
-export type BasicChartSeriesTypeEnum =
-  | "BASIC_CHART_TYPE_UNSPECIFIED"
-  | "BAR"
-  | "LINE"
-  | "AREA"
-  | "COLUMN"
-  | "SCATTER"
-  | "COMBO"
-  | "STEPPED_AREA";
 export type PointStyleShapeEnum =
   | "POINT_SHAPE_UNSPECIFIED"
   | "CIRCLE"
@@ -2181,38 +1734,91 @@ export interface PointStyle {
   /** The point shape. If empty or unspecified, a default shape is used. */
   shape?: PointStyleShapeEnum | (string & {}) | undefined;
 }
+export type LineStyleTypeEnum =
+  | "LINE_DASH_TYPE_UNSPECIFIED"
+  | "INVISIBLE"
+  | "CUSTOM"
+  | "SOLID"
+  | "DOTTED"
+  | "MEDIUM_DASHED"
+  | "MEDIUM_DASHED_DOTTED"
+  | "LONG_DASHED"
+  | "LONG_DASHED_DOTTED";
+/** Properties that describe the style of a line. */
+export interface LineStyle {
+  /** The thickness of the line, in px. */
+  width?: number | undefined;
+  /** The dash type of the line. */
+  type?: LineStyleTypeEnum | (string & {}) | undefined;
+}
 /** Style override settings for a single series data point. */
 export interface BasicSeriesDataPointStyleOverride {
-  /** The zero-based index of the series data point. */
-  index?: number | undefined;
-  /** Color of the series data point. If empty, the series default is used. Deprecated: Use color_style. */
-  color?: Color | undefined;
   /** Color of the series data point. If empty, the series default is used. If color is also set, this field takes precedence. */
   colorStyle?: ColorStyle | undefined;
   /** Point style of the series data point. Valid only if the chartType is AREA, LINE, or SCATTER. COMBO charts are also supported if the series chart type is AREA, LINE, or SCATTER. If empty, the series default is used. */
   pointStyle?: PointStyle | undefined;
+  /** The zero-based index of the series data point. */
+  index?: number | undefined;
+  /** Color of the series data point. If empty, the series default is used. Deprecated: Use color_style. */
+  color?: Color | undefined;
 }
 export type BasicSeriesDataPointStyleOverrideList = Array<BasicSeriesDataPointStyleOverride>;
+export type BasicChartSeriesTypeEnum =
+  | "BASIC_CHART_TYPE_UNSPECIFIED"
+  | "BAR"
+  | "LINE"
+  | "AREA"
+  | "COLUMN"
+  | "SCATTER"
+  | "COMBO"
+  | "STEPPED_AREA";
+export type BasicChartSeriesTargetAxisEnum =
+  | "BASIC_CHART_AXIS_POSITION_UNSPECIFIED"
+  | "BOTTOM_AXIS"
+  | "LEFT_AXIS"
+  | "RIGHT_AXIS";
+export type DataLabelTypeEnum = "DATA_LABEL_TYPE_UNSPECIFIED" | "NONE" | "DATA" | "CUSTOM";
+export type DataLabelPlacementEnum =
+  | "DATA_LABEL_PLACEMENT_UNSPECIFIED"
+  | "CENTER"
+  | "LEFT"
+  | "RIGHT"
+  | "ABOVE"
+  | "BELOW"
+  | "INSIDE_END"
+  | "INSIDE_BASE"
+  | "OUTSIDE_END";
+/** Settings for one set of data labels. Data labels are annotations that appear next to a set of data, such as the points on a line chart, and provide additional information about what the data represents, such as a text representation of the value behind that point on the graph. */
+export interface DataLabel {
+  /** The text format used for the data label. The link field is not supported. */
+  textFormat?: TextFormat | undefined;
+  /** Data to use for custom labels. Only used if type is set to CUSTOM. This data must be the same length as the series or other element this data label is applied to. In addition, if the series is split into multiple source ranges, this source data must come from the next column in the source data. For example, if the series is B2:B4,E6:E8 then this data must come from C2:C4,F6:F8. */
+  customLabelData?: ChartData | undefined;
+  /** The type of the data label. */
+  type?: DataLabelTypeEnum | (string & {}) | undefined;
+  /** The placement of the data label relative to the labeled data. */
+  placement?: DataLabelPlacementEnum | (string & {}) | undefined;
+}
 /** A single series of data in a chart. For example, if charting stock prices over time, multiple series may exist, one for the "Open Price", "High Price", "Low Price" and "Close Price". */
 export interface BasicChartSeries {
+  /** The data being visualized in this chart series. */
+  series?: ChartData | undefined;
+  /** The style for points associated with this series. Valid only if the chartType is AREA, LINE, or SCATTER. COMBO charts are also supported if the series chart type is AREA, LINE, or SCATTER. If empty, a default point style is used. */
+  pointStyle?: PointStyle | undefined;
+  /** The line style of this series. Valid only if the chartType is AREA, LINE, or SCATTER. COMBO charts are also supported if the series chart type is AREA, STEPPED_AREA, or LINE. */
+  lineStyle?: LineStyle | undefined;
+  /** The color for elements (such as bars, lines, and points) associated with this series. If empty, a default color is used. Deprecated: Use color_style. */
+  color?: Color | undefined;
+  /** Style override settings for series data points. */
+  styleOverrides?: BasicSeriesDataPointStyleOverrideList | undefined;
+  /** The type of this series. Valid only if the chartType is COMBO. Different types will change the way the series is visualized. Only LINE, AREA, STEPPED_AREA, and COLUMN are supported. */
+  type?: BasicChartSeriesTypeEnum | (string & {}) | undefined;
+  /** The minor axis that will specify the range of values for this series. For example, if charting stocks over time, the "Volume" series may want to be pinned to the right with the prices pinned to the left, because the scale of trading volume is different than the scale of prices. It is an error to specify an axis that isn't a valid minor axis for the chart's type. */
+  targetAxis?: BasicChartSeriesTargetAxisEnum | (string & {}) | undefined;
   /** Information about the data labels for this series. */
   dataLabel?: DataLabel | undefined;
   /** The color for elements (such as bars, lines, and points) associated with this series. If empty, a default color is used. If color is also set, this field takes precedence. */
   colorStyle?: ColorStyle | undefined;
-  /** The minor axis that will specify the range of values for this series. For example, if charting stocks over time, the "Volume" series may want to be pinned to the right with the prices pinned to the left, because the scale of trading volume is different than the scale of prices. It is an error to specify an axis that isn't a valid minor axis for the chart's type. */
-  targetAxis?: BasicChartSeriesTargetAxisEnum | (string & {}) | undefined;
-  /** The data being visualized in this chart series. */
-  series?: ChartData | undefined;
-  /** The type of this series. Valid only if the chartType is COMBO. Different types will change the way the series is visualized. Only LINE, AREA, STEPPED_AREA, and COLUMN are supported. */
-  type?: BasicChartSeriesTypeEnum | (string & {}) | undefined;
-  /** The color for elements (such as bars, lines, and points) associated with this series. If empty, a default color is used. Deprecated: Use color_style. */
-  color?: Color | undefined;
-  /** The line style of this series. Valid only if the chartType is AREA, LINE, or SCATTER. COMBO charts are also supported if the series chart type is AREA, STEPPED_AREA, or LINE. */
-  lineStyle?: LineStyle | undefined;
-  /** The style for points associated with this series. Valid only if the chartType is AREA, LINE, or SCATTER. COMBO charts are also supported if the series chart type is AREA, LINE, or SCATTER. If empty, a default point style is used. */
-  pointStyle?: PointStyle | undefined;
-  /** Style override settings for series data points. */
-  styleOverrides?: BasicSeriesDataPointStyleOverrideList | undefined;
 }
 export type BasicChartSeriesList = Array<BasicChartSeries>;
 export type BasicChartSpecLegendPositionEnum =
@@ -2222,6 +1828,66 @@ export type BasicChartSpecLegendPositionEnum =
   | "RIGHT_LEGEND"
   | "TOP_LEGEND"
   | "NO_LEGEND";
+/** The domain of a chart. For example, if charting stock prices over time, this would be the date. */
+export interface BasicChartDomain {
+  /** True to reverse the order of the domain values (horizontal axis). */
+  reversed?: boolean | undefined;
+  /** The data of the domain. For example, if charting stock prices over time, this is the data representing the dates. */
+  domain?: ChartData | undefined;
+}
+export type BasicChartDomainList = Array<BasicChartDomain>;
+export type BasicChartAxisPositionEnum =
+  | "BASIC_CHART_AXIS_POSITION_UNSPECIFIED"
+  | "BOTTOM_AXIS"
+  | "LEFT_AXIS"
+  | "RIGHT_AXIS";
+export type TextPositionHorizontalAlignmentEnum =
+  | "HORIZONTAL_ALIGN_UNSPECIFIED"
+  | "LEFT"
+  | "CENTER"
+  | "RIGHT";
+/** Position settings for text. */
+export interface TextPosition {
+  /** Horizontal alignment setting for the piece of text. */
+  horizontalAlignment?: TextPositionHorizontalAlignmentEnum | (string & {}) | undefined;
+}
+export type ChartAxisViewWindowOptionsViewWindowModeEnum =
+  | "DEFAULT_VIEW_WINDOW_MODE"
+  | "VIEW_WINDOW_MODE_UNSUPPORTED"
+  | "EXPLICIT"
+  | "PRETTY";
+/** The options that define a "view window" for a chart (such as the visible values in an axis). */
+export interface ChartAxisViewWindowOptions {
+  /** The maximum numeric value to be shown in this view window. If unset, will automatically determine a maximum value that looks good for the data. */
+  viewWindowMax?: number | undefined;
+  /** The view window's mode. */
+  viewWindowMode?: ChartAxisViewWindowOptionsViewWindowModeEnum | (string & {}) | undefined;
+  /** The minimum numeric value to be shown in this view window. If unset, will automatically determine a minimum value that looks good for the data. */
+  viewWindowMin?: number | undefined;
+}
+/** An axis of the chart. A chart may not have more than one axis per axis position. */
+export interface BasicChartAxis {
+  /** The format of the title. Only valid if the axis is not associated with the domain. The link field is not supported. */
+  format?: TextFormat | undefined;
+  /** The position of this axis. */
+  position?: BasicChartAxisPositionEnum | (string & {}) | undefined;
+  /** The title of this axis. If set, this overrides any title inferred from headers of the data. */
+  title?: string | undefined;
+  /** The axis title text position. */
+  titleTextPosition?: TextPosition | undefined;
+  /** The view window options for this axis. */
+  viewWindowOptions?: ChartAxisViewWindowOptions | undefined;
+}
+export type BasicChartAxisList = Array<BasicChartAxis>;
+export type BasicChartSpecChartTypeEnum =
+  | "BASIC_CHART_TYPE_UNSPECIFIED"
+  | "BAR"
+  | "LINE"
+  | "AREA"
+  | "COLUMN"
+  | "SCATTER"
+  | "COMBO"
+  | "STEPPED_AREA";
 export type BasicChartSpecStackedTypeEnum =
   | "BASIC_CHART_STACKED_TYPE_UNSPECIFIED"
   | "NOT_STACKED"
@@ -2229,95 +1895,174 @@ export type BasicChartSpecStackedTypeEnum =
   | "PERCENT_STACKED";
 /** The specification for a basic chart. See BasicChartType for the list of charts this supports. */
 export interface BasicChartSpec {
-  /** The number of rows or columns in the data that are "headers". If not set, Google Sheets will guess how many rows are headers based on the data. (Note that BasicChartAxis.title may override the axis title inferred from the header values.) */
-  headerCount?: number | undefined;
-  /** The domain of data this is charting. Only a single domain is supported. */
-  domains?: BasicChartDomainList | undefined;
-  /** The axis on the chart. */
-  axis?: BasicChartAxisList | undefined;
-  /** If some values in a series are missing, gaps may appear in the chart (e.g, segments of lines in a line chart will be missing). To eliminate these gaps set this to true. Applies to Line, Area, and Combo charts. */
-  interpolateNulls?: boolean | undefined;
   /** The behavior of tooltips and data highlighting when hovering on data and chart area. */
   compareMode?: BasicChartSpecCompareModeEnum | (string & {}) | undefined;
-  /** Gets whether all lines should be rendered smooth or straight by default. Applies to Line and Combo charts. */
-  lineSmoothing?: boolean | undefined;
-  /** The type of the chart. */
-  chartType?: BasicChartSpecChartTypeEnum | (string & {}) | undefined;
+  /** True to make the chart 3D. Applies to Bar and Column charts. Setting it on a Combo chart is allowed but has no effect; setting it on any other chart type returns an error. */
+  threeDimensional?: boolean | undefined;
+  /** The number of rows or columns in the data that are "headers". If not set, Google Sheets will guess how many rows are headers based on the data. (Note that BasicChartAxis.title may override the axis title inferred from the header values.) */
+  headerCount?: number | undefined;
   /** The data this chart is visualizing. */
   series?: BasicChartSeriesList | undefined;
   /** The position of the chart legend. */
   legendPosition?: BasicChartSpecLegendPositionEnum | (string & {}) | undefined;
   /** Controls whether to display additional data labels on stacked charts which sum the total value of all stacked values at each value along the domain axis. These data labels can only be set when chart_type is one of AREA, BAR, COLUMN, COMBO or STEPPED_AREA and stacked_type is either STACKED or PERCENT_STACKED. In addition, for COMBO, this will only be supported if there is only one type of stackable series type or one type has more series than the others and each of the other types have no more than one series. For example, if a chart has two stacked bar series and one area series, the total data labels will be supported. If it has three bar series and two area series, total data labels are not allowed. Neither CUSTOM nor placement can be set on the total_data_label. */
   totalDataLabel?: DataLabel | undefined;
-  /** True to make the chart 3D. Applies to Bar and Column charts. Setting it on a Combo chart is allowed but has no effect; setting it on any other chart type returns an error. */
-  threeDimensional?: boolean | undefined;
+  /** The domain of data this is charting. Only a single domain is supported. */
+  domains?: BasicChartDomainList | undefined;
+  /** Gets whether all lines should be rendered smooth or straight by default. Applies to Line and Combo charts. */
+  lineSmoothing?: boolean | undefined;
+  /** If some values in a series are missing, gaps may appear in the chart (e.g, segments of lines in a line chart will be missing). To eliminate these gaps set this to true. Applies to Line, Area, and Combo charts. */
+  interpolateNulls?: boolean | undefined;
+  /** The axis on the chart. */
+  axis?: BasicChartAxisList | undefined;
+  /** The type of the chart. */
+  chartType?: BasicChartSpecChartTypeEnum | (string & {}) | undefined;
   /** The stacked type for charts that support vertical stacking. Applies to Area, Bar, Column, Combo, and Stepped Area charts. */
   stackedType?: BasicChartSpecStackedTypeEnum | (string & {}) | undefined;
 }
-export type BubbleChartSpecLegendPositionEnum =
-  | "BUBBLE_CHART_LEGEND_POSITION_UNSPECIFIED"
+/** Styles for a waterfall chart column. */
+export interface WaterfallChartColumnStyle {
+  /** The label of the column's legend. */
+  label?: string | undefined;
+  /** The color of the column. If color is also set, this field takes precedence. */
+  colorStyle?: ColorStyle | undefined;
+  /** The color of the column. Deprecated: Use color_style. */
+  color?: Color | undefined;
+}
+/** A custom subtotal column for a waterfall chart series. */
+export interface WaterfallChartCustomSubtotal {
+  /** True if the data point at subtotal_index is the subtotal. If false, the subtotal will be computed and appear after the data point. */
+  dataIsSubtotal?: boolean | undefined;
+  /** A label for the subtotal column. */
+  label?: string | undefined;
+  /** The zero-based index of a data point within the series. If data_is_subtotal is true, the data point at this index is the subtotal. Otherwise, the subtotal appears after the data point with this index. A series can have multiple subtotals at arbitrary indices, but subtotals do not affect the indices of the data points. For example, if a series has three data points, their indices will always be 0, 1, and 2, regardless of how many subtotals exist on the series or what data points they are associated with. */
+  subtotalIndex?: number | undefined;
+}
+export type WaterfallChartCustomSubtotalList = Array<WaterfallChartCustomSubtotal>;
+/** A single series of data for a waterfall chart. */
+export interface WaterfallChartSeries {
+  /** Styles for all columns in this series with negative values. */
+  negativeColumnsStyle?: WaterfallChartColumnStyle | undefined;
+  /** Information about the data labels for this series. */
+  dataLabel?: DataLabel | undefined;
+  /** Custom subtotal columns appearing in this series. The order in which subtotals are defined is not significant. Only one subtotal may be defined for each data point. */
+  customSubtotals?: WaterfallChartCustomSubtotalList | undefined;
+  /** True to hide the subtotal column from the end of the series. By default, a subtotal column will appear at the end of each series. Setting this field to true will hide that subtotal column for this series. */
+  hideTrailingSubtotal?: boolean | undefined;
+  /** The data being visualized in this series. */
+  data?: ChartData | undefined;
+  /** Styles for all columns in this series with positive values. */
+  positiveColumnsStyle?: WaterfallChartColumnStyle | undefined;
+  /** Styles for all subtotal columns in this series. */
+  subtotalColumnsStyle?: WaterfallChartColumnStyle | undefined;
+}
+export type WaterfallChartSeriesList = Array<WaterfallChartSeries>;
+/** The domain of a waterfall chart. */
+export interface WaterfallChartDomain {
+  /** The data of the WaterfallChartDomain. */
+  data?: ChartData | undefined;
+  /** True to reverse the order of the domain values (horizontal axis). */
+  reversed?: boolean | undefined;
+}
+export type WaterfallChartSpecStackedTypeEnum =
+  | "WATERFALL_STACKED_TYPE_UNSPECIFIED"
+  | "STACKED"
+  | "SEQUENTIAL";
+/** A waterfall chart. */
+export interface WaterfallChartSpec {
+  /** True to hide connector lines between columns. */
+  hideConnectorLines?: boolean | undefined;
+  /** The data this waterfall chart is visualizing. */
+  series?: WaterfallChartSeriesList | undefined;
+  /** The line style for the connector lines. */
+  connectorLineStyle?: LineStyle | undefined;
+  /** The domain data (horizontal axis) for the waterfall chart. */
+  domain?: WaterfallChartDomain | undefined;
+  /** Controls whether to display additional data labels on stacked charts which sum the total value of all stacked values at each value along the domain axis. stacked_type must be STACKED and neither CUSTOM nor placement can be set on the total_data_label. */
+  totalDataLabel?: DataLabel | undefined;
+  /** True to interpret the first value as a total. */
+  firstValueIsTotal?: boolean | undefined;
+  /** The stacked type. */
+  stackedType?: WaterfallChartSpecStackedTypeEnum | (string & {}) | undefined;
+}
+/** A color scale for a treemap chart. */
+export interface TreemapChartColorScale {
+  /** The background color for cells with a color value at the midpoint between minValue and maxValue. Defaults to #efe6dc if not specified. If mid_value_color is also set, this field takes precedence. */
+  midValueColorStyle?: ColorStyle | undefined;
+  /** The background color for cells with a color value less than or equal to minValue. Defaults to #dc3912 if not specified. Deprecated: Use min_value_color_style. */
+  minValueColor?: Color | undefined;
+  /** The background color for cells with a color value less than or equal to minValue. Defaults to #dc3912 if not specified. If min_value_color is also set, this field takes precedence. */
+  minValueColorStyle?: ColorStyle | undefined;
+  /** The background color for cells that have no color data associated with them. Defaults to #000000 if not specified. If no_data_color is also set, this field takes precedence. */
+  noDataColorStyle?: ColorStyle | undefined;
+  /** The background color for cells that have no color data associated with them. Defaults to #000000 if not specified. Deprecated: Use no_data_color_style. */
+  noDataColor?: Color | undefined;
+  /** The background color for cells with a color value greater than or equal to maxValue. Defaults to #109618 if not specified. Deprecated: Use max_value_color_style. */
+  maxValueColor?: Color | undefined;
+  /** The background color for cells with a color value at the midpoint between minValue and maxValue. Defaults to #efe6dc if not specified. Deprecated: Use mid_value_color_style. */
+  midValueColor?: Color | undefined;
+  /** The background color for cells with a color value greater than or equal to maxValue. Defaults to #109618 if not specified. If max_value_color is also set, this field takes precedence. */
+  maxValueColorStyle?: ColorStyle | undefined;
+}
+/** A Treemap chart. */
+export interface TreemapChartSpec {
+  /** The data that contains the treemap cell labels. */
+  labels?: ChartData | undefined;
+  /** The data the contains the treemap cells' parent labels. */
+  parentLabels?: ChartData | undefined;
+  /** The number of additional data levels beyond the labeled levels to be shown on the treemap chart. These levels are not interactive and are shown without their labels. Defaults to 0 if not specified. */
+  hintedLevels?: number | undefined;
+  /** The data that determines the background color of each treemap data cell. This field is optional. If not specified, size_data is used to determine background colors. If specified, the data is expected to be numeric. color_scale will determine how the values in this data map to data cell background colors. */
+  colorData?: ChartData | undefined;
+  /** The data that determines the size of each treemap data cell. This data is expected to be numeric. The cells corresponding to non-numeric or missing data will not be rendered. If color_data is not specified, this data is used to determine data cell background colors as well. */
+  sizeData?: ChartData | undefined;
+  /** The maximum possible data value. Cells with values greater than this will have the same color as cells with this value. If not specified, defaults to the actual maximum value from color_data, or the maximum value from size_data if color_data is not specified. */
+  maxValue?: number | undefined;
+  /** The color scale for data cells in the treemap chart. Data cells are assigned colors based on their color values. These color values come from color_data, or from size_data if color_data is not specified. Cells with color values less than or equal to min_value will have minValueColor as their background color. Cells with color values greater than or equal to max_value will have maxValueColor as their background color. Cells with color values between min_value and max_value will have background colors on a gradient between minValueColor and maxValueColor, the midpoint of the gradient being midValueColor. Cells with missing or non-numeric color values will have noDataColor as their background color. */
+  colorScale?: TreemapChartColorScale | undefined;
+  /** The minimum possible data value. Cells with values less than this will have the same color as cells with this value. If not specified, defaults to the actual minimum value from color_data, or the minimum value from size_data if color_data is not specified. */
+  minValue?: number | undefined;
+  /** The number of data levels to show on the treemap chart. These levels are interactive and are shown with their labels. Defaults to 2 if not specified. */
+  levels?: number | undefined;
+  /** The background color for header cells. If header_color is also set, this field takes precedence. */
+  headerColorStyle?: ColorStyle | undefined;
+  /** True to hide tooltips. */
+  hideTooltips?: boolean | undefined;
+  /** The text format for all labels on the chart. The link field is not supported. */
+  textFormat?: TextFormat | undefined;
+  /** The background color for header cells. Deprecated: Use header_color_style. */
+  headerColor?: Color | undefined;
+}
+export type HistogramChartSpecLegendPositionEnum =
+  | "HISTOGRAM_CHART_LEGEND_POSITION_UNSPECIFIED"
   | "BOTTOM_LEGEND"
   | "LEFT_LEGEND"
   | "RIGHT_LEGEND"
   | "TOP_LEGEND"
   | "NO_LEGEND"
   | "INSIDE_LEGEND";
-/** A bubble chart. */
-export interface BubbleChartSpec {
-  /** The bubble border color. Deprecated: Use bubble_border_color_style. */
-  bubbleBorderColor?: Color | undefined;
-  /** The data containing the bubble sizes. Bubble sizes are used to draw the bubbles at different sizes relative to each other. If specified, group_ids must also be specified. This field is optional. */
-  bubbleSizes?: ChartData | undefined;
-  /** The format of the text inside the bubbles. Strikethrough, underline, and link are not supported. */
-  bubbleTextStyle?: TextFormat | undefined;
-  /** The data containing the bubble labels. These do not need to be unique. */
-  bubbleLabels?: ChartData | undefined;
-  /** Where the legend of the chart should be drawn. */
-  legendPosition?: BubbleChartSpecLegendPositionEnum | (string & {}) | undefined;
-  /** The max radius size of the bubbles, in pixels. If specified, the field must be a positive value. */
-  bubbleMaxRadiusSize?: number | undefined;
-  /** The opacity of the bubbles between 0 and 1.0. 0 is fully transparent and 1 is fully opaque. */
-  bubbleOpacity?: number | undefined;
-  /** The minimum radius size of the bubbles, in pixels. If specific, the field must be a positive value. */
-  bubbleMinRadiusSize?: number | undefined;
-  /** The data containing the bubble x-values. These values locate the bubbles in the chart horizontally. */
-  domain?: ChartData | undefined;
-  /** The data containing the bubble group IDs. All bubbles with the same group ID are drawn in the same color. If bubble_sizes is specified then this field must also be specified but may contain blank values. This field is optional. */
-  groupIds?: ChartData | undefined;
-  /** The bubble border color. If bubble_border_color is also set, this field takes precedence. */
-  bubbleBorderColorStyle?: ColorStyle | undefined;
-  /** The data containing the bubble y-values. These values locate the bubbles in the chart vertically. */
-  series?: ChartData | undefined;
+/** A histogram series containing the series color and data. */
+export interface HistogramSeries {
+  /** The color of the column representing this series in each bucket. This field is optional. If bar_color is also set, this field takes precedence. */
+  barColorStyle?: ColorStyle | undefined;
+  /** The color of the column representing this series in each bucket. This field is optional. Deprecated: Use bar_color_style. */
+  barColor?: Color | undefined;
+  /** The data for this histogram series. */
+  data?: ChartData | undefined;
 }
-/** Formatting options for key value. */
-export interface KeyValueFormat {
-  /** Text formatting options for key value. The link field is not supported. */
-  textFormat?: TextFormat | undefined;
-  /** Specifies the horizontal text positioning of key value. This field is optional. If not specified, default positioning is used. */
-  position?: TextPosition | undefined;
-}
-export type BaselineValueFormatComparisonTypeEnum =
-  | "COMPARISON_TYPE_UNDEFINED"
-  | "ABSOLUTE_DIFFERENCE"
-  | "PERCENTAGE_DIFFERENCE";
-/** Formatting options for baseline value. */
-export interface BaselineValueFormat {
-  /** The comparison type of key value with baseline value. */
-  comparisonType?: BaselineValueFormatComparisonTypeEnum | (string & {}) | undefined;
-  /** Color to be used, in case baseline value represents a negative change for key value. This field is optional. If negative_color is also set, this field takes precedence. */
-  negativeColorStyle?: ColorStyle | undefined;
-  /** Color to be used, in case baseline value represents a negative change for key value. This field is optional. Deprecated: Use negative_color_style. */
-  negativeColor?: Color | undefined;
-  /** Text formatting options for baseline value. The link field is not supported. */
-  textFormat?: TextFormat | undefined;
-  /** Color to be used, in case baseline value represents a positive change for key value. This field is optional. If positive_color is also set, this field takes precedence. */
-  positiveColorStyle?: ColorStyle | undefined;
-  /** Description which is appended after the baseline value. This field is optional. */
-  description?: string | undefined;
-  /** Color to be used, in case baseline value represents a positive change for key value. This field is optional. Deprecated: Use positive_color_style. */
-  positiveColor?: Color | undefined;
-  /** Specifies the horizontal text positioning of baseline value. This field is optional. If not specified, default positioning is used. */
-  position?: TextPosition | undefined;
+export type HistogramSeriesList = Array<HistogramSeries>;
+/** A histogram chart. A histogram chart groups data items into bins, displaying each bin as a column of stacked items. Histograms are used to display the distribution of a dataset. Each column of items represents a range into which those items fall. The number of bins can be chosen automatically or specified explicitly. */
+export interface HistogramChartSpec {
+  /** The position of the chart legend. */
+  legendPosition?: HistogramChartSpecLegendPositionEnum | (string & {}) | undefined;
+  /** The series for a histogram may be either a single series of values to be bucketed or multiple series, each of the same length, containing the name of the series followed by the values to be bucketed for that series. */
+  series?: HistogramSeriesList | undefined;
+  /** The outlier percentile is used to ensure that outliers do not adversely affect the calculation of bucket sizes. For example, setting an outlier percentile of 0.05 indicates that the top and bottom 5% of values when calculating buckets. The values are still included in the chart, they will be added to the first or last buckets instead of their own buckets. Must be between 0.0 and 0.5. */
+  outlierPercentile?: number | undefined;
+  /** Whether horizontal divider lines should be displayed between items in each column. */
+  showItemDividers?: boolean | undefined;
+  /** By default the bucket size (the range of values stacked in a single column) is chosen automatically, but it may be overridden here. E.g., A bucket size of 1.5 results in buckets from 0 - 1.5, 1.5 - 3.0, etc. Cannot be negative. This field is optional. */
+  bucketSize?: number | undefined;
 }
 export type ScorecardChartSpecNumberFormatSourceEnum =
   | "CHART_NUMBER_FORMAT_SOURCE_UNDEFINED"
@@ -2331,6 +2076,36 @@ export type ScorecardChartSpecAggregateTypeEnum =
   | "MEDIAN"
   | "MIN"
   | "SUM";
+/** Formatting options for key value. */
+export interface KeyValueFormat {
+  /** Specifies the horizontal text positioning of key value. This field is optional. If not specified, default positioning is used. */
+  position?: TextPosition | undefined;
+  /** Text formatting options for key value. The link field is not supported. */
+  textFormat?: TextFormat | undefined;
+}
+export type BaselineValueFormatComparisonTypeEnum =
+  | "COMPARISON_TYPE_UNDEFINED"
+  | "ABSOLUTE_DIFFERENCE"
+  | "PERCENTAGE_DIFFERENCE";
+/** Formatting options for baseline value. */
+export interface BaselineValueFormat {
+  /** Text formatting options for baseline value. The link field is not supported. */
+  textFormat?: TextFormat | undefined;
+  /** Specifies the horizontal text positioning of baseline value. This field is optional. If not specified, default positioning is used. */
+  position?: TextPosition | undefined;
+  /** Color to be used, in case baseline value represents a negative change for key value. This field is optional. If negative_color is also set, this field takes precedence. */
+  negativeColorStyle?: ColorStyle | undefined;
+  /** Description which is appended after the baseline value. This field is optional. */
+  description?: string | undefined;
+  /** Color to be used, in case baseline value represents a negative change for key value. This field is optional. Deprecated: Use negative_color_style. */
+  negativeColor?: Color | undefined;
+  /** The comparison type of key value with baseline value. */
+  comparisonType?: BaselineValueFormatComparisonTypeEnum | (string & {}) | undefined;
+  /** Color to be used, in case baseline value represents a positive change for key value. This field is optional. If positive_color is also set, this field takes precedence. */
+  positiveColorStyle?: ColorStyle | undefined;
+  /** Color to be used, in case baseline value represents a positive change for key value. This field is optional. Deprecated: Use positive_color_style. */
+  positiveColor?: Color | undefined;
+}
 /** Custom number formatting options for chart attributes. */
 export interface ChartCustomNumberFormatOptions {
   /** Custom prefix to be prepended to the chart attribute. This field is optional. */
@@ -2340,94 +2115,545 @@ export interface ChartCustomNumberFormatOptions {
 }
 /** A scorecard chart. Scorecard charts are used to highlight key performance indicators, known as KPIs, on the spreadsheet. A scorecard chart can represent things like total sales, average cost, or a top selling item. You can specify a single data value, or aggregate over a range of data. Percentage or absolute difference from a baseline value can be highlighted, like changes over time. */
 export interface ScorecardChartSpec {
-  /** The data for scorecard key value. */
-  keyValueData?: ChartData | undefined;
-  /** Value to scale scorecard key and baseline value. For example, a factor of 10 can be used to divide all values in the chart by 10. This field is optional. */
-  scaleFactor?: number | undefined;
-  /** Formatting options for key value. */
-  keyValueFormat?: KeyValueFormat | undefined;
-  /** Formatting options for baseline value. This field is needed only if baseline_value_data is specified. */
-  baselineValueFormat?: BaselineValueFormat | undefined;
-  /** The number format source used in the scorecard chart. This field is optional. */
-  numberFormatSource?: ScorecardChartSpecNumberFormatSourceEnum | (string & {}) | undefined;
-  /** The aggregation type for key and baseline chart data in scorecard chart. This field is not supported for data source charts. Use the ChartData.aggregateType field of the key_value_data or baseline_value_data instead for data source charts. This field is optional. */
-  aggregateType?: ScorecardChartSpecAggregateTypeEnum | (string & {}) | undefined;
   /** The data for scorecard baseline value. This field is optional. */
   baselineValueData?: ChartData | undefined;
+  /** The number format source used in the scorecard chart. This field is optional. */
+  numberFormatSource?: ScorecardChartSpecNumberFormatSourceEnum | (string & {}) | undefined;
+  /** The data for scorecard key value. */
+  keyValueData?: ChartData | undefined;
+  /** The aggregation type for key and baseline chart data in scorecard chart. This field is not supported for data source charts. Use the ChartData.aggregateType field of the key_value_data or baseline_value_data instead for data source charts. This field is optional. */
+  aggregateType?: ScorecardChartSpecAggregateTypeEnum | (string & {}) | undefined;
+  /** Formatting options for key value. */
+  keyValueFormat?: KeyValueFormat | undefined;
+  /** Value to scale scorecard key and baseline value. For example, a factor of 10 can be used to divide all values in the chart by 10. This field is optional. */
+  scaleFactor?: number | undefined;
+  /** Formatting options for baseline value. This field is needed only if baseline_value_data is specified. */
+  baselineValueFormat?: BaselineValueFormat | undefined;
   /** Custom formatting options for numeric key/baseline values in scorecard chart. This field is used only when number_format_source is set to CUSTOM. This field is optional. */
   customFormatOptions?: ChartCustomNumberFormatOptions | undefined;
 }
-export type PieChartSpecLegendPositionEnum =
-  | "PIE_CHART_LEGEND_POSITION_UNSPECIFIED"
-  | "BOTTOM_LEGEND"
-  | "LEFT_LEGEND"
-  | "RIGHT_LEGEND"
-  | "TOP_LEGEND"
-  | "NO_LEGEND"
-  | "LABELED_LEGEND";
-/** A pie chart. */
-export interface PieChartSpec {
-  /** The data that covers the domain of the pie chart. */
-  domain?: ChartData | undefined;
-  /** True if the pie is three dimensional. */
-  threeDimensional?: boolean | undefined;
-  /** The size of the hole in the pie chart. */
-  pieHole?: number | undefined;
-  /** Where the legend of the pie chart should be drawn. */
-  legendPosition?: PieChartSpecLegendPositionEnum | (string & {}) | undefined;
-  /** The data that covers the one and only series of the pie chart. */
-  series?: ChartData | undefined;
+/** The domain of a CandlestickChart. */
+export interface CandlestickDomain {
+  /** The data of the CandlestickDomain. */
+  data?: ChartData | undefined;
+  /** True to reverse the order of the domain values (horizontal axis). */
+  reversed?: boolean | undefined;
+}
+/** The series of a CandlestickData. */
+export interface CandlestickSeries {
+  /** The data of the CandlestickSeries. */
+  data?: ChartData | undefined;
+}
+/** The Candlestick chart data, each containing the low, open, close, and high values for a series. */
+export interface CandlestickData {
+  /** The range data (vertical axis) for the open/initial value for each candle. This is the bottom of the candle body. If less than the close value the candle will be filled. Otherwise the candle will be hollow. */
+  openSeries?: CandlestickSeries | undefined;
+  /** The range data (vertical axis) for the high/maximum value for each candle. This is the top of the candle's center line. */
+  highSeries?: CandlestickSeries | undefined;
+  /** The range data (vertical axis) for the low/minimum value for each candle. This is the bottom of the candle's center line. */
+  lowSeries?: CandlestickSeries | undefined;
+  /** The range data (vertical axis) for the close/final value for each candle. This is the top of the candle body. If greater than the open value the candle will be filled. Otherwise the candle will be hollow. */
+  closeSeries?: CandlestickSeries | undefined;
+}
+export type CandlestickDataList = Array<CandlestickData>;
+/** A candlestick chart. */
+export interface CandlestickChartSpec {
+  /** The domain data (horizontal axis) for the candlestick chart. String data will be treated as discrete labels, other data will be treated as continuous values. */
+  domain?: CandlestickDomain | undefined;
+  /** The Candlestick chart data. Only one CandlestickData is supported. */
+  data?: CandlestickDataList | undefined;
+}
+export type OrgChartSpecNodeSizeEnum =
+  | "ORG_CHART_LABEL_SIZE_UNSPECIFIED"
+  | "SMALL"
+  | "MEDIUM"
+  | "LARGE";
+/** An org chart. Org charts require a unique set of labels in labels and may optionally include parent_labels and tooltips. parent_labels contain, for each node, the label identifying the parent node. tooltips contain, for each node, an optional tooltip. For example, to describe an OrgChart with Alice as the CEO, Bob as the President (reporting to Alice) and Cathy as VP of Sales (also reporting to Alice), have labels contain "Alice", "Bob", "Cathy", parent_labels contain "", "Alice", "Alice" and tooltips contain "CEO", "President", "VP Sales". */
+export interface OrgChartSpec {
+  /** The data containing the label of the parent for the corresponding node. A blank value indicates that the node has no parent and is a top-level node. This field is optional. */
+  parentLabels?: ChartData | undefined;
+  /** The color of the selected org chart nodes. If selected_node_color is also set, this field takes precedence. */
+  selectedNodeColorStyle?: ColorStyle | undefined;
+  /** The color of the org chart nodes. If node_color is also set, this field takes precedence. */
+  nodeColorStyle?: ColorStyle | undefined;
+  /** The size of the org chart nodes. */
+  nodeSize?: OrgChartSpecNodeSizeEnum | (string & {}) | undefined;
+  /** The data containing the labels for all the nodes in the chart. Labels must be unique. */
+  labels?: ChartData | undefined;
+  /** The color of the org chart nodes. Deprecated: Use node_color_style. */
+  nodeColor?: Color | undefined;
+  /** The color of the selected org chart nodes. Deprecated: Use selected_node_color_style. */
+  selectedNodeColor?: Color | undefined;
+  /** The data containing the tooltip for the corresponding node. A blank value results in no tooltip being displayed for the node. This field is optional. */
+  tooltips?: ChartData | undefined;
 }
 /** The specifications of a chart. */
 export interface ChartSpec {
   /** Determines how the charts will use hidden rows or columns. */
   hiddenDimensionStrategy?: ChartSpecHiddenDimensionStrategyEnum | (string & {}) | undefined;
+  /** The background color of the entire chart. Not applicable to Org charts. Deprecated: Use background_color_style. */
+  backgroundColor?: Color | undefined;
+  /** A bubble chart specification. */
+  bubbleChart?: BubbleChartSpec | undefined;
+  /** The order to sort the chart data by. Only a single sort spec is supported. Only supported for data source charts. */
+  sortSpecs?: SortSpecList | undefined;
+  /** If present, the field contains data source chart specific properties. */
+  dataSourceChartProperties?: DataSourceChartProperties | undefined;
+  /** A pie chart specification. */
+  pieChart?: PieChartSpec | undefined;
+  /** A basic chart specification, can be one of many kinds of charts. See BasicChartType for the list of all charts this supports. */
+  basicChart?: BasicChartSpec | undefined;
+  /** A waterfall chart specification. */
+  waterfallChart?: WaterfallChartSpec | undefined;
   /** The filters applied to the source data of the chart. Only supported for data source charts. */
   filterSpecs?: FilterSpecList | undefined;
+  /** The title of the chart. */
+  title?: string | undefined;
+  /** The subtitle text format. Strikethrough, underline, and link are not supported. */
+  subtitleTextFormat?: TextFormat | undefined;
+  /** A treemap chart specification. */
+  treemapChart?: TreemapChartSpec | undefined;
+  /** The subtitle text position. This field is optional. */
+  subtitleTextPosition?: TextPosition | undefined;
+  /** A histogram chart specification. */
+  histogramChart?: HistogramChartSpec | undefined;
+  /** The background color of the entire chart. Not applicable to Org charts. If background_color is also set, this field takes precedence. */
+  backgroundColorStyle?: ColorStyle | undefined;
+  /** The subtitle of the chart. */
+  subtitle?: string | undefined;
   /** The alternative text that describes the chart. This is often used for accessibility. */
   altText?: string | undefined;
   /** True to make a chart fill the entire space in which it's rendered with minimum padding. False to use the default padding. (Not applicable to Geo and Org charts.) */
   maximized?: boolean | undefined;
-  /** If present, the field contains data source chart specific properties. */
-  dataSourceChartProperties?: DataSourceChartProperties | undefined;
-  /** A treemap chart specification. */
-  treemapChart?: TreemapChartSpec | undefined;
+  /** A scorecard chart specification. */
+  scorecardChart?: ScorecardChartSpec | undefined;
+  /** The name of the font to use by default for all chart text (e.g. title, axis labels, legend). If a font is specified for a specific part of the chart it will override this font name. */
+  fontName?: string | undefined;
+  /** The title text format. Strikethrough, underline, and link are not supported. */
+  titleTextFormat?: TextFormat | undefined;
   /** A candlestick chart specification. */
   candlestickChart?: CandlestickChartSpec | undefined;
   /** An org chart specification. */
   orgChart?: OrgChartSpec | undefined;
-  /** The subtitle text format. Strikethrough, underline, and link are not supported. */
-  subtitleTextFormat?: TextFormat | undefined;
-  /** A histogram chart specification. */
-  histogramChart?: HistogramChartSpec | undefined;
-  /** The subtitle of the chart. */
-  subtitle?: string | undefined;
   /** The title text position. This field is optional. */
   titleTextPosition?: TextPosition | undefined;
-  /** A waterfall chart specification. */
-  waterfallChart?: WaterfallChartSpec | undefined;
-  /** A basic chart specification, can be one of many kinds of charts. See BasicChartType for the list of all charts this supports. */
-  basicChart?: BasicChartSpec | undefined;
-  /** The title of the chart. */
-  title?: string | undefined;
-  /** A bubble chart specification. */
-  bubbleChart?: BubbleChartSpec | undefined;
-  /** The background color of the entire chart. Not applicable to Org charts. Deprecated: Use background_color_style. */
-  backgroundColor?: Color | undefined;
-  /** A scorecard chart specification. */
-  scorecardChart?: ScorecardChartSpec | undefined;
-  /** The subtitle text position. This field is optional. */
-  subtitleTextPosition?: TextPosition | undefined;
-  /** The order to sort the chart data by. Only a single sort spec is supported. Only supported for data source charts. */
+}
+/** Updates a chart's specifications. (This does not move or resize a chart. To move or resize a chart, use UpdateEmbeddedObjectPositionRequest.) */
+export interface UpdateChartSpecRequest {
+  /** The specification to apply to the chart. */
+  spec?: ChartSpec | undefined;
+  /** The ID of the chart to update. */
+  chartId?: number | undefined;
+}
+/** A request to create developer metadata. */
+export interface CreateDeveloperMetadataRequest {
+  /** The developer metadata to create. */
+  developerMetadata?: DeveloperMetadata | undefined;
+}
+export type CopyPasteRequestPasteOrientationEnum = "NORMAL" | "TRANSPOSE";
+export type CopyPasteRequestPasteTypeEnum =
+  | "PASTE_NORMAL"
+  | "PASTE_VALUES"
+  | "PASTE_FORMAT"
+  | "PASTE_NO_BORDERS"
+  | "PASTE_FORMULA"
+  | "PASTE_DATA_VALIDATION"
+  | "PASTE_CONDITIONAL_FORMATTING";
+/** Copies data from the source to the destination. */
+export interface CopyPasteRequest {
+  /** The location to paste to. If the range covers a span that's a multiple of the source's height or width, then the data will be repeated to fill in the destination range. If the range is smaller than the source range, the entire source data will still be copied (beyond the end of the destination range). */
+  destination?: GridRange | undefined;
+  /** How that data should be oriented when pasting. */
+  pasteOrientation?: CopyPasteRequestPasteOrientationEnum | (string & {}) | undefined;
+  /** The source range to copy. */
+  source?: GridRange | undefined;
+  /** What kind of data to paste. */
+  pasteType?: CopyPasteRequestPasteTypeEnum | (string & {}) | undefined;
+}
+/** A request to update properties of developer metadata. Updates the properties of the developer metadata selected by the filters to the values provided in the DeveloperMetadata resource. Callers must specify the properties they wish to update in the fields parameter, as well as specify at least one DataFilter matching the metadata they wish to update. */
+export interface UpdateDeveloperMetadataRequest {
+  /** The filters matching the developer metadata entries to update. */
+  dataFilters?: DataFilterList | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `developerMetadata` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The value that all metadata matched by the data filters will be updated to. */
+  developerMetadata?: DeveloperMetadata | undefined;
+}
+/** Duplicates a particular filter view. */
+export interface DuplicateFilterViewRequest {
+  /** The ID of the filter being duplicated. */
+  filterId?: number | undefined;
+}
+/** Deletes the requested sheet. */
+export interface DeleteSheetRequest {
+  /** The ID of the sheet to delete. If the sheet is of DATA_SOURCE type, the associated DataSource is also deleted. */
+  sheetId?: number | undefined;
+}
+/** The editors of a protected range. */
+export interface Editors {
+  /** The email addresses of groups with edit access to the protected range. */
+  groups?: StringList | undefined;
+  /** True if anyone in the document's domain has edit access to the protected range. Domain protection is only supported on documents within a domain. */
+  domainUsersCanEdit?: boolean | undefined;
+  /** The email addresses of users with edit access to the protected range. */
+  users?: StringList | undefined;
+}
+/** A protected range. */
+export interface ProtectedRange {
+  /** The description of this protected range. */
+  description?: string | undefined;
+  /** The named range this protected range is backed by, if any. When writing, only one of range or named_range_id or table_id may be set. */
+  namedRangeId?: string | undefined;
+  /** The ID of the protected range. This field is read-only. */
+  protectedRangeId?: number | undefined;
+  /** True if the user who requested this protected range can edit the protected area. This field is read-only. */
+  requestingUserCanEdit?: boolean | undefined;
+  /** True if this protected range will show a warning when editing. Warning-based protection means that every user can edit data in the protected range, except editing will prompt a warning asking the user to confirm the edit. When writing: if this field is true, then editors are ignored. Additionally, if this field is changed from true to false and the `editors` field is not set (nor included in the field mask), then the editors will be set to all the editors in the document. */
+  warningOnly?: boolean | undefined;
+  /** The users and groups with edit access to the protected range. This field is only visible to users with edit access to the protected range and the document. Editors are not supported with warning_only protection. */
+  editors?: Editors | undefined;
+  /** The range that is being protected. The range may be fully unbounded, in which case this is considered a protected sheet. When writing, only one of range or named_range_id or table_id may be set. */
+  range?: GridRange | undefined;
+  /** The list of unprotected ranges within a protected sheet. Unprotected ranges are only supported on protected sheets. */
+  unprotectedRanges?: GridRangeList | undefined;
+  /** The table this protected range is backed by, if any. When writing, only one of range or named_range_id or table_id may be set. */
+  tableId?: string | undefined;
+}
+/** Adds a new protected range. */
+export interface AddProtectedRangeRequest {
+  /** The protected range to be added. The protectedRangeId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a range that already exists.) */
+  protectedRange?: ProtectedRange | undefined;
+}
+export type MergeCellsRequestMergeTypeEnum = "MERGE_ALL" | "MERGE_COLUMNS" | "MERGE_ROWS";
+/** Merges all cells in the range. */
+export interface MergeCellsRequest {
+  /** The range of cells to merge. */
+  range?: GridRange | undefined;
+  /** How the cells should be merged. */
+  mergeType?: MergeCellsRequestMergeTypeEnum | (string & {}) | undefined;
+}
+/** Updates an existing protected range with the specified protectedRangeId. */
+export interface UpdateProtectedRangeRequest {
+  /** The fields that should be updated. At least one field must be specified. The root `protectedRange` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The protected range to update with the new properties. */
+  protectedRange?: ProtectedRange | undefined;
+}
+/** Updates a conditional format rule at the given index, or moves a conditional format rule to another index. */
+export interface UpdateConditionalFormatRuleRequest {
+  /** The zero-based index of the rule that should be replaced or moved. */
+  index?: number | undefined;
+  /** The zero-based new index the rule should end up at. */
+  newIndex?: number | undefined;
+  /** The rule that should replace the rule at the given index. */
+  rule?: ConditionalFormatRule | undefined;
+  /** The sheet of the rule to move. Required if new_index is set, unused otherwise. */
+  sheetId?: number | undefined;
+}
+/** Deletes a data source. The request also deletes the associated data source sheet, and unlinks all associated data source objects. */
+export interface DeleteDataSourceRequest {
+  /** The ID of the data source to delete. */
+  dataSourceId?: string | undefined;
+}
+/** Properties referring a single dimension (either row or column). If both BandedRange.row_properties and BandedRange.column_properties are set, the fill colors are applied to cells according to the following rules: * header_color and footer_color take priority over band colors. * first_band_color takes priority over second_band_color. * row_properties takes priority over column_properties. For example, the first row color takes priority over the first column color, but the first column color takes priority over the second row color. Similarly, the row header takes priority over the column header in the top left cell, but the column header takes priority over the first row color if the row header is not set. */
+export interface BandingProperties {
+  /** The first color that is alternating. (Required) Deprecated: Use first_band_color_style. */
+  firstBandColor?: Color | undefined;
+  /** The second color that is alternating. (Required) Deprecated: Use second_band_color_style. */
+  secondBandColor?: Color | undefined;
+  /** The first color that is alternating. (Required) If first_band_color is also set, this field takes precedence. */
+  firstBandColorStyle?: ColorStyle | undefined;
+  /** The color of the last row or column. If this field is not set, the last row or column is filled with either first_band_color or second_band_color, depending on the color of the previous row or column. If footer_color is also set, this field takes precedence. */
+  footerColorStyle?: ColorStyle | undefined;
+  /** The color of the first row or column. If this field is set, the first row or column is filled with this color and the colors alternate between first_band_color and second_band_color starting from the second row or column. Otherwise, the first row or column is filled with first_band_color and the colors proceed to alternate as they normally would. Deprecated: Use header_color_style. */
+  headerColor?: Color | undefined;
+  /** The color of the first row or column. If this field is set, the first row or column is filled with this color and the colors alternate between first_band_color and second_band_color starting from the second row or column. Otherwise, the first row or column is filled with first_band_color and the colors proceed to alternate as they normally would. If header_color is also set, this field takes precedence. */
+  headerColorStyle?: ColorStyle | undefined;
+  /** The color of the last row or column. If this field is not set, the last row or column is filled with either first_band_color or second_band_color, depending on the color of the previous row or column. Deprecated: Use footer_color_style. */
+  footerColor?: Color | undefined;
+  /** The second color that is alternating. (Required) If second_band_color is also set, this field takes precedence. */
+  secondBandColorStyle?: ColorStyle | undefined;
+}
+/** A banded (alternating colors) range in a sheet. */
+export interface BandedRange {
+  /** Properties for column bands. These properties are applied on a column- by-column basis throughout all the columns in the range. At least one of row_properties or column_properties must be specified. */
+  columnProperties?: BandingProperties | undefined;
+  /** The range over which these properties are applied. */
+  range?: GridRange | undefined;
+  /** Properties for row bands. These properties are applied on a row-by-row basis throughout all the rows in the range. At least one of row_properties or column_properties must be specified. */
+  rowProperties?: BandingProperties | undefined;
+  /** The ID of the banded range. If unset, refer to banded_range_reference. */
+  bandedRangeId?: number | undefined;
+  /** Output only. The reference of the banded range, used to identify the ID that is not supported by the banded_range_id. */
+  bandedRangeReference?: string | undefined;
+}
+/** Adds a new banded range to the spreadsheet. */
+export interface AddBandingRequest {
+  /** The banded range to add. The bandedRangeId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a range that already exists.) */
+  bandedRange?: BandedRange | undefined;
+}
+/** Inserts a CommentThread into the spreadsheet. */
+export interface InsertCommentRequest {
+  /** The text of the comment, as plain text. This text content will be handled similarly to comments created in the Sheets editor. It will have similar behaviors for formatting, notifications, etc. This field cannot be empty, and must not exceed 2048 UTF-8 code units. */
+  content?: string | undefined;
+  /** Optional. The email address of the assignee of the comment. Leave empty for a non-assigned comment. May not exceed 2048 UTF-8 code units. */
+  assigneeEmailAddress?: string | undefined;
+  /** The GridCoordinate in the sheet that is tied to this comment. */
+  coordinate?: GridCoordinate | undefined;
+}
+/** Deletes a particular filter view. */
+export interface DeleteFilterViewRequest {
+  /** The ID of the filter to delete. */
+  filterId?: number | undefined;
+}
+/** Deletes the protected range with the given ID. */
+export interface DeleteProtectedRangeRequest {
+  /** The ID of the protected range to delete. */
+  protectedRangeId?: number | undefined;
+}
+export type DeleteRangeRequestShiftDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
+/** Deletes a range of cells, shifting other cells into the deleted area. */
+export interface DeleteRangeRequest {
+  /** The range of cells to delete. */
+  range?: GridRange | undefined;
+  /** The dimension from which deleted cells will be replaced with. If ROWS, existing cells will be shifted upward to replace the deleted cells. If COLUMNS, existing cells will be shifted left to replace the deleted cells. */
+  shiftDimension?: DeleteRangeRequestShiftDimensionEnum | (string & {}) | undefined;
+}
+/** Moves one or more rows or columns. */
+export interface MoveDimensionRequest {
+  /** The source dimensions to move. */
+  source?: DimensionRange | undefined;
+  /** The zero-based start index of where to move the source data to, based on the coordinates *before* the source data is removed from the grid. Existing data will be shifted down or right (depending on the dimension) to make room for the moved dimensions. The source dimensions are removed from the grid, so the the data may end up in a different index than specified. For example, given `A1..A5` of `0, 1, 2, 3, 4` and wanting to move `"1"` and `"2"` to between `"3"` and `"4"`, the source would be `ROWS [1..3)`,and the destination index would be `"4"` (the zero-based index of row 5). The end result would be `A1..A5` of `0, 3, 1, 2, 4`. */
+  destinationIndex?: number | undefined;
+}
+/** A request to delete developer metadata. */
+export interface DeleteDeveloperMetadataRequest {
+  /** The data filter describing the criteria used to select which developer metadata entry to delete. */
+  dataFilter?: DataFilter | undefined;
+}
+/** Creates a group over the specified range. If the requested range is a superset of the range of an existing group G, then the depth of G is incremented and this new group G' has the depth of that group. For example, a group [C:D, depth 1] + [B:E] results in groups [B:E, depth 1] and [C:D, depth 2]. If the requested range is a subset of the range of an existing group G, then the depth of the new group G' becomes one greater than the depth of G. For example, a group [B:E, depth 1] + [C:D] results in groups [B:E, depth 1] and [C:D, depth 2]. If the requested range starts before and ends within, or starts within and ends after, the range of an existing group G, then the range of the existing group G becomes the union of the ranges, and the new group G' has depth one greater than the depth of G and range as the intersection of the ranges. For example, a group [B:D, depth 1] + [C:E] results in groups [B:E, depth 1] and [C:D, depth 2]. */
+export interface AddDimensionGroupRequest {
+  /** The range over which to create a group. */
+  range?: DimensionRange | undefined;
+}
+export type TextToColumnsRequestDelimiterTypeEnum =
+  | "DELIMITER_TYPE_UNSPECIFIED"
+  | "COMMA"
+  | "SEMICOLON"
+  | "PERIOD"
+  | "SPACE"
+  | "CUSTOM"
+  | "AUTODETECT";
+/** Splits a column of text into multiple columns, based on a delimiter in each cell. */
+export interface TextToColumnsRequest {
+  /** The delimiter to use. Used only if delimiterType is CUSTOM. */
+  delimiter?: string | undefined;
+  /** The source data range. This must span exactly one column. */
+  source?: GridRange | undefined;
+  /** The delimiter type to use. */
+  delimiterType?: TextToColumnsRequestDelimiterTypeEnum | (string & {}) | undefined;
+}
+/** Deletes a CommentThread. Returns a 400 bad request error if the requesting user is not the author of the headPost. */
+export interface DeleteCommentRequest {
+  /** The ID of the CommentThread that is being deleted. */
+  commentId?: string | undefined;
+}
+export type DimensionRangeList = Array<DimensionRange>;
+/** Removes rows within this range that contain values in the specified columns that are duplicates of values in any previous row. Rows with identical values but different letter cases, formatting, or formulas are considered to be duplicates. This request also removes duplicate rows hidden from view (for example, due to a filter). When removing duplicates, the first instance of each duplicate row scanning from the top downwards is kept in the resulting range. Content outside of the specified range isn't removed, and rows considered duplicates do not have to be adjacent to each other in the range. */
+export interface DeleteDuplicatesRequest {
+  /** The columns in the range to analyze for duplicate values. If no columns are selected then all columns are analyzed for duplicates. */
+  comparisonColumns?: DimensionRangeList | undefined;
+  /** The range to remove duplicates rows from. */
+  range?: GridRange | undefined;
+}
+/** Deletes a group over the specified range by decrementing the depth of the dimensions in the range. For example, assume the sheet has a depth-1 group over B:E and a depth-2 group over C:D. Deleting a group over D:E leaves the sheet with a depth-1 group over B:D and a depth-2 group over C:C. */
+export interface DeleteDimensionGroupRequest {
+  /** The range of the group to be deleted. */
+  range?: DimensionRange | undefined;
+}
+export type FilterCriteriaMap = { [key: string]: FilterCriteria | undefined };
+/** A filter view. For more information, see [Manage data visibility with filters](https://developers.google.com/workspace/sheets/api/guides/filters). */
+export interface FilterView {
+  /** The criteria for showing/hiding values per column. The map's key is the column index, and the value is the criteria for that column. This field is deprecated in favor of filter_specs. */
+  criteria?: FilterCriteriaMap | undefined;
+  /** The range this filter view covers. When writing, only one of range, named_range_id, or table_id may be set. */
+  range?: GridRange | undefined;
+  /** The named range this filter view is backed by, if any. When writing, only one of range, named_range_id, or table_id may be set. */
+  namedRangeId?: string | undefined;
+  /** The sort order per column. Later specifications are used when values are equal in the earlier specifications. */
   sortSpecs?: SortSpecList | undefined;
-  /** A pie chart specification. */
-  pieChart?: PieChartSpec | undefined;
-  /** The title text format. Strikethrough, underline, and link are not supported. */
-  titleTextFormat?: TextFormat | undefined;
-  /** The name of the font to use by default for all chart text (e.g. title, axis labels, legend). If a font is specified for a specific part of the chart it will override this font name. */
-  fontName?: string | undefined;
-  /** The background color of the entire chart. Not applicable to Org charts. If background_color is also set, this field takes precedence. */
-  backgroundColorStyle?: ColorStyle | undefined;
+  /** The ID of the filter view. */
+  filterViewId?: number | undefined;
+  /** The name of the filter view. */
+  title?: string | undefined;
+  /** The table this filter view is backed by, if any. When writing, only one of range, named_range_id, or table_id may be set. */
+  tableId?: string | undefined;
+  /** The filter criteria for showing or hiding values per column. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. */
+  filterSpecs?: FilterSpecList | undefined;
+}
+/** Updates properties of the filter view. */
+export interface UpdateFilterViewRequest {
+  /** The new properties of the filter view. */
+  filter?: FilterView | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `filter` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+}
+/** Deletes the embedded object with the given ID. */
+export interface DeleteEmbeddedObjectRequest {
+  /** The ID of the embedded object to delete. */
+  objectId?: number | undefined;
+}
+/** Refreshes one or multiple data source objects in the spreadsheet by the specified references. The request requires an additional `bigquery.readonly` OAuth scope if you are refreshing a BigQuery data source. If there are multiple refresh requests referencing the same data source objects in one batch, only the last refresh request is processed, and all those requests will have the same response accordingly. */
+export interface RefreshDataSourceRequest {
+  /** Refreshes the data source objects regardless of the current state. If not set and a referenced data source object was in error state, the refresh will fail immediately. */
+  force?: boolean | undefined;
+  /** References to data source objects to refresh. */
+  references?: DataSourceObjectReferences | undefined;
+  /** Reference to a DataSource. If specified, refreshes all associated data source objects for the data source. */
+  dataSourceId?: string | undefined;
+  /** Refreshes all existing data source objects in the spreadsheet. */
+  isAll?: boolean | undefined;
+}
+/** Updates all cells in a range with new data. */
+export interface UpdateCellsRequest {
+  /** The coordinate to start writing data at. Any number of rows and columns (including a different number of columns per row) may be written. */
+  start?: GridCoordinate | undefined;
+  /** The data to write. */
+  rows?: RowDataList | undefined;
+  /** The fields of CellData that should be updated. At least one field must be specified. The root is the CellData; 'row.values.' should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The range to write data to. If the data in rows does not cover the entire requested range, the fields matching those set in fields will be cleared. */
+  range?: GridRange | undefined;
+}
+/** Sets a data validation rule to every cell in the range. To clear validation in a range, call this with no rule specified. */
+export interface SetDataValidationRequest {
+  /** The data validation rule to set on each cell in the range, or empty to clear the data validation in the range. */
+  rule?: DataValidationRule | undefined;
+  /** Optional. If true, the data validation rule will be applied to the filtered rows as well. */
+  filteredRowsIncluded?: boolean | undefined;
+  /** The range the data validation rule should apply to. */
+  range?: GridRange | undefined;
+}
+export type InsertRangeRequestShiftDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
+/** Inserts cells into a range, shifting the existing cells over or down. */
+export interface InsertRangeRequest {
+  /** The range to insert new cells into. The range is constrained to the current sheet boundaries. */
+  range?: GridRange | undefined;
+  /** The dimension which will be shifted when inserting cells. If ROWS, existing cells will be shifted down. If COLUMNS, existing cells will be shifted right. */
+  shiftDimension?: InsertRangeRequestShiftDimensionEnum | (string & {}) | undefined;
+}
+export type PasteDataRequestTypeEnum =
+  | "PASTE_NORMAL"
+  | "PASTE_VALUES"
+  | "PASTE_FORMAT"
+  | "PASTE_NO_BORDERS"
+  | "PASTE_FORMULA"
+  | "PASTE_DATA_VALIDATION"
+  | "PASTE_CONDITIONAL_FORMATTING";
+/** Inserts data into the spreadsheet starting at the specified coordinate. */
+export interface PasteDataRequest {
+  /** The delimiter in the data. */
+  delimiter?: string | undefined;
+  /** True if the data is HTML. */
+  html?: boolean | undefined;
+  /** The coordinate at which the data should start being inserted. */
+  coordinate?: GridCoordinate | undefined;
+  /** The data to insert. */
+  data?: string | undefined;
+  /** How the data should be pasted. */
+  type?: PasteDataRequestTypeEnum | (string & {}) | undefined;
+}
+/** Removes the banded range with the given ID from the spreadsheet. */
+export interface DeleteBandingRequest {
+  /** The ID of the banded range to delete. */
+  bandedRangeId?: number | undefined;
+}
+export type AppendDimensionRequestDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
+/** Appends rows or columns to the end of a sheet. */
+export interface AppendDimensionRequest {
+  /** The number of rows or columns to append. */
+  length?: number | undefined;
+  /** The sheet to append rows or columns to. */
+  sheetId?: number | undefined;
+  /** Whether rows or columns should be appended. */
+  dimension?: AppendDimensionRequestDimensionEnum | (string & {}) | undefined;
+}
+/** Represents a user who authored a comment post. */
+export interface PostAuthor {
+  /** Whether the user is the authenticated user making the request. */
+  me?: boolean | undefined;
+  /** The resource name of the post author user, which can also be used to identify the user in the [Google People API](https://developers.google.com/people/api/rest/v1/people). Format: `users/{user}`. Will not be populated if the anonymous field is `true` or if the post is from an imported spreadsheet. */
+  user?: string | undefined;
+  /** Whether the user is anonymous. */
+  anonymous?: boolean | undefined;
+  /** The display name of the user. May be absent if the author is anonymous. */
+  displayName?: string | undefined;
+}
+export type PostCommentActionEnum =
+  | "COMMENT_ACTION_TYPE_UNSPECIFIED"
+  | "NO_COMMENT_ACTION_CHANGE"
+  | "RESOLVE"
+  | "REOPEN";
+/** Represents a single post in a comment thread. */
+export interface Post {
+  /** Output only. The time the post was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The content of the post as HTML. */
+  contentHtml?: string | undefined;
+  /** Output only. The unique ID of the post. */
+  postId?: string | undefined;
+  /** Optional. The email of the user who is being newly assigned to the thread as part of this post. Returns a 400 bad request error if: - The parent thread is a CommentThread whose headPost does not have an assignee. - commentAction is specified as `RESOLVE` or `REOPEN`. - `assignee_email` exceeds 2048 UTF-8 code units. */
+  assigneeEmail?: string | undefined;
+  /** Output only. The user who created the post. */
+  author?: PostAuthor | undefined;
+  /** Action taken as part of creating the post. */
+  commentAction?: PostCommentActionEnum | (string & {}) | undefined;
+  /** The content of the post. Required to be non-empty if comment_action is not `RESOLVE` or `REOPEN`. This text content will be handled similarly to comments created in the Sheets editor. It will have similar behaviors for formatting, notifications, etc. May not exceed 2048 UTF-8 code units. */
+  content?: string | undefined;
+  /** Output only. Whether the post is from a copied spreadsheet. This field cannot be set directly by callers. */
+  fromCopiedSpreadsheet?: boolean | undefined;
+  /** Output only. The time the post was created. */
+  createTime?: string | undefined;
+  /** Output only. Whether the post is deleted. If `true`, content and author fields will be empty. */
+  deleted?: boolean | undefined;
+  /** Output only. Whether the post is from an imported spreadsheet. This field cannot be set directly by callers. */
+  fromImportedSpreadsheet?: boolean | undefined;
+}
+/** Inserts a reply Post into a CommentThread. */
+export interface AddCommentReplyRequest {
+  /** The ID of the CommentThread to add the reply to. */
+  commentId?: string | undefined;
+  /** The Post representing the reply. */
+  post?: Post | undefined;
+}
+/** The location an object is overlaid on top of a grid. */
+export interface OverlayPosition {
+  /** The width of the object, in pixels. Defaults to 600. */
+  widthPixels?: number | undefined;
+  /** The cell the object is anchored to. */
+  anchorCell?: GridCoordinate | undefined;
+  /** The horizontal offset, in pixels, that the object is offset from the anchor cell. */
+  offsetXPixels?: number | undefined;
+  /** The height of the object, in pixels. Defaults to 371. */
+  heightPixels?: number | undefined;
+  /** The vertical offset, in pixels, that the object is offset from the anchor cell. */
+  offsetYPixels?: number | undefined;
+}
+/** The position of an embedded object such as a chart. */
+export interface EmbeddedObjectPosition {
+  /** The sheet this is on. Set only if the embedded object is on its own sheet. Must be non-negative. */
+  sheetId?: number | undefined;
+  /** If true, the embedded object is put on a new sheet whose ID is chosen for you. Used only when writing. */
+  newSheet?: boolean | undefined;
+  /** The position at which the object is overlaid on top of a grid. */
+  overlayPosition?: OverlayPosition | undefined;
+}
+/** A border along an embedded object. */
+export interface EmbeddedObjectBorder {
+  /** The color of the border. If color is also set, this field takes precedence. */
+  colorStyle?: ColorStyle | undefined;
+  /** The color of the border. Deprecated: Use color_style. */
+  color?: Color | undefined;
 }
 /** A chart embedded in a sheet. */
 export interface EmbeddedChart {
@@ -2445,131 +2671,20 @@ export interface AddChartRequest {
   /** The chart that should be added to the spreadsheet, including the position where it should be placed. The chartId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of an embedded object that already exists.) */
   chart?: EmbeddedChart | undefined;
 }
-/** Trims the whitespace (such as spaces, tabs, or new lines) in every cell in the specified range. This request removes all whitespace from the start and end of each cell's text, and reduces any subsequence of remaining whitespace characters to a single space. If the resulting trimmed text starts with a '+' or '=' character, the text remains as a string value and isn't interpreted as a formula. */
-export interface TrimWhitespaceRequest {
-  /** The range whose cells to trim. */
-  range?: GridRange | undefined;
-}
-/** Deletes the requested sheet. */
-export interface DeleteSheetRequest {
-  /** The ID of the sheet to delete. If the sheet is of DATA_SOURCE type, the associated DataSource is also deleted. */
-  sheetId?: number | undefined;
-}
-/** Sets a data validation rule to every cell in the range. To clear validation in a range, call this with no rule specified. */
-export interface SetDataValidationRequest {
-  /** Optional. If true, the data validation rule will be applied to the filtered rows as well. */
-  filteredRowsIncluded?: boolean | undefined;
-  /** The data validation rule to set on each cell in the range, or empty to clear the data validation in the range. */
-  rule?: DataValidationRule | undefined;
-  /** The range the data validation rule should apply to. */
-  range?: GridRange | undefined;
-}
 /** A named range. */
 export interface NamedRange {
+  /** The ID of the named range. */
+  namedRangeId?: string | undefined;
   /** The range this represents. */
   range?: GridRange | undefined;
   /** The name of the named range. */
   name?: string | undefined;
-  /** The ID of the named range. */
-  namedRangeId?: string | undefined;
 }
-/** Adds a named range to the spreadsheet. */
-export interface AddNamedRangeRequest {
-  /** The named range to add. The namedRangeId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a range that already exists.) */
+/** Updates properties of the named range with the specified namedRangeId. */
+export interface UpdateNamedRangeRequest {
+  /** The named range to update with the new properties. */
   namedRange?: NamedRange | undefined;
-}
-export type SheetPropertiesSheetTypeEnum =
-  | "SHEET_TYPE_UNSPECIFIED"
-  | "GRID"
-  | "OBJECT"
-  | "DATA_SOURCE";
-/** Additional properties of a DATA_SOURCE sheet. */
-export interface DataSourceSheetProperties {
-  /** ID of the DataSource the sheet is connected to. */
-  dataSourceId?: string | undefined;
-  /** The data execution status. */
-  dataExecutionStatus?: DataExecutionStatus | undefined;
-  /** The columns displayed on the sheet, corresponding to the values in RowData. */
-  columns?: DataSourceColumnList | undefined;
-}
-/** Properties of a grid. */
-export interface GridProperties {
-  /** The number of rows that are frozen in the grid. */
-  frozenRowCount?: number | undefined;
-  /** True if the row grouping control toggle is shown after the group. */
-  rowGroupControlAfter?: boolean | undefined;
-  /** The number of columns that are frozen in the grid. */
-  frozenColumnCount?: number | undefined;
-  /** The number of columns in the grid. */
-  columnCount?: number | undefined;
-  /** True if the grid isn't showing gridlines in the UI. */
-  hideGridlines?: boolean | undefined;
-  /** The number of rows in the grid. */
-  rowCount?: number | undefined;
-  /** True if the column grouping control toggle is shown after the group. */
-  columnGroupControlAfter?: boolean | undefined;
-}
-/** Properties of a sheet. */
-export interface SheetProperties {
-  /** The ID of the sheet. Must be non-negative. This field cannot be changed once set. */
-  sheetId?: number | undefined;
-  /** The color of the tab in the UI. If tab_color is also set, this field takes precedence. */
-  tabColorStyle?: ColorStyle | undefined;
-  /** True if the sheet is hidden in the UI, false if it's visible. */
-  hidden?: boolean | undefined;
-  /** The index of the sheet within the spreadsheet. When adding or updating sheet properties, if this field is excluded then the sheet is added or moved to the end of the sheet list. When updating sheet indices or inserting sheets, movement is considered in "before the move" indexes. For example, if there were three sheets (S1, S2, S3) in order to move S1 ahead of S2 the index would have to be set to 2. A sheet index update request is ignored if the requested index is identical to the sheets current index or if the requested new index is equal to the current sheet index + 1. */
-  index?: number | undefined;
-  /** The type of sheet. Defaults to GRID. This field cannot be changed once set. */
-  sheetType?: SheetPropertiesSheetTypeEnum | (string & {}) | undefined;
-  /** Output only. If present, the field contains DATA_SOURCE sheet specific properties. */
-  dataSourceSheetProperties?: DataSourceSheetProperties | undefined;
-  /** The name of the sheet. */
-  title?: string | undefined;
-  /** The color of the tab in the UI. Deprecated: Use tab_color_style. */
-  tabColor?: Color | undefined;
-  /** Additional properties of the sheet if this sheet is a grid. (If the sheet is an object sheet, containing a chart or image, then this field will be absent.) When writing it is an error to set any grid properties on non-grid sheets. If this sheet is a DATA_SOURCE sheet, this field is output only but contains the properties that reflect how a data source sheet is rendered in the UI, e.g. row_count. */
-  gridProperties?: GridProperties | undefined;
-  /** True if the sheet is an RTL sheet instead of an LTR sheet. */
-  rightToLeft?: boolean | undefined;
-}
-/** Adds a new sheet. When a sheet is added at a given index, all subsequent sheets' indexes are incremented. To add an object sheet, use AddChartRequest instead and specify EmbeddedObjectPosition.sheetId or EmbeddedObjectPosition.newSheet. */
-export interface AddSheetRequest {
-  /** The properties the new sheet should have. All properties are optional. The sheetId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a sheet that already exists.) */
-  properties?: SheetProperties | undefined;
-}
-/** Reference to a data source object. */
-export interface DataSourceObjectReference {
-  /** References to a data source chart. */
-  chartId?: number | undefined;
-  /** References to a cell containing DataSourceFormula. */
-  dataSourceFormulaCell?: GridCoordinate | undefined;
-  /** References to a DATA_SOURCE sheet. */
-  sheetId?: string | undefined;
-  /** References to a data source PivotTable anchored at the cell. */
-  dataSourcePivotTableAnchorCell?: GridCoordinate | undefined;
-  /** References to a DataSourceTable anchored at the cell. */
-  dataSourceTableAnchorCell?: GridCoordinate | undefined;
-}
-export type DataSourceObjectReferenceList = Array<DataSourceObjectReference>;
-/** A list of references to data source objects. */
-export interface DataSourceObjectReferences {
-  /** The references. */
-  references?: DataSourceObjectReferenceList | undefined;
-}
-/** Cancels one or multiple refreshes of data source objects in the spreadsheet by the specified references. The request requires an additional `bigquery.readonly` OAuth scope if you are cancelling a refresh on a BigQuery data source. */
-export interface CancelDataSourceRefreshRequest {
-  /** Reference to a DataSource. If specified, cancels all associated data source object refreshes for this data source. */
-  dataSourceId?: string | undefined;
-  /** Cancels all existing data source object refreshes for all data sources in the spreadsheet. */
-  isAll?: boolean | undefined;
-  /** References to data source objects whose refreshes are to be cancelled. */
-  references?: DataSourceObjectReferences | undefined;
-}
-/** Updates properties of the sheet with the specified sheetId. */
-export interface UpdateSheetPropertiesRequest {
-  /** The properties to update. */
-  properties?: SheetProperties | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `properties` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  /** The fields that should be updated. At least one field must be specified. The root `namedRange` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
 }
 /** Updates properties of the supplied banded range. */
@@ -2579,154 +2694,50 @@ export interface UpdateBandingRequest {
   /** The fields that should be updated. At least one field must be specified. The root `bandedRange` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
 }
-/** Removes the table with the given ID from the spreadsheet. */
-export interface DeleteTableRequest {
-  /** The ID of the table to delete. */
-  tableId?: string | undefined;
-}
-/** Randomizes the order of the rows in a range. */
-export interface RandomizeRangeRequest {
-  /** The range to randomize. */
+/** Updates all cells in the range to the values in the given Cell object. Only the fields listed in the fields field are updated; others are unchanged. If writing a cell with a formula, the formula's ranges will automatically increment for each field in the range. For example, if writing a cell with formula `=A1` into range B2:C4, B2 would be `=A1`, B3 would be `=A2`, B4 would be `=A3`, C2 would be `=B1`, C3 would be `=B2`, C4 would be `=B3`. To keep the formula's ranges static, use the `$` indicator. For example, use the formula `=$A$1` to prevent both the row and the column from incrementing. */
+export interface RepeatCellRequest {
+  /** The range to repeat the cell in. */
   range?: GridRange | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `cell` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The data to write. */
+  cell?: CellData | undefined;
 }
-export type PasteDataRequestTypeEnum =
-  | "PASTE_NORMAL"
-  | "PASTE_VALUES"
-  | "PASTE_FORMAT"
-  | "PASTE_NO_BORDERS"
-  | "PASTE_FORMULA"
-  | "PASTE_DATA_VALIDATION"
-  | "PASTE_CONDITIONAL_FORMATTING";
-/** Inserts data into the spreadsheet starting at the specified coordinate. */
-export interface PasteDataRequest {
-  /** The delimiter in the data. */
-  delimiter?: string | undefined;
-  /** The data to insert. */
-  data?: string | undefined;
-  /** How the data should be pasted. */
-  type?: PasteDataRequestTypeEnum | (string & {}) | undefined;
-  /** True if the data is HTML. */
-  html?: boolean | undefined;
-  /** The coordinate at which the data should start being inserted. */
-  coordinate?: GridCoordinate | undefined;
+/** Inserts rows or columns in a sheet at a particular index. */
+export interface InsertDimensionRequest {
+  /** The dimensions to insert. Both the start and end indexes must be bounded. */
+  range?: DimensionRange | undefined;
+  /** Whether dimension properties should be extended from the dimensions before or after the newly inserted dimensions. True to inherit from the dimensions before (in which case the start index must be greater than 0), and false to inherit from the dimensions after. For example, if row index 0 has red background and row index 1 has a green background, then inserting 2 rows at index 1 can inherit either the green or red background. If `inheritFromBefore` is true, the two new rows will be red (because the row before the insertion point was red), whereas if `inheritFromBefore` is false, the two new rows will be green (because the row after the insertion point was green). */
+  inheritFromBefore?: boolean | undefined;
 }
-/** Deletes a particular filter view. */
-export interface DeleteFilterViewRequest {
-  /** The ID of the filter to delete. */
-  filterId?: number | undefined;
+/** Finds and replaces data in cells over a range, sheet, or all sheets. */
+export interface FindReplaceRequest {
+  /** True to find/replace over all sheets. */
+  allSheets?: boolean | undefined;
+  /** True if the search is case sensitive. */
+  matchCase?: boolean | undefined;
+  /** True if the find value is a regex. The regular expression and replacement should follow Java regex rules at https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html. The replacement string is allowed to refer to capturing groups. For example, if one cell has the contents `"Google Sheets"` and another has `"Google Docs"`, then searching for `"o.* (.*)"` with a replacement of `"$1 Rocks"` would change the contents of the cells to `"GSheets Rocks"` and `"GDocs Rocks"` respectively. */
+  searchByRegex?: boolean | undefined;
+  /** The sheet to find/replace over. */
+  sheetId?: number | undefined;
+  /** True if the search should include cells with formulas. False to skip cells with formulas. */
+  includeFormulas?: boolean | undefined;
+  /** The value to use as the replacement. */
+  replacement?: string | undefined;
+  /** The range to find/replace over. */
+  range?: GridRange | undefined;
+  /** True if the find value should match the entire cell. */
+  matchEntireCell?: boolean | undefined;
+  /** The value to search. */
+  find?: string | undefined;
 }
 /** Update an embedded object's position (such as a moving or resizing a chart or image). */
 export interface UpdateEmbeddedObjectPositionRequest {
+  /** The ID of the object to moved. */
+  objectId?: number | undefined;
   /** An explicit position to move the embedded object to. If newPosition.sheetId is set, a new sheet with that ID will be created. If newPosition.newSheet is set to true, a new sheet will be created with an ID that will be chosen for you. */
   newPosition?: EmbeddedObjectPosition | undefined;
   /** The fields of OverlayPosition that should be updated when setting a new position. Used only if newPosition.overlayPosition is set, in which case at least one field must be specified. The root `newPosition.overlayPosition` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The ID of the object to moved. */
-  objectId?: number | undefined;
-}
-/** Deletes the dimensions from the sheet. */
-export interface DeleteDimensionRequest {
-  /** The dimensions to delete from the sheet. */
-  range?: DimensionRange | undefined;
-}
-/** Updates properties of the filter view. */
-export interface UpdateFilterViewRequest {
-  /** The new properties of the filter view. */
-  filter?: FilterView | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `filter` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-}
-/** Deletes the embedded object with the given ID. */
-export interface DeleteEmbeddedObjectRequest {
-  /** The ID of the embedded object to delete. */
-  objectId?: number | undefined;
-}
-/** Deletes a CommentThread. Returns a 400 bad request error if the requesting user is not the author of the headPost. */
-export interface DeleteCommentRequest {
-  /** The ID of the CommentThread that is being deleted. */
-  commentId?: string | undefined;
-}
-export type SourceAndDestinationDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
-/** A combination of a source range and how to extend that source. */
-export interface SourceAndDestination {
-  /** The location of the data to use as the source of the autofill. */
-  source?: GridRange | undefined;
-  /** The number of rows or columns that data should be filled into. Positive numbers expand beyond the last row or last column of the source. Negative numbers expand before the first row or first column of the source. */
-  fillLength?: number | undefined;
-  /** The dimension that data should be filled into. */
-  dimension?: SourceAndDestinationDimensionEnum | (string & {}) | undefined;
-}
-/** Fills in more data based on existing data. */
-export interface AutoFillRequest {
-  /** True if we should generate data with the "alternate" series. This differs based on the type and amount of source data. */
-  useAlternateSeries?: boolean | undefined;
-  /** The range to autofill. This will examine the range and detect the location that has data and automatically fill that data in to the rest of the range. */
-  range?: GridRange | undefined;
-  /** The source and destination areas to autofill. This explicitly lists the source of the autofill and where to extend that data. */
-  sourceAndDestination?: SourceAndDestination | undefined;
-}
-export type SpreadsheetPropertiesAutoRecalcEnum =
-  | "RECALCULATION_INTERVAL_UNSPECIFIED"
-  | "ON_CHANGE"
-  | "MINUTE"
-  | "HOUR";
-/** Settings to control how circular dependencies are resolved with iterative calculation. */
-export interface IterativeCalculationSettings {
-  /** When iterative calculation is enabled, the maximum number of calculation rounds to perform. */
-  maxIterations?: number | undefined;
-  /** When iterative calculation is enabled and successive results differ by less than this threshold value, the calculation rounds stop. */
-  convergenceThreshold?: number | undefined;
-}
-export type ThemeColorPairColorTypeEnum =
-  | "THEME_COLOR_TYPE_UNSPECIFIED"
-  | "TEXT"
-  | "BACKGROUND"
-  | "ACCENT1"
-  | "ACCENT2"
-  | "ACCENT3"
-  | "ACCENT4"
-  | "ACCENT5"
-  | "ACCENT6"
-  | "LINK";
-/** A pair mapping a spreadsheet theme color type to the concrete color it represents. */
-export interface ThemeColorPair {
-  /** The concrete color corresponding to the theme color type. */
-  color?: ColorStyle | undefined;
-  /** The type of the spreadsheet theme color. */
-  colorType?: ThemeColorPairColorTypeEnum | (string & {}) | undefined;
-}
-export type ThemeColorPairList = Array<ThemeColorPair>;
-/** Represents spreadsheet theme */
-export interface SpreadsheetTheme {
-  /** Name of the primary font family. */
-  primaryFontFamily?: string | undefined;
-  /** The spreadsheet theme color pairs. To update you must provide all theme color pairs. */
-  themeColors?: ThemeColorPairList | undefined;
-}
-/** Properties of a spreadsheet. */
-export interface SpreadsheetProperties {
-  /** The default format of all cells in the spreadsheet. CellData.effectiveFormat will not be set if the cell's format is equal to this default format. This field is read-only. */
-  defaultFormat?: CellFormat | undefined;
-  /** The title of the spreadsheet. */
-  title?: string | undefined;
-  /** The amount of time to wait before volatile functions are recalculated. */
-  autoRecalc?: SpreadsheetPropertiesAutoRecalcEnum | (string & {}) | undefined;
-  /** The time zone of the spreadsheet, in CLDR format such as `America/New_York`. If the time zone isn't recognized, this may be a custom time zone such as `GMT-07:00`. */
-  timeZone?: string | undefined;
-  /** Determines whether and how circular references are resolved with iterative calculation. Absence of this field means that circular references result in calculation errors. */
-  iterativeCalculationSettings?: IterativeCalculationSettings | undefined;
-  /** Theme applied to the spreadsheet. */
-  spreadsheetTheme?: SpreadsheetTheme | undefined;
-  /** Whether to allow external URL access for image and import functions. Read only when true. When false, you can set to true. This value will be bypassed and always return true if the admin has enabled the [allowlisting feature](https://support.google.com/a?p=url_allowlist). */
-  importFunctionsExternalUrlAccessAllowed?: boolean | undefined;
-  /** The locale of the spreadsheet in one of the following formats: * an ISO 639-1 language code such as `en` * an ISO 639-2 language code such as `fil`, if no 639-1 code exists * a combination of the ISO language code and country code, such as `en_US` Note: when updating this field, not all locales/languages are supported. */
-  locale?: string | undefined;
-}
-/** Updates properties of a spreadsheet. */
-export interface UpdateSpreadsheetPropertiesRequest {
-  /** The properties to update. */
-  properties?: SpreadsheetProperties | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root 'properties' is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
 }
 /** Sorts data in rows based on a sort order per column. */
@@ -2736,125 +2747,6 @@ export interface SortRangeRequest {
   /** The range to sort. */
   range?: GridRange | undefined;
 }
-/** Updates a Post in a CommentThread. Returns a 400 bad request error if: - The requesting user is not the author of the post. */
-export interface UpdateCommentPostRequest {
-  /** The new text of the comment, as plain text. This text content will be handled similarly to comments created in the Sheets editor. It will have similar behaviors for formatting, notifications, etc. This field cannot be empty, and must not exceed 2048 UTF-8 code units. */
-  content?: string | undefined;
-  /** The ID of the CommentThread which the post belongs to. */
-  commentId?: string | undefined;
-  /** The ID of the post being updated. */
-  postId?: string | undefined;
-}
-/** A request to delete developer metadata. */
-export interface DeleteDeveloperMetadataRequest {
-  /** The data filter describing the criteria used to select which developer metadata entry to delete. */
-  dataFilter?: DataFilter | undefined;
-}
-/** Creates a group over the specified range. If the requested range is a superset of the range of an existing group G, then the depth of G is incremented and this new group G' has the depth of that group. For example, a group [C:D, depth 1] + [B:E] results in groups [B:E, depth 1] and [C:D, depth 2]. If the requested range is a subset of the range of an existing group G, then the depth of the new group G' becomes one greater than the depth of G. For example, a group [B:E, depth 1] + [C:D] results in groups [B:E, depth 1] and [C:D, depth 2]. If the requested range starts before and ends within, or starts within and ends after, the range of an existing group G, then the range of the existing group G becomes the union of the ranges, and the new group G' has depth one greater than the depth of G and range as the intersection of the ranges. For example, a group [B:D, depth 1] + [C:E] results in groups [B:E, depth 1] and [C:D, depth 2]. */
-export interface AddDimensionGroupRequest {
-  /** The range over which to create a group. */
-  range?: DimensionRange | undefined;
-}
-/** A group over an interval of rows or columns on a sheet, which can contain or be contained within other groups. A group can be collapsed or expanded as a unit on the sheet. */
-export interface DimensionGroup {
-  /** This field is true if this group is collapsed. A collapsed group remains collapsed if an overlapping group at a shallower depth is expanded. A true value does not imply that all dimensions within the group are hidden, since a dimension's visibility can change independently from this group property. However, when this property is updated, all dimensions within it are set to hidden if this field is true, or set to visible if this field is false. */
-  collapsed?: boolean | undefined;
-  /** The depth of the group, representing how many groups have a range that wholly contains the range of this group. */
-  depth?: number | undefined;
-  /** The range over which this group exists. */
-  range?: DimensionRange | undefined;
-}
-/** Updates the state of the specified group. */
-export interface UpdateDimensionGroupRequest {
-  /** The fields that should be updated. At least one field must be specified. The root `dimensionGroup` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The group whose state should be updated. The range and depth of the group should specify a valid group on the sheet, and all other fields updated. */
-  dimensionGroup?: DimensionGroup | undefined;
-}
-/** Adds a data source. After the data source is added successfully, an associated DATA_SOURCE sheet is created and an execution is triggered to refresh the sheet to read data from the data source. The request requires an additional `bigquery.readonly` OAuth scope if you are adding a BigQuery data source. */
-export interface AddDataSourceRequest {
-  /** The data source to add. */
-  dataSource?: DataSource | undefined;
-}
-/** Updates a chart's specifications. (This does not move or resize a chart. To move or resize a chart, use UpdateEmbeddedObjectPositionRequest.) */
-export interface UpdateChartSpecRequest {
-  /** The ID of the chart to update. */
-  chartId?: number | undefined;
-  /** The specification to apply to the chart. */
-  spec?: ChartSpec | undefined;
-}
-/** Deletes a conditional format rule at the given index. All subsequent rules' indexes are decremented. */
-export interface DeleteConditionalFormatRuleRequest {
-  /** The zero-based index of the rule to be deleted. */
-  index?: number | undefined;
-  /** The sheet the rule is being deleted from. */
-  sheetId?: number | undefined;
-}
-/** Moves one or more rows or columns. */
-export interface MoveDimensionRequest {
-  /** The zero-based start index of where to move the source data to, based on the coordinates *before* the source data is removed from the grid. Existing data will be shifted down or right (depending on the dimension) to make room for the moved dimensions. The source dimensions are removed from the grid, so the the data may end up in a different index than specified. For example, given `A1..A5` of `0, 1, 2, 3, 4` and wanting to move `"1"` and `"2"` to between `"3"` and `"4"`, the source would be `ROWS [1..3)`,and the destination index would be `"4"` (the zero-based index of row 5). The end result would be `A1..A5` of `0, 3, 1, 2, 4`. */
-  destinationIndex?: number | undefined;
-  /** The source dimensions to move. */
-  source?: DimensionRange | undefined;
-}
-/** Deletes a data source. The request also deletes the associated data source sheet, and unlinks all associated data source objects. */
-export interface DeleteDataSourceRequest {
-  /** The ID of the data source to delete. */
-  dataSourceId?: string | undefined;
-}
-/** Adds a new table to the spreadsheet. */
-export interface AddTableRequest {
-  /** Required. The table to add. */
-  table?: Table | undefined;
-}
-/** Duplicates the contents of a sheet. */
-export interface DuplicateSheetRequest {
-  /** The name of the new sheet. If empty, a new name is chosen for you. */
-  newSheetName?: string | undefined;
-  /** The zero-based index where the new sheet should be inserted. The index of all sheets after this are incremented. */
-  insertSheetIndex?: number | undefined;
-  /** The sheet to duplicate. If the source sheet is of DATA_SOURCE type, its backing DataSource is also duplicated and associated with the new copy of the sheet. No data execution is triggered, the grid data of this sheet is also copied over but only available after the batch request completes. */
-  sourceSheetId?: number | undefined;
-  /** If set, the ID of the new sheet. If not set, an ID is chosen. If set, the ID must not conflict with any existing sheet ID. If set, it must be non-negative. */
-  newSheetId?: number | undefined;
-}
-/** Updates the borders of a range. If a field is not set in the request, that means the border remains as-is. For example, with two subsequent UpdateBordersRequest: 1. range: A1:A5 `{ top: RED, bottom: WHITE }` 2. range: A1:A5 `{ left: BLUE }` That would result in A1:A5 having a borders of `{ top: RED, bottom: WHITE, left: BLUE }`. If you want to clear a border, explicitly set the style to NONE. */
-export interface UpdateBordersRequest {
-  /** The vertical border to put within the range. */
-  innerVertical?: Border | undefined;
-  /** The horizontal border to put within the range. */
-  innerHorizontal?: Border | undefined;
-  /** The range whose borders should be updated. */
-  range?: GridRange | undefined;
-  /** The border to put at the top of the range. */
-  top?: Border | undefined;
-  /** The border to put at the bottom of the range. */
-  bottom?: Border | undefined;
-  /** The border to put at the left of the range. */
-  left?: Border | undefined;
-  /** The border to put at the right of the range. */
-  right?: Border | undefined;
-}
-/** A request to update properties of developer metadata. Updates the properties of the developer metadata selected by the filters to the values provided in the DeveloperMetadata resource. Callers must specify the properties they wish to update in the fields parameter, as well as specify at least one DataFilter matching the metadata they wish to update. */
-export interface UpdateDeveloperMetadataRequest {
-  /** The filters matching the developer metadata entries to update. */
-  dataFilters?: DataFilterList | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `developerMetadata` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The value that all metadata matched by the data filters will be updated to. */
-  developerMetadata?: DeveloperMetadata | undefined;
-}
-/** Refreshes one or multiple data source objects in the spreadsheet by the specified references. The request requires an additional `bigquery.readonly` OAuth scope if you are refreshing a BigQuery data source. If there are multiple refresh requests referencing the same data source objects in one batch, only the last refresh request is processed, and all those requests will have the same response accordingly. */
-export interface RefreshDataSourceRequest {
-  /** References to data source objects to refresh. */
-  references?: DataSourceObjectReferences | undefined;
-  /** Refreshes the data source objects regardless of the current state. If not set and a referenced data source object was in error state, the refresh will fail immediately. */
-  force?: boolean | undefined;
-  /** Refreshes all existing data source objects in the spreadsheet. */
-  isAll?: boolean | undefined;
-  /** Reference to a DataSource. If specified, refreshes all associated data source objects for the data source. */
-  dataSourceId?: string | undefined;
-}
 /** Automatically resizes one or more dimensions based on the contents of the cells in that dimension. */
 export interface AutoResizeDimensionsRequest {
   /** The dimensions to automatically resize. */
@@ -2862,23 +2754,48 @@ export interface AutoResizeDimensionsRequest {
   /** The dimensions on a data source sheet to automatically resize. */
   dataSourceSheetDimensions?: DataSourceSheetDimensionRange | undefined;
 }
-/** Adds new cells after the last row with data in a sheet, inserting new rows into the sheet if necessary. */
-export interface AppendCellsRequest {
-  /** The sheet ID to append the data to. */
-  sheetId?: number | undefined;
-  /** The ID of the table to append data to. The data will be only appended to the table body. This field also takes precedence over the `sheet_id` field. */
-  tableId?: string | undefined;
-  /** The fields of CellData that should be updated. At least one field must be specified. The root is the CellData; 'row.values.' should not be specified. A single `"*"` can be used as short-hand for listing every field. */
-  fields?: string | undefined;
-  /** The data to append. */
-  rows?: RowDataList | undefined;
+/** Adds a new table to the spreadsheet. */
+export interface AddTableRequest {
+  /** Required. The table to add. */
+  table?: Table | undefined;
 }
-/** Updates properties of the named range with the specified namedRangeId. */
-export interface UpdateNamedRangeRequest {
-  /** The named range to update with the new properties. */
-  namedRange?: NamedRange | undefined;
-  /** The fields that should be updated. At least one field must be specified. The root `namedRange` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
+/** Updates an embedded object's border property. */
+export interface UpdateEmbeddedObjectBorderRequest {
+  /** The border that applies to the embedded object. */
+  border?: EmbeddedObjectBorder | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `border` is implied and should not be specified. A single `"*"` can be used as short-hand for listing every field. */
   fields?: string | undefined;
+  /** The ID of the embedded object to update. */
+  objectId?: number | undefined;
+}
+/** The default filter associated with a sheet. For more information, see [Manage data visibility with filters](https://developers.google.com/workspace/sheets/api/guides/filters). */
+export interface BasicFilter {
+  /** The sort order per column. Later specifications are used when values are equal in the earlier specifications. */
+  sortSpecs?: SortSpecList | undefined;
+  /** The table this filter is backed by, if any. When writing, only one of range or table_id may be set. */
+  tableId?: string | undefined;
+  /** The range the filter covers. */
+  range?: GridRange | undefined;
+  /** The filter criteria per column. Both criteria and filter_specs are populated in responses. If both fields are specified in an update request, this field takes precedence. */
+  filterSpecs?: FilterSpecList | undefined;
+  /** The criteria for showing/hiding values per column. The map's key is the column index, and the value is the criteria for that column. This field is deprecated in favor of filter_specs. */
+  criteria?: FilterCriteriaMap | undefined;
+}
+/** Sets the basic filter associated with a sheet. */
+export interface SetBasicFilterRequest {
+  /** The filter to set. */
+  filter?: BasicFilter | undefined;
+}
+/** Duplicates the contents of a sheet. */
+export interface DuplicateSheetRequest {
+  /** The zero-based index where the new sheet should be inserted. The index of all sheets after this are incremented. */
+  insertSheetIndex?: number | undefined;
+  /** The name of the new sheet. If empty, a new name is chosen for you. */
+  newSheetName?: string | undefined;
+  /** The sheet to duplicate. If the source sheet is of DATA_SOURCE type, its backing DataSource is also duplicated and associated with the new copy of the sheet. No data execution is triggered, the grid data of this sheet is also copied over but only available after the batch request completes. */
+  sourceSheetId?: number | undefined;
+  /** If set, the ID of the new sheet. If not set, an ID is chosen. If set, the ID must not conflict with any existing sheet ID. If set, it must be non-negative. */
+  newSheetId?: number | undefined;
 }
 export type CutPasteRequestPasteTypeEnum =
   | "PASTE_NORMAL"
@@ -2890,12 +2807,36 @@ export type CutPasteRequestPasteTypeEnum =
   | "PASTE_CONDITIONAL_FORMATTING";
 /** Moves data from the source to the destination. */
 export interface CutPasteRequest {
+  /** What kind of data to paste. All the source data will be cut, regardless of what is pasted. */
+  pasteType?: CutPasteRequestPasteTypeEnum | (string & {}) | undefined;
   /** The source data to cut. */
   source?: GridRange | undefined;
   /** The top-left coordinate where the data should be pasted. */
   destination?: GridCoordinate | undefined;
-  /** What kind of data to paste. All the source data will be cut, regardless of what is pasted. */
-  pasteType?: CutPasteRequestPasteTypeEnum | (string & {}) | undefined;
+}
+/** Adds a named range to the spreadsheet. */
+export interface AddNamedRangeRequest {
+  /** The named range to add. The namedRangeId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a range that already exists.) */
+  namedRange?: NamedRange | undefined;
+}
+export type SourceAndDestinationDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
+/** A combination of a source range and how to extend that source. */
+export interface SourceAndDestination {
+  /** The number of rows or columns that data should be filled into. Positive numbers expand beyond the last row or last column of the source. Negative numbers expand before the first row or first column of the source. */
+  fillLength?: number | undefined;
+  /** The dimension that data should be filled into. */
+  dimension?: SourceAndDestinationDimensionEnum | (string & {}) | undefined;
+  /** The location of the data to use as the source of the autofill. */
+  source?: GridRange | undefined;
+}
+/** Fills in more data based on existing data. */
+export interface AutoFillRequest {
+  /** The source and destination areas to autofill. This explicitly lists the source of the autofill and where to extend that data. */
+  sourceAndDestination?: SourceAndDestination | undefined;
+  /** The range to autofill. This will examine the range and detect the location that has data and automatically fill that data in to the rest of the range. */
+  range?: GridRange | undefined;
+  /** True if we should generate data with the "alternate" series. This differs based on the type and amount of source data. */
+  useAlternateSeries?: boolean | undefined;
 }
 /** Deletes a reply Post from a CommentThread. Returns a 400 bad request error if: - The requesting user is not the author of the post. - The reply post contains a comment action. - The reply post contains an assignee. */
 export interface DeleteCommentReplyRequest {
@@ -2904,222 +2845,281 @@ export interface DeleteCommentReplyRequest {
   /** The ID of the CommentThread which the post belongs to. */
   commentId?: string | undefined;
 }
-/** Removes the named range with the given ID from the spreadsheet. */
-export interface DeleteNamedRangeRequest {
-  /** The ID of the named range to delete. */
-  namedRangeId?: string | undefined;
+/** Adds a filter view. */
+export interface AddFilterViewRequest {
+  /** The filter to add. The filterViewId field is optional. If one is not set, an ID will be randomly generated. (It is an error to specify the ID of a filter that already exists.) */
+  filter?: FilterView | undefined;
+}
+export type SlicerSpecHorizontalAlignmentEnum =
+  | "HORIZONTAL_ALIGN_UNSPECIFIED"
+  | "LEFT"
+  | "CENTER"
+  | "RIGHT";
+/** The specifications of a slicer. */
+export interface SlicerSpec {
+  /** The horizontal alignment of title in the slicer. If unspecified, defaults to `LEFT` */
+  horizontalAlignment?: SlicerSpecHorizontalAlignmentEnum | (string & {}) | undefined;
+  /** The data range of the slicer. */
+  dataRange?: GridRange | undefined;
+  /** The text format of title in the slicer. The link field is not supported. */
+  textFormat?: TextFormat | undefined;
+  /** The title of the slicer. */
+  title?: string | undefined;
+  /** True if the filter should apply to pivot tables. If not set, default to `True`. */
+  applyToPivotTables?: boolean | undefined;
+  /** The zero-based column index in the data table on which the filter is applied to. */
+  columnIndex?: number | undefined;
+  /** The background color of the slicer. Deprecated: Use background_color_style. */
+  backgroundColor?: Color | undefined;
+  /** The filtering criteria of the slicer. */
+  filterCriteria?: FilterCriteria | undefined;
+  /** The background color of the slicer. If background_color is also set, this field takes precedence. */
+  backgroundColorStyle?: ColorStyle | undefined;
+}
+/** A slicer in a sheet. */
+export interface Slicer {
+  /** The position of the slicer. Note that slicer can be positioned only on existing sheet. Also, width and height of slicer can be automatically adjusted to keep it within permitted limits. */
+  position?: EmbeddedObjectPosition | undefined;
+  /** The specification of the slicer. */
+  spec?: SlicerSpec | undefined;
+  /** The ID of the slicer. */
+  slicerId?: number | undefined;
+}
+/** Adds a slicer to a sheet in the spreadsheet. */
+export interface AddSlicerRequest {
+  /** The slicer that should be added to the spreadsheet, including the position where it should be placed. The slicerId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a slicer that already exists.) */
+  slicer?: Slicer | undefined;
+}
+/** Adds a new sheet. When a sheet is added at a given index, all subsequent sheets' indexes are incremented. To add an object sheet, use AddChartRequest instead and specify EmbeddedObjectPosition.sheetId or EmbeddedObjectPosition.newSheet. */
+export interface AddSheetRequest {
+  /** The properties the new sheet should have. All properties are optional. The sheetId field is optional; if one is not set, an id will be randomly generated. (It is an error to specify the ID of a sheet that already exists.) */
+  properties?: SheetProperties | undefined;
+}
+/** Updates a slicer's specifications. (This does not move or resize a slicer. To move or resize a slicer use UpdateEmbeddedObjectPositionRequest. */
+export interface UpdateSlicerSpecRequest {
+  /** The specification to apply to the slicer. */
+  spec?: SlicerSpec | undefined;
+  /** The fields that should be updated. At least one field must be specified. The root `SlicerSpec` is implied and should not be specified. A single "*"` can be used as short-hand for listing every field. */
+  fields?: string | undefined;
+  /** The id of the slicer to update. */
+  slicerId?: number | undefined;
 }
 /** A single kind of update to apply to a spreadsheet. */
 export interface Request {
-  /** Deletes a protected range. */
-  deleteProtectedRange?: DeleteProtectedRangeRequest | undefined;
-  /** Inserts new rows or columns in a sheet. */
-  insertDimension?: InsertDimensionRequest | undefined;
-  /** Duplicates a filter view. */
-  duplicateFilterView?: DuplicateFilterViewRequest | undefined;
-  /** Removes rows containing duplicate values in specified columns of a cell range. */
-  deleteDuplicates?: DeleteDuplicatesRequest | undefined;
-  /** Merges cells together. */
-  mergeCells?: MergeCellsRequest | undefined;
-  /** Updates an embedded object's border. */
-  updateEmbeddedObjectBorder?: UpdateEmbeddedObjectBorderRequest | undefined;
-  /** Finds and replaces occurrences of some text with other text. */
-  findReplace?: FindReplaceRequest | undefined;
-  /** Updates a protected range. */
-  updateProtectedRange?: UpdateProtectedRangeRequest | undefined;
-  /** Copies data from one area and pastes it to another. */
-  copyPaste?: CopyPasteRequest | undefined;
-  /** Sets the basic filter on a sheet. */
-  setBasicFilter?: SetBasicFilterRequest | undefined;
-  /** Unmerges merged cells. */
-  unmergeCells?: UnmergeCellsRequest | undefined;
-  /** Creates new developer metadata */
-  createDeveloperMetadata?: CreateDeveloperMetadataRequest | undefined;
-  /** Adds a new banded range */
-  addBanding?: AddBandingRequest | undefined;
-  /** Deletes a group over the specified range. */
-  deleteDimensionGroup?: DeleteDimensionGroupRequest | undefined;
-  /** Converts a column of text into many columns of text. */
-  textToColumns?: TextToColumnsRequest | undefined;
-  /** Inserts a CommentThread into the spreadsheet. */
-  insertComment?: InsertCommentRequest | undefined;
-  /** Updates a data source. */
-  updateDataSource?: UpdateDataSourceRequest | undefined;
-  /** Clears the basic filter on a sheet. */
-  clearBasicFilter?: ClearBasicFilterRequest | undefined;
-  /** Appends dimensions to the end of a sheet. */
-  appendDimension?: AppendDimensionRequest | undefined;
-  /** Adds a reply to a CommentThread. */
-  addCommentReply?: AddCommentReplyRequest | undefined;
-  /** Adds a slicer. */
-  addSlicer?: AddSlicerRequest | undefined;
-  /** Inserts new cells in a sheet, shifting the existing cells. */
-  insertRange?: InsertRangeRequest | undefined;
-  /** Deletes a range of cells from a sheet, shifting the remaining cells. */
-  deleteRange?: DeleteRangeRequest | undefined;
-  /** Updates many cells at once. */
-  updateCells?: UpdateCellsRequest | undefined;
-  /** Updates a slicer's specifications. */
-  updateSlicerSpec?: UpdateSlicerSpecRequest | undefined;
-  /** Adds a filter view. */
-  addFilterView?: AddFilterViewRequest | undefined;
-  /** Updates dimensions' properties. */
-  updateDimensionProperties?: UpdateDimensionPropertiesRequest | undefined;
-  /** Updates an existing conditional format rule. */
-  updateConditionalFormatRule?: UpdateConditionalFormatRuleRequest | undefined;
-  /** Removes a banded range */
-  deleteBanding?: DeleteBandingRequest | undefined;
-  /** Adds a new conditional format rule. */
-  addConditionalFormatRule?: AddConditionalFormatRuleRequest | undefined;
-  /** Adds a protected range. */
-  addProtectedRange?: AddProtectedRangeRequest | undefined;
-  /** Updates a table. */
-  updateTable?: UpdateTableRequest | undefined;
-  /** Repeats a single cell across a range. */
-  repeatCell?: RepeatCellRequest | undefined;
-  /** Adds a chart. */
-  addChart?: AddChartRequest | undefined;
-  /** Trims cells of whitespace (such as spaces, tabs, or new lines). */
-  trimWhitespace?: TrimWhitespaceRequest | undefined;
-  /** Deletes a sheet. */
-  deleteSheet?: DeleteSheetRequest | undefined;
-  /** Sets data validation for one or more cells. */
-  setDataValidation?: SetDataValidationRequest | undefined;
-  /** Adds a named range. */
-  addNamedRange?: AddNamedRangeRequest | undefined;
-  /** Adds a sheet. */
-  addSheet?: AddSheetRequest | undefined;
-  /** Cancels refreshes of one or multiple data sources and associated dbobjects. */
-  cancelDataSourceRefresh?: CancelDataSourceRefreshRequest | undefined;
-  /** Updates a sheet's properties. */
-  updateSheetProperties?: UpdateSheetPropertiesRequest | undefined;
-  /** Updates a banded range */
-  updateBanding?: UpdateBandingRequest | undefined;
-  /** A request for deleting a table. */
-  deleteTable?: DeleteTableRequest | undefined;
-  /** Randomizes the order of the rows in a range. */
-  randomizeRange?: RandomizeRangeRequest | undefined;
-  /** Pastes data (HTML or delimited) into a sheet. */
-  pasteData?: PasteDataRequest | undefined;
-  /** Deletes a filter view from a sheet. */
-  deleteFilterView?: DeleteFilterViewRequest | undefined;
-  /** Updates an embedded object's (e.g. chart, image) position. */
-  updateEmbeddedObjectPosition?: UpdateEmbeddedObjectPositionRequest | undefined;
-  /** Deletes rows or columns in a sheet. */
-  deleteDimension?: DeleteDimensionRequest | undefined;
-  /** Updates the properties of a filter view. */
-  updateFilterView?: UpdateFilterViewRequest | undefined;
-  /** Deletes an embedded object (e.g, chart, image) in a sheet. */
-  deleteEmbeddedObject?: DeleteEmbeddedObjectRequest | undefined;
-  /** Deletes a CommentThread. */
-  deleteComment?: DeleteCommentRequest | undefined;
-  /** Automatically fills in more data based on existing data. */
-  autoFill?: AutoFillRequest | undefined;
   /** Updates the spreadsheet's properties. */
   updateSpreadsheetProperties?: UpdateSpreadsheetPropertiesRequest | undefined;
-  /** Sorts data in a range. */
-  sortRange?: SortRangeRequest | undefined;
+  /** Updates the borders in a range of cells. */
+  updateBorders?: UpdateBordersRequest | undefined;
+  /** Deletes rows or columns in a sheet. */
+  deleteDimension?: DeleteDimensionRequest | undefined;
+  /** Appends cells after the last row with data in a sheet. */
+  appendCells?: AppendCellsRequest | undefined;
+  /** Randomizes the order of the rows in a range. */
+  randomizeRange?: RandomizeRangeRequest | undefined;
+  /** Cancels refreshes of one or multiple data sources and associated dbobjects. */
+  cancelDataSourceRefresh?: CancelDataSourceRefreshRequest | undefined;
+  /** Clears the basic filter on a sheet. */
+  clearBasicFilter?: ClearBasicFilterRequest | undefined;
   /** Updates an existing post (head post or reply) of a CommentThread. */
   updateCommentPost?: UpdateCommentPostRequest | undefined;
+  /** Deletes an existing conditional format rule. */
+  deleteConditionalFormatRule?: DeleteConditionalFormatRuleRequest | undefined;
+  /** A request for deleting a table. */
+  deleteTable?: DeleteTableRequest | undefined;
+  /** Trims cells of whitespace (such as spaces, tabs, or new lines). */
+  trimWhitespace?: TrimWhitespaceRequest | undefined;
+  /** Updates a table. */
+  updateTable?: UpdateTableRequest | undefined;
+  /** Updates a sheet's properties. */
+  updateSheetProperties?: UpdateSheetPropertiesRequest | undefined;
+  /** Updates a data source. */
+  updateDataSource?: UpdateDataSourceRequest | undefined;
+  /** Updates the state of the specified group. */
+  updateDimensionGroup?: UpdateDimensionGroupRequest | undefined;
+  /** Unmerges merged cells. */
+  unmergeCells?: UnmergeCellsRequest | undefined;
+  /** Deletes a named range. */
+  deleteNamedRange?: DeleteNamedRangeRequest | undefined;
+  /** Adds a new conditional format rule. */
+  addConditionalFormatRule?: AddConditionalFormatRuleRequest | undefined;
+  /** Adds a data source. */
+  addDataSource?: AddDataSourceRequest | undefined;
+  /** Updates dimensions' properties. */
+  updateDimensionProperties?: UpdateDimensionPropertiesRequest | undefined;
+  /** Updates a chart's specifications. */
+  updateChartSpec?: UpdateChartSpecRequest | undefined;
+  /** Creates new developer metadata */
+  createDeveloperMetadata?: CreateDeveloperMetadataRequest | undefined;
+  /** Copies data from one area and pastes it to another. */
+  copyPaste?: CopyPasteRequest | undefined;
+  /** Updates an existing developer metadata entry */
+  updateDeveloperMetadata?: UpdateDeveloperMetadataRequest | undefined;
+  /** Duplicates a filter view. */
+  duplicateFilterView?: DuplicateFilterViewRequest | undefined;
+  /** Deletes a sheet. */
+  deleteSheet?: DeleteSheetRequest | undefined;
+  /** Adds a protected range. */
+  addProtectedRange?: AddProtectedRangeRequest | undefined;
+  /** Merges cells together. */
+  mergeCells?: MergeCellsRequest | undefined;
+  /** Updates a protected range. */
+  updateProtectedRange?: UpdateProtectedRangeRequest | undefined;
+  /** Updates an existing conditional format rule. */
+  updateConditionalFormatRule?: UpdateConditionalFormatRuleRequest | undefined;
+  /** Deletes a data source. */
+  deleteDataSource?: DeleteDataSourceRequest | undefined;
+  /** Adds a new banded range */
+  addBanding?: AddBandingRequest | undefined;
+  /** Inserts a CommentThread into the spreadsheet. */
+  insertComment?: InsertCommentRequest | undefined;
+  /** Deletes a filter view from a sheet. */
+  deleteFilterView?: DeleteFilterViewRequest | undefined;
+  /** Deletes a protected range. */
+  deleteProtectedRange?: DeleteProtectedRangeRequest | undefined;
+  /** Deletes a range of cells from a sheet, shifting the remaining cells. */
+  deleteRange?: DeleteRangeRequest | undefined;
+  /** Moves rows or columns to another location in a sheet. */
+  moveDimension?: MoveDimensionRequest | undefined;
   /** Deletes developer metadata */
   deleteDeveloperMetadata?: DeleteDeveloperMetadataRequest | undefined;
   /** Creates a group over the specified range. */
   addDimensionGroup?: AddDimensionGroupRequest | undefined;
-  /** Updates the state of the specified group. */
-  updateDimensionGroup?: UpdateDimensionGroupRequest | undefined;
-  /** Adds a data source. */
-  addDataSource?: AddDataSourceRequest | undefined;
-  /** Updates a chart's specifications. */
-  updateChartSpec?: UpdateChartSpecRequest | undefined;
-  /** Deletes an existing conditional format rule. */
-  deleteConditionalFormatRule?: DeleteConditionalFormatRuleRequest | undefined;
-  /** Moves rows or columns to another location in a sheet. */
-  moveDimension?: MoveDimensionRequest | undefined;
-  /** Deletes a data source. */
-  deleteDataSource?: DeleteDataSourceRequest | undefined;
-  /** Adds a table. */
-  addTable?: AddTableRequest | undefined;
-  /** Duplicates a sheet. */
-  duplicateSheet?: DuplicateSheetRequest | undefined;
-  /** Updates the borders in a range of cells. */
-  updateBorders?: UpdateBordersRequest | undefined;
-  /** Updates an existing developer metadata entry */
-  updateDeveloperMetadata?: UpdateDeveloperMetadataRequest | undefined;
+  /** Converts a column of text into many columns of text. */
+  textToColumns?: TextToColumnsRequest | undefined;
+  /** Deletes a CommentThread. */
+  deleteComment?: DeleteCommentRequest | undefined;
+  /** Removes rows containing duplicate values in specified columns of a cell range. */
+  deleteDuplicates?: DeleteDuplicatesRequest | undefined;
+  /** Deletes a group over the specified range. */
+  deleteDimensionGroup?: DeleteDimensionGroupRequest | undefined;
+  /** Updates the properties of a filter view. */
+  updateFilterView?: UpdateFilterViewRequest | undefined;
+  /** Deletes an embedded object (e.g, chart, image) in a sheet. */
+  deleteEmbeddedObject?: DeleteEmbeddedObjectRequest | undefined;
   /** Refreshes one or multiple data sources and associated dbobjects. */
   refreshDataSource?: RefreshDataSourceRequest | undefined;
-  /** Automatically resizes one or more dimensions based on the contents of the cells in that dimension. */
-  autoResizeDimensions?: AutoResizeDimensionsRequest | undefined;
-  /** Appends cells after the last row with data in a sheet. */
-  appendCells?: AppendCellsRequest | undefined;
+  /** Updates many cells at once. */
+  updateCells?: UpdateCellsRequest | undefined;
+  /** Sets data validation for one or more cells. */
+  setDataValidation?: SetDataValidationRequest | undefined;
+  /** Inserts new cells in a sheet, shifting the existing cells. */
+  insertRange?: InsertRangeRequest | undefined;
+  /** Pastes data (HTML or delimited) into a sheet. */
+  pasteData?: PasteDataRequest | undefined;
+  /** Removes a banded range */
+  deleteBanding?: DeleteBandingRequest | undefined;
+  /** Appends dimensions to the end of a sheet. */
+  appendDimension?: AppendDimensionRequest | undefined;
+  /** Adds a reply to a CommentThread. */
+  addCommentReply?: AddCommentReplyRequest | undefined;
+  /** Adds a chart. */
+  addChart?: AddChartRequest | undefined;
   /** Updates a named range. */
   updateNamedRange?: UpdateNamedRangeRequest | undefined;
+  /** Updates a banded range */
+  updateBanding?: UpdateBandingRequest | undefined;
+  /** Repeats a single cell across a range. */
+  repeatCell?: RepeatCellRequest | undefined;
+  /** Inserts new rows or columns in a sheet. */
+  insertDimension?: InsertDimensionRequest | undefined;
+  /** Finds and replaces occurrences of some text with other text. */
+  findReplace?: FindReplaceRequest | undefined;
+  /** Updates an embedded object's (e.g. chart, image) position. */
+  updateEmbeddedObjectPosition?: UpdateEmbeddedObjectPositionRequest | undefined;
+  /** Sorts data in a range. */
+  sortRange?: SortRangeRequest | undefined;
+  /** Automatically resizes one or more dimensions based on the contents of the cells in that dimension. */
+  autoResizeDimensions?: AutoResizeDimensionsRequest | undefined;
+  /** Adds a table. */
+  addTable?: AddTableRequest | undefined;
+  /** Updates an embedded object's border. */
+  updateEmbeddedObjectBorder?: UpdateEmbeddedObjectBorderRequest | undefined;
+  /** Sets the basic filter on a sheet. */
+  setBasicFilter?: SetBasicFilterRequest | undefined;
+  /** Duplicates a sheet. */
+  duplicateSheet?: DuplicateSheetRequest | undefined;
   /** Cuts data from one area and pastes it to another. */
   cutPaste?: CutPasteRequest | undefined;
+  /** Adds a named range. */
+  addNamedRange?: AddNamedRangeRequest | undefined;
+  /** Automatically fills in more data based on existing data. */
+  autoFill?: AutoFillRequest | undefined;
   /** Deletes a reply Post from a CommentThread */
   deleteCommentReply?: DeleteCommentReplyRequest | undefined;
-  /** Deletes a named range. */
-  deleteNamedRange?: DeleteNamedRangeRequest | undefined;
+  /** Adds a filter view. */
+  addFilterView?: AddFilterViewRequest | undefined;
+  /** Adds a slicer. */
+  addSlicer?: AddSlicerRequest | undefined;
+  /** Adds a sheet. */
+  addSheet?: AddSheetRequest | undefined;
+  /** Updates a slicer's specifications. */
+  updateSlicerSpec?: UpdateSlicerSpecRequest | undefined;
 }
 export type RequestList = Array<Request>;
+export type BatchUpdateSpreadsheetRequestCommentsViewModeEnum =
+  | "COMMENTS_VIEW_MODE_UNSPECIFIED"
+  | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
+  | "COMMENTS_VIEW_MODE_OMITTED"
+  | "COMMENTS_VIEW_MODE_INCLUDED";
 /** The request for updating any aspect of a spreadsheet. */
 export interface BatchUpdateSpreadsheetRequest {
-  /** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. Meaningful only if include_spreadsheet_in_response is 'true'. */
-  commentsViewMode?: BatchUpdateSpreadsheetRequestCommentsViewModeEnum | (string & {}) | undefined;
   /** A list of updates to apply to the spreadsheet. Requests will be applied in the order they are specified. If any request is not valid, no requests will be applied. */
   requests?: RequestList | undefined;
   /** True if grid data should be returned. Meaningful only if include_spreadsheet_in_response is 'true'. This parameter is ignored if a field mask was set in the request. */
   responseIncludeGridData?: boolean | undefined;
-  /** Determines if the update response should include the spreadsheet resource. */
-  includeSpreadsheetInResponse?: boolean | undefined;
   /** Limits the ranges included in the response spreadsheet. Meaningful only if include_spreadsheet_in_response is 'true'. */
   responseRanges?: StringList | undefined;
+  /** Determines if the update response should include the spreadsheet resource. */
+  includeSpreadsheetInResponse?: boolean | undefined;
+  /** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. Meaningful only if include_spreadsheet_in_response is 'true'. */
+  commentsViewMode?: BatchUpdateSpreadsheetRequestCommentsViewModeEnum | (string & {}) | undefined;
 }
 export interface BatchUpdateSpreadsheetsRequest extends BatchUpdateSpreadsheetRequest {
   /** The spreadsheet to apply the updates to. */
   spreadsheetId: string;
 }
 export type DimensionGroupList = Array<DimensionGroup>;
-/** The result of adding a group. */
-export interface AddDimensionGroupResponse {
-  /** All groups of a dimension after adding a group to that dimension. */
-  dimensionGroups?: DimensionGroupList | undefined;
-}
-/** The result of updating an embedded object's position. */
-export interface UpdateEmbeddedObjectPositionResponse {
-  /** The new position of the embedded object. */
-  position?: EmbeddedObjectPosition | undefined;
-}
-/** The result of adding a data source. */
-export interface AddDataSourceResponse {
-  /** The data source that was created. */
-  dataSource?: DataSource | undefined;
-  /** The data execution status. */
-  dataExecutionStatus?: DataExecutionStatus | undefined;
-}
-/** The result of adding a table. */
-export interface AddTableResponse {
-  /** Output only. The table that was added. */
-  table?: Table | undefined;
-}
-/** The response from deleting developer metadata. */
-export interface DeleteDeveloperMetadataResponse {
-  /** The metadata that was deleted. */
-  deletedDeveloperMetadata?: DeveloperMetadataList | undefined;
-}
-/** The result of duplicating a sheet. */
-export interface DuplicateSheetResponse {
-  /** The properties of the duplicate sheet. */
-  properties?: SheetProperties | undefined;
-}
 /** The result of deleting a group. */
 export interface DeleteDimensionGroupResponse {
   /** All groups of a dimension after deleting a group from that dimension. */
   dimensionGroups?: DimensionGroupList | undefined;
 }
-/** The result of adding a new protected range. */
-export interface AddProtectedRangeResponse {
-  /** The newly added protected range. */
-  protectedRange?: ProtectedRange | undefined;
+export type CommentThreadStatusEnum = "STATUS_UNSPECIFIED" | "OPEN" | "RESOLVED";
+export type PostList = Array<Post>;
+/** Represents a single comment thread inside a spreadsheet. */
+export interface CommentThread {
+  /** Whether the thread is open or resolved. */
+  status?: CommentThreadStatusEnum | (string & {}) | undefined;
+  /** Replies to the head post. */
+  replies?: PostList | undefined;
+  /** The quoted text from the spreadsheet when the comment was created, formatted as plain-text. */
+  plainTextQuote?: string | undefined;
+  /** The ID of the CommentAnchor in the sheet that this thread is tied to. */
+  anchorId?: string | undefined;
+  /** The first post in the thread. */
+  headPost?: Post | undefined;
+  /** The unique ID of the comment thread. */
+  commentId?: string | undefined;
+}
+/** The result of creating a comment. */
+export interface InsertCommentResponse {
+  /** The newly-inserted comment thread. */
+  commentThread?: CommentThread | undefined;
+}
+/** The response from creating developer metadata. */
+export interface CreateDeveloperMetadataResponse {
+  /** The developer metadata that was created. */
+  developerMetadata?: DeveloperMetadata | undefined;
+}
+/** The result of deleting a conditional format rule. */
+export interface DeleteConditionalFormatRuleResponse {
+  /** The rule that was deleted. */
+  rule?: ConditionalFormatRule | undefined;
+}
+/** The result of adding a named range. */
+export interface AddNamedRangeResponse {
+  /** The named range to add. */
+  namedRange?: NamedRange | undefined;
 }
 export type RefreshCancellationStatusStateEnum =
   | "REFRESH_CANCELLATION_STATE_UNSPECIFIED"
@@ -3152,6 +3152,11 @@ export interface CancelDataSourceRefreshResponse {
   /** The cancellation statuses of refreshes of all data source objects specified in the request. If is_all is specified, the field contains only those in failure status. Refreshing and canceling refresh the same data source object is also not allowed in the same `batchUpdate`. */
   statuses?: CancelDataSourceRefreshStatusList | undefined;
 }
+/** The result of adding a filter view. */
+export interface AddFilterViewResponse {
+  /** The newly added filter view. */
+  filter?: FilterView | undefined;
+}
 /** The execution status of refreshing one data source object. */
 export interface RefreshDataSourceObjectExecutionStatus {
   /** The data execution status. */
@@ -3166,21 +3171,6 @@ export interface RefreshDataSourceResponse {
   /** All the refresh status for the data source object references specified in the request. If is_all is specified, the field contains only those in failure status. */
   statuses?: RefreshDataSourceObjectExecutionStatusList | undefined;
 }
-/** The response from creating developer metadata. */
-export interface CreateDeveloperMetadataResponse {
-  /** The developer metadata that was created. */
-  developerMetadata?: DeveloperMetadata | undefined;
-}
-/** The result of adding a banded range. */
-export interface AddBandingResponse {
-  /** The banded range that was added. */
-  bandedRange?: BandedRange | undefined;
-}
-/** The result of adding a filter view. */
-export interface AddFilterViewResponse {
-  /** The newly added filter view. */
-  filter?: FilterView | undefined;
-}
 /** The result of trimming whitespace in cells. */
 export interface TrimWhitespaceResponse {
   /** The number of cells that were trimmed of whitespace. */
@@ -3191,70 +3181,10 @@ export interface AddChartResponse {
   /** The newly added chart. */
   chart?: EmbeddedChart | undefined;
 }
-/** The result of adding a slicer to a spreadsheet. */
-export interface AddSlicerResponse {
-  /** The newly added slicer. */
-  slicer?: Slicer | undefined;
-}
-/** The result of adding a sheet. */
-export interface AddSheetResponse {
-  /** The properties of the newly added sheet. */
-  properties?: SheetProperties | undefined;
-}
-/** The result of removing duplicates in a range. */
-export interface DeleteDuplicatesResponse {
-  /** The number of duplicate rows removed. */
-  duplicatesRemovedCount?: number | undefined;
-}
-/** The result of adding a named range. */
-export interface AddNamedRangeResponse {
-  /** The named range to add. */
-  namedRange?: NamedRange | undefined;
-}
-/** The result of deleting a conditional format rule. */
-export interface DeleteConditionalFormatRuleResponse {
-  /** The rule that was deleted. */
-  rule?: ConditionalFormatRule | undefined;
-}
 /** The result of a filter view being duplicated. */
 export interface DuplicateFilterViewResponse {
   /** The newly created filter. */
   filter?: FilterView | undefined;
-}
-/** The result of the find/replace. */
-export interface FindReplaceResponse {
-  /** The number of occurrences (possibly multiple within a cell) changed. For example, if replacing `"e"` with `"o"` in `"Google Sheets"`, this would be `"3"` because `"Google Sheets"` -> `"Googlo Shoots"`. */
-  occurrencesChanged?: number | undefined;
-  /** The number of rows changed. */
-  rowsChanged?: number | undefined;
-  /** The number of formula cells changed. */
-  formulasChanged?: number | undefined;
-  /** The number of non-formula cells changed. */
-  valuesChanged?: number | undefined;
-  /** The number of sheets changed. */
-  sheetsChanged?: number | undefined;
-}
-export type PostList = Array<Post>;
-export type CommentThreadStatusEnum = "STATUS_UNSPECIFIED" | "OPEN" | "RESOLVED";
-/** Represents a single comment thread inside a spreadsheet. */
-export interface CommentThread {
-  /** Replies to the head post. */
-  replies?: PostList | undefined;
-  /** Whether the thread is open or resolved. */
-  status?: CommentThreadStatusEnum | (string & {}) | undefined;
-  /** The first post in the thread. */
-  headPost?: Post | undefined;
-  /** The quoted text from the spreadsheet when the comment was created, formatted as plain-text. */
-  plainTextQuote?: string | undefined;
-  /** The unique ID of the comment thread. */
-  commentId?: string | undefined;
-  /** The ID of the CommentAnchor in the sheet that this thread is tied to. */
-  anchorId?: string | undefined;
-}
-/** The result of creating a comment. */
-export interface InsertCommentResponse {
-  /** The newly-inserted comment thread. */
-  commentThread?: CommentThread | undefined;
 }
 /** The response from updating data source. */
 export interface UpdateDataSourceResponse {
@@ -3263,95 +3193,247 @@ export interface UpdateDataSourceResponse {
   /** The data execution status. */
   dataExecutionStatus?: DataExecutionStatus | undefined;
 }
-/** The response from updating developer metadata. */
-export interface UpdateDeveloperMetadataResponse {
-  /** The updated developer metadata. */
-  developerMetadata?: DeveloperMetadataList | undefined;
+/** The result of adding a table. */
+export interface AddTableResponse {
+  /** Output only. The table that was added. */
+  table?: Table | undefined;
+}
+/** The result of adding a group. */
+export interface AddDimensionGroupResponse {
+  /** All groups of a dimension after adding a group to that dimension. */
+  dimensionGroups?: DimensionGroupList | undefined;
+}
+/** The result of updating an embedded object's position. */
+export interface UpdateEmbeddedObjectPositionResponse {
+  /** The new position of the embedded object. */
+  position?: EmbeddedObjectPosition | undefined;
 }
 /** The result of updating a conditional format rule. */
 export interface UpdateConditionalFormatRuleResponse {
   /** The index of the new rule. */
   newIndex?: number | undefined;
+  /** The old index of the rule. Not set if a rule was replaced (because it is the same as new_index). */
+  oldIndex?: number | undefined;
   /** The old (deleted) rule. Not set if a rule was moved (because it is the same as new_rule). */
   oldRule?: ConditionalFormatRule | undefined;
   /** The new rule that replaced the old rule (if replacing), or the rule that was moved (if moved) */
   newRule?: ConditionalFormatRule | undefined;
-  /** The old index of the rule. Not set if a rule was replaced (because it is the same as new_index). */
-  oldIndex?: number | undefined;
+}
+/** The response from deleting developer metadata. */
+export interface DeleteDeveloperMetadataResponse {
+  /** The metadata that was deleted. */
+  deletedDeveloperMetadata?: DeveloperMetadataList | undefined;
+}
+/** The result of duplicating a sheet. */
+export interface DuplicateSheetResponse {
+  /** The properties of the duplicate sheet. */
+  properties?: SheetProperties | undefined;
+}
+/** The result of adding a sheet. */
+export interface AddSheetResponse {
+  /** The properties of the newly added sheet. */
+  properties?: SheetProperties | undefined;
+}
+/** The result of adding a data source. */
+export interface AddDataSourceResponse {
+  /** The data execution status. */
+  dataExecutionStatus?: DataExecutionStatus | undefined;
+  /** The data source that was created. */
+  dataSource?: DataSource | undefined;
+}
+/** The result of removing duplicates in a range. */
+export interface DeleteDuplicatesResponse {
+  /** The number of duplicate rows removed. */
+  duplicatesRemovedCount?: number | undefined;
+}
+/** The result of adding a new protected range. */
+export interface AddProtectedRangeResponse {
+  /** The newly added protected range. */
+  protectedRange?: ProtectedRange | undefined;
+}
+/** The response from updating developer metadata. */
+export interface UpdateDeveloperMetadataResponse {
+  /** The updated developer metadata. */
+  developerMetadata?: DeveloperMetadataList | undefined;
 }
 /** The result of creating a reply. */
 export interface AddCommentReplyResponse {
   /** The newly-inserted reply Post. */
   post?: Post | undefined;
 }
+/** The result of adding a banded range. */
+export interface AddBandingResponse {
+  /** The banded range that was added. */
+  bandedRange?: BandedRange | undefined;
+}
+/** The result of adding a slicer to a spreadsheet. */
+export interface AddSlicerResponse {
+  /** The newly added slicer. */
+  slicer?: Slicer | undefined;
+}
+/** The result of the find/replace. */
+export interface FindReplaceResponse {
+  /** The number of non-formula cells changed. */
+  valuesChanged?: number | undefined;
+  /** The number of formula cells changed. */
+  formulasChanged?: number | undefined;
+  /** The number of sheets changed. */
+  sheetsChanged?: number | undefined;
+  /** The number of rows changed. */
+  rowsChanged?: number | undefined;
+  /** The number of occurrences (possibly multiple within a cell) changed. For example, if replacing `"e"` with `"o"` in `"Google Sheets"`, this would be `"3"` because `"Google Sheets"` -> `"Googlo Shoots"`. */
+  occurrencesChanged?: number | undefined;
+}
 /** A single response from an update. */
 export interface Response {
-  /** A reply from adding a dimension group. */
-  addDimensionGroup?: AddDimensionGroupResponse | undefined;
-  /** A reply from updating an embedded object's position. */
-  updateEmbeddedObjectPosition?: UpdateEmbeddedObjectPositionResponse | undefined;
-  /** A reply from adding a data source. */
-  addDataSource?: AddDataSourceResponse | undefined;
-  /** A reply from adding a table. */
-  addTable?: AddTableResponse | undefined;
-  /** A reply from deleting a developer metadata entry. */
-  deleteDeveloperMetadata?: DeleteDeveloperMetadataResponse | undefined;
-  /** A reply from duplicating a sheet. */
-  duplicateSheet?: DuplicateSheetResponse | undefined;
   /** A reply from deleting a dimension group. */
   deleteDimensionGroup?: DeleteDimensionGroupResponse | undefined;
-  /** A reply from adding a protected range. */
-  addProtectedRange?: AddProtectedRangeResponse | undefined;
-  /** A reply from cancelling data source object refreshes. */
-  cancelDataSourceRefresh?: CancelDataSourceRefreshResponse | undefined;
-  /** A reply from refreshing data source objects. */
-  refreshDataSource?: RefreshDataSourceResponse | undefined;
+  /** The result of creating a comment. */
+  insertComment?: InsertCommentResponse | undefined;
   /** A reply from creating a developer metadata entry. */
   createDeveloperMetadata?: CreateDeveloperMetadataResponse | undefined;
-  /** A reply from adding a banded range. */
-  addBanding?: AddBandingResponse | undefined;
+  /** A reply from deleting a conditional format rule. */
+  deleteConditionalFormatRule?: DeleteConditionalFormatRuleResponse | undefined;
+  /** A reply from adding a named range. */
+  addNamedRange?: AddNamedRangeResponse | undefined;
+  /** A reply from cancelling data source object refreshes. */
+  cancelDataSourceRefresh?: CancelDataSourceRefreshResponse | undefined;
   /** A reply from adding a filter view. */
   addFilterView?: AddFilterViewResponse | undefined;
+  /** A reply from refreshing data source objects. */
+  refreshDataSource?: RefreshDataSourceResponse | undefined;
   /** A reply from trimming whitespace. */
   trimWhitespace?: TrimWhitespaceResponse | undefined;
   /** A reply from adding a chart. */
   addChart?: AddChartResponse | undefined;
-  /** A reply from adding a slicer. */
-  addSlicer?: AddSlicerResponse | undefined;
-  /** A reply from adding a sheet. */
-  addSheet?: AddSheetResponse | undefined;
-  /** A reply from removing rows containing duplicate values. */
-  deleteDuplicates?: DeleteDuplicatesResponse | undefined;
-  /** A reply from adding a named range. */
-  addNamedRange?: AddNamedRangeResponse | undefined;
-  /** A reply from deleting a conditional format rule. */
-  deleteConditionalFormatRule?: DeleteConditionalFormatRuleResponse | undefined;
   /** A reply from duplicating a filter view. */
   duplicateFilterView?: DuplicateFilterViewResponse | undefined;
-  /** A reply from doing a find/replace. */
-  findReplace?: FindReplaceResponse | undefined;
-  /** The result of creating a comment. */
-  insertComment?: InsertCommentResponse | undefined;
   /** A reply from updating a data source. */
   updateDataSource?: UpdateDataSourceResponse | undefined;
-  /** A reply from updating a developer metadata entry. */
-  updateDeveloperMetadata?: UpdateDeveloperMetadataResponse | undefined;
+  /** A reply from adding a table. */
+  addTable?: AddTableResponse | undefined;
+  /** A reply from adding a dimension group. */
+  addDimensionGroup?: AddDimensionGroupResponse | undefined;
+  /** A reply from updating an embedded object's position. */
+  updateEmbeddedObjectPosition?: UpdateEmbeddedObjectPositionResponse | undefined;
   /** A reply from updating a conditional format rule. */
   updateConditionalFormatRule?: UpdateConditionalFormatRuleResponse | undefined;
+  /** A reply from deleting a developer metadata entry. */
+  deleteDeveloperMetadata?: DeleteDeveloperMetadataResponse | undefined;
+  /** A reply from duplicating a sheet. */
+  duplicateSheet?: DuplicateSheetResponse | undefined;
+  /** A reply from adding a sheet. */
+  addSheet?: AddSheetResponse | undefined;
+  /** A reply from adding a data source. */
+  addDataSource?: AddDataSourceResponse | undefined;
+  /** A reply from removing rows containing duplicate values. */
+  deleteDuplicates?: DeleteDuplicatesResponse | undefined;
+  /** A reply from adding a protected range. */
+  addProtectedRange?: AddProtectedRangeResponse | undefined;
+  /** A reply from updating a developer metadata entry. */
+  updateDeveloperMetadata?: UpdateDeveloperMetadataResponse | undefined;
   /** The result of creating a reply. */
   addCommentReply?: AddCommentReplyResponse | undefined;
+  /** A reply from adding a banded range. */
+  addBanding?: AddBandingResponse | undefined;
+  /** A reply from adding a slicer. */
+  addSlicer?: AddSlicerResponse | undefined;
+  /** A reply from doing a find/replace. */
+  findReplace?: FindReplaceResponse | undefined;
 }
 export type ResponseList = Array<Response>;
+export type NamedRangeList = Array<NamedRange>;
+export type SpreadsheetCommentsViewModeEnum =
+  | "COMMENTS_VIEW_MODE_UNSPECIFIED"
+  | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
+  | "COMMENTS_VIEW_MODE_OMITTED"
+  | "COMMENTS_VIEW_MODE_INCLUDED";
+export type CommentThreadList = Array<CommentThread>;
+export type DataSourceList = Array<DataSource>;
+export type FilterViewList = Array<FilterView>;
+export type ProtectedRangeList = Array<ProtectedRange>;
+/** A location in the spreadsheet that is tied to a CommentThread with the same anchorId. Note: Multiple anchors may refer to the same location. */
+export interface CommentAnchor {
+  /** The coordinate range inside the sheet where this comment is anchored. */
+  range?: GridRange | undefined;
+  /** The unique ID of the comment anchor. Output only. */
+  anchorId?: string | undefined;
+}
+export type CommentAnchorList = Array<CommentAnchor>;
+export type ConditionalFormatRuleList = Array<ConditionalFormatRule>;
+export type DimensionPropertiesList = Array<DimensionProperties>;
+/** Data in the grid, as well as metadata about the dimensions. */
+export interface GridData {
+  /** Metadata about the requested columns in the grid, starting with the column in start_column. */
+  columnMetadata?: DimensionPropertiesList | undefined;
+  /** Metadata about the requested rows in the grid, starting with the row in start_row. */
+  rowMetadata?: DimensionPropertiesList | undefined;
+  /** The data in the grid, one entry per row, starting with the row in startRow. The values in RowData will correspond to columns starting at start_column. */
+  rowData?: RowDataList | undefined;
+  /** The first column this GridData refers to, zero-based. */
+  startColumn?: number | undefined;
+  /** The first row this GridData refers to, zero-based. */
+  startRow?: number | undefined;
+}
+export type GridDataList = Array<GridData>;
+export type EmbeddedChartList = Array<EmbeddedChart>;
+export type SlicerList = Array<Slicer>;
+export type BandedRangeList = Array<BandedRange>;
+export type TableList = Array<Table>;
+/** A sheet in a spreadsheet. */
+export interface Sheet {
+  /** The filter views in this sheet. */
+  filterViews?: FilterViewList | undefined;
+  /** The protected ranges in this sheet. */
+  protectedRanges?: ProtectedRangeList | undefined;
+  /** The comment anchors on this sheet. */
+  commentAnchors?: CommentAnchorList | undefined;
+  /** The conditional format rules in this sheet. */
+  conditionalFormats?: ConditionalFormatRuleList | undefined;
+  /** All column groups on this sheet, ordered by increasing range start index, then by group depth. */
+  columnGroups?: DimensionGroupList | undefined;
+  /** Data in the grid, if this is a grid sheet. The number of GridData objects returned is dependent on the number of ranges requested on this sheet. For example, if this is representing `Sheet1`, and the spreadsheet was requested with ranges `Sheet1!A1:C10` and `Sheet1!D15:E20`, then the first GridData will have a startRow/startColumn of `0`, while the second one will have `startRow 14` (zero-based row 15), and `startColumn 3` (zero-based column D). For a DATA_SOURCE sheet, you can not request a specific range, the GridData contains all the values. */
+  data?: GridDataList | undefined;
+  /** The ranges that are merged together. */
+  merges?: GridRangeList | undefined;
+  /** The filter on this sheet, if any. */
+  basicFilter?: BasicFilter | undefined;
+  /** The specifications of every chart on this sheet. */
+  charts?: EmbeddedChartList | undefined;
+  /** The developer metadata associated with a sheet. */
+  developerMetadata?: DeveloperMetadataList | undefined;
+  /** The slicers on this sheet. */
+  slicers?: SlicerList | undefined;
+  /** The banded (alternating colors) ranges on this sheet. */
+  bandedRanges?: BandedRangeList | undefined;
+  /** The tables on this sheet. */
+  tables?: TableList | undefined;
+  /** All row groups on this sheet, ordered by increasing range start index, then by group depth. */
+  rowGroups?: DimensionGroupList | undefined;
+  /** The properties of the sheet. */
+  properties?: SheetProperties | undefined;
+}
+export type SheetList = Array<Sheet>;
+export type DataSourceRefreshScheduleRefreshScopeEnum =
+  | "DATA_SOURCE_REFRESH_SCOPE_UNSPECIFIED"
+  | "ALL_DATA_SOURCES";
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface Interval {
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+}
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   nanos?: number | undefined;
   /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
   hours?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
 }
 export type IntegerList = Array<number>;
 /** A monthly schedule for data to refresh on specific days in the month in a given time interval. */
@@ -3360,11 +3442,6 @@ export interface DataSourceRefreshMonthlySchedule {
   startTime?: TimeOfDay | undefined;
   /** Days of the month to refresh. Only 1-28 are supported, mapping to the 1st to the 28th day. At least one day must be specified. */
   daysOfMonth?: IntegerList | undefined;
-}
-/** A schedule for data to refresh every day in a given time interval. */
-export interface DataSourceRefreshDailySchedule {
-  /** The start time of a time interval in which a data source refresh is scheduled. Only `hours` part is used. The time interval size defaults to that in the Sheets editor. */
-  startTime?: TimeOfDay | undefined;
 }
 export type DataSourceRefreshWeeklyScheduleDaysOfWeekItemEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
@@ -3380,131 +3457,54 @@ export type DataSourceRefreshWeeklyScheduleDaysOfWeekItemEnumList = Array<
 >;
 /** A weekly schedule for data to refresh on specific days in a given time interval. */
 export interface DataSourceRefreshWeeklySchedule {
+  /** The start time of a time interval in which a data source refresh is scheduled. Only `hours` part is used. The time interval size defaults to that in the Sheets editor. */
+  startTime?: TimeOfDay | undefined;
   /** Days of the week to refresh. At least one day must be specified. */
   daysOfWeek?: DataSourceRefreshWeeklyScheduleDaysOfWeekItemEnumList | undefined;
+}
+/** A schedule for data to refresh every day in a given time interval. */
+export interface DataSourceRefreshDailySchedule {
   /** The start time of a time interval in which a data source refresh is scheduled. Only `hours` part is used. The time interval size defaults to that in the Sheets editor. */
   startTime?: TimeOfDay | undefined;
 }
-export type DataSourceRefreshScheduleRefreshScopeEnum =
-  | "DATA_SOURCE_REFRESH_SCOPE_UNSPECIFIED"
-  | "ALL_DATA_SOURCES";
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface Interval {
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-}
 /** Schedule for refreshing the data source. Data sources in the spreadsheet are refreshed within a time interval. You can specify the start time by clicking the Scheduled Refresh button in the Sheets editor, but the interval is fixed at 4 hours. For example, if you specify a start time of 8 AM , the refresh will take place between 8 AM and 12 PM every day. */
 export interface DataSourceRefreshSchedule {
-  /** Monthly refresh schedule. */
-  monthlySchedule?: DataSourceRefreshMonthlySchedule | undefined;
-  /** True if the refresh schedule is enabled, or false otherwise. */
-  enabled?: boolean | undefined;
-  /** Daily refresh schedule. */
-  dailySchedule?: DataSourceRefreshDailySchedule | undefined;
-  /** Weekly refresh schedule. */
-  weeklySchedule?: DataSourceRefreshWeeklySchedule | undefined;
   /** The scope of the refresh. Must be ALL_DATA_SOURCES. */
   refreshScope?: DataSourceRefreshScheduleRefreshScopeEnum | (string & {}) | undefined;
   /** Output only. The time interval of the next run. */
   nextRun?: Interval | undefined;
+  /** Monthly refresh schedule. */
+  monthlySchedule?: DataSourceRefreshMonthlySchedule | undefined;
+  /** Weekly refresh schedule. */
+  weeklySchedule?: DataSourceRefreshWeeklySchedule | undefined;
+  /** True if the refresh schedule is enabled, or false otherwise. */
+  enabled?: boolean | undefined;
+  /** Daily refresh schedule. */
+  dailySchedule?: DataSourceRefreshDailySchedule | undefined;
 }
 export type DataSourceRefreshScheduleList = Array<DataSourceRefreshSchedule>;
-export type CommentThreadList = Array<CommentThread>;
-export type SpreadsheetCommentsViewModeEnum =
-  | "COMMENTS_VIEW_MODE_UNSPECIFIED"
-  | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
-  | "COMMENTS_VIEW_MODE_OMITTED"
-  | "COMMENTS_VIEW_MODE_INCLUDED";
-export type DataSourceList = Array<DataSource>;
-export type ProtectedRangeList = Array<ProtectedRange>;
-export type TableList = Array<Table>;
-/** A location in the spreadsheet that is tied to a CommentThread with the same anchorId. Note: Multiple anchors may refer to the same location. */
-export interface CommentAnchor {
-  /** The coordinate range inside the sheet where this comment is anchored. */
-  range?: GridRange | undefined;
-  /** The unique ID of the comment anchor. Output only. */
-  anchorId?: string | undefined;
-}
-export type CommentAnchorList = Array<CommentAnchor>;
-export type BandedRangeList = Array<BandedRange>;
-export type DimensionPropertiesList = Array<DimensionProperties>;
-/** Data in the grid, as well as metadata about the dimensions. */
-export interface GridData {
-  /** Metadata about the requested columns in the grid, starting with the column in start_column. */
-  columnMetadata?: DimensionPropertiesList | undefined;
-  /** The data in the grid, one entry per row, starting with the row in startRow. The values in RowData will correspond to columns starting at start_column. */
-  rowData?: RowDataList | undefined;
-  /** The first row this GridData refers to, zero-based. */
-  startRow?: number | undefined;
-  /** The first column this GridData refers to, zero-based. */
-  startColumn?: number | undefined;
-  /** Metadata about the requested rows in the grid, starting with the row in start_row. */
-  rowMetadata?: DimensionPropertiesList | undefined;
-}
-export type GridDataList = Array<GridData>;
-export type FilterViewList = Array<FilterView>;
-export type EmbeddedChartList = Array<EmbeddedChart>;
-export type SlicerList = Array<Slicer>;
-export type ConditionalFormatRuleList = Array<ConditionalFormatRule>;
-/** A sheet in a spreadsheet. */
-export interface Sheet {
-  /** The protected ranges in this sheet. */
-  protectedRanges?: ProtectedRangeList | undefined;
-  /** The tables on this sheet. */
-  tables?: TableList | undefined;
-  /** The comment anchors on this sheet. */
-  commentAnchors?: CommentAnchorList | undefined;
-  /** All column groups on this sheet, ordered by increasing range start index, then by group depth. */
-  columnGroups?: DimensionGroupList | undefined;
-  /** The banded (alternating colors) ranges on this sheet. */
-  bandedRanges?: BandedRangeList | undefined;
-  /** Data in the grid, if this is a grid sheet. The number of GridData objects returned is dependent on the number of ranges requested on this sheet. For example, if this is representing `Sheet1`, and the spreadsheet was requested with ranges `Sheet1!A1:C10` and `Sheet1!D15:E20`, then the first GridData will have a startRow/startColumn of `0`, while the second one will have `startRow 14` (zero-based row 15), and `startColumn 3` (zero-based column D). For a DATA_SOURCE sheet, you can not request a specific range, the GridData contains all the values. */
-  data?: GridDataList | undefined;
-  /** The filter views in this sheet. */
-  filterViews?: FilterViewList | undefined;
-  /** The specifications of every chart on this sheet. */
-  charts?: EmbeddedChartList | undefined;
-  /** All row groups on this sheet, ordered by increasing range start index, then by group depth. */
-  rowGroups?: DimensionGroupList | undefined;
-  /** The filter on this sheet, if any. */
-  basicFilter?: BasicFilter | undefined;
-  /** The slicers on this sheet. */
-  slicers?: SlicerList | undefined;
-  /** The ranges that are merged together. */
-  merges?: GridRangeList | undefined;
-  /** The properties of the sheet. */
-  properties?: SheetProperties | undefined;
-  /** The developer metadata associated with a sheet. */
-  developerMetadata?: DeveloperMetadataList | undefined;
-  /** The conditional format rules in this sheet. */
-  conditionalFormats?: ConditionalFormatRuleList | undefined;
-}
-export type SheetList = Array<Sheet>;
-export type NamedRangeList = Array<NamedRange>;
 /** Resource that represents a spreadsheet. */
 export interface Spreadsheet {
-  /** The ID of the spreadsheet. This field is read-only. */
-  spreadsheetId?: string | undefined;
-  /** The url of the spreadsheet. This field is read-only. */
-  spreadsheetUrl?: string | undefined;
-  /** The developer metadata associated with a spreadsheet. */
-  developerMetadata?: DeveloperMetadataList | undefined;
-  /** Output only. A list of data source refresh schedules. */
-  dataSourceSchedules?: DataSourceRefreshScheduleList | undefined;
-  /** Overall properties of a spreadsheet. */
-  properties?: SpreadsheetProperties | undefined;
-  /** The comment threads associated with the spreadsheet. */
-  comments?: CommentThreadList | undefined;
+  /** The named ranges defined in a spreadsheet. */
+  namedRanges?: NamedRangeList | undefined;
   /** Output only. The comments view mode applied to the spreadsheet. */
   commentsViewMode?: SpreadsheetCommentsViewModeEnum | (string & {}) | undefined;
+  /** The comment threads associated with the spreadsheet. */
+  comments?: CommentThreadList | undefined;
+  /** The ID of the spreadsheet. This field is read-only. */
+  spreadsheetId?: string | undefined;
   /** A list of external data sources connected with the spreadsheet. */
   dataSources?: DataSourceList | undefined;
   /** The sheets that are part of a spreadsheet. */
   sheets?: SheetList | undefined;
-  /** The named ranges defined in a spreadsheet. */
-  namedRanges?: NamedRangeList | undefined;
+  /** The url of the spreadsheet. This field is read-only. */
+  spreadsheetUrl?: string | undefined;
+  /** Output only. A list of data source refresh schedules. */
+  dataSourceSchedules?: DataSourceRefreshScheduleList | undefined;
+  /** Overall properties of a spreadsheet. */
+  properties?: SpreadsheetProperties | undefined;
+  /** The developer metadata associated with a spreadsheet. */
+  developerMetadata?: DeveloperMetadataList | undefined;
 }
 export type BatchUpdateSpreadsheetResponseCommentUpdateStateEnum =
   | "COMMENT_UPDATE_STATE_UNSPECIFIED"
@@ -3513,44 +3513,44 @@ export type BatchUpdateSpreadsheetResponseCommentUpdateStateEnum =
   | "ALL_FAILED_UNKNOWN_REASON";
 /** The reply for batch updating a spreadsheet. */
 export interface BatchUpdateSpreadsheetResponse {
-  /** The reply of the updates. This maps 1:1 with the updates, although replies to some requests may be empty. */
-  replies?: ResponseList | undefined;
   /** The spreadsheet the updates were applied to. */
   spreadsheetId?: string | undefined;
+  /** The reply of the updates. This maps 1:1 with the updates, although replies to some requests may be empty. */
+  replies?: ResponseList | undefined;
   /** The spreadsheet after updates were applied. This is only set if BatchUpdateSpreadsheetRequest.include_spreadsheet_in_response is `true`. */
   updatedSpreadsheet?: Spreadsheet | undefined;
   /** Whether comment updates were applied in the batch request. */
   commentUpdateState?: BatchUpdateSpreadsheetResponseCommentUpdateStateEnum | undefined;
 }
-export type BatchUpdateValuesRequestResponseDateTimeRenderOptionEnum =
-  | "SERIAL_NUMBER"
-  | "FORMATTED_STRING";
-export type BatchUpdateValuesRequestValueInputOptionEnum =
-  | "INPUT_VALUE_OPTION_UNSPECIFIED"
-  | "RAW"
-  | "USER_ENTERED";
 export type BatchUpdateValuesRequestResponseValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
   | "FORMULA";
+export type BatchUpdateValuesRequestValueInputOptionEnum =
+  | "INPUT_VALUE_OPTION_UNSPECIFIED"
+  | "RAW"
+  | "USER_ENTERED";
+export type BatchUpdateValuesRequestResponseDateTimeRenderOptionEnum =
+  | "SERIAL_NUMBER"
+  | "FORMATTED_STRING";
 /** The request for updating more than one range of values in a spreadsheet. */
 export interface BatchUpdateValuesRequest {
-  /** Determines how dates, times, and durations in the response should be rendered. This is ignored if response_value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
-  responseDateTimeRenderOption?:
-    | BatchUpdateValuesRequestResponseDateTimeRenderOptionEnum
-    | (string & {})
-    | undefined;
-  /** How the input data should be interpreted. */
-  valueInputOption?: BatchUpdateValuesRequestValueInputOptionEnum | (string & {}) | undefined;
-  /** The new values to apply to the spreadsheet. */
-  data?: ValueRangeList | undefined;
   /** Determines how values in the response should be rendered. The default render option is FORMATTED_VALUE. */
   responseValueRenderOption?:
     | BatchUpdateValuesRequestResponseValueRenderOptionEnum
     | (string & {})
     | undefined;
+  /** How the input data should be interpreted. */
+  valueInputOption?: BatchUpdateValuesRequestValueInputOptionEnum | (string & {}) | undefined;
+  /** Determines how dates, times, and durations in the response should be rendered. This is ignored if response_value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
+  responseDateTimeRenderOption?:
+    | BatchUpdateValuesRequestResponseDateTimeRenderOptionEnum
+    | (string & {})
+    | undefined;
   /** Determines if the update response should include the values of the cells that were updated. By default, responses do not include the updated values. The `updatedData` field within each of the BatchUpdateValuesResponse.responses contains the updated values. If the range to write was larger than the range actually written, the response includes all values in the requested range (excluding trailing empty rows and columns). */
   includeValuesInResponse?: boolean | undefined;
+  /** The new values to apply to the spreadsheet. */
+  data?: ValueRangeList | undefined;
 }
 export interface BatchUpdateSpreadsheetsValuesRequest extends BatchUpdateValuesRequest {
   /** The ID of the spreadsheet to update. */
@@ -3559,26 +3559,26 @@ export interface BatchUpdateSpreadsheetsValuesRequest extends BatchUpdateValuesR
 export type UpdateValuesResponseList = Array<UpdateValuesResponse>;
 /** The response when updating a range of values in a spreadsheet. */
 export interface BatchUpdateValuesResponse {
-  /** The total number of columns where at least one cell in the column was updated. */
-  totalUpdatedColumns?: number | undefined;
   /** The spreadsheet the updates were applied to. */
   spreadsheetId?: string | undefined;
-  /** The total number of rows where at least one cell in the row was updated. */
-  totalUpdatedRows?: number | undefined;
+  /** One UpdateValuesResponse per requested range, in the same order as the requests appeared. */
+  responses?: UpdateValuesResponseList | undefined;
   /** The total number of cells updated. */
   totalUpdatedCells?: number | undefined;
   /** The total number of sheets where at least one cell in the sheet was updated. */
   totalUpdatedSheets?: number | undefined;
-  /** One UpdateValuesResponse per requested range, in the same order as the requests appeared. */
-  responses?: UpdateValuesResponseList | undefined;
+  /** The total number of columns where at least one cell in the column was updated. */
+  totalUpdatedColumns?: number | undefined;
+  /** The total number of rows where at least one cell in the row was updated. */
+  totalUpdatedRows?: number | undefined;
 }
 /** The request for clearing a range of values in a spreadsheet. */
 export interface ClearValuesRequest {}
 export interface ClearSpreadsheetsValuesRequest {
-  /** The ID of the spreadsheet to update. */
-  spreadsheetId: string;
   /** The [A1 notation or R1C1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the values to clear. */
   range: string;
+  /** The ID of the spreadsheet to update. */
+  spreadsheetId: string;
   /** Request body */
   body?: ClearValuesRequest | undefined;
 }
@@ -3595,10 +3595,10 @@ export interface CopySheetToAnotherSpreadsheetRequest {
   destinationSpreadsheetId?: string | undefined;
 }
 export interface CopyToSpreadsheetsSheetsRequest extends CopySheetToAnotherSpreadsheetRequest {
-  /** The ID of the sheet to copy. */
-  sheetId: number;
   /** The ID of the spreadsheet containing the sheet to copy. */
   spreadsheetId: string;
+  /** The ID of the sheet to copy. */
+  sheetId: number;
 }
 export interface CreateSpreadsheetsRequest extends Spreadsheet {}
 export type GetSpreadsheetByDataFilterRequestCommentsViewModeEnum =
@@ -3608,17 +3608,17 @@ export type GetSpreadsheetByDataFilterRequestCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_INCLUDED";
 /** The request for retrieving a Spreadsheet. */
 export interface GetSpreadsheetByDataFilterRequest {
+  /** True if grid data should be returned. This parameter is ignored if a field mask was set in the request. */
+  includeGridData?: boolean | undefined;
   /** True if tables should be excluded in the banded ranges. False if not set. */
   excludeTablesInBandedRanges?: boolean | undefined;
-  /** The DataFilters used to select which ranges to retrieve from the spreadsheet. */
-  dataFilters?: DataFilterList | undefined;
   /** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. */
   commentsViewMode?:
     | GetSpreadsheetByDataFilterRequestCommentsViewModeEnum
     | (string & {})
     | undefined;
-  /** True if grid data should be returned. This parameter is ignored if a field mask was set in the request. */
-  includeGridData?: boolean | undefined;
+  /** The DataFilters used to select which ranges to retrieve from the spreadsheet. */
+  dataFilters?: DataFilterList | undefined;
 }
 export interface GetByDataFilterSpreadsheetsRequest extends GetSpreadsheetByDataFilterRequest {
   /** The spreadsheet to request. */
@@ -3630,40 +3630,40 @@ export type GetSpreadsheetsCommentsViewModeEnum =
   | "COMMENTS_VIEW_MODE_OMITTED"
   | "COMMENTS_VIEW_MODE_INCLUDED";
 export interface GetSpreadsheetsRequest {
+  /** The spreadsheet to request. */
+  spreadsheetId: string;
   /** The comments view mode to apply to the spreadsheet. This allows viewing the spreadsheet with comments omitted or included. If one is not specified, COMMENTS_VIEW_MODE_OMITTED is used. */
   commentsViewMode?: GetSpreadsheetsCommentsViewModeEnum | (string & {}) | undefined;
+  /** True if tables should be excluded in the banded ranges. False if not set. */
+  excludeTablesInBandedRanges?: boolean | undefined;
   /** True if grid data should be returned. This parameter is ignored if a field mask was set in the request. */
   includeGridData?: boolean | undefined;
   /** The ranges to retrieve from the spreadsheet. */
   ranges?: StringList | undefined;
-  /** True if tables should be excluded in the banded ranges. False if not set. */
-  excludeTablesInBandedRanges?: boolean | undefined;
-  /** The spreadsheet to request. */
-  spreadsheetId: string;
 }
 export interface GetSpreadsheetsDeveloperMetadataRequest {
-  /** The ID of the spreadsheet to retrieve metadata from. */
-  spreadsheetId: string;
   /** The ID of the developer metadata to retrieve. */
   metadataId: number;
+  /** The ID of the spreadsheet to retrieve metadata from. */
+  spreadsheetId: string;
 }
+export type GetSpreadsheetsValuesMajorDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
 export type GetSpreadsheetsValuesValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
   | "FORMULA";
 export type GetSpreadsheetsValuesDateTimeRenderOptionEnum = "SERIAL_NUMBER" | "FORMATTED_STRING";
-export type GetSpreadsheetsValuesMajorDimensionEnum = "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS";
 export interface GetSpreadsheetsValuesRequest {
-  /** The [A1 notation or R1C1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the range to retrieve values from. */
-  range: string;
-  /** How values should be represented in the output. The default render option is FORMATTED_VALUE. */
-  valueRenderOption?: GetSpreadsheetsValuesValueRenderOptionEnum | (string & {}) | undefined;
-  /** The ID of the spreadsheet to retrieve data from. */
-  spreadsheetId: string;
-  /** How dates, times, and durations should be represented in the output. This is ignored if value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
-  dateTimeRenderOption?: GetSpreadsheetsValuesDateTimeRenderOptionEnum | (string & {}) | undefined;
   /** The major dimension that results should use. For example, if the spreadsheet data in Sheet1 is: `A1=1,B1=2,A2=3,B2=4`, then requesting `range=Sheet1!A1:B2?majorDimension=ROWS` returns `[[1,2],[3,4]]`, whereas requesting `range=Sheet1!A1:B2?majorDimension=COLUMNS` returns `[[1,3],[2,4]]`. */
   majorDimension?: GetSpreadsheetsValuesMajorDimensionEnum | (string & {}) | undefined;
+  /** The ID of the spreadsheet to retrieve data from. */
+  spreadsheetId: string;
+  /** How values should be represented in the output. The default render option is FORMATTED_VALUE. */
+  valueRenderOption?: GetSpreadsheetsValuesValueRenderOptionEnum | (string & {}) | undefined;
+  /** How dates, times, and durations should be represented in the output. This is ignored if value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
+  dateTimeRenderOption?: GetSpreadsheetsValuesDateTimeRenderOptionEnum | (string & {}) | undefined;
+  /** The [A1 notation or R1C1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the range to retrieve values from. */
+  range: string;
 }
 /** A request to retrieve all developer metadata matching the set of specified criteria. */
 export interface SearchDeveloperMetadataRequest {
@@ -3676,10 +3676,10 @@ export interface SearchSpreadsheetsDeveloperMetadataRequest extends SearchDevelo
 }
 /** A developer metadata entry and the data filters specified in the original request that matched it. */
 export interface MatchedDeveloperMetadata {
-  /** All filters matching the returned developer metadata. */
-  dataFilters?: DataFilterList | undefined;
   /** The developer metadata matching the specified filters. */
   developerMetadata?: DeveloperMetadata | undefined;
+  /** All filters matching the returned developer metadata. */
+  dataFilters?: DataFilterList | undefined;
 }
 export type MatchedDeveloperMetadataList = Array<MatchedDeveloperMetadata>;
 /** A reply to a developer metadata search request. */
@@ -3687,10 +3687,6 @@ export interface SearchDeveloperMetadataResponse {
   /** The metadata matching the criteria of the search request. */
   matchedDeveloperMetadata?: MatchedDeveloperMetadataList | undefined;
 }
-export type UpdateSpreadsheetsValuesValueInputOptionEnum =
-  | "INPUT_VALUE_OPTION_UNSPECIFIED"
-  | "RAW"
-  | "USER_ENTERED";
 export type UpdateSpreadsheetsValuesResponseValueRenderOptionEnum =
   | "FORMATTED_VALUE"
   | "UNFORMATTED_VALUE"
@@ -3698,25 +3694,29 @@ export type UpdateSpreadsheetsValuesResponseValueRenderOptionEnum =
 export type UpdateSpreadsheetsValuesResponseDateTimeRenderOptionEnum =
   | "SERIAL_NUMBER"
   | "FORMATTED_STRING";
+export type UpdateSpreadsheetsValuesValueInputOptionEnum =
+  | "INPUT_VALUE_OPTION_UNSPECIFIED"
+  | "RAW"
+  | "USER_ENTERED";
 export interface UpdateSpreadsheetsValuesRequest extends Omit<ValueRange, "range"> {
-  /** The [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the values to update. */
-  range: string;
   /** The ID of the spreadsheet to update. */
   spreadsheetId: string;
-  /** How the input data should be interpreted. */
-  valueInputOption?: UpdateSpreadsheetsValuesValueInputOptionEnum | (string & {}) | undefined;
-  /** Determines if the update response should include the values of the cells that were updated. By default, responses do not include the updated values. If the range to write was larger than the range actually written, the response includes all values in the requested range (excluding trailing empty rows and columns). */
-  includeValuesInResponse?: boolean | undefined;
   /** Determines how values in the response should be rendered. The default render option is FORMATTED_VALUE. */
   responseValueRenderOption?:
     | UpdateSpreadsheetsValuesResponseValueRenderOptionEnum
     | (string & {})
     | undefined;
+  /** The [A1 notation](https://developers.google.com/workspace/sheets/api/guides/concepts#cell) of the values to update. */
+  range: string;
   /** Determines how dates, times, and durations in the response should be rendered. This is ignored if response_value_render_option is FORMATTED_VALUE. The default dateTime render option is SERIAL_NUMBER. */
   responseDateTimeRenderOption?:
     | UpdateSpreadsheetsValuesResponseDateTimeRenderOptionEnum
     | (string & {})
     | undefined;
+  /** Determines if the update response should include the values of the cells that were updated. By default, responses do not include the updated values. If the range to write was larger than the range actually written, the response includes all values in the requested range (excluding trailing empty rows and columns). */
+  includeValuesInResponse?: boolean | undefined;
+  /** How the input data should be interpreted. */
+  valueInputOption?: UpdateSpreadsheetsValuesValueInputOptionEnum | (string & {}) | undefined;
 }
 export type AppendSpreadsheetsValuesError =
   | NotFound
@@ -3864,7 +3864,7 @@ export const batchUpdateSpreadsheets: API.OperationMethod<
   BatchUpdateSpreadsheetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(77, __c2, 13) as any as S.Schema<BatchUpdateSpreadsheetsRequest>,
+  input: __S(76, __c2, 12) as any as S.Schema<BatchUpdateSpreadsheetsRequest>,
   output: __S(99, __c3, 3) as any as S.Schema<BatchUpdateSpreadsheetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3952,7 +3952,7 @@ export const createSpreadsheets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<CreateSpreadsheetsRequest>,
-  output: __S(325, __c10, 5) as any as S.Schema<Spreadsheet>,
+  output: __S(327, __c10, 7) as any as S.Schema<Spreadsheet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3975,7 +3975,7 @@ export const getByDataFilterSpreadsheets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(513, __c16, 1) as any as S.Schema<GetByDataFilterSpreadsheetsRequest>,
-  output: __S(325, __c10, 5) as any as S.Schema<Spreadsheet>,
+  output: __S(327, __c10, 7) as any as S.Schema<Spreadsheet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3993,7 +3993,7 @@ export const getSpreadsheets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetSpreadsheetsRequest>,
-  output: __S(325, __c10, 5) as any as S.Schema<Spreadsheet>,
+  output: __S(327, __c10, 7) as any as S.Schema<Spreadsheet>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4090,396 +4090,76 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          protectedRangeId: S.optional(S.Number),
+          fields: S.optional(S.String),
+          properties: S.optional(__S(172, __c5, 12)),
         }),
-      ).annotate({ identifier: "DeleteProtectedRangeRequest" });
+      ).annotate({ identifier: "UpdateSpreadsheetPropertiesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          range: S.optional(__S(960, __c30, 0)),
-          inheritFromBefore: S.optional(S.Boolean),
+          left: S.optional(__S(165, __c5, 5)),
+          range: S.optional(__S(992, __c31, 0)),
+          innerHorizontal: S.optional(__S(165, __c5, 5)),
+          bottom: S.optional(__S(165, __c5, 5)),
+          innerVertical: S.optional(__S(165, __c5, 5)),
+          right: S.optional(__S(165, __c5, 5)),
+          top: S.optional(__S(165, __c5, 5)),
         }),
-      ).annotate({ identifier: "InsertDimensionRequest" });
+      ).annotate({ identifier: "UpdateBordersRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filterId: S.optional(S.Number),
+          range: S.optional(__S(960, __c30, 0)),
         }),
-      ).annotate({ identifier: "DuplicateFilterViewRequest" });
+      ).annotate({ identifier: "DeleteDimensionRequest" });
     case 3:
-      return S.Array(__S(960, __c30, 0));
+      return S.suspend(() =>
+        S.Struct({
+          tableId: S.optional(S.String),
+          sheetId: S.optional(S.Number),
+          rows: S.optional(__S(217, __c6, 25)),
+          fields: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppendCellsRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           range: S.optional(__S(992, __c31, 0)),
-          comparisonColumns: S.optional(__S(3, __c0, 3)),
         }),
-      ).annotate({ identifier: "DeleteDuplicatesRequest" });
+      ).annotate({ identifier: "RandomizeRangeRequest" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          mergeType: S.optional(S.String),
-          range: S.optional(__S(992, __c31, 0)),
+          dataSourceTableAnchorCell: S.optional(__S(218, __c6, 26)),
+          sheetId: S.optional(S.String),
+          dataSourceFormulaCell: S.optional(__S(218, __c6, 26)),
+          dataSourcePivotTableAnchorCell: S.optional(__S(218, __c6, 26)),
+          chartId: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "MergeCellsRequest" });
+      ).annotate({ identifier: "DataSourceObjectReference" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          border: S.optional(__S(160, __c5, 0)),
-          fields: S.optional(S.String),
-          objectId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UpdateEmbeddedObjectBorderRequest" });
+      return S.Array(__S(5, __c0, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          matchEntireCell: S.optional(S.Boolean),
-          searchByRegex: S.optional(S.Boolean),
-          replacement: S.optional(S.String),
-          find: S.optional(S.String),
-          sheetId: S.optional(S.Number),
-          includeFormulas: S.optional(S.Boolean),
-          matchCase: S.optional(S.Boolean),
-          range: S.optional(__S(992, __c31, 0)),
-          allSheets: S.optional(S.Boolean),
+          references: S.optional(__S(6, __c0, 6)),
         }),
-      ).annotate({ identifier: "FindReplaceRequest" });
+      ).annotate({ identifier: "DataSourceObjectReferences" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String),
-          protectedRange: S.optional(__S(163, __c5, 3)),
+          isAll: S.optional(S.Boolean),
+          references: S.optional(__S(7, __c0, 7)),
+          dataSourceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpdateProtectedRangeRequest" });
+      ).annotate({ identifier: "CancelDataSourceRefreshRequest" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(992, __c31, 0)),
-          destination: S.optional(__S(992, __c31, 0)),
-          pasteType: S.optional(S.String),
-          pasteOrientation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CopyPasteRequest" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(__S(173, __c5, 13)),
-        }),
-      ).annotate({ identifier: "SetBasicFilterRequest" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "UnmergeCellsRequest" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          developerMetadata: S.optional(__S(352, __c11, 0)),
-        }),
-      ).annotate({ identifier: "CreateDeveloperMetadataRequest" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          bandedRange: S.optional(__S(175, __c5, 15)),
-        }),
-      ).annotate({ identifier: "AddBandingRequest" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(960, __c30, 0)),
-        }),
-      ).annotate({ identifier: "DeleteDimensionGroupRequest" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(992, __c31, 0)),
-          delimiter: S.optional(S.String),
-          delimiterType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TextToColumnsRequest" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          assigneeEmailAddress: S.optional(S.String),
-          coordinate: S.optional(__S(176, __c5, 16)),
-          content: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InsertCommentRequest" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          dataSource: S.optional(__S(184, __c5, 24)),
-          fields: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateDataSourceRequest" });
-    case 18:
       return S.suspend(() =>
         S.Struct({
           sheetId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClearBasicFilterRequest" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.optional(S.String),
-          length: S.optional(S.Number),
-          sheetId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AppendDimensionRequest" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          post: S.optional(__S(186, __c5, 26)),
-          commentId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AddCommentReplyRequest" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          slicer: S.optional(__S(192, __c6, 0)),
-        }),
-      ).annotate({ identifier: "AddSlicerRequest" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(992, __c31, 0)),
-          shiftDimension: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InsertRangeRequest" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          shiftDimension: S.optional(S.String),
-          range: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "DeleteRangeRequest" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          rows: S.optional(__S(235, __c7, 11)),
-          fields: S.optional(S.String),
-          start: S.optional(__S(176, __c5, 16)),
-          range: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "UpdateCellsRequest" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String),
-          slicerId: S.optional(S.Number),
-          spec: S.optional(__S(191, __c5, 31)),
-        }),
-      ).annotate({ identifier: "UpdateSlicerSpecRequest" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(__S(236, __c7, 12)),
-        }),
-      ).annotate({ identifier: "AddFilterViewRequest" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          columnReferences: S.optional(__S(193, __c6, 1)),
-          sheetId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DataSourceSheetDimensionRange" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(960, __c30, 0)),
-          dataSourceSheetRange: S.optional(__S(27, __c0, 27)),
-          fields: S.optional(S.String),
-          properties: S.optional(__S(238, __c7, 14)),
-        }),
-      ).annotate({ identifier: "UpdateDimensionPropertiesRequest" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.optional(S.Number),
-          newIndex: S.optional(S.Number),
-          rule: S.optional(__S(242, __c7, 18)),
-          sheetId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UpdateConditionalFormatRuleRequest" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          bandedRangeId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DeleteBandingRequest" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.optional(S.Number),
-          rule: S.optional(__S(242, __c7, 18)),
-        }),
-      ).annotate({ identifier: "AddConditionalFormatRuleRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          protectedRange: S.optional(__S(163, __c5, 3)),
-        }),
-      ).annotate({ identifier: "AddProtectedRangeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          table: S.optional(__S(247, __c7, 23)),
-          fields: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateTableRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String),
-          range: S.optional(__S(992, __c31, 0)),
-          cell: S.optional(__S(232, __c7, 8)),
-        }),
-      ).annotate({ identifier: "RepeatCellRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          chart: S.optional(__S(290, __c9, 2)),
-        }),
-      ).annotate({ identifier: "AddChartRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          filteredRowsIncluded: S.optional(S.Boolean),
-          rule: S.optional(__S(203, __c6, 11)),
-          range: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "SetDataValidationRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          namedRange: S.optional(__S(177, __c5, 17)),
-        }),
-      ).annotate({ identifier: "AddNamedRangeRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(136, __c4, 8)),
-        }),
-      ).annotate({ identifier: "AddSheetRequest" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          chartId: S.optional(S.Number),
-          dataSourceFormulaCell: S.optional(__S(176, __c5, 16)),
-          sheetId: S.optional(S.String),
-          dataSourcePivotTableAnchorCell: S.optional(__S(176, __c5, 16)),
-          dataSourceTableAnchorCell: S.optional(__S(176, __c5, 16)),
-        }),
-      ).annotate({ identifier: "DataSourceObjectReference" });
-    case 8:
-      return S.Array(__S(39, __c1, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          references: S.optional(__S(40, __c1, 8)),
-        }),
-      ).annotate({ identifier: "DataSourceObjectReferences" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceId: S.optional(S.String),
-          isAll: S.optional(S.Boolean),
-          references: S.optional(__S(41, __c1, 9)),
-        }),
-      ).annotate({ identifier: "CancelDataSourceRefreshRequest" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(136, __c4, 8)),
-          fields: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateSheetPropertiesRequest" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          bandedRange: S.optional(__S(175, __c5, 15)),
-          fields: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateBandingRequest" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          tableId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteTableRequest" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          delimiter: S.optional(S.String),
-          data: S.optional(S.String),
-          type: S.optional(S.String),
-          html: S.optional(S.Boolean),
-          coordinate: S.optional(__S(176, __c5, 16)),
-        }),
-      ).annotate({ identifier: "PasteDataRequest" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          newPosition: S.optional(__S(188, __c5, 28)),
-          fields: S.optional(S.String),
-          objectId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UpdateEmbeddedObjectPositionRequest" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(__S(236, __c7, 12)),
-          fields: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateFilterViewRequest" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          objectId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DeleteEmbeddedObjectRequest" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          commentId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteCommentRequest" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(992, __c31, 0)),
-          fillLength: S.optional(S.Number),
-          dimension: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SourceAndDestination" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          useAlternateSeries: S.optional(S.Boolean),
-          range: S.optional(__S(992, __c31, 0)),
-          sourceAndDestination: S.optional(__S(51, __c1, 19)),
-        }),
-      ).annotate({ identifier: "AutoFillRequest" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(295, __c9, 7)),
-          fields: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateSpreadsheetPropertiesRequest" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          sortSpecs: S.optional(__S(172, __c5, 12)),
-          range: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "SortRangeRequest" });
-    case 23:
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.String),
@@ -4487,84 +4167,105 @@ function __c1(j: number): any {
           postId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateCommentPostRequest" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          dataFilter: S.optional(__S(1025, __c32, 1)),
-        }),
-      ).annotate({ identifier: "DeleteDeveloperMetadataRequest" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String),
-          dimensionGroup: S.optional(__S(296, __c9, 8)),
-        }),
-      ).annotate({ identifier: "UpdateDimensionGroupRequest" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          dataSource: S.optional(__S(184, __c5, 24)),
-        }),
-      ).annotate({ identifier: "AddDataSourceRequest" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          chartId: S.optional(S.Number),
-          spec: S.optional(__S(289, __c9, 1)),
-        }),
-      ).annotate({ identifier: "UpdateChartSpecRequest" });
-    case 28:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           index: S.optional(S.Number),
           sheetId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeleteConditionalFormatRuleRequest" });
-    case 29:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          destinationIndex: S.optional(S.Number),
-          source: S.optional(__S(960, __c30, 0)),
+          tableId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MoveDimensionRequest" });
-    case 30:
+      ).annotate({ identifier: "DeleteTableRequest" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
+          fields: S.optional(S.String),
+          table: S.optional(__S(223, __c6, 31)),
         }),
-      ).annotate({ identifier: "DeleteDataSourceRequest" });
-    case 31:
+      ).annotate({ identifier: "UpdateTableRequest" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          table: S.optional(__S(247, __c7, 23)),
+          properties: S.optional(__S(136, __c4, 8)),
+          fields: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AddTableRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "UpdateSheetPropertiesRequest" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          newSheetName: S.optional(S.String),
-          insertSheetIndex: S.optional(S.Number),
-          sourceSheetId: S.optional(S.Number),
-          newSheetId: S.optional(S.Number),
+          fields: S.optional(S.String),
+          dataSource: S.optional(__S(231, __c7, 7)),
         }),
-      ).annotate({ identifier: "DuplicateSheetRequest" });
-    case 1:
+      ).annotate({ identifier: "UpdateDataSourceRequest" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          innerVertical: S.optional(__S(198, __c6, 6)),
-          innerHorizontal: S.optional(__S(198, __c6, 6)),
-          range: S.optional(__S(992, __c31, 0)),
-          top: S.optional(__S(198, __c6, 6)),
-          bottom: S.optional(__S(198, __c6, 6)),
-          left: S.optional(__S(198, __c6, 6)),
-          right: S.optional(__S(198, __c6, 6)),
+          dimensionGroup: S.optional(__S(232, __c7, 8)),
+          fields: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpdateBordersRequest" });
-    case 2:
+      ).annotate({ identifier: "UpdateDimensionGroupRequest" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          namedRangeId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteNamedRangeRequest" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          rule: S.optional(__S(237, __c7, 13)),
+          index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AddConditionalFormatRuleRequest" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          dataSource: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "AddDataSourceRequest" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          columnReferences: S.optional(__S(212, __c6, 20)),
+          sheetId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DataSourceSheetDimensionRange" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String),
+          properties: S.optional(__S(239, __c7, 15)),
+          range: S.optional(__S(960, __c30, 0)),
+          dataSourceSheetRange: S.optional(__S(20, __c0, 20)),
+        }),
+      ).annotate({ identifier: "UpdateDimensionPropertiesRequest" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          spec: S.optional(__S(281, __c8, 25)),
+          chartId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateChartSpecRequest" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          developerMetadata: S.optional(__S(352, __c11, 0)),
+        }),
+      ).annotate({ identifier: "CreateDeveloperMetadataRequest" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          destination: S.optional(__S(992, __c31, 0)),
+          pasteOrientation: S.optional(S.String),
+          source: S.optional(__S(992, __c31, 0)),
+          pasteType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CopyPasteRequest" });
+    case 25:
       return S.suspend(() =>
         S.Struct({
           dataFilters: S.optional(__S(928, __c29, 0)),
@@ -4572,154 +4273,446 @@ function __c2(j: number): any {
           developerMetadata: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "UpdateDeveloperMetadataRequest" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          filterId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DuplicateFilterViewRequest" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          protectedRange: S.optional(__S(283, __c8, 27)),
+        }),
+      ).annotate({ identifier: "AddProtectedRangeRequest" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          range: S.optional(__S(992, __c31, 0)),
+          mergeType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MergeCellsRequest" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String),
+          protectedRange: S.optional(__S(283, __c8, 27)),
+        }),
+      ).annotate({ identifier: "UpdateProtectedRangeRequest" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.optional(S.Number),
+          newIndex: S.optional(S.Number),
+          rule: S.optional(__S(237, __c7, 13)),
+          sheetId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateConditionalFormatRuleRequest" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          dataSourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteDataSourceRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bandedRange: S.optional(__S(285, __c8, 29)),
+        }),
+      ).annotate({ identifier: "AddBandingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          assigneeEmailAddress: S.optional(S.String),
+          coordinate: S.optional(__S(218, __c6, 26)),
+        }),
+      ).annotate({ identifier: "InsertCommentRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          protectedRangeId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeleteProtectedRangeRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          references: S.optional(__S(41, __c1, 9)),
-          force: S.optional(S.Boolean),
-          isAll: S.optional(S.Boolean),
-          dataSourceId: S.optional(S.String),
+          range: S.optional(__S(992, __c31, 0)),
+          shiftDimension: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RefreshDataSourceRequest" });
+      ).annotate({ identifier: "DeleteRangeRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(960, __c30, 0)),
-          dataSourceSheetDimensions: S.optional(__S(27, __c0, 27)),
+          source: S.optional(__S(960, __c30, 0)),
+          destinationIndex: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AutoResizeDimensionsRequest" });
+      ).annotate({ identifier: "MoveDimensionRequest" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sheetId: S.optional(S.Number),
-          tableId: S.optional(S.String),
-          fields: S.optional(S.String),
-          rows: S.optional(__S(235, __c7, 11)),
+          dataFilter: S.optional(__S(1025, __c32, 1)),
         }),
-      ).annotate({ identifier: "AppendCellsRequest" });
+      ).annotate({ identifier: "DeleteDeveloperMetadataRequest" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          namedRange: S.optional(__S(177, __c5, 17)),
-          fields: S.optional(S.String),
+          delimiter: S.optional(S.String),
+          source: S.optional(__S(992, __c31, 0)),
+          delimiterType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpdateNamedRangeRequest" });
+      ).annotate({ identifier: "TextToColumnsRequest" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(992, __c31, 0)),
-          destination: S.optional(__S(176, __c5, 16)),
+          commentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteCommentRequest" });
+    case 8:
+      return S.Array(__S(960, __c30, 0));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          comparisonColumns: S.optional(__S(40, __c1, 8)),
+          range: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "DeleteDuplicatesRequest" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(__S(287, __c8, 31)),
+          fields: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateFilterViewRequest" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          objectId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeleteEmbeddedObjectRequest" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          force: S.optional(S.Boolean),
+          references: S.optional(__S(7, __c0, 7)),
+          dataSourceId: S.optional(S.String),
+          isAll: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RefreshDataSourceRequest" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.optional(__S(218, __c6, 26)),
+          rows: S.optional(__S(217, __c6, 25)),
+          fields: S.optional(S.String),
+          range: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "UpdateCellsRequest" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          rule: S.optional(__S(206, __c6, 14)),
+          filteredRowsIncluded: S.optional(S.Boolean),
+          range: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "SetDataValidationRequest" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          delimiter: S.optional(S.String),
+          html: S.optional(S.Boolean),
+          coordinate: S.optional(__S(218, __c6, 26)),
+          data: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PasteDataRequest" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          bandedRangeId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeleteBandingRequest" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          length: S.optional(S.Number),
+          sheetId: S.optional(S.Number),
+          dimension: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppendDimensionRequest" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          commentId: S.optional(S.String),
+          post: S.optional(__S(289, __c9, 1)),
+        }),
+      ).annotate({ identifier: "AddCommentReplyRequest" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          chart: S.optional(__S(293, __c9, 5)),
+        }),
+      ).annotate({ identifier: "AddChartRequest" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          namedRange: S.optional(__S(294, __c9, 6)),
+          fields: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateNamedRangeRequest" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          bandedRange: S.optional(__S(285, __c8, 29)),
+          fields: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateBandingRequest" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          range: S.optional(__S(992, __c31, 0)),
+          fields: S.optional(S.String),
+          cell: S.optional(__S(214, __c6, 22)),
+        }),
+      ).annotate({ identifier: "RepeatCellRequest" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          range: S.optional(__S(960, __c30, 0)),
+          inheritFromBefore: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "InsertDimensionRequest" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          allSheets: S.optional(S.Boolean),
+          matchCase: S.optional(S.Boolean),
+          searchByRegex: S.optional(S.Boolean),
+          sheetId: S.optional(S.Number),
+          includeFormulas: S.optional(S.Boolean),
+          replacement: S.optional(S.String),
+          range: S.optional(__S(992, __c31, 0)),
+          matchEntireCell: S.optional(S.Boolean),
+          find: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FindReplaceRequest" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          objectId: S.optional(S.Number),
+          newPosition: S.optional(__S(291, __c9, 3)),
+          fields: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateEmbeddedObjectPositionRequest" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          sortSpecs: S.optional(__S(211, __c6, 19)),
+          range: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "SortRangeRequest" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.optional(__S(960, __c30, 0)),
+          dataSourceSheetDimensions: S.optional(__S(20, __c0, 20)),
+        }),
+      ).annotate({ identifier: "AutoResizeDimensionsRequest" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          table: S.optional(__S(223, __c6, 31)),
+        }),
+      ).annotate({ identifier: "AddTableRequest" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          border: S.optional(__S(292, __c9, 4)),
+          fields: S.optional(S.String),
+          objectId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateEmbeddedObjectBorderRequest" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(__S(295, __c9, 7)),
+        }),
+      ).annotate({ identifier: "SetBasicFilterRequest" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          insertSheetIndex: S.optional(S.Number),
+          newSheetName: S.optional(S.String),
+          sourceSheetId: S.optional(S.Number),
+          newSheetId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DuplicateSheetRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           pasteType: S.optional(S.String),
+          source: S.optional(__S(992, __c31, 0)),
+          destination: S.optional(__S(218, __c6, 26)),
         }),
       ).annotate({ identifier: "CutPasteRequest" });
-    case 8:
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          namedRange: S.optional(__S(294, __c9, 6)),
+        }),
+      ).annotate({ identifier: "AddNamedRangeRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fillLength: S.optional(S.Number),
+          dimension: S.optional(S.String),
+          source: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "SourceAndDestination" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sourceAndDestination: S.optional(__S(66, __c2, 2)),
+          range: S.optional(__S(992, __c31, 0)),
+          useAlternateSeries: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AutoFillRequest" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           postId: S.optional(S.String),
           commentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteCommentReplyRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(__S(287, __c8, 31)),
+        }),
+      ).annotate({ identifier: "AddFilterViewRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          slicer: S.optional(__S(297, __c9, 9)),
+        }),
+      ).annotate({ identifier: "AddSlicerRequest" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          properties: S.optional(__S(136, __c4, 8)),
+        }),
+      ).annotate({ identifier: "AddSheetRequest" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          spec: S.optional(__S(296, __c9, 8)),
+          fields: S.optional(S.String),
+          slicerId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateSlicerSpecRequest" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          namedRangeId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteNamedRangeRequest" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          deleteProtectedRange: S.optional(__S(0, __c0, 0)),
-          insertDimension: S.optional(__S(1, __c0, 1)),
-          duplicateFilterView: S.optional(__S(2, __c0, 2)),
-          deleteDuplicates: S.optional(__S(4, __c0, 4)),
-          mergeCells: S.optional(__S(5, __c0, 5)),
-          updateEmbeddedObjectBorder: S.optional(__S(6, __c0, 6)),
-          findReplace: S.optional(__S(7, __c0, 7)),
-          updateProtectedRange: S.optional(__S(8, __c0, 8)),
-          copyPaste: S.optional(__S(9, __c0, 9)),
-          setBasicFilter: S.optional(__S(10, __c0, 10)),
-          unmergeCells: S.optional(__S(11, __c0, 11)),
-          createDeveloperMetadata: S.optional(__S(12, __c0, 12)),
-          addBanding: S.optional(__S(13, __c0, 13)),
-          deleteDimensionGroup: S.optional(__S(14, __c0, 14)),
-          textToColumns: S.optional(__S(15, __c0, 15)),
-          insertComment: S.optional(__S(16, __c0, 16)),
-          updateDataSource: S.optional(__S(17, __c0, 17)),
-          clearBasicFilter: S.optional(__S(18, __c0, 18)),
-          appendDimension: S.optional(__S(19, __c0, 19)),
-          addCommentReply: S.optional(__S(20, __c0, 20)),
-          addSlicer: S.optional(__S(21, __c0, 21)),
-          insertRange: S.optional(__S(22, __c0, 22)),
-          deleteRange: S.optional(__S(23, __c0, 23)),
-          updateCells: S.optional(__S(24, __c0, 24)),
-          updateSlicerSpec: S.optional(__S(25, __c0, 25)),
-          addFilterView: S.optional(__S(26, __c0, 26)),
-          updateDimensionProperties: S.optional(__S(28, __c0, 28)),
-          updateConditionalFormatRule: S.optional(__S(29, __c0, 29)),
-          deleteBanding: S.optional(__S(30, __c0, 30)),
-          addConditionalFormatRule: S.optional(__S(31, __c0, 31)),
-          addProtectedRange: S.optional(__S(32, __c1, 0)),
-          updateTable: S.optional(__S(33, __c1, 1)),
-          repeatCell: S.optional(__S(34, __c1, 2)),
-          addChart: S.optional(__S(35, __c1, 3)),
-          trimWhitespace: S.optional(__S(11, __c0, 11)),
-          deleteSheet: S.optional(__S(18, __c0, 18)),
-          setDataValidation: S.optional(__S(36, __c1, 4)),
-          addNamedRange: S.optional(__S(37, __c1, 5)),
-          addSheet: S.optional(__S(38, __c1, 6)),
-          cancelDataSourceRefresh: S.optional(__S(42, __c1, 10)),
-          updateSheetProperties: S.optional(__S(43, __c1, 11)),
-          updateBanding: S.optional(__S(44, __c1, 12)),
-          deleteTable: S.optional(__S(45, __c1, 13)),
-          randomizeRange: S.optional(__S(11, __c0, 11)),
-          pasteData: S.optional(__S(46, __c1, 14)),
-          deleteFilterView: S.optional(__S(2, __c0, 2)),
-          updateEmbeddedObjectPosition: S.optional(__S(47, __c1, 15)),
-          deleteDimension: S.optional(__S(14, __c0, 14)),
-          updateFilterView: S.optional(__S(48, __c1, 16)),
-          deleteEmbeddedObject: S.optional(__S(49, __c1, 17)),
-          deleteComment: S.optional(__S(50, __c1, 18)),
-          autoFill: S.optional(__S(52, __c1, 20)),
-          updateSpreadsheetProperties: S.optional(__S(53, __c1, 21)),
-          sortRange: S.optional(__S(54, __c1, 22)),
-          updateCommentPost: S.optional(__S(55, __c1, 23)),
-          deleteDeveloperMetadata: S.optional(__S(56, __c1, 24)),
-          addDimensionGroup: S.optional(__S(14, __c0, 14)),
-          updateDimensionGroup: S.optional(__S(57, __c1, 25)),
-          addDataSource: S.optional(__S(58, __c1, 26)),
-          updateChartSpec: S.optional(__S(59, __c1, 27)),
-          deleteConditionalFormatRule: S.optional(__S(60, __c1, 28)),
-          moveDimension: S.optional(__S(61, __c1, 29)),
-          deleteDataSource: S.optional(__S(62, __c1, 30)),
-          addTable: S.optional(__S(63, __c1, 31)),
-          duplicateSheet: S.optional(__S(64, __c2, 0)),
-          updateBorders: S.optional(__S(65, __c2, 1)),
-          updateDeveloperMetadata: S.optional(__S(66, __c2, 2)),
-          refreshDataSource: S.optional(__S(67, __c2, 3)),
-          autoResizeDimensions: S.optional(__S(68, __c2, 4)),
-          appendCells: S.optional(__S(69, __c2, 5)),
-          updateNamedRange: S.optional(__S(70, __c2, 6)),
-          cutPaste: S.optional(__S(71, __c2, 7)),
-          deleteCommentReply: S.optional(__S(72, __c2, 8)),
-          deleteNamedRange: S.optional(__S(73, __c2, 9)),
+          updateSpreadsheetProperties: S.optional(__S(0, __c0, 0)),
+          updateBorders: S.optional(__S(1, __c0, 1)),
+          deleteDimension: S.optional(__S(2, __c0, 2)),
+          appendCells: S.optional(__S(3, __c0, 3)),
+          randomizeRange: S.optional(__S(4, __c0, 4)),
+          cancelDataSourceRefresh: S.optional(__S(8, __c0, 8)),
+          clearBasicFilter: S.optional(__S(9, __c0, 9)),
+          updateCommentPost: S.optional(__S(10, __c0, 10)),
+          deleteConditionalFormatRule: S.optional(__S(11, __c0, 11)),
+          deleteTable: S.optional(__S(12, __c0, 12)),
+          trimWhitespace: S.optional(__S(4, __c0, 4)),
+          updateTable: S.optional(__S(13, __c0, 13)),
+          updateSheetProperties: S.optional(__S(14, __c0, 14)),
+          updateDataSource: S.optional(__S(15, __c0, 15)),
+          updateDimensionGroup: S.optional(__S(16, __c0, 16)),
+          unmergeCells: S.optional(__S(4, __c0, 4)),
+          deleteNamedRange: S.optional(__S(17, __c0, 17)),
+          addConditionalFormatRule: S.optional(__S(18, __c0, 18)),
+          addDataSource: S.optional(__S(19, __c0, 19)),
+          updateDimensionProperties: S.optional(__S(21, __c0, 21)),
+          updateChartSpec: S.optional(__S(22, __c0, 22)),
+          createDeveloperMetadata: S.optional(__S(23, __c0, 23)),
+          copyPaste: S.optional(__S(24, __c0, 24)),
+          updateDeveloperMetadata: S.optional(__S(25, __c0, 25)),
+          duplicateFilterView: S.optional(__S(26, __c0, 26)),
+          deleteSheet: S.optional(__S(9, __c0, 9)),
+          addProtectedRange: S.optional(__S(27, __c0, 27)),
+          mergeCells: S.optional(__S(28, __c0, 28)),
+          updateProtectedRange: S.optional(__S(29, __c0, 29)),
+          updateConditionalFormatRule: S.optional(__S(30, __c0, 30)),
+          deleteDataSource: S.optional(__S(31, __c0, 31)),
+          addBanding: S.optional(__S(32, __c1, 0)),
+          insertComment: S.optional(__S(33, __c1, 1)),
+          deleteFilterView: S.optional(__S(26, __c0, 26)),
+          deleteProtectedRange: S.optional(__S(34, __c1, 2)),
+          deleteRange: S.optional(__S(35, __c1, 3)),
+          moveDimension: S.optional(__S(36, __c1, 4)),
+          deleteDeveloperMetadata: S.optional(__S(37, __c1, 5)),
+          addDimensionGroup: S.optional(__S(2, __c0, 2)),
+          textToColumns: S.optional(__S(38, __c1, 6)),
+          deleteComment: S.optional(__S(39, __c1, 7)),
+          deleteDuplicates: S.optional(__S(41, __c1, 9)),
+          deleteDimensionGroup: S.optional(__S(2, __c0, 2)),
+          updateFilterView: S.optional(__S(42, __c1, 10)),
+          deleteEmbeddedObject: S.optional(__S(43, __c1, 11)),
+          refreshDataSource: S.optional(__S(44, __c1, 12)),
+          updateCells: S.optional(__S(45, __c1, 13)),
+          setDataValidation: S.optional(__S(46, __c1, 14)),
+          insertRange: S.optional(__S(35, __c1, 3)),
+          pasteData: S.optional(__S(47, __c1, 15)),
+          deleteBanding: S.optional(__S(48, __c1, 16)),
+          appendDimension: S.optional(__S(49, __c1, 17)),
+          addCommentReply: S.optional(__S(50, __c1, 18)),
+          addChart: S.optional(__S(51, __c1, 19)),
+          updateNamedRange: S.optional(__S(52, __c1, 20)),
+          updateBanding: S.optional(__S(53, __c1, 21)),
+          repeatCell: S.optional(__S(54, __c1, 22)),
+          insertDimension: S.optional(__S(55, __c1, 23)),
+          findReplace: S.optional(__S(56, __c1, 24)),
+          updateEmbeddedObjectPosition: S.optional(__S(57, __c1, 25)),
+          sortRange: S.optional(__S(58, __c1, 26)),
+          autoResizeDimensions: S.optional(__S(59, __c1, 27)),
+          addTable: S.optional(__S(60, __c1, 28)),
+          updateEmbeddedObjectBorder: S.optional(__S(61, __c1, 29)),
+          setBasicFilter: S.optional(__S(62, __c1, 30)),
+          duplicateSheet: S.optional(__S(63, __c1, 31)),
+          cutPaste: S.optional(__S(64, __c2, 0)),
+          addNamedRange: S.optional(__S(65, __c2, 1)),
+          autoFill: S.optional(__S(67, __c2, 3)),
+          deleteCommentReply: S.optional(__S(68, __c2, 4)),
+          addFilterView: S.optional(__S(69, __c2, 5)),
+          addSlicer: S.optional(__S(70, __c2, 6)),
+          addSheet: S.optional(__S(71, __c2, 7)),
+          updateSlicerSpec: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "Request" });
+    case 10:
+      return S.Array(__S(73, __c2, 9));
     case 11:
-      return S.Array(__S(74, __c2, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          commentsViewMode: S.optional(S.String),
-          requests: S.optional(__S(75, __c2, 11)),
+          requests: S.optional(__S(74, __c2, 10)),
           responseIncludeGridData: S.optional(S.Boolean),
-          includeSpreadsheetInResponse: S.optional(S.Boolean),
           responseRanges: S.optional(__S(896, __c28, 0)),
+          includeSpreadsheetInResponse: S.optional(S.Boolean),
+          commentsViewMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchUpdateSpreadsheetRequest" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Extend(
-          __S(76, __c2, 12),
+          __S(75, __c2, 11),
           S.Struct({
             spreadsheetId: S.String.pipe(T.Label()),
           }),
@@ -4731,117 +4724,120 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchUpdateSpreadsheetsRequest" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          dimensionGroups: S.optional(__S(298, __c9, 10)),
+        }),
+      ).annotate({ identifier: "DeleteDimensionGroupResponse" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          dimensionGroups: S.optional(__S(297, __c9, 9)),
+          commentThread: S.optional(__S(300, __c9, 12)),
         }),
-      ).annotate({ identifier: "AddDimensionGroupResponse" });
+      ).annotate({ identifier: "InsertCommentResponse" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          position: S.optional(__S(188, __c5, 28)),
+          rule: S.optional(__S(237, __c7, 13)),
         }),
-      ).annotate({ identifier: "UpdateEmbeddedObjectPositionResponse" });
+      ).annotate({ identifier: "DeleteConditionalFormatRuleResponse" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          dataSource: S.optional(__S(184, __c5, 24)),
-          dataExecutionStatus: S.optional(__S(133, __c4, 5)),
-        }),
-      ).annotate({ identifier: "AddDataSourceResponse" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          deletedDeveloperMetadata: S.optional(__S(237, __c7, 13)),
-        }),
-      ).annotate({ identifier: "DeleteDeveloperMetadataResponse" });
-    case 18:
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
           errorCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "RefreshCancellationStatus" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          refreshCancellationStatus: S.optional(__S(80, __c2, 16)),
+          reference: S.optional(__S(5, __c0, 5)),
+        }),
+      ).annotate({ identifier: "CancelDataSourceRefreshStatus" });
+    case 18:
+      return S.Array(__S(81, __c2, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          refreshCancellationStatus: S.optional(__S(82, __c2, 18)),
-          reference: S.optional(__S(39, __c1, 7)),
-        }),
-      ).annotate({ identifier: "CancelDataSourceRefreshStatus" });
-    case 20:
-      return S.Array(__S(83, __c2, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          statuses: S.optional(__S(84, __c2, 20)),
+          statuses: S.optional(__S(82, __c2, 18)),
         }),
       ).annotate({ identifier: "CancelDataSourceRefreshResponse" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
+          reference: S.optional(__S(5, __c0, 5)),
+        }),
+      ).annotate({ identifier: "RefreshDataSourceObjectExecutionStatus" });
+    case 21:
+      return S.Array(__S(84, __c2, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          dataExecutionStatus: S.optional(__S(133, __c4, 5)),
-          reference: S.optional(__S(39, __c1, 7)),
-        }),
-      ).annotate({ identifier: "RefreshDataSourceObjectExecutionStatus" });
-    case 23:
-      return S.Array(__S(86, __c2, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          statuses: S.optional(__S(87, __c2, 23)),
+          statuses: S.optional(__S(85, __c2, 21)),
         }),
       ).annotate({ identifier: "RefreshDataSourceResponse" });
-    case 25:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           cellsChangedCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TrimWhitespaceResponse" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          dataSource: S.optional(__S(231, __c7, 7)),
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
+        }),
+      ).annotate({ identifier: "UpdateDataSourceResponse" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          position: S.optional(__S(291, __c9, 3)),
+        }),
+      ).annotate({ identifier: "UpdateEmbeddedObjectPositionResponse" });
     case 26:
+      return S.suspend(() =>
+        S.Struct({
+          newIndex: S.optional(S.Number),
+          oldIndex: S.optional(S.Number),
+          oldRule: S.optional(__S(237, __c7, 13)),
+          newRule: S.optional(__S(237, __c7, 13)),
+        }),
+      ).annotate({ identifier: "UpdateConditionalFormatRuleResponse" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          deletedDeveloperMetadata: S.optional(__S(238, __c7, 14)),
+        }),
+      ).annotate({ identifier: "DeleteDeveloperMetadataResponse" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
+          dataSource: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "AddDataSourceResponse" });
+    case 29:
       return S.suspend(() =>
         S.Struct({
           duplicatesRemovedCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeleteDuplicatesResponse" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          rule: S.optional(__S(242, __c7, 18)),
-        }),
-      ).annotate({ identifier: "DeleteConditionalFormatRuleResponse" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          occurrencesChanged: S.optional(S.Number),
-          rowsChanged: S.optional(S.Number),
-          formulasChanged: S.optional(S.Number),
-          valuesChanged: S.optional(S.Number),
-          sheetsChanged: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FindReplaceResponse" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          commentThread: S.optional(__S(299, __c9, 11)),
-        }),
-      ).annotate({ identifier: "InsertCommentResponse" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          developerMetadata: S.optional(__S(237, __c7, 13)),
+          developerMetadata: S.optional(__S(238, __c7, 14)),
         }),
       ).annotate({ identifier: "UpdateDeveloperMetadataResponse" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          newIndex: S.optional(S.Number),
-          oldRule: S.optional(__S(242, __c7, 18)),
-          newRule: S.optional(__S(242, __c7, 18)),
-          oldIndex: S.optional(S.Number),
+          post: S.optional(__S(289, __c9, 1)),
         }),
-      ).annotate({ identifier: "UpdateConditionalFormatRuleResponse" });
+      ).annotate({ identifier: "AddCommentReplyResponse" });
   }
 }
 function __c3(j: number): any {
@@ -4849,39 +4845,43 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          post: S.optional(__S(186, __c5, 26)),
+          valuesChanged: S.optional(S.Number),
+          formulasChanged: S.optional(S.Number),
+          sheetsChanged: S.optional(S.Number),
+          rowsChanged: S.optional(S.Number),
+          occurrencesChanged: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AddCommentReplyResponse" });
+      ).annotate({ identifier: "FindReplaceResponse" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          addDimensionGroup: S.optional(__S(78, __c2, 14)),
-          updateEmbeddedObjectPosition: S.optional(__S(79, __c2, 15)),
-          addDataSource: S.optional(__S(80, __c2, 16)),
-          addTable: S.optional(__S(63, __c1, 31)),
-          deleteDeveloperMetadata: S.optional(__S(81, __c2, 17)),
-          duplicateSheet: S.optional(__S(38, __c1, 6)),
-          deleteDimensionGroup: S.optional(__S(78, __c2, 14)),
-          addProtectedRange: S.optional(__S(32, __c1, 0)),
-          cancelDataSourceRefresh: S.optional(__S(85, __c2, 21)),
-          refreshDataSource: S.optional(__S(88, __c2, 24)),
-          createDeveloperMetadata: S.optional(__S(12, __c0, 12)),
-          addBanding: S.optional(__S(13, __c0, 13)),
-          addFilterView: S.optional(__S(26, __c0, 26)),
-          trimWhitespace: S.optional(__S(89, __c2, 25)),
-          addChart: S.optional(__S(35, __c1, 3)),
-          addSlicer: S.optional(__S(21, __c0, 21)),
-          addSheet: S.optional(__S(38, __c1, 6)),
-          deleteDuplicates: S.optional(__S(90, __c2, 26)),
-          addNamedRange: S.optional(__S(37, __c1, 5)),
-          deleteConditionalFormatRule: S.optional(__S(91, __c2, 27)),
-          duplicateFilterView: S.optional(__S(26, __c0, 26)),
-          findReplace: S.optional(__S(92, __c2, 28)),
-          insertComment: S.optional(__S(93, __c2, 29)),
-          updateDataSource: S.optional(__S(80, __c2, 16)),
+          deleteDimensionGroup: S.optional(__S(77, __c2, 13)),
+          insertComment: S.optional(__S(78, __c2, 14)),
+          createDeveloperMetadata: S.optional(__S(23, __c0, 23)),
+          deleteConditionalFormatRule: S.optional(__S(79, __c2, 15)),
+          addNamedRange: S.optional(__S(65, __c2, 1)),
+          cancelDataSourceRefresh: S.optional(__S(83, __c2, 19)),
+          addFilterView: S.optional(__S(69, __c2, 5)),
+          refreshDataSource: S.optional(__S(86, __c2, 22)),
+          trimWhitespace: S.optional(__S(87, __c2, 23)),
+          addChart: S.optional(__S(51, __c1, 19)),
+          duplicateFilterView: S.optional(__S(69, __c2, 5)),
+          updateDataSource: S.optional(__S(88, __c2, 24)),
+          addTable: S.optional(__S(60, __c1, 28)),
+          addDimensionGroup: S.optional(__S(77, __c2, 13)),
+          updateEmbeddedObjectPosition: S.optional(__S(89, __c2, 25)),
+          updateConditionalFormatRule: S.optional(__S(90, __c2, 26)),
+          deleteDeveloperMetadata: S.optional(__S(91, __c2, 27)),
+          duplicateSheet: S.optional(__S(71, __c2, 7)),
+          addSheet: S.optional(__S(71, __c2, 7)),
+          addDataSource: S.optional(__S(92, __c2, 28)),
+          deleteDuplicates: S.optional(__S(93, __c2, 29)),
+          addProtectedRange: S.optional(__S(27, __c0, 27)),
           updateDeveloperMetadata: S.optional(__S(94, __c2, 30)),
-          updateConditionalFormatRule: S.optional(__S(95, __c2, 31)),
-          addCommentReply: S.optional(__S(96, __c3, 0)),
+          addCommentReply: S.optional(__S(95, __c2, 31)),
+          addBanding: S.optional(__S(32, __c1, 0)),
+          addSlicer: S.optional(__S(70, __c2, 6)),
+          findReplace: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "Response" });
     case 2:
@@ -4889,9 +4889,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          replies: S.optional(__S(98, __c3, 2)),
           spreadsheetId: S.optional(S.String),
-          updatedSpreadsheet: S.optional(__S(325, __c10, 5)),
+          replies: S.optional(__S(98, __c3, 2)),
+          updatedSpreadsheet: S.optional(__S(327, __c10, 7)),
           commentUpdateState: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchUpdateSpreadsheetResponse" });
@@ -4902,76 +4902,76 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alpha: S.optional(S.Number),
-          red: S.optional(S.Number),
           blue: S.optional(S.Number),
           green: S.optional(S.Number),
+          alpha: S.optional(S.Number),
+          red: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Color" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rgbColor: S.optional(__S(128, __c4, 0)),
           themeColor: S.optional(S.String),
+          rgbColor: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "ColorStyle" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataSourceColumnReference" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          formula: S.optional(S.String),
-          reference: S.optional(__S(130, __c4, 2)),
-        }),
-      ).annotate({ identifier: "DataSourceColumn" });
-    case 4:
-      return S.Array(__S(131, __c4, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessage: S.optional(S.String),
           state: S.optional(S.String),
           lastRefreshTime: S.optional(S.String),
           errorCode: S.optional(S.String),
+          errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataExecutionStatus" });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          dataExecutionStatus: S.optional(__S(133, __c4, 5)),
-          columns: S.optional(__S(132, __c4, 4)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataSourceSheetProperties" });
+      ).annotate({ identifier: "DataSourceColumnReference" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rowGroupControlAfter: S.optional(S.Boolean),
+          rowCount: S.optional(S.Number),
+          frozenRowCount: S.optional(S.Number),
+          columnCount: S.optional(S.Number),
+          frozenColumnCount: S.optional(S.Number),
+          columnGroupControlAfter: S.optional(S.Boolean),
+          hideGridlines: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GridProperties" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          formula: S.optional(S.String),
+          reference: S.optional(__S(131, __c4, 3)),
+        }),
+      ).annotate({ identifier: "DataSourceColumn" });
+    case 6:
+      return S.Array(__S(133, __c4, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          frozenRowCount: S.optional(S.Number),
-          rowGroupControlAfter: S.optional(S.Boolean),
-          frozenColumnCount: S.optional(S.Number),
-          columnCount: S.optional(S.Number),
-          hideGridlines: S.optional(S.Boolean),
-          rowCount: S.optional(S.Number),
-          columnGroupControlAfter: S.optional(S.Boolean),
+          dataSourceId: S.optional(S.String),
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
+          columns: S.optional(__S(134, __c4, 6)),
         }),
-      ).annotate({ identifier: "GridProperties" });
+      ).annotate({ identifier: "DataSourceSheetProperties" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          sheetId: S.optional(S.Number),
           tabColorStyle: S.optional(__S(129, __c4, 1)),
-          hidden: S.optional(S.Boolean),
-          index: S.optional(S.Number),
           sheetType: S.optional(S.String),
-          dataSourceSheetProperties: S.optional(__S(134, __c4, 6)),
+          index: S.optional(S.Number),
+          rightToLeft: S.optional(S.Boolean),
+          sheetId: S.optional(S.Number),
           title: S.optional(S.String),
           tabColor: S.optional(__S(128, __c4, 0)),
-          gridProperties: S.optional(__S(135, __c4, 7)),
-          rightToLeft: S.optional(S.Boolean),
+          gridProperties: S.optional(__S(132, __c4, 4)),
+          dataSourceSheetProperties: S.optional(__S(135, __c4, 7)),
+          hidden: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SheetProperties" });
   }
@@ -4981,305 +4981,45 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(__S(128, __c4, 0)),
-          colorStyle: S.optional(__S(129, __c4, 1)),
+          maxIterations: S.optional(S.Number),
+          convergenceThreshold: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "EmbeddedObjectBorder" });
+      ).annotate({ identifier: "IterativeCalculationSettings" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          groups: S.optional(__S(896, __c28, 0)),
-          users: S.optional(__S(896, __c28, 0)),
-          domainUsersCanEdit: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Editors" });
-    case 2:
-      return S.Array(__S(992, __c31, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          warningOnly: S.optional(S.Boolean),
-          editors: S.optional(__S(161, __c5, 1)),
-          tableId: S.optional(S.String),
-          requestingUserCanEdit: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          namedRangeId: S.optional(S.String),
-          unprotectedRanges: S.optional(__S(162, __c5, 2)),
-          range: S.optional(__S(992, __c31, 0)),
-          protectedRangeId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ProtectedRange" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          userEnteredValue: S.optional(S.String),
-          relativeDate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConditionValue" });
-    case 5:
-      return S.Array(__S(164, __c5, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(165, __c5, 5)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BooleanCondition" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          condition: S.optional(__S(166, __c5, 6)),
-          hiddenValues: S.optional(__S(896, __c28, 0)),
-          visibleForegroundColor: S.optional(__S(128, __c4, 0)),
-          visibleBackgroundColorStyle: S.optional(__S(129, __c4, 1)),
-          visibleForegroundColorStyle: S.optional(__S(129, __c4, 1)),
-          visibleBackgroundColor: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "FilterCriteria" });
-    case 8:
-      return S.Record(S.String, __S(167, __c5, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceColumnReference: S.optional(__S(130, __c4, 2)),
-          filterCriteria: S.optional(__S(167, __c5, 7)),
-          columnIndex: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FilterSpec" });
-    case 10:
-      return S.Array(__S(169, __c5, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          sortOrder: S.optional(S.String),
-          foregroundColorStyle: S.optional(__S(129, __c4, 1)),
-          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
-          dimensionIndex: S.optional(S.Number),
-          backgroundColor: S.optional(__S(128, __c4, 0)),
-          dataSourceColumnReference: S.optional(__S(130, __c4, 2)),
-          foregroundColor: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "SortSpec" });
-    case 12:
-      return S.Array(__S(171, __c5, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          tableId: S.optional(S.String),
-          criteria: S.optional(__S(168, __c5, 8)),
-          filterSpecs: S.optional(__S(170, __c5, 10)),
-          sortSpecs: S.optional(__S(172, __c5, 12)),
-          range: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "BasicFilter" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          headerColorStyle: S.optional(__S(129, __c4, 1)),
-          footerColor: S.optional(__S(128, __c4, 0)),
-          secondBandColorStyle: S.optional(__S(129, __c4, 1)),
-          footerColorStyle: S.optional(__S(129, __c4, 1)),
-          secondBandColor: S.optional(__S(128, __c4, 0)),
-          firstBandColorStyle: S.optional(__S(129, __c4, 1)),
-          headerColor: S.optional(__S(128, __c4, 0)),
-          firstBandColor: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "BandingProperties" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          columnProperties: S.optional(__S(174, __c5, 14)),
-          bandedRangeId: S.optional(S.Number),
-          range: S.optional(__S(992, __c31, 0)),
-          bandedRangeReference: S.optional(S.String),
-          rowProperties: S.optional(__S(174, __c5, 14)),
-        }),
-      ).annotate({ identifier: "BandedRange" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          columnIndex: S.optional(S.Number),
-          rowIndex: S.optional(S.Number),
-          sheetId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GridCoordinate" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(992, __c31, 0)),
-          name: S.optional(S.String),
-          namedRangeId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataSourceParameter" });
-    case 18:
-      return S.Array(__S(177, __c5, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          rawQuery: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryQuerySpec" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          tableId: S.optional(S.String),
-          tableProjectId: S.optional(S.String),
-          datasetId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryTableSpec" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.optional(S.String),
-          querySpec: S.optional(__S(179, __c5, 19)),
-          tableSpec: S.optional(__S(180, __c5, 20)),
-        }),
-      ).annotate({ identifier: "BigQueryDataSourceSpec" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          model: S.optional(S.String),
-          explore: S.optional(S.String),
-          instanceUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LookerDataSourceSpec" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: S.optional(__S(178, __c5, 18)),
-          bigQuery: S.optional(__S(181, __c5, 21)),
-          looker: S.optional(__S(182, __c5, 22)),
-        }),
-      ).annotate({ identifier: "DataSourceSpec" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceId: S.optional(S.String),
-          sheetId: S.optional(S.Number),
-          calculatedColumns: S.optional(__S(132, __c4, 4)),
-          spec: S.optional(__S(183, __c5, 23)),
-        }),
-      ).annotate({ identifier: "DataSource" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          me: S.optional(S.Boolean),
-          anonymous: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          user: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostAuthor" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          commentAction: S.optional(S.String),
-          contentHtml: S.optional(S.String),
-          createTime: S.optional(S.String),
-          content: S.optional(S.String),
-          assigneeEmail: S.optional(S.String),
-          fromCopiedSpreadsheet: S.optional(S.Boolean),
-          fromImportedSpreadsheet: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
-          author: S.optional(__S(185, __c5, 25)),
-          postId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Post" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          heightPixels: S.optional(S.Number),
-          offsetXPixels: S.optional(S.Number),
-          widthPixels: S.optional(S.Number),
-          anchorCell: S.optional(__S(176, __c5, 16)),
-          offsetYPixels: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "OverlayPosition" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          overlayPosition: S.optional(__S(187, __c5, 27)),
-          sheetId: S.optional(S.Number),
-          newSheet: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EmbeddedObjectPosition" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Link" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          link: S.optional(__S(189, __c5, 29)),
-          foregroundColor: S.optional(__S(128, __c4, 0)),
-          fontFamily: S.optional(S.String),
-          fontSize: S.optional(S.Number),
-          foregroundColorStyle: S.optional(__S(129, __c4, 1)),
-          bold: S.optional(S.Boolean),
-          strikethrough: S.optional(S.Boolean),
-          italic: S.optional(S.Boolean),
-          underline: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "TextFormat" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          backgroundColor: S.optional(__S(128, __c4, 0)),
-          columnIndex: S.optional(S.Number),
-          title: S.optional(S.String),
-          applyToPivotTables: S.optional(S.Boolean),
-          filterCriteria: S.optional(__S(167, __c5, 7)),
-          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
-          textFormat: S.optional(__S(190, __c5, 30)),
-          dataRange: S.optional(__S(992, __c31, 0)),
-          horizontalAlignment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SlicerSpec" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          position: S.optional(__S(188, __c5, 28)),
-          spec: S.optional(__S(191, __c5, 31)),
-          slicerId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Slicer" });
-    case 1:
-      return S.Array(__S(130, __c4, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          columnSelectionType: S.optional(S.String),
-          rowLimit: S.optional(S.Number),
-          dataExecutionStatus: S.optional(__S(133, __c4, 5)),
-          sortSpecs: S.optional(__S(172, __c5, 12)),
-          filterSpecs: S.optional(__S(170, __c5, 10)),
-          dataSourceId: S.optional(S.String),
-          columns: S.optional(__S(193, __c6, 1)),
-        }),
-      ).annotate({ identifier: "DataSourceTable" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          startIndex: S.optional(S.Number),
-          format: S.optional(__S(190, __c5, 30)),
-        }),
-      ).annotate({ identifier: "TextFormatRun" });
-    case 4:
-      return S.Array(__S(195, __c6, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           angle: S.optional(S.Number),
           vertical: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TextRotation" });
-    case 6:
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Link" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          link: S.optional(__S(162, __c5, 2)),
+          bold: S.optional(S.Boolean),
+          fontFamily: S.optional(S.String),
+          underline: S.optional(S.Boolean),
+          fontSize: S.optional(S.Number),
+          foregroundColor: S.optional(__S(128, __c4, 0)),
+          italic: S.optional(S.Boolean),
+          foregroundColorStyle: S.optional(__S(129, __c4, 1)),
+          strikethrough: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "TextFormat" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          pattern: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NumberFormat" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           color: S.optional(__S(128, __c4, 0)),
@@ -5288,436 +5028,646 @@ function __c6(j: number): any {
           width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Border" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          bottom: S.optional(__S(165, __c5, 5)),
+          right: S.optional(__S(165, __c5, 5)),
+          top: S.optional(__S(165, __c5, 5)),
+          left: S.optional(__S(165, __c5, 5)),
+        }),
+      ).annotate({ identifier: "Borders" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          left: S.optional(__S(198, __c6, 6)),
-          top: S.optional(__S(198, __c6, 6)),
-          right: S.optional(__S(198, __c6, 6)),
-          bottom: S.optional(__S(198, __c6, 6)),
-        }),
-      ).annotate({ identifier: "Borders" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
+          bottom: S.optional(S.Number),
           right: S.optional(S.Number),
           left: S.optional(S.Number),
-          bottom: S.optional(S.Number),
           top: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Padding" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          textRotation: S.optional(__S(161, __c5, 1)),
+          wrapStrategy: S.optional(S.String),
+          backgroundColor: S.optional(__S(128, __c4, 0)),
+          textFormat: S.optional(__S(163, __c5, 3)),
+          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
+          hyperlinkDisplayType: S.optional(S.String),
+          numberFormat: S.optional(__S(164, __c5, 4)),
+          borders: S.optional(__S(166, __c5, 6)),
+          padding: S.optional(__S(167, __c5, 7)),
+          verticalAlignment: S.optional(S.String),
+          textDirection: S.optional(S.String),
+          horizontalAlignment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CellFormat" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          pattern: S.optional(S.String),
-          type: S.optional(S.String),
+          color: S.optional(__S(129, __c4, 1)),
+          colorType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NumberFormat" });
+      ).annotate({ identifier: "ThemeColorPair" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          wrapStrategy: S.optional(S.String),
-          textRotation: S.optional(__S(197, __c6, 5)),
-          textDirection: S.optional(S.String),
-          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
-          verticalAlignment: S.optional(S.String),
-          borders: S.optional(__S(199, __c6, 7)),
-          horizontalAlignment: S.optional(S.String),
-          padding: S.optional(__S(200, __c6, 8)),
-          backgroundColor: S.optional(__S(128, __c4, 0)),
-          numberFormat: S.optional(__S(201, __c6, 9)),
-          textFormat: S.optional(__S(190, __c5, 30)),
-          hyperlinkDisplayType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CellFormat" });
+      return S.Array(__S(169, __c5, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(166, __c5, 6)),
-          showCustomUi: S.optional(S.Boolean),
-          strict: S.optional(S.Boolean),
-          inputMessage: S.optional(S.String),
+          primaryFontFamily: S.optional(S.String),
+          themeColors: S.optional(__S(170, __c5, 10)),
         }),
-      ).annotate({ identifier: "DataValidationRule" });
+      ).annotate({ identifier: "SpreadsheetTheme" });
     case 12:
+      return S.suspend(() =>
+        S.Struct({
+          timeZone: S.optional(S.String),
+          importFunctionsExternalUrlAccessAllowed: S.optional(S.Boolean),
+          locale: S.optional(S.String),
+          title: S.optional(S.String),
+          iterativeCalculationSettings: S.optional(__S(160, __c5, 0)),
+          defaultFormat: S.optional(__S(168, __c5, 8)),
+          autoRecalc: S.optional(S.String),
+          spreadsheetTheme: S.optional(__S(171, __c5, 11)),
+        }),
+      ).annotate({ identifier: "SpreadsheetProperties" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorValue" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          formulaValue: S.optional(S.String),
-          errorValue: S.optional(__S(204, __c6, 12)),
-          boolValue: S.optional(S.Boolean),
-          numberValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          formulaValue: S.optional(S.String),
+          numberValue: S.optional(S.Number),
+          errorValue: S.optional(__S(173, __c5, 13)),
         }),
       ).annotate({ identifier: "ExtendedValue" });
-    case 14:
-      return S.Array(__S(205, __c6, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(206, __c6, 14)),
-          groupName: S.optional(__S(205, __c6, 13)),
+          startIndex: S.optional(S.Number),
+          format: S.optional(__S(163, __c5, 3)),
         }),
-      ).annotate({ identifier: "ManualRuleGroup" });
+      ).annotate({ identifier: "TextFormatRun" });
     case 16:
-      return S.Array(__S(207, __c6, 15));
+      return S.Array(__S(175, __c5, 15));
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          groups: S.optional(__S(208, __c6, 16)),
-        }),
-      ).annotate({ identifier: "ManualRule" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.optional(S.Number),
-          end: S.optional(S.Number),
-          interval: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HistogramRule" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DateTimeRule" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          manualRule: S.optional(__S(209, __c6, 17)),
-          histogramRule: S.optional(__S(210, __c6, 18)),
-          dateTimeRule: S.optional(__S(211, __c6, 19)),
-        }),
-      ).annotate({ identifier: "PivotGroupRule" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          countLimit: S.optional(S.Number),
-          applyOrder: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PivotGroupLimit" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          valuesIndex: S.optional(S.Number),
-          buckets: S.optional(__S(206, __c6, 14)),
-        }),
-      ).annotate({ identifier: "PivotGroupSortValueBucket" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(205, __c6, 13)),
-          collapsed: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PivotGroupValueMetadata" });
-    case 24:
-      return S.Array(__S(215, __c6, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          dataSourceColumnReference: S.optional(__S(130, __c4, 2)),
-          sortOrder: S.optional(S.String),
-          showTotals: S.optional(S.Boolean),
-          groupRule: S.optional(__S(212, __c6, 20)),
-          groupLimit: S.optional(__S(213, __c6, 21)),
-          valueBucket: S.optional(__S(214, __c6, 22)),
-          valueMetadata: S.optional(__S(216, __c6, 24)),
-          repeatHeadings: S.optional(S.Boolean),
-          sourceColumnOffset: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PivotGroup" });
-    case 26:
-      return S.Array(__S(217, __c6, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          visibleByDefault: S.optional(S.Boolean),
-          condition: S.optional(__S(166, __c5, 6)),
-          visibleValues: S.optional(__S(896, __c28, 0)),
-        }),
-      ).annotate({ identifier: "PivotFilterCriteria" });
-    case 28:
-      return S.Record(S.String, __S(219, __c6, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceColumnReference: S.optional(__S(130, __c4, 2)),
-          columnOffsetIndex: S.optional(S.Number),
-          filterCriteria: S.optional(__S(219, __c6, 27)),
-        }),
-      ).annotate({ identifier: "PivotFilterSpec" });
-    case 30:
-      return S.Array(__S(221, __c6, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          calculatedDisplayType: S.optional(S.String),
-          summarizeFunction: S.optional(S.String),
-          sourceColumnOffset: S.optional(S.Number),
-          dataSourceColumnReference: S.optional(__S(130, __c4, 2)),
-          name: S.optional(S.String),
-          formula: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PivotValue" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(223, __c6, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          rows: S.optional(__S(218, __c6, 26)),
-          criteria: S.optional(__S(220, __c6, 28)),
-          filterSpecs: S.optional(__S(222, __c6, 30)),
-          values: S.optional(__S(224, __c7, 0)),
-          columns: S.optional(__S(218, __c6, 26)),
-          dataExecutionStatus: S.optional(__S(133, __c4, 5)),
-          valueLayout: S.optional(S.String),
-          dataSourceId: S.optional(S.String),
-          source: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "PivotTable" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceId: S.optional(S.String),
-          dataExecutionStatus: S.optional(__S(133, __c4, 5)),
-        }),
-      ).annotate({ identifier: "DataSourceFormula" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           displayFormat: S.optional(S.String),
           email: S.optional(S.String),
         }),
       ).annotate({ identifier: "PersonProperties" });
-    case 4:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           mimeType: S.optional(S.String),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "RichLinkProperties" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          personProperties: S.optional(__S(227, __c7, 3)),
-          richLinkProperties: S.optional(__S(228, __c7, 4)),
-        }),
-      ).annotate({ identifier: "Chip" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          startIndex: S.optional(S.Number),
-          chip: S.optional(__S(229, __c7, 5)),
-        }),
-      ).annotate({ identifier: "ChipRun" });
-    case 7:
-      return S.Array(__S(230, __c7, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          hyperlink: S.optional(S.String),
-          dataSourceTable: S.optional(__S(194, __c6, 2)),
-          textFormatRuns: S.optional(__S(196, __c6, 4)),
-          userEnteredFormat: S.optional(__S(202, __c6, 10)),
-          note: S.optional(S.String),
-          dataValidation: S.optional(__S(203, __c6, 11)),
-          userEnteredValue: S.optional(__S(205, __c6, 13)),
-          pivotTable: S.optional(__S(225, __c7, 1)),
-          dataSourceFormula: S.optional(__S(226, __c7, 2)),
-          effectiveFormat: S.optional(__S(202, __c6, 10)),
-          formattedValue: S.optional(S.String),
-          chipRuns: S.optional(__S(231, __c7, 7)),
-          effectiveValue: S.optional(__S(205, __c6, 13)),
-        }),
-      ).annotate({ identifier: "CellData" });
-    case 9:
-      return S.Array(__S(232, __c7, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(233, __c7, 9)),
-        }),
-      ).annotate({ identifier: "RowData" });
-    case 11:
-      return S.Array(__S(234, __c7, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          sortSpecs: S.optional(__S(172, __c5, 12)),
-          filterViewId: S.optional(S.Number),
-          tableId: S.optional(S.String),
-          range: S.optional(__S(992, __c31, 0)),
-          filterSpecs: S.optional(__S(170, __c5, 10)),
-          namedRangeId: S.optional(S.String),
-          criteria: S.optional(__S(168, __c5, 8)),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FilterView" });
-    case 13:
-      return S.Array(__S(352, __c11, 0));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          hiddenByUser: S.optional(S.Boolean),
-          dataSourceColumnReference: S.optional(__S(130, __c4, 2)),
-          developerMetadata: S.optional(__S(237, __c7, 13)),
-          hiddenByFilter: S.optional(S.Boolean),
-          pixelSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DimensionProperties" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          colorStyle: S.optional(__S(129, __c4, 1)),
-          type: S.optional(S.String),
-          color: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "InterpolationPoint" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          midpoint: S.optional(__S(239, __c7, 15)),
-          minpoint: S.optional(__S(239, __c7, 15)),
-          maxpoint: S.optional(__S(239, __c7, 15)),
-        }),
-      ).annotate({ identifier: "GradientRule" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(__S(202, __c6, 10)),
-          condition: S.optional(__S(166, __c5, 6)),
-        }),
-      ).annotate({ identifier: "BooleanRule" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          gradientRule: S.optional(__S(240, __c7, 16)),
-          booleanRule: S.optional(__S(241, __c7, 17)),
-          ranges: S.optional(__S(162, __c5, 2)),
-        }),
-      ).annotate({ identifier: "ConditionalFormatRule" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(166, __c5, 6)),
+          personProperties: S.optional(__S(177, __c5, 17)),
+          richLinkProperties: S.optional(__S(178, __c5, 18)),
         }),
-      ).annotate({ identifier: "TableColumnDataValidationRule" });
+      ).annotate({ identifier: "Chip" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          columnName: S.optional(S.String),
-          columnType: S.optional(S.String),
-          columnIndex: S.optional(S.Number),
-          dataValidationRule: S.optional(__S(243, __c7, 19)),
+          startIndex: S.optional(S.Number),
+          chip: S.optional(__S(179, __c5, 19)),
         }),
-      ).annotate({ identifier: "TableColumnProperties" });
+      ).annotate({ identifier: "ChipRun" });
     case 21:
-      return S.Array(__S(244, __c7, 20));
+      return S.Array(__S(180, __c5, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          firstBandColorStyle: S.optional(__S(129, __c4, 1)),
-          secondBandColorStyle: S.optional(__S(129, __c4, 1)),
-          footerColorStyle: S.optional(__S(129, __c4, 1)),
-          headerColorStyle: S.optional(__S(129, __c4, 1)),
+          dataSourceId: S.optional(S.String),
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
         }),
-      ).annotate({ identifier: "TableRowsProperties" });
+      ).annotate({ identifier: "DataSourceFormula" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          columnProperties: S.optional(__S(245, __c7, 21)),
+          dataSourceColumnReference: S.optional(__S(131, __c4, 3)),
+          summarizeFunction: S.optional(S.String),
+          formula: S.optional(S.String),
+          sourceColumnOffset: S.optional(S.Number),
+          name: S.optional(S.String),
+          calculatedDisplayType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PivotValue" });
+    case 24:
+      return S.Array(__S(183, __c5, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DateTimeRule" });
+    case 26:
+      return S.Array(__S(174, __c5, 14));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(186, __c5, 26)),
+          groupName: S.optional(__S(174, __c5, 14)),
+        }),
+      ).annotate({ identifier: "ManualRuleGroup" });
+    case 28:
+      return S.Array(__S(187, __c5, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          groups: S.optional(__S(188, __c5, 28)),
+        }),
+      ).annotate({ identifier: "ManualRule" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.optional(S.Number),
+          start: S.optional(S.Number),
+          interval: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HistogramRule" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          dateTimeRule: S.optional(__S(185, __c5, 25)),
+          manualRule: S.optional(__S(189, __c5, 29)),
+          histogramRule: S.optional(__S(190, __c5, 30)),
+        }),
+      ).annotate({ identifier: "PivotGroupRule" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          collapsed: S.optional(S.Boolean),
+          value: S.optional(__S(174, __c5, 14)),
+        }),
+      ).annotate({ identifier: "PivotGroupValueMetadata" });
+    case 1:
+      return S.Array(__S(192, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          countLimit: S.optional(S.Number),
+          applyOrder: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PivotGroupLimit" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          valuesIndex: S.optional(S.Number),
+          buckets: S.optional(__S(186, __c5, 26)),
+        }),
+      ).annotate({ identifier: "PivotGroupSortValueBucket" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          dataSourceColumnReference: S.optional(__S(131, __c4, 3)),
+          groupRule: S.optional(__S(191, __c5, 31)),
+          repeatHeadings: S.optional(S.Boolean),
+          sourceColumnOffset: S.optional(S.Number),
+          valueMetadata: S.optional(__S(193, __c6, 1)),
+          groupLimit: S.optional(__S(194, __c6, 2)),
+          valueBucket: S.optional(__S(195, __c6, 3)),
+          showTotals: S.optional(S.Boolean),
+          sortOrder: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PivotGroup" });
+    case 5:
+      return S.Array(__S(196, __c6, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          relativeDate: S.optional(S.String),
+          userEnteredValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConditionValue" });
+    case 7:
+      return S.Array(__S(198, __c6, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          values: S.optional(__S(199, __c6, 7)),
+        }),
+      ).annotate({ identifier: "BooleanCondition" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(200, __c6, 8)),
+          visibleValues: S.optional(__S(896, __c28, 0)),
+          visibleByDefault: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PivotFilterCriteria" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          columnOffsetIndex: S.optional(S.Number),
+          filterCriteria: S.optional(__S(201, __c6, 9)),
+          dataSourceColumnReference: S.optional(__S(131, __c4, 3)),
+        }),
+      ).annotate({ identifier: "PivotFilterSpec" });
+    case 11:
+      return S.Array(__S(202, __c6, 10));
+    case 12:
+      return S.Record(S.String, __S(201, __c6, 9));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(184, __c5, 24)),
+          columns: S.optional(__S(197, __c6, 5)),
+          source: S.optional(__S(992, __c31, 0)),
+          valueLayout: S.optional(S.String),
+          dataSourceId: S.optional(S.String),
+          rows: S.optional(__S(197, __c6, 5)),
+          filterSpecs: S.optional(__S(203, __c6, 11)),
+          criteria: S.optional(__S(204, __c6, 12)),
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
+        }),
+      ).annotate({ identifier: "PivotTable" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          inputMessage: S.optional(S.String),
+          showCustomUi: S.optional(S.Boolean),
+          condition: S.optional(__S(200, __c6, 8)),
+          strict: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DataValidationRule" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          visibleForegroundColorStyle: S.optional(__S(129, __c4, 1)),
+          hiddenValues: S.optional(__S(896, __c28, 0)),
+          visibleForegroundColor: S.optional(__S(128, __c4, 0)),
+          condition: S.optional(__S(200, __c6, 8)),
+          visibleBackgroundColorStyle: S.optional(__S(129, __c4, 1)),
+          visibleBackgroundColor: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "FilterCriteria" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          columnIndex: S.optional(S.Number),
+          filterCriteria: S.optional(__S(207, __c6, 15)),
+          dataSourceColumnReference: S.optional(__S(131, __c4, 3)),
+        }),
+      ).annotate({ identifier: "FilterSpec" });
+    case 17:
+      return S.Array(__S(208, __c6, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          foregroundColorStyle: S.optional(__S(129, __c4, 1)),
+          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
+          dataSourceColumnReference: S.optional(__S(131, __c4, 3)),
+          backgroundColor: S.optional(__S(128, __c4, 0)),
+          foregroundColor: S.optional(__S(128, __c4, 0)),
+          dimensionIndex: S.optional(S.Number),
+          sortOrder: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SortSpec" });
+    case 19:
+      return S.Array(__S(210, __c6, 18));
+    case 20:
+      return S.Array(__S(131, __c4, 3));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          filterSpecs: S.optional(__S(209, __c6, 17)),
+          sortSpecs: S.optional(__S(211, __c6, 19)),
+          rowLimit: S.optional(S.Number),
+          columnSelectionType: S.optional(S.String),
+          columns: S.optional(__S(212, __c6, 20)),
+          dataExecutionStatus: S.optional(__S(130, __c4, 2)),
+          dataSourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataSourceTable" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          userEnteredValue: S.optional(__S(174, __c5, 14)),
+          textFormatRuns: S.optional(__S(176, __c5, 16)),
+          chipRuns: S.optional(__S(181, __c5, 21)),
+          effectiveFormat: S.optional(__S(168, __c5, 8)),
+          dataSourceFormula: S.optional(__S(182, __c5, 22)),
+          hyperlink: S.optional(S.String),
+          note: S.optional(S.String),
+          userEnteredFormat: S.optional(__S(168, __c5, 8)),
+          pivotTable: S.optional(__S(205, __c6, 13)),
+          formattedValue: S.optional(S.String),
+          dataValidation: S.optional(__S(206, __c6, 14)),
+          dataSourceTable: S.optional(__S(213, __c6, 21)),
+          effectiveValue: S.optional(__S(174, __c5, 14)),
+        }),
+      ).annotate({ identifier: "CellData" });
+    case 23:
+      return S.Array(__S(214, __c6, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(215, __c6, 23)),
+        }),
+      ).annotate({ identifier: "RowData" });
+    case 25:
+      return S.Array(__S(216, __c6, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          sheetId: S.optional(S.Number),
+          columnIndex: S.optional(S.Number),
+          rowIndex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GridCoordinate" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(200, __c6, 8)),
+        }),
+      ).annotate({ identifier: "TableColumnDataValidationRule" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          dataValidationRule: S.optional(__S(219, __c6, 27)),
+          columnIndex: S.optional(S.Number),
+          columnName: S.optional(S.String),
+          columnType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TableColumnProperties" });
+    case 29:
+      return S.Array(__S(220, __c6, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          footerColorStyle: S.optional(__S(129, __c4, 1)),
+          secondBandColorStyle: S.optional(__S(129, __c4, 1)),
+          headerColorStyle: S.optional(__S(129, __c4, 1)),
+          firstBandColorStyle: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "TableRowsProperties" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          columnProperties: S.optional(__S(221, __c6, 29)),
+          rowsProperties: S.optional(__S(222, __c6, 30)),
           range: S.optional(__S(992, __c31, 0)),
-          rowsProperties: S.optional(__S(246, __c7, 22)),
           tableId: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Table" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namedRangeId: S.optional(S.String),
+          name: S.optional(S.String),
+          range: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "DataSourceParameter" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.optional(S.String),
+          explore: S.optional(S.String),
+          instanceUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LookerDataSourceSpec" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          rawQuery: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryQuerySpec" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          tableProjectId: S.optional(S.String),
+          tableId: S.optional(S.String),
+          datasetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryTableSpec" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          querySpec: S.optional(__S(227, __c7, 3)),
+          tableSpec: S.optional(__S(228, __c7, 4)),
+          projectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryDataSourceSpec" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(225, __c7, 1)),
+          looker: S.optional(__S(226, __c7, 2)),
+          bigQuery: S.optional(__S(229, __c7, 5)),
+        }),
+      ).annotate({ identifier: "DataSourceSpec" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          dataSourceId: S.optional(S.String),
+          spec: S.optional(__S(230, __c7, 6)),
+          calculatedColumns: S.optional(__S(134, __c4, 6)),
+          sheetId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DataSource" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          range: S.optional(__S(960, __c30, 0)),
+          depth: S.optional(S.Number),
+          collapsed: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DimensionGroup" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          colorStyle: S.optional(__S(129, __c4, 1)),
+          color: S.optional(__S(128, __c4, 0)),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterpolationPoint" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          midpoint: S.optional(__S(233, __c7, 9)),
+          minpoint: S.optional(__S(233, __c7, 9)),
+          maxpoint: S.optional(__S(233, __c7, 9)),
+        }),
+      ).annotate({ identifier: "GradientRule" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(200, __c6, 8)),
+          format: S.optional(__S(168, __c5, 8)),
+        }),
+      ).annotate({ identifier: "BooleanRule" });
+    case 12:
+      return S.Array(__S(992, __c31, 0));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          gradientRule: S.optional(__S(234, __c7, 10)),
+          booleanRule: S.optional(__S(235, __c7, 11)),
+          ranges: S.optional(__S(236, __c7, 12)),
+        }),
+      ).annotate({ identifier: "ConditionalFormatRule" });
+    case 14:
+      return S.Array(__S(352, __c11, 0));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          hiddenByUser: S.optional(S.Boolean),
+          pixelSize: S.optional(S.Number),
+          hiddenByFilter: S.optional(S.Boolean),
+          dataSourceColumnReference: S.optional(__S(131, __c4, 3)),
+          developerMetadata: S.optional(__S(238, __c7, 14)),
+        }),
+      ).annotate({ identifier: "DimensionProperties" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          minValue: S.optional(S.Number),
+          intervalSize: S.optional(S.Number),
+          maxValue: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ChartHistogramRule" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          dateTimeRule: S.optional(__S(185, __c5, 25)),
+          histogramRule: S.optional(__S(240, __c7, 16)),
+        }),
+      ).annotate({ identifier: "ChartGroupRule" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          sources: S.optional(__S(236, __c7, 12)),
+        }),
+      ).annotate({ identifier: "ChartSourceRange" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          groupRule: S.optional(__S(241, __c7, 17)),
+          columnReference: S.optional(__S(131, __c4, 3)),
+          aggregateType: S.optional(S.String),
+          sourceRange: S.optional(__S(242, __c7, 18)),
+        }),
+      ).annotate({ identifier: "ChartData" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          series: S.optional(__S(243, __c7, 19)),
+          bubbleBorderColor: S.optional(__S(128, __c4, 0)),
+          bubbleMinRadiusSize: S.optional(S.Number),
+          domain: S.optional(__S(243, __c7, 19)),
+          legendPosition: S.optional(S.String),
+          bubbleMaxRadiusSize: S.optional(S.Number),
+          bubbleOpacity: S.optional(S.Number),
+          bubbleSizes: S.optional(__S(243, __c7, 19)),
+          bubbleTextStyle: S.optional(__S(163, __c5, 3)),
+          bubbleBorderColorStyle: S.optional(__S(129, __c4, 1)),
+          groupIds: S.optional(__S(243, __c7, 19)),
+          bubbleLabels: S.optional(__S(243, __c7, 19)),
+        }),
+      ).annotate({ identifier: "BubbleChartSpec" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          pieHole: S.optional(S.Number),
+          domain: S.optional(__S(243, __c7, 19)),
+          threeDimensional: S.optional(S.Boolean),
+          legendPosition: S.optional(S.String),
+          series: S.optional(__S(243, __c7, 19)),
+        }),
+      ).annotate({ identifier: "PieChartSpec" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          size: S.optional(S.Number),
+          shape: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PointStyle" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          width: S.optional(S.Number),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LineStyle" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          intervalSize: S.optional(S.Number),
-          maxValue: S.optional(S.Number),
-          minValue: S.optional(S.Number),
+          colorStyle: S.optional(__S(129, __c4, 1)),
+          pointStyle: S.optional(__S(246, __c7, 22)),
+          index: S.optional(S.Number),
+          color: S.optional(__S(128, __c4, 0)),
         }),
-      ).annotate({ identifier: "ChartHistogramRule" });
+      ).annotate({ identifier: "BasicSeriesDataPointStyleOverride" });
     case 25:
-      return S.suspend(() =>
-        S.Struct({
-          dateTimeRule: S.optional(__S(211, __c6, 19)),
-          histogramRule: S.optional(__S(248, __c7, 24)),
-        }),
-      ).annotate({ identifier: "ChartGroupRule" });
+      return S.Array(__S(248, __c7, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(162, __c5, 2)),
+          textFormat: S.optional(__S(163, __c5, 3)),
+          customLabelData: S.optional(__S(243, __c7, 19)),
+          type: S.optional(S.String),
+          placement: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChartSourceRange" });
+      ).annotate({ identifier: "DataLabel" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          columnReference: S.optional(__S(130, __c4, 2)),
-          groupRule: S.optional(__S(249, __c7, 25)),
-          aggregateType: S.optional(S.String),
-          sourceRange: S.optional(__S(250, __c7, 26)),
+          series: S.optional(__S(243, __c7, 19)),
+          pointStyle: S.optional(__S(246, __c7, 22)),
+          lineStyle: S.optional(__S(247, __c7, 23)),
+          color: S.optional(__S(128, __c4, 0)),
+          styleOverrides: S.optional(__S(249, __c7, 25)),
+          type: S.optional(S.String),
+          targetAxis: S.optional(S.String),
+          dataLabel: S.optional(__S(250, __c7, 26)),
+          colorStyle: S.optional(__S(129, __c4, 1)),
         }),
-      ).annotate({ identifier: "ChartData" });
+      ).annotate({ identifier: "BasicChartSeries" });
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          maxValueColorStyle: S.optional(__S(129, __c4, 1)),
-          noDataColor: S.optional(__S(128, __c4, 0)),
-          minValueColor: S.optional(__S(128, __c4, 0)),
-          midValueColor: S.optional(__S(128, __c4, 0)),
-          maxValueColor: S.optional(__S(128, __c4, 0)),
-          midValueColorStyle: S.optional(__S(129, __c4, 1)),
-          minValueColorStyle: S.optional(__S(129, __c4, 1)),
-          noDataColorStyle: S.optional(__S(129, __c4, 1)),
-        }),
-      ).annotate({ identifier: "TreemapChartColorScale" });
+      return S.Array(__S(251, __c7, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          hintedLevels: S.optional(S.Number),
-          textFormat: S.optional(__S(190, __c5, 30)),
-          headerColorStyle: S.optional(__S(129, __c4, 1)),
-          parentLabels: S.optional(__S(251, __c7, 27)),
-          minValue: S.optional(S.Number),
-          labels: S.optional(__S(251, __c7, 27)),
-          colorScale: S.optional(__S(252, __c7, 28)),
-          colorData: S.optional(__S(251, __c7, 27)),
-          sizeData: S.optional(__S(251, __c7, 27)),
-          maxValue: S.optional(S.Number),
-          headerColor: S.optional(__S(128, __c4, 0)),
-          hideTooltips: S.optional(S.Boolean),
-          levels: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TreemapChartSpec" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
           reversed: S.optional(S.Boolean),
-          data: S.optional(__S(251, __c7, 27)),
+          domain: S.optional(__S(243, __c7, 19)),
         }),
-      ).annotate({ identifier: "CandlestickDomain" });
+      ).annotate({ identifier: "BasicChartDomain" });
+    case 30:
+      return S.Array(__S(253, __c7, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(251, __c7, 27)),
+          horizontalAlignment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CandlestickSeries" });
+      ).annotate({ identifier: "TextPosition" });
   }
 }
 function __c8(j: number): any {
@@ -5725,78 +5675,49 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          openSeries: S.optional(__S(255, __c7, 31)),
-          closeSeries: S.optional(__S(255, __c7, 31)),
-          lowSeries: S.optional(__S(255, __c7, 31)),
-          highSeries: S.optional(__S(255, __c7, 31)),
+          viewWindowMax: S.optional(S.Number),
+          viewWindowMode: S.optional(S.String),
+          viewWindowMin: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CandlestickData" });
+      ).annotate({ identifier: "ChartAxisViewWindowOptions" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(__S(254, __c7, 30)),
-          data: S.optional(__S(257, __c8, 1)),
+          format: S.optional(__S(163, __c5, 3)),
+          position: S.optional(S.String),
+          title: S.optional(S.String),
+          titleTextPosition: S.optional(__S(255, __c7, 31)),
+          viewWindowOptions: S.optional(__S(256, __c8, 0)),
         }),
-      ).annotate({ identifier: "CandlestickChartSpec" });
+      ).annotate({ identifier: "BasicChartAxis" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodeSize: S.optional(S.String),
-          labels: S.optional(__S(251, __c7, 27)),
-          parentLabels: S.optional(__S(251, __c7, 27)),
-          tooltips: S.optional(__S(251, __c7, 27)),
-          selectedNodeColor: S.optional(__S(128, __c4, 0)),
-          nodeColorStyle: S.optional(__S(129, __c4, 1)),
-          nodeColor: S.optional(__S(128, __c4, 0)),
-          selectedNodeColorStyle: S.optional(__S(129, __c4, 1)),
+          compareMode: S.optional(S.String),
+          threeDimensional: S.optional(S.Boolean),
+          headerCount: S.optional(S.Number),
+          series: S.optional(__S(252, __c7, 28)),
+          legendPosition: S.optional(S.String),
+          totalDataLabel: S.optional(__S(250, __c7, 26)),
+          domains: S.optional(__S(254, __c7, 30)),
+          lineSmoothing: S.optional(S.Boolean),
+          interpolateNulls: S.optional(S.Boolean),
+          axis: S.optional(__S(258, __c8, 2)),
+          chartType: S.optional(S.String),
+          stackedType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OrgChartSpec" });
+      ).annotate({ identifier: "BasicChartSpec" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(251, __c7, 27)),
-          barColorStyle: S.optional(__S(129, __c4, 1)),
-          barColor: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "HistogramSeries" });
-    case 5:
-      return S.Array(__S(260, __c8, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          showItemDividers: S.optional(S.Boolean),
-          series: S.optional(__S(261, __c8, 5)),
-          outlierPercentile: S.optional(S.Number),
-          legendPosition: S.optional(S.String),
-          bucketSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HistogramChartSpec" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          horizontalAlignment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TextPosition" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          textFormat: S.optional(__S(190, __c5, 30)),
-          customLabelData: S.optional(__S(251, __c7, 27)),
-          placement: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataLabel" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           label: S.optional(S.String),
-          color: S.optional(__S(128, __c4, 0)),
           colorStyle: S.optional(__S(129, __c4, 1)),
+          color: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "WaterfallChartColumnStyle" });
-    case 10:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           dataIsSubtotal: S.optional(S.Boolean),
@@ -5804,178 +5725,258 @@ function __c8(j: number): any {
           subtotalIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "WaterfallChartCustomSubtotal" });
+    case 6:
+      return S.Array(__S(261, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          negativeColumnsStyle: S.optional(__S(260, __c8, 4)),
+          dataLabel: S.optional(__S(250, __c7, 26)),
+          customSubtotals: S.optional(__S(262, __c8, 6)),
+          hideTrailingSubtotal: S.optional(S.Boolean),
+          data: S.optional(__S(243, __c7, 19)),
+          positiveColumnsStyle: S.optional(__S(260, __c8, 4)),
+          subtotalColumnsStyle: S.optional(__S(260, __c8, 4)),
+        }),
+      ).annotate({ identifier: "WaterfallChartSeries" });
+    case 8:
+      return S.Array(__S(263, __c8, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(243, __c7, 19)),
+          reversed: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WaterfallChartDomain" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          hideConnectorLines: S.optional(S.Boolean),
+          series: S.optional(__S(264, __c8, 8)),
+          connectorLineStyle: S.optional(__S(247, __c7, 23)),
+          domain: S.optional(__S(265, __c8, 9)),
+          totalDataLabel: S.optional(__S(250, __c7, 26)),
+          firstValueIsTotal: S.optional(S.Boolean),
+          stackedType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WaterfallChartSpec" });
     case 11:
-      return S.Array(__S(266, __c8, 10));
+      return S.suspend(() =>
+        S.Struct({
+          midValueColorStyle: S.optional(__S(129, __c4, 1)),
+          minValueColor: S.optional(__S(128, __c4, 0)),
+          minValueColorStyle: S.optional(__S(129, __c4, 1)),
+          noDataColorStyle: S.optional(__S(129, __c4, 1)),
+          noDataColor: S.optional(__S(128, __c4, 0)),
+          maxValueColor: S.optional(__S(128, __c4, 0)),
+          midValueColor: S.optional(__S(128, __c4, 0)),
+          maxValueColorStyle: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "TreemapChartColorScale" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(251, __c7, 27)),
-          positiveColumnsStyle: S.optional(__S(265, __c8, 9)),
-          hideTrailingSubtotal: S.optional(S.Boolean),
-          dataLabel: S.optional(__S(264, __c8, 8)),
-          subtotalColumnsStyle: S.optional(__S(265, __c8, 9)),
-          customSubtotals: S.optional(__S(267, __c8, 11)),
-          negativeColumnsStyle: S.optional(__S(265, __c8, 9)),
+          labels: S.optional(__S(243, __c7, 19)),
+          parentLabels: S.optional(__S(243, __c7, 19)),
+          hintedLevels: S.optional(S.Number),
+          colorData: S.optional(__S(243, __c7, 19)),
+          sizeData: S.optional(__S(243, __c7, 19)),
+          maxValue: S.optional(S.Number),
+          colorScale: S.optional(__S(267, __c8, 11)),
+          minValue: S.optional(S.Number),
+          levels: S.optional(S.Number),
+          headerColorStyle: S.optional(__S(129, __c4, 1)),
+          hideTooltips: S.optional(S.Boolean),
+          textFormat: S.optional(__S(163, __c5, 3)),
+          headerColor: S.optional(__S(128, __c4, 0)),
         }),
-      ).annotate({ identifier: "WaterfallChartSeries" });
+      ).annotate({ identifier: "TreemapChartSpec" });
     case 13:
-      return S.Array(__S(268, __c8, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          width: S.optional(S.Number),
-          type: S.optional(S.String),
+          barColorStyle: S.optional(__S(129, __c4, 1)),
+          barColor: S.optional(__S(128, __c4, 0)),
+          data: S.optional(__S(243, __c7, 19)),
         }),
-      ).annotate({ identifier: "LineStyle" });
+      ).annotate({ identifier: "HistogramSeries" });
+    case 14:
+      return S.Array(__S(269, __c8, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          firstValueIsTotal: S.optional(S.Boolean),
-          totalDataLabel: S.optional(__S(264, __c8, 8)),
-          stackedType: S.optional(S.String),
-          hideConnectorLines: S.optional(S.Boolean),
-          series: S.optional(__S(269, __c8, 13)),
-          connectorLineStyle: S.optional(__S(270, __c8, 14)),
-          domain: S.optional(__S(254, __c7, 30)),
+          legendPosition: S.optional(S.String),
+          series: S.optional(__S(270, __c8, 14)),
+          outlierPercentile: S.optional(S.Number),
+          showItemDividers: S.optional(S.Boolean),
+          bucketSize: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "WaterfallChartSpec" });
+      ).annotate({ identifier: "HistogramChartSpec" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          reversed: S.optional(S.Boolean),
-          domain: S.optional(__S(251, __c7, 27)),
-        }),
-      ).annotate({ identifier: "BasicChartDomain" });
-    case 17:
-      return S.Array(__S(272, __c8, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          viewWindowMin: S.optional(S.Number),
-          viewWindowMax: S.optional(S.Number),
-          viewWindowMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChartAxisViewWindowOptions" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          position: S.optional(S.String),
-          format: S.optional(__S(190, __c5, 30)),
-          titleTextPosition: S.optional(__S(263, __c8, 7)),
-          viewWindowOptions: S.optional(__S(274, __c8, 18)),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BasicChartAxis" });
-    case 20:
-      return S.Array(__S(275, __c8, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          size: S.optional(S.Number),
-          shape: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PointStyle" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.optional(S.Number),
-          color: S.optional(__S(128, __c4, 0)),
-          colorStyle: S.optional(__S(129, __c4, 1)),
-          pointStyle: S.optional(__S(277, __c8, 21)),
-        }),
-      ).annotate({ identifier: "BasicSeriesDataPointStyleOverride" });
-    case 23:
-      return S.Array(__S(278, __c8, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          dataLabel: S.optional(__S(264, __c8, 8)),
-          colorStyle: S.optional(__S(129, __c4, 1)),
-          targetAxis: S.optional(S.String),
-          series: S.optional(__S(251, __c7, 27)),
-          type: S.optional(S.String),
-          color: S.optional(__S(128, __c4, 0)),
-          lineStyle: S.optional(__S(270, __c8, 14)),
-          pointStyle: S.optional(__S(277, __c8, 21)),
-          styleOverrides: S.optional(__S(279, __c8, 23)),
-        }),
-      ).annotate({ identifier: "BasicChartSeries" });
-    case 25:
-      return S.Array(__S(280, __c8, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          headerCount: S.optional(S.Number),
-          domains: S.optional(__S(273, __c8, 17)),
-          axis: S.optional(__S(276, __c8, 20)),
-          interpolateNulls: S.optional(S.Boolean),
-          compareMode: S.optional(S.String),
-          lineSmoothing: S.optional(S.Boolean),
-          chartType: S.optional(S.String),
-          series: S.optional(__S(281, __c8, 25)),
-          legendPosition: S.optional(S.String),
-          totalDataLabel: S.optional(__S(264, __c8, 8)),
-          threeDimensional: S.optional(S.Boolean),
-          stackedType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BasicChartSpec" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          bubbleBorderColor: S.optional(__S(128, __c4, 0)),
-          bubbleSizes: S.optional(__S(251, __c7, 27)),
-          bubbleTextStyle: S.optional(__S(190, __c5, 30)),
-          bubbleLabels: S.optional(__S(251, __c7, 27)),
-          legendPosition: S.optional(S.String),
-          bubbleMaxRadiusSize: S.optional(S.Number),
-          bubbleOpacity: S.optional(S.Number),
-          bubbleMinRadiusSize: S.optional(S.Number),
-          domain: S.optional(__S(251, __c7, 27)),
-          groupIds: S.optional(__S(251, __c7, 27)),
-          bubbleBorderColorStyle: S.optional(__S(129, __c4, 1)),
-          series: S.optional(__S(251, __c7, 27)),
-        }),
-      ).annotate({ identifier: "BubbleChartSpec" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          textFormat: S.optional(__S(190, __c5, 30)),
-          position: S.optional(__S(263, __c8, 7)),
+          position: S.optional(__S(255, __c7, 31)),
+          textFormat: S.optional(__S(163, __c5, 3)),
         }),
       ).annotate({ identifier: "KeyValueFormat" });
-    case 29:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          comparisonType: S.optional(S.String),
+          textFormat: S.optional(__S(163, __c5, 3)),
+          position: S.optional(__S(255, __c7, 31)),
           negativeColorStyle: S.optional(__S(129, __c4, 1)),
-          negativeColor: S.optional(__S(128, __c4, 0)),
-          textFormat: S.optional(__S(190, __c5, 30)),
-          positiveColorStyle: S.optional(__S(129, __c4, 1)),
           description: S.optional(S.String),
+          negativeColor: S.optional(__S(128, __c4, 0)),
+          comparisonType: S.optional(S.String),
+          positiveColorStyle: S.optional(__S(129, __c4, 1)),
           positiveColor: S.optional(__S(128, __c4, 0)),
-          position: S.optional(__S(263, __c8, 7)),
         }),
       ).annotate({ identifier: "BaselineValueFormat" });
-    case 30:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           prefix: S.optional(S.String),
           suffix: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChartCustomNumberFormatOptions" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          baselineValueData: S.optional(__S(243, __c7, 19)),
+          numberFormatSource: S.optional(S.String),
+          keyValueData: S.optional(__S(243, __c7, 19)),
+          aggregateType: S.optional(S.String),
+          keyValueFormat: S.optional(__S(272, __c8, 16)),
+          scaleFactor: S.optional(S.Number),
+          baselineValueFormat: S.optional(__S(273, __c8, 17)),
+          customFormatOptions: S.optional(__S(274, __c8, 18)),
+        }),
+      ).annotate({ identifier: "ScorecardChartSpec" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(243, __c7, 19)),
+        }),
+      ).annotate({ identifier: "CandlestickSeries" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          openSeries: S.optional(__S(276, __c8, 20)),
+          highSeries: S.optional(__S(276, __c8, 20)),
+          lowSeries: S.optional(__S(276, __c8, 20)),
+          closeSeries: S.optional(__S(276, __c8, 20)),
+        }),
+      ).annotate({ identifier: "CandlestickData" });
+    case 22:
+      return S.Array(__S(277, __c8, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(__S(265, __c8, 9)),
+          data: S.optional(__S(278, __c8, 22)),
+        }),
+      ).annotate({ identifier: "CandlestickChartSpec" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          parentLabels: S.optional(__S(243, __c7, 19)),
+          selectedNodeColorStyle: S.optional(__S(129, __c4, 1)),
+          nodeColorStyle: S.optional(__S(129, __c4, 1)),
+          nodeSize: S.optional(S.String),
+          labels: S.optional(__S(243, __c7, 19)),
+          nodeColor: S.optional(__S(128, __c4, 0)),
+          selectedNodeColor: S.optional(__S(128, __c4, 0)),
+          tooltips: S.optional(__S(243, __c7, 19)),
+        }),
+      ).annotate({ identifier: "OrgChartSpec" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          hiddenDimensionStrategy: S.optional(S.String),
+          backgroundColor: S.optional(__S(128, __c4, 0)),
+          bubbleChart: S.optional(__S(244, __c7, 20)),
+          sortSpecs: S.optional(__S(211, __c6, 19)),
+          dataSourceChartProperties: S.optional(__S(182, __c5, 22)),
+          pieChart: S.optional(__S(245, __c7, 21)),
+          basicChart: S.optional(__S(259, __c8, 3)),
+          waterfallChart: S.optional(__S(266, __c8, 10)),
+          filterSpecs: S.optional(__S(209, __c6, 17)),
+          title: S.optional(S.String),
+          subtitleTextFormat: S.optional(__S(163, __c5, 3)),
+          treemapChart: S.optional(__S(268, __c8, 12)),
+          subtitleTextPosition: S.optional(__S(255, __c7, 31)),
+          histogramChart: S.optional(__S(271, __c8, 15)),
+          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
+          subtitle: S.optional(S.String),
+          altText: S.optional(S.String),
+          maximized: S.optional(S.Boolean),
+          scorecardChart: S.optional(__S(275, __c8, 19)),
+          fontName: S.optional(S.String),
+          titleTextFormat: S.optional(__S(163, __c5, 3)),
+          candlestickChart: S.optional(__S(279, __c8, 23)),
+          orgChart: S.optional(__S(280, __c8, 24)),
+          titleTextPosition: S.optional(__S(255, __c7, 31)),
+        }),
+      ).annotate({ identifier: "ChartSpec" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          groups: S.optional(__S(896, __c28, 0)),
+          domainUsersCanEdit: S.optional(S.Boolean),
+          users: S.optional(__S(896, __c28, 0)),
+        }),
+      ).annotate({ identifier: "Editors" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          namedRangeId: S.optional(S.String),
+          protectedRangeId: S.optional(S.Number),
+          requestingUserCanEdit: S.optional(S.Boolean),
+          warningOnly: S.optional(S.Boolean),
+          editors: S.optional(__S(282, __c8, 26)),
+          range: S.optional(__S(992, __c31, 0)),
+          unprotectedRanges: S.optional(__S(236, __c7, 12)),
+          tableId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProtectedRange" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          firstBandColor: S.optional(__S(128, __c4, 0)),
+          secondBandColor: S.optional(__S(128, __c4, 0)),
+          firstBandColorStyle: S.optional(__S(129, __c4, 1)),
+          footerColorStyle: S.optional(__S(129, __c4, 1)),
+          headerColor: S.optional(__S(128, __c4, 0)),
+          headerColorStyle: S.optional(__S(129, __c4, 1)),
+          footerColor: S.optional(__S(128, __c4, 0)),
+          secondBandColorStyle: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "BandingProperties" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          columnProperties: S.optional(__S(284, __c8, 28)),
+          range: S.optional(__S(992, __c31, 0)),
+          rowProperties: S.optional(__S(284, __c8, 28)),
+          bandedRangeId: S.optional(S.Number),
+          bandedRangeReference: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BandedRange" });
+    case 30:
+      return S.Record(S.String, __S(207, __c6, 15));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          keyValueData: S.optional(__S(251, __c7, 27)),
-          scaleFactor: S.optional(S.Number),
-          keyValueFormat: S.optional(__S(284, __c8, 28)),
-          baselineValueFormat: S.optional(__S(285, __c8, 29)),
-          numberFormatSource: S.optional(S.String),
-          aggregateType: S.optional(S.String),
-          baselineValueData: S.optional(__S(251, __c7, 27)),
-          customFormatOptions: S.optional(__S(286, __c8, 30)),
+          criteria: S.optional(__S(286, __c8, 30)),
+          range: S.optional(__S(992, __c31, 0)),
+          namedRangeId: S.optional(S.String),
+          sortSpecs: S.optional(__S(211, __c6, 19)),
+          filterViewId: S.optional(S.Number),
+          title: S.optional(S.String),
+          tableId: S.optional(S.String),
+          filterSpecs: S.optional(__S(209, __c6, 17)),
         }),
-      ).annotate({ identifier: "ScorecardChartSpec" });
+      ).annotate({ identifier: "FilterView" });
   }
 }
 function __c9(j: number): any {
@@ -5983,243 +5984,252 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(__S(251, __c7, 27)),
-          threeDimensional: S.optional(S.Boolean),
-          pieHole: S.optional(S.Number),
-          legendPosition: S.optional(S.String),
-          series: S.optional(__S(251, __c7, 27)),
+          me: S.optional(S.Boolean),
+          user: S.optional(S.String),
+          anonymous: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PieChartSpec" });
+      ).annotate({ identifier: "PostAuthor" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hiddenDimensionStrategy: S.optional(S.String),
-          filterSpecs: S.optional(__S(170, __c5, 10)),
-          altText: S.optional(S.String),
-          maximized: S.optional(S.Boolean),
-          dataSourceChartProperties: S.optional(__S(226, __c7, 2)),
-          treemapChart: S.optional(__S(253, __c7, 29)),
-          candlestickChart: S.optional(__S(258, __c8, 2)),
-          orgChart: S.optional(__S(259, __c8, 3)),
-          subtitleTextFormat: S.optional(__S(190, __c5, 30)),
-          histogramChart: S.optional(__S(262, __c8, 6)),
-          subtitle: S.optional(S.String),
-          titleTextPosition: S.optional(__S(263, __c8, 7)),
-          waterfallChart: S.optional(__S(271, __c8, 15)),
-          basicChart: S.optional(__S(282, __c8, 26)),
-          title: S.optional(S.String),
-          bubbleChart: S.optional(__S(283, __c8, 27)),
-          backgroundColor: S.optional(__S(128, __c4, 0)),
-          scorecardChart: S.optional(__S(287, __c8, 31)),
-          subtitleTextPosition: S.optional(__S(263, __c8, 7)),
-          sortSpecs: S.optional(__S(172, __c5, 12)),
-          pieChart: S.optional(__S(288, __c9, 0)),
-          titleTextFormat: S.optional(__S(190, __c5, 30)),
-          fontName: S.optional(S.String),
-          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
+          updateTime: S.optional(S.String),
+          contentHtml: S.optional(S.String),
+          postId: S.optional(S.String),
+          assigneeEmail: S.optional(S.String),
+          author: S.optional(__S(288, __c9, 0)),
+          commentAction: S.optional(S.String),
+          content: S.optional(S.String),
+          fromCopiedSpreadsheet: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+          fromImportedSpreadsheet: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ChartSpec" });
+      ).annotate({ identifier: "Post" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(289, __c9, 1)),
-          position: S.optional(__S(188, __c5, 28)),
-          chartId: S.optional(S.Number),
-          border: S.optional(__S(160, __c5, 0)),
+          widthPixels: S.optional(S.Number),
+          anchorCell: S.optional(__S(218, __c6, 26)),
+          offsetXPixels: S.optional(S.Number),
+          heightPixels: S.optional(S.Number),
+          offsetYPixels: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "EmbeddedChart" });
+      ).annotate({ identifier: "OverlayPosition" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxIterations: S.optional(S.Number),
-          convergenceThreshold: S.optional(S.Number),
+          sheetId: S.optional(S.Number),
+          newSheet: S.optional(S.Boolean),
+          overlayPosition: S.optional(__S(290, __c9, 2)),
         }),
-      ).annotate({ identifier: "IterativeCalculationSettings" });
+      ).annotate({ identifier: "EmbeddedObjectPosition" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(__S(129, __c4, 1)),
-          colorType: S.optional(S.String),
+          colorStyle: S.optional(__S(129, __c4, 1)),
+          color: S.optional(__S(128, __c4, 0)),
         }),
-      ).annotate({ identifier: "ThemeColorPair" });
+      ).annotate({ identifier: "EmbeddedObjectBorder" });
     case 5:
-      return S.Array(__S(292, __c9, 4));
+      return S.suspend(() =>
+        S.Struct({
+          spec: S.optional(__S(281, __c8, 25)),
+          position: S.optional(__S(291, __c9, 3)),
+          chartId: S.optional(S.Number),
+          border: S.optional(__S(292, __c9, 4)),
+        }),
+      ).annotate({ identifier: "EmbeddedChart" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          primaryFontFamily: S.optional(S.String),
-          themeColors: S.optional(__S(293, __c9, 5)),
+          namedRangeId: S.optional(S.String),
+          range: S.optional(__S(992, __c31, 0)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SpreadsheetTheme" });
+      ).annotate({ identifier: "NamedRange" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          defaultFormat: S.optional(__S(202, __c6, 10)),
-          title: S.optional(S.String),
-          autoRecalc: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          iterativeCalculationSettings: S.optional(__S(291, __c9, 3)),
-          spreadsheetTheme: S.optional(__S(294, __c9, 6)),
-          importFunctionsExternalUrlAccessAllowed: S.optional(S.Boolean),
-          locale: S.optional(S.String),
+          sortSpecs: S.optional(__S(211, __c6, 19)),
+          tableId: S.optional(S.String),
+          range: S.optional(__S(992, __c31, 0)),
+          filterSpecs: S.optional(__S(209, __c6, 17)),
+          criteria: S.optional(__S(286, __c8, 30)),
         }),
-      ).annotate({ identifier: "SpreadsheetProperties" });
+      ).annotate({ identifier: "BasicFilter" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          collapsed: S.optional(S.Boolean),
-          depth: S.optional(S.Number),
-          range: S.optional(__S(960, __c30, 0)),
+          horizontalAlignment: S.optional(S.String),
+          dataRange: S.optional(__S(992, __c31, 0)),
+          textFormat: S.optional(__S(163, __c5, 3)),
+          title: S.optional(S.String),
+          applyToPivotTables: S.optional(S.Boolean),
+          columnIndex: S.optional(S.Number),
+          backgroundColor: S.optional(__S(128, __c4, 0)),
+          filterCriteria: S.optional(__S(207, __c6, 15)),
+          backgroundColorStyle: S.optional(__S(129, __c4, 1)),
         }),
-      ).annotate({ identifier: "DimensionGroup" });
+      ).annotate({ identifier: "SlicerSpec" });
     case 9:
-      return S.Array(__S(296, __c9, 8));
-    case 10:
-      return S.Array(__S(186, __c5, 26));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          replies: S.optional(__S(298, __c9, 10)),
-          status: S.optional(S.String),
-          headPost: S.optional(__S(186, __c5, 26)),
-          plainTextQuote: S.optional(S.String),
-          commentId: S.optional(S.String),
-          anchorId: S.optional(S.String),
+          position: S.optional(__S(291, __c9, 3)),
+          spec: S.optional(__S(296, __c9, 8)),
+          slicerId: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CommentThread" });
+      ).annotate({ identifier: "Slicer" });
+    case 10:
+      return S.Array(__S(232, __c7, 8));
+    case 11:
+      return S.Array(__S(289, __c9, 1));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          nanos: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          minutes: S.optional(S.Number),
+          status: S.optional(S.String),
+          replies: S.optional(__S(299, __c9, 11)),
+          plainTextQuote: S.optional(S.String),
+          anchorId: S.optional(S.String),
+          headPost: S.optional(__S(289, __c9, 1)),
+          commentId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeOfDay" });
+      ).annotate({ identifier: "CommentThread" });
     case 13:
-      return S.Array(S.Number);
+      return S.Array(__S(294, __c9, 6));
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(__S(300, __c9, 12)),
-          daysOfMonth: S.optional(__S(301, __c9, 13)),
-        }),
-      ).annotate({ identifier: "DataSourceRefreshMonthlySchedule" });
+      return S.Array(__S(300, __c9, 12));
     case 15:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(__S(300, __c9, 12)),
-        }),
-      ).annotate({ identifier: "DataSourceRefreshDailySchedule" });
+      return S.Array(__S(231, __c7, 7));
     case 16:
-      return S.Array(S.String);
+      return S.Array(__S(287, __c8, 31));
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          daysOfWeek: S.optional(__S(304, __c9, 16)),
-          startTime: S.optional(__S(300, __c9, 12)),
-        }),
-      ).annotate({ identifier: "DataSourceRefreshWeeklySchedule" });
+      return S.Array(__S(283, __c8, 27));
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Interval" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          monthlySchedule: S.optional(__S(302, __c9, 14)),
-          enabled: S.optional(S.Boolean),
-          dailySchedule: S.optional(__S(303, __c9, 15)),
-          weeklySchedule: S.optional(__S(305, __c9, 17)),
-          refreshScope: S.optional(S.String),
-          nextRun: S.optional(__S(306, __c9, 18)),
-        }),
-      ).annotate({ identifier: "DataSourceRefreshSchedule" });
-    case 20:
-      return S.Array(__S(307, __c9, 19));
-    case 21:
-      return S.Array(__S(299, __c9, 11));
-    case 22:
-      return S.Array(__S(184, __c5, 24));
-    case 23:
-      return S.Array(__S(163, __c5, 3));
-    case 24:
-      return S.Array(__S(247, __c7, 23));
-    case 25:
       return S.suspend(() =>
         S.Struct({
           range: S.optional(__S(992, __c31, 0)),
           anchorId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentAnchor" });
-    case 26:
-      return S.Array(__S(313, __c9, 25));
-    case 27:
-      return S.Array(__S(175, __c5, 15));
-    case 28:
-      return S.Array(__S(238, __c7, 14));
-    case 29:
+    case 19:
+      return S.Array(__S(306, __c9, 18));
+    case 20:
+      return S.Array(__S(237, __c7, 13));
+    case 21:
+      return S.Array(__S(239, __c7, 15));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          columnMetadata: S.optional(__S(316, __c9, 28)),
-          rowData: S.optional(__S(235, __c7, 11)),
-          startRow: S.optional(S.Number),
+          columnMetadata: S.optional(__S(309, __c9, 21)),
+          rowMetadata: S.optional(__S(309, __c9, 21)),
+          rowData: S.optional(__S(217, __c6, 25)),
           startColumn: S.optional(S.Number),
-          rowMetadata: S.optional(__S(316, __c9, 28)),
+          startRow: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GridData" });
+    case 23:
+      return S.Array(__S(310, __c9, 22));
+    case 24:
+      return S.Array(__S(293, __c9, 5));
+    case 25:
+      return S.Array(__S(297, __c9, 9));
+    case 26:
+      return S.Array(__S(285, __c8, 29));
+    case 27:
+      return S.Array(__S(223, __c6, 31));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          filterViews: S.optional(__S(304, __c9, 16)),
+          protectedRanges: S.optional(__S(305, __c9, 17)),
+          commentAnchors: S.optional(__S(307, __c9, 19)),
+          conditionalFormats: S.optional(__S(308, __c9, 20)),
+          columnGroups: S.optional(__S(298, __c9, 10)),
+          data: S.optional(__S(311, __c9, 23)),
+          merges: S.optional(__S(236, __c7, 12)),
+          basicFilter: S.optional(__S(295, __c9, 7)),
+          charts: S.optional(__S(312, __c9, 24)),
+          developerMetadata: S.optional(__S(238, __c7, 14)),
+          slicers: S.optional(__S(313, __c9, 25)),
+          bandedRanges: S.optional(__S(314, __c9, 26)),
+          tables: S.optional(__S(315, __c9, 27)),
+          rowGroups: S.optional(__S(298, __c9, 10)),
+          properties: S.optional(__S(136, __c4, 8)),
+        }),
+      ).annotate({ identifier: "Sheet" });
+    case 29:
+      return S.Array(__S(316, __c9, 28));
     case 30:
-      return S.Array(__S(317, __c9, 29));
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Interval" });
     case 31:
-      return S.Array(__S(236, __c7, 12));
+      return S.suspend(() =>
+        S.Struct({
+          minutes: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TimeOfDay" });
   }
 }
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(290, __c9, 2));
+      return S.Array(S.Number);
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(__S(319, __c9, 31)),
+          daysOfMonth: S.optional(__S(320, __c10, 0)),
+        }),
+      ).annotate({ identifier: "DataSourceRefreshMonthlySchedule" });
     case 2:
-      return S.Array(__S(242, __c7, 18));
+      return S.Array(S.String);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          protectedRanges: S.optional(__S(311, __c9, 23)),
-          tables: S.optional(__S(312, __c9, 24)),
-          commentAnchors: S.optional(__S(314, __c9, 26)),
-          columnGroups: S.optional(__S(297, __c9, 9)),
-          bandedRanges: S.optional(__S(315, __c9, 27)),
-          data: S.optional(__S(318, __c9, 30)),
-          filterViews: S.optional(__S(319, __c9, 31)),
-          charts: S.optional(__S(320, __c10, 0)),
-          rowGroups: S.optional(__S(297, __c9, 9)),
-          basicFilter: S.optional(__S(173, __c5, 13)),
-          slicers: S.optional(__S(321, __c10, 1)),
-          merges: S.optional(__S(162, __c5, 2)),
-          properties: S.optional(__S(136, __c4, 8)),
-          developerMetadata: S.optional(__S(237, __c7, 13)),
-          conditionalFormats: S.optional(__S(322, __c10, 2)),
+          startTime: S.optional(__S(319, __c9, 31)),
+          daysOfWeek: S.optional(__S(322, __c10, 2)),
         }),
-      ).annotate({ identifier: "Sheet" });
+      ).annotate({ identifier: "DataSourceRefreshWeeklySchedule" });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(__S(319, __c9, 31)),
+        }),
+      ).annotate({ identifier: "DataSourceRefreshDailySchedule" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          spreadsheetId: S.optional(S.String),
-          spreadsheetUrl: S.optional(S.String),
-          developerMetadata: S.optional(__S(237, __c7, 13)),
-          dataSourceSchedules: S.optional(__S(308, __c9, 20)),
-          properties: S.optional(__S(295, __c9, 7)),
-          comments: S.optional(__S(309, __c9, 21)),
+          refreshScope: S.optional(S.String),
+          nextRun: S.optional(__S(318, __c9, 30)),
+          monthlySchedule: S.optional(__S(321, __c10, 1)),
+          weeklySchedule: S.optional(__S(323, __c10, 3)),
+          enabled: S.optional(S.Boolean),
+          dailySchedule: S.optional(__S(324, __c10, 4)),
+        }),
+      ).annotate({ identifier: "DataSourceRefreshSchedule" });
+    case 6:
+      return S.Array(__S(325, __c10, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          namedRanges: S.optional(__S(301, __c9, 13)),
           commentsViewMode: S.optional(S.String),
-          dataSources: S.optional(__S(310, __c9, 22)),
-          sheets: S.optional(__S(324, __c10, 4)),
-          namedRanges: S.optional(__S(178, __c5, 18)),
+          comments: S.optional(__S(302, __c9, 14)),
+          spreadsheetId: S.optional(S.String),
+          dataSources: S.optional(__S(303, __c9, 15)),
+          sheets: S.optional(__S(317, __c9, 29)),
+          spreadsheetUrl: S.optional(S.String),
+          dataSourceSchedules: S.optional(__S(326, __c10, 6)),
+          properties: S.optional(__S(172, __c5, 12)),
+          developerMetadata: S.optional(__S(238, __c7, 14)),
         }),
       ).annotate({ identifier: "Spreadsheet" });
   }
@@ -6230,10 +6240,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadataKey: S.optional(S.String),
+          location: S.optional(__S(961, __c30, 1)),
           metadataId: S.optional(S.Number),
           visibility: S.optional(S.String),
           metadataValue: S.optional(S.String),
-          location: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({ identifier: "DeveloperMetadata" });
   }
@@ -6243,11 +6253,11 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          responseDateTimeRenderOption: S.optional(S.String),
-          valueInputOption: S.optional(S.String),
-          data: S.optional(__S(1152, __c36, 0)),
           responseValueRenderOption: S.optional(S.String),
+          valueInputOption: S.optional(S.String),
+          responseDateTimeRenderOption: S.optional(S.String),
           includeValuesInResponse: S.optional(S.Boolean),
+          data: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "BatchUpdateValuesRequest" });
     case 1:
@@ -6270,12 +6280,12 @@ function __c12(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalUpdatedColumns: S.optional(S.Number),
           spreadsheetId: S.optional(S.String),
-          totalUpdatedRows: S.optional(S.Number),
+          responses: S.optional(__S(386, __c12, 2)),
           totalUpdatedCells: S.optional(S.Number),
           totalUpdatedSheets: S.optional(S.Number),
-          responses: S.optional(__S(386, __c12, 2)),
+          totalUpdatedColumns: S.optional(S.Number),
+          totalUpdatedRows: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BatchUpdateValuesResponse" });
   }
@@ -6287,8 +6297,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          spreadsheetId: S.String.pipe(T.Label()),
           range: S.String.pipe(T.Label()),
+          spreadsheetId: S.String.pipe(T.Label()),
           body: S.optional(__S(416, __c13, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -6320,8 +6330,8 @@ function __c14(j: number): any {
         S.Extend(
           __S(448, __c14, 0),
           S.Struct({
-            sheetId: S.Number.pipe(T.Label()),
             spreadsheetId: S.String.pipe(T.Label()),
+            sheetId: S.Number.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6337,7 +6347,7 @@ function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(325, __c10, 5), S.Struct({})).pipe(
+        S.Extend(__S(327, __c10, 7), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v4/spreadsheets",
@@ -6352,10 +6362,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          excludeTablesInBandedRanges: S.optional(S.Boolean),
-          dataFilters: S.optional(__S(928, __c29, 0)),
-          commentsViewMode: S.optional(S.String),
           includeGridData: S.optional(S.Boolean),
+          excludeTablesInBandedRanges: S.optional(S.Boolean),
+          commentsViewMode: S.optional(S.String),
+          dataFilters: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "GetSpreadsheetByDataFilterRequest" });
     case 1:
@@ -6380,11 +6390,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          spreadsheetId: S.String.pipe(T.Label()),
           commentsViewMode: S.optional(S.String.pipe(T.Query())),
+          excludeTablesInBandedRanges: S.optional(S.Boolean.pipe(T.Query())),
           includeGridData: S.optional(S.Boolean.pipe(T.Query())),
           ranges: S.optional(__S(896, __c28, 0).pipe(T.Query())),
-          excludeTablesInBandedRanges: S.optional(S.Boolean.pipe(T.Query())),
-          spreadsheetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6400,8 +6410,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          spreadsheetId: S.String.pipe(T.Label()),
           metadataId: S.Number.pipe(T.Label()),
+          spreadsheetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6417,11 +6427,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          range: S.String.pipe(T.Label()),
-          valueRenderOption: S.optional(S.String.pipe(T.Query())),
-          spreadsheetId: S.String.pipe(T.Label()),
-          dateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
           majorDimension: S.optional(S.String.pipe(T.Query())),
+          spreadsheetId: S.String.pipe(T.Label()),
+          valueRenderOption: S.optional(S.String.pipe(T.Query())),
+          dateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
+          range: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6452,8 +6462,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataFilters: S.optional(__S(928, __c29, 0)),
           developerMetadata: S.optional(__S(352, __c11, 0)),
+          dataFilters: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "MatchedDeveloperMetadata" });
     case 2:
@@ -6473,12 +6483,12 @@ function __c21(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
-            range: S.String.pipe(T.Label()),
             spreadsheetId: S.String.pipe(T.Label()),
-            valueInputOption: S.optional(S.String.pipe(T.Query())),
-            includeValuesInResponse: S.optional(S.Boolean.pipe(T.Query())),
             responseValueRenderOption: S.optional(S.String.pipe(T.Query())),
+            range: S.String.pipe(T.Label()),
             responseDateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
+            includeValuesInResponse: S.optional(S.Boolean.pipe(T.Query())),
+            valueInputOption: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6497,13 +6507,13 @@ function __c22(j: number): any {
         S.Extend(
           __S(770, __c24, 2),
           S.Struct({
-            spreadsheetId: S.String.pipe(T.Label()),
-            responseDateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
             responseValueRenderOption: S.optional(S.String.pipe(T.Query())),
+            responseDateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
+            range: S.String.pipe(T.Label()),
             valueInputOption: S.optional(S.String.pipe(T.Query())),
             insertDataOption: S.optional(S.String.pipe(T.Query())),
             includeValuesInResponse: S.optional(S.Boolean.pipe(T.Query())),
-            range: S.String.pipe(T.Label()),
+            spreadsheetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6516,9 +6526,9 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updates: S.optional(__S(736, __c23, 0)),
-          tableRange: S.optional(S.String),
           spreadsheetId: S.optional(S.String),
+          tableRange: S.optional(S.String),
+          updates: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "AppendValuesResponse" });
   }
@@ -6528,12 +6538,12 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updatedRange: S.optional(S.String),
-          spreadsheetId: S.optional(S.String),
-          updatedCells: S.optional(S.Number),
-          updatedColumns: S.optional(S.Number),
-          updatedRows: S.optional(S.Number),
           updatedData: S.optional(__S(770, __c24, 2)),
+          updatedRows: S.optional(S.Number),
+          updatedRange: S.optional(S.String),
+          updatedCells: S.optional(S.Number),
+          spreadsheetId: S.optional(S.String),
+          updatedColumns: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateValuesResponse" });
   }
@@ -6547,8 +6557,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          range: S.optional(S.String),
           majorDimension: S.optional(S.String),
+          range: S.optional(S.String),
           values: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "ValueRange" });
@@ -6611,19 +6621,19 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startIndex: S.optional(S.Number),
-          endIndex: S.optional(S.Number),
-          dimension: S.optional(S.String),
           sheetId: S.optional(S.Number),
+          dimension: S.optional(S.String),
+          endIndex: S.optional(S.Number),
+          startIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DimensionRange" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           sheetId: S.optional(S.Number),
-          locationType: S.optional(S.String),
           spreadsheet: S.optional(S.Boolean),
           dimensionRange: S.optional(__S(960, __c30, 0)),
+          locationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeveloperMetadataLocation" });
   }
@@ -6633,11 +6643,11 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startRowIndex: S.optional(S.Number),
-          endColumnIndex: S.optional(S.Number),
           sheetId: S.optional(S.Number),
-          startColumnIndex: S.optional(S.Number),
+          startRowIndex: S.optional(S.Number),
           endRowIndex: S.optional(S.Number),
+          endColumnIndex: S.optional(S.Number),
+          startColumnIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GridRange" });
   }
@@ -6647,13 +6657,13 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          locationType: S.optional(S.String),
           metadataLocation: S.optional(__S(961, __c30, 1)),
-          metadataId: S.optional(S.Number),
-          visibility: S.optional(S.String),
           locationMatchingStrategy: S.optional(S.String),
           metadataValue: S.optional(S.String),
-          locationType: S.optional(S.String),
           metadataKey: S.optional(S.String),
+          metadataId: S.optional(S.Number),
+          visibility: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeveloperMetadataLookup" });
     case 1:
@@ -6697,9 +6707,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           majorDimension: S.optional(S.String),
-          valueRenderOption: S.optional(S.String),
           dateTimeRenderOption: S.optional(S.String),
           dataFilters: S.optional(__S(928, __c29, 0)),
+          valueRenderOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetValuesByDataFilterRequest" });
     case 1:
@@ -6720,8 +6730,8 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dataFilters: S.optional(__S(928, __c29, 0)),
           valueRange: S.optional(__S(770, __c24, 2)),
+          dataFilters: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "MatchedValueRange" });
     case 3:
@@ -6742,8 +6752,8 @@ function __c35(j: number): any {
         S.Struct({
           ranges: S.optional(__S(896, __c28, 0).pipe(T.Query())),
           valueRenderOption: S.optional(S.String.pipe(T.Query())),
-          dateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
           majorDimension: S.optional(S.String.pipe(T.Query())),
+          dateTimeRenderOption: S.optional(S.String.pipe(T.Query())),
           spreadsheetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6756,8 +6766,8 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          valueRanges: S.optional(__S(1152, __c36, 0)),
           spreadsheetId: S.optional(S.String),
+          valueRanges: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "BatchGetValuesResponse" });
   }
@@ -6773,9 +6783,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          majorDimension: S.optional(S.String),
           values: S.optional(__S(769, __c24, 1)),
           dataFilter: S.optional(__S(1025, __c32, 1)),
+          majorDimension: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataFilterValueRange" });
     case 1:
@@ -6785,9 +6795,9 @@ function __c37(j: number): any {
         S.Struct({
           data: S.optional(__S(1185, __c37, 1)),
           responseDateTimeRenderOption: S.optional(S.String),
-          valueInputOption: S.optional(S.String),
           responseValueRenderOption: S.optional(S.String),
           includeValuesInResponse: S.optional(S.Boolean),
+          valueInputOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchUpdateValuesByDataFilterRequest" });
     case 3:
@@ -6808,12 +6818,12 @@ function __c37(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          updatedColumns: S.optional(S.Number),
-          updatedData: S.optional(__S(770, __c24, 2)),
-          updatedCells: S.optional(S.Number),
           updatedRows: S.optional(S.Number),
-          dataFilter: S.optional(__S(1025, __c32, 1)),
           updatedRange: S.optional(S.String),
+          updatedCells: S.optional(S.Number),
+          updatedColumns: S.optional(S.Number),
+          dataFilter: S.optional(__S(1025, __c32, 1)),
+          updatedData: S.optional(__S(770, __c24, 2)),
         }),
       ).annotate({ identifier: "UpdateValuesByDataFilterResponse" });
     case 5:
@@ -6821,12 +6831,12 @@ function __c37(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalUpdatedColumns: S.optional(S.Number),
           spreadsheetId: S.optional(S.String),
+          totalUpdatedCells: S.optional(S.Number),
           totalUpdatedSheets: S.optional(S.Number),
+          totalUpdatedColumns: S.optional(S.Number),
           responses: S.optional(__S(1189, __c37, 5)),
           totalUpdatedRows: S.optional(S.Number),
-          totalUpdatedCells: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BatchUpdateValuesByDataFilterResponse" });
   }

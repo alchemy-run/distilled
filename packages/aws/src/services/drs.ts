@@ -420,6 +420,7 @@ export interface SourceCloudProperties {
 }
 export type ReplicationDirection = string;
 export type AgentVersion = string;
+export type MultiAzEnabledType = string;
 export interface SourceServer {
   sourceServerID?: string | undefined;
   arn?: string | undefined;
@@ -435,6 +436,7 @@ export interface SourceServer {
   reversedDirectionSourceServerArn?: string | undefined;
   sourceNetworkID?: string | undefined;
   agentVersion?: string | undefined;
+  multiAzEnabledType?: string | undefined;
 }
 export interface CreateExtendedSourceServerResponse {
   sourceServer?: SourceServer | undefined;
@@ -4108,6 +4110,7 @@ function __c3(j: number): any {
           reversedDirectionSourceServerArn: S.optional(S.String),
           sourceNetworkID: S.optional(S.String),
           agentVersion: S.optional(S.String),
+          multiAzEnabledType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SourceServer" });
   }

@@ -308,6 +308,18 @@ export interface TriggerStrategyItem {
   TriggerMode?: string | undefined;
 }
 export type TriggerStrategyItemList = Array<TriggerStrategyItem>;
+export interface DateRange {
+  StartDate: string;
+  EndDate: string;
+}
+export type DateRangeList = Array<DateRange>;
+export interface HolidaySetting {
+  Country: string;
+  Policy: string;
+  HolidayTimeRanges?: TimeRangeList | undefined;
+  CustomHolidayEnabled?: boolean | undefined;
+  CustomHolidays?: DateRangeList | undefined;
+}
 export interface CreateAutoCalloutTaskRequest {
   SdkAppId: number;
   NotBefore: number;
@@ -331,6 +343,7 @@ export interface CreateAutoCalloutTaskRequest {
   AvailableWorkTimeConfig?: AvailableTimeConfigList | undefined;
   TriggerStrategy?: TriggerStrategyItemList | undefined;
   ConcurrencyLimit?: number | undefined;
+  HolidaySetting?: HolidaySetting | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2079,8 +2092,8 @@ export const createAutoCalloutTask: API.OperationMethod<
   CreateAutoCalloutTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c3, 16) as any as S.Schema<CreateAutoCalloutTaskRequest>,
-  output: __S(113, __c3, 17) as any as S.Schema<CreateAutoCalloutTaskResponse>,
+  input: __S(115, __c3, 19) as any as S.Schema<CreateAutoCalloutTaskRequest>,
+  output: __S(116, __c3, 20) as any as S.Schema<CreateAutoCalloutTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3474,6 +3487,25 @@ function __c3(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
+          StartDate: S.String,
+          EndDate: S.String,
+        }),
+      ).annotate({ identifier: "DateRange" });
+    case 17:
+      return S.Array(__S(112, __c3, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          Country: S.String,
+          Policy: S.String,
+          HolidayTimeRanges: S.optional(__S(129, __c4, 1)),
+          CustomHolidayEnabled: S.optional(S.Boolean),
+          CustomHolidays: S.optional(__S(113, __c3, 17)),
+        }),
+      ).annotate({ identifier: "HolidaySetting" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
           SdkAppId: S.Number,
           NotBefore: S.Number,
           Callees: __S(2624, __c82, 0),
@@ -3496,12 +3528,13 @@ function __c3(j: number): any {
           AvailableWorkTimeConfig: S.optional(__S(99, __c3, 3)),
           TriggerStrategy: S.optional(__S(111, __c3, 15)),
           ConcurrencyLimit: S.optional(S.Number),
+          HolidaySetting: S.optional(__S(114, __c3, 18)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ccc", version: "2020-02-10", action: "CreateAutoCalloutTask" }),
         ),
       ).annotate({ identifier: "CreateAutoCalloutTaskRequest" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.Number),

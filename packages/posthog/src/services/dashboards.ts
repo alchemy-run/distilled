@@ -135,6 +135,8 @@ export interface CreateDashboardRequest {
   delete_insights?: boolean | undefined;
   _create_in_folder?: string | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -153,6 +155,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -1863,6 +1867,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -1971,6 +1976,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -3471,6 +3478,8 @@ export interface WebAnalyticsSampling {
 export interface WebAnalyticsQueryModifiers {
   /** Serve web overview and stats table queries from the dimensional precompute tables when they hold ready data for the whole date range. Falls back to the normal path otherwise. */
   useDimensionalTables?: boolean | null | undefined;
+  /** Serve the Page, Entry page and Exit page breakdowns from the dimensional tables by first picking the paths with the most views, then computing the metrics for those paths only. Unset, a per-project flag decides. */
+  useDimensionalTopKPaths?: boolean | null | undefined;
 }
 export interface WebStatsTableQuery {
   /** Groups aggregation - not used in Web Analytics but required for type compatibility */
@@ -4134,6 +4143,8 @@ export interface Response8 {
   warnings?: Response8WarningsList | null | undefined;
 }
 export interface WebVitalsPathBreakdownResultItem {
+  /** Number of `$web_vitals` samples for this metric and page in the period. Unset when served from precomputed buckets. */
+  count?: number | null | undefined;
   path?: string | undefined;
   value?: number | undefined;
 }
@@ -4391,6 +4402,7 @@ export type IntegrationKind =
   | "google-pubsub"
   | "google-cloud-service-account"
   | "google-cloud-storage"
+  | "google-admob"
   | "google-ads"
   | "google-analytics"
   | "google-calendar"
@@ -4427,10 +4439,12 @@ export type IntegrationKind =
   | "apple-ads"
   | "postgresql"
   | "aws-s3"
+  | "aws-warehouse-sources"
   | "aws-redshift"
   | "s3-compatible"
   | "snowflake"
   | "motherduck"
+  | "notion"
   | "youtube-analytics"
   | "twitter-ads";
 export interface ErrorTrackingExternalReferenceIntegration {
@@ -5914,7 +5928,9 @@ export interface ExperimentWarehouseNativeRowsLeftOut {
     | ExperimentWarehouseNativeRowsLeftOutExposedWithoutRowsMap
     | null
     | undefined;
-  /** Exposure rows whose variant is not one the flag serves, counted by the value seen. */
+  /** Exposure rows whose variant is not one the flag serves, in total, including the values that `unknown_variants` leaves out. */
+  unknown_variant_rows?: number | null | undefined;
+  /** Exposure rows whose variant is not one the flag serves, counted by the value seen. At most the 50 most common values. */
   unknown_variants?: ExperimentWarehouseNativeRowsLeftOutUnknownVariantsMap | null | undefined;
 }
 export type ExperimentQueryResponseVariantResultsCase0List =
@@ -6644,6 +6660,8 @@ export interface WebVitalsPathBreakdownQuery {
   interval?: IntervalType | null | undefined;
   kind?: string | undefined;
   metric?: WebVitalsMetric | undefined;
+  /** Drop pages with fewer samples than this in the period, so a page with a handful of slow loads does not outrank a busy page with a real problem. No floor when omitted. */
+  minSamples?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   orderBy?: WebVitalsPathBreakdownQueryOrderByList | null | undefined;
@@ -9691,6 +9709,8 @@ export interface FrameMeta {
   date_to: string | null;
   /** Whether the frame is the compared period. Its dates are that period's dates. */
   previous: boolean;
+  /** A Metric tile's number for the whole period, which summing the values can't always give. Null or absent for other displays. */
+  total?: number | null | undefined;
 }
 /** * `time` - Time * `number` - Number */
 export type FrameFieldTypeEnum = "time" | "number";
@@ -10066,6 +10086,8 @@ export interface ListDashboardsRequest {
   pinned?: boolean | undefined;
   /** Optional. Match against dashboard `name`, `description`, and tag names. Returns exact (case-insensitive substring) matches only; if no exact match exists, returns similar (fuzzy trigram -- typos, transpositions, prefix-as-you-type) matches instead. Results are then ordered by relevance, then pinned status, then name; each result's `search_match_type` is `exact` or `similar`. When omitted, dashboards are ordered by pinned status then alphabetical name. Capped at 200 characters; longer queries return a 400 error. */
   search?: string | undefined;
+  /** Optional. Return only dashboards with at least one of these tags, as a JSON array, e.g. `["a","b"]`. */
+  tags?: string | undefined;
 }
 export type DashboardBasicTagsList = Array<unknown>;
 /** Serializer mixin that handles tags for objects. */
@@ -11129,6 +11151,7 @@ function __c12(j: number): any {
           date_from: S.NullOr(S.String),
           date_to: S.NullOr(S.String),
           previous: S.Boolean,
+          total: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "FrameMeta" });
     case 4:
@@ -11349,6 +11372,7 @@ function __c18(j: number): any {
           ordering: S.optional(S.String.pipe(T.Query())),
           pinned: S.optional(S.Boolean.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/dashboards/", code: 200 }),
         ),
@@ -11488,6 +11512,7 @@ function __c22(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

@@ -123,6 +123,14 @@ export interface ShipmentCheckpoint {
   timestamp: string | null;
 }
 export type ShipmentCheckpointsList = Array<ShipmentCheckpoint>;
+export interface ShipmentProduct {
+  /** Product ID, prefixed `prod_`. */
+  id: string;
+  /** The image of the variant that was bought, or the first image in the product's gallery. `null` when neither has an image. */
+  image_url: string | null;
+  /** Product display name. */
+  title: string;
+}
 /** The current delivery status of this shipment. */
 export type ShipmentStatus =
   | "unknown"
@@ -147,6 +155,8 @@ export interface Shipment {
   id: string;
   /** The payment this shipment fulfills, prefixed `pay_`. */
   payment_id: string;
+  /** The product bought with the payment this shipment fulfills. `null` when the payment has no product. */
+  product: ShipmentProduct | null;
   /** The current delivery status of this shipment. */
   status: ShipmentStatus;
   /** The carrier-assigned tracking number used to look up shipment progress. */
@@ -175,12 +185,14 @@ export type ListShipmentsRequestPaymentIdList = Array<string>;
 export type ListShipmentsRequestOrder = "created_at";
 export type ListShipmentsRequestDirection = "asc" | "desc";
 export interface ListShipmentsRequest {
-  /** The account to list shipments for. Defaults to the acting account. */
+  /** The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account. */
   account_id?: string | undefined;
   /** Filter to shipments with this delivery status. */
   status?: ListShipmentsRequestStatus | (string & {}) | undefined;
   /** Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request -- one paginated list covers all of them. */
   payment_id?: ListShipmentsRequestPaymentIdList | undefined;
+  /** `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments. */
+  user_id?: string | undefined;
   /** Return shipments created before this ISO 8601 timestamp. */
   created_before?: string | undefined;
   /** Return shipments created after this ISO 8601 timestamp. */
@@ -253,7 +265,7 @@ export const createShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<CreateShipmentRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<Shipment>,
+  output: __S(19, __c2, 3) as any as S.Schema<Shipment>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -271,7 +283,7 @@ export const getShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<GetShipmentRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<Shipment>,
+  output: __S(19, __c2, 3) as any as S.Schema<Shipment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -281,7 +293,7 @@ export const getShipment: API.OperationMethod<
 }));
 
 export type ListShipmentsError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** List Shipments Lists an account's shipments. */
+/** List Shipments Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead. */
 export const listShipments: API.PaginatedOperationMethod<
   ListShipmentsRequest,
   ListShipmentsResponse,
@@ -337,7 +349,7 @@ export const updateShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateShipmentRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<Shipment>,
+  output: __S(19, __c2, 3) as any as S.Schema<Shipment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -396,12 +408,21 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          image_url: S.NullOr(S.String),
+          title: S.String,
+        }),
+      ).annotate({ identifier: "ShipmentProduct" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.String,
           carrier: S.NullOr(S.String),
           checkpoints: __S(17, __c2, 1),
           created_at: S.String,
           id: S.String,
           payment_id: S.String,
+          product: S.NullOr(__S(18, __c2, 2)),
           status: S.String,
           tracking_number: S.String,
           tracking_url: S.String,
@@ -430,6 +451,7 @@ function __c4(j: number): any {
           account_id: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           payment_id: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
@@ -441,7 +463,7 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/shipments", code: 200 })),
       ).annotate({ identifier: "ListShipmentsRequest" });
     case 2:
-      return S.Array(__S(18, __c2, 2));
+      return S.Array(__S(19, __c2, 3));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -478,7 +500,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           payment_id: S.String,
-          shipment: S.NullOr(__S(18, __c2, 2)),
+          shipment: S.NullOr(__S(19, __c2, 3)),
         }),
       ).annotate({ identifier: "ShipmentLookup" });
   }

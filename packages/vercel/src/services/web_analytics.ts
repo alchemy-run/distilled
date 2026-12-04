@@ -117,6 +117,9 @@ export interface AggregateEventsRequest {
   slug?: string | undefined;
 }
 export interface AggregateEventsResponseDataCase0Item {
+  botCategory?: string | undefined;
+  botName?: string | undefined;
+  botStatus?: string | undefined;
   browserName?: string | undefined;
   country?: string | undefined;
   deviceType?: string | undefined;
@@ -143,6 +146,9 @@ export interface AggregateEventsResponseDataCase0Item {
 }
 export type AggregateEventsResponseDataCase0List = Array<AggregateEventsResponseDataCase0Item>;
 export interface AggregateEventsResponseDataCase1Item {
+  botCategory: string;
+  botName: string;
+  botStatus: string;
   browserName: string;
   country: string;
   deviceType: string;
@@ -251,6 +257,9 @@ export interface AggregatePageviewsRequest {
   slug?: string | undefined;
 }
 export interface AggregatePageviewsResponseDataCase0Item {
+  botCategory?: string | undefined;
+  botName?: string | undefined;
+  botStatus?: string | undefined;
   browserName?: string | undefined;
   country?: string | undefined;
   deviceType?: string | undefined;
@@ -276,6 +285,9 @@ export interface AggregatePageviewsResponseDataCase0Item {
 export type AggregatePageviewsResponseDataCase0List =
   Array<AggregatePageviewsResponseDataCase0Item>;
 export interface AggregatePageviewsResponseDataCase1Item {
+  botCategory: string;
+  botName: string;
+  botStatus: string;
   browserName: string;
   country: string;
   deviceType: string;

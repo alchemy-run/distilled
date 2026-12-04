@@ -1324,6 +1324,11 @@ export interface Nodegroup {
 export interface CreateNodegroupResponse {
   nodegroup?: Nodegroup | undefined;
 }
+export interface WorkloadIdentityConfigRequest {
+  enabled?: boolean | undefined;
+  templateArn?: string | undefined;
+  providerArn?: string | undefined;
+}
 export interface CreatePodIdentityAssociationRequest {
   clusterName: string;
   namespace: string;
@@ -1334,6 +1339,12 @@ export interface CreatePodIdentityAssociationRequest {
   disableSessionTags?: boolean | undefined;
   targetRoleArn?: string | undefined;
   policy?: string | undefined;
+  workloadIdentityConfig?: WorkloadIdentityConfigRequest | undefined;
+}
+export interface WorkloadIdentityConfigResponse {
+  enabled?: boolean | undefined;
+  templateArn?: string | undefined;
+  providerArn?: string | undefined;
 }
 export interface PodIdentityAssociation {
   clusterName?: string | undefined;
@@ -1350,6 +1361,7 @@ export interface PodIdentityAssociation {
   targetRoleArn?: string | undefined;
   externalId?: string | undefined;
   policy?: string | undefined;
+  workloadIdentityConfig?: WorkloadIdentityConfigResponse | undefined;
 }
 export interface CreatePodIdentityAssociationResponse {
   association?: PodIdentityAssociation | undefined;
@@ -2188,6 +2200,7 @@ export interface UpdatePodIdentityAssociationRequest {
   disableSessionTags?: boolean | undefined;
   targetRoleArn?: string | undefined;
   policy?: string | undefined;
+  workloadIdentityConfig?: WorkloadIdentityConfigRequest | undefined;
 }
 export interface UpdatePodIdentityAssociationResponse {
   association?: PodIdentityAssociation | undefined;
@@ -2881,7 +2894,7 @@ export const createPodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<CreatePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<CreatePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<CreatePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
@@ -3211,7 +3224,7 @@ export const deletePodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DeletePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DeletePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<DeletePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
@@ -3718,7 +3731,7 @@ export const describePodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<DescribePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DescribePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<DescribePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
@@ -4882,7 +4895,8 @@ export type UpdatePodIdentityAssociationError =
   | ServerException
   | CommonErrors;
 /**
- * Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or `disableSessionTags`.
+ * Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role,
+ * `disableSessionTags`, or `workloadIdentityConfig`.
  * You must change at least one of these in an update. An association can't be moved
  * between clusters, namespaces, or service accounts. If you need to edit the namespace
  * or service account, you need to delete the association and then create a new
@@ -4909,7 +4923,7 @@ export const updatePodIdentityAssociation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3168, __c99, 0) as any as S.Schema<UpdatePodIdentityAssociationRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<UpdatePodIdentityAssociationResponse>,
+  output: __S(1314, __c41, 2) as any as S.Schema<UpdatePodIdentityAssociationResponse>,
   errors: [
     InvalidParameterException,
     InvalidRequestException,
@@ -6072,6 +6086,7 @@ function __c40(j: number): any {
           disableSessionTags: S.optional(S.Boolean),
           targetRoleArn: S.optional(S.String),
           policy: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(1312, __c41, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/clusters/{clusterName}/pod-identity-associations" }),
@@ -6090,6 +6105,14 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enabled: S.optional(S.Boolean),
+          templateArn: S.optional(S.String),
+          providerArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadIdentityConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           clusterName: S.optional(S.String),
           namespace: S.optional(S.String),
           serviceAccount: S.optional(S.String),
@@ -6104,10 +6127,11 @@ function __c41(j: number): any {
           targetRoleArn: S.optional(S.String),
           externalId: S.optional(S.String),
           policy: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "PodIdentityAssociation" });
-    case 1:
-      return S.suspend(() => S.Struct({ association: S.optional(__S(1312, __c41, 0)) })).annotate({
+    case 2:
+      return S.suspend(() => S.Struct({ association: S.optional(__S(1313, __c41, 1)) })).annotate({
         identifier: "CreatePodIdentityAssociationResponse",
       });
   }
@@ -7850,6 +7874,7 @@ function __c99(j: number): any {
           disableSessionTags: S.optional(S.Boolean),
           targetRoleArn: S.optional(S.String),
           policy: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(1312, __c41, 0)),
         }).pipe(
           T.all(
             T.Http({

@@ -2547,49 +2547,8 @@ export type TypesQueryDslMoreLikeThisQueryLikeCase1List = Array<TypesQueryDslLik
 export type TypesQueryDslMoreLikeThisQueryLike =
   | TypesQueryDslLike
   | TypesQueryDslMoreLikeThisQueryLikeCase1List;
-export type TypesAnalysisStopWordLanguage =
-  | "_arabic_"
-  | "_armenian_"
-  | "_basque_"
-  | "_bengali_"
-  | "_brazilian_"
-  | "_bulgarian_"
-  | "_catalan_"
-  | "_cjk_"
-  | "_czech_"
-  | "_danish_"
-  | "_dutch_"
-  | "_english_"
-  | "_estonian_"
-  | "_finnish_"
-  | "_french_"
-  | "_galician_"
-  | "_german_"
-  | "_greek_"
-  | "_hindi_"
-  | "_hungarian_"
-  | "_indonesian_"
-  | "_irish_"
-  | "_italian_"
-  | "_latvian_"
-  | "_lithuanian_"
-  | "_norwegian_"
-  | "_persian_"
-  | "_portuguese_"
-  | "_romanian_"
-  | "_russian_"
-  | "_serbian_"
-  | "_sorani_"
-  | "_spanish_"
-  | "_swedish_"
-  | "_thai_"
-  | "_turkish_"
-  | "_none_";
-export type TypesAnalysisStopWordsCase1List = Array<string>;
-/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts an array of stop words. */
-export type TypesAnalysisStopWords =
-  | TypesAnalysisStopWordLanguage
-  | TypesAnalysisStopWordsCase1List;
+/** An array of stop words. Any word in this set is ignored. Predefined stop word lists such as `_english_` aren't expanded. */
+export type TypesQueryDslMoreLikeThisQueryStopWordsList = Array<string>;
 export type TypesQueryDslMoreLikeThisQueryUnlikeCase1List = Array<TypesQueryDslLike>;
 /** Used in combination with `like` to exclude documents that match a set of terms. */
 export type TypesQueryDslMoreLikeThisQueryUnlike =
@@ -2625,8 +2584,8 @@ export interface TypesQueryDslMoreLikeThisQuery {
   min_term_freq?: number | undefined;
   /** The minimum word length below which the terms are ignored. */
   min_word_length?: number | undefined;
-  /** An array of stop words. Any word in this set is ignored. */
-  stop_words?: TypesAnalysisStopWords | undefined;
+  /** An array of stop words. Any word in this set is ignored. Predefined stop word lists such as `_english_` aren't expanded. */
+  stop_words?: TypesQueryDslMoreLikeThisQueryStopWordsList | undefined;
   /** Used in combination with `like` to exclude documents that match a set of terms. */
   unlike?: TypesQueryDslMoreLikeThisQueryUnlike | undefined;
 }
@@ -11264,6 +11223,49 @@ export interface TypesAnalysisCustomAnalyzer {
   tokenizer: string;
 }
 export type TypesAnalysisFingerprintAnalyzerType = "fingerprint";
+export type TypesAnalysisStopWordLanguageCase0 =
+  | "_arabic_"
+  | "_armenian_"
+  | "_basque_"
+  | "_bengali_"
+  | "_brazilian_"
+  | "_bulgarian_"
+  | "_catalan_"
+  | "_czech_"
+  | "_danish_"
+  | "_dutch_"
+  | "_english_"
+  | "_estonian_"
+  | "_finnish_"
+  | "_french_"
+  | "_galician_"
+  | "_german_"
+  | "_greek_"
+  | "_hindi_"
+  | "_hungarian_"
+  | "_indonesian_"
+  | "_irish_"
+  | "_italian_"
+  | "_latvian_"
+  | "_lithuanian_"
+  | "_norwegian_"
+  | "_persian_"
+  | "_portuguese_"
+  | "_romanian_"
+  | "_russian_"
+  | "_serbian_"
+  | "_sorani_"
+  | "_spanish_"
+  | "_swedish_"
+  | "_thai_"
+  | "_turkish_"
+  | "_none_";
+export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
+export type TypesAnalysisStopWordsCase1List = Array<string>;
+/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
+export type TypesAnalysisStopWords =
+  | TypesAnalysisStopWordLanguage
+  | TypesAnalysisStopWordsCase1List;
 export interface TypesAnalysisFingerprintAnalyzer {
   type: TypesAnalysisFingerprintAnalyzerType;
   version?: string | undefined;
@@ -11343,12 +11345,22 @@ export interface TypesAnalysisIcuAnalyzer {
   method: TypesAnalysisIcuNormalizationType | (string & {});
   mode: TypesAnalysisIcuNormalizationMode | (string & {});
 }
+export type TypesAnalysisPolishAnalyzerType = "polish";
+/** An analyzer for Polish text, provided by the `analysis-stempel` plugin. The analyzer is not configurable. */
+export interface TypesAnalysisPolishAnalyzer {
+  type: TypesAnalysisPolishAnalyzerType;
+}
 export type TypesAnalysisKuromojiAnalyzerType = "kuromoji";
 export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
 export interface TypesAnalysisKuromojiAnalyzer {
   type: TypesAnalysisKuromojiAnalyzerType;
   mode?: TypesAnalysisKuromojiTokenizationMode | (string & {}) | undefined;
   user_dictionary?: string | undefined;
+}
+export type TypesAnalysisSmartcnAnalyzerType = "smartcn";
+/** An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin. It uses probabilistic knowledge to find the optimal word segmentation. The analyzer is not configurable. */
+export interface TypesAnalysisSmartcnAnalyzer {
+  type: TypesAnalysisSmartcnAnalyzerType;
 }
 export type TypesAnalysisSnowballAnalyzerType = "snowball";
 export type TypesAnalysisSnowballLanguage =
@@ -11676,7 +11688,9 @@ export type TypesAnalysisAnalyzer =
   | TypesAnalysisStopAnalyzer
   | TypesAnalysisWhitespaceAnalyzer
   | TypesAnalysisIcuAnalyzer
+  | TypesAnalysisPolishAnalyzer
   | TypesAnalysisKuromojiAnalyzer
+  | TypesAnalysisSmartcnAnalyzer
   | TypesAnalysisSnowballAnalyzer
   | TypesAnalysisArabicAnalyzer
   | TypesAnalysisArmenianAnalyzer
@@ -12505,6 +12519,26 @@ export interface TypesAnalysisPhoneticTokenFilter {
   replace?: boolean | undefined;
   rule_type?: TypesAnalysisPhoneticRuleType | (string & {}) | undefined;
 }
+export type TypesAnalysisPolishStemTokenFilterType = "polish_stem";
+/** Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin. The token filter is not configurable. */
+export interface TypesAnalysisPolishStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStemTokenFilterType;
+}
+export type TypesAnalysisPolishStopTokenFilterType = "polish_stop";
+/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
+export interface TypesAnalysisPolishStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
 /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
 export type TypesAnalysisDictionaryDecompounderTokenFilterWordListList = Array<string>;
 export type TypesAnalysisDictionaryDecompounderTokenFilterType = "dictionary_decompounder";
@@ -12523,6 +12557,26 @@ export interface TypesAnalysisDictionaryDecompounderTokenFilter {
   /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
   word_list_path?: string | undefined;
   type: TypesAnalysisDictionaryDecompounderTokenFilterType;
+}
+export type TypesAnalysisSmartcnStopTokenFilterType = "smartcn_stop";
+/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
+export interface TypesAnalysisSmartcnStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
+export type TypesAnalysisSmartcnWordTokenFilterType = "smartcn_word";
+/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
+export interface TypesAnalysisSmartcnWordTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnWordTokenFilterType;
 }
 export type TypesAnalysisTokenFilterDefinition =
   | TypesAnalysisApostropheTokenFilter
@@ -12598,7 +12652,11 @@ export type TypesAnalysisTokenFilterDefinition =
   | TypesAnalysisIcuNormalizationTokenFilter
   | TypesAnalysisIcuTransformTokenFilter
   | TypesAnalysisPhoneticTokenFilter
-  | TypesAnalysisDictionaryDecompounderTokenFilter;
+  | TypesAnalysisPolishStemTokenFilter
+  | TypesAnalysisPolishStopTokenFilter
+  | TypesAnalysisDictionaryDecompounderTokenFilter
+  | TypesAnalysisSmartcnStopTokenFilter
+  | TypesAnalysisSmartcnWordTokenFilter;
 export type TypesAnalysisTokenFilter = string | TypesAnalysisTokenFilterDefinition;
 export type IndicesTypesIndexSettingsAnalysisFilterMap = {
   [key: string]: TypesAnalysisTokenFilter | undefined;
@@ -12764,6 +12822,18 @@ export interface TypesAnalysisNoriTokenizer {
   user_dictionary?: string | undefined;
   user_dictionary_rules?: TypesAnalysisNoriTokenizerUserDictionaryRulesList | undefined;
 }
+export type TypesAnalysisSmartcnTokenizerType = "smartcn_tokenizer";
+/** Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin. The tokenizer is not configurable. */
+export interface TypesAnalysisSmartcnTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnTokenizerType;
+}
+export type TypesAnalysisSmartcnSentenceTokenizerType = "smartcn_sentence";
+/** Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility. Use `smartcn_tokenizer` instead. */
+export interface TypesAnalysisSmartcnSentenceTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnSentenceTokenizerType;
+}
 export type TypesAnalysisTokenizerDefinition =
   | TypesAnalysisCharGroupTokenizer
   | TypesAnalysisClassicTokenizer
@@ -12782,7 +12852,9 @@ export type TypesAnalysisTokenizerDefinition =
   | TypesAnalysisWhitespaceTokenizer
   | TypesAnalysisIcuTokenizer
   | TypesAnalysisKuromojiTokenizer
-  | TypesAnalysisNoriTokenizer;
+  | TypesAnalysisNoriTokenizer
+  | TypesAnalysisSmartcnTokenizer
+  | TypesAnalysisSmartcnSentenceTokenizer;
 export type TypesAnalysisTokenizer = string | TypesAnalysisTokenizerDefinition;
 export type IndicesTypesIndexSettingsAnalysisTokenizerMap = {
   [key: string]: TypesAnalysisTokenizer | undefined;
@@ -42287,6 +42359,18 @@ export interface XpackUsageEsqlTook {
   /** Queries that took 1 day or more. */
   gt_1d: number;
 }
+export type XpackUsageEsqlResolvedSettingsValueMap = { [key: string]: number | undefined };
+/** Per-setting usage counters broken down by the setting's effective value in each query, whether the query supplied it or used the default. Keyed by ES|QL query setting name. Each value maps a value category to a count. */
+export type XpackUsageEsqlResolvedSettingsMap = {
+  [key: string]: XpackUsageEsqlResolvedSettingsValueMap | undefined;
+};
+/** Like `settings`, but counts the settings set inside the definitions of the views a query uses. Counted separately from the query's own settings. */
+export type XpackUsageEsqlViewSettingsMap = { [key: string]: number | undefined };
+export type XpackUsageEsqlViewResolvedSettingsValueMap = { [key: string]: number | undefined };
+/** Like `resolved_settings`, but for the views a query uses: counts the effective value of each setting in the view definitions, whether a view set it or used the default. Counted separately from the query's own settings. */
+export type XpackUsageEsqlViewResolvedSettingsMap = {
+  [key: string]: XpackUsageEsqlViewResolvedSettingsValueMap | undefined;
+};
 export interface XpackUsageEsql {
   available: boolean;
   enabled: boolean;
@@ -42300,6 +42384,12 @@ export interface XpackUsageEsql {
   settings: XpackUsageEsqlSettingsMap;
   /** Histogram of query execution times. Each query is counted in exactly one bucket, the one its `took` time falls in. */
   took: XpackUsageEsqlTook;
+  /** Per-setting usage counters broken down by the setting's effective value in each query, whether the query supplied it or used the default. Keyed by ES|QL query setting name. Each value maps a value category to a count. */
+  resolved_settings: XpackUsageEsqlResolvedSettingsMap;
+  /** Like `settings`, but counts the settings set inside the definitions of the views a query uses. Counted separately from the query's own settings. */
+  view_settings: XpackUsageEsqlViewSettingsMap;
+  /** Like `resolved_settings`, but for the views a query uses: counts the effective value of each setting in the view definitions, whether a view set it or used the default. Counted separately from the query's own settings. */
+  view_resolved_settings: XpackUsageEsqlViewResolvedSettingsMap;
 }
 export interface XpackUsageFlattened {
   available: boolean;
@@ -44406,7 +44496,7 @@ export const clusterStats: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(33600, __c1050, 0) as any as S.Schema<ClusterStatsRequest>,
-  output: __S(33687, __c1052, 23) as any as S.Schema<ClusterStatsResponse>,
+  output: __S(33686, __c1052, 22) as any as S.Schema<ClusterStatsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44424,7 +44514,7 @@ export const clusterStats1: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(33856, __c1058, 0) as any as S.Schema<ClusterStats1Request>,
-  output: __S(33687, __c1052, 23) as any as S.Schema<ClusterStats1Response>,
+  output: __S(33686, __c1052, 22) as any as S.Schema<ClusterStats1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -56711,7 +56801,7 @@ function __c15(j: number): any {
           minimum_should_match: S.optional(S.Unknown),
           min_term_freq: S.optional(S.Number),
           min_word_length: S.optional(S.Number),
-          stop_words: S.optional(S.Unknown),
+          stop_words: S.optional(__S(160, __c5, 0)),
           unlike: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "TypesQueryDslMoreLikeThisQuery" });
@@ -84160,6 +84250,9 @@ function __c1000(j: number): any {
           functions: __S(192, __c6, 0),
           settings: __S(192, __c6, 0),
           took: __S(32002, __c1000, 2),
+          resolved_settings: __S(33826, __c1057, 2),
+          view_settings: __S(192, __c6, 0),
+          view_resolved_settings: __S(33826, __c1057, 2),
         }),
       ).annotate({ identifier: "XpackUsageEsql" });
     case 4:
@@ -86537,8 +86630,6 @@ function __c1052(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsClusterNodes" });
     case 9:
-      return S.Record(S.String, __S(192, __c6, 0));
-    case 10:
       return S.suspend(() =>
         S.Struct({
           snapshots: S.Number,
@@ -86548,7 +86639,7 @@ function __c1052(j: number): any {
           cleanups: S.Number,
         }),
       ).annotate({ identifier: "ClusterStatsSnapshotCurrentCounts" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
@@ -86557,7 +86648,7 @@ function __c1052(j: number): any {
           states: __S(192, __c6, 0),
         }),
       ).annotate({ identifier: "ClusterStatsRepositoryStatsShards" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           snapshots: S.Number,
@@ -86566,28 +86657,28 @@ function __c1052(j: number): any {
           deletions: S.Number,
           snapshot_deletions: S.Number,
           active_deletions: S.Number,
-          shards: __S(33675, __c1052, 11),
+          shards: __S(33674, __c1052, 10),
         }),
       ).annotate({ identifier: "ClusterStatsRepositoryStatsCurrentCounts" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           oldest_start_time_millis: S.Number,
           oldest_start_time: S.optional(S.String),
-          current_counts: __S(33676, __c1052, 12),
+          current_counts: __S(33675, __c1052, 11),
         }),
       ).annotate({ identifier: "ClusterStatsPerRepositoryStats" });
+    case 13:
+      return S.Record(S.String, __S(33676, __c1052, 12));
     case 14:
-      return S.Record(S.String, __S(33677, __c1052, 13));
-    case 15:
       return S.suspend(() =>
         S.Struct({
-          current_counts: __S(33674, __c1052, 10),
-          repositories: __S(33678, __c1052, 14),
+          current_counts: __S(33673, __c1052, 9),
+          repositories: __S(33677, __c1052, 13),
         }),
       ).annotate({ identifier: "ClusterStatsClusterSnapshotStats" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           cluster_uuid: S.String,
@@ -86607,9 +86698,9 @@ function __c1052(j: number): any {
           mem_total: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterStatsRemoteClusterInfo" });
+    case 16:
+      return S.Record(S.String, __S(33679, __c1052, 15));
     case 17:
-      return S.Record(S.String, __S(33680, __c1052, 16));
-    case 18:
       return S.suspend(() =>
         S.Struct({
           max: S.Number,
@@ -86617,42 +86708,42 @@ function __c1052(j: number): any {
           p90: S.Number,
         }),
       ).annotate({ identifier: "ClusterStatsCCSUsageTimeValue" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
           skipped: S.Number,
-          took: __S(33682, __c1052, 18),
+          took: __S(33681, __c1052, 17),
         }),
       ).annotate({ identifier: "ClusterStatsCCSUsageClusterStats" });
+    case 19:
+      return S.Record(S.String, __S(33682, __c1052, 18));
     case 20:
-      return S.Record(S.String, __S(33683, __c1052, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
           success: S.Number,
           skipped: S.Number,
-          took: __S(33682, __c1052, 18),
-          took_mrt_true: S.optional(__S(33682, __c1052, 18)),
-          took_mrt_false: S.optional(__S(33682, __c1052, 18)),
+          took: __S(33681, __c1052, 17),
+          took_mrt_true: S.optional(__S(33681, __c1052, 17)),
+          took_mrt_false: S.optional(__S(33681, __c1052, 17)),
           remotes_per_search_max: S.Number,
           remotes_per_search_avg: S.Number,
           failure_reasons: __S(192, __c6, 0),
           features: __S(192, __c6, 0),
           clients: __S(192, __c6, 0),
-          clusters: __S(33684, __c1052, 20),
+          clusters: __S(33683, __c1052, 19),
         }),
       ).annotate({ identifier: "ClusterStatsCCSUsageStats" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          clusters: S.optional(__S(33681, __c1052, 17)),
-          _search: __S(33685, __c1052, 21),
-          _esql: S.optional(__S(33685, __c1052, 21)),
+          clusters: S.optional(__S(33680, __c1052, 16)),
+          _search: __S(33684, __c1052, 20),
+          _esql: S.optional(__S(33684, __c1052, 20)),
         }),
       ).annotate({ identifier: "ClusterStatsCCSStats" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           _nodes: S.optional(__S(33728, __c1054, 0)),
@@ -86660,11 +86751,11 @@ function __c1052(j: number): any {
           cluster_uuid: S.String,
           indices: __S(33649, __c1051, 17),
           nodes: __S(33672, __c1052, 8),
-          repositories: __S(33673, __c1052, 9),
-          snapshots: __S(33679, __c1052, 15),
+          repositories: __S(33826, __c1057, 2),
+          snapshots: __S(33678, __c1052, 14),
           status: S.optional(S.String),
           timestamp: S.Number,
-          ccs: __S(33686, __c1052, 22),
+          ccs: __S(33685, __c1052, 21),
         }),
       ).annotate({ identifier: "ClusterStatsResponse" });
   }
@@ -86955,6 +87046,8 @@ function __c1057(j: number): any {
       ).annotate({ identifier: "ClusterStatsRuntimeFieldTypes" });
     case 1:
       return S.Array(__S(33824, __c1057, 0));
+    case 2:
+      return S.Record(S.String, __S(192, __c6, 0));
   }
 }
 function __c1058(j: number): any {

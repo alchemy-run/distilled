@@ -1917,10 +1917,18 @@ export interface LinkToPageBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export interface TableMergedCellResponse {
+  row_index: number;
+  column_index: number;
+  row_span: number;
+  column_span: number;
+}
+export type ContentWithTableResponseMergedCellsList = Array<TableMergedCellResponse>;
 export interface ContentWithTableResponse {
   has_column_header: boolean;
   has_row_header: boolean;
   table_width: number;
+  merged_cells: ContentWithTableResponseMergedCellsList;
 }
 export interface TableBlockObjectResponse {
   type: string;

@@ -87,14 +87,14 @@ export class NotFound
 export interface Tag {
   /** A boolean value of the tag. */
   booleanValue?: boolean | undefined;
-  /** A signed 64-bit integer value of the tag. */
-  int64Value?: string | undefined;
-  /** A time value of the tag. */
-  timeValue?: string | undefined;
   /** Required. Key for the tag. */
   key?: string | undefined;
   /** A string value of the tag. */
   stringValue?: string | undefined;
+  /** A signed 64-bit integer value of the tag. */
+  int64Value?: string | undefined;
+  /** A time value of the tag. */
+  timeValue?: string | undefined;
 }
 export type TagList = Array<Tag>;
 /** Request message for CreateOrUpdateTags. VerifyToken. */
@@ -174,10 +174,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           booleanValue: S.optional(S.Boolean),
-          int64Value: S.optional(S.String),
-          timeValue: S.optional(S.String),
           key: S.optional(S.String),
           stringValue: S.optional(S.String),
+          int64Value: S.optional(S.String),
+          timeValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
