@@ -179,6 +179,8 @@ export interface ListItemsRequest {
   archived?: boolean | undefined;
   /** Set to `true` to also return the parent `list` object, including its title, column schema, and total row count. Defaults to `false` to keep the response small. */
   include_list?: boolean | undefined;
+  /** ID of a view on the list, from `list_metadata.views`. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's count. Page with `cursor` as usual; a cursor from one view does not work for another or without `view_id`. Can't be combined with `archived`. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated. */
+  view_id?: string | undefined;
 }
 export type ListItemsResponseItemsList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
@@ -192,7 +194,7 @@ export interface ListItemsResponse {
   items: ListItemsResponseItemsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
   response_metadata?: ListItemsResponseResponseMetadata | undefined;
-  /** The parent list. Only returned when `include_list` is `true`. `list_limits` carries `row_count` and no other key: the number of items matching this request's `archived` value, counting Slack-suggested items that `items` itself does not return, so it can exceed the number of items you can page through. Sharing and access fields (`channels`, `groups`, `ims`, `access`) are omitted; call `files.info` if you need those or the full set of list limits. */
+  /** The parent list. Only returned when `include_list` is `true`. `list_limits` carries `row_count` and no other key: the number of items matching this request's `archived` value, counting Slack-suggested items that `items` itself does not return, so it can exceed the number of items you can page through. With `view_id`, it is the number of items the view shows. Sharing and access fields (`channels`, `groups`, `ims`, `access`) are omitted; call `files.info` if you need those or the full set of list limits. */
   list?: unknown | undefined;
 }
 /** List of channels you wish to update access for. Can only be used if `user_ids` is not provided. */
@@ -304,7 +306,7 @@ export const deleteAccess: API.OperationMethod<
 }));
 
 export type DeleteItemError = SlackOpError;
-/** Deletes an item from an existing List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `record_not_found` -- The record was not found in the List. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `permission_denied` -- The user does not have permission to perform this action (for example, frontline members cannot delete List items). See https://docs.slack.dev/reference/methods/slackLists.items.delete */
+/** Deletes an item from an existing List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `record_not_found` -- The record was not found in the List. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `permission_denied` -- The user does not have permission to perform this action (for example, frontline members cannot delete List items). - `restricted_action` -- An admin restricted the caller from editing lists. Returned only for a list the caller can see. See https://docs.slack.dev/reference/methods/slackLists.items.delete */
 export const deleteItem: API.OperationMethod<
   DeleteItemRequest,
   DeleteItemResponse,
@@ -322,7 +324,7 @@ export const deleteItem: API.OperationMethod<
 }));
 
 export type DeleteMultipleError = SlackOpError;
-/** Deletes multiple items from an existing List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `permission_denied` -- The user does not have permission to perform this action (for example, frontline members cannot delete List items). See https://docs.slack.dev/reference/methods/slackLists.items.deleteMultiple */
+/** Deletes multiple items from an existing List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `permission_denied` -- The user does not have permission to perform this action (for example, frontline members cannot delete List items). - `restricted_action` -- An admin restricted the caller from editing lists. Returned only for a list the caller can see. See https://docs.slack.dev/reference/methods/slackLists.items.deleteMultiple */
 export const deleteMultiple: API.OperationMethod<
   DeleteMultipleRequest,
   DeleteMultipleResponse,
@@ -394,7 +396,7 @@ export const itemsInfo: API.OperationMethod<
 }));
 
 export type ListItemsError = SlackOpError;
-/** Get records from a List. Required scopes -- bot: `lists:read`; user: `lists:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `invalid_cursor` -- Value passed for `cursor` was not valid or is no longer valid. - `archive_not_supported` -- Archiving is not supported. See https://docs.slack.dev/reference/methods/slackLists.items.list */
+/** Get records from a List. Required scopes -- bot: `lists:read`; user: `lists:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `invalid_cursor` -- Value passed for `cursor` was not valid or is no longer valid. - `archive_not_supported` -- Archiving is not supported. - `view_not_found` -- The view was not found on this list. - `view_archived_not_supported` -- `view_id` can't be combined with `archived`. - `view_id_not_enabled` -- Reading a view with `view_id` is not available to this user. See https://docs.slack.dev/reference/methods/slackLists.items.list */
 export const listItems: API.PaginatedOperationMethod<
   ListItemsRequest,
   ListItemsResponse,
@@ -441,7 +443,7 @@ export const setAccess: API.OperationMethod<
 }));
 
 export type UpdateItemError = SlackOpError;
-/** Updates cells in a List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `row_not_found` -- The row was not found. - `column_not_found` -- The column was not found. - `file_not_found` -- Invalid file ID for this List. - `invalid_input_type` -- Supplied value key or value type is invalid for the given column type. - `invalid_row_id` -- Invalid row ID for this List. - `invalid_column_id` -- Invalid column ID for this List. - `permission_denied` -- The user does not have permission to perform this action. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `channel_not_found` -- The channel cannot be found. - `uneditable_column` -- The column cannot be updated. - `invalid_blocks` -- Rich text payload supplied is invalid. - `invalid_text_block` -- Rich text payload supplied is invalid. - `invalid_email` -- Email supplied is invalid. - `invalid_link` -- Message archive link supplied is invalid. - `invalid_date` -- Date supplied is invalid. - `invalid_option_id` -- Option supplied is invalid. - `row_id_not_provided` -- The `row_id` or `row_id_to_create` field must be provided. - `column_id_not_provided` -- The `column_id` or `column_id_to_create` field must be provided. - `over_cell_fields_limit` -- The supplied cell fields are over the cell field maximum. - `invalid_message` -- Invalid message provided. - `invalid_attachment` -- Invalid attachment provided. - `invalid_phone_number` -- Invalid phone number provided. - `invalid_vote_value` -- Invalid vote value is supplied. See https://docs.slack.dev/reference/methods/slackLists.items.update */
+/** Updates cells in a List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `row_not_found` -- The row was not found. - `column_not_found` -- The column was not found. - `file_not_found` -- Invalid file ID for this List. - `invalid_input_type` -- Supplied value key or value type is invalid for the given column type. - `invalid_row_id` -- Invalid row ID for this List. - `invalid_column_id` -- Invalid column ID for this List. - `permission_denied` -- The user does not have permission to perform this action. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `channel_not_found` -- The channel cannot be found. - `uneditable_column` -- The column cannot be updated. - `invalid_blocks` -- Rich text payload supplied is invalid. - `invalid_text_block` -- Rich text payload supplied is invalid. - `invalid_email` -- Email supplied is invalid. - `invalid_link` -- Message archive link supplied is invalid. - `invalid_date` -- Date supplied is invalid. - `invalid_option_id` -- Option supplied is invalid. - `row_id_not_provided` -- The `row_id` or `row_id_to_create` field must be provided. - `column_id_not_provided` -- The `column_id` or `column_id_to_create` field must be provided. - `over_cell_fields_limit` -- The supplied cell fields are over the cell field maximum. - `invalid_message` -- Invalid message provided. - `invalid_attachment` -- Invalid attachment provided. - `invalid_phone_number` -- Invalid phone number provided. - `invalid_vote_value` -- Invalid vote value is supplied. - `restricted_action` -- An admin restricted the caller from editing lists. Returned only for a list the caller can see. See https://docs.slack.dev/reference/methods/slackLists.items.update */
 export const updateItem: API.OperationMethod<
   UpdateItemRequest,
   UpdateItemResponse,
@@ -459,7 +461,7 @@ export const updateItem: API.OperationMethod<
 }));
 
 export type UpdateSlackListError = SlackOpError;
-/** Update a List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `list_edits_update_error` -- Failed to update List metadata. - `list_editor_upsert_error` -- Failed to upsert List editor. - `over_title_length_maximum` -- Title can not exceed defined length. - `file_channel_rename_error` -- Failed to rename file channel based on file title. - `unexpected_description_blocks_arg` -- Unexpected description blocks argument. - `missing_arguments` -- No arguments were provided to update the List. - `permission_denied` -- The user does not have permission to perform this action. See https://docs.slack.dev/reference/methods/slackLists.update */
+/** Update a List. Required scopes -- bot: `lists:write`; user: `lists:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `list_not_found` -- The List was not found. - `team_not_found` -- The team cannot be found. - `user_not_found` -- The user cannot be found. - `list_edits_update_error` -- Failed to update List metadata. - `list_editor_upsert_error` -- Failed to upsert List editor. - `over_title_length_maximum` -- Title can not exceed defined length. - `file_channel_rename_error` -- Failed to rename file channel based on file title. - `unexpected_description_blocks_arg` -- Unexpected description blocks argument. - `missing_arguments` -- No arguments were provided to update the List. - `permission_denied` -- The user does not have permission to perform this action. - `restricted_action` -- An admin restricted the caller from editing lists. Returned only for a list the caller can see. See https://docs.slack.dev/reference/methods/slackLists.update */
 export const updateSlackList: API.OperationMethod<
   UpdateSlackListRequest,
   UpdateSlackListResponse,
@@ -688,6 +690,7 @@ function __c14(j: number): any {
           cursor: S.optional(S.String),
           archived: S.optional(S.Boolean),
           include_list: S.optional(S.Boolean),
+          view_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/slackLists.items.list", code: 200 })),
       ).annotate({ identifier: "ListItemsRequest" });
     case 1:
