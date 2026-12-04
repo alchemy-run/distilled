@@ -52,7 +52,6 @@ export interface CreateOauthAccessTokenRequest {
 export interface CreateOauthAccessTokenResponse {
   access_token?: string | Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
-  user_id?: number | undefined;
 }
 export interface CreateReplyManagePendingReplyRequest {
   /** The path parameter of the media identifier of the Threads reply. */
@@ -1338,7 +1337,7 @@ export const createMediaRepost: API.OperationMethod<
 }));
 
 export type CreateOauthAccessTokenError = MetaThreadsOpError;
-/** Once you receive a code, exchange it for a short-lived access token by sending a `POST` request to the following endpoint: */
+/** Exchange the authorization code that Threads passed to your `redirect_uri` for a short-lived Threads user access token. Send the parameters in the `POST` request body. */
 export const createOauthAccessToken: API.OperationMethod<
   CreateOauthAccessTokenRequest,
   CreateOauthAccessTokenResponse,
@@ -1971,7 +1970,6 @@ function __c2(j: number): any {
         S.Struct({
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           token_type: S.optional(S.String),
-          user_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateOauthAccessTokenResponse" });
   }

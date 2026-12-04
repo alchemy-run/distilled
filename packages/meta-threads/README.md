@@ -102,7 +102,7 @@ The Threads login redirects the user to your `redirect_uri` with a `code`.
 Exchange it for a short-lived user token:
 
 ```ts
-const { access_token, user_id } = yield* MetaThreads.createOauthAccessToken({
+const { access_token } = yield* MetaThreads.createOauthAccessToken({
   client_id: appId,
   client_secret: Redacted.make(appSecret),
   code: Redacted.make(code),
@@ -110,6 +110,10 @@ const { access_token, user_id } = yield* MetaThreads.createOauthAccessToken({
   redirect_uri: "https://example.com/auth/",
 });
 ```
+
+The response's `user_id` is left out: it has more digits than a JavaScript
+number holds, so it would decode wrong. Read the user's ID with
+`getUser({ threads_user_id: "me", fields: ["id"] })` and the new token.
 
 A short-lived user token lasts one hour. Exchange it for a long-lived token
 (60 days) with the short-lived token in the layer, and refresh a long-lived
