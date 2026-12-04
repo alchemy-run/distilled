@@ -75,7 +75,9 @@ const baseUrlFor = (creds: Checked<Config>): string =>
 /**
  * The input with every object- or list-valued query member JSON-encoded,
  * except the `CommaDelimited` ones. Core spells such a member as dotted or
- * repeated params, which the Threads API does not read.
+ * repeated params, which the Threads API does not read. A `Redacted` string
+ * (a sensitive member such as `client_secret`) is a value, not an object:
+ * core sends its text.
  */
 const jsonQueryValues = (input: unknown, inputAst: AST.AST): unknown => {
   if (!isRecord(input) || Array.isArray(input)) return input;
@@ -84,7 +86,7 @@ const jsonQueryValues = (input: unknown, inputAst: AST.AST): unknown => {
     if (!hasPropAnn(prop, querySymbol) || hasPropAnn(prop, commaDelimitedSymbol)) continue;
     const key = String(prop.name);
     const value = input[key];
-    if (!isRecord(value) || value instanceof Date) continue;
+    if (!isRecord(value) || value instanceof Date || Redacted.isRedacted(value)) continue;
     out ??= { ...input };
     out[key] = JSON.stringify(unwrapRedactedDeep(value));
   }
