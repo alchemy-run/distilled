@@ -1125,6 +1125,9 @@ export interface MultimodalDocParseRequest {
 }
 export interface MultimodalDocParseResponse {
   ResultUrl?: string | undefined;
+  FailedPages?: ReconstructDocumentFailedPageList | undefined;
+  SuccessPageNum?: number | undefined;
+  FailPageNum?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface PassportOCRRequest {
@@ -1243,6 +1246,41 @@ export interface QueryEnterpriseBasicInfoResponse {
   RevokeReason?: string | undefined;
   CancellationDate?: string | undefined;
   CancellationReason?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface QuestionConfig {
+  KnowledgePoints?: boolean | undefined;
+  TrueAnswer?: boolean | undefined;
+  StepCorrection?: boolean | undefined;
+  OutputSubQuestionsAndCoords?: boolean | undefined;
+  DisableAnswerAnalysis?: boolean | undefined;
+  UseCoordAssist?: boolean | undefined;
+}
+export interface QuestionAnswerAgentRequest {
+  ImageBase64?: string | undefined;
+  ImageUrl?: string | undefined;
+  EnableCropEnhance?: boolean | undefined;
+  EnableQuestionText?: boolean | undefined;
+  QuestionConfigMap?: QuestionConfig | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface QuestionAnswerAgentResponse {
+  EventType?: string | undefined;
+  EventIndex?: string | undefined;
+  Stage?: string | undefined;
+  Status?: string | undefined;
+  DurationMs?: string | undefined;
+  ImageUrl?: string | undefined;
+  Method?: string | undefined;
+  Width?: string | undefined;
+  Height?: string | undefined;
+  OrgWidth?: string | undefined;
+  OrgHeight?: string | undefined;
+  Angle?: string | undefined;
+  Succeeded?: string | undefined;
+  QuestionInfo?: QuestionInfo | undefined;
+  Timestamp?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface QuestionOCRRequest {
@@ -2154,6 +2192,7 @@ export interface RecognizeTableAccurateOCRRequest {
   ImageUrl?: string | undefined;
   PdfPageNumber?: number | undefined;
   UseNewModel?: boolean | undefined;
+  EnableTableCellCoord?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3263,8 +3302,8 @@ export const auditMaterialAgent: API.OperationMethod<
   AuditMaterialAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<AuditMaterialAgentRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<AuditMaterialAgentResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<AuditMaterialAgentRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<AuditMaterialAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3280,8 +3319,8 @@ export const bankCardOCR: API.OperationMethod<
   BankCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<BankCardOCRRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<BankCardOCRResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<BankCardOCRRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<BankCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3297,8 +3336,8 @@ export const bankSlipOCR: API.OperationMethod<
   BankSlipOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<BankSlipOCRRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<BankSlipOCRResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<BankSlipOCRRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<BankSlipOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3314,8 +3353,8 @@ export const bizLicenseOCR: API.OperationMethod<
   BizLicenseOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<BizLicenseOCRRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<BizLicenseOCRResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<BizLicenseOCRRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<BizLicenseOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3331,8 +3370,8 @@ export const businessCardOCR: API.OperationMethod<
   BusinessCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<BusinessCardOCRRequest>,
-  output: __S(2563, __c80, 3) as any as S.Schema<BusinessCardOCRResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<BusinessCardOCRRequest>,
+  output: __S(2627, __c82, 3) as any as S.Schema<BusinessCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3348,8 +3387,8 @@ export const carInvoiceOCR: API.OperationMethod<
   CarInvoiceOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<CarInvoiceOCRRequest>,
-  output: __S(2947, __c92, 3) as any as S.Schema<CarInvoiceOCRResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<CarInvoiceOCRRequest>,
+  output: __S(3011, __c94, 3) as any as S.Schema<CarInvoiceOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3365,8 +3404,8 @@ export const classifyDetectOCR: API.OperationMethod<
   ClassifyDetectOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<ClassifyDetectOCRRequest>,
-  output: __S(3331, __c104, 3) as any as S.Schema<ClassifyDetectOCRResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<ClassifyDetectOCRRequest>,
+  output: __S(3395, __c106, 3) as any as S.Schema<ClassifyDetectOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3382,8 +3421,8 @@ export const classifyStoreName: API.OperationMethod<
   ClassifyStoreNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<ClassifyStoreNameRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<ClassifyStoreNameResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ClassifyStoreNameRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<ClassifyStoreNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3450,8 +3489,8 @@ export const describeMultimodalDocParseJob: API.OperationMethod<
   DescribeMultimodalDocParseJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<DescribeMultimodalDocParseJobRequest>,
-  output: __S(323, __c10, 3) as any as S.Schema<DescribeMultimodalDocParseJobResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DescribeMultimodalDocParseJobRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<DescribeMultimodalDocParseJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3467,8 +3506,8 @@ export const describeQuestionMarkAgentJob: API.OperationMethod<
   DescribeQuestionMarkAgentJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DescribeQuestionMarkAgentJobRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<DescribeQuestionMarkAgentJobResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DescribeQuestionMarkAgentJobRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<DescribeQuestionMarkAgentJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3484,8 +3523,8 @@ export const describeQuestionSplitJob: API.OperationMethod<
   DescribeQuestionSplitJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DescribeQuestionSplitJobRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<DescribeQuestionSplitJobResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DescribeQuestionSplitJobRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<DescribeQuestionSplitJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3501,8 +3540,8 @@ export const driverLicenseOCR: API.OperationMethod<
   DriverLicenseOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DriverLicenseOCRRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<DriverLicenseOCRResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DriverLicenseOCRRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<DriverLicenseOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3518,8 +3557,8 @@ export const englishOCR: API.OperationMethod<
   EnglishOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<EnglishOCRRequest>,
-  output: __S(453, __c14, 5) as any as S.Schema<EnglishOCRResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<EnglishOCRRequest>,
+  output: __S(517, __c16, 5) as any as S.Schema<EnglishOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3535,8 +3574,8 @@ export const enterpriseLicenseOCR: API.OperationMethod<
   EnterpriseLicenseOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<EnterpriseLicenseOCRRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<EnterpriseLicenseOCRResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<EnterpriseLicenseOCRRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<EnterpriseLicenseOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3552,8 +3591,8 @@ export const eraseHandwrittenImageOCR: API.OperationMethod<
   EraseHandwrittenImageOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<EraseHandwrittenImageOCRRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<EraseHandwrittenImageOCRResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<EraseHandwrittenImageOCRRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<EraseHandwrittenImageOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3569,8 +3608,8 @@ export const estateCertOCR: API.OperationMethod<
   EstateCertOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<EstateCertOCRRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<EstateCertOCRResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<EstateCertOCRRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<EstateCertOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3586,8 +3625,8 @@ export const extractDocAgent: API.OperationMethod<
   ExtractDocAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ExtractDocAgentRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<ExtractDocAgentResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<ExtractDocAgentRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<ExtractDocAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3603,8 +3642,8 @@ export const extractDocBasic: API.OperationMethod<
   ExtractDocBasicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ExtractDocBasicRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<ExtractDocBasicResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<ExtractDocBasicRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<ExtractDocBasicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3620,8 +3659,8 @@ export const extractDocMulti: API.OperationMethod<
   ExtractDocMultiError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1025, __c32, 1) as any as S.Schema<ExtractDocMultiRequest>,
-  output: __S(1026, __c32, 2) as any as S.Schema<ExtractDocMultiResponse>,
+  input: __S(1089, __c34, 1) as any as S.Schema<ExtractDocMultiRequest>,
+  output: __S(1090, __c34, 2) as any as S.Schema<ExtractDocMultiResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3637,8 +3676,8 @@ export const generalAccurateOCR: API.OperationMethod<
   GeneralAccurateOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GeneralAccurateOCRRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<GeneralAccurateOCRResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GeneralAccurateOCRRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<GeneralAccurateOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3654,8 +3693,8 @@ export const generalBasicOCR: API.OperationMethod<
   GeneralBasicOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GeneralBasicOCRRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<GeneralBasicOCRResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GeneralBasicOCRRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<GeneralBasicOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3671,8 +3710,8 @@ export const generalEfficientOCR: API.OperationMethod<
   GeneralEfficientOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GeneralEfficientOCRRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<GeneralEfficientOCRResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GeneralEfficientOCRRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<GeneralEfficientOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3688,8 +3727,8 @@ export const generalFastOCR: API.OperationMethod<
   GeneralFastOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GeneralFastOCRRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<GeneralFastOCRResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GeneralFastOCRRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<GeneralFastOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3705,8 +3744,8 @@ export const generalHandwritingOCR: API.OperationMethod<
   GeneralHandwritingOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GeneralHandwritingOCRRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<GeneralHandwritingOCRResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GeneralHandwritingOCRRequest>,
+  output: __S(1315, __c41, 3) as any as S.Schema<GeneralHandwritingOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3722,8 +3761,8 @@ export const generateTextEmbedding: API.OperationMethod<
   GenerateTextEmbeddingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GenerateTextEmbeddingRequest>,
-  output: __S(1314, __c41, 2) as any as S.Schema<GenerateTextEmbeddingResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GenerateTextEmbeddingRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<GenerateTextEmbeddingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3739,8 +3778,8 @@ export const generateVLEmbedding: API.OperationMethod<
   GenerateVLEmbeddingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GenerateVLEmbeddingRequest>,
-  output: __S(1314, __c41, 2) as any as S.Schema<GenerateVLEmbeddingResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GenerateVLEmbeddingRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<GenerateVLEmbeddingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3756,8 +3795,8 @@ export const getOCRResult: API.OperationMethod<
   GetOCRResultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetOCRResultRequest>,
-  output: __S(1446, __c45, 6) as any as S.Schema<GetOCRResultResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetOCRResultRequest>,
+  output: __S(1510, __c47, 6) as any as S.Schema<GetOCRResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3773,8 +3812,8 @@ export const getOCRToken: API.OperationMethod<
   GetOCRTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1473, __c46, 1) as any as S.Schema<GetOCRTokenRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<GetOCRTokenResponse>,
+  input: __S(1537, __c48, 1) as any as S.Schema<GetOCRTokenRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<GetOCRTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3790,8 +3829,8 @@ export const handwritingEssayOCR: API.OperationMethod<
   HandwritingEssayOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<HandwritingEssayOCRRequest>,
-  output: __S(1505, __c47, 1) as any as S.Schema<HandwritingEssayOCRResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<HandwritingEssayOCRRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<HandwritingEssayOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3807,8 +3846,8 @@ export const hKIDCardOCR: API.OperationMethod<
   HKIDCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<HKIDCardOCRRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<HKIDCardOCRResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<HKIDCardOCRRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<HKIDCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3824,8 +3863,8 @@ export const iDCardOCR: API.OperationMethod<
   IDCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<IDCardOCRRequest>,
-  output: __S(1569, __c49, 1) as any as S.Schema<IDCardOCRResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<IDCardOCRRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<IDCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3841,8 +3880,8 @@ export const imageEnhancement: API.OperationMethod<
   ImageEnhancementError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ImageEnhancementRequest>,
-  output: __S(1633, __c51, 1) as any as S.Schema<ImageEnhancementResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<ImageEnhancementRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<ImageEnhancementResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3858,8 +3897,8 @@ export const licensePlateOCR: API.OperationMethod<
   LicensePlateOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<LicensePlateOCRRequest>,
-  output: __S(1667, __c52, 3) as any as S.Schema<LicensePlateOCRResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<LicensePlateOCRRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<LicensePlateOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3875,8 +3914,8 @@ export const mainlandPermitOCR: API.OperationMethod<
   MainlandPermitOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<MainlandPermitOCRRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<MainlandPermitOCRResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<MainlandPermitOCRRequest>,
+  output: __S(1762, __c55, 2) as any as S.Schema<MainlandPermitOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3892,8 +3931,8 @@ export const mixedInvoiceDetect: API.OperationMethod<
   MixedInvoiceDetectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<MixedInvoiceDetectRequest>,
-  output: __S(1731, __c54, 3) as any as S.Schema<MixedInvoiceDetectResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<MixedInvoiceDetectRequest>,
+  output: __S(1795, __c56, 3) as any as S.Schema<MixedInvoiceDetectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3909,8 +3948,8 @@ export const mixedInvoiceOCR: API.OperationMethod<
   MixedInvoiceOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<MixedInvoiceOCRRequest>,
-  output: __S(1795, __c56, 3) as any as S.Schema<MixedInvoiceOCRResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<MixedInvoiceOCRRequest>,
+  output: __S(1859, __c58, 3) as any as S.Schema<MixedInvoiceOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3926,8 +3965,8 @@ export const mLIDCardOCR: API.OperationMethod<
   MLIDCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<MLIDCardOCRRequest>,
-  output: __S(1857, __c58, 1) as any as S.Schema<MLIDCardOCRResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<MLIDCardOCRRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<MLIDCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3943,8 +3982,8 @@ export const mLIDPassportOCR: API.OperationMethod<
   MLIDPassportOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<MLIDPassportOCRRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<MLIDPassportOCRResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<MLIDPassportOCRRequest>,
+  output: __S(1954, __c61, 2) as any as S.Schema<MLIDPassportOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3960,8 +3999,8 @@ export const multimodalDocParse: API.OperationMethod<
   MultimodalDocParseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<MultimodalDocParseRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<MultimodalDocParseResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<MultimodalDocParseRequest>,
+  output: __S(1985, __c62, 1) as any as S.Schema<MultimodalDocParseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3977,8 +4016,8 @@ export const passportOCR: API.OperationMethod<
   PassportOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<PassportOCRRequest>,
-  output: __S(1955, __c61, 3) as any as S.Schema<PassportOCRResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<PassportOCRRequest>,
+  output: __S(2019, __c63, 3) as any as S.Schema<PassportOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3994,8 +4033,8 @@ export const permitOCR: API.OperationMethod<
   PermitOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<PermitOCRRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<PermitOCRResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<PermitOCRRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<PermitOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4011,8 +4050,8 @@ export const qrcodeOCR: API.OperationMethod<
   QrcodeOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<QrcodeOCRRequest>,
-  output: __S(2020, __c63, 4) as any as S.Schema<QrcodeOCRResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<QrcodeOCRRequest>,
+  output: __S(2084, __c65, 4) as any as S.Schema<QrcodeOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4028,14 +4067,31 @@ export const queryEnterpriseBasicInfo: API.OperationMethod<
   QueryEnterpriseBasicInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<QueryEnterpriseBasicInfoRequest>,
-  output: __S(2049, __c64, 1) as any as S.Schema<QueryEnterpriseBasicInfoResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<QueryEnterpriseBasicInfoRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<QueryEnterpriseBasicInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryEnterpriseBasicInfo",
+}));
+
+export type QuestionAnswerAgentError = TencentCloudOpError;
+export const questionAnswerAgent: API.OperationMethod<
+  QuestionAnswerAgentRequest,
+  QuestionAnswerAgentResponse,
+  QuestionAnswerAgentError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2145, __c67, 1) as any as S.Schema<QuestionAnswerAgentRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<QuestionAnswerAgentResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "QuestionAnswerAgent",
 }));
 
 export type QuestionOCRError = TencentCloudOpError;
@@ -4045,8 +4101,8 @@ export const questionOCR: API.OperationMethod<
   QuestionOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<QuestionOCRRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<QuestionOCRResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<QuestionOCRRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<QuestionOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4062,8 +4118,8 @@ export const questionSplitLayoutOCR: API.OperationMethod<
   QuestionSplitLayoutOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<QuestionSplitLayoutOCRRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<QuestionSplitLayoutOCRResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<QuestionSplitLayoutOCRRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<QuestionSplitLayoutOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4079,8 +4135,8 @@ export const questionSplitOCR: API.OperationMethod<
   QuestionSplitOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<QuestionSplitOCRRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<QuestionSplitOCRResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<QuestionSplitOCRRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<QuestionSplitOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4096,8 +4152,8 @@ export const recognizeAgent: API.OperationMethod<
   RecognizeAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2242, __c70, 2) as any as S.Schema<RecognizeAgentRequest>,
-  output: __S(2250, __c70, 10) as any as S.Schema<RecognizeAgentResponse>,
+  input: __S(2338, __c73, 2) as any as S.Schema<RecognizeAgentRequest>,
+  output: __S(2346, __c73, 10) as any as S.Schema<RecognizeAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4113,8 +4169,8 @@ export const recognizeEncryptedIDCardOCR: API.OperationMethod<
   RecognizeEncryptedIDCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2273, __c71, 1) as any as S.Schema<RecognizeEncryptedIDCardOCRRequest>,
-  output: __S(2274, __c71, 2) as any as S.Schema<RecognizeEncryptedIDCardOCRResponse>,
+  input: __S(2369, __c74, 1) as any as S.Schema<RecognizeEncryptedIDCardOCRRequest>,
+  output: __S(2370, __c74, 2) as any as S.Schema<RecognizeEncryptedIDCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4130,8 +4186,8 @@ export const recognizeFormulaOCR: API.OperationMethod<
   RecognizeFormulaOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<RecognizeFormulaOCRRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<RecognizeFormulaOCRResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<RecognizeFormulaOCRRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<RecognizeFormulaOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4147,8 +4203,8 @@ export const recognizeGeneralCardWarn: API.OperationMethod<
   RecognizeGeneralCardWarnError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<RecognizeGeneralCardWarnRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<RecognizeGeneralCardWarnResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<RecognizeGeneralCardWarnRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<RecognizeGeneralCardWarnResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4164,8 +4220,8 @@ export const recognizeGeneralInvoice: API.OperationMethod<
   RecognizeGeneralInvoiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<RecognizeGeneralInvoiceRequest>,
-  output: __S(2417, __c75, 17) as any as S.Schema<RecognizeGeneralInvoiceResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<RecognizeGeneralInvoiceRequest>,
+  output: __S(2513, __c78, 17) as any as S.Schema<RecognizeGeneralInvoiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4181,8 +4237,8 @@ export const recognizeMedicalInvoiceOCR: API.OperationMethod<
   RecognizeMedicalInvoiceOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<RecognizeMedicalInvoiceOCRRequest>,
-  output: __S(2437, __c76, 5) as any as S.Schema<RecognizeMedicalInvoiceOCRResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<RecognizeMedicalInvoiceOCRRequest>,
+  output: __S(2533, __c79, 5) as any as S.Schema<RecognizeMedicalInvoiceOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4198,8 +4254,8 @@ export const recognizeStoreName: API.OperationMethod<
   RecognizeStoreNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<RecognizeStoreNameRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<RecognizeStoreNameResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<RecognizeStoreNameRequest>,
+  output: __S(2561, __c80, 1) as any as S.Schema<RecognizeStoreNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4215,8 +4271,8 @@ export const recognizeTableAccurateOCR: API.OperationMethod<
   RecognizeTableAccurateOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<RecognizeTableAccurateOCRRequest>,
-  output: __S(2501, __c78, 5) as any as S.Schema<RecognizeTableAccurateOCRResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<RecognizeTableAccurateOCRRequest>,
+  output: __S(2597, __c81, 5) as any as S.Schema<RecognizeTableAccurateOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4232,8 +4288,8 @@ export const recognizeTableOCR: API.OperationMethod<
   RecognizeTableOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<RecognizeTableOCRRequest>,
-  output: __S(2537, __c79, 9) as any as S.Schema<RecognizeTableOCRResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<RecognizeTableOCRRequest>,
+  output: __S(2665, __c83, 9) as any as S.Schema<RecognizeTableOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4249,8 +4305,8 @@ export const recognizeThaiIDCardOCR: API.OperationMethod<
   RecognizeThaiIDCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<RecognizeThaiIDCardOCRRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<RecognizeThaiIDCardOCRResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<RecognizeThaiIDCardOCRRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<RecognizeThaiIDCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4266,8 +4322,8 @@ export const recognizeValidIDCardOCR: API.OperationMethod<
   RecognizeValidIDCardOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<RecognizeValidIDCardOCRRequest>,
-  output: __S(2630, __c82, 6) as any as S.Schema<RecognizeValidIDCardOCRResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<RecognizeValidIDCardOCRRequest>,
+  output: __S(2726, __c85, 6) as any as S.Schema<RecognizeValidIDCardOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4283,8 +4339,8 @@ export const residenceBookletOCR: API.OperationMethod<
   ResidenceBookletOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<ResidenceBookletOCRRequest>,
-  output: __S(2657, __c83, 1) as any as S.Schema<ResidenceBookletOCRResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ResidenceBookletOCRRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<ResidenceBookletOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4300,8 +4356,8 @@ export const rideHailingDriverLicenseOCR: API.OperationMethod<
   RideHailingDriverLicenseOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<RideHailingDriverLicenseOCRRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<RideHailingDriverLicenseOCRResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<RideHailingDriverLicenseOCRRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<RideHailingDriverLicenseOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4317,8 +4373,8 @@ export const rideHailingTransportLicenseOCR: API.OperationMethod<
   RideHailingTransportLicenseOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<RideHailingTransportLicenseOCRRequest>,
-  output: __S(2721, __c85, 1) as any as S.Schema<RideHailingTransportLicenseOCRResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<RideHailingTransportLicenseOCRRequest>,
+  output: __S(2817, __c88, 1) as any as S.Schema<RideHailingTransportLicenseOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4334,8 +4390,8 @@ export const runRerank: API.OperationMethod<
   RunRerankError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<RunRerankRequest>,
-  output: __S(2755, __c86, 3) as any as S.Schema<RunRerankResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<RunRerankRequest>,
+  output: __S(2851, __c89, 3) as any as S.Schema<RunRerankResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4351,8 +4407,8 @@ export const sealOCR: API.OperationMethod<
   SealOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<SealOCRRequest>,
-  output: __S(2785, __c87, 1) as any as S.Schema<SealOCRResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<SealOCRRequest>,
+  output: __S(2881, __c90, 1) as any as S.Schema<SealOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4368,8 +4424,8 @@ export const smartStructuralOCR: API.OperationMethod<
   SmartStructuralOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<SmartStructuralOCRRequest>,
-  output: __S(2819, __c88, 3) as any as S.Schema<SmartStructuralOCRResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<SmartStructuralOCRRequest>,
+  output: __S(2915, __c91, 3) as any as S.Schema<SmartStructuralOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4385,8 +4441,8 @@ export const submitExtractDocAgentJob: API.OperationMethod<
   SubmitExtractDocAgentJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<SubmitExtractDocAgentJobRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<SubmitExtractDocAgentJobResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<SubmitExtractDocAgentJobRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<SubmitExtractDocAgentJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4402,8 +4458,8 @@ export const submitMarkEssayAgentJob: API.OperationMethod<
   SubmitMarkEssayAgentJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<SubmitMarkEssayAgentJobRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<SubmitMarkEssayAgentJobResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<SubmitMarkEssayAgentJobRequest>,
+  output: __S(3041, __c95, 1) as any as S.Schema<SubmitMarkEssayAgentJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4419,8 +4475,8 @@ export const submitMultimodalDocParseJob: API.OperationMethod<
   SubmitMultimodalDocParseJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<SubmitMultimodalDocParseJobRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<SubmitMultimodalDocParseJobResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<SubmitMultimodalDocParseJobRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<SubmitMultimodalDocParseJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4436,8 +4492,8 @@ export const submitQuestionMarkAgentJob: API.OperationMethod<
   SubmitQuestionMarkAgentJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<SubmitQuestionMarkAgentJobRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<SubmitQuestionMarkAgentJobResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<SubmitQuestionMarkAgentJobRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<SubmitQuestionMarkAgentJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4453,8 +4509,8 @@ export const submitQuestionSplitJob: API.OperationMethod<
   SubmitQuestionSplitJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<SubmitQuestionSplitJobRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<SubmitQuestionSplitJobResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<SubmitQuestionSplitJobRequest>,
+  output: __S(3137, __c98, 1) as any as S.Schema<SubmitQuestionSplitJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4470,8 +4526,8 @@ export const tableOCR: API.OperationMethod<
   TableOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<TableOCRRequest>,
-  output: __S(3075, __c96, 3) as any as S.Schema<TableOCRResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<TableOCRRequest>,
+  output: __S(3171, __c99, 3) as any as S.Schema<TableOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4487,8 +4543,8 @@ export const textDetect: API.OperationMethod<
   TextDetectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<TextDetectRequest>,
-  output: __S(3105, __c97, 1) as any as S.Schema<TextDetectResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<TextDetectRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<TextDetectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4504,8 +4560,8 @@ export const trainTicketOCR: API.OperationMethod<
   TrainTicketOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<TrainTicketOCRRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<TrainTicketOCRResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<TrainTicketOCRRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<TrainTicketOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4521,8 +4577,8 @@ export const vatInvoiceOCR: API.OperationMethod<
   VatInvoiceOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<VatInvoiceOCRRequest>,
-  output: __S(3171, __c99, 3) as any as S.Schema<VatInvoiceOCRResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<VatInvoiceOCRRequest>,
+  output: __S(3267, __c102, 3) as any as S.Schema<VatInvoiceOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4538,8 +4594,8 @@ export const vatInvoiceVerifyNew: API.OperationMethod<
   VatInvoiceVerifyNewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<VatInvoiceVerifyNewRequest>,
-  output: __S(3247, __c101, 15) as any as S.Schema<VatInvoiceVerifyNewResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<VatInvoiceVerifyNewRequest>,
+  output: __S(3343, __c104, 15) as any as S.Schema<VatInvoiceVerifyNewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4555,8 +4611,8 @@ export const vehicleLicenseOCR: API.OperationMethod<
   VehicleLicenseOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<VehicleLicenseOCRRequest>,
-  output: __S(3268, __c102, 4) as any as S.Schema<VehicleLicenseOCRResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<VehicleLicenseOCRRequest>,
+  output: __S(3364, __c105, 4) as any as S.Schema<VehicleLicenseOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4572,8 +4628,8 @@ export const vehicleRegCertOCR: API.OperationMethod<
   VehicleRegCertOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<VehicleRegCertOCRRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<VehicleRegCertOCRResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<VehicleRegCertOCRRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<VehicleRegCertOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4589,8 +4645,8 @@ export const verifyBizLicenseEnterprise3: API.OperationMethod<
   VerifyBizLicenseEnterprise3Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<VerifyBizLicenseEnterprise3Request>,
-  output: __S(3361, __c105, 1) as any as S.Schema<VerifyBizLicenseEnterprise3Response>,
+  input: __S(3456, __c108, 0) as any as S.Schema<VerifyBizLicenseEnterprise3Request>,
+  output: __S(3457, __c108, 1) as any as S.Schema<VerifyBizLicenseEnterprise3Response>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4606,8 +4662,8 @@ export const verifyBizLicenseEnterprise4: API.OperationMethod<
   VerifyBizLicenseEnterprise4Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<VerifyBizLicenseEnterprise4Request>,
-  output: __S(3393, __c106, 1) as any as S.Schema<VerifyBizLicenseEnterprise4Response>,
+  input: __S(3488, __c109, 0) as any as S.Schema<VerifyBizLicenseEnterprise4Request>,
+  output: __S(3489, __c109, 1) as any as S.Schema<VerifyBizLicenseEnterprise4Response>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4623,8 +4679,8 @@ export const verifyGeneralCardWarn: API.OperationMethod<
   VerifyGeneralCardWarnError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<VerifyGeneralCardWarnRequest>,
-  output: __S(3425, __c107, 1) as any as S.Schema<VerifyGeneralCardWarnResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<VerifyGeneralCardWarnRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<VerifyGeneralCardWarnResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4640,8 +4696,8 @@ export const verifyOfdVatInvoiceOCR: API.OperationMethod<
   VerifyOfdVatInvoiceOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<VerifyOfdVatInvoiceOCRRequest>,
-  output: __S(3496, __c109, 8) as any as S.Schema<VerifyOfdVatInvoiceOCRResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<VerifyOfdVatInvoiceOCRRequest>,
+  output: __S(3592, __c112, 8) as any as S.Schema<VerifyOfdVatInvoiceOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4657,8 +4713,8 @@ export const verifyScenePhoto: API.OperationMethod<
   VerifyScenePhotoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<VerifyScenePhotoRequest>,
-  output: __S(3521, __c110, 1) as any as S.Schema<VerifyScenePhotoResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<VerifyScenePhotoRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<VerifyScenePhotoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4674,8 +4730,8 @@ export const vinOCR: API.OperationMethod<
   VinOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<VinOCRRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<VinOCRResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<VinOCRRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<VinOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4691,8 +4747,8 @@ export const waybillOCR: API.OperationMethod<
   WaybillOCRError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<WaybillOCRRequest>,
-  output: __S(3587, __c112, 3) as any as S.Schema<WaybillOCRResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<WaybillOCRRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<WaybillOCRResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4834,7 +4890,7 @@ function __c5(j: number): any {
           CroppedHeight: S.optional(S.Number),
           CroppedImage: S.optional(S.String),
           CroppedImageUrl: S.optional(S.String),
-          Position: S.optional(__S(1376, __c43, 0)),
+          Position: S.optional(__S(1440, __c45, 0)),
           Angle: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
@@ -4880,7 +4936,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AutoContent: S.optional(S.String),
-          Coord: S.optional(S.NullOr(__S(768, __c24, 0))),
+          Coord: S.optional(S.NullOr(__S(832, __c26, 0))),
           PageIndex: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Value" });
@@ -4926,7 +4982,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Position: S.optional(__S(1376, __c43, 0)),
+          Position: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "Positions" });
     case 2:
@@ -4953,7 +5009,7 @@ function __c8(j: number): any {
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
           JobStatus: S.optional(S.String),
-          QuestionInfo: S.optional(__S(294, __c9, 6)),
+          QuestionInfo: S.optional(__S(320, __c10, 0)),
           AgentResultJson: S.optional(S.String),
           ThoughtContent: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -4975,7 +5031,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Text: S.optional(S.String),
-          Coord: S.optional(__S(768, __c24, 0)),
+          Coord: S.optional(__S(832, __c26, 0)),
           GroupType: S.optional(S.String),
           ResultList: S.optional(S.NullOr(S.suspend(() => __S(292, __c9, 4)))),
           Index: S.optional(S.Number),
@@ -4994,11 +5050,11 @@ function __c9(j: number): any {
           Table: S.optional(S.NullOr(__S(290, __c9, 2))),
           Answer: S.optional(S.NullOr(__S(290, __c9, 2))),
           Parse: S.optional(__S(290, __c9, 2)),
-          Coord: S.optional(S.NullOr(__S(640, __c20, 0))),
-          CoordPageIndex: S.optional(__S(1376, __c43, 0)),
+          Coord: S.optional(S.NullOr(__S(704, __c22, 0))),
+          CoordPageIndex: S.optional(__S(1440, __c45, 0)),
           RightAnswer: S.optional(S.String),
           Subject: S.optional(S.String),
-          KnowledgePoints: S.optional(__S(704, __c22, 0)),
+          KnowledgePoints: S.optional(__S(768, __c24, 0)),
           AnswerAnalysis: S.optional(S.String),
           Grade: S.optional(S.String),
           Confidence: S.optional(S.Number),
@@ -5021,11 +5077,15 @@ function __c9(j: number): any {
           PageIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QuestionInfo" });
-    case 6:
-      return S.Array(__S(293, __c9, 5));
   }
 }
 function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(293, __c9, 5));
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5043,19 +5103,11 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PageNumber: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ReconstructDocumentFailedPage" });
-    case 2:
-      return S.Array(__S(321, __c10, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           Status: S.optional(S.String),
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
           ResultUrl: S.optional(S.String),
-          FailedPages: S.optional(__S(322, __c10, 2)),
+          FailedPages: S.optional(__S(385, __c12, 1)),
           SuccessPageNum: S.optional(S.Number),
           FailPageNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -5063,7 +5115,19 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DescribeMultimodalDocParseJobResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PageNumber: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ReconstructDocumentFailedPage" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5085,13 +5149,13 @@ function __c11(j: number): any {
           ErrorMessage: S.optional(S.String),
           JobStatus: S.optional(S.String),
           Angle: S.optional(S.Number),
-          QuestionInfo: S.optional(__S(294, __c9, 6)),
+          QuestionInfo: S.optional(__S(320, __c10, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeQuestionMarkAgentJobResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5105,7 +5169,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          QuestionInfo: S.optional(__S(294, __c9, 6)),
+          QuestionInfo: S.optional(__S(320, __c10, 0)),
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
           JobStatus: S.optional(S.String),
@@ -5114,7 +5178,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DescribeQuestionSplitJobResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5140,8 +5204,8 @@ function __c13(j: number): any {
           CardCode: S.optional(S.String),
           ArchivesCode: S.optional(S.String),
           Record: S.optional(S.String),
-          RecognizeWarnCode: S.optional(__S(1376, __c43, 0)),
-          RecognizeWarnMsg: S.optional(__S(704, __c22, 0)),
+          RecognizeWarnCode: S.optional(__S(1440, __c45, 0)),
+          RecognizeWarnMsg: S.optional(__S(768, __c24, 0)),
           IssuingAuthority: S.optional(S.String),
           State: S.optional(S.String),
           CumulativeScore: S.optional(S.String),
@@ -5155,7 +5219,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DriverLicenseOCRResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,11 +5235,11 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          CandWords: S.optional(__S(483, __c15, 3)),
+          CandWords: S.optional(__S(547, __c17, 3)),
         }),
       ).annotate({ identifier: "CandWord" });
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(513, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5183,24 +5247,24 @@ function __c14(j: number): any {
           Confidence: S.optional(S.Number),
           Polygon: S.optional(S.NullOr(__S(32, __c1, 0))),
           AdvancedInfo: S.optional(S.String),
-          WordCoordPoint: S.optional(__S(481, __c15, 1)),
-          CandWord: S.optional(__S(450, __c14, 2)),
-          Words: S.optional(__S(483, __c15, 3)),
+          WordCoordPoint: S.optional(__S(545, __c17, 1)),
+          CandWord: S.optional(__S(514, __c16, 2)),
+          Words: S.optional(__S(547, __c17, 3)),
         }),
       ).annotate({ identifier: "TextDetectionEn" });
     case 4:
-      return S.Array(__S(451, __c14, 3));
+      return S.Array(__S(515, __c16, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(452, __c14, 4)),
+          TextDetections: S.optional(__S(516, __c16, 4)),
           Angel: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnglishOCRResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5209,7 +5273,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "WordCoordPoint" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(544, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5218,10 +5282,10 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "Words" });
     case 3:
-      return S.Array(__S(482, __c15, 2));
+      return S.Array(__S(546, __c17, 2));
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5236,14 +5300,14 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          EnterpriseLicenseInfos: S.optional(__S(545, __c17, 1)),
+          EnterpriseLicenseInfos: S.optional(__S(609, __c19, 1)),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnterpriseLicenseOCRResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5253,10 +5317,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "EnterpriseLicenseInfo" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(608, __c19, 0));
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5282,7 +5346,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "EraseHandwrittenImageOCRResponse" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5292,36 +5356,36 @@ function __c19(j: number): any {
           ImageBase64: S.optional(S.String),
           NeedSceneType: S.optional(S.Boolean),
           StoreInfoHint: S.optional(S.String),
-          IgnoreWatermarkCategories: S.optional(__S(704, __c22, 0)),
+          IgnoreWatermarkCategories: S.optional(__S(768, __c24, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "AuditMaterialAgent" })),
       ).annotate({ identifier: "AuditMaterialAgentRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          StoreLabel: S.optional(__S(704, __c22, 0)),
+          StoreLabel: S.optional(__S(768, __c24, 0)),
           SceneType: S.optional(S.String),
-          StoreInfo: S.optional(__S(673, __c21, 1)),
+          StoreInfo: S.optional(__S(737, __c23, 1)),
           Angle: S.optional(S.Number),
-          Tamper: S.optional(__S(736, __c23, 0)),
-          Synthesis: S.optional(__S(736, __c23, 0)),
-          RemakeScreen: S.optional(__S(736, __c23, 0)),
-          Screenshot: S.optional(__S(736, __c23, 0)),
-          TextWatermark: S.optional(__S(736, __c23, 0)),
+          Tamper: S.optional(__S(800, __c25, 0)),
+          Synthesis: S.optional(__S(800, __c25, 0)),
+          RemakeScreen: S.optional(__S(800, __c25, 0)),
+          Screenshot: S.optional(__S(800, __c25, 0)),
+          TextWatermark: S.optional(__S(800, __c25, 0)),
           WatermarkContent: S.optional(S.String),
-          Template: S.optional(__S(736, __c23, 0)),
+          Template: S.optional(__S(800, __c25, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditMaterialAgentResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(832, __c26, 0));
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5332,28 +5396,28 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "StoreInfo" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(736, __c23, 0));
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           IsWarn: S.optional(S.Boolean),
           RiskConfidence: S.optional(S.Number),
-          Polygon: S.optional(__S(640, __c20, 0)),
+          Polygon: S.optional(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "SceneWarnInfo" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5366,7 +5430,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "Polygon" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5396,14 +5460,14 @@ function __c25(j: number): any {
       ).annotate({ identifier: "EstateCertOCRResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ImageBase64: S.optional(S.String),
           ImageUrl: S.optional(S.String),
-          ItemNames: S.optional(__S(865, __c27, 1)),
+          ItemNames: S.optional(__S(929, __c29, 1)),
           PdfPageNumber: S.optional(S.Number),
           EnableCoord: S.optional(S.Boolean),
           EnableAudit: S.optional(S.Boolean),
@@ -5422,7 +5486,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ExtractDocAgentResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5435,10 +5499,10 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "ItemNames" });
     case 1:
-      return S.Array(__S(864, __c27, 0));
+      return S.Array(__S(928, __c29, 0));
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5447,7 +5511,7 @@ function __c28(j: number): any {
           ImageBase64: S.optional(S.String),
           IsPdf: S.optional(S.Boolean),
           PdfPageNumber: S.optional(S.Number),
-          ItemNames: S.optional(__S(704, __c22, 0)),
+          ItemNames: S.optional(__S(768, __c24, 0)),
           ReturnFullText: S.optional(S.Boolean),
           ConfigId: S.optional(S.String),
           EnableSealRecognize: S.optional(S.Boolean),
@@ -5459,39 +5523,11 @@ function __c28(j: number): any {
         S.Struct({
           Angle: S.optional(S.Number),
           StructuralList: S.optional(__S(231, __c7, 7)),
-          WordList: S.optional(__S(929, __c29, 1)),
-          SealInfos: S.optional(__S(993, __c31, 1)),
+          WordList: S.optional(__S(993, __c31, 1)),
+          SealInfos: S.optional(__S(1057, __c33, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtractDocBasicResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DetectedText: S.optional(S.String),
-          Coord: S.optional(__S(768, __c24, 0)),
-          AdvancedInfo: S.optional(S.String),
-          WordCoord: S.optional(__S(961, __c30, 1)),
-        }),
-      ).annotate({ identifier: "WordItem" });
-    case 1:
-      return S.Array(__S(928, __c29, 0));
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DetectedText: S.optional(S.String),
-          Coord: S.optional(__S(768, __c24, 0)),
-        }),
-      ).annotate({ identifier: "WordPolygon" });
-    case 1:
-      return S.Array(__S(960, __c30, 0));
   }
 }
 function __c31(j: number): any {
@@ -5499,17 +5535,45 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SealBody: S.optional(S.String),
-          Location: S.optional(__S(128, __c4, 0)),
-          OtherTexts: S.optional(__S(704, __c22, 0)),
-          SealShape: S.optional(S.String),
+          DetectedText: S.optional(S.String),
+          Coord: S.optional(__S(832, __c26, 0)),
+          AdvancedInfo: S.optional(S.String),
+          WordCoord: S.optional(__S(1025, __c32, 1)),
         }),
-      ).annotate({ identifier: "SealInfo" });
+      ).annotate({ identifier: "WordItem" });
     case 1:
       return S.Array(__S(992, __c31, 0));
   }
 }
 function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DetectedText: S.optional(S.String),
+          Coord: S.optional(__S(832, __c26, 0)),
+        }),
+      ).annotate({ identifier: "WordPolygon" });
+    case 1:
+      return S.Array(__S(1024, __c32, 0));
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SealBody: S.optional(S.String),
+          Location: S.optional(__S(128, __c4, 0)),
+          OtherTexts: S.optional(__S(768, __c24, 0)),
+          SealShape: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SealInfo" });
+    case 1:
+      return S.Array(__S(1056, __c33, 0));
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5523,15 +5587,15 @@ function __c32(j: number): any {
           ImageUrl: S.optional(S.String),
           ImageBase64: S.optional(S.String),
           PdfPageNumber: S.optional(S.Number),
-          ItemNames: S.optional(__S(704, __c22, 0)),
+          ItemNames: S.optional(__S(768, __c24, 0)),
           ItemNamesShowMode: S.optional(S.Boolean),
           ReturnFullText: S.optional(S.Boolean),
           ConfigId: S.optional(S.String),
           EnableCoord: S.optional(S.Boolean),
           OutputParentKey: S.optional(S.Boolean),
-          ConfigAdvanced: S.optional(__S(1024, __c32, 0)),
+          ConfigAdvanced: S.optional(__S(1088, __c34, 0)),
           OutputLanguage: S.optional(S.String),
-          NewItemNames: S.optional(__S(865, __c27, 1)),
+          NewItemNames: S.optional(__S(929, __c29, 1)),
           MultiModelVersion: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "ExtractDocMulti" })),
@@ -5541,14 +5605,14 @@ function __c32(j: number): any {
         S.Struct({
           Angle: S.optional(S.Number),
           StructuralList: S.optional(__S(231, __c7, 7)),
-          WordList: S.optional(__S(929, __c29, 1)),
+          WordList: S.optional(__S(993, __c31, 1)),
           TokenNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtractDocMultiResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5567,7 +5631,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GeneralAccurateOCRRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5577,28 +5641,28 @@ function __c34(j: number): any {
           Polygon: S.optional(S.NullOr(__S(32, __c1, 0))),
           AdvancedInfo: S.optional(S.String),
           ItemPolygon: S.optional(__S(128, __c4, 0)),
-          Words: S.optional(__S(483, __c15, 3)),
-          WordCoordPoint: S.optional(__S(481, __c15, 1)),
+          Words: S.optional(__S(547, __c17, 3)),
+          WordCoordPoint: S.optional(__S(545, __c17, 1)),
           Language: S.optional(S.String),
         }),
       ).annotate({ identifier: "TextDetection" });
     case 1:
-      return S.Array(__S(1088, __c34, 0));
+      return S.Array(__S(1152, __c36, 0));
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(1089, __c34, 1)),
+          TextDetections: S.optional(__S(1153, __c36, 1)),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GeneralAccurateOCRResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5616,7 +5680,7 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(1089, __c34, 1)),
+          TextDetections: S.optional(__S(1153, __c36, 1)),
           Language: S.optional(S.String),
           PdfPageSize: S.optional(S.Number),
           Angle: S.optional(S.Number),
@@ -5625,7 +5689,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GeneralBasicOCRResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5637,7 +5701,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GeneralEfficientOCRRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5652,7 +5716,7 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(1089, __c34, 1)),
+          TextDetections: S.optional(__S(1153, __c36, 1)),
           Language: S.optional(S.String),
           Angel: S.optional(S.Number),
           PdfPageSize: S.optional(S.Number),
@@ -5661,7 +5725,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GeneralFastOCRResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5683,28 +5747,28 @@ function __c39(j: number): any {
           Confidence: S.optional(S.Number),
           Polygon: S.optional(__S(32, __c1, 0)),
           AdvancedInfo: S.optional(S.String),
-          WordPolygon: S.optional(S.NullOr(__S(640, __c20, 0))),
+          WordPolygon: S.optional(S.NullOr(__S(704, __c22, 0))),
         }),
       ).annotate({ identifier: "TextGeneralHandwriting" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1313, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(1250, __c39, 2)),
+          TextDetections: S.optional(__S(1314, __c41, 2)),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GeneralHandwritingOCRResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Model: S.String,
-          Inputs: __S(704, __c22, 0),
+          Inputs: __S(768, __c24, 0),
           TextType: S.optional(S.String),
           Instruction: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -5714,21 +5778,21 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GenerateTextEmbeddingRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Index: S.optional(S.Number),
-          Embedding: S.optional(__S(1376, __c43, 0)),
+          Embedding: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "EmbeddingObject" });
     case 1:
-      return S.Array(__S(1312, __c41, 0));
+      return S.Array(__S(1376, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(__S(1313, __c41, 1)),
+          Data: S.optional(__S(1377, __c43, 1)),
           InputTokens: S.optional(S.Number),
           TotalTokens: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -5736,7 +5800,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GenerateTextEmbeddingResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5762,7 +5826,7 @@ function __c42(j: number): any {
           CardName: S.optional(S.String),
           BorderCutImage: S.optional(S.NullOr(S.String)),
           CardNoImage: S.optional(S.NullOr(S.String)),
-          WarningCode: S.optional(S.NullOr(__S(1376, __c43, 0))),
+          WarningCode: S.optional(S.NullOr(__S(1440, __c45, 0))),
           QualityValue: S.optional(S.NullOr(S.Number)),
           CardCategory: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -5770,13 +5834,13 @@ function __c42(j: number): any {
       ).annotate({ identifier: "BankCardOCRResponse" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5792,7 +5856,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GenerateVLEmbeddingRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5804,7 +5868,7 @@ function __c45(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          WarnCodes: S.optional(S.NullOr(__S(1376, __c43, 0))),
+          WarnCodes: S.optional(S.NullOr(__S(1440, __c45, 0))),
           Address: S.optional(S.NullOr(S.String)),
           Authority: S.optional(S.NullOr(S.String)),
           Birth: S.optional(S.NullOr(S.String)),
@@ -5824,14 +5888,14 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Front: S.optional(S.NullOr(__S(1441, __c45, 1))),
-          Back: S.optional(S.NullOr(__S(1441, __c45, 1))),
+          Front: S.optional(S.NullOr(__S(1505, __c47, 1))),
+          Back: S.optional(S.NullOr(__S(1505, __c47, 1))),
         }),
       ).annotate({ identifier: "IDCardResult" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          IDCardResult: S.optional(S.NullOr(__S(1442, __c45, 2))),
+          IDCardResult: S.optional(S.NullOr(__S(1506, __c47, 2))),
         }),
       ).annotate({ identifier: "OCRResult" });
     case 4:
@@ -5839,23 +5903,23 @@ function __c45(j: number): any {
         S.Struct({
           ApiRequestId: S.optional(S.String),
           ApiErrorCode: S.optional(S.String),
-          WarnCodes: S.optional(__S(1376, __c43, 0)),
+          WarnCodes: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "RequestIdInfo" });
     case 5:
-      return S.Array(__S(1444, __c45, 4));
+      return S.Array(__S(1508, __c47, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
-          OCRResult: S.optional(__S(1443, __c45, 3)),
-          RequestIdInfos: S.optional(__S(1445, __c45, 5)),
+          OCRResult: S.optional(__S(1507, __c47, 3)),
+          RequestIdInfos: S.optional(__S(1509, __c47, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOCRResultResponse" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5874,7 +5938,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          IDCardConfig: S.optional(__S(1472, __c46, 0)),
+          IDCardConfig: S.optional(__S(1536, __c48, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "GetOCRToken" })),
       ).annotate({ identifier: "GetOCRTokenRequest" });
@@ -5887,7 +5951,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetOCRTokenResponse" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5904,13 +5968,13 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Angle: S.optional(S.Number),
-          WordList: S.optional(__S(929, __c29, 1)),
+          WordList: S.optional(__S(993, __c31, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "HandwritingEssayOCRResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5936,14 +6000,14 @@ function __c48(j: number): any {
           CurrentIssueDate: S.optional(S.String),
           HeadImage: S.optional(S.NullOr(S.String)),
           SmallHeadImage: S.optional(S.NullOr(S.String)),
-          WarnCardInfos: S.optional(__S(1376, __c43, 0)),
+          WarnCardInfos: S.optional(__S(1440, __c45, 0)),
           WindowEmbeddedText: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "HKIDCardOCRResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5970,13 +6034,13 @@ function __c49(j: number): any {
           Authority: S.optional(S.String),
           ValidDate: S.optional(S.String),
           AdvancedInfo: S.optional(S.String),
-          ReflectDetailInfos: S.optional(__S(1601, __c50, 1)),
+          ReflectDetailInfos: S.optional(__S(1665, __c52, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IDCardOCRResponse" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5985,10 +6049,10 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "ReflectDetailInfo" });
     case 1:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1664, __c52, 0));
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6010,7 +6074,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ImageEnhancementResponse" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6031,7 +6095,7 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "LicensePlateInfo" });
     case 2:
-      return S.Array(__S(1665, __c52, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6039,14 +6103,14 @@ function __c52(j: number): any {
           Confidence: S.optional(S.Number),
           Rect: S.optional(__S(128, __c4, 0)),
           Color: S.optional(S.String),
-          LicensePlateInfos: S.optional(__S(1666, __c52, 2)),
+          LicensePlateInfos: S.optional(__S(1730, __c54, 2)),
           LicensePlateCategory: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LicensePlateOCRResponse" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6082,13 +6146,13 @@ function __c53(j: number): any {
           Type: S.optional(S.String),
           Profile: S.optional(S.String),
           Nationality: S.optional(S.String),
-          MainlandTravelPermitBackInfos: S.optional(__S(1697, __c53, 1)),
+          MainlandTravelPermitBackInfos: S.optional(__S(1761, __c55, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MainlandPermitOCRResponse" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6111,17 +6175,17 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "InvoiceDetectInfo" });
     case 2:
-      return S.Array(__S(1729, __c54, 1));
+      return S.Array(__S(1793, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InvoiceDetectInfos: S.optional(__S(1730, __c54, 2)),
+          InvoiceDetectInfos: S.optional(__S(1794, __c56, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MixedInvoiceDetectResponse" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6136,21 +6200,21 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          BankSlipInfos: S.optional(__S(673, __c21, 1)),
+          BankSlipInfos: S.optional(__S(737, __c23, 1)),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BankSlipOCRResponse" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ImageBase64: S.optional(S.String),
           ImageUrl: S.optional(S.String),
-          Types: S.optional(__S(1376, __c43, 0)),
+          Types: S.optional(__S(1440, __c45, 0)),
           ReturnOther: S.optional(S.String),
           IsPdf: S.optional(S.Boolean),
           PdfPageNumber: S.optional(S.Number),
@@ -6165,22 +6229,22 @@ function __c56(j: number): any {
           Type: S.optional(S.Number),
           Rect: S.optional(__S(128, __c4, 0)),
           Angle: S.optional(S.Number),
-          SingleInvoiceInfos: S.optional(__S(1825, __c57, 1)),
+          SingleInvoiceInfos: S.optional(__S(1889, __c59, 1)),
           Page: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MixedInvoiceItem" });
     case 2:
-      return S.Array(__S(1793, __c56, 1));
+      return S.Array(__S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MixedInvoiceItems: S.optional(__S(1794, __c56, 2)),
+          MixedInvoiceItems: S.optional(__S(1858, __c58, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MixedInvoiceOCRResponse" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6191,10 +6255,10 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "SingleInvoiceInfo" });
     case 1:
-      return S.Array(__S(1824, __c57, 0));
+      return S.Array(__S(1888, __c59, 0));
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6218,13 +6282,13 @@ function __c58(j: number): any {
           Type: S.optional(S.String),
           Birthday: S.optional(S.String),
           MyKadNumber: S.optional(S.String),
-          WarnCardInfos: S.optional(__S(1376, __c43, 0)),
+          WarnCardInfos: S.optional(__S(1440, __c45, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MLIDCardOCRResponse" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6271,15 +6335,15 @@ function __c59(j: number): any {
           Surname: S.optional(S.NullOr(S.String)),
           GivenName: S.optional(S.NullOr(S.String)),
           Type: S.optional(S.String),
-          PassportRecognizeInfos: S.optional(__S(1889, __c59, 1)),
-          WarnCardInfos: S.optional(__S(1376, __c43, 0)),
+          PassportRecognizeInfos: S.optional(__S(1953, __c61, 1)),
+          WarnCardInfos: S.optional(__S(1440, __c45, 0)),
           CardCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MLIDPassportOCRResponse" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6298,12 +6362,15 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResultUrl: S.optional(S.String),
+          FailedPages: S.optional(__S(385, __c12, 1)),
+          SuccessPageNum: S.optional(S.Number),
+          FailPageNum: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MultimodalDocParseResponse" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6328,7 +6395,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           PortraitImage: S.optional(S.NullOr(S.String)),
-          ImageCoordinates: S.optional(S.NullOr(__S(1953, __c61, 1))),
+          ImageCoordinates: S.optional(S.NullOr(__S(2017, __c63, 1))),
         }),
       ).annotate({ identifier: "PortraitImageInfo" });
     case 3:
@@ -6349,13 +6416,13 @@ function __c61(j: number): any {
           Name: S.optional(S.String),
           FamilyName: S.optional(S.String),
           FirstName: S.optional(S.String),
-          PortraitImageInfo: S.optional(__S(1954, __c61, 2)),
+          PortraitImageInfo: S.optional(__S(2018, __c63, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PassportOCRResponse" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6384,7 +6451,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PermitOCRResponse" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6399,11 +6466,11 @@ function __c63(j: number): any {
         S.Struct({
           TypeName: S.optional(S.String),
           Url: S.optional(S.String),
-          Position: S.optional(__S(768, __c24, 0)),
+          Position: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "QrcodeResultsInfo" });
     case 2:
-      return S.Array(__S(2017, __c63, 1));
+      return S.Array(__S(2081, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6414,14 +6481,14 @@ function __c63(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          CodeResults: S.optional(__S(2018, __c63, 2)),
-          ImgSize: S.optional(__S(2019, __c63, 3)),
+          CodeResults: S.optional(__S(2082, __c65, 2)),
+          ImgSize: S.optional(__S(2083, __c65, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QrcodeOCRResponse" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6459,7 +6526,7 @@ function __c64(j: number): any {
           CapitalCurrency: S.optional(S.String),
           OrganizationCode: S.optional(S.String),
           EnglishName: S.optional(S.String),
-          FormerNames: S.optional(__S(704, __c22, 0)),
+          FormerNames: S.optional(__S(768, __c24, 0)),
           OriginalRegNum: S.optional(S.String),
           PaidInCapital: S.optional(S.String),
           RevokeDate: S.optional(S.String),
@@ -6471,7 +6538,54 @@ function __c64(j: number): any {
       ).annotate({ identifier: "QueryEnterpriseBasicInfoResponse" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          KnowledgePoints: S.optional(S.Boolean),
+          TrueAnswer: S.optional(S.Boolean),
+          StepCorrection: S.optional(S.Boolean),
+          OutputSubQuestionsAndCoords: S.optional(S.Boolean),
+          DisableAnswerAnalysis: S.optional(S.Boolean),
+          UseCoordAssist: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "QuestionConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ImageBase64: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+          EnableCropEnhance: S.optional(S.Boolean),
+          EnableQuestionText: S.optional(S.Boolean),
+          QuestionConfigMap: S.optional(__S(2144, __c67, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "QuestionAnswerAgent" })),
+      ).annotate({ identifier: "QuestionAnswerAgentRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          EventType: S.optional(S.String),
+          EventIndex: S.optional(S.String),
+          Stage: S.optional(S.String),
+          Status: S.optional(S.String),
+          DurationMs: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+          Method: S.optional(S.String),
+          Width: S.optional(S.String),
+          Height: S.optional(S.String),
+          OrgWidth: S.optional(S.String),
+          OrgHeight: S.optional(S.String),
+          Angle: S.optional(S.String),
+          Succeeded: S.optional(S.String),
+          QuestionInfo: S.optional(__S(293, __c9, 5)),
+          Timestamp: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QuestionAnswerAgentResponse" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6486,36 +6600,18 @@ function __c65(j: number): any {
       ).annotate({ identifier: "QuestionOCRRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          QuestionInfo: S.optional(__S(294, __c9, 6)),
+          QuestionInfo: S.optional(__S(320, __c10, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuestionOCRResponse" });
   }
 }
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageUrl: S.optional(S.String),
-          ImageBase64: S.optional(S.String),
-          IsPdf: S.optional(S.Boolean),
-          PdfPageNumber: S.optional(S.Number),
-          EnableImageCrop: S.optional(S.Boolean),
-          UseNewModel: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ocr", version: "2018-11-19", action: "QuestionSplitLayoutOCR" }),
-        ),
-      ).annotate({ identifier: "QuestionSplitLayoutOCRRequest" });
-  }
-}
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6541,8 +6637,8 @@ function __c68(j: number): any {
           Period: S.optional(S.String),
           ComposingForm: S.optional(S.String),
           SetDate: S.optional(S.String),
-          RecognizeWarnCode: S.optional(__S(1376, __c43, 0)),
-          RecognizeWarnMsg: S.optional(__S(704, __c22, 0)),
+          RecognizeWarnCode: S.optional(__S(1440, __c45, 0)),
+          RecognizeWarnMsg: S.optional(__S(768, __c24, 0)),
           IsDuplication: S.optional(S.Number),
           RegistrationDate: S.optional(S.String),
           Angle: S.optional(S.Number),
@@ -6553,14 +6649,32 @@ function __c68(j: number): any {
           SerialNumber: S.optional(S.String),
           RegistrationAuthority: S.optional(S.String),
           Electronic: S.optional(S.Boolean),
-          BusinessCertificate: S.optional(__S(673, __c21, 1)),
+          BusinessCertificate: S.optional(__S(737, __c23, 1)),
           Important: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BizLicenseOCRResponse" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageUrl: S.optional(S.String),
+          ImageBase64: S.optional(S.String),
+          IsPdf: S.optional(S.Boolean),
+          PdfPageNumber: S.optional(S.Number),
+          EnableImageCrop: S.optional(S.Boolean),
+          UseNewModel: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ocr", version: "2018-11-19", action: "QuestionSplitLayoutOCR" }),
+        ),
+      ).annotate({ identifier: "QuestionSplitLayoutOCRRequest" });
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6578,7 +6692,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "QuestionSplitOCRRequest" });
   }
 }
-function __c70(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6586,11 +6700,11 @@ function __c70(j: number): any {
           KeyName: S.optional(S.String),
           KeyType: S.optional(S.Number),
           KeyPrompt: S.optional(S.String),
-          SubItems: S.optional(S.suspend(() => __S(2241, __c70, 1))),
+          SubItems: S.optional(S.suspend(() => __S(2337, __c73, 1))),
         }),
       ).annotate({ identifier: "SchemaList" });
     case 1:
-      return S.Array(__S(2240, __c70, 0));
+      return S.Array(__S(2336, __c73, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6599,8 +6713,8 @@ function __c70(j: number): any {
           PdfPageNumber: S.optional(S.Number),
           SelectModel: S.optional(S.Number),
           QueryType: S.optional(S.Number),
-          SchemaItems: S.optional(__S(2241, __c70, 1)),
-          Query: S.optional(__S(704, __c22, 0)),
+          SchemaItems: S.optional(__S(2337, __c73, 1)),
+          Query: S.optional(__S(768, __c24, 0)),
           EnableCoord: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "RecognizeAgent" })),
@@ -6617,11 +6731,11 @@ function __c70(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Groups: S.optional(S.suspend(() => __S(2247, __c70, 7))),
+          Groups: S.optional(S.suspend(() => __S(2343, __c73, 7))),
         }),
       ).annotate({ identifier: "SubItemGroup" });
     case 5:
-      return S.Array(__S(2244, __c70, 4));
+      return S.Array(__S(2340, __c73, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -6629,34 +6743,34 @@ function __c70(j: number): any {
           KeyPrompt: S.optional(S.String),
           KeyValue: S.optional(S.String),
           KeyType: S.optional(S.Number),
-          Polygon: S.optional(__S(2243, __c70, 3)),
-          SubItems: S.optional(__S(2245, __c70, 5)),
+          Polygon: S.optional(__S(2339, __c73, 3)),
+          SubItems: S.optional(__S(2341, __c73, 5)),
         }),
       ).annotate({ identifier: "FieldsInfo" });
     case 7:
-      return S.Array(__S(2246, __c70, 6));
+      return S.Array(__S(2342, __c73, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           QueryInfo: S.optional(S.String),
           Answer: S.optional(S.String),
-          ExtractFields: S.optional(__S(2247, __c70, 7)),
-          TextDetections: S.optional(__S(1089, __c34, 1)),
+          ExtractFields: S.optional(__S(2343, __c73, 7)),
+          TextDetections: S.optional(__S(1153, __c36, 1)),
         }),
       ).annotate({ identifier: "ListInfo" });
     case 9:
-      return S.Array(__S(2248, __c70, 8));
+      return S.Array(__S(2344, __c73, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          Response: S.optional(__S(2249, __c70, 9)),
+          Response: S.optional(__S(2345, __c73, 9)),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeAgentResponse" });
   }
 }
-function __c71(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6664,15 +6778,15 @@ function __c71(j: number): any {
           CiphertextBlob: S.NullOr(S.String),
           Iv: S.NullOr(S.String),
           Algorithm: S.optional(S.NullOr(S.String)),
-          TagList: S.optional(S.NullOr(__S(704, __c22, 0))),
-          EncryptList: S.optional(S.NullOr(__S(704, __c22, 0))),
+          TagList: S.optional(S.NullOr(__S(768, __c24, 0))),
+          EncryptList: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
       ).annotate({ identifier: "Encryption" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           EncryptedBody: S.String,
-          Encryption: __S(2272, __c71, 0),
+          Encryption: __S(2368, __c74, 0),
           ImageBase64: S.optional(S.String),
           ImageUrl: S.optional(S.String),
           CardSide: S.optional(S.String),
@@ -6701,15 +6815,15 @@ function __c71(j: number): any {
           Authority: S.optional(S.String),
           ValidDate: S.optional(S.String),
           AdvancedInfo: S.optional(S.String),
-          ReflectDetailInfos: S.optional(__S(1601, __c50, 1)),
+          ReflectDetailInfos: S.optional(__S(1665, __c52, 1)),
           EncryptedBody: S.optional(S.String),
-          Encryption: S.optional(__S(2272, __c71, 0)),
+          Encryption: S.optional(__S(2368, __c74, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeEncryptedIDCardOCRResponse" });
   }
 }
-function __c72(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6725,13 +6839,13 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Angle: S.optional(S.Number),
-          FormulaInfoList: S.optional(__S(961, __c30, 1)),
+          FormulaInfoList: S.optional(__S(1025, __c32, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeFormulaOCRResponse" });
   }
 }
-function __c73(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6750,30 +6864,30 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CardType: S.optional(S.String),
-          Blur: S.optional(__S(736, __c23, 0)),
-          BorderIncomplete: S.optional(__S(736, __c23, 0)),
-          Copy: S.optional(__S(736, __c23, 0)),
-          Ps: S.optional(__S(736, __c23, 0)),
-          Reflection: S.optional(__S(736, __c23, 0)),
-          Reprint: S.optional(__S(736, __c23, 0)),
-          Screenshot: S.optional(__S(736, __c23, 0)),
-          Cover: S.optional(__S(736, __c23, 0)),
-          Overlap: S.optional(__S(736, __c23, 0)),
-          Watermark: S.optional(__S(736, __c23, 0)),
-          Electron: S.optional(__S(736, __c23, 0)),
+          Blur: S.optional(__S(800, __c25, 0)),
+          BorderIncomplete: S.optional(__S(800, __c25, 0)),
+          Copy: S.optional(__S(800, __c25, 0)),
+          Ps: S.optional(__S(800, __c25, 0)),
+          Reflection: S.optional(__S(800, __c25, 0)),
+          Reprint: S.optional(__S(800, __c25, 0)),
+          Screenshot: S.optional(__S(800, __c25, 0)),
+          Cover: S.optional(__S(800, __c25, 0)),
+          Overlap: S.optional(__S(800, __c25, 0)),
+          Watermark: S.optional(__S(800, __c25, 0)),
+          Electron: S.optional(__S(800, __c25, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeGeneralCardWarnResponse" });
   }
 }
-function __c74(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ImageBase64: S.optional(S.String),
           ImageUrl: S.optional(S.String),
-          Types: S.optional(__S(1376, __c43, 0)),
+          Types: S.optional(__S(1440, __c45, 0)),
           EnableOther: S.optional(S.Boolean),
           EnablePdf: S.optional(S.Boolean),
           PdfPageNumber: S.optional(S.Number),
@@ -6806,7 +6920,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "VatInvoiceItemInfo" });
     case 2:
-      return S.Array(__S(2369, __c74, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6846,7 +6960,7 @@ function __c74(j: number): any {
           Issuer: S.optional(S.String),
           Reviewer: S.optional(S.String),
           Province: S.optional(S.String),
-          VatInvoiceItemInfos: S.optional(__S(2370, __c74, 2)),
+          VatInvoiceItemInfos: S.optional(__S(2466, __c77, 2)),
           CodeConfirm: S.optional(S.String),
           Receiptor: S.optional(S.String),
           ElectronicFullMark: S.optional(S.Number),
@@ -6888,7 +7002,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "VatElectronicItemInfo" });
     case 5:
-      return S.Array(__S(2372, __c74, 4));
+      return S.Array(__S(2468, __c77, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -6907,7 +7021,7 @@ function __c74(j: number): any {
           Remark: S.optional(S.String),
           SubTotal: S.optional(S.String),
           SubTax: S.optional(S.String),
-          VatElectronicItems: S.optional(__S(2373, __c74, 5)),
+          VatElectronicItems: S.optional(__S(2469, __c77, 5)),
           ServiceTypeLabel: S.optional(S.String),
           TotalCnMark: S.optional(S.String),
           TotalMark: S.optional(S.String),
@@ -6931,7 +7045,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "GeneralMachineItem" });
     case 8:
-      return S.Array(__S(2375, __c74, 7));
+      return S.Array(__S(2471, __c77, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -6970,7 +7084,7 @@ function __c74(j: number): any {
           TicketPickupUser: S.optional(S.String),
           MerchantNumber: S.optional(S.String),
           OrderNumber: S.optional(S.String),
-          GeneralMachineItems: S.optional(__S(2376, __c74, 8)),
+          GeneralMachineItems: S.optional(__S(2472, __c77, 8)),
         }),
       ).annotate({ identifier: "MachinePrintedInvoice" });
     case 10:
@@ -7037,18 +7151,18 @@ function __c74(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          OtherInvoiceItemList: S.optional(__S(545, __c17, 1)),
+          OtherInvoiceItemList: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "OtherInvoiceList" });
     case 14:
-      return S.Array(__S(2381, __c74, 13));
+      return S.Array(__S(2477, __c77, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
           Total: S.optional(S.String),
-          OtherInvoiceListItems: S.optional(__S(545, __c17, 1)),
-          OtherInvoiceTableItems: S.optional(__S(2382, __c74, 14)),
+          OtherInvoiceListItems: S.optional(__S(609, __c19, 1)),
+          OtherInvoiceTableItems: S.optional(__S(2478, __c77, 14)),
           Date: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtherInvoice" });
@@ -7159,7 +7273,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "VatRollItem" });
     case 19:
-      return S.Array(__S(2386, __c74, 18));
+      return S.Array(__S(2482, __c77, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -7184,7 +7298,7 @@ function __c74(j: number): any {
           ServiceName: S.optional(S.String),
           CompanySealContent: S.optional(S.String),
           TaxSealContent: S.optional(S.String),
-          VatRollItems: S.optional(__S(2387, __c74, 19)),
+          VatRollItems: S.optional(__S(2483, __c77, 19)),
         }),
       ).annotate({ identifier: "VatInvoiceRoll" });
     case 21:
@@ -7242,7 +7356,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "FlightItem" });
     case 24:
-      return S.Array(__S(2391, __c74, 23));
+      return S.Array(__S(2487, __c77, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -7269,7 +7383,7 @@ function __c74(j: number): any {
           DateEnd: S.optional(S.String),
           Endorsement: S.optional(S.String),
           QRCodeMark: S.optional(S.Number),
-          FlightItems: S.optional(__S(2392, __c74, 24)),
+          FlightItems: S.optional(__S(2488, __c77, 24)),
           PromptInformation: S.optional(S.String),
           BuyerTaxID: S.optional(S.String),
           Buyer: S.optional(S.String),
@@ -7291,7 +7405,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "NonTaxItem" });
     case 27:
-      return S.Array(__S(2394, __c74, 26));
+      return S.Array(__S(2490, __c77, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
@@ -7319,7 +7433,7 @@ function __c74(j: number): any {
           PayerBank: S.optional(S.String),
           ReceiverAccount: S.optional(S.String),
           ReceiverBank: S.optional(S.String),
-          NonTaxItems: S.optional(__S(2395, __c74, 27)),
+          NonTaxItems: S.optional(__S(2491, __c77, 27)),
           BillName: S.optional(S.String),
         }),
       ).annotate({ identifier: "NonTaxIncomeBill" });
@@ -7396,7 +7510,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ElectronicTrainTicketFull" });
   }
 }
-function __c75(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7415,7 +7529,7 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "FlightItemInfo" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7441,7 +7555,7 @@ function __c75(j: number): any {
           Buyer: S.optional(S.String),
           Seller: S.optional(S.String),
           BuyerTaxID: S.optional(S.String),
-          FlightItems: S.optional(__S(2401, __c75, 1)),
+          FlightItems: S.optional(__S(2497, __c78, 1)),
           InvoiceStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "ElectronicFlightTicketFull" });
@@ -7449,117 +7563,117 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
-          Content: S.optional(__S(545, __c17, 1)),
-          TableItems: S.optional(__S(2382, __c74, 14)),
+          Content: S.optional(__S(609, __c19, 1)),
+          TableItems: S.optional(__S(2478, __c77, 14)),
         }),
       ).annotate({ identifier: "TaxPayment" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
-          Content: S.optional(__S(545, __c17, 1)),
-          CommonContent: S.optional(__S(545, __c17, 1)),
+          Content: S.optional(__S(609, __c19, 1)),
+          CommonContent: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "CustomsPaymentReceipt" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          BankSlipInfos: S.optional(S.NullOr(__S(673, __c21, 1))),
-          CommonBankSlipInfos: S.optional(__S(673, __c21, 1)),
+          BankSlipInfos: S.optional(S.NullOr(__S(737, __c23, 1))),
+          CommonBankSlipInfos: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "BankSlip" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
-          Content: S.optional(__S(1825, __c57, 1)),
+          Content: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "OnlineTaxiItinerary" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
-          Content: S.optional(__S(545, __c17, 1)),
+          Content: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "CustomsDeclaration" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(1825, __c57, 1)),
+          Items: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "ElectronicTollSummaryList" });
     case 9:
-      return S.Array(__S(2408, __c75, 8));
+      return S.Array(__S(2504, __c78, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(S.String),
           Total: S.optional(S.String),
-          Items: S.optional(__S(1825, __c57, 1)),
-          TableItems: S.optional(__S(2409, __c75, 9)),
+          Items: S.optional(__S(1889, __c59, 1)),
+          TableItems: S.optional(__S(2505, __c78, 9)),
           Date: S.optional(S.String),
         }),
       ).annotate({ identifier: "ElectronicTollSummary" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          VatSpecialInvoice: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          VatCommonInvoice: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          VatElectronicCommonInvoice: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          VatElectronicSpecialInvoice: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          VatElectronicInvoiceBlockchain: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          VatElectronicInvoiceToll: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          VatElectronicSpecialInvoiceFull: S.optional(S.NullOr(__S(2374, __c74, 6))),
-          VatElectronicInvoiceFull: S.optional(S.NullOr(__S(2374, __c74, 6))),
-          MachinePrintedInvoice: S.optional(S.NullOr(__S(2377, __c74, 9))),
-          BusInvoice: S.optional(S.NullOr(__S(2378, __c74, 10))),
-          ShippingInvoice: S.optional(S.NullOr(__S(2379, __c74, 11))),
-          TollInvoice: S.optional(S.NullOr(__S(2380, __c74, 12))),
-          OtherInvoice: S.optional(S.NullOr(__S(2383, __c74, 15))),
-          MotorVehicleSaleInvoice: S.optional(S.NullOr(__S(2384, __c74, 16))),
-          UsedCarPurchaseInvoice: S.optional(S.NullOr(__S(2385, __c74, 17))),
-          VatInvoiceRoll: S.optional(S.NullOr(__S(2388, __c74, 20))),
-          TaxiTicket: S.optional(S.NullOr(__S(2389, __c74, 21))),
-          QuotaInvoice: S.optional(S.NullOr(__S(2390, __c74, 22))),
-          AirTransport: S.optional(S.NullOr(__S(2393, __c74, 25))),
-          NonTaxIncomeGeneralBill: S.optional(S.NullOr(__S(2396, __c74, 28))),
-          NonTaxIncomeElectronicBill: S.optional(S.NullOr(__S(2396, __c74, 28))),
-          TrainTicket: S.optional(S.NullOr(__S(2397, __c74, 29))),
-          MedicalOutpatientInvoice: S.optional(S.NullOr(__S(2398, __c74, 30))),
-          MedicalHospitalizedInvoice: S.optional(S.NullOr(__S(2398, __c74, 30))),
-          VatSalesList: S.optional(S.NullOr(__S(2371, __c74, 3))),
-          ElectronicTrainTicketFull: S.optional(S.NullOr(__S(2399, __c74, 31))),
-          ElectronicFlightTicketFull: S.optional(S.NullOr(__S(2402, __c75, 2))),
-          TaxPayment: S.optional(S.NullOr(__S(2403, __c75, 3))),
-          CustomsPaymentReceipt: S.optional(S.NullOr(__S(2404, __c75, 4))),
-          BankSlip: S.optional(S.NullOr(__S(2405, __c75, 5))),
-          OnlineTaxiItinerary: S.optional(S.NullOr(__S(2406, __c75, 6))),
-          CustomsDeclaration: S.optional(S.NullOr(__S(2407, __c75, 7))),
-          OverseasInvoice: S.optional(S.NullOr(__S(2407, __c75, 7))),
-          ShoppingReceipt: S.optional(S.NullOr(__S(2407, __c75, 7))),
-          SaleInventory: S.optional(S.NullOr(__S(2407, __c75, 7))),
-          MotorVehicleSaleInvoiceElectronic: S.optional(S.NullOr(__S(2384, __c74, 16))),
-          UsedCarPurchaseInvoiceElectronic: S.optional(S.NullOr(__S(2385, __c74, 17))),
-          ElectronicTollSummary: S.optional(S.NullOr(__S(2410, __c75, 10))),
+          VatSpecialInvoice: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          VatCommonInvoice: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          VatElectronicCommonInvoice: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          VatElectronicSpecialInvoice: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          VatElectronicInvoiceBlockchain: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          VatElectronicInvoiceToll: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          VatElectronicSpecialInvoiceFull: S.optional(S.NullOr(__S(2470, __c77, 6))),
+          VatElectronicInvoiceFull: S.optional(S.NullOr(__S(2470, __c77, 6))),
+          MachinePrintedInvoice: S.optional(S.NullOr(__S(2473, __c77, 9))),
+          BusInvoice: S.optional(S.NullOr(__S(2474, __c77, 10))),
+          ShippingInvoice: S.optional(S.NullOr(__S(2475, __c77, 11))),
+          TollInvoice: S.optional(S.NullOr(__S(2476, __c77, 12))),
+          OtherInvoice: S.optional(S.NullOr(__S(2479, __c77, 15))),
+          MotorVehicleSaleInvoice: S.optional(S.NullOr(__S(2480, __c77, 16))),
+          UsedCarPurchaseInvoice: S.optional(S.NullOr(__S(2481, __c77, 17))),
+          VatInvoiceRoll: S.optional(S.NullOr(__S(2484, __c77, 20))),
+          TaxiTicket: S.optional(S.NullOr(__S(2485, __c77, 21))),
+          QuotaInvoice: S.optional(S.NullOr(__S(2486, __c77, 22))),
+          AirTransport: S.optional(S.NullOr(__S(2489, __c77, 25))),
+          NonTaxIncomeGeneralBill: S.optional(S.NullOr(__S(2492, __c77, 28))),
+          NonTaxIncomeElectronicBill: S.optional(S.NullOr(__S(2492, __c77, 28))),
+          TrainTicket: S.optional(S.NullOr(__S(2493, __c77, 29))),
+          MedicalOutpatientInvoice: S.optional(S.NullOr(__S(2494, __c77, 30))),
+          MedicalHospitalizedInvoice: S.optional(S.NullOr(__S(2494, __c77, 30))),
+          VatSalesList: S.optional(S.NullOr(__S(2467, __c77, 3))),
+          ElectronicTrainTicketFull: S.optional(S.NullOr(__S(2495, __c77, 31))),
+          ElectronicFlightTicketFull: S.optional(S.NullOr(__S(2498, __c78, 2))),
+          TaxPayment: S.optional(S.NullOr(__S(2499, __c78, 3))),
+          CustomsPaymentReceipt: S.optional(S.NullOr(__S(2500, __c78, 4))),
+          BankSlip: S.optional(S.NullOr(__S(2501, __c78, 5))),
+          OnlineTaxiItinerary: S.optional(S.NullOr(__S(2502, __c78, 6))),
+          CustomsDeclaration: S.optional(S.NullOr(__S(2503, __c78, 7))),
+          OverseasInvoice: S.optional(S.NullOr(__S(2503, __c78, 7))),
+          ShoppingReceipt: S.optional(S.NullOr(__S(2503, __c78, 7))),
+          SaleInventory: S.optional(S.NullOr(__S(2503, __c78, 7))),
+          MotorVehicleSaleInvoiceElectronic: S.optional(S.NullOr(__S(2480, __c77, 16))),
+          UsedCarPurchaseInvoiceElectronic: S.optional(S.NullOr(__S(2481, __c77, 17))),
+          ElectronicTollSummary: S.optional(S.NullOr(__S(2506, __c78, 10))),
         }),
       ).annotate({ identifier: "SingleInvoiceItem" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           Key: S.optional(S.String),
-          Polygon: S.optional(__S(768, __c24, 0)),
+          Polygon: S.optional(__S(832, __c26, 0)),
           Row: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ItemPolygonInfo" });
     case 13:
-      return S.Array(__S(2412, __c75, 12));
+      return S.Array(__S(2508, __c78, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           CompanySealMark: S.optional(S.String),
           SupervisionSealMark: S.optional(S.String),
-          CompanySealMarkInfo: S.optional(__S(704, __c22, 0)),
-          SupervisionSealMarkInfo: S.optional(__S(704, __c22, 0)),
+          CompanySealMarkInfo: S.optional(__S(768, __c24, 0)),
+          SupervisionSealMarkInfo: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "InvoiceSealInfo" });
     case 15:
@@ -7567,32 +7681,32 @@ function __c75(j: number): any {
         S.Struct({
           Code: S.optional(S.String),
           Type: S.optional(S.Number),
-          Polygon: S.optional(__S(768, __c24, 0)),
+          Polygon: S.optional(__S(832, __c26, 0)),
           Angle: S.optional(S.Number),
-          SingleInvoiceInfos: S.optional(__S(2411, __c75, 11)),
+          SingleInvoiceInfos: S.optional(__S(2507, __c78, 11)),
           Page: S.optional(S.Number),
           SubType: S.optional(S.String),
           TypeDescription: S.optional(S.String),
           CutImage: S.optional(S.String),
           SubTypeDescription: S.optional(S.String),
-          ItemPolygon: S.optional(__S(2413, __c75, 13)),
+          ItemPolygon: S.optional(__S(2509, __c78, 13)),
           QRCode: S.optional(S.String),
-          InvoiceSealInfo: S.optional(__S(2414, __c75, 14)),
+          InvoiceSealInfo: S.optional(__S(2510, __c78, 14)),
         }),
       ).annotate({ identifier: "InvoiceItem" });
     case 16:
-      return S.Array(__S(2415, __c75, 15));
+      return S.Array(__S(2511, __c78, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          MixedInvoiceItems: S.optional(__S(2416, __c75, 16)),
+          MixedInvoiceItems: S.optional(__S(2512, __c78, 16)),
           TotalPDFCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeGeneralInvoiceResponse" });
   }
 }
-function __c76(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7613,31 +7727,31 @@ function __c76(j: number): any {
         S.Struct({
           Name: S.optional(S.String),
           Content: S.optional(S.String),
-          Vertex: S.optional(S.NullOr(__S(768, __c24, 0))),
+          Vertex: S.optional(S.NullOr(__S(832, __c26, 0))),
           Coord: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "MedicalInvoiceItem" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MedicalInvoiceItems: S.optional(__S(2434, __c76, 2)),
+          MedicalInvoiceItems: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "MedicalInvoiceInfo" });
     case 4:
-      return S.Array(__S(2435, __c76, 3));
+      return S.Array(__S(2531, __c79, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          MedicalInvoiceInfos: S.optional(__S(2436, __c76, 4)),
+          MedicalInvoiceInfos: S.optional(__S(2532, __c79, 4)),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeMedicalInvoiceOCRResponse" });
   }
 }
-function __c77(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7650,15 +7764,15 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          StoreInfo: S.optional(__S(673, __c21, 1)),
+          StoreInfo: S.optional(__S(737, __c23, 1)),
           Angle: S.optional(S.Number),
-          StoreLabel: S.optional(__S(704, __c22, 0)),
+          StoreLabel: S.optional(__S(768, __c24, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeStoreNameResponse" });
   }
 }
-function __c78(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7667,6 +7781,7 @@ function __c78(j: number): any {
           ImageUrl: S.optional(S.String),
           PdfPageNumber: S.optional(S.Number),
           UseNewModel: S.optional(S.Boolean),
+          EnableTableCellCoord: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ocr", version: "2018-11-19", action: "RecognizeTableAccurateOCR" }),
@@ -7686,21 +7801,21 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "TableCellInfo" });
     case 2:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Cells: S.optional(S.NullOr(__S(2498, __c78, 2))),
+          Cells: S.optional(S.NullOr(__S(2594, __c81, 2))),
           Type: S.optional(S.NullOr(S.Number)),
           TableCoordPoint: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "TableInfo" });
     case 4:
-      return S.Array(__S(2499, __c78, 3));
+      return S.Array(__S(2595, __c81, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          TableDetections: S.optional(S.NullOr(__S(2500, __c78, 4))),
+          TableDetections: S.optional(S.NullOr(__S(2596, __c81, 4))),
           Data: S.optional(S.String),
           PdfPageSize: S.optional(S.NullOr(S.Number)),
           Angle: S.optional(S.NullOr(S.Number)),
@@ -7709,7 +7824,39 @@ function __c78(j: number): any {
       ).annotate({ identifier: "RecognizeTableAccurateOCRResponse" });
   }
 }
-function __c79(j: number): any {
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageBase64: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+          Config: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "BusinessCardOCR" })),
+      ).annotate({ identifier: "BusinessCardOCRRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Value: S.optional(S.String),
+          ItemCoord: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "BusinessCardInfo" });
+    case 2:
+      return S.Array(__S(2625, __c82, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          BusinessCardInfos: S.optional(__S(2626, __c82, 2)),
+          RetImageBase64: S.optional(S.String),
+          Angle: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BusinessCardOCRResponse" });
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7730,7 +7877,7 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "CellContent" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7743,11 +7890,11 @@ function __c79(j: number): any {
           Confidence: S.optional(S.Number),
           Polygon: S.optional(__S(32, __c1, 0)),
           AdvancedInfo: S.optional(S.NullOr(S.String)),
-          Contents: S.optional(__S(2530, __c79, 2)),
+          Contents: S.optional(__S(2658, __c83, 2)),
         }),
       ).annotate({ identifier: "TableCell" });
     case 4:
-      return S.Array(__S(2531, __c79, 3));
+      return S.Array(__S(2659, __c83, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -7755,22 +7902,22 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "TableTitle" });
     case 6:
-      return S.Array(__S(2533, __c79, 5));
+      return S.Array(__S(2661, __c83, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Cells: S.optional(S.NullOr(__S(2532, __c79, 4))),
-          Titles: S.optional(S.NullOr(__S(2534, __c79, 6))),
+          Cells: S.optional(S.NullOr(__S(2660, __c83, 4))),
+          Titles: S.optional(S.NullOr(__S(2662, __c83, 6))),
           Type: S.optional(S.NullOr(S.Number)),
           TableCoordPoint: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "TableDetectInfo" });
     case 8:
-      return S.Array(__S(2535, __c79, 7));
+      return S.Array(__S(2663, __c83, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          TableDetections: S.optional(__S(2536, __c79, 8)),
+          TableDetections: S.optional(__S(2664, __c83, 8)),
           Data: S.optional(S.String),
           PdfPageSize: S.optional(S.Number),
           Angle: S.optional(S.Number),
@@ -7779,39 +7926,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "RecognizeTableOCRResponse" });
   }
 }
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageBase64: S.optional(S.String),
-          ImageUrl: S.optional(S.String),
-          Config: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "BusinessCardOCR" })),
-      ).annotate({ identifier: "BusinessCardOCRRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Value: S.optional(S.String),
-          ItemCoord: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "BusinessCardInfo" });
-    case 2:
-      return S.Array(__S(2561, __c80, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          BusinessCardInfos: S.optional(__S(2562, __c80, 2)),
-          RetImageBase64: S.optional(S.String),
-          Angle: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BusinessCardOCRResponse" });
-  }
-}
-function __c81(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7844,7 +7959,7 @@ function __c81(j: number): any {
           Address: S.optional(S.String),
           LaserID: S.optional(S.String),
           PortraitImage: S.optional(S.String),
-          WarnCardInfos: S.optional(__S(1376, __c43, 0)),
+          WarnCardInfos: S.optional(__S(1440, __c45, 0)),
           CardCount: S.optional(S.Number),
           ThaiFirstName: S.optional(S.String),
           ThaiLastName: S.optional(S.String),
@@ -7853,7 +7968,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "RecognizeThaiIDCardOCRResponse" });
   }
 }
-function __c82(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7905,70 +8020,70 @@ function __c82(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(__S(2625, __c82, 1)),
-          Sex: S.optional(__S(2625, __c82, 1)),
-          Nation: S.optional(__S(2625, __c82, 1)),
-          Birth: S.optional(__S(2625, __c82, 1)),
-          Address: S.optional(__S(2625, __c82, 1)),
-          IdNum: S.optional(__S(2625, __c82, 1)),
-          Authority: S.optional(__S(2625, __c82, 1)),
-          ValidDate: S.optional(__S(2625, __c82, 1)),
-          WarnInfos: S.optional(__S(2626, __c82, 2)),
-          CardImage: S.optional(__S(2625, __c82, 1)),
-          PortraitImage: S.optional(__S(2625, __c82, 1)),
+          Name: S.optional(__S(2721, __c85, 1)),
+          Sex: S.optional(__S(2721, __c85, 1)),
+          Nation: S.optional(__S(2721, __c85, 1)),
+          Birth: S.optional(__S(2721, __c85, 1)),
+          Address: S.optional(__S(2721, __c85, 1)),
+          IdNum: S.optional(__S(2721, __c85, 1)),
+          Authority: S.optional(__S(2721, __c85, 1)),
+          ValidDate: S.optional(__S(2721, __c85, 1)),
+          WarnInfos: S.optional(__S(2722, __c85, 2)),
+          CardImage: S.optional(__S(2721, __c85, 1)),
+          PortraitImage: S.optional(__S(2721, __c85, 1)),
         }),
       ).annotate({ identifier: "IDCardInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(__S(2625, __c82, 1)),
-          Sex: S.optional(__S(2625, __c82, 1)),
-          Nation: S.optional(__S(2625, __c82, 1)),
-          Birth: S.optional(__S(2625, __c82, 1)),
-          Address: S.optional(__S(2625, __c82, 1)),
-          IdNum: S.optional(__S(2625, __c82, 1)),
-          Authority: S.optional(__S(2625, __c82, 1)),
-          ValidDate: S.optional(__S(2625, __c82, 1)),
-          WarnInfos: S.optional(__S(2626, __c82, 2)),
-          CardImage: S.optional(__S(2625, __c82, 1)),
-          PortraitImage: S.optional(__S(2625, __c82, 1)),
-          PassNum: S.optional(__S(2625, __c82, 1)),
-          IssueNum: S.optional(__S(2625, __c82, 1)),
+          Name: S.optional(__S(2721, __c85, 1)),
+          Sex: S.optional(__S(2721, __c85, 1)),
+          Nation: S.optional(__S(2721, __c85, 1)),
+          Birth: S.optional(__S(2721, __c85, 1)),
+          Address: S.optional(__S(2721, __c85, 1)),
+          IdNum: S.optional(__S(2721, __c85, 1)),
+          Authority: S.optional(__S(2721, __c85, 1)),
+          ValidDate: S.optional(__S(2721, __c85, 1)),
+          WarnInfos: S.optional(__S(2722, __c85, 2)),
+          CardImage: S.optional(__S(2721, __c85, 1)),
+          PortraitImage: S.optional(__S(2721, __c85, 1)),
+          PassNum: S.optional(__S(2721, __c85, 1)),
+          IssueNum: S.optional(__S(2721, __c85, 1)),
         }),
       ).annotate({ identifier: "ResidencePermitInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(__S(2625, __c82, 1)),
-          Sex: S.optional(__S(2625, __c82, 1)),
-          Nation: S.optional(__S(2625, __c82, 1)),
-          Birth: S.optional(__S(2625, __c82, 1)),
-          Address: S.optional(__S(2625, __c82, 1)),
-          IdNum: S.optional(__S(2625, __c82, 1)),
-          Authority: S.optional(__S(2625, __c82, 1)),
-          ValidDate: S.optional(__S(2625, __c82, 1)),
-          WarnInfos: S.optional(__S(2626, __c82, 2)),
-          CardImage: S.optional(__S(2625, __c82, 1)),
-          PortraitImage: S.optional(__S(2625, __c82, 1)),
-          HolderNum: S.optional(__S(2625, __c82, 1)),
-          Nationality: S.optional(__S(2625, __c82, 1)),
-          EnName: S.optional(__S(2625, __c82, 1)),
+          Name: S.optional(__S(2721, __c85, 1)),
+          Sex: S.optional(__S(2721, __c85, 1)),
+          Nation: S.optional(__S(2721, __c85, 1)),
+          Birth: S.optional(__S(2721, __c85, 1)),
+          Address: S.optional(__S(2721, __c85, 1)),
+          IdNum: S.optional(__S(2721, __c85, 1)),
+          Authority: S.optional(__S(2721, __c85, 1)),
+          ValidDate: S.optional(__S(2721, __c85, 1)),
+          WarnInfos: S.optional(__S(2722, __c85, 2)),
+          CardImage: S.optional(__S(2721, __c85, 1)),
+          PortraitImage: S.optional(__S(2721, __c85, 1)),
+          HolderNum: S.optional(__S(2721, __c85, 1)),
+          Nationality: S.optional(__S(2721, __c85, 1)),
+          EnName: S.optional(__S(2721, __c85, 1)),
         }),
       ).annotate({ identifier: "PermanentResidencePermitInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
-          IDCardInfo: S.optional(S.NullOr(__S(2627, __c82, 3))),
-          TemporaryIDCardInfo: S.optional(S.NullOr(__S(2627, __c82, 3))),
-          ResidencePermitInfo: S.optional(S.NullOr(__S(2628, __c82, 4))),
-          PermanentResidencePermitInfo: S.optional(S.NullOr(__S(2629, __c82, 5))),
+          IDCardInfo: S.optional(S.NullOr(__S(2723, __c85, 3))),
+          TemporaryIDCardInfo: S.optional(S.NullOr(__S(2723, __c85, 3))),
+          ResidencePermitInfo: S.optional(S.NullOr(__S(2724, __c85, 4))),
+          PermanentResidencePermitInfo: S.optional(S.NullOr(__S(2725, __c85, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecognizeValidIDCardOCRResponse" });
   }
 }
-function __c83(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8014,7 +8129,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ResidenceBookletOCRResponse" });
   }
 }
-function __c84(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8043,7 +8158,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "RideHailingDriverLicenseOCRResponse" });
   }
 }
-function __c85(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8073,14 +8188,14 @@ function __c85(j: number): any {
       ).annotate({ identifier: "RideHailingTransportLicenseOCRResponse" });
   }
 }
-function __c86(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Model: S.String,
           Query: S.String,
-          Docs: __S(704, __c22, 0),
+          Docs: __S(768, __c24, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "RunRerank" })),
       ).annotate({ identifier: "RunRerankRequest" });
@@ -8092,17 +8207,17 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "RerankResult" });
     case 2:
-      return S.Array(__S(2753, __c86, 1));
+      return S.Array(__S(2849, __c89, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Results: S.optional(__S(2754, __c86, 2)),
+          Results: S.optional(__S(2850, __c89, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunRerankResponse" });
   }
 }
-function __c87(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8119,22 +8234,22 @@ function __c87(j: number): any {
         S.Struct({
           SealBody: S.optional(S.String),
           Location: S.optional(__S(128, __c4, 0)),
-          OtherTexts: S.optional(__S(704, __c22, 0)),
-          SealInfos: S.optional(__S(993, __c31, 1)),
+          OtherTexts: S.optional(__S(768, __c24, 0)),
+          SealInfos: S.optional(__S(1057, __c33, 1)),
           SealShape: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SealOCRResponse" });
   }
 }
-function __c88(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ImageUrl: S.optional(S.String),
           ImageBase64: S.optional(S.String),
-          ItemNames: S.optional(__S(704, __c22, 0)),
+          ItemNames: S.optional(__S(768, __c24, 0)),
           IsPdf: S.optional(S.Boolean),
           PdfPageNumber: S.optional(S.Number),
           ReturnFullText: S.optional(S.Boolean),
@@ -8152,25 +8267,25 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "StructuralItem" });
     case 2:
-      return S.Array(__S(2817, __c88, 1));
+      return S.Array(__S(2913, __c91, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Angle: S.optional(S.Number),
-          StructuralItems: S.optional(__S(2818, __c88, 2)),
+          StructuralItems: S.optional(__S(2914, __c91, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SmartStructuralOCRResponse" });
   }
 }
-function __c89(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ImageBase64: S.optional(S.String),
           ImageUrl: S.optional(S.String),
-          ItemNames: S.optional(__S(865, __c27, 1)),
+          ItemNames: S.optional(__S(929, __c29, 1)),
           EnableCoord: S.optional(S.Boolean),
           FileStartPageNumber: S.optional(S.Number),
           FileEndPageNumber: S.optional(S.Number),
@@ -8184,7 +8299,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "SubmitExtractDocAgentJobRequest" });
   }
 }
-function __c90(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8195,31 +8310,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "SubmitExtractDocAgentJobResponse" });
   }
 }
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageBase64List: S.optional(__S(704, __c22, 0)),
-          ImageUrlList: S.optional(__S(704, __c22, 0)),
-          QuestionConfigMap: S.optional(S.String),
-          AgentType: S.optional(S.Number),
-          PageRange: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ocr", version: "2018-11-19", action: "SubmitMarkEssayAgentJob" }),
-        ),
-      ).annotate({ identifier: "SubmitMarkEssayAgentJobRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          JobIds: S.optional(__S(704, __c22, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubmitMarkEssayAgentJobResponse" });
-  }
-}
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8237,21 +8328,45 @@ function __c92(j: number): any {
           Name: S.optional(S.String),
           Value: S.optional(S.String),
           Rect: S.optional(__S(128, __c4, 0)),
-          Polygon: S.optional(S.NullOr(__S(768, __c24, 0))),
+          Polygon: S.optional(S.NullOr(__S(832, __c26, 0))),
         }),
       ).annotate({ identifier: "CarInvoiceInfo" });
     case 2:
-      return S.Array(__S(2945, __c92, 1));
+      return S.Array(__S(3009, __c94, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CarInvoiceInfos: S.optional(__S(2946, __c92, 2)),
+          CarInvoiceInfos: S.optional(__S(3010, __c94, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CarInvoiceOCRResponse" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageBase64List: S.optional(__S(768, __c24, 0)),
+          ImageUrlList: S.optional(__S(768, __c24, 0)),
+          QuestionConfigMap: S.optional(S.String),
+          AgentType: S.optional(S.Number),
+          PageRange: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ocr", version: "2018-11-19", action: "SubmitMarkEssayAgentJob" }),
+        ),
+      ).annotate({ identifier: "SubmitMarkEssayAgentJobRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          JobIds: S.optional(__S(768, __c24, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubmitMarkEssayAgentJobResponse" });
+  }
+}
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8283,7 +8398,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "SubmitMultimodalDocParseJobResponse" });
   }
 }
-function __c94(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8292,8 +8407,8 @@ function __c94(j: number): any {
           ImageUrl: S.optional(S.String),
           PdfPageNumber: S.optional(S.Number),
           QuestionConfigMap: S.optional(S.String),
-          ImageBase64List: S.optional(__S(704, __c22, 0)),
-          ImageUrlList: S.optional(__S(704, __c22, 0)),
+          ImageBase64List: S.optional(__S(768, __c24, 0)),
+          ImageUrlList: S.optional(__S(768, __c24, 0)),
           AssistMarkType: S.optional(S.Number),
           AnswerAssistMap: S.optional(S.String),
           EnableImageCrop: S.optional(S.Boolean),
@@ -8305,13 +8420,13 @@ function __c94(j: number): any {
       ).annotate({ identifier: "SubmitQuestionMarkAgentJobRequest" });
   }
 }
-function __c95(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ImageUrlList: S.optional(__S(704, __c22, 0)),
-          ImageBase64List: S.optional(__S(704, __c22, 0)),
+          ImageUrlList: S.optional(__S(768, __c24, 0)),
+          ImageBase64List: S.optional(__S(768, __c24, 0)),
           ModelType: S.optional(S.String),
           EnableImageCrop: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -8329,7 +8444,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "SubmitQuestionSplitJobResponse" });
   }
 }
-function __c96(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8354,18 +8469,18 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "TextTable" });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3169, __c99, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(3074, __c96, 2)),
+          TextDetections: S.optional(__S(3170, __c99, 2)),
           Data: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TableOCRResponse" });
   }
 }
-function __c97(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8384,7 +8499,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "TextDetectResponse" });
   }
 }
-function __c98(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8424,7 +8539,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "TrainTicketOCRResponse" });
   }
 }
-function __c99(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8441,16 +8556,16 @@ function __c99(j: number): any {
         S.Struct({
           Name: S.optional(S.String),
           Value: S.optional(S.String),
-          Polygon: S.optional(S.NullOr(__S(768, __c24, 0))),
+          Polygon: S.optional(S.NullOr(__S(832, __c26, 0))),
         }),
       ).annotate({ identifier: "TextVatInvoice" });
     case 2:
-      return S.Array(__S(3169, __c99, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          VatInvoiceInfos: S.optional(__S(3170, __c99, 2)),
-          Items: S.optional(__S(3201, __c100, 1)),
+          VatInvoiceInfos: S.optional(__S(3266, __c102, 2)),
+          Items: S.optional(__S(3297, __c103, 1)),
           PdfPageSize: S.optional(S.Number),
           Angle: S.optional(S.Number),
           RequestId: S.optional(S.String),
@@ -8458,7 +8573,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "VatInvoiceOCRResponse" });
   }
 }
-function __c100(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8488,10 +8603,10 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "VatInvoiceItem" });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3296, __c103, 0));
   }
 }
-function __c101(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8519,7 +8634,7 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "RedLetterInvoiceItem" });
     case 2:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(3329, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8546,7 +8661,7 @@ function __c101(j: number): any {
           AmountWithoutTax: S.optional(S.String),
           TaxAmount: S.optional(S.String),
           AmountWithTax: S.optional(S.String),
-          Items: S.optional(__S(3201, __c100, 1)),
+          Items: S.optional(__S(3297, __c103, 1)),
           TaxBureau: S.optional(S.String),
           TrafficFreeFlag: S.optional(S.String),
           RedLetterInvoiceMark: S.optional(S.NullOr(S.Boolean)),
@@ -8562,7 +8677,7 @@ function __c101(j: number): any {
           AmountWithTaxCN: S.optional(S.NullOr(S.String)),
           TaxRate: S.optional(S.NullOr(S.String)),
           SpecialTicketCode: S.optional(S.NullOr(S.String)),
-          RedLetterInvoices: S.optional(S.NullOr(__S(3234, __c101, 2))),
+          RedLetterInvoices: S.optional(S.NullOr(__S(3330, __c104, 2))),
           FullElectronicType: S.optional(S.NullOr(S.String)),
           OfdUrl: S.optional(S.NullOr(S.String)),
           PdfUrl: S.optional(S.NullOr(S.String)),
@@ -8645,7 +8760,7 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "PassInvoiceInfo" });
     case 7:
-      return S.Array(__S(3238, __c101, 6));
+      return S.Array(__S(3334, __c104, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -8695,7 +8810,7 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "ElectronicAirTransportDetail" });
     case 10:
-      return S.Array(__S(3241, __c101, 9));
+      return S.Array(__S(3337, __c104, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -8714,7 +8829,7 @@ function __c101(j: number): any {
           PassengerName: S.optional(S.NullOr(S.String)),
           PassengerNo: S.optional(S.NullOr(S.String)),
           ElectronicNumber: S.optional(S.NullOr(S.String)),
-          ElectronicAirTransportDetails: S.optional(S.NullOr(__S(3242, __c101, 10))),
+          ElectronicAirTransportDetails: S.optional(S.NullOr(__S(3338, __c104, 10))),
           Fare: S.optional(S.String),
           FuelSurcharge: S.optional(S.String),
           TaxAmount: S.optional(S.String),
@@ -8735,7 +8850,7 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "FinancialBillItem" });
     case 13:
-      return S.Array(__S(3244, __c101, 12));
+      return S.Array(__S(3340, __c104, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -8755,26 +8870,26 @@ function __c101(j: number): any {
           RushRedDate: S.optional(S.NullOr(S.String)),
           RushRedTime: S.optional(S.NullOr(S.String)),
           RushRedReason: S.optional(S.NullOr(S.String)),
-          FinancialBillItems: S.optional(S.NullOr(__S(3245, __c101, 13))),
-          FinancialBillItemDetails: S.optional(S.NullOr(__S(3245, __c101, 13))),
+          FinancialBillItems: S.optional(S.NullOr(__S(3341, __c104, 13))),
+          FinancialBillItemDetails: S.optional(S.NullOr(__S(3341, __c104, 13))),
         }),
       ).annotate({ identifier: "FinancialBill" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          Invoice: S.optional(__S(3235, __c101, 3)),
-          VehicleInvoiceInfo: S.optional(__S(3236, __c101, 4)),
-          UsedVehicleInvoiceInfo: S.optional(__S(3237, __c101, 5)),
-          PassInvoiceInfoList: S.optional(__S(3239, __c101, 7)),
-          ElectronicTrainTicket: S.optional(__S(3240, __c101, 8)),
-          ElectronicAirTransport: S.optional(__S(3243, __c101, 11)),
-          FinancialBill: S.optional(__S(3246, __c101, 14)),
+          Invoice: S.optional(__S(3331, __c104, 3)),
+          VehicleInvoiceInfo: S.optional(__S(3332, __c104, 4)),
+          UsedVehicleInvoiceInfo: S.optional(__S(3333, __c104, 5)),
+          PassInvoiceInfoList: S.optional(__S(3335, __c104, 7)),
+          ElectronicTrainTicket: S.optional(__S(3336, __c104, 8)),
+          ElectronicAirTransport: S.optional(__S(3339, __c104, 11)),
+          FinancialBill: S.optional(__S(3342, __c104, 14)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VatInvoiceVerifyNewResponse" });
   }
 }
-function __c102(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8842,44 +8957,25 @@ function __c102(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          FrontInfo: S.optional(S.NullOr(__S(3265, __c102, 1))),
-          BackInfo: S.optional(S.NullOr(__S(3266, __c102, 2))),
-          RecognizeWarnCode: S.optional(__S(1376, __c43, 0)),
-          RecognizeWarnMsg: S.optional(__S(704, __c22, 0)),
+          FrontInfo: S.optional(S.NullOr(__S(3361, __c105, 1))),
+          BackInfo: S.optional(S.NullOr(__S(3362, __c105, 2))),
+          RecognizeWarnCode: S.optional(__S(1440, __c45, 0)),
+          RecognizeWarnMsg: S.optional(__S(768, __c24, 0)),
           VehicleLicenseType: S.optional(S.String),
-          TractorBackInfo: S.optional(S.NullOr(__S(3267, __c102, 3))),
+          TractorBackInfo: S.optional(S.NullOr(__S(3363, __c105, 3))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VehicleLicenseOCRResponse" });
   }
 }
-function __c103(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ImageBase64: S.optional(S.String),
           ImageUrl: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "VehicleRegCertOCR" })),
-      ).annotate({ identifier: "VehicleRegCertOCRRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VehicleRegCertInfos: S.optional(__S(545, __c17, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VehicleRegCertOCRResponse" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageBase64: S.optional(S.String),
-          ImageUrl: S.optional(S.String),
-          DiscernType: S.optional(__S(704, __c22, 0)),
+          DiscernType: S.optional(__S(768, __c24, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "ClassifyDetectOCR" })),
       ).annotate({ identifier: "ClassifyDetectOCRRequest" });
@@ -8892,17 +8988,36 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "ClassifyDetectInfo" });
     case 2:
-      return S.Array(__S(3329, __c104, 1));
+      return S.Array(__S(3393, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClassifyDetectInfos: S.optional(__S(3330, __c104, 2)),
+          ClassifyDetectInfos: S.optional(__S(3394, __c106, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClassifyDetectOCRResponse" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageBase64: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "VehicleRegCertOCR" })),
+      ).annotate({ identifier: "VehicleRegCertOCRRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VehicleRegCertInfos: S.optional(__S(609, __c19, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VehicleRegCertOCRResponse" });
+  }
+}
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8931,7 +9046,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "VerifyBizLicenseEnterprise3Response" });
   }
 }
-function __c106(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8965,7 +9080,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "VerifyBizLicenseEnterprise4Response" });
   }
 }
-function __c107(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8974,8 +9089,8 @@ function __c107(j: number): any {
           ImageUrl: S.optional(S.String),
           ImageBase64: S.optional(S.String),
           ReasoningPrompt: S.optional(S.String),
-          ReasoningConfig: S.optional(__S(3456, __c108, 0)),
-          IgnoreWatermarkCategories: S.optional(__S(704, __c22, 0)),
+          ReasoningConfig: S.optional(__S(3552, __c111, 0)),
+          IgnoreWatermarkCategories: S.optional(__S(768, __c24, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ocr", version: "2018-11-19", action: "VerifyGeneralCardWarn" }),
@@ -8984,34 +9099,34 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Tamper: S.optional(__S(736, __c23, 0)),
-          Synthesis: S.optional(__S(736, __c23, 0)),
-          Template: S.optional(__S(736, __c23, 0)),
-          RemakeScreen: S.optional(__S(736, __c23, 0)),
-          Screenshot: S.optional(__S(736, __c23, 0)),
-          Blur: S.optional(__S(736, __c23, 0)),
-          BorderIncomplete: S.optional(__S(736, __c23, 0)),
-          Copy: S.optional(__S(736, __c23, 0)),
-          Reflection: S.optional(__S(736, __c23, 0)),
-          Cover: S.optional(__S(736, __c23, 0)),
-          Overlap: S.optional(__S(736, __c23, 0)),
-          Electron: S.optional(__S(736, __c23, 0)),
-          TextWatermark: S.optional(__S(736, __c23, 0)),
+          Tamper: S.optional(__S(800, __c25, 0)),
+          Synthesis: S.optional(__S(800, __c25, 0)),
+          Template: S.optional(__S(800, __c25, 0)),
+          RemakeScreen: S.optional(__S(800, __c25, 0)),
+          Screenshot: S.optional(__S(800, __c25, 0)),
+          Blur: S.optional(__S(800, __c25, 0)),
+          BorderIncomplete: S.optional(__S(800, __c25, 0)),
+          Copy: S.optional(__S(800, __c25, 0)),
+          Reflection: S.optional(__S(800, __c25, 0)),
+          Cover: S.optional(__S(800, __c25, 0)),
+          Overlap: S.optional(__S(800, __c25, 0)),
+          Electron: S.optional(__S(800, __c25, 0)),
+          TextWatermark: S.optional(__S(800, __c25, 0)),
           WatermarkContent: S.optional(S.String),
-          ReasoningResult: S.optional(__S(3457, __c108, 1)),
+          ReasoningResult: S.optional(__S(3553, __c111, 1)),
           IsKeyFieldTamper: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyGeneralCardWarnResponse" });
   }
 }
-function __c108(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           OutputMode: S.optional(S.String),
-          EnumValues: S.optional(__S(704, __c22, 0)),
+          EnumValues: S.optional(__S(768, __c24, 0)),
           MaxLength: S.optional(S.Number),
           EnableImageInput: S.optional(S.Boolean),
         }),
@@ -9028,7 +9143,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "ReasoningResult" });
   }
 }
-function __c109(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9064,7 +9179,7 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "VatInvoiceGoodsInfo" });
     case 3:
-      return S.Array(__S(3490, __c109, 2));
+      return S.Array(__S(3586, __c112, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9083,7 +9198,7 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "DetailInformationOfAirTicketTupleList" });
     case 5:
-      return S.Array(__S(3492, __c109, 4));
+      return S.Array(__S(3588, __c112, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9092,7 +9207,7 @@ function __c109(j: number): any {
           Endorsement: S.optional(S.String),
           NumberOfGPOrder: S.optional(S.String),
           ElectronicInvoiceAirTransportReceiptNumber: S.optional(S.String),
-          DetailInformationOfAirTicketTuple: S.optional(__S(3493, __c109, 5)),
+          DetailInformationOfAirTicketTuple: S.optional(__S(3589, __c112, 5)),
           Fare: S.optional(S.String),
           FuelSurcharge: S.optional(S.String),
           VatRate: S.optional(S.String),
@@ -9154,8 +9269,8 @@ function __c109(j: number): any {
           InvoiceCheckCode: S.optional(S.String),
           MachineNumber: S.optional(S.String),
           TaxControlCode: S.optional(S.String),
-          Buyer: S.optional(__S(3489, __c109, 1)),
-          Seller: S.optional(__S(3489, __c109, 1)),
+          Buyer: S.optional(__S(3585, __c112, 1)),
+          Seller: S.optional(__S(3585, __c112, 1)),
           TaxInclusiveTotalAmount: S.optional(S.String),
           InvoiceClerk: S.optional(S.String),
           Payee: S.optional(S.String),
@@ -9163,16 +9278,16 @@ function __c109(j: number): any {
           TaxTotalAmount: S.optional(S.String),
           TaxExclusiveTotalAmount: S.optional(S.String),
           Note: S.optional(S.String),
-          GoodsInfos: S.optional(__S(3491, __c109, 3)),
-          AirTicketInfo: S.optional(__S(3494, __c109, 6)),
-          RailwayTicketInfo: S.optional(__S(3495, __c109, 7)),
+          GoodsInfos: S.optional(__S(3587, __c112, 3)),
+          AirTicketInfo: S.optional(__S(3590, __c112, 6)),
+          RailwayTicketInfo: S.optional(__S(3591, __c112, 7)),
           InvoiceTitle: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyOfdVatInvoiceOCRResponse" });
   }
 }
-function __c110(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9183,28 +9298,28 @@ function __c110(j: number): any {
           ImageUrl: S.optional(S.String),
           ImageBase64: S.optional(S.String),
           ReasoningPrompt: S.optional(S.String),
-          ReasoningConfig: S.optional(__S(3456, __c108, 0)),
-          IgnoreWatermarkCategories: S.optional(__S(704, __c22, 0)),
+          ReasoningConfig: S.optional(__S(3552, __c111, 0)),
+          IgnoreWatermarkCategories: S.optional(__S(768, __c24, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ocr", version: "2018-11-19", action: "VerifyScenePhoto" })),
       ).annotate({ identifier: "VerifyScenePhotoRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Tamper: S.optional(__S(736, __c23, 0)),
-          Synthesis: S.optional(__S(736, __c23, 0)),
-          RemakeScreen: S.optional(__S(736, __c23, 0)),
-          Screenshot: S.optional(__S(736, __c23, 0)),
-          TextWatermark: S.optional(__S(736, __c23, 0)),
+          Tamper: S.optional(__S(800, __c25, 0)),
+          Synthesis: S.optional(__S(800, __c25, 0)),
+          RemakeScreen: S.optional(__S(800, __c25, 0)),
+          Screenshot: S.optional(__S(800, __c25, 0)),
+          TextWatermark: S.optional(__S(800, __c25, 0)),
           WatermarkContent: S.optional(S.String),
-          Template: S.optional(__S(736, __c23, 0)),
-          ReasoningResult: S.optional(__S(3457, __c108, 1)),
+          Template: S.optional(__S(800, __c25, 0)),
+          ReasoningResult: S.optional(__S(3553, __c111, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyScenePhotoResponse" });
   }
 }
-function __c111(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9223,7 +9338,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "VinOCRResponse" });
   }
 }
-function __c112(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9245,26 +9360,26 @@ function __c112(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          RecName: S.optional(__S(3585, __c112, 1)),
-          RecNum: S.optional(__S(3585, __c112, 1)),
-          RecAddr: S.optional(__S(3585, __c112, 1)),
-          SenderName: S.optional(__S(3585, __c112, 1)),
-          SenderNum: S.optional(__S(3585, __c112, 1)),
-          SenderAddr: S.optional(__S(3585, __c112, 1)),
-          WaybillNum: S.optional(__S(3585, __c112, 1)),
-          MainWaybillNum: S.optional(__S(3585, __c112, 1)),
+          RecName: S.optional(__S(3681, __c115, 1)),
+          RecNum: S.optional(__S(3681, __c115, 1)),
+          RecAddr: S.optional(__S(3681, __c115, 1)),
+          SenderName: S.optional(__S(3681, __c115, 1)),
+          SenderNum: S.optional(__S(3681, __c115, 1)),
+          SenderAddr: S.optional(__S(3681, __c115, 1)),
+          WaybillNum: S.optional(__S(3681, __c115, 1)),
+          MainWaybillNum: S.optional(__S(3681, __c115, 1)),
         }),
       ).annotate({ identifier: "TextWaybill" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TextDetections: S.optional(__S(3586, __c112, 2)),
+          TextDetections: S.optional(__S(3682, __c115, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WaybillOCRResponse" });
   }
 }
-function __c113(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9279,7 +9394,7 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          StoreLabel: S.optional(__S(704, __c22, 0)),
+          StoreLabel: S.optional(__S(768, __c24, 0)),
           SceneType: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
