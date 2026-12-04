@@ -79,5 +79,24 @@ and the whole envelope is its `body`. A `TooManyRequests` carries Telegram's
 A method with an `InputFile` parameter (`sendPhoto`, `sendDocument`,
 `setChatPhoto`, ...) sends multipart/form-data. Pass a `Blob`, `Uint8Array` or
 `ArrayBuffer` to upload, or a `file_id` or HTTP URL string to send a file
-Telegram already has. Files nested in other parameters (`attach://<name>` in
-`InputMedia`) are not supported yet.
+Telegram already has.
+
+A file inside another parameter (`media` and `thumbnail` of an `InputMedia`,
+`InputPaidMedia`'s, `InputSticker.sticker`, an `InputProfilePhoto` or
+`InputStoryContent`) takes the same forms. The SDK sends each such file as
+its own part and puts `attach://<name>` in its place, as the Bot API asks
+([Sending files](https://core.telegram.org/bots/api#sending-files)). The
+methods that take these parameters (`sendMediaGroup`, `editMessageMedia`,
+`sendPaidMedia`, `createNewStickerSet`, `postStory`, ...) always send
+multipart/form-data.
+
+```ts
+const photo = new File([bytes], "cover.jpg", { type: "image/jpeg" });
+yield* Telegram.sendMediaGroup({
+  chat_id,
+  media: [
+    { type: "photo", media: photo, caption: "New release" },
+    { type: "photo", media: "https://example.com/screenshot.png" },
+  ],
+});
+```

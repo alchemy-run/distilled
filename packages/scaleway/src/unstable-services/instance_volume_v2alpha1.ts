@@ -35,7 +35,9 @@ export type CreateSnapshotRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 /** Tags associated with the snapshot. */
 export type CreateSnapshotRequestTagsList = Array<string>;
 export interface CreateSnapshotRequest {
@@ -100,7 +102,9 @@ export type CreateVolumeRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 /** Tags associated with the volume. */
 export type CreateVolumeRequestTagsList = Array<string>;
 export type CreateVolumeRequestVolumeType = "unknown_volume_type" | "l_ssd" | "scratch";
@@ -170,7 +174,9 @@ export type DeleteSnapshotRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export interface DeleteSnapshotRequest {
   /** The zone you want to target */
   zone?: DeleteSnapshotRequestZone | (string & {}) | undefined;
@@ -188,7 +194,9 @@ export type DeleteVolumeRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export interface DeleteVolumeRequest {
   /** The zone you want to target */
   zone?: DeleteVolumeRequestZone | (string & {}) | undefined;
@@ -206,7 +214,9 @@ export type ExportSnapshotToObjectStorageRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export interface ExportSnapshotToObjectStorageRequest {
   /** The zone you want to target */
   zone?: ExportSnapshotToObjectStorageRequestZone | (string & {}) | undefined;
@@ -227,7 +237,9 @@ export type GetSnapshotRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export interface GetSnapshotRequest {
   /** The zone you want to target */
   zone?: GetSnapshotRequestZone | (string & {}) | undefined;
@@ -244,7 +256,9 @@ export type GetVolumeRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export interface GetVolumeRequest {
   /** The zone you want to target */
   zone?: GetVolumeRequestZone | (string & {}) | undefined;
@@ -261,7 +275,9 @@ export type ImportSnapshotFromObjectStorageRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 /** Tags associated with the snapshot. */
 export type ImportSnapshotFromObjectStorageRequestTagsList = Array<string>;
 export interface ImportSnapshotFromObjectStorageRequest {
@@ -292,7 +308,9 @@ export type ListSnapshotsRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export type ListSnapshotsRequestOrderBy =
   | "created_at_desc"
   | "created_at_asc"
@@ -340,7 +358,9 @@ export type ListVolumesRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export type ListVolumesRequestOrderBy =
   | "created_at_desc"
   | "created_at_asc"
@@ -388,7 +408,9 @@ export type ListVolumeTypesRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 export interface ListVolumeTypesRequest {
   /** The zone you want to target */
   zone?: ListVolumeTypesRequestZone | (string & {}) | undefined;
@@ -425,7 +447,9 @@ export type UpdateSnapshotRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 /** New tags for the snapshot. */
 export type UpdateSnapshotRequestTagsList = Array<unknown>;
 export interface UpdateSnapshotRequest {
@@ -450,7 +474,9 @@ export type UpdateVolumeRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3"
-  | "it-mil-1";
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
 /** New tags for the volume. */
 export type UpdateVolumeRequestTagsList = Array<unknown>;
 export interface UpdateVolumeRequest {

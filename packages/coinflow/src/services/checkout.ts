@@ -1092,6 +1092,8 @@ export interface ApplePayPayment {
 export interface ApplePayRequest {
   merchantId: string;
   xDeviceId?: string | undefined;
+  /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
+  xCoinflowClientIp?: string | undefined;
   userLocation?: IUserLocation | undefined;
   customPayInFees?: CustomPayInFeesConfig | undefined;
   fixedFee?: Cents | undefined;
@@ -1243,6 +1245,7 @@ export interface CardCheckoutRequest {
   merchantId: string;
   /** - (Optional) If you are using Coinflow Chargeback Protection, you must pass the device id of the customer's device. */
   xDeviceId?: string | undefined;
+  /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
   subtotal: Subtotal;
   webhookInfo?: AnyObject | undefined;
@@ -2260,6 +2263,8 @@ export interface GooglePayCheckoutArgsPaymentData {
 export interface GooglePayRequest {
   merchantId: string;
   xDeviceId?: string | undefined;
+  /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
+  xCoinflowClientIp?: string | undefined;
   subtotal: Subtotal;
   webhookInfo?: AnyObject | undefined;
   chargebackProtectionData?: CartClassOmitted | undefined;
@@ -2751,6 +2756,7 @@ export interface TokenCheckoutRequest {
   merchantId: string;
   /** - (Optional) If you are using Coinflow Chargeback Protection, you must pass the device id of the customer's device. */
   xDeviceId?: string | undefined;
+  /** - The customer's public IP address. Required on server-side calls authenticated with an API key when proxy blocking is enabled for your account; without it the request is rejected with a 403. */
   xCoinflowClientIp?: string | undefined;
   subtotal: Subtotal;
   webhookInfo?: AnyObject | undefined;
@@ -4148,6 +4154,7 @@ function __c10(j: number): any {
         S.Struct({
           merchantId: S.String.pipe(T.Label()),
           xDeviceId: S.optional(S.String.pipe(T.Header("x-device-id"))),
+          xCoinflowClientIp: S.optional(S.String.pipe(T.Header("x-coinflow-client-ip"))),
           userLocation: S.optional(__S(64, __c4, 0)),
           customPayInFees: S.optional(__S(49, __c3, 1)),
           fixedFee: S.optional(__S(32, __c2, 0)),
@@ -5005,6 +5012,7 @@ function __c35(j: number): any {
         S.Struct({
           merchantId: S.String.pipe(T.Label()),
           xDeviceId: S.optional(S.String.pipe(T.Header("x-device-id"))),
+          xCoinflowClientIp: S.optional(S.String.pipe(T.Header("x-coinflow-client-ip"))),
           subtotal: S.Unknown,
           webhookInfo: S.optional(__S(80, __c5, 0)),
           chargebackProtectionData: S.optional(__S(112, __c7, 0)),

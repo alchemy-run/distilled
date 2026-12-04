@@ -264,16 +264,23 @@ export type PoolsBulkEditResultItemHealthSourcesItem = "local" | "regional" | "g
 export type PoolsBulkEditResultItemHealthSourcesList =
   Array<PoolsBulkEditResultItemHealthSourcesItem>;
 export type PoolsBulkEditResultItemLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsBulkEditResultItemLoadSheddingMode = "dynamic";
 export type PoolsBulkEditResultItemLoadSheddingSessionPolicy = "hash";
 export interface PoolsBulkEditResultItemLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsBulkEditResultItemLoadSheddingDefaultPolicy | null | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsBulkEditResultItemLoadSheddingMode | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsBulkEditResultItemLoadSheddingSessionPolicy | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
 }
 export type PoolsBulkEditResultItemNetworksList = Array<string>;
 export interface PoolsBulkEditResultItemNotificationFilterOrigin {
@@ -340,7 +347,7 @@ export interface PoolsBulkEditResultItem {
   healthSources?: PoolsBulkEditResultItemHealthSourcesList | null | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsBulkEditResultItemLoadShedding | null | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
@@ -1255,16 +1262,23 @@ export type PoolsCreateRequestHealthSourcesList = Array<
   PoolsCreateRequestHealthSourcesItem | (string & {})
 >;
 export type PoolsCreateRequestLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsCreateRequestLoadSheddingMode = "dynamic";
 export type PoolsCreateRequestLoadSheddingSessionPolicy = "hash";
 export interface PoolsCreateRequestLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsCreateRequestLoadSheddingDefaultPolicy | (string & {}) | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsCreateRequestLoadSheddingMode | (string & {}) | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsCreateRequestLoadSheddingSessionPolicy | (string & {}) | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | undefined;
 }
 export type PoolsCreateRequestNetworksList = Array<string>;
 export interface PoolsCreateRequestNotificationFilterOrigin {
@@ -1306,7 +1320,7 @@ export interface CreatePoolRequest {
   healthSources?: PoolsCreateRequestHealthSourcesList | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsCreateRequestLoadShedding | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | undefined;
@@ -1345,16 +1359,23 @@ export type PoolsCreateResponseCheckRegionsList = Array<PoolsCreateResponseCheck
 export type PoolsCreateResponseHealthSourcesItem = "local" | "regional" | "global";
 export type PoolsCreateResponseHealthSourcesList = Array<PoolsCreateResponseHealthSourcesItem>;
 export type PoolsCreateResponseLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsCreateResponseLoadSheddingMode = "dynamic";
 export type PoolsCreateResponseLoadSheddingSessionPolicy = "hash";
 export interface PoolsCreateResponseLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsCreateResponseLoadSheddingDefaultPolicy | null | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsCreateResponseLoadSheddingMode | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsCreateResponseLoadSheddingSessionPolicy | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
 }
 export type PoolsCreateResponseNetworksList = Array<string>;
 export type PoolsCreateResponseNotificationFilterOrigin =
@@ -1413,7 +1434,7 @@ export interface CreatePoolResponse {
   healthSources?: PoolsCreateResponseHealthSourcesList | null | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsCreateResponseLoadShedding | null | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
@@ -1975,16 +1996,23 @@ export type PoolsGetResponseCheckRegionsList = Array<PoolsGetResponseCheckRegion
 export type PoolsGetResponseHealthSourcesItem = "local" | "regional" | "global";
 export type PoolsGetResponseHealthSourcesList = Array<PoolsGetResponseHealthSourcesItem>;
 export type PoolsGetResponseLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsGetResponseLoadSheddingMode = "dynamic";
 export type PoolsGetResponseLoadSheddingSessionPolicy = "hash";
 export interface PoolsGetResponseLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsGetResponseLoadSheddingDefaultPolicy | null | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsGetResponseLoadSheddingMode | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsGetResponseLoadSheddingSessionPolicy | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
 }
 export type PoolsGetResponseNetworksList = Array<string>;
 export type PoolsGetResponseNotificationFilterOrigin =
@@ -2043,7 +2071,7 @@ export interface GetPoolResponse {
   healthSources?: PoolsGetResponseHealthSourcesList | null | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsGetResponseLoadShedding | null | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
@@ -2584,16 +2612,23 @@ export type PoolsListResultItemCheckRegionsList = Array<PoolsListResultItemCheck
 export type PoolsListResultItemHealthSourcesItem = "local" | "regional" | "global";
 export type PoolsListResultItemHealthSourcesList = Array<PoolsListResultItemHealthSourcesItem>;
 export type PoolsListResultItemLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsListResultItemLoadSheddingMode = "dynamic";
 export type PoolsListResultItemLoadSheddingSessionPolicy = "hash";
 export interface PoolsListResultItemLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsListResultItemLoadSheddingDefaultPolicy | null | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsListResultItemLoadSheddingMode | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsListResultItemLoadSheddingSessionPolicy | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
 }
 export type PoolsListResultItemNetworksList = Array<string>;
 export type PoolsListResultItemNotificationFilterOrigin =
@@ -2651,7 +2686,7 @@ export interface PoolsListResultItem {
   healthSources?: PoolsListResultItemHealthSourcesList | null | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsListResultItemLoadShedding | null | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
@@ -3457,16 +3492,23 @@ export type PoolsEditRequestHealthSourcesList = Array<
   PoolsEditRequestHealthSourcesItem | (string & {})
 >;
 export type PoolsEditRequestLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsEditRequestLoadSheddingMode = "dynamic";
 export type PoolsEditRequestLoadSheddingSessionPolicy = "hash";
 export interface PoolsEditRequestLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsEditRequestLoadSheddingDefaultPolicy | (string & {}) | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsEditRequestLoadSheddingMode | (string & {}) | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsEditRequestLoadSheddingSessionPolicy | (string & {}) | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | undefined;
 }
 export type PoolsEditRequestNetworksList = Array<string>;
 export type PoolsEditRequestNotificationFilterOrigin = PoolsCreateRequestNotificationFilterOrigin;
@@ -3521,7 +3563,7 @@ export interface PatchPoolRequest {
   healthSources?: PoolsEditRequestHealthSourcesList | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsEditRequestLoadShedding | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | undefined;
@@ -3564,16 +3606,23 @@ export type PoolsEditResponseCheckRegionsList = Array<PoolsEditResponseCheckRegi
 export type PoolsEditResponseHealthSourcesItem = "local" | "regional" | "global";
 export type PoolsEditResponseHealthSourcesList = Array<PoolsEditResponseHealthSourcesItem>;
 export type PoolsEditResponseLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsEditResponseLoadSheddingMode = "dynamic";
 export type PoolsEditResponseLoadSheddingSessionPolicy = "hash";
 export interface PoolsEditResponseLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsEditResponseLoadSheddingDefaultPolicy | null | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsEditResponseLoadSheddingMode | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsEditResponseLoadSheddingSessionPolicy | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
 }
 export type PoolsEditResponseNetworksList = Array<string>;
 export type PoolsEditResponseNotificationFilterOrigin =
@@ -3632,7 +3681,7 @@ export interface PatchPoolResponse {
   healthSources?: PoolsEditResponseHealthSourcesList | null | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsEditResponseLoadShedding | null | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
@@ -4438,16 +4487,23 @@ export type PoolsUpdateRequestHealthSourcesList = Array<
   PoolsUpdateRequestHealthSourcesItem | (string & {})
 >;
 export type PoolsUpdateRequestLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsUpdateRequestLoadSheddingMode = "dynamic";
 export type PoolsUpdateRequestLoadSheddingSessionPolicy = "hash";
 export interface PoolsUpdateRequestLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsUpdateRequestLoadSheddingDefaultPolicy | (string & {}) | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsUpdateRequestLoadSheddingMode | (string & {}) | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsUpdateRequestLoadSheddingSessionPolicy | (string & {}) | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | undefined;
 }
 export type PoolsUpdateRequestNetworksList = Array<string>;
 export type PoolsUpdateRequestNotificationFilterOrigin = PoolsCreateRequestNotificationFilterOrigin;
@@ -4480,7 +4536,7 @@ export interface UpdatePoolRequest {
   healthSources?: PoolsUpdateRequestHealthSourcesList | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsUpdateRequestLoadShedding | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | undefined;
@@ -4519,16 +4575,23 @@ export type PoolsUpdateResponseCheckRegionsList = Array<PoolsUpdateResponseCheck
 export type PoolsUpdateResponseHealthSourcesItem = "local" | "regional" | "global";
 export type PoolsUpdateResponseHealthSourcesList = Array<PoolsUpdateResponseHealthSourcesItem>;
 export type PoolsUpdateResponseLoadSheddingDefaultPolicy = "random" | "hash";
+export type PoolsUpdateResponseLoadSheddingMode = "dynamic";
 export type PoolsUpdateResponseLoadSheddingSessionPolicy = "hash";
 export interface PoolsUpdateResponseLoadShedding {
-  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. */
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
-  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. */
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
   defaultPolicy?: PoolsUpdateResponseLoadSheddingDefaultPolicy | null | undefined;
-  /** The percent of existing sessions to shed from the pool, according to the session policy. */
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. */
+  mode?: PoolsUpdateResponseLoadSheddingMode | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
-  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). */
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
   sessionPolicy?: PoolsUpdateResponseLoadSheddingSessionPolicy | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
 }
 export type PoolsUpdateResponseNetworksList = Array<string>;
 export type PoolsUpdateResponseNotificationFilterOrigin =
@@ -4587,7 +4650,7 @@ export interface UpdatePoolResponse {
   healthSources?: PoolsUpdateResponseHealthSourcesList | null | undefined;
   /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  /** Configures load shedding policies and percentages for the pool. */
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
   loadShedding?: PoolsUpdateResponseLoadShedding | null | undefined;
   /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
@@ -5335,8 +5398,11 @@ function __c2(j: number): any {
         S.Struct({
           defaultPercent: S.optional(S.NullOr(S.Number).pipe(T.Body("default_percent"))),
           defaultPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("default_policy"))),
+          mode: S.optional(S.NullOr(S.String)),
+          scalingFactor: S.optional(S.NullOr(S.Number).pipe(T.Body("scaling_factor"))),
           sessionPercent: S.optional(S.NullOr(S.Number).pipe(T.Body("session_percent"))),
           sessionPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("session_policy"))),
+          targetLoad: S.optional(S.NullOr(S.Number).pipe(T.Body("target_load"))),
         }),
       ).annotate({ identifier: "PoolsBulkEditResultItemLoadShedding" });
     case 2:
@@ -6016,8 +6082,11 @@ function __c19(j: number): any {
         S.Struct({
           defaultPercent: S.optional(S.Number.pipe(T.Body("default_percent"))),
           defaultPolicy: S.optional(S.String.pipe(T.Body("default_policy"))),
+          mode: S.optional(S.String),
+          scalingFactor: S.optional(S.Number.pipe(T.Body("scaling_factor"))),
           sessionPercent: S.optional(S.Number.pipe(T.Body("session_percent"))),
           sessionPolicy: S.optional(S.String.pipe(T.Body("session_policy"))),
+          targetLoad: S.optional(S.Number.pipe(T.Body("target_load"))),
         }),
       ).annotate({ identifier: "PoolsCreateRequestLoadShedding" });
     case 4:

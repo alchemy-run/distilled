@@ -616,26 +616,6 @@ export interface CreateVerificationResponse {
   /** When the verification profile was last updated, as an ISO 8601 timestamp. */
   updated_at?: string | undefined;
 }
-/** Image to download: the `front` or `back` of the identity document, or the `selfie`. A passport has no `back`. */
-export type GenerateVerificationDocumentUrlRequestDocument = "front" | "back" | "selfie";
-export interface GenerateVerificationDocumentUrlRequest {
-  /** Verification profile ID, prefixed `idpf_`. */
-  id: string;
-  /** Image to download: the `front` or `back` of the identity document, or the `selfie`. A passport has no `back`. */
-  document: GenerateVerificationDocumentUrlRequestDocument | (string & {});
-  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
-  idempotency_key?: string | undefined;
-}
-/** Image that the link downloads. */
-export type GenerateVerificationDocumentUrlResponseDocument = "front" | "back" | "selfie";
-export interface GenerateVerificationDocumentUrlResponse {
-  /** Image that the link downloads. */
-  document: GenerateVerificationDocumentUrlResponseDocument;
-  /** When the link stops working, as an ISO 8601 timestamp. Generate a new link after that. */
-  expires_at: string;
-  /** A short-lived link to download the image. Anyone holding the link can download the image until it expires. */
-  url: string;
-}
 export interface GetVerificationRequest {
   /** Verification profile ID, prefixed `idpf_`. */
   id: string;
@@ -1691,29 +1671,6 @@ export const createVerification: API.OperationMethod<
   span: "CreateVerification",
 }));
 
-export type GenerateVerificationDocumentUrlError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | Conflict
-  | WhopOpError;
-/** Generate Verification Document URL Generates a short-lived link to download one image that a person sent for an individual verification. Ask for `front`, `back`, or `selfie`. The link always downloads the document that passed the check, whatever its type. */
-export const generateVerificationDocumentUrl: API.OperationMethod<
-  GenerateVerificationDocumentUrlRequest,
-  GenerateVerificationDocumentUrlResponse,
-  GenerateVerificationDocumentUrlError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GenerateVerificationDocumentUrlRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<GenerateVerificationDocumentUrlResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GenerateVerificationDocumentUrl",
-}));
-
 export type GetVerificationError = NotFound | WhopOpError;
 /** Retrieve Verification Retrieves a verification by ID, including its status and any information or documents still required. */
 export const getVerification: API.OperationMethod<
@@ -1722,7 +1679,7 @@ export const getVerification: API.OperationMethod<
   GetVerificationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetVerificationRequest>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetVerificationRequest>,
   output: __S(82, __c2, 18) as any as S.Schema<GetVerificationResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
@@ -1742,8 +1699,8 @@ export const listVerifications: API.PaginatedOperationMethod<
   ListVerificationsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c5, 0) as any as S.Schema<ListVerificationsRequest>,
-    output: __S(163, __c5, 3) as any as S.Schema<ListVerificationsResponse>,
+    input: __S(128, __c4, 0) as any as S.Schema<ListVerificationsRequest>,
+    output: __S(131, __c4, 3) as any as S.Schema<ListVerificationsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -1770,7 +1727,7 @@ export const updateVerification: API.OperationMethod<
   UpdateVerificationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<UpdateVerificationRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateVerificationRequest>,
   output: __S(82, __c2, 18) as any as S.Schema<UpdateVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
@@ -1989,35 +1946,11 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          document: S.String,
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/verifications/{id}/generate_document_url", code: 200 }),
-        ),
-      ).annotate({ identifier: "GenerateVerificationDocumentUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          document: S.String,
-          expires_at: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "GenerateVerificationDocumentUrlResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/verifications/{id}", code: 200 })),
       ).annotate({ identifier: "GetVerificationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2047,13 +1980,13 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(161, __c5, 1),
-          page_info: __S(162, __c5, 2),
+          data: __S(129, __c4, 1),
+          page_info: __S(130, __c4, 2),
         }),
       ).annotate({ identifier: "ListVerificationsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

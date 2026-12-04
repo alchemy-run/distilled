@@ -198,13 +198,6 @@ export type ClickPipePostObjectStorageSourceCompression =
   | "LZMA"
   | "zstd"
   | "auto";
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipePostObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePostObjectStorageSource {
   /** Type of the ObjectStorage source. */
   type?: ClickPipePostObjectStorageSourceType | (string & {}) | undefined;
@@ -226,12 +219,8 @@ export interface ClickPipePostObjectStorageSource {
   skipInitialLoad?: boolean | null | undefined;
   /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
   startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?:
-    | ClickPipePostObjectStorageSourceAuthentication
-    | (string & {})
-    | null
-    | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
@@ -317,6 +306,8 @@ export interface ClickPipePostPubSubServiceAccountSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
   serviceAccountKey: ServiceAccount;
 }
 /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -345,6 +336,8 @@ export interface ClickPipePostPubSubWorkloadIdentitySource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 export type ClickPipePostPubSubSource =
   | ClickPipePostPubSubServiceAccountSource
@@ -390,7 +383,7 @@ export interface ClickPipePostgresPipeSettings {
   /** Store json and jsonb columns in native ClickHouse JSON format (requires ClickHouse 25.3+). Non-object values are wrapped as {"_value": ...}, and json[]/jsonb[] become Array(JSON). When disabled, JSON data is stored as String. Can only be set at creation. Must be enabled for your organization. */
   useJsonNativeFormat?: boolean | undefined;
 }
-/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
 export type ClickPipeMutatePostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -438,7 +431,7 @@ export interface ClickPipeMutatePostgresSource {
   /** PostgreSQL database name to replicate from. */
   database?: string | undefined;
   settings?: ClickPipePostgresPipeSettings | undefined;
-  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
   authentication?: ClickPipeMutatePostgresSourceAuthentication | (string & {}) | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -489,7 +482,7 @@ export interface ClickPipeMySQLPipeSettings {
   /** Store JSON columns in native ClickHouse JSON format (requires ClickHouse 25.3+). Non-object values are wrapped as {"_value": ...}. When disabled, JSON data is stored as String. Can only be set at creation. Must be enabled for your organization. */
   useJsonNativeFormat?: boolean | undefined;
 }
-/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
 export type ClickPipeMutateMySQLSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -531,7 +524,7 @@ export interface ClickPipeMutateMySQLSource {
   /** MySQL server port. */
   port: number;
   settings: ClickPipeMySQLPipeSettings;
-  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
   authentication?: ClickPipeMutateMySQLSourceAuthentication | (string & {}) | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -758,7 +751,7 @@ export type ClickPipeDestinationTableEngineColumnIdsList = Array<string>;
 export interface ClickPipeDestinationTableEngine {
   /** Engine type of the destination table. */
   type?: ClickPipeDestinationTableEngineType | (string & {}) | undefined;
-  /** Column name to use as version for ReplacingMergeTree engine. */
+  /** Column name to use as version for ReplacingMergeTree engine. Optional; without it, ClickHouse keeps the last inserted row for each sorting key. Required when the Kafka source uses tombstoneMode soft_delete. */
   versionColumnId?: string | null | undefined;
   /** Column names to sum for SummingMergeTree engine. */
   columnIds?: ClickPipeDestinationTableEngineColumnIdsList | undefined;
@@ -810,8 +803,6 @@ export type CreateClickPipeRequestFieldMappingsList = Array<ClickPipeFieldMappin
 export interface ClickPipeScaling {
   /** Desired number of replicas. Only for scalable pipes. */
   replicas?: number | undefined;
-  /** Desired number of concurrency. Only for S3 pipes. If set to 0, concurrency is auto-scaled based on the cluster memory. */
-  concurrency?: number | undefined;
   /** CPU in millicores for each replica. Only for streaming pipes. */
   replicaCpuMillicores?: number | undefined;
   /** Memory in GB for each replica. Only for streaming pipes. */
@@ -981,13 +972,6 @@ export type ClickPipeObjectStorageSourceCompression =
   | "LZMA"
   | "zstd"
   | "auto";
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipeObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipeObjectStorageSource {
   /** Type of the ObjectStorage source. */
   type?: ClickPipeObjectStorageSourceType | undefined;
@@ -1009,8 +993,8 @@ export interface ClickPipeObjectStorageSource {
   skipInitialLoad?: boolean | null | undefined;
   /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
   startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?: ClickPipeObjectStorageSourceAuthentication | null | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
@@ -1072,6 +1056,8 @@ export interface ClickPipePubSubSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 /** Type of the Postgres source. Defaults to "postgres" if not specified. */
 export type ClickPipePostgresSourceType =
@@ -1086,7 +1072,7 @@ export type ClickPipePostgresSourceType =
   | "azurepostgres"
   | "crunchybridge"
   | "tigerdata";
-/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
 export type ClickPipePostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -1102,7 +1088,7 @@ export interface ClickPipePostgresSource {
   port?: number | undefined;
   /** PostgreSQL database name to replicate from. */
   database?: string | undefined;
-  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for Postgres connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlpostgres type. */
   authentication?: ClickPipePostgresSourceAuthentication | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -1126,7 +1112,7 @@ export type ClickPipeMySQLSourceType =
   | "cloudsqlmysql"
   | "mariadb"
   | "rdsmariadb";
-/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
 export type ClickPipeMySQLSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -1140,7 +1126,7 @@ export interface ClickPipeMySQLSource {
   host: string;
   /** MySQL server port. */
   port: number;
-  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. SERVICE_ACCOUNT_WORKLOAD_IDENTITY is only available for the cloudsqlmysql type and takes no password or iamRole; the username defaults to the service account IAM user. */
   authentication?: ClickPipeMySQLSourceAuthentication | undefined;
   /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
   iamRole?: string | undefined;
@@ -1492,6 +1478,7 @@ export interface ListClickPipeReversePrivateEndpointsRequest {
   /** ID of the service that owns the Reverse Private Endpoint. */
   serviceId: string;
 }
+/** List of results. */
 export type ListClickPipeReversePrivateEndpointsResponseBodyList = Array<ReversePrivateEndpoint>;
 export type ListClickPipeReversePrivateEndpointsResponse =
   ListClickPipeReversePrivateEndpointsResponseBodyList;
@@ -1505,12 +1492,14 @@ export interface ListClickPipesRequest {
   /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
   cursor?: string | undefined;
 }
+/** List of results. */
 export type ListClickPipesResponseResultList = Array<ClickPipe>;
 export interface ListClickPipesResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListClickPipesResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;
@@ -1544,24 +1533,13 @@ export interface ClickPipePatchKafkaSource {
   /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
   credentials?: ClickPipePatchKafkaSourceCredentials | undefined;
 }
-/** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-export type ClickPipePatchObjectStorageSourceAuthentication =
-  | "IAM_ROLE"
-  | "IAM_USER"
-  | "CONNECTION_STRING"
-  | "SERVICE_ACCOUNT"
-  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePatchObjectStorageSource {
   /** If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided. */
   skipInitialLoad?: boolean | null | undefined;
   /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
   startAfter?: string | null | undefined;
-  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication. */
-  authentication?:
-    | ClickPipePatchObjectStorageSourceAuthentication
-    | (string & {})
-    | null
-    | undefined;
+  /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
+  authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
@@ -1594,6 +1572,11 @@ export interface ClickPipePatchPubSubSource {
   ackDeadline?: number | null | undefined;
   serviceAccountKey?: ServiceAccount | null | undefined;
 }
+/** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Omit to leave it unchanged. */
+export type ClickPipePatchPostgresSourceAuthentication =
+  | "basic"
+  | "IAM_ROLE"
+  | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
 export interface ClickPipePatchPostgresPipeSettings {
   /** Interval in seconds to sync data from Postgres during CDC replication. */
   syncIntervalSeconds?: number | null | undefined;
@@ -1629,6 +1612,9 @@ export interface ClickPipePatchPostgresPipeRemoveTableMapping {
 /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
 export type ClickPipePatchPostgresSourceTableMappingsToRemoveList =
   Array<ClickPipePatchPostgresPipeRemoveTableMapping>;
+/** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+export type ClickPipePatchPostgresSourceTableMappingsToResyncList =
+  Array<ClickPipePostgresPipeTableMapping>;
 export interface ClickPipePatchPostgresSource {
   credentials?: PLAIN | undefined;
   /** PostgreSQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance). */
@@ -1637,6 +1623,10 @@ export interface ClickPipePatchPostgresSource {
   port?: number | null | undefined;
   /** PostgreSQL database name to replicate from. */
   database?: string | null | undefined;
+  /** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Omit to leave it unchanged. */
+  authentication?: ClickPipePatchPostgresSourceAuthentication | (string & {}) | null | undefined;
+  /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. */
+  iamRole?: string | null | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | null | undefined;
   /** PEM encoded CA certificate to validate the Postgres server certificate. */
@@ -1650,8 +1640,10 @@ export interface ClickPipePatchPostgresSource {
   tableMappingsToAdd?: ClickPipePatchPostgresSourceTableMappingsToAddList | undefined;
   /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
   tableMappingsToRemove?: ClickPipePatchPostgresSourceTableMappingsToRemoveList | undefined;
+  /** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+  tableMappingsToResync?: ClickPipePatchPostgresSourceTableMappingsToResyncList | undefined;
 }
-/** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+/** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlmysql pipe and no password or iamRole (the username defaults to the service account IAM user); switching to basic needs credentials with a password. Omit to leave it unchanged. */
 export type ClickPipePatchMySQLSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -1692,15 +1684,18 @@ export interface ClickPipePatchMySQLPipeRemoveTableMapping {
 /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
 export type ClickPipePatchMySQLSourceTableMappingsToRemoveList =
   Array<ClickPipePatchMySQLPipeRemoveTableMapping>;
+/** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+export type ClickPipePatchMySQLSourceTableMappingsToResyncList =
+  Array<ClickPipeMySQLPipeTableMapping>;
 export interface ClickPipePatchMySQLSource {
   credentials?: PLAIN | undefined;
   /** MySQL server hostname or IP address. To use a reverse private endpoint, pass the endpoint hostname here. For Cloud SQL with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, pass the instance connection name (project:region:instance). */
   host: string | null;
   /** MySQL server port. */
   port: number | null;
-  /** Authentication method for MySQL connection. IAM_ROLE is only available for services on AWS. */
+  /** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlmysql pipe and no password or iamRole (the username defaults to the service account IAM user); switching to basic needs credentials with a password. Omit to leave it unchanged. */
   authentication?: ClickPipePatchMySQLSourceAuthentication | (string & {}) | null | undefined;
-  /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication, services on AWS only). */
+  /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. */
   iamRole?: string | null | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | null | undefined;
@@ -1717,6 +1712,8 @@ export interface ClickPipePatchMySQLSource {
   tableMappingsToAdd?: ClickPipePatchMySQLSourceTableMappingsToAddList | undefined;
   /** Table mappings to remove from the pipe. Only sourceSchemaName, sourceTable, and targetTable are required for removal. */
   tableMappingsToRemove?: ClickPipePatchMySQLSourceTableMappingsToRemoveList | undefined;
+  /** New mappings for tables already in the pipe. Each table is copied again from the source with its new mapping (excluded columns, sorting key, table engine, partitioning), then replaces its current destination table. targetTable must stay the same. A table cannot be resynced and added or removed in the same request. */
+  tableMappingsToResync?: ClickPipePatchMySQLSourceTableMappingsToResyncList | undefined;
 }
 /** MongoDB read preference for replica set reads. */
 export type ClickPipePatchMongoDBSourceReadPreference =
@@ -1756,6 +1753,49 @@ export interface ClickPipePatchMongoDBPipeRemoveTableMapping {
 /** Collection mappings to remove from the pipe. Only sourceDatabaseName, sourceCollection, and targetTable are required for removal. */
 export type ClickPipePatchMongoDBSourceTableMappingsToRemoveList =
   Array<ClickPipePatchMongoDBPipeRemoveTableMapping>;
+/** ClickHouse table engine: "ReplacingMergeTree" (handles updates/deletes), "MergeTree" (append-only), or "Null" (forward data to materialized views without storing it). */
+export type ClickPipeMongoDBPipeResyncTableMappingTableEngine =
+  | "MergeTree"
+  | "ReplacingMergeTree"
+  | "Null";
+/** Typed columns of the collection, taken as provided. Provide them or set reinferColumns. The _id document is always replicated and uses String type. */
+export type ClickPipeMongoDBResyncStructuredIngestionColumnsList =
+  Array<ClickPipeMongoDBPipeColumn>;
+/** Names of columns, provided or inferred, to leave out of replication. Names that match no column are ignored. Column names must be unique within this list. */
+export type ClickPipeMongoDBResyncStructuredIngestionExcludedColumnsList = Array<string>;
+/** Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. When omitted, the sorting key is the _id document key. */
+export type ClickPipeMongoDBResyncStructuredIngestionSortingKeysList = Array<string>;
+export interface ClickPipeMongoDBResyncStructuredIngestion {
+  /** Replicate the collection into typed ClickHouse columns instead of a single JSON document column. */
+  enabled: boolean;
+  /** When true, values that don't fit their column are reported with only the field name and reason, without the value. */
+  dropUnexpectedValues?: boolean | undefined;
+  /** Typed columns of the collection, taken as provided. Provide them or set reinferColumns. The _id document is always replicated and uses String type. */
+  columns?: ClickPipeMongoDBResyncStructuredIngestionColumnsList | undefined;
+  /** Names of columns, provided or inferred, to leave out of replication. Names that match no column are ignored. Column names must be unique within this list. */
+  excludedColumns?: ClickPipeMongoDBResyncStructuredIngestionExcludedColumnsList | undefined;
+  /** Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. When omitted, the sorting key is the _id document key. */
+  sortingKeys?: ClickPipeMongoDBResyncStructuredIngestionSortingKeysList | undefined;
+  /** ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. */
+  partitionByExpr?: string | undefined;
+  /** Infer the columns of the collection again from a sample of the collection documents, instead of providing them. Cannot be set together with columns. */
+  reinferColumns?: boolean | undefined;
+}
+export interface ClickPipeMongoDBPipeResyncTableMapping {
+  /** MongoDB source database name. */
+  sourceDatabaseName: string;
+  /** MongoDB source collection name. */
+  sourceCollection: string;
+  /** ClickHouse target table name. The table will be created automatically if it does not exist. */
+  targetTable: string;
+  /** ClickHouse table engine: "ReplacingMergeTree" (handles updates/deletes), "MergeTree" (append-only), or "Null" (forward data to materialized views without storing it). */
+  tableEngine?: ClickPipeMongoDBPipeResyncTableMappingTableEngine | (string & {}) | undefined;
+  structuredIngestion?: ClickPipeMongoDBResyncStructuredIngestion | undefined;
+  mongoConfig?: ClickPipeMongoDBTableConfig | undefined;
+}
+/** New mappings for collections already in the pipe. Each collection is copied again from the source with its new mapping, then replaces its current destination table. targetTable must stay the same. With structured ingestion enabled, provide its columns or set reinferColumns to infer them again. A collection cannot be resynced and added or removed in the same request. */
+export type ClickPipePatchMongoDBSourceTableMappingsToResyncList =
+  Array<ClickPipeMongoDBPipeResyncTableMapping>;
 export interface ClickPipePatchMongoDBSource {
   credentials?: PLAIN | undefined;
   /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full URI with real credentials; omit this field or resend the redacted value to leave it unchanged. */
@@ -1775,6 +1815,8 @@ export interface ClickPipePatchMongoDBSource {
   tableMappingsToAdd?: ClickPipePatchMongoDBSourceTableMappingsToAddList | undefined;
   /** Collection mappings to remove from the pipe. Only sourceDatabaseName, sourceCollection, and targetTable are required for removal. */
   tableMappingsToRemove?: ClickPipePatchMongoDBSourceTableMappingsToRemoveList | undefined;
+  /** New mappings for collections already in the pipe. Each collection is copied again from the source with its new mapping, then replaces its current destination table. targetTable must stay the same. With structured ingestion enabled, provide its columns or set reinferColumns to infer them again. A collection cannot be resynced and added or removed in the same request. */
+  tableMappingsToResync?: ClickPipePatchMongoDBSourceTableMappingsToResyncList | undefined;
 }
 export interface ClickPipePatchSource {
   kafka?: ClickPipePatchKafkaSource | undefined;
@@ -1844,8 +1886,6 @@ export interface UpdateClickPipeScalingRequest {
   clickPipeId: string;
   /** Number of replicas to scale to. Use to scale Kafka pipes. */
   replicas?: number | undefined;
-  /** Number of concurrency to scale to. Use to scale S3 pipes. */
-  concurrency?: number | undefined;
   /** CPU in millicores for each replica. Use to scale streaming pipes. */
   replicaCpuMillicores?: number | undefined;
   /** Memory in GB for each replica. Use to scale streaming pipes. */
@@ -2098,7 +2138,7 @@ export const updateClickPipe: API.OperationMethod<
   UpdateClickPipeError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(273, __c8, 17) as any as S.Schema<UpdateClickPipeRequest>,
+  input: __S(276, __c8, 20) as any as S.Schema<UpdateClickPipeRequest>,
   output: __S(167, __c5, 7) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -2302,6 +2342,7 @@ function __c0(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
           serviceAccountKey: __S(69, __c2, 5),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubServiceAccountSource" });
@@ -2553,6 +2594,7 @@ function __c4(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubWorkloadIdentitySource" });
     case 4:
@@ -2744,7 +2786,6 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           replicas: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
           replicaCpuMillicores: S.optional(S.Number),
           replicaMemoryGb: S.optional(S.Number),
         }),
@@ -3068,6 +3109,8 @@ function __c8(j: number): any {
           host: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
           database: S.optional(S.NullOr(S.String)),
+          authentication: S.optional(S.NullOr(S.String)),
+          iamRole: S.optional(S.NullOr(S.String)),
           tlsHost: S.optional(S.NullOr(S.String)),
           caCertificate: S.optional(S.NullOr(S.String)),
           disableTls: S.optional(S.NullOr(S.Boolean)),
@@ -3075,6 +3118,7 @@ function __c8(j: number): any {
           settings: S.optional(__S(260, __c8, 4)),
           tableMappingsToAdd: S.optional(__S(134, __c4, 6)),
           tableMappingsToRemove: S.optional(__S(262, __c8, 6)),
+          tableMappingsToResync: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "ClickPipePatchPostgresSource" });
     case 8:
@@ -3114,6 +3158,7 @@ function __c8(j: number): any {
           settings: S.optional(__S(264, __c8, 8)),
           tableMappingsToAdd: S.optional(__S(137, __c4, 9)),
           tableMappingsToRemove: S.optional(__S(266, __c8, 10)),
+          tableMappingsToResync: S.optional(__S(137, __c4, 9)),
         }),
       ).annotate({ identifier: "ClickPipePatchMySQLSource" });
     case 12:
@@ -3130,6 +3175,31 @@ function __c8(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          enabled: S.Boolean,
+          dropUnexpectedValues: S.optional(S.Boolean),
+          columns: S.optional(__S(143, __c4, 15)),
+          excludedColumns: S.optional(__S(32, __c1, 0)),
+          sortingKeys: S.optional(__S(32, __c1, 0)),
+          partitionByExpr: S.optional(S.String),
+          reinferColumns: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClickPipeMongoDBResyncStructuredIngestion" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          sourceDatabaseName: S.String,
+          sourceCollection: S.String,
+          targetTable: S.String,
+          tableEngine: S.optional(S.String),
+          structuredIngestion: S.optional(__S(270, __c8, 14)),
+          mongoConfig: S.optional(__S(145, __c4, 17)),
+        }),
+      ).annotate({ identifier: "ClickPipeMongoDBPipeResyncTableMapping" });
+    case 16:
+      return S.Array(__S(271, __c8, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
           credentials: S.optional(__S(64, __c2, 0)),
           uri: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           readPreference: S.NullOr(S.String),
@@ -3140,9 +3210,10 @@ function __c8(j: number): any {
           settings: S.optional(__S(260, __c8, 4)),
           tableMappingsToAdd: S.optional(__S(147, __c4, 19)),
           tableMappingsToRemove: S.optional(__S(269, __c8, 13)),
+          tableMappingsToResync: S.optional(__S(272, __c8, 16)),
         }),
       ).annotate({ identifier: "ClickPipePatchMongoDBSource" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           kafka: S.optional(__S(256, __c8, 0)),
@@ -3151,25 +3222,25 @@ function __c8(j: number): any {
           pubsub: S.optional(__S(259, __c8, 3)),
           postgres: S.optional(__S(263, __c8, 7)),
           mysql: S.optional(__S(267, __c8, 11)),
-          mongodb: S.optional(__S(270, __c8, 14)),
+          mongodb: S.optional(__S(273, __c8, 17)),
           validateSamples: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePatchSource" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           columns: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "ClickPipePatchDestination" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
           clickPipeId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          source: S.optional(__S(271, __c8, 15)),
-          destination: S.optional(__S(272, __c8, 16)),
+          source: S.optional(__S(274, __c8, 18)),
+          destination: S.optional(__S(275, __c8, 19)),
           fieldMappings: S.optional(__S(153, __c4, 25)),
           settings: S.optional(__S(70, __c2, 6)),
         }).pipe(
@@ -3229,7 +3300,6 @@ function __c11(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           clickPipeId: S.String.pipe(T.Label()),
           replicas: S.optional(S.Number),
-          concurrency: S.optional(S.Number),
           replicaCpuMillicores: S.optional(S.Number),
           replicaMemoryGb: S.optional(S.Number),
         }).pipe(

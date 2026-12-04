@@ -44,7 +44,7 @@ export type UsageCostRecordEntityType = "datawarehouse" | "service" | "clickpipe
 export interface UsageCostMetrics {
   /** Cost of storage in ClickHouse Credits (CHCs). Applies to dataWarehouse entities. */
   storageCHC?: number | undefined;
-  /** Cost of backup in ClickHouse Credits (CHCs). Applies to dataWarehouse entities. */
+  /** Cost of backup in ClickHouse Credits (CHCs). Applies to dataWarehouse entities and Postgres service entities. */
   backupCHC?: number | undefined;
   /** Cost of compute in ClickHouse Credits (CHCs). Applies to service and clickpipe entities. */
   computeCHC?: number | undefined;

@@ -107,6 +107,21 @@ Every GET takes `fields`. The Graph API returns only the fields you ask for,
 so every field of a returned node is optional. `/me` is the `User` node:
 `listUserAccounts({ user_id: "me" })` lists the Pages you manage.
 
+Two reads hang off the root instead of a node: `searchTargeting`
+(`GET /search`, the places, interests and other values a targeting spec can
+name) and `listAdsArchive` (`GET /ads_archive`, the Ad Library API).
+
+```ts
+const countries = yield* MetaBusiness.searchTargeting({
+  type: "adgeolocation",
+  location_types: ["country"],
+  q: "un",
+});
+const ads = yield* MetaBusiness.listAdsArchive
+  .items({ ad_reached_countries: ["FR"], search_terms: "velo", fields: ["id", "page_name"] })
+  .pipe(Stream.take(100), Stream.runCollect);
+```
+
 ## Pagination
 
 Graph API lists take `limit` and `after`, and return `paging.cursors.after`

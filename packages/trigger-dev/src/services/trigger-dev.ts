@@ -184,15 +184,6 @@ export interface ScheduleObjectGenerator {
   /** The description of the generator in plain english */
   description?: string | undefined;
 }
-/** Why the minimum window is applied. */
-export type ScheduleObjectAppliedSchedulePolicyReason = "free_schedule";
-/** Present only when a non-overridable plan policy applies a minimum window to this schedule (for example, a free-plan schedule's minimum run interval). The configured `window` is returned separately and unchanged. */
-export interface ScheduleObjectAppliedSchedulePolicy {
-  /** The minimum window, in seconds, applied on top of the configured window. */
-  minimumWindowSeconds?: number | undefined;
-  /** Why the minimum window is applied. */
-  reason?: ScheduleObjectAppliedSchedulePolicyReason | undefined;
-}
 export interface ScheduleEnvironment {
   id?: string | undefined;
   type?: string | undefined;
@@ -217,8 +208,6 @@ export interface ScheduleObject {
   timezone?: string | undefined;
   /** The next time the schedule will run */
   nextRun?: string | undefined;
-  /** Present only when a non-overridable plan policy applies a minimum window to this schedule (for example, a free-plan schedule's minimum run interval). The configured `window` is returned separately and unchanged. */
-  appliedSchedulePolicy?: ScheduleObjectAppliedSchedulePolicy | undefined;
   environments?: ScheduleObjectEnvironmentsList | undefined;
 }
 export type DashboardWidgetDisplayCase0Type = "table";
@@ -3151,7 +3140,7 @@ export const activateScheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c60, 0) as any as S.Schema<ActivateScheduleV1Request>,
-  output: __S(499, __c62, 3) as any as S.Schema<ScheduleObject>,
+  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3390,7 +3379,7 @@ export const createScheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<CreateScheduleV1Request>,
-  output: __S(499, __c62, 3) as any as S.Schema<ScheduleObject>,
+  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3462,7 +3451,7 @@ export const deactivateScheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<DeactivateScheduleV1Request>,
-  output: __S(499, __c62, 3) as any as S.Schema<ScheduleObject>,
+  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3876,7 +3865,7 @@ export const getScheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c54, 0) as any as S.Schema<GetScheduleV1Request>,
-  output: __S(499, __c62, 3) as any as S.Schema<ScheduleObject>,
+  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4696,7 +4685,7 @@ export const updateScheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c120, 0) as any as S.Schema<UpdateScheduleV1Request>,
-  output: __S(499, __c62, 3) as any as S.Schema<ScheduleObject>,
+  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -5963,21 +5952,14 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minimumWindowSeconds: S.optional(S.Number),
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ScheduleObjectAppliedSchedulePolicy" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.String),
           type: S.optional(S.String),
           userName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduleEnvironment" });
+    case 1:
+      return S.Array(__S(496, __c62, 0));
     case 2:
-      return S.Array(__S(497, __c62, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -5989,8 +5971,7 @@ function __c62(j: number): any {
           generator: S.optional(__S(488, __c61, 0)),
           timezone: S.optional(S.String),
           nextRun: S.optional(S.String),
-          appliedSchedulePolicy: S.optional(__S(496, __c62, 0)),
-          environments: S.optional(__S(498, __c62, 2)),
+          environments: S.optional(__S(497, __c62, 1)),
         }),
       ).annotate({ identifier: "ScheduleObject" });
   }
@@ -6577,7 +6558,7 @@ function __c86(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/schedules", code: 200 })),
       ).annotate({ identifier: "ListSchedulesV1Request" });
     case 1:
-      return S.Array(__S(499, __c62, 3));
+      return S.Array(__S(498, __c62, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({

@@ -536,11 +536,13 @@ export interface ListTeamsOutputBody {
   [key: string]: unknown;
 }
 export interface PreviewInvitationRequest {
+  include_expired?: boolean | undefined;
   token: string | Redacted.Redacted<string>;
 }
 export type PreviewInvitationResponseRole = "owner" | "admin" | "member" | "reader" | "writer";
 export type PreviewInvitationResponseScope = "org" | "project" | "repo";
 export interface PreviewInvitationResponse {
+  expired?: boolean | undefined;
   /** The inviter's avatar URL. Absent when unseeded. */
   inviterAvatarUrl?: string | undefined;
   /** The inviter's Display Name. Absent when unseeded. */
@@ -1575,12 +1577,14 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          include_expired: S.optional(S.Boolean.pipe(T.Query())),
           token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/invitations/preview", code: 200 })),
       ).annotate({ identifier: "PreviewInvitationRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          expired: S.optional(S.Boolean),
           inviterAvatarUrl: S.optional(S.String),
           inviterDisplayName: S.optional(S.String),
           inviterHandle: S.String,

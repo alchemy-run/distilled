@@ -3347,6 +3347,12 @@ export interface StandardDebugParameters {
   AllowClientIPList?: StringList | undefined;
   Expires?: string | undefined;
 }
+export interface URLNormalizationParameters {
+  Switch: string;
+  ConvertBackslashesToForwardSlashes?: string | undefined;
+  CollapseConsecutiveSlashes?: string | undefined;
+  PercentEncodeRequestParams?: string | undefined;
+}
 export interface ZoneConfig {
   SmartRouting?: QUICParameters | null | undefined;
   Cache?: CacheConfigParameters | null | undefined;
@@ -3371,6 +3377,7 @@ export interface ZoneConfig {
   NetworkErrorLogging?: QUICParameters | null | undefined;
   AccelerateMainland?: QUICParameters | null | undefined;
   StandardDebug?: StandardDebugParameters | null | undefined;
+  URLNormalization?: URLNormalizationParameters | null | undefined;
 }
 export interface ZoneConfigParameters {
   ZoneName?: string | undefined;
@@ -11279,7 +11286,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ZoneName: S.optional(S.String),
-          ZoneConfig: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          ZoneConfig: S.optional(S.NullOr(__S(1445, __c45, 5))),
         }),
       ).annotate({ identifier: "ZoneConfigParameters" });
     case 2:
@@ -11327,6 +11334,15 @@ function __c45(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          Switch: S.String,
+          ConvertBackslashesToForwardSlashes: S.optional(S.String),
+          CollapseConsecutiveSlashes: S.optional(S.String),
+          PercentEncodeRequestParams: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "URLNormalizationParameters" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           SmartRouting: S.optional(S.NullOr(__S(6720, __c210, 0))),
           Cache: S.optional(S.NullOr(__S(1441, __c45, 1))),
           MaxAge: S.optional(S.NullOr(__S(6787, __c212, 3))),
@@ -11350,6 +11366,7 @@ function __c45(j: number): any {
           NetworkErrorLogging: S.optional(S.NullOr(__S(6720, __c210, 0))),
           AccelerateMainland: S.optional(S.NullOr(__S(6720, __c210, 0))),
           StandardDebug: S.optional(S.NullOr(__S(1443, __c45, 3))),
+          URLNormalization: S.optional(S.NullOr(__S(1444, __c45, 4))),
         }),
       ).annotate({ identifier: "ZoneConfig" });
   }
@@ -13605,7 +13622,7 @@ function __c118(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FormatVersion: S.optional(S.String),
-          ZoneConfig: S.optional(__S(1444, __c45, 4)),
+          ZoneConfig: S.optional(__S(1445, __c45, 5)),
           ZoneCustomVariables: S.optional(__S(3777, __c118, 1)),
           Rules: S.optional(__S(3779, __c118, 3)),
           WebSecurity: S.optional(__S(3784, __c118, 8)),
@@ -14445,7 +14462,7 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
-          ZoneConfig: __S(1444, __c45, 4),
+          ZoneConfig: __S(1445, __c45, 5),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "teo", version: "2022-09-01", action: "ModifyL7AccSetting" })),
       ).annotate({ identifier: "ModifyL7AccSettingRequest" });

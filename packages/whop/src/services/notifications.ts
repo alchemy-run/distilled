@@ -236,6 +236,8 @@ export interface NotificationTopic {
   default_preference_value: boolean;
   /** Human-readable explanation of what notifications in this topic are about. `null` when no description has been set. */
   description: string | null;
+  /** Whether this topic's email is on by default when the user has not set an `email` preference. Usually equals `default_preference_value`; topics that would send an email per payment default off. */
+  email_default_value: boolean;
   /** How the topic sends email. `optional` means a preference with channel `email` turns its emails on or off. `always` means its emails are sent whatever the preferences say. `unavailable` means the topic sends no email. */
   email_delivery: NotificationTopicEmailDelivery;
   /** Whether a preference with no channel also turns this topic's email on or off. When `false`, only a preference with channel `email` changes its email. */
@@ -623,6 +625,7 @@ function __c8(j: number): any {
         S.Struct({
           default_preference_value: S.Boolean,
           description: S.NullOr(S.String),
+          email_default_value: S.Boolean,
           email_delivery: S.String,
           every_channel_covers_email: S.Boolean,
           id: S.String,

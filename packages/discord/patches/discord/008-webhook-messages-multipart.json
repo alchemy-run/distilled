@@ -1,0 +1,298 @@
+{
+  "description": "Send Execute Webhook and Edit Webhook Message as `multipart/form-data`, so a webhook message can carry files. Discord takes files on both routes only in a multipart body: the message JSON-encoded in a `payload_json` part and each file in a `files[n]` part (https://discord.com/developers/docs/resources/webhook#execute-webhook, https://discord.com/developers/docs/resources/webhook#edit-webhook-message, https://discord.com/developers/docs/reference#uploading-files). The spec lists `multipart/form-data` on both operations, but the converter picks `application/json` first. A message without files goes out as multipart too, which the same docs allow. The message moves into one `body` member sent as `payload_json`: `executeWebhook` already had it (as the HTTP payload), and `updateWebhookMessage`'s top-level message fields move into it, typed by the spec's `IncomingWebhookUpdateRequestPartial`. Ten optional binary `files[n]` members follow Discord's limit of ten attachments per message; the spec's multipart schema for `update_webhook_message` declares `files[0]`...`files[9]`, and the docs give `execute_webhook` the same.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhook/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhook/traits/com.distilled.openapi#contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/body/traits/smithy.api#httpPayload"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/body/traits/smithy.api#jsonName",
+      "value": "payload_json"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/body/traits/smithy.api#documentation",
+      "value": "The message, sent JSON-encoded as the `payload_json` part. Each new file's attachment names its part by `id`: `{ id: \"0\" }` is `files_0_`."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_0_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[0]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"0\" in `body.attachments`, sent as the `files[0]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_1_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[1]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"1\" in `body.attachments`, sent as the `files[1]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_2_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[2]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"2\" in `body.attachments`, sent as the `files[2]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_3_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[3]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"3\" in `body.attachments`, sent as the `files[3]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_4_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[4]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"4\" in `body.attachments`, sent as the `files[4]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_5_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[5]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"5\" in `body.attachments`, sent as the `files[5]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_6_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[6]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"6\" in `body.attachments`, sent as the `files[6]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_7_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[7]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"7\" in `body.attachments`, sent as the `files[7]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_8_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[8]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"8\" in `body.attachments`, sent as the `files[8]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ExecuteWebhookRequest/members/files_9_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[9]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"9\" in `body.attachments`, sent as the `files[9]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessage/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessage/traits/com.distilled.openapi#contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/content"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/embeds"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/allowed_mentions"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/components"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/attachments"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/poll"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/flags"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/body",
+      "value": {
+        "target": "com.discord.api#IncomingWebhookUpdateRequestPartial",
+        "traits": {
+          "smithy.api#jsonName": "payload_json",
+          "smithy.api#documentation": "The message, sent JSON-encoded as the `payload_json` part. Each new file's attachment names its part by `id`: `{ id: \"0\" }` is `files_0_`. `attachments` lists every attachment the message keeps: the existing ones by their own id, the new ones by `n`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_0_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[0]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"0\" in `body.attachments`, sent as the `files[0]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_1_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[1]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"1\" in `body.attachments`, sent as the `files[1]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_2_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[2]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"2\" in `body.attachments`, sent as the `files[2]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_3_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[3]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"3\" in `body.attachments`, sent as the `files[3]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_4_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[4]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"4\" in `body.attachments`, sent as the `files[4]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_5_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[5]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"5\" in `body.attachments`, sent as the `files[5]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_6_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[6]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"6\" in `body.attachments`, sent as the `files[6]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_7_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[7]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"7\" in `body.attachments`, sent as the `files[7]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_8_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[8]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"8\" in `body.attachments`, sent as the `files[8]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateWebhookMessageRequest/members/files_9_",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#jsonName": "files[9]",
+          "smithy.api#documentation": "The file of the attachment whose `id` is \"9\" in `body.attachments`, sent as the `files[9]` part. A `File` keeps its own name as the part's filename."
+        }
+      }
+    }
+  ]
+}

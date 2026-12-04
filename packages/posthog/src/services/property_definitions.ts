@@ -91,13 +91,21 @@ export interface PropertyUsageMetricsResponse {
   /** One entry per requested property, in request order. */
   results: PropertyUsageMetricsResponseResultsList;
 }
+export type GetPropertyDefinitionRequestIncludeItem = "query_usage";
+export type GetPropertyDefinitionRequestIncludeList = Array<
+  GetPropertyDefinitionRequestIncludeItem | (string & {})
+>;
 export interface GetPropertyDefinitionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this property definition. */
   id: string;
+  /** Extra data to compute for each definition. `query_usage` adds how often queries used the definition in the last 30 days. Pass values as repeated or comma-separated parameters. */
+  include?: GetPropertyDefinitionRequestIncludeList | undefined;
 }
 export type EnterprisePropertyDefinitionTagsList = Array<unknown>;
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -116,6 +124,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -126,6 +136,24 @@ export interface UserBasic {
 /** * `DateTime` - DateTime * `String` - String * `Numeric` - Numeric * `Boolean` - Boolean * `Duration` - Duration */
 export type PropertyTypeEnum = "DateTime" | "String" | "Numeric" | "Boolean" | "Duration";
 export type EnterprisePropertyDefinitionPropertyType = PropertyTypeEnum | BlankEnum;
+export interface QueryUsageDay {
+  /** Day in the project's timezone. */
+  date: string;
+  /** Query executions on this day. */
+  count: number;
+}
+/** Query executions per day for the last 30 days, oldest first. The last day is today and is still in progress. */
+export type QueryUsageDailyList = Array<QueryUsageDay>;
+export interface QueryUsage {
+  /** Query executions that referenced this definition in the last 30 days, including cached insight views. The window starts at midnight 29 days ago in the project's timezone and includes today. */
+  total: number;
+  /** Query executions in the 30 days before that window, up to the same time of day as now. Null on list responses, and when usage tracking did not cover that whole period. */
+  previous_total: number | null;
+  /** Query executions per day for the last 30 days, oldest first. The last day is today and is still in progress. */
+  daily: QueryUsageDailyList;
+}
+/** Up to three values recently seen for this event property, in sort order. Only computed on the list when the request passes `include=example_values`. Null when it doesn't, for other property types, for hidden or restricted properties, for users without access to query results, and when the values could not be loaded in time. */
+export type EnterprisePropertyDefinitionExampleValuesList = Array<string>;
 /** Serializer mixin that handles tags for objects. */
 export interface EnterprisePropertyDefinition {
   id?: string | undefined;
@@ -147,12 +175,21 @@ export interface EnterprisePropertyDefinition {
   type: PropertyDefinitionTypeNameEnum;
   /** Group type index of a group property, null for every other type. */
   group_type_index: number | null;
+  /** How often queries used this definition in the last 30 days. Only computed when the request passes `include=query_usage`, and null when it doesn't or when the counts could not be loaded in time. */
+  query_usage: QueryUsage | null;
+  /** Up to three values recently seen for this event property, in sort order. Only computed on the list when the request passes `include=example_values`. Null when it doesn't, for other property types, for hidden or restricted properties, for users without access to query results, and when the values could not be loaded in time. */
+  example_values: EnterprisePropertyDefinitionExampleValuesList | null;
 }
 export interface GetPropertyDefinitionsSeenTogetherRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
 export interface GetPropertyDefinitionsSeenTogetherResponse {}
+export type ListPropertyDefinitionsRequestIncludeItem = "example_values" | "query_usage";
+export type ListPropertyDefinitionsRequestIncludeList = Array<
+  ListPropertyDefinitionsRequestIncludeItem | (string & {})
+>;
+export type ListPropertyDefinitionsRequestOrdering = "-query_usage" | "query_usage";
 export type ListPropertyDefinitionsRequestType = "event" | "person" | "group" | "session";
 export interface ListPropertyDefinitionsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -171,6 +208,8 @@ export interface ListPropertyDefinitionsRequest {
   filter_by_event_names?: boolean | undefined;
   /** What group type is the property for. Only should be set if `type=group` */
   group_type_index?: number | undefined;
+  /** Extra data to compute for each definition. `query_usage` adds how often queries used the definition in the last 30 days. `example_values` adds up to three values seen recently, for event properties on the list. Pass values as repeated or comma-separated parameters. */
+  include?: ListPropertyDefinitionsRequestIncludeList | undefined;
   /** Whether to return only (or excluding) feature flag properties ($feature/*). Flags are global, not per-event, so they can't be scoped by event_names/filter_by_event_names -- pass is_feature_flag=true to list them all. */
   is_feature_flag?: boolean | undefined;
   /** Whether to return only (or excluding) numerical property definitions */
@@ -179,10 +218,14 @@ export interface ListPropertyDefinitionsRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
+  /** Sort by query usage in the last 30 days. `-query_usage` puts the most queried properties first and `query_usage` puts unqueried ones first. Ties sort by name. Both also set `query_usage` on each result. Refused with a 400 when more than 250,000 properties have queries. Omit for the default order. * `-query_usage` - Most queried first * `query_usage` - Least queried first */
+  ordering?: ListPropertyDefinitionsRequestOrdering | (string & {}) | undefined;
   /** Comma-separated list of properties to filter */
   properties?: string | undefined;
   /** Searches properties by name */
   search?: string | undefined;
+  /** JSON-encoded list of tag names, at most 100 names of up to 255 characters each. Keeps properties that carry any of them. */
+  tags?: string | undefined;
   /** What property definitions to return * `event` - event * `person` - person * `group` - group * `session` - session */
   type?: ListPropertyDefinitionsRequestType | (string & {}) | undefined;
   /** Filter by verified status. True returns only verified, false returns only unverified. */
@@ -286,7 +329,7 @@ export const getPropertyDefinition: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<GetPropertyDefinitionRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<EnterprisePropertyDefinition>,
+  output: __S(46, __c5, 6) as any as S.Schema<EnterprisePropertyDefinition>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -303,8 +346,8 @@ export const getPropertyDefinitionsSeenTogether: API.OperationMethod<
   GetPropertyDefinitionsSeenTogetherError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetPropertyDefinitionsSeenTogetherRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<GetPropertyDefinitionsSeenTogetherResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetPropertyDefinitionsSeenTogetherRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<GetPropertyDefinitionsSeenTogetherResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -320,8 +363,8 @@ export const listPropertyDefinitions: API.OperationMethod<
   ListPropertyDefinitionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListPropertyDefinitionsRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<PaginatedEnterprisePropertyDefinitionList>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListPropertyDefinitionsRequest>,
+  output: __S(66, __c8, 2) as any as S.Schema<PaginatedEnterprisePropertyDefinitionList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -342,8 +385,8 @@ export const propertyDefinitionsBulkUpdateTagsCreate: API.OperationMethod<
   PropertyDefinitionsBulkUpdateTagsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<PropertyDefinitionsBulkUpdateTagsCreateRequest>,
-  output: __S(63, __c7, 7) as any as S.Schema<BulkUpdateTagsResponse>,
+  input: __S(73, __c9, 1) as any as S.Schema<PropertyDefinitionsBulkUpdateTagsCreateRequest>,
+  output: __S(78, __c9, 6) as any as S.Schema<BulkUpdateTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -359,8 +402,8 @@ export const propertyDefinitionsDestroy: API.OperationMethod<
   PropertyDefinitionsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<PropertyDefinitionsDestroyRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<PropertyDefinitionsDestroyResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<PropertyDefinitionsDestroyRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<PropertyDefinitionsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -376,8 +419,8 @@ export const updatePropertyDefinition: API.OperationMethod<
   UpdatePropertyDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdatePropertyDefinitionRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<EnterprisePropertyDefinition>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdatePropertyDefinitionRequest>,
+  output: __S(46, __c5, 6) as any as S.Schema<EnterprisePropertyDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -398,7 +441,7 @@ export const updatePropertyDefinitionsPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<UpdatePropertyDefinitionsPartialRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<EnterprisePropertyDefinition>,
+  output: __S(46, __c5, 6) as any as S.Schema<EnterprisePropertyDefinition>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -416,7 +459,7 @@ function __c0(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(24, __c3, 0)),
+          tags: S.optional(__S(40, __c5, 0)),
           property_type: S.optional(S.NullOr(S.Unknown)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),
@@ -481,6 +524,7 @@ function __c2(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          include: S.optional(__S(24, __c3, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -494,6 +538,18 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.Record(S.String, S.Unknown);
@@ -503,38 +559,58 @@ function __c3(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(25, __c3, 1))),
+          hedgehog_config: S.optional(S.NullOr(__S(41, __c5, 1))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          date: S.String,
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "QueryUsageDay" });
+    case 4:
+      return S.Array(__S(43, __c5, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.Number,
+          previous_total: S.NullOr(S.Number),
+          daily: __S(44, __c5, 4),
+        }),
+      ).annotate({ identifier: "QueryUsage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(24, __c3, 0)),
+          tags: S.optional(__S(40, __c5, 0)),
           is_numerical: S.optional(S.Boolean),
           updated_at: S.optional(S.String),
-          updated_by: S.optional(S.NullOr(__S(26, __c3, 2))),
+          updated_by: S.optional(S.NullOr(__S(42, __c5, 2))),
           is_seen_on_filtered_events: S.optional(S.NullOr(S.Boolean)),
           property_type: S.optional(S.NullOr(S.Unknown)),
           verified: S.optional(S.Boolean),
           verified_at: S.optional(S.NullOr(S.String)),
-          verified_by: S.optional(S.NullOr(__S(26, __c3, 2))),
+          verified_by: S.optional(S.NullOr(__S(42, __c5, 2))),
           hidden: S.optional(S.NullOr(S.Boolean)),
           warehouse_origin: S.optional(S.Unknown),
           type: S.String,
           group_type_index: S.NullOr(S.Number),
+          query_usage: S.NullOr(__S(45, __c5, 5)),
+          example_values: S.NullOr(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "EnterprisePropertyDefinition" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -550,7 +626,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetPropertyDefinitionsSeenTogetherRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -558,7 +634,7 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -571,12 +647,15 @@ function __c6(j: number): any {
           excluded_properties: S.optional(S.String.pipe(T.Query())),
           filter_by_event_names: S.optional(S.Boolean.pipe(T.Query())),
           group_type_index: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(24, __c3, 0).pipe(T.Query())),
           is_feature_flag: S.optional(S.Boolean.pipe(T.Query())),
           is_numerical: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          ordering: S.optional(S.String.pipe(T.Query())),
           properties: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -588,31 +667,29 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListPropertyDefinitionsRequest" });
     case 1:
-      return S.Array(__S(27, __c3, 3));
+      return S.Array(__S(46, __c5, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(49, __c6, 1)),
+          results: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "PaginatedEnterprisePropertyDefinitionList" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: S.optional(__S(56, __c7, 0)),
+          ids: S.optional(__S(72, __c9, 0)),
           action: S.optional(S.String),
-          tags: S.optional(__S(57, __c7, 1)),
+          tags: S.optional(__S(32, __c4, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -621,34 +698,34 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PropertyDefinitionsBulkUpdateTagsCreateRequest" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          tags: S.optional(__S(57, __c7, 1)),
+          tags: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "BulkUpdateTagsItem" });
+    case 3:
+      return S.Array(__S(74, __c9, 2));
     case 4:
-      return S.Array(__S(59, __c7, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkUpdateTagsError" });
+    case 5:
+      return S.Array(__S(76, __c9, 4));
     case 6:
-      return S.Array(__S(61, __c7, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          updated: S.optional(__S(60, __c7, 4)),
-          skipped: S.optional(__S(62, __c7, 6)),
+          updated: S.optional(__S(75, __c9, 3)),
+          skipped: S.optional(__S(77, __c9, 5)),
         }),
       ).annotate({ identifier: "BulkUpdateTagsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -665,7 +742,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PropertyDefinitionsDestroyRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -673,7 +750,7 @@ function __c9(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(24, __c3, 0)),
+          tags: S.optional(__S(40, __c5, 0)),
           property_type: S.optional(S.NullOr(S.Unknown)),
           verified: S.optional(S.Boolean),
           hidden: S.optional(S.NullOr(S.Boolean)),

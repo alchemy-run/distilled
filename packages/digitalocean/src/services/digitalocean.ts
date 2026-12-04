@@ -8827,6 +8827,10 @@ export type CreateMicrovmRequestHttpProtocol = "http" | "http2";
 export type CreateMicrovmRequestPortsList = Array<number>;
 /** Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses. */
 export type CreateMicrovmRequestEnvironmentMap = { [key: string]: string | undefined };
+/** Replaces the container image's `ENTRYPOINT`. Only valid with `source.oci_ref` and fixed at create. Rejected with `source.checkpoint_id`, because a restored MicroVM keeps its origin's entrypoint. Setting `entrypoint` without `command` also drops the image's `CMD`, as with `docker run --entrypoint`. Up to 128 non-empty elements, each up to 4096 bytes and 64 KiB in total. Not returned in responses. Do not put secrets here; use `environment` instead. */
+export type CreateMicrovmRequestEntrypointList = Array<string>;
+/** Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`. */
+export type CreateMicrovmRequestCommandList = Array<string>;
 /** Tags to apply to the MicroVM. */
 export type CreateMicrovmRequestTagsList = Array<string>;
 export interface CreateMicrovmRequest {
@@ -8856,6 +8860,10 @@ export interface CreateMicrovmRequest {
   ports?: CreateMicrovmRequestPortsList | undefined;
   /** Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses. */
   environment?: CreateMicrovmRequestEnvironmentMap | undefined;
+  /** Replaces the container image's `ENTRYPOINT`. Only valid with `source.oci_ref` and fixed at create. Rejected with `source.checkpoint_id`, because a restored MicroVM keeps its origin's entrypoint. Setting `entrypoint` without `command` also drops the image's `CMD`, as with `docker run --entrypoint`. Up to 128 non-empty elements, each up to 4096 bytes and 64 KiB in total. Not returned in responses. Do not put secrets here; use `environment` instead. */
+  entrypoint?: CreateMicrovmRequestEntrypointList | undefined;
+  /** Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`. */
+  command?: CreateMicrovmRequestCommandList | undefined;
   /** Tags to apply to the MicroVM. */
   tags?: CreateMicrovmRequestTagsList | undefined;
 }
@@ -9938,15 +9946,33 @@ export interface CreateReservedIPv6Response {
 }
 /** Environment variables for the sandbox. The values are secrets. */
 export type CreateSandboxRequestEnvVarsMap = { [key: string]: string | undefined };
+/** Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on. */
+export type SandboxNetworkAllowHostsList = Array<string>;
+/** Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted. */
+export type SandboxNetworkAllowIpsList = Array<string>;
+/** Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required. */
+export interface SandboxNetwork {
+  /** Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on. */
+  allow_hosts?: SandboxNetworkAllowHostsList | undefined;
+  /** Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted. */
+  allow_ips?: SandboxNetworkAllowIpsList | undefined;
+  /** The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only. */
+  vpc_uuid?: string | undefined;
+  /** The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`. */
+  subnet_uuid?: string | undefined;
+}
 export interface CreateSandboxRequest {
   /** The name of the template to create the sandbox from. */
   template: string;
   /** The size of the sandbox, as a size slug. It must be an enabled size. */
   size_slug: string;
-  /** Let the sandbox reach the internet. When unset or true, egress is unrestricted. When false, the sandbox can reach only the platform file-transfer host. Allow-lists of hosts and IPs are not part of this contract yet. */
+  /** Let the sandbox reach the internet. When unset or true and `network` is omitted, egress is unrestricted. When false and `network` is omitted, the sandbox can reach only the platform file-transfer host. It cannot be false when `network.allow_hosts`, `network.allow_ips`, or `network.vpc_uuid` is set. */
   allow_internet_access?: boolean | undefined;
   /** Environment variables for the sandbox. The values are secrets. */
   env_vars?: CreateSandboxRequestEnvVarsMap | undefined;
+  /** Start the sandbox from a `COMPLETE` snapshot of your team (see the sandbox snapshot endpoints). The sandbox resumes the captured memory and boot disk. `size_slug` must match the snapshot's source sandbox. `env_vars` must be empty: the snapshot keeps its environment. */
+  restore_from_snapshot_id?: string | undefined;
+  network?: SandboxNetwork | undefined;
 }
 /** The state of a sandbox. Destroying, destroyed, and failed sandboxes are not returned. - `SANDBOX_STATE_RUNNING`: The sandbox is ready to use. - `SANDBOX_STATE_PAUSED`: The sandbox is paused. - `SANDBOX_STATE_CREATING`: The sandbox is still being created and cannot be used yet. CreateSandbox answers only after the sandbox is running, so only a concurrent get or list sees this state. */
 export type SandboxState =
@@ -24423,11 +24449,56 @@ export interface PostSandboxFilesMakeDirectoryResponse {
   created?: boolean | undefined;
   entry?: FileEntry | undefined;
 }
+export interface PostSandboxForkRequest {
+  /** The unique ID of the sandbox. */
+  sandbox_id: string;
+  /** How many forks to start, 1 to 4. */
+  count: number;
+}
+/** A sandbox that a fork started. It is shown once, when the fork starts. Read the sandbox itself with retrieve a sandbox. */
+export interface ForkedSandbox {
+  /** The ID of the new sandbox. */
+  sandbox_id: string;
+  state: SandboxState;
+  /** The size of the new sandbox, as a size slug. */
+  size_slug?: string | undefined;
+  /** The time the new sandbox was created, in ISO 8601 format. */
+  created_at?: string | undefined;
+  /** The snapshot every fork of this request started from. You own it: it counts against your snapshot quota until you delete it like any snapshot, and deleting it does not affect the forks. */
+  snapshot_id: string;
+}
+/** Why one fork did not start. It has the same `id` and `message` as an error body. */
+export interface SandboxForkError {
+  /** A short, stable ID for the error: `too_many_requests`, `not_found`, `conflict`, `timeout` or `internal`. */
+  id?: string | undefined;
+  /** A message that explains the error. */
+  message?: string | undefined;
+}
+/** The outcome of one fork: the new sandbox, or why it did not start. Exactly one of `sandbox` and `error` is set. */
+export interface SandboxForkResult {
+  sandbox?: ForkedSandbox | undefined;
+  error?: SandboxForkError | undefined;
+}
+/** One entry per requested fork, in order. Each entry is a sandbox or an error. */
+export type PostSandboxForkResponseForksList = Array<SandboxForkResult>;
+export interface PostSandboxForkResponse {
+  /** One entry per requested fork, in order. Each entry is a sandbox or an error. */
+  forks?: PostSandboxForkResponseForksList | undefined;
+}
 export interface PostSandboxPauseRequest {
   /** The unique ID of the sandbox. */
   sandbox_id: string;
 }
 export interface PostSandboxPauseResponse {
+  sandbox?: Sandbox | undefined;
+}
+export interface PostSandboxRollbackRequest {
+  /** The unique ID of the sandbox. */
+  sandbox_id: string;
+  /** The ID of a `COMPLETE` snapshot taken from this sandbox. */
+  snapshot_id: string;
+}
+export interface PostSandboxRollbackResponse {
   sandbox?: Sandbox | undefined;
 }
 /** The volume action to initiate. */
@@ -28219,8 +28290,8 @@ export const createGenaiScheduledIndexing: API.OperationMethod<
   CreateGenaiScheduledIndexingError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40064, __c1252, 0) as any as S.Schema<CreateGenaiScheduledIndexingRequest>,
-  output: __S(40128, __c1254, 0) as any as S.Schema<ApiCreateScheduledIndexingOutput>,
+  input: __S(40032, __c1251, 0) as any as S.Schema<CreateGenaiScheduledIndexingRequest>,
+  output: __S(40096, __c1253, 0) as any as S.Schema<ApiCreateScheduledIndexingOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -28255,8 +28326,8 @@ export const createGenaiWorkspace: API.OperationMethod<
   CreateGenaiWorkspaceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40896, __c1278, 0) as any as S.Schema<CreateGenaiWorkspaceRequest>,
-  output: __S(40928, __c1279, 0) as any as S.Schema<ApiCreateWorkspaceOutput>,
+  input: __S(40960, __c1280, 0) as any as S.Schema<CreateGenaiWorkspaceRequest>,
+  output: __S(40992, __c1281, 0) as any as S.Schema<ApiCreateWorkspaceOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -28273,8 +28344,8 @@ export const createHarnessConfig: API.OperationMethod<
   CreateHarnessConfigError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40960, __c1280, 0) as any as S.Schema<CreateHarnessConfigRequest>,
-  output: __S(41026, __c1282, 2) as any as S.Schema<AgentConfigResponse>,
+  input: __S(41024, __c1282, 0) as any as S.Schema<CreateHarnessConfigRequest>,
+  output: __S(41090, __c1284, 2) as any as S.Schema<AgentConfigResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -28295,8 +28366,8 @@ export const createHarnessProviderConnection: API.OperationMethod<
   CreateHarnessProviderConnectionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41056, __c1283, 0) as any as S.Schema<CreateHarnessProviderConnectionRequest>,
-  output: __S(41121, __c1285, 1) as any as S.Schema<ProviderConnectionResponse>,
+  input: __S(41120, __c1285, 0) as any as S.Schema<CreateHarnessProviderConnectionRequest>,
+  output: __S(41185, __c1287, 1) as any as S.Schema<ProviderConnectionResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -28318,8 +28389,8 @@ export const createHarnessSession: API.OperationMethod<
   CreateHarnessSessionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41152, __c1286, 0) as any as S.Schema<CreateHarnessSessionRequest>,
-  output: __S(41153, __c1286, 1) as any as S.Schema<DefinitionsCreateSessionResponse>,
+  input: __S(41216, __c1288, 0) as any as S.Schema<CreateHarnessSessionRequest>,
+  output: __S(41217, __c1288, 1) as any as S.Schema<DefinitionsCreateSessionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -28340,8 +28411,8 @@ export const createHarnessSessionCheckpoint: API.OperationMethod<
   CreateHarnessSessionCheckpointError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41216, __c1288, 0) as any as S.Schema<CreateHarnessSessionCheckpointRequest>,
-  output: __S(41248, __c1289, 0) as any as S.Schema<CreateCheckpointResponse>,
+  input: __S(41280, __c1290, 0) as any as S.Schema<CreateHarnessSessionCheckpointRequest>,
+  output: __S(41312, __c1291, 0) as any as S.Schema<CreateCheckpointResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -28358,8 +28429,8 @@ export const createHarnessSessionFork: API.OperationMethod<
   CreateHarnessSessionForkError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41312, __c1291, 0) as any as S.Schema<CreateHarnessSessionForkRequest>,
-  output: __S(41313, __c1291, 1) as any as S.Schema<ForkSessionResponse>,
+  input: __S(41376, __c1293, 0) as any as S.Schema<CreateHarnessSessionForkRequest>,
+  output: __S(41377, __c1293, 1) as any as S.Schema<ForkSessionResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -29113,7 +29184,7 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<CreateSandboxRequest>,
+  input: __S(3201, __c100, 1) as any as S.Schema<CreateSandboxRequest>,
   output: __S(3264, __c102, 0) as any as S.Schema<CreateSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -30438,7 +30509,7 @@ export const deleteHarnessProviderConnection: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7488, __c234, 0) as any as S.Schema<DeleteHarnessProviderConnectionRequest>,
-  output: __S(41121, __c1285, 1) as any as S.Schema<ProviderConnectionResponse>,
+  output: __S(41185, __c1287, 1) as any as S.Schema<ProviderConnectionResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -33394,7 +33465,7 @@ export const getGenaiScheduledIndexing: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15680, __c490, 0) as any as S.Schema<GetGenaiScheduledIndexingRequest>,
-  output: __S(40128, __c1254, 0) as any as S.Schema<ApiGetScheduledIndexingOutput>,
+  output: __S(40096, __c1253, 0) as any as S.Schema<ApiGetScheduledIndexingOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -33484,7 +33555,7 @@ export const getGenaiWorkspace: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15872, __c496, 0) as any as S.Schema<GetGenaiWorkspaceRequest>,
-  output: __S(40928, __c1279, 0) as any as S.Schema<ApiGetWorkspaceOutput>,
+  output: __S(40992, __c1281, 0) as any as S.Schema<ApiGetWorkspaceOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -33520,7 +33591,7 @@ export const getHarnessConfig: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16000, __c500, 0) as any as S.Schema<GetHarnessConfigRequest>,
-  output: __S(41026, __c1282, 2) as any as S.Schema<AgentConfigResponse>,
+  output: __S(41090, __c1284, 2) as any as S.Schema<AgentConfigResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -33538,7 +33609,7 @@ export const getHarnessProviderConnection: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16064, __c502, 0) as any as S.Schema<GetHarnessProviderConnectionRequest>,
-  output: __S(41121, __c1285, 1) as any as S.Schema<ProviderConnectionResponse>,
+  output: __S(41185, __c1287, 1) as any as S.Schema<ProviderConnectionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -33574,7 +33645,7 @@ export const getHarnessSessionCheckpoint: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16160, __c505, 0) as any as S.Schema<GetHarnessSessionCheckpointRequest>,
-  output: __S(41248, __c1289, 0) as any as S.Schema<GetCheckpointResponse>,
+  output: __S(41312, __c1291, 0) as any as S.Schema<GetCheckpointResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -36539,7 +36610,7 @@ export const harnessCreateConfigClone: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(23296, __c728, 0) as any as S.Schema<HarnessCreateConfigCloneRequest>,
-  output: __S(41026, __c1282, 2) as any as S.Schema<AgentConfigResponse>,
+  output: __S(41090, __c1284, 2) as any as S.Schema<AgentConfigResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42254,7 +42325,7 @@ export const postHarnessProviderConnectionReconnect: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(35328, __c1104, 0) as any as S.Schema<PostHarnessProviderConnectionReconnectRequest>,
-  output: __S(41121, __c1285, 1) as any as S.Schema<ProviderConnectionResponse>,
+  output: __S(41185, __c1287, 1) as any as S.Schema<ProviderConnectionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42544,6 +42615,29 @@ export const postSandboxFilesMakeDirectory: API.OperationMethod<
   span: "PostSandboxFilesMakeDirectory",
 }));
 
+export type PostSandboxForkError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | DigitalOceanOpError;
+/** Fork a Sandbox Start `count` new sandboxes from the current state of a ready or paused sandbox. Each fork starts from a snapshot, named by `snapshot_id` on every fork. The snapshot is yours: it counts against your snapshot quota until you delete it like any snapshot, and deleting it does not affect the forks. A fork request that starts no sandbox leaves no snapshot. Retries create new forks: there is no idempotency key. `count` is 1 to 4. The response is `201` when at least one fork started; a fork that failed to start is an `error` entry in its position in `forks`. The source sandbox must be ready or paused, must not be locked, must not have a workspace, and must have a network that can be copied to the forks. A sandbox that was not created through this API is reported as not found. */
+export const postSandboxFork: API.OperationMethod<
+  PostSandboxForkRequest,
+  PostSandboxForkResponse,
+  PostSandboxForkError,
+  DigitalOceanOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(35904, __c1122, 0) as any as S.Schema<PostSandboxForkRequest>,
+  output: __S(35909, __c1122, 5) as any as S.Schema<PostSandboxForkResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: DigitalOceanServiceErrors,
+  protocol: DigitalOceanProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PostSandboxFork",
+}));
+
 export type PostSandboxPauseError = BadRequest | Forbidden | NotFound | DigitalOceanOpError;
 /** Pause a Sandbox Pause a running sandbox. Resume it to use it again. An ephemeral sandbox cannot be paused. */
 export const postSandboxPause: API.OperationMethod<
@@ -42552,7 +42646,7 @@ export const postSandboxPause: API.OperationMethod<
   PostSandboxPauseError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(35904, __c1122, 0) as any as S.Schema<PostSandboxPauseRequest>,
+  input: __S(35936, __c1123, 0) as any as S.Schema<PostSandboxPauseRequest>,
   output: __S(3264, __c102, 0) as any as S.Schema<PostSandboxPauseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42560,6 +42654,29 @@ export const postSandboxPause: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostSandboxPause",
+}));
+
+export type PostSandboxRollbackError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | DigitalOceanOpError;
+/** Roll Back a Sandbox Restore a ready or paused sandbox to one of its own `COMPLETE` snapshots. The sandbox keeps its ID and is running when the call returns. The boot disk and memory come from the snapshot; environment variables are the sandbox's current ones. Running commands end and in-flight file transfers are cancelled. A sandbox with a workspace cannot be rolled back. */
+export const postSandboxRollback: API.OperationMethod<
+  PostSandboxRollbackRequest,
+  PostSandboxRollbackResponse,
+  PostSandboxRollbackError,
+  DigitalOceanOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(35968, __c1124, 0) as any as S.Schema<PostSandboxRollbackRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<PostSandboxRollbackResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: DigitalOceanServiceErrors,
+  protocol: DigitalOceanProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PostSandboxRollback",
 }));
 
 export type PostVolumeActionError = NotFound | DigitalOceanOpError;
@@ -42570,8 +42687,8 @@ export const postVolumeAction: API.OperationMethod<
   PostVolumeActionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(35936, __c1123, 0) as any as S.Schema<PostVolumeActionRequest>,
-  output: __S(35937, __c1123, 1) as any as S.Schema<PostVolumeActionResponse>,
+  input: __S(36000, __c1125, 0) as any as S.Schema<PostVolumeActionRequest>,
+  output: __S(36001, __c1125, 1) as any as S.Schema<PostVolumeActionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42588,7 +42705,7 @@ export const postVolumeActionById: API.OperationMethod<
   PostVolumeActionByIdError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(35968, __c1124, 0) as any as S.Schema<PostVolumeActionByIdRequest>,
+  input: __S(36032, __c1126, 0) as any as S.Schema<PostVolumeActionByIdRequest>,
   output: __S(23008, __c719, 0) as any as S.Schema<PostVolumeActionByIdResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42606,7 +42723,7 @@ export const promoteDatabaseReplica: API.OperationMethod<
   PromoteDatabaseReplicaError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36000, __c1125, 0) as any as S.Schema<PromoteDatabaseReplicaRequest>,
+  input: __S(36064, __c1127, 0) as any as S.Schema<PromoteDatabaseReplicaRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<PromoteDatabaseReplicaResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42624,7 +42741,7 @@ export const purgeCdnCache: API.OperationMethod<
   PurgeCdnCacheError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36032, __c1126, 0) as any as S.Schema<PurgeCdnCacheRequest>,
+  input: __S(36096, __c1128, 0) as any as S.Schema<PurgeCdnCacheRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<PurgeCdnCacheResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42642,7 +42759,7 @@ export const regenerateGenaiAgentApiKey: API.OperationMethod<
   RegenerateGenaiAgentApiKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36064, __c1127, 0) as any as S.Schema<RegenerateGenaiAgentApiKeyRequest>,
+  input: __S(36224, __c1132, 0) as any as S.Schema<RegenerateGenaiAgentApiKeyRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<ApiRegenerateAgentAPIKeyOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42660,7 +42777,7 @@ export const regenerateGenaiModelApiKey: API.OperationMethod<
   RegenerateGenaiModelApiKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36096, __c1128, 0) as any as S.Schema<RegenerateGenaiModelApiKeyRequest>,
+  input: __S(36256, __c1133, 0) as any as S.Schema<RegenerateGenaiModelApiKeyRequest>,
   output: __S(7104, __c222, 0) as any as S.Schema<ApiRegenerateModelAPIKeyOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42678,7 +42795,7 @@ export const removeKubernetesRegistries: API.OperationMethod<
   RemoveKubernetesRegistriesError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36224, __c1132, 0) as any as S.Schema<RemoveKubernetesRegistriesRequest>,
+  input: __S(36288, __c1134, 0) as any as S.Schema<RemoveKubernetesRegistriesRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<RemoveKubernetesRegistriesResponse>,
   errors: [],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42696,7 +42813,7 @@ export const removeKubernetesRegistry: API.OperationMethod<
   RemoveKubernetesRegistryError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36256, __c1133, 0) as any as S.Schema<RemoveKubernetesRegistryRequest>,
+  input: __S(36320, __c1135, 0) as any as S.Schema<RemoveKubernetesRegistryRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<RemoveKubernetesRegistryResponse>,
   errors: [],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42714,7 +42831,7 @@ export const removeLoadBalancerDroplets: API.OperationMethod<
   RemoveLoadBalancerDropletsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36288, __c1134, 0) as any as S.Schema<RemoveLoadBalancerDropletsRequest>,
+  input: __S(36352, __c1136, 0) as any as S.Schema<RemoveLoadBalancerDropletsRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<RemoveLoadBalancerDropletsResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42732,7 +42849,7 @@ export const removeLoadBalancerForwardingRules: API.OperationMethod<
   RemoveLoadBalancerForwardingRulesError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36320, __c1135, 0) as any as S.Schema<RemoveLoadBalancerForwardingRulesRequest>,
+  input: __S(36384, __c1137, 0) as any as S.Schema<RemoveLoadBalancerForwardingRulesRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<RemoveLoadBalancerForwardingRulesResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42750,7 +42867,7 @@ export const resetDatabaseAuth: API.OperationMethod<
   ResetDatabaseAuthError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36352, __c1136, 0) as any as S.Schema<ResetDatabaseAuthRequest>,
+  input: __S(36416, __c1138, 0) as any as S.Schema<ResetDatabaseAuthRequest>,
   output: __S(5600, __c175, 0) as any as S.Schema<ResetDatabaseAuthResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42768,7 +42885,7 @@ export const restartApp: API.OperationMethod<
   RestartAppError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36384, __c1137, 0) as any as S.Schema<RestartAppRequest>,
+  input: __S(36448, __c1139, 0) as any as S.Schema<RestartAppRequest>,
   output: __S(10368, __c324, 0) as any as S.Schema<AppsDeploymentResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42790,8 +42907,8 @@ export const retryDropletsDestroyWithAssociatedResources: API.OperationMethod<
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    36416,
-    __c1138,
+    36480,
+    __c1140,
     0,
   ) as any as S.Schema<RetryDropletsDestroyWithAssociatedResourcesRequest>,
   output: __S(
@@ -42815,8 +42932,8 @@ export const runGatewayCode: API.OperationMethod<
   RunGatewayCodeError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36448, __c1139, 0) as any as S.Schema<RunGatewayCodeRequest>,
-  output: __S(36450, __c1139, 2) as any as S.Schema<RunGatewayCodeResponse>,
+  input: __S(36512, __c1141, 0) as any as S.Schema<RunGatewayCodeRequest>,
+  output: __S(36514, __c1141, 2) as any as S.Schema<RunGatewayCodeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42833,8 +42950,8 @@ export const runGatewayTool: API.OperationMethod<
   RunGatewayToolError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36483, __c1140, 3) as any as S.Schema<RunGatewayToolRequest>,
-  output: __S(36487, __c1140, 7) as any as S.Schema<InvokeToolsResponse>,
+  input: __S(36579, __c1143, 3) as any as S.Schema<RunGatewayToolRequest>,
+  output: __S(36583, __c1143, 7) as any as S.Schema<InvokeToolsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42851,8 +42968,8 @@ export const runGenaiEvaluationTestCase: API.OperationMethod<
   RunGenaiEvaluationTestCaseError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36512, __c1141, 0) as any as S.Schema<RunGenaiEvaluationTestCaseRequest>,
-  output: __S(36513, __c1141, 1) as any as S.Schema<ApiRunEvaluationTestCaseOutput>,
+  input: __S(36608, __c1144, 0) as any as S.Schema<RunGenaiEvaluationTestCaseRequest>,
+  output: __S(36609, __c1144, 1) as any as S.Schema<ApiRunEvaluationTestCaseOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42869,7 +42986,7 @@ export const runKubernetesClusterLint: API.OperationMethod<
   RunKubernetesClusterLintError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36576, __c1143, 0) as any as S.Schema<RunKubernetesClusterLintRequest>,
+  input: __S(36640, __c1145, 0) as any as S.Schema<RunKubernetesClusterLintRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<RunKubernetesClusterLintResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42887,8 +43004,8 @@ export const runMcpServerResync: API.OperationMethod<
   RunMcpServerResyncError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36608, __c1144, 0) as any as S.Schema<RunMcpServerResyncRequest>,
-  output: __S(36609, __c1144, 1) as any as S.Schema<ResyncMcpServerResponse>,
+  input: __S(36672, __c1146, 0) as any as S.Schema<RunMcpServerResyncRequest>,
+  output: __S(36673, __c1146, 1) as any as S.Schema<ResyncMcpServerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42905,8 +43022,8 @@ export const runMicrovmCommand: API.OperationMethod<
   RunMicrovmCommandError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36640, __c1145, 0) as any as S.Schema<RunMicrovmCommandRequest>,
-  output: __S(36641, __c1145, 1) as any as S.Schema<ExecResponse>,
+  input: __S(36704, __c1147, 0) as any as S.Schema<RunMicrovmCommandRequest>,
+  output: __S(36705, __c1147, 1) as any as S.Schema<ExecResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42923,7 +43040,7 @@ export const runRegistryGarbageCollection: API.OperationMethod<
   RunRegistryGarbageCollectionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36672, __c1146, 0) as any as S.Schema<RunRegistryGarbageCollectionRequest>,
+  input: __S(36736, __c1148, 0) as any as S.Schema<RunRegistryGarbageCollectionRequest>,
   output: __S(21344, __c667, 0) as any as S.Schema<RunRegistryGarbageCollectionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42946,8 +43063,8 @@ export const sandboxesCreateExec: API.OperationMethod<
   SandboxesCreateExecError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36705, __c1147, 1) as any as S.Schema<SandboxesCreateExecRequest>,
-  output: __S(36709, __c1147, 5) as any as S.Schema<SandboxesCreateExecResponse>,
+  input: __S(36769, __c1149, 1) as any as S.Schema<SandboxesCreateExecRequest>,
+  output: __S(36773, __c1149, 5) as any as S.Schema<SandboxesCreateExecResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -42969,7 +43086,7 @@ export const sandboxesGetFilesDownload: API.OperationMethod<
   SandboxesGetFilesDownloadError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36736, __c1148, 0) as any as S.Schema<SandboxesGetFilesDownloadRequest>,
+  input: __S(36800, __c1150, 0) as any as S.Schema<SandboxesGetFilesDownloadRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<SandboxesGetFilesDownloadResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -42992,7 +43109,7 @@ export const sandboxesPostExecResize: API.OperationMethod<
   SandboxesPostExecResizeError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36768, __c1149, 0) as any as S.Schema<SandboxesPostExecResizeRequest>,
+  input: __S(36832, __c1151, 0) as any as S.Schema<SandboxesPostExecResizeRequest>,
   output: __S(2816, __c88, 0) as any as S.Schema<SandboxesPostExecResizeResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43015,8 +43132,8 @@ export const sandboxesPostExecStdin: API.OperationMethod<
   SandboxesPostExecStdinError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36800, __c1150, 0) as any as S.Schema<SandboxesPostExecStdinRequest>,
-  output: __S(36801, __c1150, 1) as any as S.Schema<SandboxesPostExecStdinResponse>,
+  input: __S(36864, __c1152, 0) as any as S.Schema<SandboxesPostExecStdinRequest>,
+  output: __S(36865, __c1152, 1) as any as S.Schema<SandboxesPostExecStdinResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43038,7 +43155,7 @@ export const sandboxesPostFilesMove: API.OperationMethod<
   SandboxesPostFilesMoveError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36832, __c1151, 0) as any as S.Schema<SandboxesPostFilesMoveRequest>,
+  input: __S(37024, __c1157, 0) as any as S.Schema<SandboxesPostFilesMoveRequest>,
   output: __S(21792, __c681, 0) as any as S.Schema<SandboxesPostFilesMoveResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43061,7 +43178,7 @@ export const sandboxesPostFilesRemove: API.OperationMethod<
   SandboxesPostFilesRemoveError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36864, __c1152, 0) as any as S.Schema<SandboxesPostFilesRemoveRequest>,
+  input: __S(37056, __c1158, 0) as any as S.Schema<SandboxesPostFilesRemoveRequest>,
   output: __S(2816, __c88, 0) as any as S.Schema<SandboxesPostFilesRemoveResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43084,8 +43201,8 @@ export const sandboxesPostFilesUpload: API.OperationMethod<
   SandboxesPostFilesUploadError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37024, __c1157, 0) as any as S.Schema<SandboxesPostFilesUploadRequest>,
-  output: __S(37025, __c1157, 1) as any as S.Schema<SandboxesPostFilesUploadResponse>,
+  input: __S(37088, __c1159, 0) as any as S.Schema<SandboxesPostFilesUploadRequest>,
+  output: __S(37089, __c1159, 1) as any as S.Schema<SandboxesPostFilesUploadResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43102,7 +43219,7 @@ export const sandboxesPostResume: API.OperationMethod<
   SandboxesPostResumeError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37056, __c1158, 0) as any as S.Schema<SandboxesPostResumeRequest>,
+  input: __S(37120, __c1160, 0) as any as S.Schema<SandboxesPostResumeRequest>,
   output: __S(3264, __c102, 0) as any as S.Schema<SandboxesPostResumeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43125,7 +43242,7 @@ export const securityPostRestoreSecret: API.OperationMethod<
   SecurityPostRestoreSecretError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37088, __c1159, 0) as any as S.Schema<SecurityPostRestoreSecretRequest>,
+  input: __S(37152, __c1161, 0) as any as S.Schema<SecurityPostRestoreSecretRequest>,
   output: __S(33024, __c1032, 0) as any as S.Schema<SecretListItem>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43143,7 +43260,7 @@ export const signalsCreateExport: API.OperationMethod<
   SignalsCreateExportError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37120, __c1160, 0) as any as S.Schema<SignalsCreateExportRequest>,
+  input: __S(37184, __c1162, 0) as any as S.Schema<SignalsCreateExportRequest>,
   output: __S(33345, __c1042, 1) as any as S.Schema<ExportJob>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43161,7 +43278,7 @@ export const signalsGetExport: API.OperationMethod<
   SignalsGetExportError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37152, __c1161, 0) as any as S.Schema<SignalsGetExportRequest>,
+  input: __S(37216, __c1163, 0) as any as S.Schema<SignalsGetExportRequest>,
   output: __S(33345, __c1042, 1) as any as S.Schema<ExportJob>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43179,8 +43296,8 @@ export const signalsGetExportDownload: API.OperationMethod<
   SignalsGetExportDownloadError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37184, __c1162, 0) as any as S.Schema<SignalsGetExportDownloadRequest>,
-  output: __S(37185, __c1162, 1) as any as S.Schema<ExportDownload>,
+  input: __S(37248, __c1164, 0) as any as S.Schema<SignalsGetExportDownloadRequest>,
+  output: __S(37249, __c1164, 1) as any as S.Schema<ExportDownload>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43197,8 +43314,8 @@ export const signalsGetExportOptions: API.OperationMethod<
   SignalsGetExportOptionsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37216, __c1163, 0) as any as S.Schema<SignalsGetExportOptionsRequest>,
-  output: __S(37218, __c1163, 2) as any as S.Schema<ExportOptions>,
+  input: __S(37280, __c1165, 0) as any as S.Schema<SignalsGetExportOptionsRequest>,
+  output: __S(37282, __c1165, 2) as any as S.Schema<ExportOptions>,
   errors: [],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43215,8 +43332,8 @@ export const toolbeltsListSearch: API.OperationMethod<
   ToolbeltsListSearchError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37248, __c1164, 0) as any as S.Schema<ToolbeltsListSearchRequest>,
-  output: __S(37249, __c1164, 1) as any as S.Schema<SearchToolbeltsResponse>,
+  input: __S(37312, __c1166, 0) as any as S.Schema<ToolbeltsListSearchRequest>,
+  output: __S(37313, __c1166, 1) as any as S.Schema<SearchToolbeltsResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43233,8 +43350,8 @@ export const toolsListSearch: API.OperationMethod<
   ToolsListSearchError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37280, __c1165, 0) as any as S.Schema<ToolsListSearchRequest>,
-  output: __S(37281, __c1165, 1) as any as S.Schema<SearchToolsResponse>,
+  input: __S(37440, __c1170, 0) as any as S.Schema<ToolsListSearchRequest>,
+  output: __S(37441, __c1170, 1) as any as S.Schema<SearchToolsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43251,8 +43368,8 @@ export const toolsListSearchProviders: API.OperationMethod<
   ToolsListSearchProvidersError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37312, __c1166, 0) as any as S.Schema<ToolsListSearchProvidersRequest>,
-  output: __S(37313, __c1166, 1) as any as S.Schema<SearchProvidersResponse>,
+  input: __S(37472, __c1171, 0) as any as S.Schema<ToolsListSearchProvidersRequest>,
+  output: __S(37473, __c1171, 1) as any as S.Schema<SearchProvidersResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43269,7 +43386,7 @@ export const unassignTagResources: API.OperationMethod<
   UnassignTagResourcesError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37440, __c1170, 0) as any as S.Schema<UnassignTagResourcesRequest>,
+  input: __S(37504, __c1172, 0) as any as S.Schema<UnassignTagResourcesRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UnassignTagResourcesResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43287,7 +43404,7 @@ export const updateActorLimit: API.OperationMethod<
   UpdateActorLimitError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37472, __c1171, 0) as any as S.Schema<UpdateActorLimitRequest>,
+  input: __S(37536, __c1173, 0) as any as S.Schema<UpdateActorLimitRequest>,
   output: __S(2816, __c88, 0) as any as S.Schema<UpdateActorLimitResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43305,7 +43422,7 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37504, __c1172, 0) as any as S.Schema<UpdateAppRequest>,
+  input: __S(37568, __c1174, 0) as any as S.Schema<UpdateAppRequest>,
   output: __S(21920, __c685, 0) as any as S.Schema<AppResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43323,7 +43440,7 @@ export const updateAutoscalepool: API.OperationMethod<
   UpdateAutoscalepoolError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37536, __c1173, 0) as any as S.Schema<UpdateAutoscalepoolRequest>,
+  input: __S(37600, __c1175, 0) as any as S.Schema<UpdateAutoscalepoolRequest>,
   output: __S(23456, __c733, 0) as any as S.Schema<UpdateAutoscalepoolResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43341,7 +43458,7 @@ export const updateCdnEndpoints: API.OperationMethod<
   UpdateCdnEndpointsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37568, __c1174, 0) as any as S.Schema<UpdateCdnEndpointsRequest>,
+  input: __S(37632, __c1176, 0) as any as S.Schema<UpdateCdnEndpointsRequest>,
   output: __S(24320, __c760, 0) as any as S.Schema<UpdateCdnEndpointsResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43359,7 +43476,7 @@ export const updateDatabaseAutoscale: API.OperationMethod<
   UpdateDatabaseAutoscaleError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37600, __c1175, 0) as any as S.Schema<UpdateDatabaseAutoscaleRequest>,
+  input: __S(37664, __c1177, 0) as any as S.Schema<UpdateDatabaseAutoscaleRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseAutoscaleResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43377,7 +43494,7 @@ export const updateDatabaseClusterMetricsCredentials: API.OperationMethod<
   UpdateDatabaseClusterMetricsCredentialsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37632, __c1176, 0) as any as S.Schema<UpdateDatabaseClusterMetricsCredentialsRequest>,
+  input: __S(37696, __c1178, 0) as any as S.Schema<UpdateDatabaseClusterMetricsCredentialsRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseClusterMetricsCredentialsResponse>,
   errors: [],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43395,7 +43512,7 @@ export const updateDatabaseClusterSize: API.OperationMethod<
   UpdateDatabaseClusterSizeError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37664, __c1177, 0) as any as S.Schema<UpdateDatabaseClusterSizeRequest>,
+  input: __S(37728, __c1179, 0) as any as S.Schema<UpdateDatabaseClusterSizeRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseClusterSizeResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43413,7 +43530,7 @@ export const updateDatabaseConnectionPool: API.OperationMethod<
   UpdateDatabaseConnectionPoolError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37696, __c1178, 0) as any as S.Schema<UpdateDatabaseConnectionPoolRequest>,
+  input: __S(37824, __c1182, 0) as any as S.Schema<UpdateDatabaseConnectionPoolRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseConnectionPoolResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43435,7 +43552,7 @@ export const updateDatabaseDoSettings: API.OperationMethod<
   UpdateDatabaseDoSettingsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37728, __c1179, 0) as any as S.Schema<UpdateDatabaseDoSettingsRequest>,
+  input: __S(37856, __c1183, 0) as any as S.Schema<UpdateDatabaseDoSettingsRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseDoSettingsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43453,7 +43570,7 @@ export const updateDatabaseEvictionPolicy: API.OperationMethod<
   UpdateDatabaseEvictionPolicyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37824, __c1182, 0) as any as S.Schema<UpdateDatabaseEvictionPolicyRequest>,
+  input: __S(37888, __c1184, 0) as any as S.Schema<UpdateDatabaseEvictionPolicyRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseEvictionPolicyResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43471,7 +43588,7 @@ export const updateDatabaseFirewallRules: API.OperationMethod<
   UpdateDatabaseFirewallRulesError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37856, __c1183, 0) as any as S.Schema<UpdateDatabaseFirewallRulesRequest>,
+  input: __S(37920, __c1185, 0) as any as S.Schema<UpdateDatabaseFirewallRulesRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseFirewallRulesResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43489,7 +43606,7 @@ export const updateDatabaseKafkaSchemaConfig: API.OperationMethod<
   UpdateDatabaseKafkaSchemaConfigError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37888, __c1184, 0) as any as S.Schema<UpdateDatabaseKafkaSchemaConfigRequest>,
+  input: __S(37952, __c1186, 0) as any as S.Schema<UpdateDatabaseKafkaSchemaConfigRequest>,
   output: __S(12576, __c393, 0) as any as S.Schema<UpdateDatabaseKafkaSchemaConfigResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43507,7 +43624,7 @@ export const updateDatabaseKafkaSchemaSubjectConfig: API.OperationMethod<
   UpdateDatabaseKafkaSchemaSubjectConfigError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37920, __c1185, 0) as any as S.Schema<UpdateDatabaseKafkaSchemaSubjectConfigRequest>,
+  input: __S(37984, __c1187, 0) as any as S.Schema<UpdateDatabaseKafkaSchemaSubjectConfigRequest>,
   output: __S(12640, __c395, 0) as any as S.Schema<UpdateDatabaseKafkaSchemaSubjectConfigResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43525,7 +43642,7 @@ export const updateDatabaseKafkaTopic: API.OperationMethod<
   UpdateDatabaseKafkaTopicError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37952, __c1186, 0) as any as S.Schema<UpdateDatabaseKafkaTopicRequest>,
+  input: __S(38016, __c1188, 0) as any as S.Schema<UpdateDatabaseKafkaTopicRequest>,
   output: __S(26982, __c843, 6) as any as S.Schema<UpdateDatabaseKafkaTopicResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43543,7 +43660,7 @@ export const updateDatabaseLogsink: API.OperationMethod<
   UpdateDatabaseLogsinkError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37984, __c1187, 0) as any as S.Schema<UpdateDatabaseLogsinkRequest>,
+  input: __S(38048, __c1189, 0) as any as S.Schema<UpdateDatabaseLogsinkRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseLogsinkResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43561,7 +43678,7 @@ export const updateDatabaseMaintenanceWindow: API.OperationMethod<
   UpdateDatabaseMaintenanceWindowError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38016, __c1188, 0) as any as S.Schema<UpdateDatabaseMaintenanceWindowRequest>,
+  input: __S(38080, __c1190, 0) as any as S.Schema<UpdateDatabaseMaintenanceWindowRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseMaintenanceWindowResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43579,7 +43696,7 @@ export const updateDatabaseMajorVersion: API.OperationMethod<
   UpdateDatabaseMajorVersionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38048, __c1189, 0) as any as S.Schema<UpdateDatabaseMajorVersionRequest>,
+  input: __S(38112, __c1191, 0) as any as S.Schema<UpdateDatabaseMajorVersionRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseMajorVersionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43597,7 +43714,7 @@ export const updateDatabaseOnlineMigration: API.OperationMethod<
   UpdateDatabaseOnlineMigrationError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38081, __c1190, 1) as any as S.Schema<UpdateDatabaseOnlineMigrationRequest>,
+  input: __S(38209, __c1194, 1) as any as S.Schema<UpdateDatabaseOnlineMigrationRequest>,
   output: __S(12864, __c402, 0) as any as S.Schema<OnlineMigration>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43615,7 +43732,7 @@ export const updateDatabaseRegion: API.OperationMethod<
   UpdateDatabaseRegionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38112, __c1191, 0) as any as S.Schema<UpdateDatabaseRegionRequest>,
+  input: __S(38240, __c1195, 0) as any as S.Schema<UpdateDatabaseRegionRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseRegionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43633,7 +43750,7 @@ export const updateDatabaseSqlMode: API.OperationMethod<
   UpdateDatabaseSqlModeError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38208, __c1194, 0) as any as S.Schema<UpdateDatabaseSqlModeRequest>,
+  input: __S(38272, __c1196, 0) as any as S.Schema<UpdateDatabaseSqlModeRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateDatabaseSqlModeResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43651,7 +43768,7 @@ export const updateDatabaseUser: API.OperationMethod<
   UpdateDatabaseUserError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38241, __c1195, 1) as any as S.Schema<UpdateDatabaseUserRequest>,
+  input: __S(38305, __c1197, 1) as any as S.Schema<UpdateDatabaseUserRequest>,
   output: __S(5600, __c175, 0) as any as S.Schema<UpdateDatabaseUserResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43669,7 +43786,7 @@ export const updateDomainRecord: API.OperationMethod<
   UpdateDomainRecordError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38272, __c1196, 0) as any as S.Schema<UpdateDomainRecordRequest>,
+  input: __S(38336, __c1198, 0) as any as S.Schema<UpdateDomainRecordRequest>,
   output: __S(29696, __c928, 0) as any as S.Schema<UpdateDomainRecordResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43692,7 +43809,7 @@ export const updateFirewall: API.OperationMethod<
   UpdateFirewallError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38304, __c1197, 0) as any as S.Schema<UpdateFirewallRequest>,
+  input: __S(38368, __c1199, 0) as any as S.Schema<UpdateFirewallRequest>,
   output: __S(32032, __c1001, 0) as any as S.Schema<UpdateFirewallResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity, FirewallTagNotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43710,8 +43827,8 @@ export const updateFunctionsAccessKey: API.OperationMethod<
   UpdateFunctionsAccessKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38336, __c1198, 0) as any as S.Schema<UpdateFunctionsAccessKeyRequest>,
-  output: __S(38337, __c1198, 1) as any as S.Schema<UpdateFunctionsAccessKeyResponse>,
+  input: __S(38400, __c1200, 0) as any as S.Schema<UpdateFunctionsAccessKeyRequest>,
+  output: __S(38401, __c1200, 1) as any as S.Schema<UpdateFunctionsAccessKeyResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43733,8 +43850,8 @@ export const updateGatewayApproval: API.OperationMethod<
   UpdateGatewayApprovalError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38368, __c1199, 0) as any as S.Schema<UpdateGatewayApprovalRequest>,
-  output: __S(38400, __c1200, 0) as any as S.Schema<ApprovalDecisionResponse>,
+  input: __S(38432, __c1201, 0) as any as S.Schema<UpdateGatewayApprovalRequest>,
+  output: __S(38464, __c1202, 0) as any as S.Schema<ApprovalDecisionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43756,8 +43873,8 @@ export const updateGatewaySessionApproval: API.OperationMethod<
   UpdateGatewaySessionApprovalError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38432, __c1201, 0) as any as S.Schema<UpdateGatewaySessionApprovalRequest>,
-  output: __S(38400, __c1200, 0) as any as S.Schema<ApprovalDecisionResponse>,
+  input: __S(38496, __c1203, 0) as any as S.Schema<UpdateGatewaySessionApprovalRequest>,
+  output: __S(38464, __c1202, 0) as any as S.Schema<ApprovalDecisionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43774,7 +43891,7 @@ export const updateGenaiAgent: API.OperationMethod<
   UpdateGenaiAgentError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38464, __c1202, 0) as any as S.Schema<UpdateGenaiAgentRequest>,
+  input: __S(38528, __c1204, 0) as any as S.Schema<UpdateGenaiAgentRequest>,
   output: __S(15584, __c487, 0) as any as S.Schema<ApiUpdateAgentOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43792,7 +43909,7 @@ export const updateGenaiAgentApiKey: API.OperationMethod<
   UpdateGenaiAgentApiKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38496, __c1203, 0) as any as S.Schema<UpdateGenaiAgentApiKeyRequest>,
+  input: __S(38592, __c1206, 0) as any as S.Schema<UpdateGenaiAgentApiKeyRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<ApiUpdateAgentAPIKeyOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43810,7 +43927,7 @@ export const updateGenaiAgentDeploymentVisibility: API.OperationMethod<
   UpdateGenaiAgentDeploymentVisibilityError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38528, __c1204, 0) as any as S.Schema<UpdateGenaiAgentDeploymentVisibilityRequest>,
+  input: __S(38624, __c1207, 0) as any as S.Schema<UpdateGenaiAgentDeploymentVisibilityRequest>,
   output: __S(13632, __c426, 0) as any as S.Schema<ApiUpdateAgentDeploymentVisbilityOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43828,7 +43945,7 @@ export const updateGenaiAgentFunction: API.OperationMethod<
   UpdateGenaiAgentFunctionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38592, __c1206, 0) as any as S.Schema<UpdateGenaiAgentFunctionRequest>,
+  input: __S(38656, __c1208, 0) as any as S.Schema<UpdateGenaiAgentFunctionRequest>,
   output: __S(13632, __c426, 0) as any as S.Schema<ApiUpdateAgentFunctionOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43846,8 +43963,8 @@ export const updateGenaiAgentsWorkspace: API.OperationMethod<
   UpdateGenaiAgentsWorkspaceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38624, __c1207, 0) as any as S.Schema<UpdateGenaiAgentsWorkspaceRequest>,
-  output: __S(38656, __c1208, 0) as any as S.Schema<ApiMoveAgentsToWorkspaceOutput>,
+  input: __S(38688, __c1209, 0) as any as S.Schema<UpdateGenaiAgentsWorkspaceRequest>,
+  output: __S(38720, __c1210, 0) as any as S.Schema<ApiMoveAgentsToWorkspaceOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43864,7 +43981,7 @@ export const updateGenaiAnthropicApiKey: API.OperationMethod<
   UpdateGenaiAnthropicApiKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38688, __c1209, 0) as any as S.Schema<UpdateGenaiAnthropicApiKeyRequest>,
+  input: __S(38752, __c1211, 0) as any as S.Schema<UpdateGenaiAnthropicApiKeyRequest>,
   output: __S(6688, __c209, 0) as any as S.Schema<ApiUpdateAnthropicAPIKeyOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43882,8 +43999,8 @@ export const updateGenaiAttachedAgent: API.OperationMethod<
   UpdateGenaiAttachedAgentError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38720, __c1210, 0) as any as S.Schema<UpdateGenaiAttachedAgentRequest>,
-  output: __S(38721, __c1210, 1) as any as S.Schema<ApiUpdateLinkedAgentOutput>,
+  input: __S(38784, __c1212, 0) as any as S.Schema<UpdateGenaiAttachedAgentRequest>,
+  output: __S(38785, __c1212, 1) as any as S.Schema<ApiUpdateLinkedAgentOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43900,7 +44017,7 @@ export const updateGenaiCustomEvaluationMetric: API.OperationMethod<
   UpdateGenaiCustomEvaluationMetricError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38752, __c1211, 0) as any as S.Schema<UpdateGenaiCustomEvaluationMetricRequest>,
+  input: __S(38816, __c1213, 0) as any as S.Schema<UpdateGenaiCustomEvaluationMetricRequest>,
   output: __S(35008, __c1094, 0) as any as S.Schema<ApiUpdateCustomEvaluationMetricOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43918,7 +44035,7 @@ export const updateGenaiCustomModelMetadata: API.OperationMethod<
   UpdateGenaiCustomModelMetadataError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38784, __c1212, 0) as any as S.Schema<UpdateGenaiCustomModelMetadataRequest>,
+  input: __S(38848, __c1214, 0) as any as S.Schema<UpdateGenaiCustomModelMetadataRequest>,
   output: __S(14816, __c463, 0) as any as S.Schema<ApiUpdateCustomModelMetadataOutputPublic>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43936,8 +44053,8 @@ export const updateGenaiEvaluationTestCase: API.OperationMethod<
   UpdateGenaiEvaluationTestCaseError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38817, __c1213, 1) as any as S.Schema<UpdateGenaiEvaluationTestCaseRequest>,
-  output: __S(38818, __c1213, 2) as any as S.Schema<ApiUpdateEvaluationTestCaseOutput>,
+  input: __S(38881, __c1215, 1) as any as S.Schema<UpdateGenaiEvaluationTestCaseRequest>,
+  output: __S(38882, __c1215, 2) as any as S.Schema<ApiUpdateEvaluationTestCaseOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -43954,7 +44071,7 @@ export const updateGenaiKnowledgeBase: API.OperationMethod<
   UpdateGenaiKnowledgeBaseError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38848, __c1214, 0) as any as S.Schema<UpdateGenaiKnowledgeBaseRequest>,
+  input: __S(38912, __c1216, 0) as any as S.Schema<UpdateGenaiKnowledgeBaseRequest>,
   output: __S(36992, __c1156, 0) as any as S.Schema<ApiUpdateKnowledgeBaseOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43972,7 +44089,7 @@ export const updateGenaiKnowledgeBaseDataSource: API.OperationMethod<
   UpdateGenaiKnowledgeBaseDataSourceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38880, __c1215, 0) as any as S.Schema<UpdateGenaiKnowledgeBaseDataSourceRequest>,
+  input: __S(38976, __c1218, 0) as any as S.Schema<UpdateGenaiKnowledgeBaseDataSourceRequest>,
   output: __S(37408, __c1169, 0) as any as S.Schema<ApiUpdateKnowledgeBaseDataSourceOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -43990,7 +44107,7 @@ export const updateGenaiModelApiKey: API.OperationMethod<
   UpdateGenaiModelApiKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38912, __c1216, 0) as any as S.Schema<UpdateGenaiModelApiKeyRequest>,
+  input: __S(39008, __c1219, 0) as any as S.Schema<UpdateGenaiModelApiKeyRequest>,
   output: __S(7104, __c222, 0) as any as S.Schema<ApiUpdateModelAPIKeyOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44008,7 +44125,7 @@ export const updateGenaiModelEvaluationRun: API.OperationMethod<
   UpdateGenaiModelEvaluationRunError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38976, __c1218, 0) as any as S.Schema<UpdateGenaiModelEvaluationRunRequest>,
+  input: __S(39040, __c1220, 0) as any as S.Schema<UpdateGenaiModelEvaluationRunRequest>,
   output: __S(18432, __c576, 0) as any as S.Schema<ApiUpdateModelEvaluationRunOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44026,8 +44143,8 @@ export const updateGenaiModelRouter: API.OperationMethod<
   UpdateGenaiModelRouterError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39008, __c1219, 0) as any as S.Schema<UpdateGenaiModelRouterRequest>,
-  output: __S(39009, __c1219, 1) as any as S.Schema<ApiUpdateModelRouterOutput>,
+  input: __S(39072, __c1221, 0) as any as S.Schema<UpdateGenaiModelRouterRequest>,
+  output: __S(39073, __c1221, 1) as any as S.Schema<ApiUpdateModelRouterOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44044,7 +44161,7 @@ export const updateGenaiOpenaiApiKey: API.OperationMethod<
   UpdateGenaiOpenaiApiKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39040, __c1220, 0) as any as S.Schema<UpdateGenaiOpenaiApiKeyRequest>,
+  input: __S(39104, __c1222, 0) as any as S.Schema<UpdateGenaiOpenaiApiKeyRequest>,
   output: __S(7264, __c227, 0) as any as S.Schema<ApiUpdateOpenAIAPIKeyOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44062,7 +44179,7 @@ export const updateGenaiScenarioSet: API.OperationMethod<
   UpdateGenaiScenarioSetError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39072, __c1221, 0) as any as S.Schema<UpdateGenaiScenarioSetRequest>,
+  input: __S(39136, __c1223, 0) as any as S.Schema<UpdateGenaiScenarioSetRequest>,
   output: __S(36192, __c1131, 0) as any as S.Schema<ApiUpdateScenarioSetOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44080,7 +44197,7 @@ export const updateGenaiSimulationRun: API.OperationMethod<
   UpdateGenaiSimulationRunError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39104, __c1222, 0) as any as S.Schema<UpdateGenaiSimulationRunRequest>,
+  input: __S(39168, __c1224, 0) as any as S.Schema<UpdateGenaiSimulationRunRequest>,
   output: __S(40608, __c1269, 0) as any as S.Schema<ApiUpdateSimulationRunOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44098,8 +44215,8 @@ export const updateGenaiWorkspace: API.OperationMethod<
   UpdateGenaiWorkspaceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39136, __c1223, 0) as any as S.Schema<UpdateGenaiWorkspaceRequest>,
-  output: __S(38656, __c1208, 0) as any as S.Schema<ApiUpdateWorkspaceOutput>,
+  input: __S(39200, __c1225, 0) as any as S.Schema<UpdateGenaiWorkspaceRequest>,
+  output: __S(38720, __c1210, 0) as any as S.Schema<ApiUpdateWorkspaceOutput>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44122,8 +44239,8 @@ export const updateHarnessSession: API.OperationMethod<
   UpdateHarnessSessionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39168, __c1224, 0) as any as S.Schema<UpdateHarnessSessionRequest>,
-  output: __S(39169, __c1224, 1) as any as S.Schema<PatchSessionResponse>,
+  input: __S(39232, __c1226, 0) as any as S.Schema<UpdateHarnessSessionRequest>,
+  output: __S(39233, __c1226, 1) as any as S.Schema<PatchSessionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44140,7 +44257,7 @@ export const updateHarnessTemplate: API.OperationMethod<
   UpdateHarnessTemplateError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39200, __c1225, 0) as any as S.Schema<UpdateHarnessTemplateRequest>,
+  input: __S(39264, __c1227, 0) as any as S.Schema<UpdateHarnessTemplateRequest>,
   output: __S(416, __c13, 0) as any as S.Schema<CreateTemplateResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44158,7 +44275,7 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39232, __c1226, 0) as any as S.Schema<UpdateImageRequest>,
+  input: __S(39360, __c1230, 0) as any as S.Schema<UpdateImageRequest>,
   output: __S(512, __c16, 0) as any as S.Schema<UpdateImageResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44180,7 +44297,7 @@ export const updateInsightAlertRule: API.OperationMethod<
   UpdateInsightAlertRuleError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39264, __c1227, 0) as any as S.Schema<UpdateInsightAlertRuleRequest>,
+  input: __S(39392, __c1231, 0) as any as S.Schema<UpdateInsightAlertRuleRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<UpdateInsightAlertRuleResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44198,7 +44315,7 @@ export const updateInsightDashboard: API.OperationMethod<
   UpdateInsightDashboardError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39360, __c1230, 0) as any as S.Schema<UpdateInsightDashboardRequest>,
+  input: __S(39424, __c1232, 0) as any as S.Schema<UpdateInsightDashboardRequest>,
   output: __S(1056, __c33, 0) as any as S.Schema<UpdateInsightDashboardResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44216,7 +44333,7 @@ export const updateInsightNotificationChannel: API.OperationMethod<
   UpdateInsightNotificationChannelError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39392, __c1231, 0) as any as S.Schema<UpdateInsightNotificationChannelRequest>,
+  input: __S(39456, __c1233, 0) as any as S.Schema<UpdateInsightNotificationChannelRequest>,
   output: __S(1152, __c36, 0) as any as S.Schema<UpdateInsightNotificationChannelResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44234,7 +44351,7 @@ export const updateInsightResourceSignals: API.OperationMethod<
   UpdateInsightResourceSignalsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39424, __c1232, 0) as any as S.Schema<UpdateInsightResourceSignalsRequest>,
+  input: __S(39488, __c1234, 0) as any as S.Schema<UpdateInsightResourceSignalsRequest>,
   output: __S(17312, __c541, 0) as any as S.Schema<ResourceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44252,7 +44369,7 @@ export const updateKubernetesCluster: API.OperationMethod<
   UpdateKubernetesClusterError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39456, __c1233, 0) as any as S.Schema<UpdateKubernetesClusterRequest>,
+  input: __S(39520, __c1235, 0) as any as S.Schema<UpdateKubernetesClusterRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<UpdateKubernetesClusterResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44270,7 +44387,7 @@ export const updateKubernetesNodePool: API.OperationMethod<
   UpdateKubernetesNodePoolError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39488, __c1234, 0) as any as S.Schema<UpdateKubernetesNodePoolRequest>,
+  input: __S(39552, __c1236, 0) as any as S.Schema<UpdateKubernetesNodePoolRequest>,
   output: __S(6912, __c216, 0) as any as S.Schema<UpdateKubernetesNodePoolResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44288,7 +44405,7 @@ export const updateLoadBalancer: API.OperationMethod<
   UpdateLoadBalancerError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39520, __c1235, 0) as any as S.Schema<UpdateLoadBalancerRequest>,
+  input: __S(39584, __c1237, 0) as any as S.Schema<UpdateLoadBalancerRequest>,
   output: __S(1440, __c45, 0) as any as S.Schema<UpdateLoadBalancerResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44306,7 +44423,7 @@ export const updateMcpServerTools: API.OperationMethod<
   UpdateMcpServerToolsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39552, __c1236, 0) as any as S.Schema<UpdateMcpServerToolsRequest>,
+  input: __S(39616, __c1238, 0) as any as S.Schema<UpdateMcpServerToolsRequest>,
   output: __S(31488, __c984, 0) as any as S.Schema<ListMcpServerToolsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44324,8 +44441,8 @@ export const updateMicrovm: API.OperationMethod<
   UpdateMicrovmError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39584, __c1237, 0) as any as S.Schema<UpdateMicrovmRequest>,
-  output: __S(39585, __c1237, 1) as any as S.Schema<UpdateMicrovmResponse>,
+  input: __S(39648, __c1239, 0) as any as S.Schema<UpdateMicrovmRequest>,
+  output: __S(39649, __c1239, 1) as any as S.Schema<UpdateMicrovmResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44342,7 +44459,7 @@ export const updateMonitoringAlertPolicy: API.OperationMethod<
   UpdateMonitoringAlertPolicyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39616, __c1238, 0) as any as S.Schema<UpdateMonitoringAlertPolicyRequest>,
+  input: __S(39712, __c1241, 0) as any as S.Schema<UpdateMonitoringAlertPolicyRequest>,
   output: __S(2016, __c63, 0) as any as S.Schema<UpdateMonitoringAlertPolicyResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44360,7 +44477,7 @@ export const updateMonitoringDestination: API.OperationMethod<
   UpdateMonitoringDestinationError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39648, __c1239, 0) as any as S.Schema<UpdateMonitoringDestinationRequest>,
+  input: __S(39744, __c1242, 0) as any as S.Schema<UpdateMonitoringDestinationRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UpdateMonitoringDestinationResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44378,7 +44495,7 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39712, __c1241, 0) as any as S.Schema<UpdateProjectRequest>,
+  input: __S(39776, __c1243, 0) as any as S.Schema<UpdateProjectRequest>,
   output: __S(2912, __c91, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44396,7 +44513,7 @@ export const updateProjectDefault: API.OperationMethod<
   UpdateProjectDefaultError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39744, __c1242, 0) as any as S.Schema<UpdateProjectDefaultRequest>,
+  input: __S(39808, __c1244, 0) as any as S.Schema<UpdateProjectDefaultRequest>,
   output: __S(21024, __c657, 0) as any as S.Schema<UpdateProjectDefaultResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44419,7 +44536,7 @@ export const updateProviderCredentials: API.OperationMethod<
   UpdateProviderCredentialsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39776, __c1243, 0) as any as S.Schema<UpdateProviderCredentialsRequest>,
+  input: __S(39840, __c1245, 0) as any as S.Schema<UpdateProviderCredentialsRequest>,
   output: __S(3008, __c94, 0) as any as S.Schema<ProviderCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44437,7 +44554,7 @@ export const updateRegistryGarbageCollection: API.OperationMethod<
   UpdateRegistryGarbageCollectionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39808, __c1244, 0) as any as S.Schema<UpdateRegistryGarbageCollectionRequest>,
+  input: __S(39872, __c1246, 0) as any as S.Schema<UpdateRegistryGarbageCollectionRequest>,
   output: __S(21344, __c667, 0) as any as S.Schema<UpdateRegistryGarbageCollectionResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44455,8 +44572,8 @@ export const updateRegistrySubscription: API.OperationMethod<
   UpdateRegistrySubscriptionError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39840, __c1245, 0) as any as S.Schema<UpdateRegistrySubscriptionRequest>,
-  output: __S(39841, __c1245, 1) as any as S.Schema<UpdateRegistrySubscriptionResponse>,
+  input: __S(39904, __c1247, 0) as any as S.Schema<UpdateRegistrySubscriptionRequest>,
+  output: __S(39905, __c1247, 1) as any as S.Schema<UpdateRegistrySubscriptionResponse>,
   errors: [],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44479,7 +44596,7 @@ export const updateSandboxTemplate: API.OperationMethod<
   UpdateSandboxTemplateError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39872, __c1246, 0) as any as S.Schema<UpdateSandboxTemplateRequest>,
+  input: __S(39936, __c1248, 0) as any as S.Schema<UpdateSandboxTemplateRequest>,
   output: __S(3520, __c110, 0) as any as S.Schema<UpdateSandboxTemplateResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44502,7 +44619,7 @@ export const updateSecuritySecret: API.OperationMethod<
   UpdateSecuritySecretError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39904, __c1247, 0) as any as S.Schema<UpdateSecuritySecretRequest>,
+  input: __S(39968, __c1249, 0) as any as S.Schema<UpdateSecuritySecretRequest>,
   output: __S(3744, __c117, 0) as any as S.Schema<CreateSecretResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44520,8 +44637,8 @@ export const updateSecuritySettingsPlan: API.OperationMethod<
   UpdateSecuritySettingsPlanError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39936, __c1248, 0) as any as S.Schema<UpdateSecuritySettingsPlanRequest>,
-  output: __S(39937, __c1248, 1) as any as S.Schema<UpdateSecuritySettingsPlanResponse>,
+  input: __S(40000, __c1250, 0) as any as S.Schema<UpdateSecuritySettingsPlanRequest>,
+  output: __S(40001, __c1250, 1) as any as S.Schema<UpdateSecuritySettingsPlanResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44538,8 +44655,8 @@ export const updateSignalConsent: API.OperationMethod<
   UpdateSignalConsentError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(39968, __c1249, 0) as any as S.Schema<UpdateSignalConsentRequest>,
-  output: __S(40000, __c1250, 0) as any as S.Schema<UpdateSignalConsentResponse>,
+  input: __S(40128, __c1254, 0) as any as S.Schema<UpdateSignalConsentRequest>,
+  output: __S(40160, __c1255, 0) as any as S.Schema<UpdateSignalConsentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44556,8 +44673,8 @@ export const updateSignalTeamConsent: API.OperationMethod<
   UpdateSignalTeamConsentError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40032, __c1251, 0) as any as S.Schema<UpdateSignalTeamConsentRequest>,
-  output: __S(40000, __c1250, 0) as any as S.Schema<UpdateSignalTeamConsentResponse>,
+  input: __S(40192, __c1256, 0) as any as S.Schema<UpdateSignalTeamConsentRequest>,
+  output: __S(40160, __c1255, 0) as any as S.Schema<UpdateSignalTeamConsentResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44574,7 +44691,7 @@ export const updateSpacesKey: API.OperationMethod<
   UpdateSpacesKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40160, __c1255, 0) as any as S.Schema<UpdateSpacesKeyRequest>,
+  input: __S(40224, __c1257, 0) as any as S.Schema<UpdateSpacesKeyRequest>,
   output: __S(35104, __c1097, 0) as any as S.Schema<UpdateSpacesKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44592,7 +44709,7 @@ export const updateSshKey: API.OperationMethod<
   UpdateSshKeyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40192, __c1256, 0) as any as S.Schema<UpdateSshKeyRequest>,
+  input: __S(40256, __c1258, 0) as any as S.Schema<UpdateSshKeyRequest>,
   output: __S(4096, __c128, 0) as any as S.Schema<UpdateSshKeyResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44610,7 +44727,7 @@ export const updateUptimeAlert: API.OperationMethod<
   UpdateUptimeAlertError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40224, __c1257, 0) as any as S.Schema<UpdateUptimeAlertRequest>,
+  input: __S(40288, __c1259, 0) as any as S.Schema<UpdateUptimeAlertRequest>,
   output: __S(4416, __c138, 0) as any as S.Schema<UpdateUptimeAlertResponse>,
   errors: [NotFound, UptimeCheckNotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44628,7 +44745,7 @@ export const updateUptimeCheck: API.OperationMethod<
   UpdateUptimeCheckError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40256, __c1258, 0) as any as S.Schema<UpdateUptimeCheckRequest>,
+  input: __S(40320, __c1260, 0) as any as S.Schema<UpdateUptimeCheckRequest>,
   output: __S(4512, __c141, 0) as any as S.Schema<UpdateUptimeCheckResponse>,
   errors: [NotFound, UptimeCheckNotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44646,8 +44763,8 @@ export const updateVectorDatabase: API.OperationMethod<
   UpdateVectorDatabaseError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40288, __c1259, 0) as any as S.Schema<UpdateVectorDatabaseRequest>,
-  output: __S(40320, __c1260, 0) as any as S.Schema<VectordbUpdateVectorDBResponse>,
+  input: __S(40352, __c1261, 0) as any as S.Schema<UpdateVectorDatabaseRequest>,
+  output: __S(40384, __c1262, 0) as any as S.Schema<VectordbUpdateVectorDBResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44664,8 +44781,8 @@ export const updateVectorDatabaseTags: API.OperationMethod<
   UpdateVectorDatabaseTagsError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40352, __c1261, 0) as any as S.Schema<UpdateVectorDatabaseTagsRequest>,
-  output: __S(40320, __c1260, 0) as any as S.Schema<VectordbUpdateVectorDBTagsResponse>,
+  input: __S(40416, __c1263, 0) as any as S.Schema<UpdateVectorDatabaseTagsRequest>,
+  output: __S(40384, __c1262, 0) as any as S.Schema<VectordbUpdateVectorDBTagsResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44682,7 +44799,7 @@ export const updateVpc: API.OperationMethod<
   UpdateVpcError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40384, __c1262, 0) as any as S.Schema<UpdateVpcRequest>,
+  input: __S(40448, __c1264, 0) as any as S.Schema<UpdateVpcRequest>,
   output: __S(4896, __c153, 0) as any as S.Schema<UpdateVpcResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44700,8 +44817,8 @@ export const updateVpcnatgateway: API.OperationMethod<
   UpdateVpcnatgatewayError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40418, __c1263, 2) as any as S.Schema<UpdateVpcnatgatewayRequest>,
-  output: __S(40420, __c1263, 4) as any as S.Schema<UpdateVpcnatgatewayResponse>,
+  input: __S(40482, __c1265, 2) as any as S.Schema<UpdateVpcnatgatewayRequest>,
+  output: __S(40484, __c1265, 4) as any as S.Schema<UpdateVpcnatgatewayResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44718,7 +44835,7 @@ export const uploadInferenceBatchFile: API.OperationMethod<
   UploadInferenceBatchFileError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40448, __c1264, 0) as any as S.Schema<UploadInferenceBatchFileRequest>,
+  input: __S(40640, __c1270, 0) as any as S.Schema<UploadInferenceBatchFileRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<UploadInferenceBatchFileResponse>,
   errors: [Forbidden],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44742,8 +44859,8 @@ export const uploadMicrovmFile: API.OperationMethod<
   UploadMicrovmFileError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40480, __c1265, 0) as any as S.Schema<UploadMicrovmFileRequest>,
-  output: __S(40481, __c1265, 1) as any as S.Schema<FileInfo>,
+  input: __S(40672, __c1271, 0) as any as S.Schema<UploadMicrovmFileRequest>,
+  output: __S(40673, __c1271, 1) as any as S.Schema<FileInfo>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44760,8 +44877,8 @@ export const validateAppAppSpec: API.OperationMethod<
   ValidateAppAppSpecError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40640, __c1270, 0) as any as S.Schema<ValidateAppAppSpecRequest>,
-  output: __S(40641, __c1270, 1) as any as S.Schema<AppProposeResponse>,
+  input: __S(40704, __c1272, 0) as any as S.Schema<ValidateAppAppSpecRequest>,
+  output: __S(40705, __c1272, 1) as any as S.Schema<AppProposeResponse>,
   errors: [],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44778,8 +44895,8 @@ export const validateAppRollback: API.OperationMethod<
   ValidateAppRollbackError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40672, __c1271, 0) as any as S.Schema<ValidateAppRollbackRequest>,
-  output: __S(40675, __c1271, 3) as any as S.Schema<ValidateAppRollbackResponse>,
+  input: __S(40736, __c1273, 0) as any as S.Schema<ValidateAppRollbackRequest>,
+  output: __S(40739, __c1273, 3) as any as S.Schema<ValidateAppRollbackResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44796,8 +44913,8 @@ export const validateHarnessSessionPolicy: API.OperationMethod<
   ValidateHarnessSessionPolicyError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40704, __c1272, 0) as any as S.Schema<ValidateHarnessSessionPolicyRequest>,
-  output: __S(40708, __c1272, 4) as any as S.Schema<ValidationResult>,
+  input: __S(40768, __c1274, 0) as any as S.Schema<ValidateHarnessSessionPolicyRequest>,
+  output: __S(40772, __c1274, 4) as any as S.Schema<ValidationResult>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44814,7 +44931,7 @@ export const validateOutputView: API.OperationMethod<
   ValidateOutputViewError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40736, __c1273, 0) as any as S.Schema<ValidateOutputViewRequest>,
+  input: __S(40800, __c1275, 0) as any as S.Schema<ValidateOutputViewRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<OutputViewResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44832,7 +44949,7 @@ export const validateRegistryName: API.OperationMethod<
   ValidateRegistryNameError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40768, __c1274, 0) as any as S.Schema<ValidateRegistryNameRequest>,
+  input: __S(40832, __c1276, 0) as any as S.Schema<ValidateRegistryNameRequest>,
   output: __S(5088, __c159, 0) as any as S.Schema<ValidateRegistryNameResponse>,
   errors: [Conflict],
   serviceErrors: DigitalOceanServiceErrors,
@@ -44850,8 +44967,8 @@ export const vectorDatabasesGetRestoreStatus: API.OperationMethod<
   VectorDatabasesGetRestoreStatusError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40800, __c1275, 0) as any as S.Schema<VectorDatabasesGetRestoreStatusRequest>,
-  output: __S(40801, __c1275, 1) as any as S.Schema<VectordbGetRestoreStatusResponse>,
+  input: __S(40864, __c1277, 0) as any as S.Schema<VectorDatabasesGetRestoreStatusRequest>,
+  output: __S(40865, __c1277, 1) as any as S.Schema<VectordbGetRestoreStatusResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44868,8 +44985,8 @@ export const vectorDatabasesPostResize: API.OperationMethod<
   VectorDatabasesPostResizeError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40832, __c1276, 0) as any as S.Schema<VectorDatabasesPostResizeRequest>,
-  output: __S(40320, __c1260, 0) as any as S.Schema<VectordbResizeVectorDBResponse>,
+  input: __S(40896, __c1278, 0) as any as S.Schema<VectorDatabasesPostResizeRequest>,
+  output: __S(40384, __c1262, 0) as any as S.Schema<VectordbResizeVectorDBResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -44886,8 +45003,8 @@ export const vectorDatabasesPostRestoreBackup: API.OperationMethod<
   VectorDatabasesPostRestoreBackupError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40864, __c1277, 0) as any as S.Schema<VectorDatabasesPostRestoreBackupRequest>,
-  output: __S(40865, __c1277, 1) as any as S.Schema<VectordbRestoreBackupResponse>,
+  input: __S(40928, __c1279, 0) as any as S.Schema<VectorDatabasesPostRestoreBackupRequest>,
+  output: __S(40929, __c1279, 1) as any as S.Schema<VectordbRestoreBackupResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -46258,6 +46375,8 @@ function __c49(j: number): any {
           http_protocol: S.optional(S.String),
           ports: S.optional(__S(6016, __c188, 0)),
           environment: S.optional(__S(13760, __c430, 0)),
+          entrypoint: S.optional(__S(160, __c5, 0)),
+          command: S.optional(__S(160, __c5, 0)),
           tags: S.optional(__S(160, __c5, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/microvms", code: 200 })),
       ).annotate({ identifier: "CreateMicrovmRequest" });
@@ -47157,10 +47276,21 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allow_hosts: S.optional(__S(160, __c5, 0)),
+          allow_ips: S.optional(__S(160, __c5, 0)),
+          vpc_uuid: S.optional(S.String),
+          subnet_uuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SandboxNetwork" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           template: S.String,
           size_slug: S.String,
           allow_internet_access: S.optional(S.Boolean),
           env_vars: S.optional(__S(13760, __c430, 0)),
+          restore_from_snapshot_id: S.optional(S.String),
+          network: S.optional(__S(3200, __c100, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxRequest" });
   }
@@ -49127,7 +49257,7 @@ function __c229(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          indexing_info: S.optional(__S(40096, __c1253, 0)),
+          indexing_info: S.optional(__S(40064, __c1252, 0)),
         }),
       ).annotate({ identifier: "ApiDeleteScheduledIndexingOutput" });
   }
@@ -55027,7 +55157,7 @@ function __c504(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          session: S.optional(__S(41190, __c1287, 6)),
+          session: S.optional(__S(41254, __c1289, 6)),
         }),
       ).annotate({ identifier: "GetSessionResponse" });
   }
@@ -64285,7 +64415,7 @@ function __c939(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessions: S.optional(__S(41344, __c1292, 0)),
+          sessions: S.optional(__S(41408, __c1294, 0)),
           next_page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "DefinitionsListSessionsResponse" });
@@ -64542,7 +64672,7 @@ function __c949(j: number): any {
         ),
       ).annotate({ identifier: "ListHarnessProviderConnectionsRequest" });
     case 1:
-      return S.Array(__S(41089, __c1284, 1));
+      return S.Array(__S(41153, __c1286, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -64629,7 +64759,7 @@ function __c952(j: number): any {
         ),
       ).annotate({ identifier: "ListHarnessSessionCheckpointsRequest" });
     case 1:
-      return S.Array(__S(41280, __c1290, 0));
+      return S.Array(__S(41344, __c1292, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -68338,11 +68468,65 @@ function __c1122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
+          count: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/fork", code: 200 })),
+      ).annotate({ identifier: "PostSandboxForkRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String,
+          state: S.String,
+          size_slug: S.optional(S.String),
+          created_at: S.optional(S.String),
+          snapshot_id: S.String,
+        }),
+      ).annotate({ identifier: "ForkedSandbox" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SandboxForkError" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox: S.optional(__S(35905, __c1122, 1)),
+          error: S.optional(__S(35906, __c1122, 2)),
+        }),
+      ).annotate({ identifier: "SandboxForkResult" });
+    case 4:
+      return S.Array(__S(35907, __c1122, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          forks: S.optional(__S(35908, __c1122, 4)),
+        }),
+      ).annotate({ identifier: "PostSandboxForkResponse" });
+  }
+}
+function __c1123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/pause", code: 200 })),
       ).annotate({ identifier: "PostSandboxPauseRequest" });
   }
 }
-function __c1123(j: number): any {
+function __c1124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String.pipe(T.Label()),
+          snapshot_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/rollback", code: 200 })),
+      ).annotate({ identifier: "PostSandboxRollbackRequest" });
+  }
+}
+function __c1125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68360,7 +68544,7 @@ function __c1123(j: number): any {
       ).annotate({ identifier: "PostVolumeActionResponse" });
   }
 }
-function __c1124(j: number): any {
+function __c1126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68373,7 +68557,7 @@ function __c1124(j: number): any {
       ).annotate({ identifier: "PostVolumeActionByIdRequest" });
   }
 }
-function __c1125(j: number): any {
+function __c1127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68390,7 +68574,7 @@ function __c1125(j: number): any {
       ).annotate({ identifier: "PromoteDatabaseReplicaRequest" });
   }
 }
-function __c1126(j: number): any {
+function __c1128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68399,39 +68583,6 @@ function __c1126(j: number): any {
           files: __S(160, __c5, 0),
         }).pipe(T.Http({ method: "DELETE", uri: "/v2/cdn/endpoints/{cdn_id}/cache", code: 200 })),
       ).annotate({ identifier: "PurgeCdnCacheRequest" });
-  }
-}
-function __c1127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agent_uuid: S.String.pipe(T.Label()),
-          api_key_uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RegenerateGenaiAgentApiKeyRequest" });
-  }
-}
-function __c1128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          api_key_uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RegenerateGenaiModelApiKeyRequest" });
   }
 }
 function __c1129(j: number): any {
@@ -68489,13 +68640,46 @@ function __c1132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          agent_uuid: S.String.pipe(T.Label()),
+          api_key_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RegenerateGenaiAgentApiKeyRequest" });
+  }
+}
+function __c1133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          api_key_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RegenerateGenaiModelApiKeyRequest" });
+  }
+}
+function __c1134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           cluster_uuids: S.optional(__S(160, __c5, 0)),
           registries: S.optional(__S(160, __c5, 0)),
         }).pipe(T.Http({ method: "DELETE", uri: "/v2/kubernetes/registries", code: 200 })),
       ).annotate({ identifier: "RemoveKubernetesRegistriesRequest" });
   }
 }
-function __c1133(j: number): any {
+function __c1135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68505,7 +68689,7 @@ function __c1133(j: number): any {
       ).annotate({ identifier: "RemoveKubernetesRegistryRequest" });
   }
 }
-function __c1134(j: number): any {
+function __c1136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68518,7 +68702,7 @@ function __c1134(j: number): any {
       ).annotate({ identifier: "RemoveLoadBalancerDropletsRequest" });
   }
 }
-function __c1135(j: number): any {
+function __c1137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68535,7 +68719,7 @@ function __c1135(j: number): any {
       ).annotate({ identifier: "RemoveLoadBalancerForwardingRulesRequest" });
   }
 }
-function __c1136(j: number): any {
+function __c1138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68553,7 +68737,7 @@ function __c1136(j: number): any {
       ).annotate({ identifier: "ResetDatabaseAuthRequest" });
   }
 }
-function __c1137(j: number): any {
+function __c1139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68564,7 +68748,7 @@ function __c1137(j: number): any {
       ).annotate({ identifier: "RestartAppRequest" });
   }
 }
-function __c1138(j: number): any {
+function __c1140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68580,7 +68764,7 @@ function __c1138(j: number): any {
       ).annotate({ identifier: "RetryDropletsDestroyWithAssociatedResourcesRequest" });
   }
 }
-function __c1139(j: number): any {
+function __c1141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68606,7 +68790,7 @@ function __c1139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          output: S.optional(__S(36449, __c1139, 1)),
+          output: S.optional(__S(36513, __c1141, 1)),
           error: S.optional(__S(97, __c3, 1)),
           call_id: S.String,
           _meta: S.optional(__S(10433, __c326, 1)),
@@ -68614,7 +68798,18 @@ function __c1139(j: number): any {
       ).annotate({ identifier: "RunGatewayCodeResponse" });
   }
 }
-function __c1140(j: number): any {
+function __c1142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data_source_uuids: S.optional(__S(160, __c5, 0)),
+          knowledge_base_uuid: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/gen-ai/indexing_jobs", code: 200 })),
+      ).annotate({ identifier: "CreateGenaiIndexingJobRequest" });
+  }
+}
+function __c1143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68626,14 +68821,14 @@ function __c1140(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cache: S.optional(__S(36480, __c1140, 0)),
+          cache: S.optional(__S(36576, __c1143, 0)),
           tool: S.String,
           version: S.optional(S.String),
           arguments: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "ToolCall" });
     case 2:
-      return S.Array(__S(36481, __c1140, 1));
+      return S.Array(__S(36577, __c1143, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -68641,7 +68836,7 @@ function __c1140(j: number): any {
           xEndpointId: S.optional(S.String.pipe(T.Header("X-Endpoint-Id"))),
           xActorId: S.optional(S.String.pipe(T.Header("X-Actor-Id"))),
           rationale: S.optional(S.String),
-          tools: __S(36482, __c1140, 2),
+          tools: __S(36578, __c1143, 2),
         }).pipe(T.Http({ method: "POST", uri: "/tools/invoke", code: 200, server: "actions" })),
       ).annotate({ identifier: "RunGatewayToolRequest" });
     case 4:
@@ -68660,23 +68855,23 @@ function __c1140(j: number): any {
           index: S.optional(S.Number),
           tool: S.optional(S.String),
           version: S.optional(S.String),
-          result: S.optional(__S(36484, __c1140, 4)),
+          result: S.optional(__S(36580, __c1143, 4)),
         }),
       ).annotate({ identifier: "InvokeToolsItem" });
     case 6:
-      return S.Array(__S(36485, __c1140, 5));
+      return S.Array(__S(36581, __c1143, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
           success_count: S.optional(S.Number),
           error_count: S.optional(S.Number),
-          results: S.optional(__S(36486, __c1140, 6)),
+          results: S.optional(__S(36582, __c1143, 6)),
         }),
       ).annotate({ identifier: "InvokeToolsResponse" });
   }
 }
-function __c1141(j: number): any {
+function __c1144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68695,18 +68890,7 @@ function __c1141(j: number): any {
       ).annotate({ identifier: "ApiRunEvaluationTestCaseOutput" });
   }
 }
-function __c1142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data_source_uuids: S.optional(__S(160, __c5, 0)),
-          knowledge_base_uuid: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/gen-ai/indexing_jobs", code: 200 })),
-      ).annotate({ identifier: "CreateGenaiIndexingJobRequest" });
-  }
-}
-function __c1143(j: number): any {
+function __c1145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68726,7 +68910,7 @@ function __c1143(j: number): any {
       ).annotate({ identifier: "RunKubernetesClusterLintRequest" });
   }
 }
-function __c1144(j: number): any {
+function __c1146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68752,7 +68936,7 @@ function __c1144(j: number): any {
       ).annotate({ identifier: "ResyncMcpServerResponse" });
   }
 }
-function __c1145(j: number): any {
+function __c1147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68775,7 +68959,7 @@ function __c1145(j: number): any {
       ).annotate({ identifier: "ExecResponse" });
   }
 }
-function __c1146(j: number): any {
+function __c1148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68791,7 +68975,7 @@ function __c1146(j: number): any {
       ).annotate({ identifier: "RunRegistryGarbageCollectionRequest" });
   }
 }
-function __c1147(j: number): any {
+function __c1149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68810,7 +68994,7 @@ function __c1147(j: number): any {
           env_vars: S.optional(__S(13760, __c430, 0)),
           timeout_seconds: S.optional(S.String),
           keep_stdin_open: S.optional(S.Boolean),
-          pty: S.optional(__S(36704, __c1147, 0)),
+          pty: S.optional(__S(36768, __c1149, 0)),
           stdin: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/exec", code: 200 })),
       ).annotate({ identifier: "SandboxesCreateExecRequest" });
@@ -68832,23 +69016,23 @@ function __c1147(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          started: S.optional(__S(36706, __c1147, 2)),
+          started: S.optional(__S(36770, __c1149, 2)),
           stdout: S.optional(S.String),
           stderr: S.optional(S.String),
-          exit: S.optional(__S(36707, __c1147, 3)),
+          exit: S.optional(__S(36771, __c1149, 3)),
           keepalive: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SandboxExecEvent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(36708, __c1147, 4)),
+          result: S.optional(__S(36772, __c1149, 4)),
           error: S.optional(__S(21698, __c678, 2)),
         }),
       ).annotate({ identifier: "SandboxesCreateExecResponse" });
   }
 }
-function __c1148(j: number): any {
+function __c1150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68862,7 +69046,7 @@ function __c1148(j: number): any {
       ).annotate({ identifier: "SandboxesGetFilesDownloadRequest" });
   }
 }
-function __c1149(j: number): any {
+function __c1151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68881,7 +69065,7 @@ function __c1149(j: number): any {
       ).annotate({ identifier: "SandboxesPostExecResizeRequest" });
   }
 }
-function __c1150(j: number): any {
+function __c1152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -68905,33 +69089,6 @@ function __c1150(j: number): any {
           offset: S.optional(S.String),
         }),
       ).annotate({ identifier: "SandboxesPostExecStdinResponse" });
-  }
-}
-function __c1151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandbox_id: S.String.pipe(T.Label()),
-          source: S.String,
-          destination: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/files/move", code: 200 }),
-        ),
-      ).annotate({ identifier: "SandboxesPostFilesMoveRequest" });
-  }
-}
-function __c1152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandbox_id: S.String.pipe(T.Label()),
-          path: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/files/remove", code: 200 }),
-        ),
-      ).annotate({ identifier: "SandboxesPostFilesRemoveRequest" });
   }
 }
 function __c1153(j: number): any {
@@ -69045,6 +69202,33 @@ function __c1157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
+          source: S.String,
+          destination: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/files/move", code: 200 }),
+        ),
+      ).annotate({ identifier: "SandboxesPostFilesMoveRequest" });
+  }
+}
+function __c1158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String.pipe(T.Label()),
+          path: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/sandboxes/{sandbox_id}/files/remove", code: 200 }),
+        ),
+      ).annotate({ identifier: "SandboxesPostFilesRemoveRequest" });
+  }
+}
+function __c1159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Query()),
           is_archive: S.optional(S.Boolean.pipe(T.Query())),
           xContentSha256: S.optional(S.String.pipe(T.Header("X-Content-Sha256"))),
@@ -69061,7 +69245,7 @@ function __c1157(j: number): any {
       ).annotate({ identifier: "SandboxesPostFilesUploadResponse" });
   }
 }
-function __c1158(j: number): any {
+function __c1160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69071,7 +69255,7 @@ function __c1158(j: number): any {
       ).annotate({ identifier: "SandboxesPostResumeRequest" });
   }
 }
-function __c1159(j: number): any {
+function __c1161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69084,7 +69268,7 @@ function __c1159(j: number): any {
       ).annotate({ identifier: "SecurityPostRestoreSecretRequest" });
   }
 }
-function __c1160(j: number): any {
+function __c1162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69100,7 +69284,7 @@ function __c1160(j: number): any {
       ).annotate({ identifier: "SignalsCreateExportRequest" });
   }
 }
-function __c1161(j: number): any {
+function __c1163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69110,7 +69294,7 @@ function __c1161(j: number): any {
       ).annotate({ identifier: "SignalsGetExportRequest" });
   }
 }
-function __c1162(j: number): any {
+function __c1164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69129,7 +69313,7 @@ function __c1162(j: number): any {
       ).annotate({ identifier: "ExportDownload" });
   }
 }
-function __c1163(j: number): any {
+function __c1165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69144,12 +69328,12 @@ function __c1163(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filters: __S(37217, __c1163, 1),
+          filters: __S(37281, __c1165, 1),
         }),
       ).annotate({ identifier: "ExportOptions" });
   }
 }
-function __c1164(j: number): any {
+function __c1166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69167,48 +69351,6 @@ function __c1164(j: number): any {
           next_page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchToolbeltsResponse" });
-  }
-}
-function __c1165(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
-          provider: S.optional(__S(160, __c5, 0).pipe(T.Query())),
-          toolbelt: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          page_token: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/action-gateway/tools/search", code: 200 })),
-      ).annotate({ identifier: "ToolsListSearchRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          tools: S.optional(__S(22561, __c705, 1)),
-          next_page_token: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchToolsResponse" });
-  }
-}
-function __c1166(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          page_token: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v2/action-gateway/tools/providers/search", code: 200 }),
-        ),
-      ).annotate({ identifier: "ToolsListSearchProvidersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          providers: S.optional(__S(33891, __c1059, 3)),
-          next_page_token: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchProvidersResponse" });
   }
 }
 function __c1167(j: number): any {
@@ -69284,13 +69426,55 @@ function __c1170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          query: S.optional(S.String.pipe(T.Query())),
+          provider: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          toolbelt: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/action-gateway/tools/search", code: 200 })),
+      ).annotate({ identifier: "ToolsListSearchRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          tools: S.optional(__S(22561, __c705, 1)),
+          next_page_token: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchToolsResponse" });
+  }
+}
+function __c1171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/action-gateway/tools/providers/search", code: 200 }),
+        ),
+      ).annotate({ identifier: "ToolsListSearchProvidersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          providers: S.optional(__S(33891, __c1059, 3)),
+          next_page_token: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchProvidersResponse" });
+  }
+}
+function __c1172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           tag_id: S.String.pipe(T.Label()),
           resources: __S(12737, __c398, 1),
         }).pipe(T.Http({ method: "DELETE", uri: "/v2/tags/{tag_id}/resources", code: 200 })),
       ).annotate({ identifier: "UnassignTagResourcesRequest" });
   }
 }
-function __c1171(j: number): any {
+function __c1173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69307,7 +69491,7 @@ function __c1171(j: number): any {
       ).annotate({ identifier: "UpdateActorLimitRequest" });
   }
 }
-function __c1172(j: number): any {
+function __c1174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69319,7 +69503,7 @@ function __c1172(j: number): any {
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c1173(j: number): any {
+function __c1175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69334,7 +69518,7 @@ function __c1173(j: number): any {
       ).annotate({ identifier: "UpdateAutoscalepoolRequest" });
   }
 }
-function __c1174(j: number): any {
+function __c1176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69347,7 +69531,7 @@ function __c1174(j: number): any {
       ).annotate({ identifier: "UpdateCdnEndpointsRequest" });
   }
 }
-function __c1175(j: number): any {
+function __c1177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69364,7 +69548,7 @@ function __c1175(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseAutoscaleRequest" });
   }
 }
-function __c1176(j: number): any {
+function __c1178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69374,7 +69558,7 @@ function __c1176(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseClusterMetricsCredentialsRequest" });
   }
 }
-function __c1177(j: number): any {
+function __c1179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69387,44 +69571,6 @@ function __c1177(j: number): any {
           T.Http({ method: "PUT", uri: "/v2/databases/{database_cluster_uuid}/resize", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateDatabaseClusterSizeRequest" });
-  }
-}
-function __c1178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          database_cluster_uuid: S.String.pipe(T.Label()),
-          pool_name: S.String.pipe(T.Label()),
-          mode: S.String,
-          size: S.Number,
-          db: S.String,
-          user: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/databases/{database_cluster_uuid}/pools/{pool_name}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDatabaseConnectionPoolRequest" });
-  }
-}
-function __c1179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          database_cluster_uuid: S.String.pipe(T.Label()),
-          do_settings: __S(26176, __c818, 0),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/databases/{database_cluster_uuid}/do_settings",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDatabaseDoSettingsRequest" });
   }
 }
 function __c1180(j: number): any {
@@ -69476,6 +69622,44 @@ function __c1182(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database_cluster_uuid: S.String.pipe(T.Label()),
+          pool_name: S.String.pipe(T.Label()),
+          mode: S.String,
+          size: S.Number,
+          db: S.String,
+          user: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/databases/{database_cluster_uuid}/pools/{pool_name}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDatabaseConnectionPoolRequest" });
+  }
+}
+function __c1183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database_cluster_uuid: S.String.pipe(T.Label()),
+          do_settings: __S(26176, __c818, 0),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/databases/{database_cluster_uuid}/do_settings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDatabaseDoSettingsRequest" });
+  }
+}
+function __c1184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database_cluster_uuid: S.String.pipe(T.Label()),
           eviction_policy: S.String,
         }).pipe(
           T.Http({
@@ -69487,7 +69671,7 @@ function __c1182(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseEvictionPolicyRequest" });
   }
 }
-function __c1183(j: number): any {
+function __c1185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69504,7 +69688,7 @@ function __c1183(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseFirewallRulesRequest" });
   }
 }
-function __c1184(j: number): any {
+function __c1186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69521,7 +69705,7 @@ function __c1184(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseKafkaSchemaConfigRequest" });
   }
 }
-function __c1185(j: number): any {
+function __c1187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69539,7 +69723,7 @@ function __c1185(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseKafkaSchemaSubjectConfigRequest" });
   }
 }
-function __c1186(j: number): any {
+function __c1188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69559,7 +69743,7 @@ function __c1186(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseKafkaTopicRequest" });
   }
 }
-function __c1187(j: number): any {
+function __c1189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69577,7 +69761,7 @@ function __c1187(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseLogsinkRequest" });
   }
 }
-function __c1188(j: number): any {
+function __c1190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69595,7 +69779,7 @@ function __c1188(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseMaintenanceWindowRequest" });
   }
 }
-function __c1189(j: number): any {
+function __c1191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69610,52 +69794,6 @@ function __c1189(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateDatabaseMajorVersionRequest" });
-  }
-}
-function __c1190(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.String),
-          port: S.optional(S.Number),
-          dbname: S.optional(S.String),
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "UpdateDatabaseOnlineMigrationRequestSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          database_cluster_uuid: S.String.pipe(T.Label()),
-          source: __S(38080, __c1190, 0),
-          disable_ssl: S.optional(S.Boolean),
-          ignore_dbs: S.optional(__S(160, __c5, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/databases/{database_cluster_uuid}/online-migration",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDatabaseOnlineMigrationRequest" });
-  }
-}
-function __c1191(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          database_cluster_uuid: S.String.pipe(T.Label()),
-          region: S.String,
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/databases/{database_cluster_uuid}/migrate",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDatabaseRegionRequest" });
   }
 }
 function __c1192(j: number): any {
@@ -69687,6 +69825,52 @@ function __c1194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          host: S.optional(S.String),
+          port: S.optional(S.Number),
+          dbname: S.optional(S.String),
+          username: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "UpdateDatabaseOnlineMigrationRequestSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          database_cluster_uuid: S.String.pipe(T.Label()),
+          source: __S(38208, __c1194, 0),
+          disable_ssl: S.optional(S.Boolean),
+          ignore_dbs: S.optional(__S(160, __c5, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/databases/{database_cluster_uuid}/online-migration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDatabaseOnlineMigrationRequest" });
+  }
+}
+function __c1195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database_cluster_uuid: S.String.pipe(T.Label()),
+          region: S.String,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/databases/{database_cluster_uuid}/migrate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDatabaseRegionRequest" });
+  }
+}
+function __c1196(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           database_cluster_uuid: S.String.pipe(T.Label()),
           sql_mode: S.String,
         }).pipe(
@@ -69699,7 +69883,7 @@ function __c1194(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseSqlModeRequest" });
   }
 }
-function __c1195(j: number): any {
+function __c1197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69714,7 +69898,7 @@ function __c1195(j: number): any {
         S.Struct({
           database_cluster_uuid: S.String.pipe(T.Label()),
           username: S.String.pipe(T.Label()),
-          settings: __S(38240, __c1195, 0),
+          settings: __S(38304, __c1197, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -69725,7 +69909,7 @@ function __c1195(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseUserRequest" });
   }
 }
-function __c1196(j: number): any {
+function __c1198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69751,7 +69935,7 @@ function __c1196(j: number): any {
       ).annotate({ identifier: "UpdateDomainRecordRequest" });
   }
 }
-function __c1197(j: number): any {
+function __c1199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69766,7 +69950,7 @@ function __c1197(j: number): any {
       ).annotate({ identifier: "UpdateFirewallRequest" });
   }
 }
-function __c1198(j: number): any {
+function __c1200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69790,7 +69974,7 @@ function __c1198(j: number): any {
       ).annotate({ identifier: "UpdateFunctionsAccessKeyResponse" });
   }
 }
-function __c1199(j: number): any {
+function __c1201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69806,7 +69990,7 @@ function __c1199(j: number): any {
       ).annotate({ identifier: "UpdateGatewayApprovalRequest" });
   }
 }
-function __c1200(j: number): any {
+function __c1202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69818,7 +70002,7 @@ function __c1200(j: number): any {
       ).annotate({ identifier: "ApprovalDecisionResponse" });
   }
 }
-function __c1201(j: number): any {
+function __c1203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69838,7 +70022,7 @@ function __c1201(j: number): any {
       ).annotate({ identifier: "UpdateGatewaySessionApprovalRequest" });
   }
 }
-function __c1202(j: number): any {
+function __c1204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69874,41 +70058,6 @@ function __c1202(j: number): any {
       ).annotate({ identifier: "UpdateGenaiAgentRequest" });
   }
 }
-function __c1203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agent_uuid: S.String.pipe(T.Label()),
-          api_key_uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateGenaiAgentApiKeyRequest" });
-  }
-}
-function __c1204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          visibility: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/gen-ai/agents/{uuid}/deployment_visibility",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateGenaiAgentDeploymentVisibilityRequest" });
-  }
-}
 function __c1205(j: number): any {
   switch (j) {
     case 0:
@@ -69933,6 +70082,41 @@ function __c1206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agent_uuid: S.String.pipe(T.Label()),
+          api_key_uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateGenaiAgentApiKeyRequest" });
+  }
+}
+function __c1207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          visibility: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/gen-ai/agents/{uuid}/deployment_visibility",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateGenaiAgentDeploymentVisibilityRequest" });
+  }
+}
+function __c1208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agent_uuid: S.String.pipe(T.Label()),
           function_uuid: S.String.pipe(T.Label()),
           description: S.optional(S.String),
           faas_name: S.optional(S.String),
@@ -69950,7 +70134,7 @@ function __c1206(j: number): any {
       ).annotate({ identifier: "UpdateGenaiAgentFunctionRequest" });
   }
 }
-function __c1207(j: number): any {
+function __c1209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69967,7 +70151,7 @@ function __c1207(j: number): any {
       ).annotate({ identifier: "UpdateGenaiAgentsWorkspaceRequest" });
   }
 }
-function __c1208(j: number): any {
+function __c1210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69977,7 +70161,7 @@ function __c1208(j: number): any {
       ).annotate({ identifier: "ApiMoveAgentsToWorkspaceOutput" });
   }
 }
-function __c1209(j: number): any {
+function __c1211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69991,7 +70175,7 @@ function __c1209(j: number): any {
       ).annotate({ identifier: "UpdateGenaiAnthropicApiKeyRequest" });
   }
 }
-function __c1210(j: number): any {
+function __c1212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70020,7 +70204,7 @@ function __c1210(j: number): any {
       ).annotate({ identifier: "ApiUpdateLinkedAgentOutput" });
   }
 }
-function __c1211(j: number): any {
+function __c1213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70039,7 +70223,7 @@ function __c1211(j: number): any {
       ).annotate({ identifier: "UpdateGenaiCustomEvaluationMetricRequest" });
   }
 }
-function __c1212(j: number): any {
+function __c1214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70058,7 +70242,7 @@ function __c1212(j: number): any {
       ).annotate({ identifier: "UpdateGenaiCustomModelMetadataRequest" });
   }
 }
-function __c1213(j: number): any {
+function __c1215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70072,7 +70256,7 @@ function __c1213(j: number): any {
           test_case_uuid: S.String.pipe(T.Label()),
           dataset_uuid: S.optional(S.String),
           description: S.optional(S.String),
-          metrics: S.optional(__S(38816, __c1213, 0)),
+          metrics: S.optional(__S(38880, __c1215, 0)),
           name: S.optional(S.String),
           star_metric: S.optional(__S(13920, __c435, 0)),
         }).pipe(
@@ -70092,7 +70276,7 @@ function __c1213(j: number): any {
       ).annotate({ identifier: "ApiUpdateEvaluationTestCaseOutput" });
   }
 }
-function __c1214(j: number): any {
+function __c1216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70105,38 +70289,6 @@ function __c1214(j: number): any {
           tags: S.optional(__S(160, __c5, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/gen-ai/knowledge_bases/{uuid}", code: 200 })),
       ).annotate({ identifier: "UpdateGenaiKnowledgeBaseRequest" });
-  }
-}
-function __c1215(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          knowledge_base_uuid: S.String.pipe(T.Label()),
-          data_source_uuid: S.String.pipe(T.Label()),
-          chunking_algorithm: S.optional(S.String),
-          chunking_options: S.optional(__S(36960, __c1155, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateGenaiKnowledgeBaseDataSourceRequest" });
-  }
-}
-function __c1216(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          api_key_uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/v2/gen-ai/models/api_keys/{api_key_uuid}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateGenaiModelApiKeyRequest" });
   }
 }
 function __c1217(j: number): any {
@@ -70161,6 +70313,38 @@ function __c1218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          knowledge_base_uuid: S.String.pipe(T.Label()),
+          data_source_uuid: S.String.pipe(T.Label()),
+          chunking_algorithm: S.optional(S.String),
+          chunking_options: S.optional(__S(36960, __c1155, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateGenaiKnowledgeBaseDataSourceRequest" });
+  }
+}
+function __c1219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          api_key_uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/v2/gen-ai/models/api_keys/{api_key_uuid}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateGenaiModelApiKeyRequest" });
+  }
+}
+function __c1220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           eval_run_uuid: S.String.pipe(T.Label()),
           name: S.optional(S.String),
         }).pipe(
@@ -70173,7 +70357,7 @@ function __c1218(j: number): any {
       ).annotate({ identifier: "UpdateGenaiModelEvaluationRunRequest" });
   }
 }
-function __c1219(j: number): any {
+function __c1221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70194,7 +70378,7 @@ function __c1219(j: number): any {
       ).annotate({ identifier: "ApiUpdateModelRouterOutput" });
   }
 }
-function __c1220(j: number): any {
+function __c1222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70206,7 +70390,7 @@ function __c1220(j: number): any {
       ).annotate({ identifier: "UpdateGenaiOpenaiApiKeyRequest" });
   }
 }
-function __c1221(j: number): any {
+function __c1223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70220,7 +70404,7 @@ function __c1221(j: number): any {
       ).annotate({ identifier: "UpdateGenaiScenarioSetRequest" });
   }
 }
-function __c1222(j: number): any {
+function __c1224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70231,7 +70415,7 @@ function __c1222(j: number): any {
       ).annotate({ identifier: "UpdateGenaiSimulationRunRequest" });
   }
 }
-function __c1223(j: number): any {
+function __c1225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70245,7 +70429,7 @@ function __c1223(j: number): any {
       ).annotate({ identifier: "UpdateGenaiWorkspaceRequest" });
   }
 }
-function __c1224(j: number): any {
+function __c1226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70260,14 +70444,14 @@ function __c1224(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          session: S.optional(__S(41190, __c1287, 6)),
+          session: S.optional(__S(41254, __c1289, 6)),
           outcome: S.optional(S.String),
           warnings: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "PatchSessionResponse" });
   }
 }
-function __c1225(j: number): any {
+function __c1227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70279,31 +70463,6 @@ function __c1225(j: number): any {
           T.Http({ method: "PUT", uri: "/v2/harness-runtime/templates/{template_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateHarnessTemplateRequest" });
-  }
-}
-function __c1226(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          image_id: S.Number.pipe(T.Label()),
-          name: S.optional(S.String),
-          distribution: S.optional(S.String),
-          description: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/v2/images/{image_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateImageRequest" });
-  }
-}
-function __c1227(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          spec: __S(934, __c29, 6),
-          status: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/v2/insights/alert-rules/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateInsightAlertRuleRequest" });
   }
 }
 function __c1228(j: number): any {
@@ -70341,13 +70500,38 @@ function __c1230(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          image_id: S.Number.pipe(T.Label()),
+          name: S.optional(S.String),
+          distribution: S.optional(S.String),
+          description: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/images/{image_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateImageRequest" });
+  }
+}
+function __c1231(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          spec: __S(934, __c29, 6),
+          status: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/insights/alert-rules/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateInsightAlertRuleRequest" });
+  }
+}
+function __c1232(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           uuid: S.String.pipe(T.Label()),
           spec: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v2/insights/dashboards/{uuid}", code: 200 })),
       ).annotate({ identifier: "UpdateInsightDashboardRequest" });
   }
 }
-function __c1231(j: number): any {
+function __c1233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70363,7 +70547,7 @@ function __c1231(j: number): any {
       ).annotate({ identifier: "UpdateInsightNotificationChannelRequest" });
   }
 }
-function __c1232(j: number): any {
+function __c1234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70383,7 +70567,7 @@ function __c1232(j: number): any {
       ).annotate({ identifier: "UpdateInsightResourceSignalsRequest" });
   }
 }
-function __c1233(j: number): any {
+function __c1235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70413,7 +70597,7 @@ function __c1233(j: number): any {
       ).annotate({ identifier: "UpdateKubernetesClusterRequest" });
   }
 }
-function __c1234(j: number): any {
+function __c1236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70438,7 +70622,7 @@ function __c1234(j: number): any {
       ).annotate({ identifier: "UpdateKubernetesNodePoolRequest" });
   }
 }
-function __c1235(j: number): any {
+function __c1237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70449,7 +70633,7 @@ function __c1235(j: number): any {
       ).annotate({ identifier: "UpdateLoadBalancerRequest" });
   }
 }
-function __c1236(j: number): any {
+function __c1238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70467,7 +70651,7 @@ function __c1236(j: number): any {
       ).annotate({ identifier: "UpdateMcpServerToolsRequest" });
   }
 }
-function __c1237(j: number): any {
+function __c1239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70483,44 +70667,6 @@ function __c1237(j: number): any {
           microvm: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "UpdateMicrovmResponse" });
-  }
-}
-function __c1238(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          alert_uuid: S.String.pipe(T.Label()),
-          alerts: __S(1954, __c61, 2),
-          compare: S.String,
-          description: S.String,
-          enabled: S.Boolean,
-          entities: __S(160, __c5, 0),
-          tags: __S(160, __c5, 0),
-          type: S.String,
-          value: S.Number,
-          window: S.String,
-        }).pipe(T.Http({ method: "PUT", uri: "/v2/monitoring/alerts/{alert_uuid}", code: 200 })),
-      ).annotate({ identifier: "UpdateMonitoringAlertPolicyRequest" });
-  }
-}
-function __c1239(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destination_uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          type: S.String,
-          config: __S(2176, __c68, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v2/monitoring/sinks/destinations/{destination_uuid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateMonitoringDestinationRequest" });
   }
 }
 function __c1240(j: number): any {
@@ -70545,6 +70691,44 @@ function __c1241(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          alert_uuid: S.String.pipe(T.Label()),
+          alerts: __S(1954, __c61, 2),
+          compare: S.String,
+          description: S.String,
+          enabled: S.Boolean,
+          entities: __S(160, __c5, 0),
+          tags: __S(160, __c5, 0),
+          type: S.String,
+          value: S.Number,
+          window: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/monitoring/alerts/{alert_uuid}", code: 200 })),
+      ).annotate({ identifier: "UpdateMonitoringAlertPolicyRequest" });
+  }
+}
+function __c1242(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination_uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          type: S.String,
+          config: __S(2176, __c68, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/monitoring/sinks/destinations/{destination_uuid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateMonitoringDestinationRequest" });
+  }
+}
+function __c1243(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.String,
           description: S.String,
@@ -70555,7 +70739,7 @@ function __c1241(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c1242(j: number): any {
+function __c1244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70569,7 +70753,7 @@ function __c1242(j: number): any {
       ).annotate({ identifier: "UpdateProjectDefaultRequest" });
   }
 }
-function __c1243(j: number): any {
+function __c1245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70592,7 +70776,7 @@ function __c1243(j: number): any {
       ).annotate({ identifier: "UpdateProviderCredentialsRequest" });
   }
 }
-function __c1244(j: number): any {
+function __c1246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70610,7 +70794,7 @@ function __c1244(j: number): any {
       ).annotate({ identifier: "UpdateRegistryGarbageCollectionRequest" });
   }
 }
-function __c1245(j: number): any {
+function __c1247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70626,7 +70810,7 @@ function __c1245(j: number): any {
       ).annotate({ identifier: "UpdateRegistrySubscriptionResponse" });
   }
 }
-function __c1246(j: number): any {
+function __c1248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70638,7 +70822,7 @@ function __c1246(j: number): any {
       ).annotate({ identifier: "UpdateSandboxTemplateRequest" });
   }
 }
-function __c1247(j: number): any {
+function __c1249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70651,7 +70835,7 @@ function __c1247(j: number): any {
       ).annotate({ identifier: "UpdateSecuritySecretRequest" });
   }
 }
-function __c1248(j: number): any {
+function __c1250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70667,39 +70851,7 @@ function __c1248(j: number): any {
       ).annotate({ identifier: "UpdateSecuritySettingsPlanResponse" });
   }
 }
-function __c1249(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environment_id: S.String.pipe(T.Label()),
-          enabled: S.Boolean,
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/consent/{environment_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateSignalConsentRequest" });
-  }
-}
-function __c1250(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          consent: __S(33248, __c1039, 0),
-        }),
-      ).annotate({ identifier: "UpdateSignalConsentResponse" });
-  }
-}
 function __c1251(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.String.pipe(T.Query()),
-          enabled: S.Boolean,
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/consent", code: 200 })),
-      ).annotate({ identifier: "UpdateSignalTeamConsentRequest" });
-  }
-}
-function __c1252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70711,7 +70863,7 @@ function __c1252(j: number): any {
       ).annotate({ identifier: "CreateGenaiScheduledIndexingRequest" });
   }
 }
-function __c1253(j: number): any {
+function __c1252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70730,17 +70882,49 @@ function __c1253(j: number): any {
       ).annotate({ identifier: "ApiScheduledIndexingInfo" });
   }
 }
+function __c1253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          indexing_info: __S(40064, __c1252, 0),
+        }),
+      ).annotate({ identifier: "ApiCreateScheduledIndexingOutput" });
+  }
+}
 function __c1254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          indexing_info: __S(40096, __c1253, 0),
-        }),
-      ).annotate({ identifier: "ApiCreateScheduledIndexingOutput" });
+          environment_id: S.String.pipe(T.Label()),
+          enabled: S.Boolean,
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/consent/{environment_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateSignalConsentRequest" });
   }
 }
 function __c1255(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          consent: __S(33248, __c1039, 0),
+        }),
+      ).annotate({ identifier: "UpdateSignalConsentResponse" });
+  }
+}
+function __c1256(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String.pipe(T.Query()),
+          enabled: S.Boolean,
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/consent", code: 200 })),
+      ).annotate({ identifier: "UpdateSignalTeamConsentRequest" });
+  }
+}
+function __c1257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70752,7 +70936,7 @@ function __c1255(j: number): any {
       ).annotate({ identifier: "UpdateSpacesKeyRequest" });
   }
 }
-function __c1256(j: number): any {
+function __c1258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70763,7 +70947,7 @@ function __c1256(j: number): any {
       ).annotate({ identifier: "UpdateSshKeyRequest" });
   }
 }
-function __c1257(j: number): any {
+function __c1259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70786,7 +70970,7 @@ function __c1257(j: number): any {
       ).annotate({ identifier: "UpdateUptimeAlertRequest" });
   }
 }
-function __c1258(j: number): any {
+function __c1260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70801,7 +70985,7 @@ function __c1258(j: number): any {
       ).annotate({ identifier: "UpdateUptimeCheckRequest" });
   }
 }
-function __c1259(j: number): any {
+function __c1261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70813,7 +70997,7 @@ function __c1259(j: number): any {
       ).annotate({ identifier: "UpdateVectorDatabaseRequest" });
   }
 }
-function __c1260(j: number): any {
+function __c1262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70823,7 +71007,7 @@ function __c1260(j: number): any {
       ).annotate({ identifier: "VectordbUpdateVectorDBResponse" });
   }
 }
-function __c1261(j: number): any {
+function __c1263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70834,7 +71018,7 @@ function __c1261(j: number): any {
       ).annotate({ identifier: "UpdateVectorDatabaseTagsRequest" });
   }
 }
-function __c1262(j: number): any {
+function __c1264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70847,7 +71031,7 @@ function __c1262(j: number): any {
       ).annotate({ identifier: "UpdateVpcRequest" });
   }
 }
-function __c1263(j: number): any {
+function __c1265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70858,14 +71042,14 @@ function __c1263(j: number): any {
         }),
       ).annotate({ identifier: "UpdateVpcnatgatewayRequestVpcsItem" });
     case 1:
-      return S.Array(__S(40416, __c1263, 0));
+      return S.Array(__S(40480, __c1265, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.String,
           size: S.Number,
-          vpcs: S.optional(__S(40417, __c1263, 1)),
+          vpcs: S.optional(__S(40481, __c1265, 1)),
           udp_timeout_seconds: S.optional(S.Number),
           icmp_timeout_seconds: S.optional(S.Number),
           tcp_timeout_seconds: S.optional(S.Number),
@@ -70876,7 +71060,7 @@ function __c1263(j: number): any {
         S.Struct({
           name: S.String,
           size: S.Number,
-          vpcs: S.optional(__S(40417, __c1263, 1)),
+          vpcs: S.optional(__S(40481, __c1265, 1)),
           udp_timeout_seconds: S.optional(S.Number),
           icmp_timeout_seconds: S.optional(S.Number),
           tcp_timeout_seconds: S.optional(S.Number),
@@ -70885,43 +71069,9 @@ function __c1263(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          vpc_nat_gateway: __S(40419, __c1263, 3),
+          vpc_nat_gateway: __S(40483, __c1265, 3),
         }),
       ).annotate({ identifier: "UpdateVpcnatgatewayResponse" });
-  }
-}
-function __c1264(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "PUT", uri: "/<upload_url>", code: 200 })),
-      ).annotate({ identifier: "UploadInferenceBatchFileRequest" });
-  }
-}
-function __c1265(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          microvm_id: S.String.pipe(T.Label()),
-          path: S.String.pipe(T.Query()),
-          mode: S.optional(S.String.pipe(T.Query())),
-          uid: S.optional(S.Number.pipe(T.Query())),
-          gid: S.optional(S.Number.pipe(T.Query())),
-          sha256: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "PUT", uri: "/v2/microvms/{microvm_id}/files", code: 200 })),
-      ).annotate({ identifier: "UploadMicrovmFileRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          size_bytes: S.Number,
-          sha256: S.String,
-          mode: S.optional(S.String),
-          uid: S.optional(S.Number),
-          gid: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FileInfo" });
   }
 }
 function __c1266(j: number): any {
@@ -71034,6 +71184,40 @@ function __c1270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "PUT", uri: "/<upload_url>", code: 200 })),
+      ).annotate({ identifier: "UploadInferenceBatchFileRequest" });
+  }
+}
+function __c1271(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          microvm_id: S.String.pipe(T.Label()),
+          path: S.String.pipe(T.Query()),
+          mode: S.optional(S.String.pipe(T.Query())),
+          uid: S.optional(S.Number.pipe(T.Query())),
+          gid: S.optional(S.Number.pipe(T.Query())),
+          sha256: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/microvms/{microvm_id}/files", code: 200 })),
+      ).annotate({ identifier: "UploadMicrovmFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          size_bytes: S.Number,
+          sha256: S.String,
+          mode: S.optional(S.String),
+          uid: S.optional(S.Number),
+          gid: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FileInfo" });
+  }
+}
+function __c1272(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           spec: __S(21952, __c686, 0),
           app_id: S.optional(S.String),
@@ -71053,7 +71237,7 @@ function __c1270(j: number): any {
       ).annotate({ identifier: "AppProposeResponse" });
   }
 }
-function __c1271(j: number): any {
+function __c1273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71072,18 +71256,18 @@ function __c1271(j: number): any {
         }),
       ).annotate({ identifier: "ValidateAppRollbackResponseError" });
     case 2:
-      return S.Array(__S(40673, __c1271, 1));
+      return S.Array(__S(40737, __c1273, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           valid: S.optional(S.Boolean),
-          error: S.optional(__S(40673, __c1271, 1)),
-          warnings: S.optional(__S(40674, __c1271, 2)),
+          error: S.optional(__S(40737, __c1273, 1)),
+          warnings: S.optional(__S(40738, __c1273, 2)),
         }),
       ).annotate({ identifier: "ValidateAppRollbackResponse" });
   }
 }
-function __c1272(j: number): any {
+function __c1274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71108,7 +71292,7 @@ function __c1272(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rule: S.optional(__S(40705, __c1272, 1)),
+          rule: S.optional(__S(40769, __c1274, 1)),
           verdict: S.optional(S.String),
           rendered: S.optional(S.String),
           reason: S.optional(S.String),
@@ -71116,7 +71300,7 @@ function __c1272(j: number): any {
         }),
       ).annotate({ identifier: "RuleVerdict" });
     case 3:
-      return S.Array(__S(40706, __c1272, 2));
+      return S.Array(__S(40770, __c1274, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -71127,12 +71311,12 @@ function __c1272(j: number): any {
           defaultActionVerdict: S.optional(S.String),
           defaultActionRendered: S.optional(S.String),
           defaultActionReason: S.optional(S.String),
-          verdicts: S.optional(__S(40707, __c1272, 3)),
+          verdicts: S.optional(__S(40771, __c1274, 3)),
         }),
       ).annotate({ identifier: "ValidationResult" });
   }
 }
-function __c1273(j: number): any {
+function __c1275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71148,7 +71332,7 @@ function __c1273(j: number): any {
       ).annotate({ identifier: "ValidateOutputViewRequest" });
   }
 }
-function __c1274(j: number): any {
+function __c1276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71158,7 +71342,7 @@ function __c1274(j: number): any {
       ).annotate({ identifier: "ValidateRegistryNameRequest" });
   }
 }
-function __c1275(j: number): any {
+function __c1277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71183,7 +71367,7 @@ function __c1275(j: number): any {
       ).annotate({ identifier: "VectordbGetRestoreStatusResponse" });
   }
 }
-function __c1276(j: number): any {
+function __c1278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71194,7 +71378,7 @@ function __c1276(j: number): any {
       ).annotate({ identifier: "VectorDatabasesPostResizeRequest" });
   }
 }
-function __c1277(j: number): any {
+function __c1279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71218,7 +71402,7 @@ function __c1277(j: number): any {
       ).annotate({ identifier: "VectordbRestoreBackupResponse" });
   }
 }
-function __c1278(j: number): any {
+function __c1280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71230,7 +71414,7 @@ function __c1278(j: number): any {
       ).annotate({ identifier: "CreateGenaiWorkspaceRequest" });
   }
 }
-function __c1279(j: number): any {
+function __c1281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71240,7 +71424,7 @@ function __c1279(j: number): any {
       ).annotate({ identifier: "ApiCreateWorkspaceOutput" });
   }
 }
-function __c1280(j: number): any {
+function __c1282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71252,7 +71436,7 @@ function __c1280(j: number): any {
       ).annotate({ identifier: "CreateHarnessConfigRequest" });
   }
 }
-function __c1281(j: number): any {
+function __c1283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71272,7 +71456,7 @@ function __c1281(j: number): any {
         }),
       ).annotate({ identifier: "PermissionRule" });
     case 2:
-      return S.Array(__S(40993, __c1281, 1));
+      return S.Array(__S(41057, __c1283, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -71291,9 +71475,9 @@ function __c1281(j: number): any {
       return S.suspend(() =>
         S.Struct({
           defaultAction: S.optional(S.String),
-          rules: S.optional(__S(40994, __c1281, 2)),
-          filesystem: S.optional(__S(40995, __c1281, 3)),
-          network: S.optional(__S(40996, __c1281, 4)),
+          rules: S.optional(__S(41058, __c1283, 2)),
+          filesystem: S.optional(__S(41059, __c1283, 3)),
+          network: S.optional(__S(41060, __c1283, 4)),
         }),
       ).annotate({ identifier: "Permissions" });
     case 6:
@@ -71307,7 +71491,7 @@ function __c1281(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adapter: S.String,
-          custom: S.optional(__S(40998, __c1281, 6)),
+          custom: S.optional(__S(41062, __c1283, 6)),
           config: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "AgentManifestSpecRuntime" });
@@ -71330,7 +71514,7 @@ function __c1281(j: number): any {
         }),
       ).annotate({ identifier: "AgentManifestSpecSandboxMountsItem" });
     case 10:
-      return S.Array(__S(41001, __c1281, 9));
+      return S.Array(__S(41065, __c1283, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -71338,11 +71522,11 @@ function __c1281(j: number): any {
         }),
       ).annotate({ identifier: "AgentManifestSpecSandboxEgressAllowItem" });
     case 12:
-      return S.Array(__S(41003, __c1281, 11));
+      return S.Array(__S(41067, __c1283, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          allow: S.optional(__S(41004, __c1281, 12)),
+          allow: S.optional(__S(41068, __c1283, 12)),
           allowIps: S.optional(__S(160, __c5, 0)),
           vpcUuid: S.optional(S.String),
           subnetUuid: S.optional(S.String),
@@ -71357,8 +71541,8 @@ function __c1281(j: number): any {
           idleTimeoutSeconds: S.optional(S.Number),
           maxLifetimeSeconds: S.optional(S.Number),
           sizeSlug: S.optional(S.String),
-          mounts: S.optional(__S(41002, __c1281, 10)),
-          egress: S.optional(__S(41005, __c1281, 13)),
+          mounts: S.optional(__S(41066, __c1283, 10)),
+          egress: S.optional(__S(41069, __c1283, 13)),
         }),
       ).annotate({ identifier: "AgentManifestSpecSandbox" });
     case 15:
@@ -71384,15 +71568,15 @@ function __c1281(j: number): any {
           url: S.optional(S.String),
           tools: S.optional(__S(160, __c5, 0)),
           preloadTools: S.optional(__S(160, __c5, 0)),
-          auth: S.optional(__S(41008, __c1281, 16)),
+          auth: S.optional(__S(41072, __c1283, 16)),
         }),
       ).annotate({ identifier: "AgentManifestSpecToolsMcpServersItem" });
     case 18:
-      return S.Array(__S(41009, __c1281, 17));
+      return S.Array(__S(41073, __c1283, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          mcpServers: S.optional(__S(41010, __c1281, 18)),
+          mcpServers: S.optional(__S(41074, __c1283, 18)),
           bundle: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentManifestSpecTools" });
@@ -71408,7 +71592,7 @@ function __c1281(j: number): any {
         }),
       ).annotate({ identifier: "AgentManifestSpecSkillsItem" });
     case 21:
-      return S.Array(__S(41012, __c1281, 20));
+      return S.Array(__S(41076, __c1283, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -71429,7 +71613,7 @@ function __c1281(j: number): any {
         }),
       ).annotate({ identifier: "AgentManifestSpecSecretsItem" });
     case 24:
-      return S.Array(__S(41015, __c1281, 23));
+      return S.Array(__S(41079, __c1283, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -71442,7 +71626,7 @@ function __c1281(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          budget: S.optional(__S(41017, __c1281, 25)),
+          budget: S.optional(__S(41081, __c1283, 25)),
         }),
       ).annotate({ identifier: "AgentManifestSpecDefaults" });
     case 27:
@@ -71457,25 +71641,25 @@ function __c1281(j: number): any {
           minReplicas: S.optional(S.Number),
           maxReplicas: S.optional(S.Number),
           targetConcurrency: S.optional(S.Number),
-          scaleToZero: S.optional(__S(41019, __c1281, 27)),
+          scaleToZero: S.optional(__S(41083, __c1283, 27)),
         }),
       ).annotate({ identifier: "AgentManifestSpecServing" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(40997, __c1281, 5)),
+          permissions: S.optional(__S(41061, __c1283, 5)),
           mode: S.optional(S.String),
-          runtime: __S(40999, __c1281, 7),
-          workspace: S.optional(__S(41000, __c1281, 8)),
-          sandbox: S.optional(__S(41006, __c1281, 14)),
-          model: S.optional(__S(41007, __c1281, 15)),
-          tools: S.optional(__S(41011, __c1281, 19)),
-          skills: S.optional(__S(41013, __c1281, 21)),
+          runtime: __S(41063, __c1283, 7),
+          workspace: S.optional(__S(41064, __c1283, 8)),
+          sandbox: S.optional(__S(41070, __c1283, 14)),
+          model: S.optional(__S(41071, __c1283, 15)),
+          tools: S.optional(__S(41075, __c1283, 19)),
+          skills: S.optional(__S(41077, __c1283, 21)),
           env: S.optional(__S(13760, __c430, 0)),
-          memory: S.optional(__S(41014, __c1281, 22)),
-          secrets: S.optional(__S(41016, __c1281, 24)),
-          defaults: S.optional(__S(41018, __c1281, 26)),
-          serving: S.optional(__S(41020, __c1281, 28)),
+          memory: S.optional(__S(41078, __c1283, 22)),
+          secrets: S.optional(__S(41080, __c1283, 24)),
+          defaults: S.optional(__S(41082, __c1283, 26)),
+          serving: S.optional(__S(41084, __c1283, 28)),
         }),
       ).annotate({ identifier: "AgentManifestSpec" });
     case 30:
@@ -71483,8 +71667,8 @@ function __c1281(j: number): any {
         S.Struct({
           apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
-          metadata: S.optional(__S(40992, __c1281, 0)),
-          spec: S.optional(__S(41021, __c1281, 29)),
+          metadata: S.optional(__S(41056, __c1283, 0)),
+          spec: S.optional(__S(41085, __c1283, 29)),
         }),
       ).annotate({ identifier: "AgentManifest" });
     case 31:
@@ -71497,35 +71681,35 @@ function __c1281(j: number): any {
       ).annotate({ identifier: "AgentConfigCredentialSlot" });
   }
 }
-function __c1282(j: number): any {
+function __c1284(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(41023, __c1281, 31));
+      return S.Array(__S(41087, __c1283, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           agentspec_schema_version: S.String,
-          manifest: __S(41022, __c1281, 30),
+          manifest: __S(41086, __c1283, 30),
           content_hash: S.String,
           insights: S.optional(__S(30848, __c964, 0)),
           created_by: S.String,
           created_at: S.String,
           updated_at: S.String,
-          credentials: S.optional(__S(41024, __c1282, 0)),
+          credentials: S.optional(__S(41088, __c1284, 0)),
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: __S(41025, __c1282, 1),
+          config: __S(41089, __c1284, 1),
         }),
       ).annotate({ identifier: "AgentConfigResponse" });
   }
 }
-function __c1283(j: number): any {
+function __c1285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71543,7 +71727,7 @@ function __c1283(j: number): any {
       ).annotate({ identifier: "CreateHarnessProviderConnectionRequest" });
   }
 }
-function __c1284(j: number): any {
+function __c1286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71564,12 +71748,12 @@ function __c1284(j: number): any {
           deletion_protected: S.optional(S.Boolean),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
-          oauth: S.optional(__S(41088, __c1284, 0)),
+          oauth: S.optional(__S(41152, __c1286, 0)),
         }),
       ).annotate({ identifier: "ProviderConnection" });
   }
 }
-function __c1285(j: number): any {
+function __c1287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71583,13 +71767,13 @@ function __c1285(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connection: S.optional(__S(41089, __c1284, 1)),
-          authorization: S.optional(__S(41120, __c1285, 0)),
+          connection: S.optional(__S(41153, __c1286, 1)),
+          authorization: S.optional(__S(41184, __c1287, 0)),
         }),
       ).annotate({ identifier: "ProviderConnectionResponse" });
   }
 }
-function __c1286(j: number): any {
+function __c1288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71606,12 +71790,12 @@ function __c1286(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          session: __S(41190, __c1287, 6),
+          session: __S(41254, __c1289, 6),
         }),
       ).annotate({ identifier: "DefinitionsCreateSessionResponse" });
   }
 }
-function __c1287(j: number): any {
+function __c1289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71633,18 +71817,18 @@ function __c1287(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.String),
-          rules: S.optional(__S(41184, __c1287, 0)),
+          rules: S.optional(__S(41248, __c1289, 0)),
         }),
       ).annotate({ identifier: "SessionConfigPermissionsChanges" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tools: S.optional(__S(41184, __c1287, 0)),
-          env: S.optional(__S(41184, __c1287, 0)),
-          secrets: S.optional(__S(41184, __c1287, 0)),
-          egress: S.optional(__S(41185, __c1287, 1)),
-          permissions: S.optional(__S(41186, __c1287, 2)),
-          skills: S.optional(__S(41184, __c1287, 0)),
+          tools: S.optional(__S(41248, __c1289, 0)),
+          env: S.optional(__S(41248, __c1289, 0)),
+          secrets: S.optional(__S(41248, __c1289, 0)),
+          egress: S.optional(__S(41249, __c1289, 1)),
+          permissions: S.optional(__S(41250, __c1289, 2)),
+          skills: S.optional(__S(41248, __c1289, 0)),
         }),
       ).annotate({ identifier: "SessionConfigChanges" });
     case 4:
@@ -71655,7 +71839,7 @@ function __c1287(j: number): any {
           kind: S.optional(S.String),
           state: S.optional(S.String),
           sections: S.optional(__S(160, __c5, 0)),
-          changes: S.optional(__S(41187, __c1287, 3)),
+          changes: S.optional(__S(41251, __c1289, 3)),
           error: S.optional(S.String),
           reverted: S.optional(S.Boolean),
           detail: S.optional(S.String),
@@ -71705,16 +71889,16 @@ function __c1287(j: number): any {
           openai_environment_id: S.optional(S.String),
           region: S.optional(S.String),
           workspace_id: S.optional(S.String),
-          update: S.optional(__S(41188, __c1287, 4)),
+          update: S.optional(__S(41252, __c1289, 4)),
           config_drifted: S.optional(S.Boolean),
-          config_diff: S.optional(__S(41187, __c1287, 3)),
+          config_diff: S.optional(__S(41251, __c1289, 3)),
           manifest: S.optional(__S(64, __c2, 0)),
-          mutability: S.optional(__S(41189, __c1287, 5)),
+          mutability: S.optional(__S(41253, __c1289, 5)),
         }),
       ).annotate({ identifier: "DefinitionsSession" });
   }
 }
-function __c1288(j: number): any {
+function __c1290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71731,17 +71915,17 @@ function __c1288(j: number): any {
       ).annotate({ identifier: "CreateHarnessSessionCheckpointRequest" });
   }
 }
-function __c1289(j: number): any {
+function __c1291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          checkpoint: S.optional(__S(41280, __c1290, 0)),
+          checkpoint: S.optional(__S(41344, __c1292, 0)),
         }),
       ).annotate({ identifier: "CreateCheckpointResponse" });
   }
 }
-function __c1290(j: number): any {
+function __c1292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71759,7 +71943,7 @@ function __c1290(j: number): any {
       ).annotate({ identifier: "Checkpoint" });
   }
 }
-function __c1291(j: number): any {
+function __c1293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71778,15 +71962,15 @@ function __c1291(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessions: S.optional(__S(41344, __c1292, 0)),
+          sessions: S.optional(__S(41408, __c1294, 0)),
         }),
       ).annotate({ identifier: "ForkSessionResponse" });
   }
 }
-function __c1292(j: number): any {
+function __c1294(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(41190, __c1287, 6));
+      return S.Array(__S(41254, __c1289, 6));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -92,6 +92,8 @@ export type AutoresearchPipelineStatusEnum =
   | "converged"
   | "paused"
   | "archived";
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -110,6 +112,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -216,6 +220,8 @@ export interface AutoresearchPipeline {
   training_phase: TrainingPhaseEnum;
   /** Start of the UTC day from which the daily sweep can start the next scheduled research run. Null when research_interval_days is null. */
   next_research_at: string | null;
+  /** How many research runs in a row failed, when they push next_research_at back. From the second failed run, each failure doubles the gap to the next scheduled run, up to 28 days. A completed run ends the backoff. Null when the schedule is not backing off. */
+  research_backoff_failed_runs: number | null;
   /** Why the best model of the newest completed training run did not go live, for example a failed fit or a failed scorability check. Set only while the pipeline is bootstrapping with no champion. */
   not_promoted_reason: string | null;
   /** Target AUC threshold. Training stops early if this score is reached. */
@@ -394,6 +400,17 @@ export type AutoresearchTrainingRunVerdictEnum =
   | "refresh_only"
   | "wait_for_outcomes"
   | "needs_attention";
+/** Facts the backend computed from its own rows when the run completed, to check the agent's verdict against. */
+export interface AutoresearchResearchEvidence {
+  /** Completed research runs since the last run that promoted a model that beat the champion, this run included. A run that only refreshed the champion is not a gain. Rescue runs do not count. */
+  research_runs_since_gain: number;
+  /** Prediction dates with a realized result for the champion after this run. */
+  champion_validated_dates: number;
+  /** UTC date on which the champion's first prediction date matures and can be checked against real outcomes. Null once the champion has a validated date. */
+  first_outcome_due: string | null;
+  /** Failed research runs in a row just before this run. Rescue runs do not count. */
+  consecutive_failed_runs: number;
+}
 /** * `kept` - Kept * `discarded` - Discarded * `crashed` - Crashed */
 export type AutoresearchIterationStatusEnum = "kept" | "discarded" | "crashed";
 /** Keyword arguments for the estimator's constructor; null or absent means the defaults. */
@@ -469,6 +486,8 @@ export interface AutoresearchTrainingRun {
   verdict_reason: string | null;
   /** Days until the next research run, as the agent suggested it. Advice only. Null when not given. */
   verdict_next_run_in_days: number | null;
+  /** Facts the backend computed about the pipeline's research when this run completed. Null until the run completes, and for runs completed before the evidence existed or whose evidence could not be computed. */
+  research_evidence: AutoresearchResearchEvidence | null;
   /** Per-iteration breakdown -- every recipe the agent tried this run, kept or discarded, with its model spec, holdout/train AUC, and one-line rationale. Ordered by iteration_number. */
   iterations: AutoresearchTrainingRunIterationsList;
   /** Error message if the run failed. */
@@ -1687,7 +1706,7 @@ export const autoresearchTrainingRunsStopCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(752, __c47, 0) as any as S.Schema<AutoresearchTrainingRunsStopCreateRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1849,7 +1868,7 @@ export const createAutoresearchTrain: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<CreateAutoresearchTrainRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1867,7 +1886,7 @@ export const createAutoresearchTrainingRun: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<CreateAutoresearchTrainingRunRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1885,7 +1904,7 @@ export const createAutoresearchTrainingRunsComplete: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<CreateAutoresearchTrainingRunsCompleteRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2069,7 +2088,7 @@ export const getAutoresearchTrainingRun: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(496, __c31, 0) as any as S.Schema<GetAutoresearchTrainingRunRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3023,6 +3042,7 @@ function __c28(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
@@ -3091,6 +3111,7 @@ function __c29(j: number): any {
           effective_agent_reasoning_effort: S.NullOr(S.String),
           training_phase: S.String,
           next_research_at: S.NullOr(S.String),
+          research_backoff_failed_runs: S.NullOr(S.Number),
           not_promoted_reason: S.NullOr(S.String),
           success_auc: S.optional(S.NullOr(S.Number)),
           plateau_iterations: S.optional(S.Number),
@@ -3393,7 +3414,7 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListAutoresearchTrainingRunsRequest" });
     case 1:
-      return S.Array(__S(818, __c51, 2));
+      return S.Array(__S(819, __c51, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3664,6 +3685,15 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          research_runs_since_gain: S.Number,
+          champion_validated_dates: S.Number,
+          first_outcome_due: S.NullOr(S.String),
+          consecutive_failed_runs: S.Number,
+        }),
+      ).annotate({ identifier: "AutoresearchResearchEvidence" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           iteration_number: S.Number,
           status: S.String,
           holdout_score: S.optional(S.NullOr(S.Number)),
@@ -3674,9 +3704,9 @@ function __c51(j: number): any {
           model_spec: __S(784, __c49, 0),
         }),
       ).annotate({ identifier: "IterationTrail" });
-    case 1:
-      return S.Array(__S(816, __c51, 0));
     case 2:
+      return S.Array(__S(817, __c51, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3700,7 +3730,8 @@ function __c51(j: number): any {
           verdict: S.NullOr(S.String),
           verdict_reason: S.NullOr(S.String),
           verdict_next_run_in_days: S.NullOr(S.Number),
-          iterations: __S(817, __c51, 1),
+          research_evidence: S.NullOr(__S(816, __c51, 0)),
+          iterations: __S(818, __c51, 2),
           error: S.String,
           started_at: S.NullOr(S.String),
           completed_at: S.NullOr(S.String),

@@ -1730,25 +1730,33 @@ export type BackupInfoList = Array<BackupInfo>;
 export interface ListBackupsResponse {
   backups: BackupInfoList;
 }
+export type BillingActivityGranularity =
+  | "BILLING_ACTIVITY_GRANULARITY_UNSPECIFIED"
+  | "BILLING_ACTIVITY_GRANULARITY_DAY"
+  | "BILLING_ACTIVITY_GRANULARITY_FIFTEEN_MINUTES";
 export interface ListBillingActivityRequest {
   /** as GetOrgUsageRequest.org */
   org?: string | undefined;
-  /** Optional window on created_at, unix seconds [since, until); both 0 = the whole history. */
+  /** Optional window, unix seconds [since, until); both 0 = the whole history. In daily granularity, any UTC day overlapping [since, until) is included so mid-day windows never hide usage; non-usage entries use [since, until) as given. In 15m granularity, [since, until) bounds each bucket's start. */
   since?: string | undefined;
   until?: string | undefined;
   /** The previous response's next_page_token, unchanged; "" = the newest page. */
   pageToken?: string | undefined;
   /** Entries per page; 0 = 500, at most 1000. */
   pageSize?: number | undefined;
+  /** Usage charge granularity; unspecified defaults to daily (one entry per UTC day). */
+  granularity?: BillingActivityGranularity | (string & {}) | undefined;
 }
 export interface BillingActivityEntry {
   entryId: string;
-  /** 'usage_charge' (one org-wide charge per 15 minutes) | 'topup' | 'grant' | 'signup' | 'promo' | 'adjustment' | 'operator_credit'. New kinds may appear; show an unknown one as-is. */
+  /** 'usage_charge' | 'topup' | 'grant' | 'signup' | 'promo' | 'adjustment' | 'operator_credit'. New kinds may appear; show an unknown one as-is. In daily granularity, a 'usage_charge' entry summarizes one UTC day (entry_id 'usage-day:<org>:<YYYY-MM-DD>', created_at = that day's UTC midnight). Today's daily entry is NOT final until the UTC day finishes: the same entry_id returns with a larger amount_micro and charges count on each read until charged_through passes the end of that UTC day. Clients that poll must replace entries by entry_id rather than adding amounts. In 15m granularity, each 'usage_charge' entry is one 15-minute bucket (entry_id 'usage:<org>:<bucket>', created_at = the bucket's start). */
   kind: string;
   /** signed: credits positive, charges negative */
   amountMicro: string;
-  /** unix seconds */
+  /** unix seconds (UTC midnight for daily usage; bucket start for 15m usage) */
   createdAt: string;
+  /** Number of 15-minute charges summed in this entry (0 for non-usage entries, 1 for a 15-minute usage entry, >= 1 for a daily usage entry). */
+  charges: number;
 }
 export type BillingActivityEntryList = Array<BillingActivityEntry>;
 export interface ListBillingActivityResponse {
@@ -1761,6 +1769,8 @@ export interface ListBillingActivityResponse {
   nextPageToken: string;
   /** The org is on a custom plan managed by boxd and is never charged, so render no balance (as GetOrgBillingResponse.comped). */
   comped: boolean;
+  /** End of the last charged 15-minute bucket, unix seconds (0 if not metered yet). In daily granularity, a day whose end is past charged_through may still grow; in 15m granularity, very recent buckets may lag briefly. */
+  chargedThrough: string;
 }
 export interface ListCheckpointsRequest {
   /** VM name or id (owned by the caller) */
@@ -8284,6 +8294,7 @@ function __c153(j: number): any {
           until: S.optional(S.String),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
+          granularity: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListBillingActivity", code: 200 }),
         ),
@@ -8295,6 +8306,7 @@ function __c153(j: number): any {
           kind: S.String,
           amountMicro: S.String,
           createdAt: S.String,
+          charges: S.Number,
         }),
       ).annotate({ identifier: "BillingActivityEntry" });
     case 2:
@@ -8307,6 +8319,7 @@ function __c153(j: number): any {
           entries: __S(2450, __c153, 2),
           nextPageToken: S.String,
           comped: S.Boolean,
+          chargedThrough: S.String,
         }),
       ).annotate({ identifier: "ListBillingActivityResponse" });
   }

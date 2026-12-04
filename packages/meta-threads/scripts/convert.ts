@@ -63,4 +63,4 @@ const ops = Object.values<any>(model.shapes).filter((s) => s?.type === "operatio
 console.log(`✅ meta-threads: ${ops} operations, ${marked} comma-separated lists → ${outDir}`);
 
 // One model, so its patches sit at the root of patches/.
-await finalizeConvert({ root, operationNaming: "as-is", patchesFor: () => "" });
+await finalizeConvert({ root, operationNaming: "as-is" });

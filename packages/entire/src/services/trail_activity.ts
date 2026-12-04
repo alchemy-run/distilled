@@ -46,9 +46,9 @@ export interface TrailTimelineResponse {
 }
 /** Alias for type[eq]; repeatable or comma-separated. */
 export type ListChangeEventsRequestTypeList = Array<string>;
-/** Match runner, monitor, or finding categories; repeatable or comma-separated. */
+/** Match runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
 export type ListChangeEventsRequestTypeEqList = Array<string>;
-/** Exclude runner, monitor, or finding categories; repeatable or comma-separated. */
+/** Exclude runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
 export type ListChangeEventsRequestTypeNeList = Array<string>;
 /** head starts at the trail's latest push instead of the first event. For SSE, Last-Event-ID and after take precedence, since they resume a stream; the ready frame reports the start, head_sha and latest_event_id. For JSON pages it starts the first page (empty when the push has no events yet), is mutually exclusive with cursor and after, and the body carries no start metadata: a trail with no head pages the full log. */
 export type ListChangeEventsRequestFrom = "head";
@@ -57,9 +57,9 @@ export interface ListChangeEventsRequest {
   number: string;
   /** Alias for type[eq]; repeatable or comma-separated. */
   type?: ListChangeEventsRequestTypeList | undefined;
-  /** Match runner, monitor, or finding categories; repeatable or comma-separated. */
+  /** Match runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
   type_eq_?: ListChangeEventsRequestTypeEqList | undefined;
-  /** Exclude runner, monitor, or finding categories; repeatable or comma-separated. */
+  /** Exclude runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
   type_ne_?: ListChangeEventsRequestTypeNeList | undefined;
   /** Opaque JSON-page continuation. Filters may be omitted or repeated with matching values. */
   cursor?: string | undefined;
@@ -77,7 +77,7 @@ export interface ListChangeEventsRequest {
 export interface ReviewEventJSON {
   actor_id: string | null;
   created_at: string;
-  /** Open event type. Periods separate domains; each segment uses lowercase snake_case. Unknown future names must be tolerated. agents.settled carries only payload.head_sha and is recorded once per trail and head SHA when the expected automated review agents for that commit have settled. It does not wait for human or independent reviewers. */
+  /** Open event type. Periods separate domains; each segment uses lowercase snake_case. Unknown future names must be tolerated. agents.settled carries only payload.head_sha and is recorded once per trail and head SHA when the expected automated review agents for that commit have settled. It does not wait for human or independent reviewers. change.status_changed is recorded each time the Change's status moves between draft, open, closed and merged; payload.from and payload.to are the old and new status, payload.head_sha is the Change's head or null, and actor_id is the account or service that made the change, or null when there is none (a forge change, an agent, or the system). */
   event_type: string;
   id: string;
   payload: unknown;
@@ -117,9 +117,9 @@ export interface RepoWatchersBody {
 }
 /** Alias for type[eq]; repeatable or comma-separated. */
 export type ListTrailEventsBySlugRequestTypeList = Array<string>;
-/** Match runner, monitor, or finding categories; repeatable or comma-separated. */
+/** Match runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
 export type ListTrailEventsBySlugRequestTypeEqList = Array<string>;
-/** Exclude runner, monitor, or finding categories; repeatable or comma-separated. */
+/** Exclude runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
 export type ListTrailEventsBySlugRequestTypeNeList = Array<string>;
 /** head starts at the trail's latest push instead of the first event. For SSE, Last-Event-ID and after take precedence, since they resume a stream; the ready frame reports the start, head_sha and latest_event_id. For JSON pages it starts the first page (empty when the push has no events yet), is mutually exclusive with cursor and after, and the body carries no start metadata: a trail with no head pages the full log. */
 export type ListTrailEventsBySlugRequestFrom = "head";
@@ -130,9 +130,9 @@ export interface ListTrailEventsBySlugRequest {
   number: string;
   /** Alias for type[eq]; repeatable or comma-separated. */
   type?: ListTrailEventsBySlugRequestTypeList | undefined;
-  /** Match runner, monitor, or finding categories; repeatable or comma-separated. */
+  /** Match runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
   type_eq_?: ListTrailEventsBySlugRequestTypeEqList | undefined;
-  /** Exclude runner, monitor, or finding categories; repeatable or comma-separated. */
+  /** Exclude runner, monitor, agent, finding, or change categories; repeatable or comma-separated. */
   type_ne_?: ListTrailEventsBySlugRequestTypeNeList | undefined;
   /** Opaque JSON-page continuation. Filters may be omitted or repeated with matching values. */
   cursor?: string | undefined;

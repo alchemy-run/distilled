@@ -1050,31 +1050,6 @@
       }
     }
   },
-  "google-workspace": {
-    "GoogleWorkspaceProtocol": {
-      "pkg": "google-workspace",
-      "imports": {
-        "Credentials": "pkg:credentials",
-        "Op": "pkg:services/drive_v3"
-      },
-      "auth": "Credentials.CredentialsFromEnv",
-      "call": "Op.listApps({})",
-      "label": "drive_v3.listApps",
-      "env": {
-        "GOOGLE_ACCESS_TOKEN": "bench-secret",
-        "GOOGLE_PROJECT_ID": "bench-id"
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "content-type": "application/json"
-        },
-        "body": "{}"
-      },
-      "protocol": "GoogleWorkspaceProtocol",
-      "primary": true
-    }
-  },
   "grafana": {
     "GrafanaProtocol": {
       "pkg": "grafana",

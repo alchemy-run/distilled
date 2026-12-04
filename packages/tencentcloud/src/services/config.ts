@@ -432,6 +432,8 @@ export interface UserConfigResource {
   ResourceType?: string | null | undefined;
   ResourceTypeName?: string | null | undefined;
   UpdateTime?: string | null | undefined;
+  ResourceTypeNameEn?: string | undefined;
+  ProductNameEn?: string | undefined;
 }
 export type UserConfigResourceList = Array<UserConfigResource>;
 export interface DescribeConfigRecorderResponse {
@@ -497,6 +499,8 @@ export interface CompliancePackRuleForManage {
   CompliancePackRules?: CompliancePackRulesList | undefined;
   Control?: ControlList | undefined;
   ResourceTypes?: StringList | undefined;
+  DescriptionEn?: string | undefined;
+  RuleNameEn?: string | undefined;
 }
 export type CompliancePackRuleForManageList = Array<CompliancePackRuleForManage>;
 export interface DescribeSystemCompliancePackResponse {
@@ -505,6 +509,8 @@ export interface DescribeSystemCompliancePackResponse {
   Description?: string | undefined;
   RiskLevel?: number | undefined;
   ConfigRules?: CompliancePackRuleForManageList | undefined;
+  CompliancePackNameEn?: string | undefined;
+  DescriptionEn?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSystemRuleRequest {
@@ -527,6 +533,9 @@ export interface SystemConfigRule {
   Description?: string | null | undefined;
   ReferenceCount?: number | null | undefined;
   IdentifierType?: string | undefined;
+  RuleNameEn?: string | undefined;
+  LabelEn?: StringList | undefined;
+  DescriptionEn?: string | undefined;
 }
 export interface DescribeSystemRuleResponse {
   SystemConfigRule?: SystemConfigRule | undefined;
@@ -898,6 +907,9 @@ export interface ConfigResource {
   ProductName?: string | null | undefined;
   ResourceType?: string | null | undefined;
   ResourceTypeName?: string | null | undefined;
+  LinkUrl?: string | undefined;
+  ResourceTypeNameEn?: string | undefined;
+  ProductNameEn?: string | undefined;
 }
 export type ConfigResourceList = Array<ConfigResource>;
 export interface ListResourceTypesResponse {
@@ -916,6 +928,8 @@ export interface SystemCompliancePack {
   Description?: string | null | undefined;
   RiskLevel?: number | undefined;
   ConfigRules?: CompliancePackRuleForManageList | null | undefined;
+  CompliancePackNameEn?: string | undefined;
+  DescriptionEn?: string | null | undefined;
 }
 export type SystemCompliancePackList = Array<SystemCompliancePack>;
 export interface ListSystemCompliancePacksResponse {
@@ -2883,6 +2897,8 @@ function __c31(j: number): any {
           ResourceType: S.optional(S.NullOr(S.String)),
           ResourceTypeName: S.optional(S.NullOr(S.String)),
           UpdateTime: S.optional(S.NullOr(S.String)),
+          ResourceTypeNameEn: S.optional(S.String),
+          ProductNameEn: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserConfigResource" });
     case 2:
@@ -2956,6 +2972,8 @@ function __c34(j: number): any {
           Description: S.optional(S.String),
           RiskLevel: S.optional(S.Number),
           ConfigRules: S.optional(__S(285, __c35, 5)),
+          CompliancePackNameEn: S.optional(S.String),
+          DescriptionEn: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSystemCompliancePackResponse" });
@@ -2994,6 +3012,8 @@ function __c35(j: number): any {
           CompliancePackRules: S.optional(__S(283, __c35, 3)),
           Control: S.optional(__S(281, __c35, 1)),
           ResourceTypes: S.optional(__S(40, __c5, 0)),
+          DescriptionEn: S.optional(S.String),
+          RuleNameEn: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompliancePackRuleForManage" });
     case 5:
@@ -3039,6 +3059,9 @@ function __c37(j: number): any {
           Description: S.optional(S.NullOr(S.String)),
           ReferenceCount: S.optional(S.NullOr(S.Number)),
           IdentifierType: S.optional(S.String),
+          RuleNameEn: S.optional(S.String),
+          LabelEn: S.optional(__S(40, __c5, 0)),
+          DescriptionEn: S.optional(S.String),
         }),
       ).annotate({ identifier: "SystemConfigRule" });
   }
@@ -3694,6 +3717,9 @@ function __c60(j: number): any {
           ProductName: S.optional(S.NullOr(S.String)),
           ResourceType: S.optional(S.NullOr(S.String)),
           ResourceTypeName: S.optional(S.NullOr(S.String)),
+          LinkUrl: S.optional(S.String),
+          ResourceTypeNameEn: S.optional(S.String),
+          ProductNameEn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigResource" });
     case 2:
@@ -3731,6 +3757,8 @@ function __c61(j: number): any {
           Description: S.optional(S.NullOr(S.String)),
           RiskLevel: S.optional(S.Number),
           ConfigRules: S.optional(S.NullOr(__S(285, __c35, 5))),
+          CompliancePackNameEn: S.optional(S.String),
+          DescriptionEn: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SystemCompliancePack" });
     case 2:

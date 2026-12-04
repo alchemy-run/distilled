@@ -7668,7 +7668,7 @@ export interface PrometheusQueryExemplars1Response {
   data: PrometheusQueryExemplars1ResponseDataList;
 }
 export interface PrometheusQueryExemplars2Request {
-  /** An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. */
+  /** An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. The call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`. A standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream. Privileges must cover those exemplars streams as well. */
   index: string;
   /** The PromQL expression that selects the series. */
   query: string;
@@ -7689,7 +7689,7 @@ export interface PrometheusQueryExemplars2Response {
   data: PrometheusQueryExemplars2ResponseDataList;
 }
 export interface PrometheusQueryExemplars3Request {
-  /** An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. */
+  /** An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. The call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`. A standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream. Privileges must cover those exemplars streams as well. */
   index: string;
   /** The PromQL expression that selects the series. */
   query: string;

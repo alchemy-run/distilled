@@ -113,11 +113,17 @@ export interface ReviewProduct {
 }
 /** The moderation status of the review. Only published reviews are returned. */
 export type ReviewStatus = "published";
+export interface UserProfilePicture {
+  /** Avatar image URL. Always present. It is a generated placeholder when the user set no picture. */
+  url: string;
+}
 export interface ReviewUser {
   /** The unique identifier for the user. */
   id: string;
   /** The user's display name shown on their public profile. */
   name: string | null;
+  /** The user's avatar. Its `url` is always present. It is a generated placeholder when the user set no picture. */
+  profile_picture: UserProfilePicture;
   /** The user's unique username shown on their public profile. */
   username: string;
 }
@@ -169,6 +175,8 @@ export interface ListReviewRequest {
   order?: ListReviewRequestOrder | (string & {}) | undefined;
   /** The sort direction. */
   direction?: ListReviewRequestDirection | (string & {}) | undefined;
+  /** Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order. */
+  written_first?: boolean | undefined;
   /** Number of results to return from the start of the range. */
   first?: number | undefined;
   /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
@@ -375,7 +383,7 @@ function __c2(j: number): any {
           status: S.String,
           title: S.NullOr(S.String),
           updated_at: S.String,
-          user: __S(26, __c3, 2),
+          user: __S(27, __c3, 3),
         }),
       ).annotate({ identifier: "Review" });
   }
@@ -396,8 +404,15 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserProfilePicture" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           name: S.NullOr(S.String),
+          profile_picture: __S(26, __c3, 2),
           username: S.String,
         }),
       ).annotate({ identifier: "ReviewUser" });
@@ -416,6 +431,7 @@ function __c4(j: number): any {
           created_after: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
+          written_first: S.optional(S.Boolean.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           last: S.optional(S.Number.pipe(T.Query())),
@@ -437,7 +453,7 @@ function __c4(j: number): any {
           status: S.String,
           title: S.NullOr(S.String),
           updated_at: S.String,
-          user: __S(26, __c3, 2),
+          user: __S(27, __c3, 3),
         }),
       ).annotate({ identifier: "ReviewListItem" });
     case 2:

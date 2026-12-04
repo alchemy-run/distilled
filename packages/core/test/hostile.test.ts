@@ -358,7 +358,6 @@ const SELF_CONTAINING = new Set([
   "coinbase CoinbaseProtocol",
   "fly-io SpritesProtocol",
   "gcp GcpProtocol",
-  "google-workspace GoogleWorkspaceProtocol",
   "microsoft-graph MicrosoftGraphProtocol",
   "mongodb-atlas MongodbAtlasProtocol",
   "slack SlackProtocol",

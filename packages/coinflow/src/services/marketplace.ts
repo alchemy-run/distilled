@@ -215,8 +215,8 @@ export type Blockchain =
   | "monad"
   | "tempo";
 export interface GetVerifyTransactionRequest {
-  /** - The parent merchant ID (can be merchantId or _id) */
-  parentId: string;
+  /** - The submerchant onboarding token minted by the parent marketplace. The parent merchant is taken from this token. Required. */
+  onboardingToken?: string | Redacted.Redacted<string> | undefined;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authWallet: string;
   /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
@@ -454,7 +454,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parentId: S.String.pipe(T.Query()),
+          onboardingToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
           authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
         }).pipe(T.Http({ method: "GET", uri: "/seller/verifyTransaction", code: 200 })),

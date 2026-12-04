@@ -64,8 +64,10 @@ const restSpec = (opts: {
   pagination?: boolean;
   /** Surface sensitive strings as `string | Redacted`. */
   sensitiveTs?: boolean;
+  /** Sprites error bodies are `oneOf` object unions; the rest are primitive. */
+  unionStyle?: SdkSpec["unionStyle"];
 }): SdkSpec => ({
-  unionStyle: "primitive",
+  unionStyle: opts.unionStyle ?? "primitive",
   nullableTrait: NULLABLE_TRAIT,
   sourceNote: opts.sourceNote,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
@@ -164,6 +166,7 @@ runGeneratorCli({
         sourceNote: ".generated-specs (sprites OpenAPI)",
         pagination: true,
         sensitiveTs: true,
+        unionStyle: "untagged",
       });
     }
     if (ns === "com.flyio.mpg") {
