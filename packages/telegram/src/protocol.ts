@@ -170,10 +170,12 @@ const attachNestedFiles = (input: unknown): unknown => {
     if (isFile(value)) return attach(value);
     if (Array.isArray(value)) {
       // An input that contains itself is left as it is; the REST protocol
-      // refuses it.
+      // refuses it. `seen` holds only the current path, so an object used
+      // twice (`[item, item]`) is walked both times.
       if (seen.has(value)) return value;
       seen.add(value);
       const walked = value.map(walk);
+      seen.delete(value);
       return walked.some((element, i) => element !== value[i]) ? walked : value;
     }
     if (isPlainObject(value)) {
@@ -185,6 +187,7 @@ const attachNestedFiles = (input: unknown): unknown => {
         walked[key] = walk(member);
         if (walked[key] !== member) changed = true;
       }
+      seen.delete(value);
       return changed ? walked : value;
     }
     return value;
