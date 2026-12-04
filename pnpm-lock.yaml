@@ -1221,6 +1221,9 @@ importers:
       '@distilled.cloud/core':
         specifier: workspace:*
         version: link:../core
+      '@distilled.cloud/upload':
+        specifier: workspace:*
+        version: link:../upload
       effect:
         specifier: 'catalog:'
         version: 4.2.0
@@ -1527,6 +1530,22 @@ importers:
         version: 26.6.5
 
   packages/mailchimp:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
+  packages/mastodon:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*

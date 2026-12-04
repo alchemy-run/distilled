@@ -60,6 +60,11 @@ const spec: SdkSpec = {
     cursor: {
       strategy: "paginateCursor",
       itemsFallback: "data",
+      // A list with nothing in it answers `meta.result_count: 0` and no
+      // `data` (https://docs.x.com/x-api/posts/timelines/integrate: "a
+      // successful response with no data"; X's Python SDK quickstart checks
+      // `if page.data` on a search page).
+      itemsMayBeAbsent: true,
     },
   },
 

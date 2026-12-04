@@ -25105,14 +25105,16 @@ export interface Hours {
 }
 export type GetIGAccessTokenForIGOnlyAPIRequestFieldsList = Array<string>;
 export interface GetIGAccessTokenForIGOnlyAPIRequest {
-  ig_access_token_for_ig_only_api_id: string;
   access_token: string | Redacted.Redacted<string>;
   client_secret: string | Redacted.Redacted<string>;
   grant_type: string;
   fields?: GetIGAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
-export type GetIGAccessTokenForIGOnlyAPIResponseBodyMap = { [key: string]: unknown | undefined };
-export type GetIGAccessTokenForIGOnlyAPIResponse = GetIGAccessTokenForIGOnlyAPIResponseBodyMap;
+export interface GetIGAccessTokenForIGOnlyAPIResponse {
+  access_token?: string | Redacted.Redacted<string> | undefined;
+  token_type?: string | undefined;
+  expires_in?: number | undefined;
+}
 export type GetIGBCAdsPermissionRequestFieldsList = Array<string>;
 export interface GetIGBCAdsPermissionRequest {
   igbc_ads_permission_id: string;
@@ -25161,16 +25163,16 @@ export type GetIGMediaForIGOnlyAPIResponseBodyMap = { [key: string]: unknown | u
 export type GetIGMediaForIGOnlyAPIResponse = GetIGMediaForIGOnlyAPIResponseBodyMap;
 export type GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList = Array<string>;
 export interface GetIGRefreshAccessTokenForIGOnlyAPIRequest {
-  ig_refresh_access_token_for_ig_only_api_id: string;
   access_token: string | Redacted.Redacted<string>;
   grant_type: string;
   fields?: GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
-export type GetIGRefreshAccessTokenForIGOnlyAPIResponseBodyMap = {
-  [key: string]: unknown | undefined;
-};
-export type GetIGRefreshAccessTokenForIGOnlyAPIResponse =
-  GetIGRefreshAccessTokenForIGOnlyAPIResponseBodyMap;
+export interface GetIGRefreshAccessTokenForIGOnlyAPIResponse {
+  access_token?: string | Redacted.Redacted<string> | undefined;
+  token_type?: string | undefined;
+  expires_in?: number | undefined;
+  permissions?: string | undefined;
+}
 export type GetIGUpcomingEventRequestFieldsList = Array<string>;
 export interface GetIGUpcomingEventRequest {
   ig_upcoming_event_id: string;
@@ -64069,7 +64071,7 @@ export const getIGAccessTokenForIGOnlyAPI: API.OperationMethod<
   MetaBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(43200, __c1350, 0) as any as S.Schema<GetIGAccessTokenForIGOnlyAPIRequest>,
-  output: __S(4192, __c131, 0) as any as S.Schema<GetIGAccessTokenForIGOnlyAPIResponse>,
+  output: __S(43201, __c1350, 1) as any as S.Schema<GetIGAccessTokenForIGOnlyAPIResponse>,
   errors: [],
   serviceErrors: MetaBusinessServiceErrors,
   protocol: MetaBusinessProtocol,
@@ -64188,7 +64190,7 @@ export const getIGRefreshAccessTokenForIGOnlyAPI: API.OperationMethod<
   MetaBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(43456, __c1358, 0) as any as S.Schema<GetIGRefreshAccessTokenForIGOnlyAPIRequest>,
-  output: __S(4192, __c131, 0) as any as S.Schema<GetIGRefreshAccessTokenForIGOnlyAPIResponse>,
+  output: __S(43457, __c1358, 1) as any as S.Schema<GetIGRefreshAccessTokenForIGOnlyAPIResponse>,
   errors: [],
   serviceErrors: MetaBusinessServiceErrors,
   protocol: MetaBusinessProtocol,
@@ -118634,13 +118636,20 @@ function __c1350(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ig_access_token_for_ig_only_api_id: S.String.pipe(T.Label()),
           access_token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           client_secret: S.String.pipe(T.Query(), T.SensitiveValue({})),
           grant_type: S.String.pipe(T.Query()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/{ig_access_token_for_ig_only_api_id}", code: 200 })),
+        }).pipe(T.Http({ method: "GET", uri: "/access_token", code: 200 })),
       ).annotate({ identifier: "GetIGAccessTokenForIGOnlyAPIRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          token_type: S.optional(S.String),
+          expires_in: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetIGAccessTokenForIGOnlyAPIResponse" });
   }
 }
 function __c1351(j: number): any {
@@ -118732,18 +118741,20 @@ function __c1358(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ig_refresh_access_token_for_ig_only_api_id: S.String.pipe(T.Label()),
           access_token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           grant_type: S.String.pipe(T.Query()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/{ig_refresh_access_token_for_ig_only_api_id}",
-            code: 200,
-          }),
-        ),
+        }).pipe(T.Http({ method: "GET", uri: "/refresh_access_token", code: 200 })),
       ).annotate({ identifier: "GetIGRefreshAccessTokenForIGOnlyAPIRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          token_type: S.optional(S.String),
+          expires_in: S.optional(S.Number),
+          permissions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetIGRefreshAccessTokenForIGOnlyAPIResponse" });
   }
 }
 function __c1359(j: number): any {
