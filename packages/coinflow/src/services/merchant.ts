@@ -833,6 +833,7 @@ export type PaymentProcessor =
   | "mock"
   | "shift4"
   | "greenlight"
+  | "netevia"
   | "nmi_direct"
   | "mvb"
   | "fifththird"
@@ -871,6 +872,7 @@ export interface GreenlightMerchantArgs {
   securityKey: string;
   mid: string;
 }
+export type NeteviaMerchantArgs = GreenlightMerchantArgs;
 export interface NuveiV1MerchantArgs {
   merchantId: string;
   merchantSiteId: string;
@@ -1309,6 +1311,7 @@ export interface CardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   enforce3DSWhenProtectionExempt: boolean;
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
+  neteviaMerchantArgs?: GreenlightMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
@@ -1719,10 +1722,12 @@ export interface VerisoulSettings {
   enabled: boolean;
   riskThresholds: VerisoulRiskThresholds;
 }
-/** Per-merchant chargeback-fight enrollment. This is the only per-merchant dimension of the `shouldFight` flag: when `enabled` is false (or the settings are absent) `shouldFight` is always false for that merchant. The actual match rules (processor + protection decision) live in the global {@link ChargebackFightRuleset }, configured by ops on the Chargeback Ops page. */
-export interface ChargebackFightSettings {
-  /** Master enrollment switch. When false, shouldFight is always false. */
+export interface ChargebackFightVendorSettings {
   enabled: boolean;
+}
+export interface ChargebackFightSettings {
+  enabled: boolean;
+  justt?: ChargebackFightVendorSettings | undefined;
 }
 /** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
 export type IMerchantStringBlockConfigBlockedBinsList = Array<string>;
@@ -2265,6 +2270,8 @@ export interface IMerchantStringRiskControls {
 export interface MerchantSsoSettings {
   requireSso: boolean;
 }
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantStringDashboardAllowedIpsList = Array<string>;
 /** The zones a merchant can save as their statement timezone. */
 export type StatementTimezone =
   | "UTC"
@@ -2456,6 +2463,8 @@ export interface IMerchantString {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantStringDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -2722,11 +2731,8 @@ export interface ExternalMerchantResponseWebhookSettings {
   webhookUrls: ExternalMerchantResponseWebhookSettingsWebhookUrlsList;
 }
 export type ExternalMerchantResponseCardSettingsAllowedCardNetworksList = Array<CardType>;
-export interface ExternalMerchantResponseCardSettingsL2L3 {
-  enabled: boolean;
-}
-export type ExternalMerchantResponseCardSettingsAftSettings =
-  ExternalMerchantResponseCardSettingsL2L3;
+export type ExternalMerchantResponseCardSettingsL2L3 = ChargebackFightVendorSettings;
+export type ExternalMerchantResponseCardSettingsAftSettings = ChargebackFightVendorSettings;
 export type ExternalMerchantResponseCardSettingsApplePayIntegratorRegistrationDomainNamesList =
   Array<string>;
 export interface ExternalMerchantResponseCardSettingsApplePayIntegratorRegistration {
@@ -2751,8 +2757,8 @@ export interface ExternalMerchantResponseCardSettings {
   mitSettings?: CardOnFileSettings | undefined;
   cardOnFileSettings?: CardOnFileSettings | undefined;
   customStatementDescriptor?: boolean | undefined;
-  l2l3?: ExternalMerchantResponseCardSettingsL2L3 | undefined;
-  aftSettings?: ExternalMerchantResponseCardSettingsL2L3 | undefined;
+  l2l3?: ChargebackFightVendorSettings | undefined;
+  aftSettings?: ChargebackFightVendorSettings | undefined;
   applePayIntegratorRegistration?:
     | ExternalMerchantResponseCardSettingsApplePayIntegratorRegistration
     | undefined;
@@ -4968,10 +4974,10 @@ export interface EntityTag {
   coinflowEntity: CoinflowEntity;
 }
 export type CustomerRiskActionSource = "rule" | "manual";
-export type IPaymentSightlineBlockRuleIdsList = Array<string>;
-export interface IPaymentSightlineBlock {
+export type IPaymentVisionBlockRuleIdsList = Array<string>;
+export interface IPaymentVisionBlock {
   source: CustomerRiskActionSource;
-  ruleIds: IPaymentSightlineBlockRuleIdsList;
+  ruleIds: IPaymentVisionBlockRuleIdsList;
 }
 export interface IPaymentVendorTransferExternalItems {
   signature?: string | undefined;
@@ -5041,7 +5047,7 @@ export interface IPayment {
   /** Browser-captured geolocation at the time of the request, when the caller supplied one. Stored independently of payment method so the merchant dashboard can render a map for any purchase type. `resolved*` fields are populated when the GEOLOCATION enforcement step happened to reverse- geocode the coordinates -- they're a free piggyback on the lock cache, not a guarantee. */
   userLocation?: PaymentListResponseUserLocation | undefined;
   entityTag?: EntityTag | undefined;
-  sightlineBlock?: IPaymentSightlineBlock | undefined;
+  visionBlock?: IPaymentVisionBlock | undefined;
   vendorTransfer?: IPaymentVendorTransfer | undefined;
   feesInvoicedPeriod?: string | undefined;
   /** Set at settlement when the payment carries FeePayerMode.Invoice fees (totals.invoiced*Fees): the Accruing invoice the fees were attached to. Mirrors the refund/chargeback invoicing pattern -- presence of invoiceId marks the fees as billed. */
@@ -5190,7 +5196,7 @@ export interface IPaymentString {
   /** Browser-captured geolocation at the time of the request, when the caller supplied one. Stored independently of payment method so the merchant dashboard can render a map for any purchase type. `resolved*` fields are populated when the GEOLOCATION enforcement step happened to reverse- geocode the coordinates -- they're a free piggyback on the lock cache, not a guarantee. */
   userLocation?: PaymentListResponseUserLocation | undefined;
   entityTag?: EntityTag | undefined;
-  sightlineBlock?: IPaymentSightlineBlock | undefined;
+  visionBlock?: IPaymentVisionBlock | undefined;
   vendorTransfer?: IPaymentStringVendorTransfer | undefined;
   feesInvoicedPeriod?: string | undefined;
   /** Set at settlement when the payment carries FeePayerMode.Invoice fees (totals.invoiced*Fees): the Accruing invoice the fees were attached to. Mirrors the refund/chargeback invoicing pattern -- presence of invoiceId marks the fees as billed. */
@@ -5311,6 +5317,7 @@ export interface AllChargebackResponse {
   customer: string;
   secureDs: ISecureDS;
   refund: IRefund;
+  /** True when Coinflow will fight this chargeback on the merchant's behalf. */
   shouldFight: boolean;
 }
 export type GetAllChargebacksResponseBodyList = Array<AllChargebackResponse>;
@@ -7009,6 +7016,7 @@ export interface ChargebackWithShouldFight {
   outstanding?: CurrencyCents | undefined;
   movementSeq?: number | undefined;
   responsePageLimit: number | null;
+  /** True when Coinflow will fight this chargeback on the merchant's behalf. */
   shouldFight: boolean;
 }
 export interface MerchantGetChargebackResponse200 {
@@ -9510,7 +9518,7 @@ function __c9(j: number): any {
         S.Struct({
           enabled: S.Boolean,
         }),
-      ).annotate({ identifier: "ChargebackFightSettings" });
+      ).annotate({ identifier: "ChargebackFightVendorSettings" });
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -10828,7 +10836,7 @@ function __c26(j: number): any {
           movementSeq: S.optional(S.Number),
           userLocation: S.optional(__S(512, __c16, 0)),
           entityTag: S.optional(__S(899, __c28, 3)),
-          sightlineBlock: S.optional(__S(900, __c28, 4)),
+          visionBlock: S.optional(__S(900, __c28, 4)),
           vendorTransfer: S.optional(__S(903, __c28, 7)),
           feesInvoicedPeriod: S.optional(S.String),
           invoiceId: S.optional(S.String),
@@ -11467,7 +11475,7 @@ function __c28(j: number): any {
           source: S.String,
           ruleIds: __S(2656, __c83, 0),
         }),
-      ).annotate({ identifier: "IPaymentSightlineBlock" });
+      ).annotate({ identifier: "IPaymentVisionBlock" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11767,7 +11775,7 @@ function __c36(j: number): any {
           movementSeq: S.optional(S.Number),
           userLocation: S.optional(__S(512, __c16, 0)),
           entityTag: S.optional(__S(899, __c28, 3)),
-          sightlineBlock: S.optional(__S(900, __c28, 4)),
+          visionBlock: S.optional(__S(900, __c28, 4)),
           vendorTransfer: S.optional(__S(903, __c28, 7)),
           feesInvoicedPeriod: S.optional(S.String),
           invoiceId: S.optional(S.String),
