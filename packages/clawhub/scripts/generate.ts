@@ -19,7 +19,6 @@ import {
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const PAGINATED_TRAIT = "smithy.api#paginated";
 
 const clawhubSpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
@@ -88,27 +87,5 @@ runGeneratorCli({
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
-  spec: (model) => {
-    // Stamp cursor pagination for any list operation taking `cursor` and
-    // returning `{ items, nextCursor }` if convert did not already stamp it.
-    const shapes = (model.shapes ?? {}) as Record<string, any>;
-    for (const shape of Object.values(shapes)) {
-      if (shape?.type !== "operation") continue;
-      if (shape.traits?.[PAGINATED_TRAIT]) continue;
-      const input = shapes[shape.input?.target];
-      const output = shapes[shape.output?.target];
-      if (!input?.members?.cursor || !output?.members?.nextCursor || !output?.members?.items) {
-        continue;
-      }
-      shape.traits ??= {};
-      shape.traits[PAGINATED_TRAIT] = {
-        mode: "cursor",
-        inputToken: "cursor",
-        outputToken: "nextCursor",
-        items: "items",
-        ...(input.members.limit ? { pageSize: "limit" } : {}),
-      };
-    }
-    return clawhubSpec;
-  },
+  spec: () => clawhubSpec,
 });
