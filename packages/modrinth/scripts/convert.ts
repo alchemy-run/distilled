@@ -20,7 +20,6 @@ await runOpenApiConvert({
       specPath: "specs/spec-mirror-modrinth/specs/openapi.json",
     },
   ],
-  patchesDir: false,
   options: {
     namespace: "com.modrinth.api",
     serviceName: "Modrinth",
