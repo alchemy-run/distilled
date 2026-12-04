@@ -28,6 +28,7 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 /** Stamped by patches/discord/001-form-data-files.json — see that file. */
@@ -37,6 +38,16 @@ const FORM_DATA_FILE_TRAIT = "com.distilled.discord#formDataFile";
 const spec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+  // `Blob` members (multipart `files[n]` parts) take bytes; the REST
+  // protocol sends each as a binary form part under its wire name.
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {
