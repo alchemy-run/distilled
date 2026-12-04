@@ -556,6 +556,7 @@ export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferen
   | "coreweave"
   | "nebius"
   | "parasail"
+  | "perplexity"
   | "primeintellect"
   | "amazon-bedrock"
   | "deepseek"
