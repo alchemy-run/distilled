@@ -94,35 +94,30 @@ export interface BatchDeleteProjectsJobsRequest extends BatchDeleteJobsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type CompleteProjectsScopeEnum = "COMPLETION_SCOPE_UNSPECIFIED" | "TENANT" | "PUBLIC";
 export type CompleteProjectsTypeEnum =
   | "COMPLETION_TYPE_UNSPECIFIED"
   | "JOB_TITLE"
   | "COMPANY_NAME"
   | "COMBINED";
+export type CompleteProjectsScopeEnum = "COMPLETION_SCOPE_UNSPECIFIED" | "TENANT" | "PUBLIC";
 export type StringList = Array<string>;
 export interface CompleteProjectsRequest {
-  /** Optional. The scope of the completion. The defaults is CompletionScope.PUBLIC. */
-  scope?: CompleteProjectsScopeEnum | (string & {}) | undefined;
-  /** Required. The query used to generate suggestions. The maximum number of allowed characters is 255. */
-  query?: string | undefined;
   /** Required. Resource name of project the completion is performed within. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   name: string;
-  /** Deprecated. Use language_codes instead. Optional. The language of the query. This is the BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). For CompletionType.JOB_TITLE type, only open jobs with the same language_code are returned. For CompletionType.COMPANY_NAME type, only companies having open jobs with the same language_code are returned. For CompletionType.COMBINED type, only open jobs with the same language_code or companies having open jobs with the same language_code are returned. The maximum number of allowed characters is 255. */
-  languageCode?: string | undefined;
   /** Optional. The completion topic. The default is CompletionType.COMBINED. */
   type?: CompleteProjectsTypeEnum | (string & {}) | undefined;
+  /** Optional. The scope of the completion. The defaults is CompletionScope.PUBLIC. */
+  scope?: CompleteProjectsScopeEnum | (string & {}) | undefined;
   /** Required. Completion result count. The maximum allowed page size is 10. */
   pageSize?: number | undefined;
+  /** Deprecated. Use language_codes instead. Optional. The language of the query. This is the BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). For CompletionType.JOB_TITLE type, only open jobs with the same language_code are returned. For CompletionType.COMPANY_NAME type, only companies having open jobs with the same language_code are returned. For CompletionType.COMBINED type, only open jobs with the same language_code or companies having open jobs with the same language_code are returned. The maximum number of allowed characters is 255. */
+  languageCode?: string | undefined;
+  /** Required. The query used to generate suggestions. The maximum number of allowed characters is 255. */
+  query?: string | undefined;
   /** Optional. If provided, restricts completion to specified company. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
   companyName?: string | undefined;
   /** Optional. The list of languages of the query. This is the BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). For CompletionType.JOB_TITLE type, only open jobs with the same language_codes are returned. For CompletionType.COMPANY_NAME type, only companies having open jobs with the same language_codes are returned. For CompletionType.COMBINED type, only open jobs with the same language_codes or companies having open jobs with the same language_codes are returned. The maximum number of allowed characters is 255. */
   languageCodes?: StringList | undefined;
-}
-/** Output only. Additional information returned to client, such as debugging information. */
-export interface ResponseMetadata {
-  /** A unique id associated with this call. This id is logged for tracking purposes. */
-  requestId?: string | undefined;
 }
 export type CompletionResultTypeEnum =
   | "COMPLETION_TYPE_UNSPECIFIED"
@@ -131,20 +126,25 @@ export type CompletionResultTypeEnum =
   | "COMBINED";
 /** Output only. Resource that represents completion results. */
 export interface CompletionResult {
-  /** The suggestion for the query. */
-  suggestion?: string | undefined;
-  /** The completion topic. */
-  type?: CompletionResultTypeEnum | undefined;
   /** The URI of the company image for CompletionType.COMPANY_NAME. */
   imageUri?: string | undefined;
+  /** The completion topic. */
+  type?: CompletionResultTypeEnum | undefined;
+  /** The suggestion for the query. */
+  suggestion?: string | undefined;
 }
 export type CompletionResultList = Array<CompletionResult>;
+/** Output only. Additional information returned to client, such as debugging information. */
+export interface ResponseMetadata {
+  /** A unique id associated with this call. This id is logged for tracking purposes. */
+  requestId?: string | undefined;
+}
 /** Output only. Response of auto-complete query. */
 export interface CompleteQueryResponse {
-  /** Additional information for the API invocation, such as the request tracking id. */
-  metadata?: ResponseMetadata | undefined;
   /** Results of the matching job/company candidates. */
   completionResults?: CompletionResultList | undefined;
+  /** Additional information for the API invocation, such as the request tracking id. */
+  metadata?: ResponseMetadata | undefined;
 }
 export type JobEventTypeEnum =
   | "JOB_EVENT_TYPE_UNSPECIFIED"
@@ -166,26 +166,26 @@ export type JobEventTypeEnum =
   | "NOT_INTERESTED";
 /** An event issued when a job seeker interacts with the application that implements Cloud Talent Solution. */
 export interface JobEvent {
-  /** Required. The type of the event (see JobEventType). */
-  type?: JobEventTypeEnum | (string & {}) | undefined;
   /** Required. The job name(s) associated with this event. For example, if this is an impression event, this field contains the identifiers of all jobs shown to the job seeker. If this was a view event, this field contains the identifier of the viewed job. */
   jobs?: StringList | undefined;
+  /** Required. The type of the event (see JobEventType). */
+  type?: JobEventTypeEnum | (string & {}) | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** An event issued when an end user interacts with the application that implements Cloud Talent Solution. Providing this information improves the quality of search and recommendation for the API clients, enabling the service to perform optimally. The number of events sent must be consistent with other calls, such as job searches, issued to the service by the client. */
 export interface ClientEvent {
-  /** A event issued when a job seeker interacts with the application that implements Cloud Talent Solution. */
-  jobEvent?: JobEvent | undefined;
-  /** Optional. Extra information about this event. Used for storing information with no matching field in event payload, for example, user application specific context or details. At most 20 keys are supported. The maximum total size of all keys and values is 2 KB. */
-  extraInfo?: StringMap | undefined;
-  /** Required. The timestamp of the event. */
-  createTime?: string | undefined;
+  /** Required. A unique identifier, generated by the client application. This `event_id` is used to establish the relationship between different events (see parent_event_id). */
+  eventId?: string | undefined;
   /** Optional. The event_id of an event that resulted in the current event. For example, a Job view event usually follows a parent impression event: A job seeker first does a search where a list of jobs appears (impression). The job seeker then selects a result and views the description of a particular job (Job view). */
   parentEventId?: string | undefined;
   /** Required. A unique ID generated in the API responses. It can be found in ResponseMetadata.request_id. */
   requestId?: string | undefined;
-  /** Required. A unique identifier, generated by the client application. This `event_id` is used to establish the relationship between different events (see parent_event_id). */
-  eventId?: string | undefined;
+  /** A event issued when a job seeker interacts with the application that implements Cloud Talent Solution. */
+  jobEvent?: JobEvent | undefined;
+  /** Required. The timestamp of the event. */
+  createTime?: string | undefined;
+  /** Optional. Extra information about this event. Used for storing information with no matching field in event payload, for example, user application specific context or details. At most 20 keys are supported. The maximum total size of all keys and values is 2 KB. */
+  extraInfo?: StringMap | undefined;
 }
 /** The report event request. */
 export interface CreateClientEventRequest {
@@ -195,6 +195,31 @@ export interface CreateClientEventRequest {
 export interface CreateProjectsClientEventsRequest extends CreateClientEventRequest {
   /** Parent project name. */
   parent: string;
+}
+/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
+export interface PostalAddress {
+  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
+  administrativeArea?: string | undefined;
+  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
+  regionCode?: string | undefined;
+  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
+  sortingCode?: string | undefined;
+  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
+  postalCode?: string | undefined;
+  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
+  addressLines?: StringList | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
+  sublocality?: string | undefined;
+  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
+  recipients?: StringList | undefined;
+  /** Optional. The name of the organization at the address. */
+  organization?: string | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
+  languageCode?: string | undefined;
+  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
+  revision?: number | undefined;
+  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
+  locality?: string | undefined;
 }
 export type LocationLocationTypeEnum =
   | "LOCATION_TYPE_UNSPECIFIED"
@@ -208,48 +233,23 @@ export type LocationLocationTypeEnum =
   | "SUB_LOCALITY_2"
   | "NEIGHBORHOOD"
   | "STREET_ADDRESS";
-/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
-export interface PostalAddress {
-  /** Optional. The name of the organization at the address. */
-  organization?: string | undefined;
-  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
-  regionCode?: string | undefined;
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
-  sublocality?: string | undefined;
-  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
-  addressLines?: StringList | undefined;
-  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
-  sortingCode?: string | undefined;
-  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
-  revision?: number | undefined;
-  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
-  locality?: string | undefined;
-  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
-  postalCode?: string | undefined;
-  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
-  recipients?: StringList | undefined;
-  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
-  administrativeArea?: string | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
-  languageCode?: string | undefined;
-}
 /** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
 export interface LatLng {
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  longitude?: number | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   latitude?: number | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  longitude?: number | undefined;
 }
 /** Output only. A resource that represents a location with full geographic information. */
 export interface Location {
-  /** Radius in miles of the job location. This value is derived from the location bounding box in which a circle with the specified radius centered from LatLng covers the area associated with the job location. For example, currently, "Mountain View, CA, USA" has a radius of 6.17 miles. */
-  radiusInMiles?: number | undefined;
-  /** The type of a location, which corresponds to the address lines field of PostalAddress. For example, "Downtown, Atlanta, GA, USA" has a type of LocationType#NEIGHBORHOOD, and "Kansas City, KS, USA" has a type of LocationType#LOCALITY. */
-  locationType?: LocationLocationTypeEnum | (string & {}) | undefined;
   /** Postal address of the location that includes human readable information, such as postal delivery and payments addresses. Given a postal address, a postal service can deliver items to a premises, P.O. Box, or other delivery location. */
   postalAddress?: PostalAddress | undefined;
+  /** The type of a location, which corresponds to the address lines field of PostalAddress. For example, "Downtown, Atlanta, GA, USA" has a type of LocationType#NEIGHBORHOOD, and "Kansas City, KS, USA" has a type of LocationType#LOCALITY. */
+  locationType?: LocationLocationTypeEnum | (string & {}) | undefined;
   /** An object representing a latitude/longitude pair. */
   latLng?: LatLng | undefined;
+  /** Radius in miles of the job location. This value is derived from the location bounding box in which a circle with the specified radius centered from LatLng covers the area associated with the job location. For example, currently, "Mountain View, CA, USA" has a radius of 6.17 miles. */
+  radiusInMiles?: number | undefined;
 }
 /** Derived details about the company. */
 export interface CompanyDerivedInfo {
@@ -267,32 +267,32 @@ export type CompanySizeEnum =
   | "GIANT";
 /** A Company resource represents a company in the service. A company is the entity that owns job postings, that is, the hiring entity responsible for employing applicants for the job position. */
 export interface Company {
-  /** Optional. The URI to employer's career site or careers page on the employer's web site, for example, "https://careers.google.com". */
-  careerSiteUri?: string | undefined;
-  /** Optional. The street address of the company's main headquarters, which may be different from the job location. The service attempts to geolocate the provided address, and populates a more specific location wherever possible in DerivedInfo.headquarters_location. */
-  headquartersAddress?: string | undefined;
-  /** Optional. Set to true if it is the hiring agency that post jobs for other employers. Defaults to false if not provided. */
-  hiringAgency?: boolean | undefined;
-  /** Required. Client side company identifier, used to uniquely identify the company. The maximum number of allowed characters is 255. */
-  externalId?: string | undefined;
   /** Output only. Derived details about the company. */
   derivedInfo?: CompanyDerivedInfo | undefined;
+  /** Required during company update. The resource name for a company. This is generated by the service when a company is created. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
+  name?: string | undefined;
+  /** Optional. Set to true if it is the hiring agency that post jobs for other employers. Defaults to false if not provided. */
+  hiringAgency?: boolean | undefined;
+  /** Optional. Equal Employment Opportunity legal disclaimer text to be associated with all jobs, and typically to be displayed in all roles. The maximum number of allowed characters is 500. */
+  eeoText?: string | undefined;
+  /** Required. The display name of the company, for example, "Google LLC". */
+  displayName?: string | undefined;
+  /** Required. Client side company identifier, used to uniquely identify the company. The maximum number of allowed characters is 255. */
+  externalId?: string | undefined;
+  /** Optional. This field is deprecated. Please set the searchability of the custom attribute in the Job.custom_attributes going forward. A list of keys of filterable Job.custom_attributes, whose corresponding `string_values` are used in keyword search. Jobs with `string_values` under these specified field keys are returned if any of the values matches the search keyword. Custom field values with parenthesis, brackets and special symbols won't be properly searchable, and those keyword queries need to be surrounded by quotes. */
+  keywordSearchableJobCustomAttributes?: StringList | undefined;
   /** Optional. The employer's company size. */
   size?: CompanySizeEnum | (string & {}) | undefined;
   /** Output only. Indicates whether a company is flagged to be suspended from public availability by the service when job content appears suspicious, abusive, or spammy. */
   suspended?: boolean | undefined;
-  /** Required during company update. The resource name for a company. This is generated by the service when a company is created. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
-  name?: string | undefined;
-  /** Optional. This field is deprecated. Please set the searchability of the custom attribute in the Job.custom_attributes going forward. A list of keys of filterable Job.custom_attributes, whose corresponding `string_values` are used in keyword search. Jobs with `string_values` under these specified field keys are returned if any of the values matches the search keyword. Custom field values with parenthesis, brackets and special symbols won't be properly searchable, and those keyword queries need to be surrounded by quotes. */
-  keywordSearchableJobCustomAttributes?: StringList | undefined;
-  /** Required. The display name of the company, for example, "Google LLC". */
-  displayName?: string | undefined;
-  /** Optional. Equal Employment Opportunity legal disclaimer text to be associated with all jobs, and typically to be displayed in all roles. The maximum number of allowed characters is 500. */
-  eeoText?: string | undefined;
+  /** Optional. The street address of the company's main headquarters, which may be different from the job location. The service attempts to geolocate the provided address, and populates a more specific location wherever possible in DerivedInfo.headquarters_location. */
+  headquartersAddress?: string | undefined;
   /** Optional. A URI that hosts the employer's company logo. */
   imageUri?: string | undefined;
   /** Optional. The URI representing the company's primary web site or home page, for example, "https://www.google.com". The maximum number of allowed characters is 255. */
   websiteUri?: string | undefined;
+  /** Optional. The URI to employer's career site or careers page on the employer's web site, for example, "https://careers.google.com". */
+  careerSiteUri?: string | undefined;
 }
 /** Input only. The Request of the CreateCompany method. */
 export interface CreateCompanyRequest {
@@ -303,93 +303,20 @@ export interface CreateProjectsCompaniesRequest extends CreateCompanyRequest {
   /** Required. Resource name of the project under which the company is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
-export type JobVisibilityEnum =
-  | "VISIBILITY_UNSPECIFIED"
-  | "ACCOUNT_ONLY"
-  | "SHARED_WITH_GOOGLE"
-  | "SHARED_WITH_PUBLIC";
-/** Represents an amount of money with its currency type. */
-export interface Money {
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-}
-/** Compensation range. */
-export interface CompensationRange {
-  /** Optional. The minimum amount of compensation. If left empty, the value is set to zero and the currency code is set to match the currency code of max_compensation. */
-  minCompensation?: Money | undefined;
-  /** Optional. The maximum amount of compensation. If left empty, the value is set to a maximal compensation value and the currency code is set to match the currency code of min_compensation. */
-  maxCompensation?: Money | undefined;
-}
-export type CompensationEntryTypeEnum =
-  | "COMPENSATION_TYPE_UNSPECIFIED"
-  | "BASE"
-  | "BONUS"
-  | "SIGNING_BONUS"
-  | "EQUITY"
-  | "PROFIT_SHARING"
-  | "COMMISSIONS"
-  | "TIPS"
-  | "OTHER_COMPENSATION_TYPE";
-export type CompensationEntryUnitEnum =
-  | "COMPENSATION_UNIT_UNSPECIFIED"
-  | "HOURLY"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "YEARLY"
-  | "ONE_TIME"
-  | "OTHER_COMPENSATION_UNIT";
-/** A compensation entry that represents one component of compensation, such as base pay, bonus, or other compensation type. Annualization: One compensation entry can be annualized if - it contains valid amount or range. - and its expected_units_per_year is set or can be derived. Its annualized range is determined as (amount or range) times expected_units_per_year. */
-export interface CompensationEntry {
-  /** Optional. Compensation description. For example, could indicate equity terms or provide additional context to an estimated bonus. */
-  description?: string | undefined;
-  /** Optional. Expected number of units paid each year. If not specified, when Job.employment_types is FULLTIME, a default value is inferred based on unit. Default values: - HOURLY: 2080 - DAILY: 260 - WEEKLY: 52 - MONTHLY: 12 - ANNUAL: 1 */
-  expectedUnitsPerYear?: number | undefined;
-  /** Optional. Compensation type. Default is CompensationUnit.COMPENSATION_TYPE_UNSPECIFIED. */
-  type?: CompensationEntryTypeEnum | (string & {}) | undefined;
-  /** Optional. Frequency of the specified amount. Default is CompensationUnit.COMPENSATION_UNIT_UNSPECIFIED. */
-  unit?: CompensationEntryUnitEnum | (string & {}) | undefined;
-  /** Optional. Compensation range. */
-  range?: CompensationRange | undefined;
-  /** Optional. Compensation amount. */
-  amount?: Money | undefined;
-}
-export type CompensationEntryList = Array<CompensationEntry>;
-/** Job compensation details. */
-export interface CompensationInfo {
-  /** Output only. Annualized base compensation range. Computed as base compensation entry's CompensationEntry.compensation times CompensationEntry.expected_units_per_year. See CompensationEntry for explanation on compensation annualization. */
-  annualizedBaseCompensationRange?: CompensationRange | undefined;
-  /** Output only. Annualized total compensation range. Computed as all compensation entries' CompensationEntry.compensation times CompensationEntry.expected_units_per_year. See CompensationEntry for explanation on compensation annualization. */
-  annualizedTotalCompensationRange?: CompensationRange | undefined;
-  /** Optional. Job compensation information. At most one entry can be of type CompensationInfo.CompensationType.BASE, which is referred as ** base compensation entry ** for the job. */
-  entries?: CompensationEntryList | undefined;
-}
+export type JobPostingRegionEnum =
+  | "POSTING_REGION_UNSPECIFIED"
+  | "ADMINISTRATIVE_AREA"
+  | "NATION"
+  | "TELECOMMUTE";
 /** Application related details of a job posting. */
 export interface ApplicationInfo {
-  /** Optional but at least one of uris, emails or instruction must be specified. Use this URI field to direct an applicant to a website, for example to link to an online application form. The maximum number of allowed characters for each entry is 2,000. */
-  uris?: StringList | undefined;
   /** Optional but at least one of uris, emails or instruction must be specified. Use this field to provide instructions, such as "Mail your application to ...", that a candidate can follow to apply for the job. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 3,000. */
   instruction?: string | undefined;
   /** Optional but at least one of uris, emails or instruction must be specified. Use this field to specify email address(es) to which resumes or applications can be sent. The maximum number of allowed characters for each entry is 255. */
   emails?: StringList | undefined;
+  /** Optional but at least one of uris, emails or instruction must be specified. Use this URI field to direct an applicant to a website, for example to link to an online application form. The maximum number of allowed characters for each entry is 2,000. */
+  uris?: StringList | undefined;
 }
-export type JobEmploymentTypesItemEnum =
-  | "EMPLOYMENT_TYPE_UNSPECIFIED"
-  | "FULL_TIME"
-  | "PART_TIME"
-  | "CONTRACTOR"
-  | "CONTRACT_TO_HIRE"
-  | "TEMPORARY"
-  | "INTERN"
-  | "VOLUNTEER"
-  | "PER_DIEM"
-  | "FLY_IN_FLY_OUT"
-  | "OTHER_EMPLOYMENT_TYPE";
-export type JobEmploymentTypesItemEnumList = Array<JobEmploymentTypesItemEnum | (string & {})>;
 export type JobDegreeTypesItemEnum =
   | "DEGREE_TYPE_UNSPECIFIED"
   | "PRIMARY_EDUCATION"
@@ -401,39 +328,6 @@ export type JobDegreeTypesItemEnum =
   | "MASTERS_OR_EQUIVALENT"
   | "DOCTORAL_OR_EQUIVALENT";
 export type JobDegreeTypesItemEnumList = Array<JobDegreeTypesItemEnum | (string & {})>;
-export type JobJobLevelEnum =
-  | "JOB_LEVEL_UNSPECIFIED"
-  | "ENTRY_LEVEL"
-  | "EXPERIENCED"
-  | "MANAGER"
-  | "DIRECTOR"
-  | "EXECUTIVE";
-export type JobPostingRegionEnum =
-  | "POSTING_REGION_UNSPECIFIED"
-  | "ADMINISTRATIVE_AREA"
-  | "NATION"
-  | "TELECOMMUTE";
-/** Custom attribute values that are either filterable or non-filterable. */
-export interface CustomAttribute {
-  /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform number range search. (`EQ`, `GT`, `GE`, `LE`, `LT`) over filterable `long_value`. Currently at most 1 long_values is supported. */
-  longValues?: StringList | undefined;
-  /** Optional. If the `filterable` flag is true, the custom field values may be used for custom attribute filters JobQuery.custom_attribute_filter. If false, these values may not be used for custom attribute filters. Default is false. */
-  filterable?: boolean | undefined;
-  /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform a string match (`CASE_SENSITIVE_MATCH` or `CASE_INSENSITIVE_MATCH`) search. For filterable `string_value`s, a maximum total number of 200 values is allowed, with each `string_value` has a byte size of no more than 500B. For unfilterable `string_values`, the maximum total byte size of unfilterable `string_values` is 50KB. Empty string is not allowed. */
-  stringValues?: StringList | undefined;
-}
-export type CustomAttributeMap = { [key: string]: CustomAttribute | undefined };
-export type ProcessingOptionsHtmlSanitizationEnum =
-  | "HTML_SANITIZATION_UNSPECIFIED"
-  | "HTML_SANITIZATION_DISABLED"
-  | "SIMPLE_FORMATTING_ONLY";
-/** Input only. Options for job processing. */
-export interface ProcessingOptions {
-  /** Optional. If set to `true`, the service does not attempt to resolve a more precise address for the job. */
-  disableStreetAddressResolution?: boolean | undefined;
-  /** Optional. Option for job HTML content sanitization. Applied fields are: * description * applicationInfo.instruction * incentives * qualifications * responsibilities HTML tags in these fields may be stripped if sanitiazation is not disabled. Defaults to HtmlSanitization.SIMPLE_FORMATTING_ONLY. */
-  htmlSanitization?: ProcessingOptionsHtmlSanitizationEnum | (string & {}) | undefined;
-}
 export type LocationList = Array<Location>;
 export type JobDerivedInfoJobCategoriesItemEnum =
   | "JOB_CATEGORY_UNSPECIFIED"
@@ -491,68 +385,174 @@ export type JobJobBenefitsItemEnum =
   | "VACATION"
   | "VISION";
 export type JobJobBenefitsItemEnumList = Array<JobJobBenefitsItemEnum | (string & {})>;
+export type ProcessingOptionsHtmlSanitizationEnum =
+  | "HTML_SANITIZATION_UNSPECIFIED"
+  | "HTML_SANITIZATION_DISABLED"
+  | "SIMPLE_FORMATTING_ONLY";
+/** Input only. Options for job processing. */
+export interface ProcessingOptions {
+  /** Optional. Option for job HTML content sanitization. Applied fields are: * description * applicationInfo.instruction * incentives * qualifications * responsibilities HTML tags in these fields may be stripped if sanitiazation is not disabled. Defaults to HtmlSanitization.SIMPLE_FORMATTING_ONLY. */
+  htmlSanitization?: ProcessingOptionsHtmlSanitizationEnum | (string & {}) | undefined;
+  /** Optional. If set to `true`, the service does not attempt to resolve a more precise address for the job. */
+  disableStreetAddressResolution?: boolean | undefined;
+}
+export type JobVisibilityEnum =
+  | "VISIBILITY_UNSPECIFIED"
+  | "ACCOUNT_ONLY"
+  | "SHARED_WITH_GOOGLE"
+  | "SHARED_WITH_PUBLIC";
+/** Custom attribute values that are either filterable or non-filterable. */
+export interface CustomAttribute {
+  /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform number range search. (`EQ`, `GT`, `GE`, `LE`, `LT`) over filterable `long_value`. Currently at most 1 long_values is supported. */
+  longValues?: StringList | undefined;
+  /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform a string match (`CASE_SENSITIVE_MATCH` or `CASE_INSENSITIVE_MATCH`) search. For filterable `string_value`s, a maximum total number of 200 values is allowed, with each `string_value` has a byte size of no more than 500B. For unfilterable `string_values`, the maximum total byte size of unfilterable `string_values` is 50KB. Empty string is not allowed. */
+  stringValues?: StringList | undefined;
+  /** Optional. If the `filterable` flag is true, the custom field values may be used for custom attribute filters JobQuery.custom_attribute_filter. If false, these values may not be used for custom attribute filters. Default is false. */
+  filterable?: boolean | undefined;
+}
+export type CustomAttributeMap = { [key: string]: CustomAttribute | undefined };
+export type JobJobLevelEnum =
+  | "JOB_LEVEL_UNSPECIFIED"
+  | "ENTRY_LEVEL"
+  | "EXPERIENCED"
+  | "MANAGER"
+  | "DIRECTOR"
+  | "EXECUTIVE";
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+}
+/** Compensation range. */
+export interface CompensationRange {
+  /** Optional. The maximum amount of compensation. If left empty, the value is set to a maximal compensation value and the currency code is set to match the currency code of min_compensation. */
+  maxCompensation?: Money | undefined;
+  /** Optional. The minimum amount of compensation. If left empty, the value is set to zero and the currency code is set to match the currency code of max_compensation. */
+  minCompensation?: Money | undefined;
+}
+export type CompensationEntryTypeEnum =
+  | "COMPENSATION_TYPE_UNSPECIFIED"
+  | "BASE"
+  | "BONUS"
+  | "SIGNING_BONUS"
+  | "EQUITY"
+  | "PROFIT_SHARING"
+  | "COMMISSIONS"
+  | "TIPS"
+  | "OTHER_COMPENSATION_TYPE";
+export type CompensationEntryUnitEnum =
+  | "COMPENSATION_UNIT_UNSPECIFIED"
+  | "HOURLY"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "YEARLY"
+  | "ONE_TIME"
+  | "OTHER_COMPENSATION_UNIT";
+/** A compensation entry that represents one component of compensation, such as base pay, bonus, or other compensation type. Annualization: One compensation entry can be annualized if - it contains valid amount or range. - and its expected_units_per_year is set or can be derived. Its annualized range is determined as (amount or range) times expected_units_per_year. */
+export interface CompensationEntry {
+  /** Optional. Compensation range. */
+  range?: CompensationRange | undefined;
+  /** Optional. Compensation type. Default is CompensationUnit.COMPENSATION_TYPE_UNSPECIFIED. */
+  type?: CompensationEntryTypeEnum | (string & {}) | undefined;
+  /** Optional. Compensation description. For example, could indicate equity terms or provide additional context to an estimated bonus. */
+  description?: string | undefined;
+  /** Optional. Compensation amount. */
+  amount?: Money | undefined;
+  /** Optional. Frequency of the specified amount. Default is CompensationUnit.COMPENSATION_UNIT_UNSPECIFIED. */
+  unit?: CompensationEntryUnitEnum | (string & {}) | undefined;
+  /** Optional. Expected number of units paid each year. If not specified, when Job.employment_types is FULLTIME, a default value is inferred based on unit. Default values: - HOURLY: 2080 - DAILY: 260 - WEEKLY: 52 - MONTHLY: 12 - ANNUAL: 1 */
+  expectedUnitsPerYear?: number | undefined;
+}
+export type CompensationEntryList = Array<CompensationEntry>;
+/** Job compensation details. */
+export interface CompensationInfo {
+  /** Output only. Annualized total compensation range. Computed as all compensation entries' CompensationEntry.compensation times CompensationEntry.expected_units_per_year. See CompensationEntry for explanation on compensation annualization. */
+  annualizedTotalCompensationRange?: CompensationRange | undefined;
+  /** Optional. Job compensation information. At most one entry can be of type CompensationInfo.CompensationType.BASE, which is referred as ** base compensation entry ** for the job. */
+  entries?: CompensationEntryList | undefined;
+  /** Output only. Annualized base compensation range. Computed as base compensation entry's CompensationEntry.compensation times CompensationEntry.expected_units_per_year. See CompensationEntry for explanation on compensation annualization. */
+  annualizedBaseCompensationRange?: CompensationRange | undefined;
+}
+export type JobEmploymentTypesItemEnum =
+  | "EMPLOYMENT_TYPE_UNSPECIFIED"
+  | "FULL_TIME"
+  | "PART_TIME"
+  | "CONTRACTOR"
+  | "CONTRACT_TO_HIRE"
+  | "TEMPORARY"
+  | "INTERN"
+  | "VOLUNTEER"
+  | "PER_DIEM"
+  | "FLY_IN_FLY_OUT"
+  | "OTHER_EMPLOYMENT_TYPE";
+export type JobEmploymentTypesItemEnumList = Array<JobEmploymentTypesItemEnum | (string & {})>;
 /** A Job resource represents a job posting (also referred to as a "job listing" or "job requisition"). A job belongs to a Company, which is the hiring entity responsible for the job. */
 export interface Job {
-  /** Optional. The end timestamp of the job. Typically this field is used for contracting engagements. Invalid timestamps are ignored. */
-  jobEndTime?: string | undefined;
-  /** Deprecated. The job is only visible to the owner. The visibility of the job. Defaults to Visibility.ACCOUNT_ONLY if not specified. */
-  visibility?: JobVisibilityEnum | (string & {}) | undefined;
-  /** Optional but strongly recommended for the best service experience. Location(s) where the employer is looking to hire for this job posting. Specifying the full street address(es) of the hiring location enables better API results, especially job searches by commute time. At most 50 locations are allowed for best search performance. If a job has more locations, it is suggested to split it into multiple jobs with unique requisition_ids (e.g. 'ReqA' becomes 'ReqA-1', 'ReqA-2', etc.) as multiple jobs with the same company_name, language_code and requisition_id are not allowed. If the original requisition_id must be preserved, a custom field should be used for storage. It is also suggested to group the locations that close to each other in the same job for better search experience. Jobs with multiple addresses must have their addresses with the same LocationType to allow location filtering to work properly. (For example, a Job with addresses "1600 Amphitheatre Parkway, Mountain View, CA, USA" and "London, UK" may not have location filters applied correctly at search time since the first is a LocationType.STREET_ADDRESS and the second is a LocationType.LOCALITY.) If a job needs to have multiple addresses, it is suggested to split it into multiple jobs with same LocationTypes. The maximum number of allowed characters is 500. */
-  addresses?: StringList | undefined;
-  /** Optional. The department or functional area within the company with the open position. The maximum number of allowed characters is 255. */
-  department?: string | undefined;
-  /** Required. The resource name of the company listing the job, such as "projects/api-test-project/companies/foo". */
-  companyName?: string | undefined;
-  /** Output only. The timestamp when this job posting was created. */
-  postingCreateTime?: string | undefined;
-  /** Optional. Job compensation information. */
-  compensationInfo?: CompensationInfo | undefined;
-  /** Output only. Display name of the company listing the job. */
-  companyDisplayName?: string | undefined;
-  /** Required during job update. The resource name for the job. This is generated by the service when a job is created. The format is "projects/{project_id}/jobs/{job_id}", for example, "projects/api-test-project/jobs/1234". Use of this field in job queries and API calls is preferred over the use of requisition_id since this value is unique. */
-  name?: string | undefined;
-  /** Required. At least one field within ApplicationInfo must be specified. Job application information. */
-  applicationInfo?: ApplicationInfo | undefined;
-  /** Optional. The employment type(s) of a job, for example, full time or part time. */
-  employmentTypes?: JobEmploymentTypesItemEnumList | undefined;
-  /** Required. The requisition ID, also referred to as the posting ID, assigned by the client to identify a job. This field is intended to be used by clients for client identification and tracking of postings. A job is not allowed to be created if there is another job with the same [company_name], language_code and requisition_id. The maximum number of allowed characters is 255. */
-  requisitionId?: string | undefined;
-  /** Optional. The desired education degrees for the job, such as Bachelors, Masters. */
-  degreeTypes?: JobDegreeTypesItemEnumList | undefined;
-  /** Required. The description of the job, which typically includes a multi-paragraph description of the company and related information. Separate fields are provided on the job object for responsibilities, qualifications, and other job characteristics. Use of these separate job fields is recommended. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 100,000. */
-  description?: string | undefined;
-  /** Optional. The experience level associated with the job, such as "Entry Level". */
-  jobLevel?: JobJobLevelEnum | (string & {}) | undefined;
-  /** Optional. A promotion value of the job, as determined by the client. The value determines the sort order of the jobs returned when searching for jobs using the featured jobs search call, with higher promotional values being returned first and ties being resolved by relevance sort. Only the jobs with a promotionValue >0 are returned in a FEATURED_JOB_SEARCH. Default value is 0, and negative values are treated as 0. */
-  promotionValue?: number | undefined;
-  /** Optional. A description of the qualifications required to perform the job. The use of this field is recommended as an alternative to using the more general description field. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 10,000. */
-  qualifications?: string | undefined;
-  /** Optional. The language of the posting. This field is distinct from any requirements for fluency that are associated with the job. Language codes must be in BCP-47 format, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47){: class="external" target="_blank" }. If this field is unspecified and Job.description is present, detected language code based on Job.description is assigned, otherwise defaults to 'en_US'. */
-  languageCode?: string | undefined;
   /** Optional. The job PostingRegion (for example, state, country) throughout which the job is available. If this field is set, a LocationFilter in a search query within the job region finds this job posting if an exact location match isn't specified. If this field is set to PostingRegion.NATION or PostingRegion.ADMINISTRATIVE_AREA, setting job Job.addresses to the same location level as this field is strongly recommended. */
   postingRegion?: JobPostingRegionEnum | (string & {}) | undefined;
   /** Optional. The start timestamp of the job in UTC time zone. Typically this field is used for contracting engagements. Invalid timestamps are ignored. */
   jobStartTime?: string | undefined;
-  /** Required. The title of the job, such as "Software Engineer" The maximum number of allowed characters is 500. */
-  title?: string | undefined;
-  /** Optional. A map of fields to hold both filterable and non-filterable custom job attributes that are not covered by the provided structured fields. The keys of the map are strings up to 64 bytes and must match the pattern: a-zA-Z*. For example, key0LikeThis or KEY_1_LIKE_THIS. At most 100 filterable and at most 100 unfilterable keys are supported. For filterable `string_values`, across all keys at most 200 values are allowed, with each string no more than 255 characters. For unfilterable `string_values`, the maximum total size of `string_values` across all keys is 50KB. */
-  customAttributes?: CustomAttributeMap | undefined;
-  /** Optional. A description of job responsibilities. The use of this field is recommended as an alternative to using the more general description field. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 10,000. */
-  responsibilities?: string | undefined;
-  /** Optional. The timestamp this job posting was most recently published. The default value is the time the request arrives at the server. Invalid timestamps are ignored. */
-  postingPublishTime?: string | undefined;
-  /** Optional. A description of bonus, commission, and other compensation incentives associated with the job not including salary or pay. The maximum number of allowed characters is 10,000. */
-  incentives?: string | undefined;
+  /** Optional. A promotion value of the job, as determined by the client. The value determines the sort order of the jobs returned when searching for jobs using the featured jobs search call, with higher promotional values being returned first and ties being resolved by relevance sort. Only the jobs with a promotionValue >0 are returned in a FEATURED_JOB_SEARCH. Default value is 0, and negative values are treated as 0. */
+  promotionValue?: number | undefined;
+  /** Required. At least one field within ApplicationInfo must be specified. Job application information. */
+  applicationInfo?: ApplicationInfo | undefined;
+  /** Optional. The desired education degrees for the job, such as Bachelors, Masters. */
+  degreeTypes?: JobDegreeTypesItemEnumList | undefined;
+  /** Output only. The timestamp when this job posting was created. */
+  postingCreateTime?: string | undefined;
   /** Optional but strongly recommended for the best service experience. The expiration timestamp of the job. After this timestamp, the job is marked as expired, and it no longer appears in search results. The expired job can't be deleted or listed by the DeleteJob and ListJobs APIs, but it can be retrieved with the GetJob API or updated with the UpdateJob API. An expired job can be updated and opened again by using a future expiration timestamp. Updating an expired job fails if there is another existing open job with same company_name, language_code and requisition_id. The expired jobs are retained in our system for 90 days. However, the overall expired job count cannot exceed 3 times the maximum of open jobs count over the past week, otherwise jobs with earlier expire time are cleaned first. Expired jobs are no longer accessible after they are cleaned out. Invalid timestamps are ignored, and treated as expire time not provided. Timestamp before the instant request is made is considered valid, the job will be treated as expired immediately. If this value is not provided at the time of job creation or is invalid, the job posting expires after 30 days from the job's creation time. For example, if the job was created on 2017/01/01 13:00AM UTC with an unspecified expiration date, the job expires after 2017/01/31 13:00AM UTC. If this value is not provided on job update, it depends on the field masks set by UpdateJobRequest.update_mask. If the field masks include expiry_time, or the masks are empty meaning that every field is updated, the job posting expires after 30 days from the job's last update time. Otherwise the expiration date isn't updated. */
   postingExpireTime?: string | undefined;
-  /** Optional. Options for job processing. */
-  processingOptions?: ProcessingOptions | undefined;
-  /** Output only. The timestamp when this job posting was last updated. */
-  postingUpdateTime?: string | undefined;
+  /** Optional. A description of the qualifications required to perform the job. The use of this field is recommended as an alternative to using the more general description field. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 10,000. */
+  qualifications?: string | undefined;
   /** Output only. Derived details about the job posting. */
   derivedInfo?: JobDerivedInfo | undefined;
   /** Optional. The benefits included with the job. */
   jobBenefits?: JobJobBenefitsItemEnumList | undefined;
+  /** Required. The title of the job, such as "Software Engineer" The maximum number of allowed characters is 500. */
+  title?: string | undefined;
+  /** Optional. The end timestamp of the job. Typically this field is used for contracting engagements. Invalid timestamps are ignored. */
+  jobEndTime?: string | undefined;
+  /** Optional. Options for job processing. */
+  processingOptions?: ProcessingOptions | undefined;
+  /** Optional. A description of job responsibilities. The use of this field is recommended as an alternative to using the more general description field. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 10,000. */
+  responsibilities?: string | undefined;
+  /** Deprecated. The job is only visible to the owner. The visibility of the job. Defaults to Visibility.ACCOUNT_ONLY if not specified. */
+  visibility?: JobVisibilityEnum | (string & {}) | undefined;
+  /** Optional but strongly recommended for the best service experience. Location(s) where the employer is looking to hire for this job posting. Specifying the full street address(es) of the hiring location enables better API results, especially job searches by commute time. At most 50 locations are allowed for best search performance. If a job has more locations, it is suggested to split it into multiple jobs with unique requisition_ids (e.g. 'ReqA' becomes 'ReqA-1', 'ReqA-2', etc.) as multiple jobs with the same company_name, language_code and requisition_id are not allowed. If the original requisition_id must be preserved, a custom field should be used for storage. It is also suggested to group the locations that close to each other in the same job for better search experience. Jobs with multiple addresses must have their addresses with the same LocationType to allow location filtering to work properly. (For example, a Job with addresses "1600 Amphitheatre Parkway, Mountain View, CA, USA" and "London, UK" may not have location filters applied correctly at search time since the first is a LocationType.STREET_ADDRESS and the second is a LocationType.LOCALITY.) If a job needs to have multiple addresses, it is suggested to split it into multiple jobs with same LocationTypes. The maximum number of allowed characters is 500. */
+  addresses?: StringList | undefined;
+  /** Optional. A map of fields to hold both filterable and non-filterable custom job attributes that are not covered by the provided structured fields. The keys of the map are strings up to 64 bytes and must match the pattern: a-zA-Z*. For example, key0LikeThis or KEY_1_LIKE_THIS. At most 100 filterable and at most 100 unfilterable keys are supported. For filterable `string_values`, across all keys at most 200 values are allowed, with each string no more than 255 characters. For unfilterable `string_values`, the maximum total size of `string_values` across all keys is 50KB. */
+  customAttributes?: CustomAttributeMap | undefined;
+  /** Required during job update. The resource name for the job. This is generated by the service when a job is created. The format is "projects/{project_id}/jobs/{job_id}", for example, "projects/api-test-project/jobs/1234". Use of this field in job queries and API calls is preferred over the use of requisition_id since this value is unique. */
+  name?: string | undefined;
+  /** Optional. The timestamp this job posting was most recently published. The default value is the time the request arrives at the server. Invalid timestamps are ignored. */
+  postingPublishTime?: string | undefined;
+  /** Required. The requisition ID, also referred to as the posting ID, assigned by the client to identify a job. This field is intended to be used by clients for client identification and tracking of postings. A job is not allowed to be created if there is another job with the same [company_name], language_code and requisition_id. The maximum number of allowed characters is 255. */
+  requisitionId?: string | undefined;
+  /** Optional. A description of bonus, commission, and other compensation incentives associated with the job not including salary or pay. The maximum number of allowed characters is 10,000. */
+  incentives?: string | undefined;
+  /** Optional. The experience level associated with the job, such as "Entry Level". */
+  jobLevel?: JobJobLevelEnum | (string & {}) | undefined;
+  /** Output only. The timestamp when this job posting was last updated. */
+  postingUpdateTime?: string | undefined;
+  /** Required. The resource name of the company listing the job, such as "projects/api-test-project/companies/foo". */
+  companyName?: string | undefined;
+  /** Output only. Display name of the company listing the job. */
+  companyDisplayName?: string | undefined;
+  /** Required. The description of the job, which typically includes a multi-paragraph description of the company and related information. Separate fields are provided on the job object for responsibilities, qualifications, and other job characteristics. Use of these separate job fields is recommended. This field accepts and sanitizes HTML input, and also accepts bold, italic, ordered list, and unordered list markup tags. The maximum number of allowed characters is 100,000. */
+  description?: string | undefined;
+  /** Optional. Job compensation information. */
+  compensationInfo?: CompensationInfo | undefined;
+  /** Optional. The department or functional area within the company with the open position. The maximum number of allowed characters is 255. */
+  department?: string | undefined;
+  /** Optional. The employment type(s) of a job, for example, full time or part time. */
+  employmentTypes?: JobEmploymentTypesItemEnumList | undefined;
+  /** Optional. The language of the posting. This field is distinct from any requirements for fluency that are associated with the job. Language codes must be in BCP-47 format, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47){: class="external" target="_blank" }. If this field is unspecified and Job.description is present, detected language code based on Job.description is assigned, otherwise defaults to 'en_US'. */
+  languageCode?: string | undefined;
 }
 /** Input only. Create job request. */
 export interface CreateJobRequest {
@@ -589,10 +589,10 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -610,22 +610,22 @@ export interface Operation {
 export interface ListProjectsCompaniesRequest {
   /** Optional. The maximum number of companies to be returned, at most 100. Default is 100 if a non-positive number is provided. */
   pageSize?: number | undefined;
-  /** Required. Resource name of the project under which the company is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
-  parent: string;
   /** Optional. Set to true if the companies requested must have open jobs. Defaults to false. If true, at most page_size of companies are fetched, among which only those with open jobs are returned. */
   requireOpenJobs?: boolean | undefined;
   /** Optional. The starting indicator from which to return results. */
   pageToken?: string | undefined;
+  /** Required. Resource name of the project under which the company is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
+  parent: string;
 }
 export type CompanyList = Array<Company>;
 /** Output only. The List companies response object. */
 export interface ListCompaniesResponse {
   /** A token to retrieve the next page of results. */
   nextPageToken?: string | undefined;
-  /** Companies for the current client. */
-  companies?: CompanyList | undefined;
   /** Additional information for the API invocation, such as the request tracking id. */
   metadata?: ResponseMetadata | undefined;
+  /** Companies for the current client. */
+  companies?: CompanyList | undefined;
 }
 export type ListProjectsJobsJobViewEnum =
   | "JOB_VIEW_UNSPECIFIED"
@@ -634,33 +634,33 @@ export type ListProjectsJobsJobViewEnum =
   | "JOB_VIEW_SMALL"
   | "JOB_VIEW_FULL";
 export interface ListProjectsJobsRequest {
-  /** Required. The filter string specifies the jobs to be enumerated. Supported operator: =, AND The fields eligible for filtering are: * `companyName` * `requisitionId` * `status` Available values: OPEN, EXPIRED, ALL. Defaults to OPEN if no value is specified. At least one of `companyName` and `requisitionId` must present or an INVALID_ARGUMENT error is thrown. Sample Query: * companyName = "projects/api-test-project/companies/123" * companyName = "projects/api-test-project/companies/123" AND requisitionId = "req-1" * companyName = "projects/api-test-project/companies/123" AND status = "EXPIRED" * requisitionId = "req-1" * requisitionId = "req-1" AND status = "EXPIRED" */
-  filter?: string | undefined;
-  /** Required. The resource name of the project under which the job is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
-  parent: string;
   /** Optional. The desired job attributes returned for jobs in the search response. Defaults to JobView.JOB_VIEW_FULL if no value is specified. */
   jobView?: ListProjectsJobsJobViewEnum | (string & {}) | undefined;
-  /** Optional. The maximum number of jobs to be returned per page of results. If job_view is set to JobView.JOB_VIEW_ID_ONLY, the maximum allowed page size is 1000. Otherwise, the maximum allowed page size is 100. Default is 100 if empty or a number < 1 is specified. */
-  pageSize?: number | undefined;
   /** Optional. The starting point of a query result. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the project under which the job is created. The format is "projects/{project_id}", for example, "projects/api-test-project". */
+  parent: string;
+  /** Required. The filter string specifies the jobs to be enumerated. Supported operator: =, AND The fields eligible for filtering are: * `companyName` * `requisitionId` * `status` Available values: OPEN, EXPIRED, ALL. Defaults to OPEN if no value is specified. At least one of `companyName` and `requisitionId` must present or an INVALID_ARGUMENT error is thrown. Sample Query: * companyName = "projects/api-test-project/companies/123" * companyName = "projects/api-test-project/companies/123" AND requisitionId = "req-1" * companyName = "projects/api-test-project/companies/123" AND status = "EXPIRED" * requisitionId = "req-1" * requisitionId = "req-1" AND status = "EXPIRED" */
+  filter?: string | undefined;
+  /** Optional. The maximum number of jobs to be returned per page of results. If job_view is set to JobView.JOB_VIEW_ID_ONLY, the maximum allowed page size is 1000. Otherwise, the maximum allowed page size is 100. Default is 100 if empty or a number < 1 is specified. */
+  pageSize?: number | undefined;
 }
 export type JobList = Array<Job>;
 /** Output only. List jobs response. */
 export interface ListJobsResponse {
-  /** The Jobs for a given company. The maximum number of items returned is based on the limit field provided in the request. */
-  jobs?: JobList | undefined;
-  /** A token to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** Additional information for the API invocation, such as the request tracking id. */
   metadata?: ResponseMetadata | undefined;
+  /** A token to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
+  /** The Jobs for a given company. The maximum number of items returned is based on the limit field provided in the request. */
+  jobs?: JobList | undefined;
 }
 /** Input only. Request for updating a specified company. */
 export interface UpdateCompanyRequest {
-  /** Optional but strongly recommended for the best service experience. If update_mask is provided, only the specified fields in company are updated. Otherwise all the fields are updated. A field mask to specify the company fields to be updated. Only top level fields of Company are supported. */
-  updateMask?: string | undefined;
   /** Required. The company resource to replace the current resource in the system. */
   company?: Company | undefined;
+  /** Optional but strongly recommended for the best service experience. If update_mask is provided, only the specified fields in company are updated. Otherwise all the fields are updated. A field mask to specify the company fields to be updated. Only top level fields of Company are supported. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsCompaniesRequest extends UpdateCompanyRequest {
   /** Required during company update. The resource name for a company. This is generated by the service when a company is created. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". */
@@ -677,6 +677,81 @@ export interface PatchProjectsJobsRequest extends UpdateJobRequest {
   /** Required during job update. The resource name for the job. This is generated by the service when a job is created. The format is "projects/{project_id}/jobs/{job_id}", for example, "projects/api-test-project/jobs/1234". Use of this field in job queries and API calls is preferred over the use of requisition_id since this value is unique. */
   name: string;
 }
+/** Input Only. The histogram request. */
+export interface HistogramQuery {
+  /** An expression specifies a histogram request against matching resources (for example, jobs) for searches. Expression syntax is a aggregation function call with histogram facets and other options. Available aggregation function calls are: * `count(string_histogram_facet)`: Count the number of matching entity, for each distinct attribute value. * `count(numeric_histogram_facet, list of buckets)`: Count the number of matching entity within each bucket. A maximum of 200 histogram buckets are supported. Data types: * Histogram facet: facet names with format a-zA-Z+. * String: string like "any string with backslash escape for quote(\")." * Number: whole number and floating point number like 10, -1 and -0.01. * List: list of elements with comma(,) separator surrounded by square brackets. For example, [1, 2, 3] and ["one", "two", "three"]. Built-in constants: * MIN (minimum number similar to java Double.MIN_VALUE) * MAX (maximum number similar to java Double.MAX_VALUE) Built-in functions: * bucket(start, end[, label]): bucket built-in function creates a bucket with range of start, end). Note that the end is exclusive. For example, bucket(1, MAX, "positive number") or bucket(1, 10). Job histogram facets: * company_id: histogram by [Job.distributor_company_id. * company_display_name: histogram by Job.company_display_name. * employment_type: histogram by Job.employment_types. For example, "FULL_TIME", "PART_TIME". * company_size (DEPRECATED): histogram by CompanySize, for example, "SMALL", "MEDIUM", "BIG". * publish_time_in_day: histogram by the Job.publish_time in days. Must specify list of numeric buckets in spec. * publish_time_in_month: histogram by the Job.publish_time in months. Must specify list of numeric buckets in spec. * publish_time_in_year: histogram by the Job.publish_time in years. Must specify list of numeric buckets in spec. * degree_type: histogram by the Job.degree_type. For example, "Bachelors", "Masters". * job_level: histogram by the Job.job_level. For example, "Entry Level". * country: histogram by the country code of jobs. For example, "US", "FR". * admin1: histogram by the admin1 code of jobs, which is a global placeholder referring to the state, province, or the particular term a country uses to define the geographic structure below the country level. For example, "CA", "IL". * city: histogram by a combination of the "city name, admin1 code". For example, "Mountain View, CA", "New York, NY". * admin1_country: histogram by a combination of the "admin1 code, country". For example, "CA, US", "IL, US". * city_coordinate: histogram by the city center's GPS coordinates (latitude and longitude). For example, 37.4038522,-122.0987765. Since the coordinates of a city center can change, customers may need to refresh them periodically. * locale: histogram by the Job.language_code. For example, "en-US", "fr-FR". * language: histogram by the language subtag of the Job.language_code. For example, "en", "fr". * category: histogram by the JobCategory. For example, "COMPUTER_AND_IT", "HEALTHCARE". * base_compensation_unit: histogram by the CompensationUnit of base salary. For example, "WEEKLY", "MONTHLY". * base_compensation: histogram by the base salary. Must specify list of numeric buckets to group results by. * annualized_base_compensation: histogram by the base annualized salary. Must specify list of numeric buckets to group results by. * annualized_total_compensation: histogram by the total annualized salary. Must specify list of numeric buckets to group results by. * string_custom_attribute: histogram by string Job.custom_attributes. Values can be accessed via square bracket notations like string_custom_attribute["key1"]. * numeric_custom_attribute: histogram by numeric Job.custom_attributes. Values can be accessed via square bracket notations like numeric_custom_attribute["key1"]. Must specify list of numeric buckets to group results by. Example expressions: * count(admin1) * count(base_compensation, [bucket(1000, 10000), bucket(10000, 100000), bucket(100000, MAX)]) * count(string_custom_attribute["some-string-custom-attribute"]) * count(numeric_custom_attribute["some-numeric-custom-attribute"], [bucket(MIN, 0, "negative"), bucket(0, MAX, "non-negative")]) */
+  histogramQuery?: string | undefined;
+}
+export type HistogramQueryList = Array<HistogramQuery>;
+export type DoubleList = Array<number>;
+/** Input only. Use this field to specify bucketing option for the histogram search response. */
+export interface NumericBucketingOption {
+  /** Optional. If set to true, the histogram result includes minimum/maximum value of the numeric field. */
+  requiresMinMax?: boolean | undefined;
+  /** Required. Two adjacent values form a histogram bucket. Values should be in ascending order. For example, if [5, 10, 15] are provided, four buckets are created: (-inf, 5), 5, 10), [10, 15), [15, inf). At most 20 [buckets_bound is supported. */
+  bucketBounds?: DoubleList | undefined;
+}
+/** Custom attributes histogram request. An error is thrown if neither string_value_histogram or long_value_histogram_bucketing_option has been defined. */
+export interface CustomAttributeHistogramRequest {
+  /** Optional. Specifies buckets used to perform a range histogram on Job's filterable long custom field values, or min/max value requirements. */
+  longValueHistogramBucketingOption?: NumericBucketingOption | undefined;
+  /** Optional. If set to true, the response includes the histogram value for each key as a string. */
+  stringValueHistogram?: boolean | undefined;
+  /** Required. Specifies the custom field key to perform a histogram on. If specified without `long_value_histogram_bucketing_option`, histogram on string values of the given `key` is triggered, otherwise histogram is performed on long values. */
+  key?: string | undefined;
+}
+export type CustomAttributeHistogramRequestList = Array<CustomAttributeHistogramRequest>;
+export type HistogramFacetsSimpleHistogramFacetsItemEnum =
+  | "SEARCH_TYPE_UNSPECIFIED"
+  | "COMPANY_ID"
+  | "EMPLOYMENT_TYPE"
+  | "COMPANY_SIZE"
+  | "DATE_PUBLISHED"
+  | "EDUCATION_LEVEL"
+  | "EXPERIENCE_LEVEL"
+  | "ADMIN_1"
+  | "COUNTRY"
+  | "CITY"
+  | "LOCALE"
+  | "LANGUAGE"
+  | "CATEGORY"
+  | "CITY_COORDINATE"
+  | "ADMIN_1_COUNTRY"
+  | "COMPANY_DISPLAY_NAME"
+  | "BASE_COMPENSATION_UNIT";
+export type HistogramFacetsSimpleHistogramFacetsItemEnumList = Array<
+  HistogramFacetsSimpleHistogramFacetsItemEnum | (string & {})
+>;
+export type CompensationHistogramRequestTypeEnum =
+  | "COMPENSATION_HISTOGRAM_REQUEST_TYPE_UNSPECIFIED"
+  | "BASE"
+  | "ANNUALIZED_BASE"
+  | "ANNUALIZED_TOTAL";
+/** Input only. Compensation based histogram request. */
+export interface CompensationHistogramRequest {
+  /** Required. Type of the request, representing which field the histogramming should be performed over. A single request can only specify one histogram of each `CompensationHistogramRequestType`. */
+  type?: CompensationHistogramRequestTypeEnum | (string & {}) | undefined;
+  /** Required. Numeric histogram options, like buckets, whether include min or max value. */
+  bucketingOption?: NumericBucketingOption | undefined;
+}
+export type CompensationHistogramRequestList = Array<CompensationHistogramRequest>;
+/** Input only. Histogram facets to be specified in SearchJobsRequest. */
+export interface HistogramFacets {
+  /** Optional. Specifies the custom attributes histogram requests. Duplicate values of CustomAttributeHistogramRequest.key are not allowed. */
+  customAttributeHistogramFacets?: CustomAttributeHistogramRequestList | undefined;
+  /** Optional. Specifies the simple type of histogram facets, for example, `COMPANY_SIZE`, `EMPLOYMENT_TYPE` etc. */
+  simpleHistogramFacets?: HistogramFacetsSimpleHistogramFacetsItemEnumList | undefined;
+  /** Optional. Specifies compensation field-based histogram requests. Duplicate values of CompensationHistogramRequest.type are not allowed. */
+  compensationHistogramFacets?: CompensationHistogramRequestList | undefined;
+}
+export type SearchJobsRequestDiversificationLevelEnum =
+  | "DIVERSIFICATION_LEVEL_UNSPECIFIED"
+  | "DISABLED"
+  | "SIMPLE";
+export type SearchJobsRequestSearchModeEnum =
+  | "SEARCH_MODE_UNSPECIFIED"
+  | "JOB_SEARCH"
+  | "FEATURED_JOB_SEARCH";
 export type JobQueryJobCategoriesItemEnum =
   | "JOB_CATEGORY_UNSPECIFIED"
   | "ACCOUNTING_AND_FINANCE"
@@ -712,13 +787,6 @@ export type JobQueryJobCategoriesItemEnum =
 export type JobQueryJobCategoriesItemEnumList = Array<
   JobQueryJobCategoriesItemEnum | (string & {})
 >;
-/** Message representing a period of time between two timestamps. */
-export interface TimestampRange {
-  /** Begin of the period. */
-  startTime?: string | undefined;
-  /** End of the period. */
-  endTime?: string | undefined;
-}
 export type JobQueryEmploymentTypesItemEnum =
   | "EMPLOYMENT_TYPE_UNSPECIFIED"
   | "FULL_TIME"
@@ -754,14 +822,21 @@ export type CompensationFilterTypeEnum =
   | "ANNUALIZED_TOTAL_AMOUNT";
 /** Input only. Filter on job compensation type and amount. */
 export interface CompensationFilter {
-  /** Optional. If set to true, jobs with unspecified compensation range fields are included. */
-  includeJobsWithUnspecifiedCompensationRange?: boolean | undefined;
   /** Required. Specify desired `base compensation entry's` CompensationInfo.CompensationUnit. */
   units?: CompensationFilterUnitsItemEnumList | undefined;
-  /** Optional. Compensation range. */
-  range?: CompensationRange | undefined;
   /** Required. Type of filter. */
   type?: CompensationFilterTypeEnum | (string & {}) | undefined;
+  /** Optional. Compensation range. */
+  range?: CompensationRange | undefined;
+  /** Optional. If set to true, jobs with unspecified compensation range fields are included. */
+  includeJobsWithUnspecifiedCompensationRange?: boolean | undefined;
+}
+/** Message representing a period of time between two timestamps. */
+export interface TimestampRange {
+  /** End of the period. */
+  endTime?: string | undefined;
+  /** Begin of the period. */
+  startTime?: string | undefined;
 }
 export type LocationFilterTelecommutePreferenceEnum =
   | "TELECOMMUTE_PREFERENCE_UNSPECIFIED"
@@ -770,125 +845,85 @@ export type LocationFilterTelecommutePreferenceEnum =
   | "TELECOMMUTE_JOBS_EXCLUDED";
 /** Input only. Geographic region of the search. */
 export interface LocationFilter {
-  /** Optional. The latitude and longitude of the geographic center from which to search. This field's ignored if `address` is provided. */
-  latLng?: LatLng | undefined;
-  /** Optional. Allows the client to return jobs without a set location, specifically, telecommuting jobs (telecommuting is considered by the service as a special location). Job.posting_region indicates if a job permits telecommuting. If this field is set to TelecommutePreference.TELECOMMUTE_ALLOWED, telecommuting jobs are searched, and address and lat_lng are ignored. If not set or set to TelecommutePreference.TELECOMMUTE_EXCLUDED, the telecommute status of the jobs is ignored. Jobs that have PostingRegion.TELECOMMUTE and have additional Job.addresses may still be matched based on other location filters using address or latlng. This filter can be used by itself to search exclusively for telecommuting jobs, or it can be combined with another location filter to search for a combination of job locations, such as "Mountain View" or "telecommuting" jobs. However, when used in combination with other location filters, telecommuting jobs can be treated as less relevant than other jobs in the search response. */
-  telecommutePreference?: LocationFilterTelecommutePreferenceEnum | (string & {}) | undefined;
-  /** Optional. The address name, such as "Mountain View" or "Bay Area". */
-  address?: string | undefined;
   /** Optional. The distance_in_miles is applied when the location being searched for is identified as a city or smaller. When the location being searched for is a state or larger, this field is ignored. */
   distanceInMiles?: number | undefined;
+  /** Optional. Allows the client to return jobs without a set location, specifically, telecommuting jobs (telecommuting is considered by the service as a special location). Job.posting_region indicates if a job permits telecommuting. If this field is set to TelecommutePreference.TELECOMMUTE_ALLOWED, telecommuting jobs are searched, and address and lat_lng are ignored. If not set or set to TelecommutePreference.TELECOMMUTE_EXCLUDED, the telecommute status of the jobs is ignored. Jobs that have PostingRegion.TELECOMMUTE and have additional Job.addresses may still be matched based on other location filters using address or latlng. This filter can be used by itself to search exclusively for telecommuting jobs, or it can be combined with another location filter to search for a combination of job locations, such as "Mountain View" or "telecommuting" jobs. However, when used in combination with other location filters, telecommuting jobs can be treated as less relevant than other jobs in the search response. */
+  telecommutePreference?: LocationFilterTelecommutePreferenceEnum | (string & {}) | undefined;
   /** Optional. CLDR region code of the country/region. This field may be used in two ways: 1) If telecommute preference is not set, this field is used address ambiguity of the user-input address. For example, "Liverpool" may refer to "Liverpool, NY, US" or "Liverpool, UK". This region code biases the address resolution toward a specific country or territory. If this field is not set, address resolution is biased toward the United States by default. 2) If telecommute preference is set to TELECOMMUTE_ALLOWED, the telecommute location filter will be limited to the region specified in this field. If this field is not set, the telecommute job locations will not be limited. See https://unicode-org.github.io/cldr-staging/charts/latest/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
   regionCode?: string | undefined;
+  /** Optional. The address name, such as "Mountain View" or "Bay Area". */
+  address?: string | undefined;
+  /** Optional. The latitude and longitude of the geographic center from which to search. This field's ignored if `address` is provided. */
+  latLng?: LatLng | undefined;
 }
 export type LocationFilterList = Array<LocationFilter>;
 export type CommuteFilterRoadTrafficEnum =
   | "ROAD_TRAFFIC_UNSPECIFIED"
   | "TRAFFIC_FREE"
   | "BUSY_HOUR";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-}
 export type CommuteFilterCommuteMethodEnum =
   | "COMMUTE_METHOD_UNSPECIFIED"
   | "DRIVING"
   | "TRANSIT"
   | "WALKING"
   | "CYCLING";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+}
 /** Input only. Parameters needed for commute search. */
 export interface CommuteFilter {
-  /** Required. The maximum travel time in seconds. The maximum allowed value is `3600s` (one hour). Format is `123s`. */
-  travelDuration?: string | undefined;
-  /** Required. The latitude and longitude of the location from which to calculate the commute time. */
-  startCoordinates?: LatLng | undefined;
-  /** Optional. If true, jobs without "precise" addresses (street level addresses or GPS coordinates) might also be returned. For city and coarser level addresses, text matching is used. If this field is set to false or is not specified, only jobs that include precise addresses are returned by Commute Search. Note: If `allow_imprecise_addresses` is set to true, Commute Search is not able to calculate accurate commute times to jobs with city level and coarser address information. Jobs with imprecise addresses will return a `travel_duration` time of 0 regardless of distance from the job seeker. */
-  allowImpreciseAddresses?: boolean | undefined;
   /** Optional. Specifies the traffic density to use when calculating commute time. */
   roadTraffic?: CommuteFilterRoadTrafficEnum | (string & {}) | undefined;
-  /** Optional. The departure time used to calculate traffic impact, represented as google.type.TimeOfDay in local time zone. Currently traffic model is restricted to hour level resolution. */
-  departureTime?: TimeOfDay | undefined;
+  /** Optional. If true, jobs without "precise" addresses (street level addresses or GPS coordinates) might also be returned. For city and coarser level addresses, text matching is used. If this field is set to false or is not specified, only jobs that include precise addresses are returned by Commute Search. Note: If `allow_imprecise_addresses` is set to true, Commute Search is not able to calculate accurate commute times to jobs with city level and coarser address information. Jobs with imprecise addresses will return a `travel_duration` time of 0 regardless of distance from the job seeker. */
+  allowImpreciseAddresses?: boolean | undefined;
   /** Required. The method of transportation for which to calculate the commute time. */
   commuteMethod?: CommuteFilterCommuteMethodEnum | (string & {}) | undefined;
+  /** Required. The latitude and longitude of the location from which to calculate the commute time. */
+  startCoordinates?: LatLng | undefined;
+  /** Required. The maximum travel time in seconds. The maximum allowed value is `3600s` (one hour). Format is `123s`. */
+  travelDuration?: string | undefined;
+  /** Optional. The departure time used to calculate traffic impact, represented as google.type.TimeOfDay in local time zone. Currently traffic model is restricted to hour level resolution. */
+  departureTime?: TimeOfDay | undefined;
 }
 /** Input only. The query required to perform a search query. */
 export interface JobQuery {
-  /** Optional. The query string that matches against the job title, description, and location fields. The maximum number of allowed characters is 255. */
-  query?: string | undefined;
-  /** Optional. This filter specifies the company entities to search against. If a value isn't specified, jobs are searched for against all companies. If multiple values are specified, jobs are searched against the companies specified. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". At most 20 company filters are allowed. */
-  companyNames?: StringList | undefined;
   /** The language code of query. For example, "en-US". This field helps to better interpret the query. If a value isn't specified, the query language code is automatically detected, which may not be accurate. Language code should be in BCP-47 format, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). */
   queryLanguageCode?: string | undefined;
   /** Optional. The category filter specifies the categories of jobs to search against. See Category for more information. If a value is not specified, jobs from any category are searched against. If multiple values are specified, jobs from any of the specified categories are searched against. */
   jobCategories?: JobQueryJobCategoriesItemEnumList | undefined;
-  /** Optional. Jobs published within a range specified by this filter are searched against. */
-  publishTimeRange?: TimestampRange | undefined;
-  /** Optional. The employment type filter specifies the employment type of jobs to search against, such as EmploymentType.FULL_TIME. If a value is not specified, jobs in the search results includes any employment type. If multiple values are specified, jobs in the search results include any of the specified employment types. */
-  employmentTypes?: JobQueryEmploymentTypesItemEnumList | undefined;
-  /** Optional. This search filter is applied only to Job.compensation_info. For example, if the filter is specified as "Hourly job with per-hour compensation > $15", only jobs meeting these criteria are searched. If a filter isn't defined, all open jobs are searched. */
-  compensationFilter?: CompensationFilter | undefined;
   /** Optional. This filter specifies a structured syntax to match against the Job.custom_attributes marked as `filterable`. The syntax for this expression is a subset of SQL syntax. Supported operators are: `=`, `!=`, `<`, `<=`, `>`, and `>=` where the left of the operator is a custom field key and the right of the operator is a number or a quoted string. You must escape backslash (\\) and quote (\") characters. Supported functions are `LOWER([field_name])` to perform a case insensitive match and `EMPTY([field_name])` to filter on the existence of a key. Boolean expressions (AND/OR/NOT) are supported up to 3 levels of nesting (for example, "((A AND B AND C) OR NOT D) AND E"), a maximum of 100 comparisons or functions are allowed in the expression. The expression must be < 10000 bytes in length. Sample Query: `(LOWER(driving_license)="class \"a\"" OR EMPTY(driving_license)) AND driving_years > 10` */
   customAttributeFilter?: string | undefined;
-  /** Optional. The location filter specifies geo-regions containing the jobs to search against. See LocationFilter for more information. If a location value isn't specified, jobs fitting the other search criteria are retrieved regardless of where they're located. If multiple values are specified, jobs are retrieved from any of the specified locations. If different values are specified for the LocationFilter.distance_in_miles parameter, the maximum provided distance is used for all locations. At most 5 location filters are allowed. */
-  locationFilters?: LocationFilterList | undefined;
+  /** Optional. This filter specifies the company entities to search against. If a value isn't specified, jobs are searched for against all companies. If multiple values are specified, jobs are searched against the companies specified. The format is "projects/{project_id}/companies/{company_id}", for example, "projects/api-test-project/companies/foo". At most 20 company filters are allowed. */
+  companyNames?: StringList | undefined;
   /** Optional. This filter specifies the company Company.display_name of the jobs to search against. The company name must match the value exactly. Alternatively, the value being searched for can be wrapped in different match operators. `SUBSTRING_MATCH([value])` The company name must contain a case insensitive substring match of the value. Using this function may increase latency. Sample Value: `SUBSTRING_MATCH(google)` `MULTI_WORD_TOKEN_MATCH([value])` The value will be treated as a multi word token and the company name must contain a case insensitive match of the value. Using this function may increase latency. Sample Value: `MULTI_WORD_TOKEN_MATCH(google)` If a value isn't specified, jobs within the search results are associated with any company. If multiple values are specified, jobs within the search results may be associated with any of the specified companies. At most 20 company display name filters are allowed. */
   companyDisplayNames?: StringList | undefined;
-  /** Optional. This filter specifies a list of job names to be excluded during search. At most 400 excluded job names are allowed. */
-  excludedJobs?: StringList | undefined;
   /** Optional. This filter specifies the locale of jobs to search against, for example, "en-US". If a value isn't specified, the search results can contain jobs in any locale. Language codes should be in BCP-47 format, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). At most 10 language code filters are allowed. */
   languageCodes?: StringList | undefined;
+  /** Optional. This filter specifies a list of job names to be excluded during search. At most 400 excluded job names are allowed. */
+  excludedJobs?: StringList | undefined;
+  /** Optional. The employment type filter specifies the employment type of jobs to search against, such as EmploymentType.FULL_TIME. If a value is not specified, jobs in the search results includes any employment type. If multiple values are specified, jobs in the search results include any of the specified employment types. */
+  employmentTypes?: JobQueryEmploymentTypesItemEnumList | undefined;
+  /** Optional. The query string that matches against the job title, description, and location fields. The maximum number of allowed characters is 255. */
+  query?: string | undefined;
+  /** Optional. This search filter is applied only to Job.compensation_info. For example, if the filter is specified as "Hourly job with per-hour compensation > $15", only jobs meeting these criteria are searched. If a filter isn't defined, all open jobs are searched. */
+  compensationFilter?: CompensationFilter | undefined;
+  /** Optional. Jobs published within a range specified by this filter are searched against. */
+  publishTimeRange?: TimestampRange | undefined;
+  /** Optional. The location filter specifies geo-regions containing the jobs to search against. See LocationFilter for more information. If a location value isn't specified, jobs fitting the other search criteria are retrieved regardless of where they're located. If multiple values are specified, jobs are retrieved from any of the specified locations. If different values are specified for the LocationFilter.distance_in_miles parameter, the maximum provided distance is used for all locations. At most 5 location filters are allowed. */
+  locationFilters?: LocationFilterList | undefined;
   /** Optional. This flag controls the spell-check feature. If false, the service attempts to correct a misspelled query, for example, "enginee" is corrected to "engineer". Defaults to false: a spell check is performed. */
   disableSpellCheck?: boolean | undefined;
   /** Optional. Allows filtering jobs by commute time with different travel methods (for example, driving or public transit). Note: This only works with COMMUTE MODE. When specified, [JobQuery.location_filters] is ignored. Currently we don't support sorting by commute time. */
   commuteFilter?: CommuteFilter | undefined;
 }
-export type SearchJobsRequestDiversificationLevelEnum =
-  | "DIVERSIFICATION_LEVEL_UNSPECIFIED"
-  | "DISABLED"
-  | "SIMPLE";
-export type SearchJobsRequestSearchModeEnum =
-  | "SEARCH_MODE_UNSPECIFIED"
-  | "JOB_SEARCH"
-  | "FEATURED_JOB_SEARCH";
-export type DeviceInfoDeviceTypeEnum =
-  | "DEVICE_TYPE_UNSPECIFIED"
-  | "WEB"
-  | "MOBILE_WEB"
-  | "ANDROID"
-  | "IOS"
-  | "BOT"
-  | "OTHER";
-/** Device information collected from the job seeker, candidate, or other entity conducting the job search. Providing this information improves the quality of the search results across devices. */
-export interface DeviceInfo {
-  /** Optional. A device-specific ID. The ID must be a unique identifier that distinguishes the device from other devices. */
-  id?: string | undefined;
-  /** Optional. Type of the device. */
-  deviceType?: DeviceInfoDeviceTypeEnum | (string & {}) | undefined;
-}
-/** Input only. Meta information related to the job searcher or entity conducting the job search. This information is used to improve the performance of the service. */
-export interface RequestMetadata {
-  /** Optional. The type of device used by the job seeker at the time of the call to the service. */
-  deviceInfo?: DeviceInfo | undefined;
-  /** Required. The client-defined scope or source of the service call, which typically is the domain on which the service has been implemented and is currently being run. For example, if the service is being run by client *Foo, Inc.*, on job board www.foo.com and career site www.bar.com, then this field is set to "foo.com" for use on the job board, and "bar.com" for use on the career site. If this field isn't available for some reason, send "UNKNOWN". Any improvements to the model for a particular tenant site rely on this field being set correctly to a domain. The maximum number of allowed characters is 255. */
-  domain?: string | undefined;
-  /** Required. A unique user identification string, as determined by the client. To have the strongest positive impact on search quality make sure the client-level is unique. Obfuscate this field for privacy concerns before providing it to the service. If this field is not available for some reason, send "UNKNOWN". Note that any improvements to the model for a particular tenant site, rely on this field being set correctly to a unique user_id. The maximum number of allowed characters is 255. */
-  userId?: string | undefined;
-  /** Required. A unique session identification string. A session is defined as the duration of an end user's interaction with the service over a certain period. Obfuscate this field for privacy concerns before providing it to the service. If this field is not available for some reason, send "UNKNOWN". Note that any improvements to the model for a particular tenant site, rely on this field being set correctly to some unique session_id. The maximum number of allowed characters is 255. */
-  sessionId?: string | undefined;
-}
-/** Input Only. The histogram request. */
-export interface HistogramQuery {
-  /** An expression specifies a histogram request against matching resources (for example, jobs) for searches. Expression syntax is a aggregation function call with histogram facets and other options. Available aggregation function calls are: * `count(string_histogram_facet)`: Count the number of matching entity, for each distinct attribute value. * `count(numeric_histogram_facet, list of buckets)`: Count the number of matching entity within each bucket. A maximum of 200 histogram buckets are supported. Data types: * Histogram facet: facet names with format a-zA-Z+. * String: string like "any string with backslash escape for quote(\")." * Number: whole number and floating point number like 10, -1 and -0.01. * List: list of elements with comma(,) separator surrounded by square brackets. For example, [1, 2, 3] and ["one", "two", "three"]. Built-in constants: * MIN (minimum number similar to java Double.MIN_VALUE) * MAX (maximum number similar to java Double.MAX_VALUE) Built-in functions: * bucket(start, end[, label]): bucket built-in function creates a bucket with range of start, end). Note that the end is exclusive. For example, bucket(1, MAX, "positive number") or bucket(1, 10). Job histogram facets: * company_id: histogram by [Job.distributor_company_id. * company_display_name: histogram by Job.company_display_name. * employment_type: histogram by Job.employment_types. For example, "FULL_TIME", "PART_TIME". * company_size (DEPRECATED): histogram by CompanySize, for example, "SMALL", "MEDIUM", "BIG". * publish_time_in_day: histogram by the Job.publish_time in days. Must specify list of numeric buckets in spec. * publish_time_in_month: histogram by the Job.publish_time in months. Must specify list of numeric buckets in spec. * publish_time_in_year: histogram by the Job.publish_time in years. Must specify list of numeric buckets in spec. * degree_type: histogram by the Job.degree_type. For example, "Bachelors", "Masters". * job_level: histogram by the Job.job_level. For example, "Entry Level". * country: histogram by the country code of jobs. For example, "US", "FR". * admin1: histogram by the admin1 code of jobs, which is a global placeholder referring to the state, province, or the particular term a country uses to define the geographic structure below the country level. For example, "CA", "IL". * city: histogram by a combination of the "city name, admin1 code". For example, "Mountain View, CA", "New York, NY". * admin1_country: histogram by a combination of the "admin1 code, country". For example, "CA, US", "IL, US". * city_coordinate: histogram by the city center's GPS coordinates (latitude and longitude). For example, 37.4038522,-122.0987765. Since the coordinates of a city center can change, customers may need to refresh them periodically. * locale: histogram by the Job.language_code. For example, "en-US", "fr-FR". * language: histogram by the language subtag of the Job.language_code. For example, "en", "fr". * category: histogram by the JobCategory. For example, "COMPUTER_AND_IT", "HEALTHCARE". * base_compensation_unit: histogram by the CompensationUnit of base salary. For example, "WEEKLY", "MONTHLY". * base_compensation: histogram by the base salary. Must specify list of numeric buckets to group results by. * annualized_base_compensation: histogram by the base annualized salary. Must specify list of numeric buckets to group results by. * annualized_total_compensation: histogram by the total annualized salary. Must specify list of numeric buckets to group results by. * string_custom_attribute: histogram by string Job.custom_attributes. Values can be accessed via square bracket notations like string_custom_attribute["key1"]. * numeric_custom_attribute: histogram by numeric Job.custom_attributes. Values can be accessed via square bracket notations like numeric_custom_attribute["key1"]. Must specify list of numeric buckets to group results by. Example expressions: * count(admin1) * count(base_compensation, [bucket(1000, 10000), bucket(10000, 100000), bucket(100000, MAX)]) * count(string_custom_attribute["some-string-custom-attribute"]) * count(numeric_custom_attribute["some-numeric-custom-attribute"], [bucket(MIN, 0, "negative"), bucket(0, MAX, "non-negative")]) */
-  histogramQuery?: string | undefined;
-}
-export type HistogramQueryList = Array<HistogramQuery>;
 export type CustomRankingInfoImportanceLevelEnum =
   | "IMPORTANCE_LEVEL_UNSPECIFIED"
   | "NONE"
@@ -899,10 +934,36 @@ export type CustomRankingInfoImportanceLevelEnum =
   | "EXTREME";
 /** Input only. Custom ranking information for SearchJobsRequest. */
 export interface CustomRankingInfo {
-  /** Required. Controls over how job documents get ranked on top of existing relevance score (determined by API algorithm). A combination of the ranking expression and relevance score is used to determine job's final ranking position. The syntax for this expression is a subset of Google SQL syntax. Supported operators are: +, -, *, /, where the left and right side of the operator is either a numeric Job.custom_attributes key, integer/double value or an expression that can be evaluated to a number. Parenthesis are supported to adjust calculation precedence. The expression must be < 200 characters in length. The expression is considered invalid for a job if the expression references custom attributes that are not populated on the job or if the expression results in a divide by zero. If an expression is invalid for a job, that job is demoted to the end of the results. Sample ranking expression (year + 25) * 0.25 - (freshness / 0.5) */
-  rankingExpression?: string | undefined;
   /** Required. Controls over how important the score of CustomRankingInfo.ranking_expression gets applied to job's final ranking position. An error is thrown if not specified. */
   importanceLevel?: CustomRankingInfoImportanceLevelEnum | (string & {}) | undefined;
+  /** Required. Controls over how job documents get ranked on top of existing relevance score (determined by API algorithm). A combination of the ranking expression and relevance score is used to determine job's final ranking position. The syntax for this expression is a subset of Google SQL syntax. Supported operators are: +, -, *, /, where the left and right side of the operator is either a numeric Job.custom_attributes key, integer/double value or an expression that can be evaluated to a number. Parenthesis are supported to adjust calculation precedence. The expression must be < 200 characters in length. The expression is considered invalid for a job if the expression references custom attributes that are not populated on the job or if the expression results in a divide by zero. If an expression is invalid for a job, that job is demoted to the end of the results. Sample ranking expression (year + 25) * 0.25 - (freshness / 0.5) */
+  rankingExpression?: string | undefined;
+}
+export type DeviceInfoDeviceTypeEnum =
+  | "DEVICE_TYPE_UNSPECIFIED"
+  | "WEB"
+  | "MOBILE_WEB"
+  | "ANDROID"
+  | "IOS"
+  | "BOT"
+  | "OTHER";
+/** Device information collected from the job seeker, candidate, or other entity conducting the job search. Providing this information improves the quality of the search results across devices. */
+export interface DeviceInfo {
+  /** Optional. Type of the device. */
+  deviceType?: DeviceInfoDeviceTypeEnum | (string & {}) | undefined;
+  /** Optional. A device-specific ID. The ID must be a unique identifier that distinguishes the device from other devices. */
+  id?: string | undefined;
+}
+/** Input only. Meta information related to the job searcher or entity conducting the job search. This information is used to improve the performance of the service. */
+export interface RequestMetadata {
+  /** Optional. The type of device used by the job seeker at the time of the call to the service. */
+  deviceInfo?: DeviceInfo | undefined;
+  /** Required. A unique session identification string. A session is defined as the duration of an end user's interaction with the service over a certain period. Obfuscate this field for privacy concerns before providing it to the service. If this field is not available for some reason, send "UNKNOWN". Note that any improvements to the model for a particular tenant site, rely on this field being set correctly to some unique session_id. The maximum number of allowed characters is 255. */
+  sessionId?: string | undefined;
+  /** Required. The client-defined scope or source of the service call, which typically is the domain on which the service has been implemented and is currently being run. For example, if the service is being run by client *Foo, Inc.*, on job board www.foo.com and career site www.bar.com, then this field is set to "foo.com" for use on the job board, and "bar.com" for use on the career site. If this field isn't available for some reason, send "UNKNOWN". Any improvements to the model for a particular tenant site rely on this field being set correctly to a domain. The maximum number of allowed characters is 255. */
+  domain?: string | undefined;
+  /** Required. A unique user identification string, as determined by the client. To have the strongest positive impact on search quality make sure the client-level is unique. Obfuscate this field for privacy concerns before providing it to the service. If this field is not available for some reason, send "UNKNOWN". Note that any improvements to the model for a particular tenant site, rely on this field being set correctly to a unique user_id. The maximum number of allowed characters is 255. */
+  userId?: string | undefined;
 }
 export type SearchJobsRequestJobViewEnum =
   | "JOB_VIEW_UNSPECIFIED"
@@ -910,162 +971,52 @@ export type SearchJobsRequestJobViewEnum =
   | "JOB_VIEW_MINIMAL"
   | "JOB_VIEW_SMALL"
   | "JOB_VIEW_FULL";
-export type DoubleList = Array<number>;
-/** Input only. Use this field to specify bucketing option for the histogram search response. */
-export interface NumericBucketingOption {
-  /** Required. Two adjacent values form a histogram bucket. Values should be in ascending order. For example, if [5, 10, 15] are provided, four buckets are created: (-inf, 5), 5, 10), [10, 15), [15, inf). At most 20 [buckets_bound is supported. */
-  bucketBounds?: DoubleList | undefined;
-  /** Optional. If set to true, the histogram result includes minimum/maximum value of the numeric field. */
-  requiresMinMax?: boolean | undefined;
-}
-/** Custom attributes histogram request. An error is thrown if neither string_value_histogram or long_value_histogram_bucketing_option has been defined. */
-export interface CustomAttributeHistogramRequest {
-  /** Optional. Specifies buckets used to perform a range histogram on Job's filterable long custom field values, or min/max value requirements. */
-  longValueHistogramBucketingOption?: NumericBucketingOption | undefined;
-  /** Required. Specifies the custom field key to perform a histogram on. If specified without `long_value_histogram_bucketing_option`, histogram on string values of the given `key` is triggered, otherwise histogram is performed on long values. */
-  key?: string | undefined;
-  /** Optional. If set to true, the response includes the histogram value for each key as a string. */
-  stringValueHistogram?: boolean | undefined;
-}
-export type CustomAttributeHistogramRequestList = Array<CustomAttributeHistogramRequest>;
-export type HistogramFacetsSimpleHistogramFacetsItemEnum =
-  | "SEARCH_TYPE_UNSPECIFIED"
-  | "COMPANY_ID"
-  | "EMPLOYMENT_TYPE"
-  | "COMPANY_SIZE"
-  | "DATE_PUBLISHED"
-  | "EDUCATION_LEVEL"
-  | "EXPERIENCE_LEVEL"
-  | "ADMIN_1"
-  | "COUNTRY"
-  | "CITY"
-  | "LOCALE"
-  | "LANGUAGE"
-  | "CATEGORY"
-  | "CITY_COORDINATE"
-  | "ADMIN_1_COUNTRY"
-  | "COMPANY_DISPLAY_NAME"
-  | "BASE_COMPENSATION_UNIT";
-export type HistogramFacetsSimpleHistogramFacetsItemEnumList = Array<
-  HistogramFacetsSimpleHistogramFacetsItemEnum | (string & {})
->;
-export type CompensationHistogramRequestTypeEnum =
-  | "COMPENSATION_HISTOGRAM_REQUEST_TYPE_UNSPECIFIED"
-  | "BASE"
-  | "ANNUALIZED_BASE"
-  | "ANNUALIZED_TOTAL";
-/** Input only. Compensation based histogram request. */
-export interface CompensationHistogramRequest {
-  /** Required. Numeric histogram options, like buckets, whether include min or max value. */
-  bucketingOption?: NumericBucketingOption | undefined;
-  /** Required. Type of the request, representing which field the histogramming should be performed over. A single request can only specify one histogram of each `CompensationHistogramRequestType`. */
-  type?: CompensationHistogramRequestTypeEnum | (string & {}) | undefined;
-}
-export type CompensationHistogramRequestList = Array<CompensationHistogramRequest>;
-/** Input only. Histogram facets to be specified in SearchJobsRequest. */
-export interface HistogramFacets {
-  /** Optional. Specifies the custom attributes histogram requests. Duplicate values of CustomAttributeHistogramRequest.key are not allowed. */
-  customAttributeHistogramFacets?: CustomAttributeHistogramRequestList | undefined;
-  /** Optional. Specifies the simple type of histogram facets, for example, `COMPANY_SIZE`, `EMPLOYMENT_TYPE` etc. */
-  simpleHistogramFacets?: HistogramFacetsSimpleHistogramFacetsItemEnumList | undefined;
-  /** Optional. Specifies compensation field-based histogram requests. Duplicate values of CompensationHistogramRequest.type are not allowed. */
-  compensationHistogramFacets?: CompensationHistogramRequestList | undefined;
-}
 /** Input only. The Request body of the `SearchJobs` call. */
 export interface SearchJobsRequest {
-  /** Optional. Controls whether to broaden the search when it produces sparse results. Broadened queries append results to the end of the matching results list. Defaults to false. */
-  enableBroadening?: boolean | undefined;
-  /** Optional. Query used to search against jobs, such as keyword, location filters, etc. */
-  jobQuery?: JobQuery | undefined;
-  /** Optional. The criteria determining how search results are sorted. Default is "relevance desc". Supported options are: * `"relevance desc"`: By relevance descending, as determined by the API algorithms. Relevance thresholding of query results is only available with this ordering. * `"posting_publish_time desc"`: By Job.posting_publish_time descending. * `"posting_update_time desc"`: By Job.posting_update_time descending. * `"title"`: By Job.title ascending. * `"title desc"`: By Job.title descending. * `"annualized_base_compensation"`: By job's CompensationInfo.annualized_base_compensation_range ascending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"annualized_base_compensation desc"`: By job's CompensationInfo.annualized_base_compensation_range descending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"annualized_total_compensation"`: By job's CompensationInfo.annualized_total_compensation_range ascending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"annualized_total_compensation desc"`: By job's CompensationInfo.annualized_total_compensation_range descending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"custom_ranking desc"`: By the relevance score adjusted to the SearchJobsRequest.custom_ranking_info.ranking_expression with weight factor assigned by SearchJobsRequest.custom_ranking_info.importance_level in descending order. * Location sorting: Use the special syntax to order jobs by distance: "`distance_from('Hawaii')`": Order by distance from Hawaii. "`distance_from(19.89, 155.5)`": Order by distance from a coordinate. "`distance_from('Hawaii'), distance_from('Puerto Rico')`": Order by multiple locations. See details below. "`distance_from('Hawaii'), distance_from(19.89, 155.5)`": Order by multiple locations. See details below. The string can have a maximum of 256 characters. When multiple distance centers are provided, a job that is close to any of the distance centers would have a high rank. When a job has multiple locations, the job location closest to one of the distance centers will be used. Jobs that don't have locations will be ranked at the bottom. Distance is calculated with a precision of 11.3 meters (37.4 feet). Diversification strategy is still applied unless explicitly disabled in diversification_level. */
-  orderBy?: string | undefined;
-  /** Optional. Controls whether highly similar jobs are returned next to each other in the search results. Jobs are identified as highly similar based on their titles, job categories, and locations. Highly similar results are clustered so that only one representative job of the cluster is displayed to the job seeker higher up in the results, with the other jobs being displayed lower down in the results. Defaults to DiversificationLevel.SIMPLE if no value is specified. */
-  diversificationLevel?: SearchJobsRequestDiversificationLevelEnum | (string & {}) | undefined;
-  /** Optional. Mode of a search. Defaults to SearchMode.JOB_SEARCH. */
-  searchMode?: SearchJobsRequestSearchModeEnum | (string & {}) | undefined;
-  /** This field is deprecated. */
-  requirePreciseResultSize?: boolean | undefined;
   /** Optional. The token specifying the current offset within search results. See SearchJobsResponse.next_page_token for an explanation of how to obtain the next set of query results. */
   pageToken?: string | undefined;
-  /** Required. The meta information collected about the job searcher, used to improve the search quality of the service. The identifiers (such as `user_id`) are provided by users, and must be unique and consistent. */
-  requestMetadata?: RequestMetadata | undefined;
   /** Optional. Expression based histogram requests for jobs matching JobQuery. */
   histogramQueries?: HistogramQueryList | undefined;
-  /** Optional. An integer that specifies the current offset (that is, starting result location, amongst the jobs deemed by the API as relevant) in search results. This field is only considered if page_token is unset. The maximum allowed value is 5000. Otherwise an error is thrown. For example, 0 means to return results starting from the first matching job, and 10 means to return from the 11th job. This can be used for pagination, (for example, pageSize = 10 and offset = 10 means to return from the second page). */
-  offset?: number | undefined;
-  /** Optional. Controls over how job documents get ranked on top of existing relevance score (determined by API algorithm). */
-  customRankingInfo?: CustomRankingInfo | undefined;
-  /** Optional. A limit on the number of jobs returned in the search results. Increasing this value above the default value of 10 can increase search response time. The value can be between 1 and 100. */
-  pageSize?: number | undefined;
-  /** Optional. Controls whether to disable exact keyword match on Job.job_title, Job.description, Job.company_display_name, Job.locations, Job.qualifications. When disable keyword match is turned off, a keyword match returns jobs that do not match given category filters when there are matching keywords. For example, the query "program manager," a result is returned even if the job posting has the title "software developer," which does not fall into "program manager" ontology, but does have "program manager" appearing in its description. For queries like "cloud" that does not contain title or location specific ontology, jobs with "cloud" keyword matches are returned regardless of this flag's value. Please use Company.keyword_searchable_custom_fields or Company.keyword_searchable_custom_attributes if company specific globally matched custom field/attribute string values is needed. Enabling keyword match improves recall of subsequent search requests. Defaults to false. */
-  disableKeywordMatch?: boolean | undefined;
-  /** Optional. The desired job attributes returned for jobs in the search response. Defaults to JobView.SMALL if no value is specified. */
-  jobView?: SearchJobsRequestJobViewEnum | (string & {}) | undefined;
   /** Optional. Histogram requests for jobs matching JobQuery. */
   histogramFacets?: HistogramFacets | undefined;
+  /** This field is deprecated. */
+  requirePreciseResultSize?: boolean | undefined;
+  /** Optional. Controls whether highly similar jobs are returned next to each other in the search results. Jobs are identified as highly similar based on their titles, job categories, and locations. Highly similar results are clustered so that only one representative job of the cluster is displayed to the job seeker higher up in the results, with the other jobs being displayed lower down in the results. Defaults to DiversificationLevel.SIMPLE if no value is specified. */
+  diversificationLevel?: SearchJobsRequestDiversificationLevelEnum | (string & {}) | undefined;
+  /** Optional. Controls whether to broaden the search when it produces sparse results. Broadened queries append results to the end of the matching results list. Defaults to false. */
+  enableBroadening?: boolean | undefined;
+  /** Optional. Mode of a search. Defaults to SearchMode.JOB_SEARCH. */
+  searchMode?: SearchJobsRequestSearchModeEnum | (string & {}) | undefined;
+  /** Optional. Query used to search against jobs, such as keyword, location filters, etc. */
+  jobQuery?: JobQuery | undefined;
+  /** Optional. A limit on the number of jobs returned in the search results. Increasing this value above the default value of 10 can increase search response time. The value can be between 1 and 100. */
+  pageSize?: number | undefined;
+  /** Optional. Controls over how job documents get ranked on top of existing relevance score (determined by API algorithm). */
+  customRankingInfo?: CustomRankingInfo | undefined;
+  /** Optional. Controls whether to disable exact keyword match on Job.job_title, Job.description, Job.company_display_name, Job.locations, Job.qualifications. When disable keyword match is turned off, a keyword match returns jobs that do not match given category filters when there are matching keywords. For example, the query "program manager," a result is returned even if the job posting has the title "software developer," which does not fall into "program manager" ontology, but does have "program manager" appearing in its description. For queries like "cloud" that does not contain title or location specific ontology, jobs with "cloud" keyword matches are returned regardless of this flag's value. Please use Company.keyword_searchable_custom_fields or Company.keyword_searchable_custom_attributes if company specific globally matched custom field/attribute string values is needed. Enabling keyword match improves recall of subsequent search requests. Defaults to false. */
+  disableKeywordMatch?: boolean | undefined;
+  /** Required. The meta information collected about the job searcher, used to improve the search quality of the service. The identifiers (such as `user_id`) are provided by users, and must be unique and consistent. */
+  requestMetadata?: RequestMetadata | undefined;
+  /** Optional. The desired job attributes returned for jobs in the search response. Defaults to JobView.SMALL if no value is specified. */
+  jobView?: SearchJobsRequestJobViewEnum | (string & {}) | undefined;
+  /** Optional. The criteria determining how search results are sorted. Default is "relevance desc". Supported options are: * `"relevance desc"`: By relevance descending, as determined by the API algorithms. Relevance thresholding of query results is only available with this ordering. * `"posting_publish_time desc"`: By Job.posting_publish_time descending. * `"posting_update_time desc"`: By Job.posting_update_time descending. * `"title"`: By Job.title ascending. * `"title desc"`: By Job.title descending. * `"annualized_base_compensation"`: By job's CompensationInfo.annualized_base_compensation_range ascending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"annualized_base_compensation desc"`: By job's CompensationInfo.annualized_base_compensation_range descending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"annualized_total_compensation"`: By job's CompensationInfo.annualized_total_compensation_range ascending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"annualized_total_compensation desc"`: By job's CompensationInfo.annualized_total_compensation_range descending. Jobs whose annualized base compensation is unspecified are put at the end of search results. * `"custom_ranking desc"`: By the relevance score adjusted to the SearchJobsRequest.custom_ranking_info.ranking_expression with weight factor assigned by SearchJobsRequest.custom_ranking_info.importance_level in descending order. * Location sorting: Use the special syntax to order jobs by distance: "`distance_from('Hawaii')`": Order by distance from Hawaii. "`distance_from(19.89, 155.5)`": Order by distance from a coordinate. "`distance_from('Hawaii'), distance_from('Puerto Rico')`": Order by multiple locations. See details below. "`distance_from('Hawaii'), distance_from(19.89, 155.5)`": Order by multiple locations. See details below. The string can have a maximum of 256 characters. When multiple distance centers are provided, a job that is close to any of the distance centers would have a high rank. When a job has multiple locations, the job location closest to one of the distance centers will be used. Jobs that don't have locations will be ranked at the bottom. Distance is calculated with a precision of 11.3 meters (37.4 feet). Diversification strategy is still applied unless explicitly disabled in diversification_level. */
+  orderBy?: string | undefined;
+  /** Optional. An integer that specifies the current offset (that is, starting result location, amongst the jobs deemed by the API as relevant) in search results. This field is only considered if page_token is unset. The maximum allowed value is 5000. Otherwise an error is thrown. For example, 0 means to return results starting from the first matching job, and 10 means to return from the 11th job. This can be used for pagination, (for example, pageSize = 10 and offset = 10 means to return from the second page). */
+  offset?: number | undefined;
 }
 export interface SearchForAlertProjectsJobsRequest extends SearchJobsRequest {
   /** Required. The resource name of the project to search within. The format is "projects/{project_id}", for example, "projects/api-test-project". */
   parent: string;
 }
-/** Output only. Commute details related to this job. */
-export interface CommuteInfo {
-  /** The number of seconds required to travel to the job location from the query location. A duration of 0 seconds indicates that the job is not reachable within the requested duration, but was returned as part of an expanded query. */
-  travelDuration?: string | undefined;
-  /** Location used as the destination in the commute calculation. */
-  jobLocation?: Location | undefined;
+/** Output only. Histogram result that matches HistogramSpec specified in searches. */
+export interface HistogramQueryResult {
+  /** Requested histogram expression. */
+  histogramQuery?: string | undefined;
+  /** A map from the values of the facet associated with distinct values to the number of matching entries with corresponding value. The key format is: * (for string histogram) string values stored in the field. * (for named numeric bucket) name specified in `bucket()` function, like for `bucket(0, MAX, "non-negative")`, the key will be `non-negative`. * (for anonymous numeric bucket) range formatted as `-`, for example, `0-1000`, `MIN-0`, and `0-MAX`. */
+  histogram?: StringMap | undefined;
 }
-/** Output only. Job entry with metadata inside SearchJobsResponse. */
-export interface MatchingJob {
-  /** Contains snippets of text from the Job.job_title field most closely matching a search query's keywords, if available. The matching query keywords are enclosed in HTML bold tags. */
-  jobTitleSnippet?: string | undefined;
-  /** Job resource that matches the specified SearchJobsRequest. */
-  job?: Job | undefined;
-  /** Commute information which is generated based on specified CommuteFilter. */
-  commuteInfo?: CommuteInfo | undefined;
-  /** A summary of the job with core information that's displayed on the search results listing page. */
-  jobSummary?: string | undefined;
-  /** Contains snippets of text from the Job.description and similar fields that most closely match a search query's keywords, if available. All HTML tags in the original fields are stripped when returned in this field, and matching query keywords are enclosed in HTML bold tags. */
-  searchTextSnippet?: string | undefined;
-}
-export type MatchingJobList = Array<MatchingJob>;
-export type CompensationHistogramResultTypeEnum =
-  | "COMPENSATION_HISTOGRAM_REQUEST_TYPE_UNSPECIFIED"
-  | "BASE"
-  | "ANNUALIZED_BASE"
-  | "ANNUALIZED_TOTAL";
-/** Represents starting and ending value of a range in double. */
-export interface BucketRange {
-  /** Starting value of the bucket range. */
-  from?: number | undefined;
-  /** Ending value of the bucket range. */
-  to?: number | undefined;
-}
-/** Represents count of jobs within one bucket. */
-export interface BucketizedCount {
-  /** Number of jobs whose numeric field value fall into `range`. */
-  count?: number | undefined;
-  /** Bucket range on which histogram was performed for the numeric field, that is, the count represents number of jobs in this range. */
-  range?: BucketRange | undefined;
-}
-export type BucketizedCountList = Array<BucketizedCount>;
-/** Output only. Custom numeric bucketing result. */
-export interface NumericBucketingResult {
-  /** Stores the maximum value of the numeric field. Is populated only if [NumericBucketingOption.requires_min_max] is set to true. */
-  maxValue?: number | undefined;
-  /** Count within each bucket. Its size is the length of NumericBucketingOption.bucket_bounds plus 1. */
-  counts?: BucketizedCountList | undefined;
-  /** Stores the minimum value of the numeric field. Will be populated only if [NumericBucketingOption.requires_min_max] is set to true. */
-  minValue?: number | undefined;
-}
-/** Output only. Compensation based histogram result. */
-export interface CompensationHistogramResult {
-  /** Type of the request, corresponding to CompensationHistogramRequest.type. */
-  type?: CompensationHistogramResultTypeEnum | undefined;
-  /** Histogram result. */
-  result?: NumericBucketingResult | undefined;
-}
-export type CompensationHistogramResultList = Array<CompensationHistogramResult>;
+export type HistogramQueryResultList = Array<HistogramQueryResult>;
+export type IntegerMap = { [key: string]: number | undefined };
 export type HistogramResultSearchTypeEnum =
   | "SEARCH_TYPE_UNSPECIFIED"
   | "COMPANY_ID"
@@ -1084,71 +1035,120 @@ export type HistogramResultSearchTypeEnum =
   | "ADMIN_1_COUNTRY"
   | "COMPANY_DISPLAY_NAME"
   | "BASE_COMPENSATION_UNIT";
-export type IntegerMap = { [key: string]: number | undefined };
 /** Output only. Result of a histogram call. The response contains the histogram map for the search type specified by HistogramResult.field. The response is a map of each filter value to the corresponding count of jobs for that filter. */
 export interface HistogramResult {
-  /** The Histogram search filters. */
-  searchType?: HistogramResultSearchTypeEnum | undefined;
   /** A map from the values of field to the number of jobs with that value in this search result. Key: search type (filter names, such as the companyName). Values: the count of jobs that match the filter for this search. */
   values?: IntegerMap | undefined;
+  /** The Histogram search filters. */
+  searchType?: HistogramResultSearchTypeEnum | undefined;
 }
 export type HistogramResultList = Array<HistogramResult>;
+export type CompensationHistogramResultTypeEnum =
+  | "COMPENSATION_HISTOGRAM_REQUEST_TYPE_UNSPECIFIED"
+  | "BASE"
+  | "ANNUALIZED_BASE"
+  | "ANNUALIZED_TOTAL";
+/** Represents starting and ending value of a range in double. */
+export interface BucketRange {
+  /** Ending value of the bucket range. */
+  to?: number | undefined;
+  /** Starting value of the bucket range. */
+  from?: number | undefined;
+}
+/** Represents count of jobs within one bucket. */
+export interface BucketizedCount {
+  /** Number of jobs whose numeric field value fall into `range`. */
+  count?: number | undefined;
+  /** Bucket range on which histogram was performed for the numeric field, that is, the count represents number of jobs in this range. */
+  range?: BucketRange | undefined;
+}
+export type BucketizedCountList = Array<BucketizedCount>;
+/** Output only. Custom numeric bucketing result. */
+export interface NumericBucketingResult {
+  /** Stores the maximum value of the numeric field. Is populated only if [NumericBucketingOption.requires_min_max] is set to true. */
+  maxValue?: number | undefined;
+  /** Stores the minimum value of the numeric field. Will be populated only if [NumericBucketingOption.requires_min_max] is set to true. */
+  minValue?: number | undefined;
+  /** Count within each bucket. Its size is the length of NumericBucketingOption.bucket_bounds plus 1. */
+  counts?: BucketizedCountList | undefined;
+}
+/** Output only. Compensation based histogram result. */
+export interface CompensationHistogramResult {
+  /** Type of the request, corresponding to CompensationHistogramRequest.type. */
+  type?: CompensationHistogramResultTypeEnum | undefined;
+  /** Histogram result. */
+  result?: NumericBucketingResult | undefined;
+}
+export type CompensationHistogramResultList = Array<CompensationHistogramResult>;
 /** Output only. Custom attribute histogram result. */
 export interface CustomAttributeHistogramResult {
+  /** Stores bucketed histogram counting result or min/max values for custom attribute long values associated with `key`. */
+  longValueHistogramResult?: NumericBucketingResult | undefined;
   /** Stores a map from the values of string custom field associated with `key` to the number of jobs with that value in this histogram result. */
   stringValueHistogramResult?: IntegerMap | undefined;
   /** Stores the key of custom attribute the histogram is performed on. */
   key?: string | undefined;
-  /** Stores bucketed histogram counting result or min/max values for custom attribute long values associated with `key`. */
-  longValueHistogramResult?: NumericBucketingResult | undefined;
 }
 export type CustomAttributeHistogramResultList = Array<CustomAttributeHistogramResult>;
 /** Output only. Histogram results that match HistogramFacets specified in SearchJobsRequest. */
 export interface HistogramResults {
-  /** Specifies compensation field-based histogram results that match HistogramFacets.compensation_histogram_requests. */
-  compensationHistogramResults?: CompensationHistogramResultList | undefined;
   /** Specifies histogram results that matches HistogramFacets.simple_histogram_facets. */
   simpleHistogramResults?: HistogramResultList | undefined;
+  /** Specifies compensation field-based histogram results that match HistogramFacets.compensation_histogram_requests. */
+  compensationHistogramResults?: CompensationHistogramResultList | undefined;
   /** Specifies histogram results for custom attributes that match HistogramFacets.custom_attribute_histogram_facets. */
   customAttributeHistogramResults?: CustomAttributeHistogramResultList | undefined;
 }
-/** Output only. Histogram result that matches HistogramSpec specified in searches. */
-export interface HistogramQueryResult {
-  /** A map from the values of the facet associated with distinct values to the number of matching entries with corresponding value. The key format is: * (for string histogram) string values stored in the field. * (for named numeric bucket) name specified in `bucket()` function, like for `bucket(0, MAX, "non-negative")`, the key will be `non-negative`. * (for anonymous numeric bucket) range formatted as `-`, for example, `0-1000`, `MIN-0`, and `0-MAX`. */
-  histogram?: StringMap | undefined;
-  /** Requested histogram expression. */
-  histogramQuery?: string | undefined;
+/** Output only. Commute details related to this job. */
+export interface CommuteInfo {
+  /** The number of seconds required to travel to the job location from the query location. A duration of 0 seconds indicates that the job is not reachable within the requested duration, but was returned as part of an expanded query. */
+  travelDuration?: string | undefined;
+  /** Location used as the destination in the commute calculation. */
+  jobLocation?: Location | undefined;
 }
-export type HistogramQueryResultList = Array<HistogramQueryResult>;
+/** Output only. Job entry with metadata inside SearchJobsResponse. */
+export interface MatchingJob {
+  /** A summary of the job with core information that's displayed on the search results listing page. */
+  jobSummary?: string | undefined;
+  /** Job resource that matches the specified SearchJobsRequest. */
+  job?: Job | undefined;
+  /** Contains snippets of text from the Job.job_title field most closely matching a search query's keywords, if available. The matching query keywords are enclosed in HTML bold tags. */
+  jobTitleSnippet?: string | undefined;
+  /** Contains snippets of text from the Job.description and similar fields that most closely match a search query's keywords, if available. All HTML tags in the original fields are stripped when returned in this field, and matching query keywords are enclosed in HTML bold tags. */
+  searchTextSnippet?: string | undefined;
+  /** Commute information which is generated based on specified CommuteFilter. */
+  commuteInfo?: CommuteInfo | undefined;
+}
+export type MatchingJobList = Array<MatchingJob>;
 /** Output only. Spell check result. */
 export interface SpellingCorrection {
-  /** Correction output consisting of the corrected keyword string. */
-  correctedText?: string | undefined;
   /** Indicates if the query was corrected by the spell checker. */
   corrected?: boolean | undefined;
+  /** Correction output consisting of the corrected keyword string. */
+  correctedText?: string | undefined;
 }
 /** Output only. Response for SearchJob method. */
 export interface SearchJobsResponse {
+  /** The histogram results that match with specified SearchJobsRequest.histogram_queries. */
+  histogramQueryResults?: HistogramQueryResultList | undefined;
+  /** The histogram results that match specified SearchJobsRequest.histogram_facets. */
+  histogramResults?: HistogramResults | undefined;
+  /** An estimation of the number of jobs that match the specified query. This number is not guaranteed to be accurate. For accurate results, see SearchJobsResponse.total_size. */
+  estimatedTotalSize?: number | undefined;
+  /** The Job entities that match the specified SearchJobsRequest. */
+  matchingJobs?: MatchingJobList | undefined;
+  /** The token that specifies the starting position of the next page of results. This field is empty if there are no more results. */
+  nextPageToken?: string | undefined;
+  /** Additional information for the API invocation, such as the request tracking id. */
+  metadata?: ResponseMetadata | undefined;
+  /** The spell checking result, and correction. */
+  spellCorrection?: SpellingCorrection | undefined;
   /** The precise result count with limit 100,000. */
   totalSize?: number | undefined;
   /** The location filters that the service applied to the specified query. If any filters are lat-lng based, the JobLocation.location_type is JobLocation.LocationType#LOCATION_TYPE_UNSPECIFIED. */
   locationFilters?: LocationList | undefined;
   /** If query broadening is enabled, we may append additional results from the broadened query. This number indicates how many of the jobs returned in the jobs field are from the broadened query. These results are always at the end of the jobs list. In particular, a value of 0, or if the field isn't set, all the jobs in the jobs list are from the original (without broadening) query. If this field is non-zero, subsequent requests with offset after this result set should contain all broadened results. */
   broadenedQueryJobsCount?: number | undefined;
-  /** The token that specifies the starting position of the next page of results. This field is empty if there are no more results. */
-  nextPageToken?: string | undefined;
-  /** The Job entities that match the specified SearchJobsRequest. */
-  matchingJobs?: MatchingJobList | undefined;
-  /** The histogram results that match specified SearchJobsRequest.histogram_facets. */
-  histogramResults?: HistogramResults | undefined;
-  /** The histogram results that match with specified SearchJobsRequest.histogram_queries. */
-  histogramQueryResults?: HistogramQueryResultList | undefined;
-  /** An estimation of the number of jobs that match the specified query. This number is not guaranteed to be accurate. For accurate results, see SearchJobsResponse.total_size. */
-  estimatedTotalSize?: number | undefined;
-  /** Additional information for the API invocation, such as the request tracking id. */
-  metadata?: ResponseMetadata | undefined;
-  /** The spell checking result, and correction. */
-  spellCorrection?: SpellingCorrection | undefined;
 }
 export interface SearchProjectsJobsRequest extends SearchJobsRequest {
   /** Required. The resource name of the project to search within. The format is "projects/{project_id}", for example, "projects/api-test-project". */
@@ -1542,8 +1542,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          message: S.optional(S.String),
           details: S.optional(__S(98, __c3, 2)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 4:
@@ -1564,9 +1564,9 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           requireOpenJobs: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1581,8 +1581,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          companies: S.optional(__S(129, __c4, 1)),
           metadata: S.optional(__S(480, __c15, 0)),
+          companies: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ListCompaniesResponse" });
   }
@@ -1592,11 +1592,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           jobView: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1610,9 +1610,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: S.optional(__S(161, __c5, 1)),
-          nextPageToken: S.optional(S.String),
           metadata: S.optional(__S(480, __c15, 0)),
+          nextPageToken: S.optional(S.String),
+          jobs: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -1622,8 +1622,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           company: S.optional(__S(641, __c20, 1)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateCompanyRequest" });
     case 1:
@@ -1693,271 +1693,271 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          histogramQuery: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimestampRange" });
+      ).annotate({ identifier: "HistogramQuery" });
     case 1:
+      return S.Array(__S(288, __c9, 0));
+    case 2:
+      return S.Array(S.Number);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          includeJobsWithUnspecifiedCompensationRange: S.optional(S.Boolean),
-          units: S.optional(__S(742, __c23, 6)),
-          range: S.optional(__S(737, __c23, 1)),
+          requiresMinMax: S.optional(S.Boolean),
+          bucketBounds: S.optional(__S(290, __c9, 2)),
+        }),
+      ).annotate({ identifier: "NumericBucketingOption" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          longValueHistogramBucketingOption: S.optional(__S(291, __c9, 3)),
+          stringValueHistogram: S.optional(S.Boolean),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomAttributeHistogramRequest" });
+    case 5:
+      return S.Array(__S(292, __c9, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.String),
+          bucketingOption: S.optional(__S(291, __c9, 3)),
+        }),
+      ).annotate({ identifier: "CompensationHistogramRequest" });
+    case 7:
+      return S.Array(__S(294, __c9, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          customAttributeHistogramFacets: S.optional(__S(293, __c9, 5)),
+          simpleHistogramFacets: S.optional(__S(737, __c23, 1)),
+          compensationHistogramFacets: S.optional(__S(295, __c9, 7)),
+        }),
+      ).annotate({ identifier: "HistogramFacets" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          units: S.optional(__S(737, __c23, 1)),
+          type: S.optional(S.String),
+          range: S.optional(__S(744, __c23, 8)),
+          includeJobsWithUnspecifiedCompensationRange: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CompensationFilter" });
-    case 2:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          latLng: S.optional(__S(673, __c21, 1)),
-          telecommutePreference: S.optional(S.String),
-          address: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimestampRange" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           distanceInMiles: S.optional(S.Number),
+          telecommutePreference: S.optional(S.String),
           regionCode: S.optional(S.String),
+          address: S.optional(S.String),
+          latLng: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "LocationFilter" });
-    case 3:
-      return S.Array(__S(290, __c9, 2));
-    case 4:
+    case 12:
+      return S.Array(__S(299, __c9, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           nanos: S.optional(S.Number),
           minutes: S.optional(S.Number),
-          hours: S.optional(S.Number),
           seconds: S.optional(S.Number),
+          hours: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          travelDuration: S.optional(S.String),
-          startCoordinates: S.optional(__S(673, __c21, 1)),
-          allowImpreciseAddresses: S.optional(S.Boolean),
-          roadTraffic: S.optional(S.String),
-          departureTime: S.optional(__S(292, __c9, 4)),
-          commuteMethod: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommuteFilter" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.String),
-          companyNames: S.optional(__S(512, __c16, 0)),
-          queryLanguageCode: S.optional(S.String),
-          jobCategories: S.optional(__S(742, __c23, 6)),
-          publishTimeRange: S.optional(__S(288, __c9, 0)),
-          employmentTypes: S.optional(__S(742, __c23, 6)),
-          compensationFilter: S.optional(__S(289, __c9, 1)),
-          customAttributeFilter: S.optional(S.String),
-          locationFilters: S.optional(__S(291, __c9, 3)),
-          companyDisplayNames: S.optional(__S(512, __c16, 0)),
-          excludedJobs: S.optional(__S(512, __c16, 0)),
-          languageCodes: S.optional(__S(512, __c16, 0)),
-          disableSpellCheck: S.optional(S.Boolean),
-          commuteFilter: S.optional(__S(293, __c9, 5)),
-        }),
-      ).annotate({ identifier: "JobQuery" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          deviceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeviceInfo" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          deviceInfo: S.optional(__S(295, __c9, 7)),
-          domain: S.optional(S.String),
-          userId: S.optional(S.String),
-          sessionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RequestMetadata" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          histogramQuery: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HistogramQuery" });
-    case 10:
-      return S.Array(__S(297, __c9, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          rankingExpression: S.optional(S.String),
-          importanceLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomRankingInfo" });
-    case 12:
-      return S.Array(S.Number);
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          bucketBounds: S.optional(__S(300, __c9, 12)),
-          requiresMinMax: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "NumericBucketingOption" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          longValueHistogramBucketingOption: S.optional(__S(301, __c9, 13)),
-          key: S.optional(S.String),
-          stringValueHistogram: S.optional(S.Boolean),
+          roadTraffic: S.optional(S.String),
+          allowImpreciseAddresses: S.optional(S.Boolean),
+          commuteMethod: S.optional(S.String),
+          startCoordinates: S.optional(__S(673, __c21, 1)),
+          travelDuration: S.optional(S.String),
+          departureTime: S.optional(__S(301, __c9, 13)),
         }),
-      ).annotate({ identifier: "CustomAttributeHistogramRequest" });
+      ).annotate({ identifier: "CommuteFilter" });
     case 15:
-      return S.Array(__S(302, __c9, 14));
+      return S.suspend(() =>
+        S.Struct({
+          queryLanguageCode: S.optional(S.String),
+          jobCategories: S.optional(__S(737, __c23, 1)),
+          customAttributeFilter: S.optional(S.String),
+          companyNames: S.optional(__S(512, __c16, 0)),
+          companyDisplayNames: S.optional(__S(512, __c16, 0)),
+          languageCodes: S.optional(__S(512, __c16, 0)),
+          excludedJobs: S.optional(__S(512, __c16, 0)),
+          employmentTypes: S.optional(__S(737, __c23, 1)),
+          query: S.optional(S.String),
+          compensationFilter: S.optional(__S(297, __c9, 9)),
+          publishTimeRange: S.optional(__S(298, __c9, 10)),
+          locationFilters: S.optional(__S(300, __c9, 12)),
+          disableSpellCheck: S.optional(S.Boolean),
+          commuteFilter: S.optional(__S(302, __c9, 14)),
+        }),
+      ).annotate({ identifier: "JobQuery" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          bucketingOption: S.optional(__S(301, __c9, 13)),
-          type: S.optional(S.String),
+          importanceLevel: S.optional(S.String),
+          rankingExpression: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CompensationHistogramRequest" });
+      ).annotate({ identifier: "CustomRankingInfo" });
     case 17:
-      return S.Array(__S(304, __c9, 16));
+      return S.suspend(() =>
+        S.Struct({
+          deviceType: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeviceInfo" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          customAttributeHistogramFacets: S.optional(__S(303, __c9, 15)),
-          simpleHistogramFacets: S.optional(__S(742, __c23, 6)),
-          compensationHistogramFacets: S.optional(__S(305, __c9, 17)),
+          deviceInfo: S.optional(__S(305, __c9, 17)),
+          sessionId: S.optional(S.String),
+          domain: S.optional(S.String),
+          userId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HistogramFacets" });
+      ).annotate({ identifier: "RequestMetadata" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          enableBroadening: S.optional(S.Boolean),
-          jobQuery: S.optional(__S(294, __c9, 6)),
-          orderBy: S.optional(S.String),
-          diversificationLevel: S.optional(S.String),
-          searchMode: S.optional(S.String),
-          requirePreciseResultSize: S.optional(S.Boolean),
           pageToken: S.optional(S.String),
-          requestMetadata: S.optional(__S(296, __c9, 8)),
-          histogramQueries: S.optional(__S(298, __c9, 10)),
-          offset: S.optional(S.Number),
-          customRankingInfo: S.optional(__S(299, __c9, 11)),
+          histogramQueries: S.optional(__S(289, __c9, 1)),
+          histogramFacets: S.optional(__S(296, __c9, 8)),
+          requirePreciseResultSize: S.optional(S.Boolean),
+          diversificationLevel: S.optional(S.String),
+          enableBroadening: S.optional(S.Boolean),
+          searchMode: S.optional(S.String),
+          jobQuery: S.optional(__S(303, __c9, 15)),
           pageSize: S.optional(S.Number),
+          customRankingInfo: S.optional(__S(304, __c9, 16)),
           disableKeywordMatch: S.optional(S.Boolean),
+          requestMetadata: S.optional(__S(306, __c9, 18)),
           jobView: S.optional(S.String),
-          histogramFacets: S.optional(__S(306, __c9, 18)),
+          orderBy: S.optional(S.String),
+          offset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchJobsRequest" });
     case 20:
+      return S.suspend(() =>
+        S.Struct({
+          histogramQuery: S.optional(S.String),
+          histogram: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "HistogramQueryResult" });
+    case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
+      return S.Record(S.String, S.Number);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(310, __c9, 22)),
+          searchType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HistogramResult" });
+    case 24:
+      return S.Array(__S(311, __c9, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          to: S.optional(S.Number),
+          from: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BucketRange" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          range: S.optional(__S(313, __c9, 25)),
+        }),
+      ).annotate({ identifier: "BucketizedCount" });
+    case 27:
+      return S.Array(__S(314, __c9, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          maxValue: S.optional(S.Number),
+          minValue: S.optional(S.Number),
+          counts: S.optional(__S(315, __c9, 27)),
+        }),
+      ).annotate({ identifier: "NumericBucketingResult" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          result: S.optional(__S(316, __c9, 28)),
+        }),
+      ).annotate({ identifier: "CompensationHistogramResult" });
+    case 30:
+      return S.Array(__S(317, __c9, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          longValueHistogramResult: S.optional(__S(316, __c9, 28)),
+          stringValueHistogramResult: S.optional(__S(310, __c9, 22)),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomAttributeHistogramResult" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(319, __c9, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          simpleHistogramResults: S.optional(__S(312, __c9, 24)),
+          compensationHistogramResults: S.optional(__S(318, __c9, 30)),
+          customAttributeHistogramResults: S.optional(__S(320, __c10, 0)),
+        }),
+      ).annotate({ identifier: "HistogramResults" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           travelDuration: S.optional(S.String),
           jobLocation: S.optional(__S(674, __c21, 2)),
         }),
       ).annotate({ identifier: "CommuteInfo" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          jobTitleSnippet: S.optional(S.String),
-          job: S.optional(__S(748, __c23, 12)),
-          commuteInfo: S.optional(__S(308, __c9, 20)),
-          jobSummary: S.optional(S.String),
-          searchTextSnippet: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MatchingJob" });
-    case 22:
-      return S.Array(__S(309, __c9, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.Number),
-          to: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BucketRange" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          range: S.optional(__S(311, __c9, 23)),
-        }),
-      ).annotate({ identifier: "BucketizedCount" });
-    case 25:
-      return S.Array(__S(312, __c9, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          maxValue: S.optional(S.Number),
-          counts: S.optional(__S(313, __c9, 25)),
-          minValue: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NumericBucketingResult" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          result: S.optional(__S(314, __c9, 26)),
-        }),
-      ).annotate({ identifier: "CompensationHistogramResult" });
-    case 28:
-      return S.Array(__S(315, __c9, 27));
-    case 29:
-      return S.Record(S.String, S.Number);
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          searchType: S.optional(S.String),
-          values: S.optional(__S(317, __c9, 29)),
-        }),
-      ).annotate({ identifier: "HistogramResult" });
-    case 31:
-      return S.Array(__S(318, __c9, 30));
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          stringValueHistogramResult: S.optional(__S(317, __c9, 29)),
-          key: S.optional(S.String),
-          longValueHistogramResult: S.optional(__S(314, __c9, 26)),
-        }),
-      ).annotate({ identifier: "CustomAttributeHistogramResult" });
-    case 1:
-      return S.Array(__S(320, __c10, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          compensationHistogramResults: S.optional(__S(316, __c9, 28)),
-          simpleHistogramResults: S.optional(__S(319, __c9, 31)),
-          customAttributeHistogramResults: S.optional(__S(321, __c10, 1)),
-        }),
-      ).annotate({ identifier: "HistogramResults" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          histogram: S.optional(__S(576, __c18, 0)),
-          histogramQuery: S.optional(S.String),
+          jobSummary: S.optional(S.String),
+          job: S.optional(__S(748, __c23, 12)),
+          jobTitleSnippet: S.optional(S.String),
+          searchTextSnippet: S.optional(S.String),
+          commuteInfo: S.optional(__S(322, __c10, 2)),
         }),
-      ).annotate({ identifier: "HistogramQueryResult" });
+      ).annotate({ identifier: "MatchingJob" });
     case 4:
       return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          correctedText: S.optional(S.String),
           corrected: S.optional(S.Boolean),
+          correctedText: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpellingCorrection" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.Number),
-          locationFilters: S.optional(__S(746, __c23, 10)),
-          broadenedQueryJobsCount: S.optional(S.Number),
-          nextPageToken: S.optional(S.String),
-          matchingJobs: S.optional(__S(310, __c9, 22)),
-          histogramResults: S.optional(__S(322, __c10, 2)),
-          histogramQueryResults: S.optional(__S(324, __c10, 4)),
+          histogramQueryResults: S.optional(__S(309, __c9, 21)),
+          histogramResults: S.optional(__S(321, __c10, 1)),
           estimatedTotalSize: S.optional(S.Number),
+          matchingJobs: S.optional(__S(324, __c10, 4)),
+          nextPageToken: S.optional(S.String),
           metadata: S.optional(__S(480, __c15, 0)),
           spellCorrection: S.optional(__S(325, __c10, 5)),
+          totalSize: S.optional(S.Number),
+          locationFilters: S.optional(__S(738, __c23, 2)),
+          broadenedQueryJobsCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchJobsResponse" });
   }
@@ -2017,12 +2017,12 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
           companyName: S.optional(S.String.pipe(T.Query())),
           languageCodes: S.optional(__S(512, __c16, 0).pipe(T.Query())),
         }).pipe(
@@ -2036,9 +2036,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          suggestion: S.optional(S.String),
-          type: S.optional(S.String),
           imageUri: S.optional(S.String),
+          type: S.optional(S.String),
+          suggestion: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompletionResult" });
     case 2:
@@ -2046,8 +2046,8 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(480, __c15, 0)),
           completionResults: S.optional(__S(450, __c14, 2)),
+          metadata: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "CompleteQueryResponse" });
   }
@@ -2073,19 +2073,19 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           jobs: S.optional(__S(512, __c16, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobEvent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobEvent: S.optional(__S(544, __c17, 0)),
-          extraInfo: S.optional(__S(576, __c18, 0)),
-          createTime: S.optional(S.String),
+          eventId: S.optional(S.String),
           parentEventId: S.optional(S.String),
           requestId: S.optional(S.String),
-          eventId: S.optional(S.String),
+          jobEvent: S.optional(__S(544, __c17, 0)),
+          createTime: S.optional(S.String),
+          extraInfo: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "ClientEvent" });
     case 2:
@@ -2153,19 +2153,19 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          careerSiteUri: S.optional(S.String),
-          headquartersAddress: S.optional(S.String),
-          hiringAgency: S.optional(S.Boolean),
-          externalId: S.optional(S.String),
           derivedInfo: S.optional(__S(640, __c20, 0)),
+          name: S.optional(S.String),
+          hiringAgency: S.optional(S.Boolean),
+          eeoText: S.optional(S.String),
+          displayName: S.optional(S.String),
+          externalId: S.optional(S.String),
+          keywordSearchableJobCustomAttributes: S.optional(__S(512, __c16, 0)),
           size: S.optional(S.String),
           suspended: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          keywordSearchableJobCustomAttributes: S.optional(__S(512, __c16, 0)),
-          displayName: S.optional(S.String),
-          eeoText: S.optional(S.String),
+          headquartersAddress: S.optional(S.String),
           imageUri: S.optional(S.String),
           websiteUri: S.optional(S.String),
+          careerSiteUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Company" });
   }
@@ -2175,33 +2175,33 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organization: S.optional(S.String),
+          administrativeArea: S.optional(S.String),
           regionCode: S.optional(S.String),
-          sublocality: S.optional(S.String),
-          addressLines: S.optional(__S(512, __c16, 0)),
           sortingCode: S.optional(S.String),
+          postalCode: S.optional(S.String),
+          addressLines: S.optional(__S(512, __c16, 0)),
+          sublocality: S.optional(S.String),
+          recipients: S.optional(__S(512, __c16, 0)),
+          organization: S.optional(S.String),
+          languageCode: S.optional(S.String),
           revision: S.optional(S.Number),
           locality: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          recipients: S.optional(__S(512, __c16, 0)),
-          administrativeArea: S.optional(S.String),
-          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalAddress" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          longitude: S.optional(S.Number),
           latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatLng" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          radiusInMiles: S.optional(S.Number),
-          locationType: S.optional(S.String),
           postalAddress: S.optional(__S(672, __c21, 0)),
+          locationType: S.optional(S.String),
           latLng: S.optional(__S(673, __c21, 1)),
+          radiusInMiles: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2236,108 +2236,108 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          instruction: S.optional(S.String),
+          emails: S.optional(__S(512, __c16, 0)),
+          uris: S.optional(__S(512, __c16, 0)),
+        }),
+      ).annotate({ identifier: "ApplicationInfo" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.Array(__S(674, __c21, 2));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          locations: S.optional(__S(738, __c23, 2)),
+          jobCategories: S.optional(__S(737, __c23, 1)),
+        }),
+      ).annotate({ identifier: "JobDerivedInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          htmlSanitization: S.optional(S.String),
+          disableStreetAddressResolution: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ProcessingOptions" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          longValues: S.optional(__S(512, __c16, 0)),
+          stringValues: S.optional(__S(512, __c16, 0)),
+          filterable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CustomAttribute" });
+    case 6:
+      return S.Record(S.String, __S(741, __c23, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           currencyCode: S.optional(S.String),
           units: S.optional(S.String),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
-    case 1:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          minCompensation: S.optional(__S(736, __c23, 0)),
-          maxCompensation: S.optional(__S(736, __c23, 0)),
+          maxCompensation: S.optional(__S(743, __c23, 7)),
+          minCompensation: S.optional(__S(743, __c23, 7)),
         }),
       ).annotate({ identifier: "CompensationRange" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          expectedUnitsPerYear: S.optional(S.Number),
-          type: S.optional(S.String),
-          unit: S.optional(S.String),
-          range: S.optional(__S(737, __c23, 1)),
-          amount: S.optional(__S(736, __c23, 0)),
-        }),
-      ).annotate({ identifier: "CompensationEntry" });
-    case 3:
-      return S.Array(__S(738, __c23, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          annualizedBaseCompensationRange: S.optional(__S(737, __c23, 1)),
-          annualizedTotalCompensationRange: S.optional(__S(737, __c23, 1)),
-          entries: S.optional(__S(739, __c23, 3)),
-        }),
-      ).annotate({ identifier: "CompensationInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          uris: S.optional(__S(512, __c16, 0)),
-          instruction: S.optional(S.String),
-          emails: S.optional(__S(512, __c16, 0)),
-        }),
-      ).annotate({ identifier: "ApplicationInfo" });
-    case 6:
-      return S.Array(S.String);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          longValues: S.optional(__S(512, __c16, 0)),
-          filterable: S.optional(S.Boolean),
-          stringValues: S.optional(__S(512, __c16, 0)),
-        }),
-      ).annotate({ identifier: "CustomAttribute" });
-    case 8:
-      return S.Record(S.String, __S(743, __c23, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          disableStreetAddressResolution: S.optional(S.Boolean),
-          htmlSanitization: S.optional(S.String),
+          range: S.optional(__S(744, __c23, 8)),
+          type: S.optional(S.String),
+          description: S.optional(S.String),
+          amount: S.optional(__S(743, __c23, 7)),
+          unit: S.optional(S.String),
+          expectedUnitsPerYear: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ProcessingOptions" });
+      ).annotate({ identifier: "CompensationEntry" });
     case 10:
-      return S.Array(__S(674, __c21, 2));
+      return S.Array(__S(745, __c23, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(746, __c23, 10)),
-          jobCategories: S.optional(__S(742, __c23, 6)),
+          annualizedTotalCompensationRange: S.optional(__S(744, __c23, 8)),
+          entries: S.optional(__S(746, __c23, 10)),
+          annualizedBaseCompensationRange: S.optional(__S(744, __c23, 8)),
         }),
-      ).annotate({ identifier: "JobDerivedInfo" });
+      ).annotate({ identifier: "CompensationInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          jobEndTime: S.optional(S.String),
-          visibility: S.optional(S.String),
-          addresses: S.optional(__S(512, __c16, 0)),
-          department: S.optional(S.String),
-          companyName: S.optional(S.String),
-          postingCreateTime: S.optional(S.String),
-          compensationInfo: S.optional(__S(740, __c23, 4)),
-          companyDisplayName: S.optional(S.String),
-          name: S.optional(S.String),
-          applicationInfo: S.optional(__S(741, __c23, 5)),
-          employmentTypes: S.optional(__S(742, __c23, 6)),
-          requisitionId: S.optional(S.String),
-          degreeTypes: S.optional(__S(742, __c23, 6)),
-          description: S.optional(S.String),
-          jobLevel: S.optional(S.String),
-          promotionValue: S.optional(S.Number),
-          qualifications: S.optional(S.String),
-          languageCode: S.optional(S.String),
           postingRegion: S.optional(S.String),
           jobStartTime: S.optional(S.String),
-          title: S.optional(S.String),
-          customAttributes: S.optional(__S(744, __c23, 8)),
-          responsibilities: S.optional(S.String),
-          postingPublishTime: S.optional(S.String),
-          incentives: S.optional(S.String),
+          promotionValue: S.optional(S.Number),
+          applicationInfo: S.optional(__S(736, __c23, 0)),
+          degreeTypes: S.optional(__S(737, __c23, 1)),
+          postingCreateTime: S.optional(S.String),
           postingExpireTime: S.optional(S.String),
-          processingOptions: S.optional(__S(745, __c23, 9)),
+          qualifications: S.optional(S.String),
+          derivedInfo: S.optional(__S(739, __c23, 3)),
+          jobBenefits: S.optional(__S(737, __c23, 1)),
+          title: S.optional(S.String),
+          jobEndTime: S.optional(S.String),
+          processingOptions: S.optional(__S(740, __c23, 4)),
+          responsibilities: S.optional(S.String),
+          visibility: S.optional(S.String),
+          addresses: S.optional(__S(512, __c16, 0)),
+          customAttributes: S.optional(__S(742, __c23, 6)),
+          name: S.optional(S.String),
+          postingPublishTime: S.optional(S.String),
+          requisitionId: S.optional(S.String),
+          incentives: S.optional(S.String),
+          jobLevel: S.optional(S.String),
           postingUpdateTime: S.optional(S.String),
-          derivedInfo: S.optional(__S(747, __c23, 11)),
-          jobBenefits: S.optional(__S(742, __c23, 6)),
+          companyName: S.optional(S.String),
+          companyDisplayName: S.optional(S.String),
+          description: S.optional(S.String),
+          compensationInfo: S.optional(__S(747, __c23, 11)),
+          department: S.optional(S.String),
+          employmentTypes: S.optional(__S(737, __c23, 1)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Job" });
   }

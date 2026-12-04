@@ -103,10 +103,10 @@ export interface UrlNotification {
 export interface UrlNotificationMetadata {
   /** Latest notification received with type `URL_UPDATED`. */
   latestUpdate?: UrlNotification | undefined;
-  /** URL to which this metadata refers. */
-  url?: string | undefined;
   /** Latest notification received with type `URL_REMOVED`. */
   latestRemove?: UrlNotification | undefined;
+  /** URL to which this metadata refers. */
+  url?: string | undefined;
 }
 export interface PublishUrlNotificationsRequest extends UrlNotification {}
 /** Output for PublishUrlNotification */
@@ -186,8 +186,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           latestUpdate: S.optional(__S(2, __c1, 0)),
-          url: S.optional(S.String),
           latestRemove: S.optional(__S(2, __c1, 0)),
+          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlNotificationMetadata" });
   }

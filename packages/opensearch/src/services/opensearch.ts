@@ -7757,7 +7757,7 @@ export type CommonAnalysisIcuTokenizerType = "icu_tokenizer";
 export interface CommonAnalysisIcuTokenizer {
   version?: string | undefined;
   type: CommonAnalysisIcuTokenizerType;
-  rule_files: string;
+  rule_files?: string | undefined;
 }
 export type CommonAnalysisIcuCollationTokenFilterType = "icu_collation";
 export type CommonAnalysisIcuCollationAlternate = "non-ignorable" | "shifted";
@@ -7945,7 +7945,7 @@ export type CommonAnalysisCharGroupTokenizerTokenizeOnCharsList = Array<string>;
 export interface CommonAnalysisCharGroupTokenizer {
   version?: string | undefined;
   type: CommonAnalysisCharGroupTokenizerType;
-  tokenize_on_chars: CommonAnalysisCharGroupTokenizerTokenizeOnCharsList;
+  tokenize_on_chars?: CommonAnalysisCharGroupTokenizerTokenizeOnCharsList | undefined;
   max_token_length?: number | undefined;
 }
 export type CommonAnalysisEdgeNGramTokenizerType = "edge_ngram";
@@ -7963,15 +7963,15 @@ export interface CommonAnalysisEdgeNGramTokenizer {
   version?: string | undefined;
   type: CommonAnalysisEdgeNGramTokenizerType;
   custom_token_chars?: string | undefined;
-  max_gram: number;
-  min_gram: number;
-  token_chars: CommonAnalysisEdgeNGramTokenizerTokenCharsList;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: CommonAnalysisEdgeNGramTokenizerTokenCharsList | undefined;
 }
 export type CommonAnalysisKeywordTokenizerType = "keyword";
 export interface CommonAnalysisKeywordTokenizer {
   version?: string | undefined;
   type: CommonAnalysisKeywordTokenizerType;
-  buffer_size: number;
+  buffer_size?: number | undefined;
 }
 export type CommonAnalysisLetterTokenizerType = "letter";
 export interface CommonAnalysisLetterTokenizer {
@@ -7991,9 +7991,9 @@ export interface CommonAnalysisNGramTokenizer {
   version?: string | undefined;
   type: CommonAnalysisNGramTokenizerType;
   custom_token_chars?: string | undefined;
-  max_gram: number;
-  min_gram: number;
-  token_chars: CommonAnalysisNGramTokenizerTokenCharsList;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: CommonAnalysisNGramTokenizerTokenCharsList | undefined;
 }
 export type CommonAnalysisNoriTokenizerType = "nori_tokenizer";
 export type CommonAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;
@@ -8009,11 +8009,11 @@ export type CommonAnalysisPathHierarchyTokenizerType = "path_hierarchy";
 export interface CommonAnalysisPathHierarchyTokenizer {
   version?: string | undefined;
   type: CommonAnalysisPathHierarchyTokenizerType;
-  buffer_size: CommonStringifiedInteger;
-  delimiter: string;
+  buffer_size?: CommonStringifiedInteger | undefined;
+  delimiter?: string | undefined;
   replacement?: string | undefined;
-  reverse: CommonStringifiedBoolean;
-  skip: CommonStringifiedInteger;
+  reverse?: CommonStringifiedBoolean | undefined;
+  skip?: CommonStringifiedInteger | undefined;
 }
 export type CommonAnalysisStandardTokenizerType = "standard";
 export interface CommonAnalysisStandardTokenizer {
@@ -8039,7 +8039,7 @@ export interface CommonAnalysisKuromojiTokenizer {
   version?: string | undefined;
   type: CommonAnalysisKuromojiTokenizerType;
   discard_punctuation?: boolean | undefined;
-  mode: CommonAnalysisKuromojiTokenizationMode | (string & {});
+  mode?: CommonAnalysisKuromojiTokenizationMode | (string & {}) | undefined;
   nbest_cost?: number | undefined;
   nbest_examples?: string | undefined;
   user_dictionary?: string | undefined;
@@ -9450,6 +9450,7 @@ export interface CommonMappingScaledFloatNumberProperty {
   null_value?: number | undefined;
   scaling_factor?: number | undefined;
 }
+export type CommonMappingSemanticPropertyType = "semantic";
 export type CommonMappingSemanticModelLanguageOption = "ENGLISH" | "MULTILINGUAL";
 export type CommonMappingSemanticModelType = "DENSE" | "SPARSE";
 /** Resolves the model to use for a semantic field from cluster settings instead of a hard-coded `model_id`. The `model_type` and `language_option` pair maps to the cluster setting `plugins.neural_search.model_selection.model_id.<model_type>.<language_option>` (lower-cased), whose value is the resolved model id. */
@@ -9457,7 +9458,6 @@ export interface CommonMappingSemanticModelSelection {
   language_option?: CommonMappingSemanticModelLanguageOption | (string & {}) | undefined;
   model_type?: CommonMappingSemanticModelType | (string & {}) | undefined;
 }
-export type CommonMappingSemanticPropertyType = "semantic";
 export type CommonMappingSemanticChunkingStrategyParametersMap = {
   [key: string]: unknown | undefined;
 };
@@ -9488,10 +9488,10 @@ export interface CommonMappingSemanticSparseEncodingConfig {
   prune_ratio?: number | undefined;
 }
 export interface CommonMappingSemanticProperty {
-  model_id?: string | undefined;
-  model_selection?: CommonMappingSemanticModelSelection | undefined;
   type: CommonMappingSemanticPropertyType;
   raw_field_type?: string | undefined;
+  model_id?: string | undefined;
+  model_selection?: CommonMappingSemanticModelSelection | undefined;
   search_model_id?: string | undefined;
   semantic_info_field_name?: string | undefined;
   chunking?: CommonMappingSemanticPropertyChunking | undefined;
@@ -21900,6 +21900,8 @@ export interface MlCreateConnectorRequest {
   parameters: MlCommonParameters;
   client_config?: MlCommonClientConfig | undefined;
   actions: MlCreateConnectorRequestActionsList;
+  /** An optional attribution tag identifying the plugin or client that created the connector (for example, `flow-framework`). Set at creation time only; ignored by the Update Connector API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlCreateConnectorResponse {
   connector_id?: string | undefined;
@@ -22609,6 +22611,8 @@ export interface MlCommonGetAgentResponse {
   last_updated_time?: number | undefined;
   /** Whether the agent is hidden. */
   is_hidden?: boolean | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the agent (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export type MlGetAgenticMemoryRequestType = "history" | "long-term" | "sessions" | "working";
 export interface MlGetAgenticMemoryRequest {
@@ -22767,6 +22771,8 @@ export interface MlCommonGetConnectorResponse {
   created_time?: number | undefined;
   /** The last updated time. */
   last_updated_time?: number | undefined;
+  /** An optional attribution tag identifying the plugin or client that created the connector (for example, `flow-framework`). */
+  provisioned_by?: string | undefined;
 }
 export interface MlGetControllerRequest {
   model_id: string;
@@ -22941,6 +22947,12 @@ export interface MlCommonModel {
   total_chunks?: number | undefined;
   /** Whether the model is hidden. */
   is_hidden?: boolean | undefined;
+  /** The model description. */
+  description?: string | undefined;
+  /** The ID of the connector used by a remote model. */
+  connector_id?: string | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the model (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlGetModelGroupRequest {
   model_group_id: string;
@@ -23497,6 +23509,8 @@ export interface MlRegisterAgentsRequest {
   app_type?: string | undefined;
   memory?: MlCommonMemory | undefined;
   llm?: MlCommonLLM | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the agent (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlRegisterAgentsResponse {
   agent_id?: string | undefined;
@@ -23528,6 +23542,8 @@ export interface MlRegisterModelRequest {
   function_name?: string | undefined;
   /** The connector ID. */
   connector_id?: string | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the model (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlRegisterModelResponse {
   status: string;
@@ -58197,6 +58213,7 @@ function __c313(j: number): any {
           parameters: __S(10050, __c314, 2),
           client_config: S.optional(__S(10016, __c313, 0)),
           actions: __S(10082, __c315, 2),
+          provisioned_by: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/connectors/_create", code: 200 })),
       ).annotate({ identifier: "MlCreateConnectorRequest" });
     case 2:
@@ -59061,6 +59078,7 @@ function __c349(j: number): any {
           created_time: S.optional(S.Number),
           last_updated_time: S.optional(S.Number),
           is_hidden: S.optional(S.Boolean),
+          provisioned_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlCommonGetAgentResponse" });
   }
@@ -59309,6 +59327,7 @@ function __c359(j: number): any {
           actions: S.optional(__S(10082, __c315, 2)),
           created_time: S.optional(S.Number),
           last_updated_time: S.optional(S.Number),
+          provisioned_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlCommonGetConnectorResponse" });
   }
@@ -59474,6 +59493,9 @@ function __c366(j: number): any {
           last_registered_time: S.optional(S.Number),
           total_chunks: S.optional(S.Number),
           is_hidden: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          connector_id: S.optional(S.String),
+          provisioned_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlCommonModel" });
   }
@@ -60089,6 +60111,7 @@ function __c391(j: number): any {
           app_type: S.optional(S.String),
           memory: S.optional(__S(11328, __c354, 0)),
           llm: S.optional(__S(12512, __c391, 0)),
+          provisioned_by: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/agents/_register", code: 200 })),
       ).annotate({ identifier: "MlRegisterAgentsRequest" });
     case 2:
@@ -60119,6 +60142,7 @@ function __c392(j: number): any {
           url: S.optional(S.String),
           function_name: S.optional(S.String),
           connector_id: S.optional(S.String),
+          provisioned_by: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/models/_register", code: 200 })),
       ).annotate({ identifier: "MlRegisterModelRequest" });
     case 1:

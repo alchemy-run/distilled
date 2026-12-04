@@ -82,26 +82,16 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type StringList = Array<string>;
 export type BatchGetAmpUrlsRequestLookupStrategyEnum = "FETCH_LIVE_DOC" | "IN_INDEX_DOC";
+export type StringList = Array<string>;
 /** AMP URL request for a batch of URLs. */
 export interface BatchGetAmpUrlsRequest {
-  /** List of URLs to look up for the paired AMP URLs. The URLs are case-sensitive. Up to 50 URLs per lookup (see [Usage Limits](/amp/cache/reference/limits)). */
-  urls?: StringList | undefined;
   /** The lookup_strategy being requested. */
   lookupStrategy?: BatchGetAmpUrlsRequestLookupStrategyEnum | (string & {}) | undefined;
+  /** List of URLs to look up for the paired AMP URLs. The URLs are case-sensitive. Up to 50 URLs per lookup (see [Usage Limits](/amp/cache/reference/limits)). */
+  urls?: StringList | undefined;
 }
 export interface BatchGetAmpUrlsRequest_ extends BatchGetAmpUrlsRequest {}
-/** AMP URL response for a requested URL. */
-export interface AmpUrl {
-  /** The [AMP Cache URL](/amp/cache/overview#amp-cache-url-format) pointing to the cached document in the Google AMP Cache. */
-  cdnAmpUrl?: string | undefined;
-  /** The original non-AMP URL. */
-  originalUrl?: string | undefined;
-  /** The AMP URL pointing to the publisher's web server. */
-  ampUrl?: string | undefined;
-}
-export type AmpUrlList = Array<AmpUrl>;
 export type AmpUrlErrorErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "INPUT_URL_NOT_FOUND"
@@ -119,12 +109,22 @@ export interface AmpUrlError {
   originalUrl?: string | undefined;
 }
 export type AmpUrlErrorList = Array<AmpUrlError>;
+/** AMP URL response for a requested URL. */
+export interface AmpUrl {
+  /** The original non-AMP URL. */
+  originalUrl?: string | undefined;
+  /** The [AMP Cache URL](/amp/cache/overview#amp-cache-url-format) pointing to the cached document in the Google AMP Cache. */
+  cdnAmpUrl?: string | undefined;
+  /** The AMP URL pointing to the publisher's web server. */
+  ampUrl?: string | undefined;
+}
+export type AmpUrlList = Array<AmpUrl>;
 /** Batch AMP URL response. */
 export interface BatchGetAmpUrlsResponse {
-  /** For each URL in BatchAmpUrlsRequest, the URL response. The response might not be in the same order as URLs in the batch request. If BatchAmpUrlsRequest contains duplicate URLs, AmpUrl is generated only once. */
-  ampUrls?: AmpUrlList | undefined;
   /** The errors for requested URLs that have no AMP URL. */
   urlErrors?: AmpUrlErrorList | undefined;
+  /** For each URL in BatchAmpUrlsRequest, the URL response. The response might not be in the same order as URLs in the batch request. If BatchAmpUrlsRequest contains duplicate URLs, AmpUrl is generated only once. */
+  ampUrls?: AmpUrlList | undefined;
 }
 export type BatchGetAmpUrlsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Returns AMP URL(s) and equivalent [AMP Cache URL(s)](/amp/cache/overview#amp-cache-url-format). */
@@ -152,8 +152,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          urls: S.optional(__S(0, __c0, 0)),
           lookupStrategy: S.optional(S.String),
+          urls: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "BatchGetAmpUrlsRequest" });
     case 2:
@@ -169,28 +169,28 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cdnAmpUrl: S.optional(S.String),
-          originalUrl: S.optional(S.String),
-          ampUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AmpUrl" });
-    case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           errorMessage: S.optional(S.String),
           errorCode: S.optional(S.String),
           originalUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "AmpUrlError" });
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          originalUrl: S.optional(S.String),
+          cdnAmpUrl: S.optional(S.String),
+          ampUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AmpUrl" });
     case 6:
       return S.Array(__S(5, __c0, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ampUrls: S.optional(__S(4, __c0, 4)),
-          urlErrors: S.optional(__S(6, __c0, 6)),
+          urlErrors: S.optional(__S(4, __c0, 4)),
+          ampUrls: S.optional(__S(6, __c0, 6)),
         }),
       ).annotate({ identifier: "BatchGetAmpUrlsResponse" });
   }

@@ -108,12 +108,17 @@ export interface AcceptAccountsProposalsRequest extends AcceptProposalRequest {
   /** The ID of the proposal to accept. */
   proposalId: string;
 }
-export type ProposalOriginatorRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
-/** Buyers are allowed to store certain types of private data in a proposal/deal. */
-export interface PrivateData {
-  /** A buyer or seller specified reference ID. This can be queried in the list operations (max-length: 1024 unicode code units). */
-  referenceId?: string | undefined;
-}
+export type ProposalLastUpdaterOrCommentorRoleEnum =
+  | "BUYER_SELLER_ROLE_UNSPECIFIED"
+  | "BUYER"
+  | "SELLER";
+export type ProposalProposalStateEnum =
+  | "PROPOSAL_STATE_UNSPECIFIED"
+  | "PROPOSED"
+  | "BUYER_ACCEPTED"
+  | "SELLER_ACCEPTED"
+  | "CANCELED"
+  | "FINALIZED";
 /** Contains information on how a buyer or seller can be reached. */
 export interface ContactInformation {
   /** Email address for the contact. */
@@ -122,6 +127,11 @@ export interface ContactInformation {
   name?: string | undefined;
 }
 export type ContactInformationList = Array<ContactInformation>;
+/** Buyers are allowed to store certain types of private data in a proposal/deal. */
+export interface PrivateData {
+  /** A buyer or seller specified reference ID. This can be queried in the list operations (max-length: 1024 unicode code units). */
+  referenceId?: string | undefined;
+}
 /** Represents a buyer of inventory. Each buyer is identified by a unique Authorized Buyers account ID. */
 export interface Buyer {
   /** Authorized Buyers account ID of the buyer. */
@@ -129,52 +139,15 @@ export interface Buyer {
 }
 /** Represents a seller of inventory. Each seller is identified by a unique Ad Manager account ID. */
 export interface Seller {
-  /** The unique ID for the seller. The seller fills in this field. The seller account ID is then available to buyer in the product. */
-  accountId?: string | undefined;
   /** Output only. Ad manager network code for the seller. */
   subAccountId?: string | undefined;
+  /** The unique ID for the seller. The seller fills in this field. The seller account ID is then available to buyer in the product. */
+  accountId?: string | undefined;
 }
-export type CreativeRestrictionsCreativeFormatEnum =
-  | "CREATIVE_FORMAT_UNSPECIFIED"
-  | "DISPLAY"
-  | "VIDEO";
-export type CreativeRestrictionsSkippableAdTypeEnum =
-  | "SKIPPABLE_AD_TYPE_UNSPECIFIED"
-  | "SKIPPABLE"
-  | "INSTREAM_SELECT"
-  | "NOT_SKIPPABLE";
-export type AdSizeSizeTypeEnum =
-  | "SIZE_TYPE_UNSPECIFIED"
-  | "PIXEL"
-  | "INTERSTITIAL"
-  | "NATIVE"
-  | "FLUID";
-/** Represents size of a single ad slot, or a creative. */
-export interface AdSize {
-  /** The size type of the ad slot. */
-  sizeType?: AdSizeSizeTypeEnum | (string & {}) | undefined;
-  /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  width?: string | undefined;
-  /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  height?: string | undefined;
-}
-export type AdSizeList = Array<AdSize>;
-/** Represents information for a creative that is associated with a Programmatic Guaranteed/Preferred Deal in Ad Manager. */
-export interface CreativeSpecification {
-  /** The size of the creative. */
-  creativeSize?: AdSize | undefined;
-  /** Companion sizes may be filled in only when this is a video creative. */
-  creativeCompanionSizes?: AdSizeList | undefined;
-}
-export type CreativeSpecificationList = Array<CreativeSpecification>;
-/** Represents creative restrictions associated to Programmatic Guaranteed/ Preferred Deal in Ad Manager. This doesn't apply to Private Auction and AdX Preferred Deals. */
-export interface CreativeRestrictions {
-  /** The format of the environment that the creatives will be displayed in. */
-  creativeFormat?: CreativeRestrictionsCreativeFormatEnum | (string & {}) | undefined;
-  /** Skippable video ads allow viewers to skip ads after 5 seconds. */
-  skippableAdType?: CreativeRestrictionsSkippableAdTypeEnum | (string & {}) | undefined;
-  creativeSpecifications?: CreativeSpecificationList | undefined;
-}
+export type DealCreativePreApprovalPolicyEnum =
+  | "CREATIVE_PRE_APPROVAL_POLICY_UNSPECIFIED"
+  | "SELLER_PRE_APPROVAL_REQUIRED"
+  | "SELLER_PRE_APPROVAL_NOT_REQUIRED";
 export type FrequencyCapTimeUnitTypeEnum =
   | "TIME_UNIT_TYPE_UNSPECIFIED"
   | "MINUTE"
@@ -187,12 +160,12 @@ export type FrequencyCapTimeUnitTypeEnum =
   | "STREAM";
 /** Frequency cap. */
 export interface FrequencyCap {
+  /** The maximum number of impressions that can be served to a user within the specified time period. */
+  maxImpressions?: number | undefined;
   /** The amount of time, in the units specified by time_unit_type. Defines the amount of time over which impressions per user are counted and capped. */
   numTimeUnits?: number | undefined;
   /** The time unit. Along with num_time_units defines the amount of time over which impressions per user are counted and capped. */
   timeUnitType?: FrequencyCapTimeUnitTypeEnum | (string & {}) | undefined;
-  /** The maximum number of impressions that can be served to a user within the specified time period. */
-  maxImpressions?: number | undefined;
 }
 export type FrequencyCapList = Array<FrequencyCap>;
 export type DeliveryControlCreativeBlockingLevelEnum =
@@ -213,47 +186,162 @@ export interface DeliveryControl {
   /** Output only. Specifies how the impression delivery will be paced. */
   deliveryRateType?: DeliveryControlDeliveryRateTypeEnum | (string & {}) | undefined;
 }
-export type DealCreativeSafeFrameCompatibilityEnum =
-  | "CREATIVE_SAFE_FRAME_COMPATIBILITY_UNSPECIFIED"
-  | "COMPATIBLE"
-  | "INCOMPATIBLE";
-export type DealProgrammaticCreativeSourceEnum =
-  | "PROGRAMMATIC_CREATIVE_SOURCE_UNSPECIFIED"
-  | "ADVERTISER"
-  | "PUBLISHER";
-export type DealSyndicationProductEnum =
-  | "SYNDICATION_PRODUCT_UNSPECIFIED"
-  | "CONTENT"
-  | "MOBILE"
-  | "VIDEO"
-  | "GAMES";
-export type DealPauseStatusFirstPausedByEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
-/** Tracks which parties (if any) have paused a deal. The deal is considered paused if either hasBuyerPaused or hasSellPaused is true. */
-export interface DealPauseStatus {
-  /** The role of the person who first paused this deal. */
-  firstPausedBy?: DealPauseStatusFirstPausedByEnum | (string & {}) | undefined;
-  /** True, if the seller has paused the deal unilaterally. */
-  hasSellerPaused?: boolean | undefined;
-  /** True, if the buyer has paused the deal unilaterally. */
-  hasBuyerPaused?: boolean | undefined;
-  /** The seller's reason for pausing, if the seller paused the deal. */
-  sellerPauseReason?: string | undefined;
-  /** The buyer's reason for pausing, if the buyer paused the deal. */
-  buyerPauseReason?: string | undefined;
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
 }
-/** Message captures metadata about the serving status of a deal. */
-export interface DealServingMetadata {
-  /** Output only. Tracks which parties (if any) have paused a deal. */
-  dealPauseStatus?: DealPauseStatus | undefined;
+export type PricePricingTypeEnum = "PRICING_TYPE_UNSPECIFIED" | "COST_PER_MILLE" | "COST_PER_DAY";
+/** Represents a price and a pricing type for a product / deal. */
+export interface Price {
+  /** The actual price with currency specified. */
+  amount?: Money | undefined;
+  /** The pricing type for the deal/product. (default: CPM) */
+  pricingType?: PricePricingTypeEnum | (string & {}) | undefined;
 }
-export type VideoTargetingExcludedPositionTypesItemEnum =
-  | "POSITION_TYPE_UNSPECIFIED"
-  | "PREROLL"
-  | "MIDROLL"
-  | "POSTROLL";
-export type VideoTargetingExcludedPositionTypesItemEnumList = Array<
-  VideoTargetingExcludedPositionTypesItemEnum | (string & {})
->;
+export type StringList = Array<string>;
+/** Used to specify pricing rules for buyers/advertisers. Each PricePerBuyer in a product can become 0 or 1 deals. To check if there is a PricePerBuyer for a particular buyer or buyer/advertiser pair, we look for the most specific matching rule - we first look for a rule matching the buyer and advertiser, next a rule with the buyer but an empty advertiser list, and otherwise look for a matching rule where no buyer is set. */
+export interface PricePerBuyer {
+  /** The specified price. */
+  price?: Price | undefined;
+  /** The buyer who will pay this price. If unset, all buyers can pay this price (if the advertisers match, and there's no more specific rule matching the buyer). */
+  buyer?: Buyer | undefined;
+  /** The list of advertisers for this price when associated with this buyer. If empty, all advertisers with this buyer pay this price. */
+  advertiserIds?: StringList | undefined;
+}
+export type PricePerBuyerList = Array<PricePerBuyer>;
+/** Terms for Private Auctions. Note that Private Auctions can be created only by the seller, but they can be returned in a get or list request. */
+export interface NonGuaranteedAuctionTerms {
+  /** Reserve price for the specified buyer. */
+  reservePricesPerBuyer?: PricePerBuyerList | undefined;
+  /** True if open auction buyers are allowed to compete with invited buyers in this private auction. */
+  autoOptimizePrivateAuction?: boolean | undefined;
+}
+/** Terms for Preferred Deals. */
+export interface NonGuaranteedFixedPriceTerms {
+  /** Fixed price for the specified buyer. */
+  fixedPrices?: PricePerBuyerList | undefined;
+}
+export type GuaranteedFixedPriceTermsReservationTypeEnum =
+  | "RESERVATION_TYPE_UNSPECIFIED"
+  | "STANDARD"
+  | "SPONSORSHIP";
+/** Terms for Programmatic Guaranteed Deals. */
+export interface GuaranteedFixedPriceTerms {
+  /** Fixed price for the specified buyer. */
+  fixedPrices?: PricePerBuyerList | undefined;
+  /** Daily minimum looks for CPD deal types. For CPD deals, buyer should negotiate on this field instead of guaranteed_looks. */
+  minimumDailyLooks?: string | undefined;
+  /** Guaranteed impressions as a percentage. This is the percentage of guaranteed looks that the buyer is guaranteeing to buy. */
+  guaranteedImpressions?: string | undefined;
+  /** For sponsorship deals, this is the percentage of the seller's eligible impressions that the deal will serve until the cap is reached. */
+  percentShareOfVoice?: string | undefined;
+  /** The lifetime impression cap for CPM sponsorship deals. The deal will stop serving when the cap is reached. */
+  impressionCap?: string | undefined;
+  /** Count of guaranteed looks. Required for deal, optional for product. For CPD deals, buyer changes to guaranteed_looks will be ignored. */
+  guaranteedLooks?: string | undefined;
+  /** The reservation type for a Programmatic Guaranteed deal. This indicates whether the number of impressions is fixed, or a percent of available impressions. If not specified, the default reservation type is STANDARD. */
+  reservationType?: GuaranteedFixedPriceTermsReservationTypeEnum | (string & {}) | undefined;
+}
+export type DealTermsBrandingTypeEnum =
+  | "BRANDING_TYPE_UNSPECIFIED"
+  | "BRANDED"
+  | "SEMI_TRANSPARENT";
+/** The deal terms specify the details of a Product/deal. They specify things like price per buyer, the type of pricing model (for example, fixed price, auction) and expected impressions from the publisher. */
+export interface DealTerms {
+  /** Non-binding estimate of the impressions served per day. Can be set by buyer or seller. */
+  estimatedImpressionsPerDay?: string | undefined;
+  /** The terms for non-guaranteed auction deals. */
+  nonGuaranteedAuctionTerms?: NonGuaranteedAuctionTerms | undefined;
+  /** Publisher provided description for the terms. */
+  description?: string | undefined;
+  /** The terms for non-guaranteed fixed price deals. */
+  nonGuaranteedFixedPriceTerms?: NonGuaranteedFixedPriceTerms | undefined;
+  /** The time zone name. For deals with Cost Per Day billing, defines the time zone used to mark the boundaries of a day. It should be an IANA TZ name, such as "America/Los_Angeles". For more information, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. */
+  sellerTimeZone?: string | undefined;
+  /** The terms for guaranteed fixed price deals. */
+  guaranteedFixedPriceTerms?: GuaranteedFixedPriceTerms | undefined;
+  /** Non-binding estimate of the estimated gross spend for this deal. Can be set by buyer or seller. */
+  estimatedGrossSpend?: Price | undefined;
+  /** Visibility of the URL in bid requests. (default: BRANDED) */
+  brandingType?: DealTermsBrandingTypeEnum | (string & {}) | undefined;
+}
+/** Represents a list of targeted and excluded mobile application IDs that publishers own. Mobile application IDs are from App Store and Google Play Store. Android App ID, for example, com.google.android.apps.maps, can be found in Google Play Store URL. iOS App ID (which is a number) can be found at the end of iTunes store URL. First party mobile applications is either included or excluded. */
+export interface FirstPartyMobileApplicationTargeting {
+  /** A list of application IDs to be included. */
+  targetedAppIds?: StringList | undefined;
+  /** A list of application IDs to be excluded. */
+  excludedAppIds?: StringList | undefined;
+}
+/** Mobile application targeting settings. */
+export interface MobileApplicationTargeting {
+  /** Publisher owned apps to be targeted or excluded by the publisher to display the ads in. */
+  firstPartyTargeting?: FirstPartyMobileApplicationTargeting | undefined;
+}
+/** Represents a list of targeted and excluded URLs (for example, google.com). For Private Auction and AdX Preferred Deals, URLs are either included or excluded. For Programmatic Guaranteed and Preferred Deals, this doesn't apply. */
+export interface UrlTargeting {
+  /** A list of URLs to be included. */
+  targetedUrls?: StringList | undefined;
+  /** A list of URLs to be excluded. */
+  excludedUrls?: StringList | undefined;
+}
+/** Represents targeting about where the ads can appear, for example, certain sites or mobile applications. Different placement targeting types will be logically OR'ed. */
+export interface PlacementTargeting {
+  /** Mobile application targeting information in a deal. This doesn't apply to Auction Packages. */
+  mobileApplicationTargeting?: MobileApplicationTargeting | undefined;
+  /** URLs to be included/excluded. */
+  urlTargeting?: UrlTargeting | undefined;
+}
+/** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. */
+export interface CriteriaTargeting {
+  /** A list of numeric IDs to be included. */
+  targetedCriteriaIds?: StringList | undefined;
+  /** A list of numeric IDs to be excluded. */
+  excludedCriteriaIds?: StringList | undefined;
+}
+/** Represents targeting information for operating systems. */
+export interface OperatingSystemTargeting {
+  /** IDs of operating system versions to be included/excluded. */
+  operatingSystemVersionCriteria?: CriteriaTargeting | undefined;
+  /** IDs of operating systems to be included/excluded. */
+  operatingSystemCriteria?: CriteriaTargeting | undefined;
+}
+/** Represents targeting about various types of technology. */
+export interface TechnologyTargeting {
+  /** Operating system related targeting information. */
+  operatingSystemTargeting?: OperatingSystemTargeting | undefined;
+  /** IDs of device capabilities to be included/excluded. */
+  deviceCapabilityTargeting?: CriteriaTargeting | undefined;
+  /** IDs of device categories to be included/excluded. */
+  deviceCategoryTargeting?: CriteriaTargeting | undefined;
+}
+export type AdSizeSizeTypeEnum =
+  | "SIZE_TYPE_UNSPECIFIED"
+  | "PIXEL"
+  | "INTERSTITIAL"
+  | "NATIVE"
+  | "FLUID";
+/** Represents size of a single ad slot, or a creative. */
+export interface AdSize {
+  /** The size type of the ad slot. */
+  sizeType?: AdSizeSizeTypeEnum | (string & {}) | undefined;
+  /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
+  width?: string | undefined;
+  /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
+  height?: string | undefined;
+}
+export type AdSizeList = Array<AdSize>;
+/** Represents the size of an ad unit that can be targeted on an ad request. It only applies to Private Auction, AdX Preferred Deals and Auction Packages. This targeting does not apply to Programmatic Guaranteed and Preferred Deals in Ad Manager. */
+export interface InventorySizeTargeting {
+  /** A list of inventory sizes to be excluded. */
+  excludedInventorySizes?: AdSizeList | undefined;
+  /** A list of inventory sizes to be included. */
+  targetedInventorySizes?: AdSizeList | undefined;
+}
 export type VideoTargetingTargetedPositionTypesItemEnum =
   | "POSITION_TYPE_UNSPECIFIED"
   | "PREROLL"
@@ -262,89 +350,141 @@ export type VideoTargetingTargetedPositionTypesItemEnum =
 export type VideoTargetingTargetedPositionTypesItemEnumList = Array<
   VideoTargetingTargetedPositionTypesItemEnum | (string & {})
 >;
+export type VideoTargetingExcludedPositionTypesItemEnum =
+  | "POSITION_TYPE_UNSPECIFIED"
+  | "PREROLL"
+  | "MIDROLL"
+  | "POSTROLL";
+export type VideoTargetingExcludedPositionTypesItemEnumList = Array<
+  VideoTargetingExcludedPositionTypesItemEnum | (string & {})
+>;
 /** Represents targeting information about video. */
 export interface VideoTargeting {
-  /** A list of video positions to be excluded. Position types can either be included or excluded (XOR). */
-  excludedPositionTypes?: VideoTargetingExcludedPositionTypesItemEnumList | undefined;
   /** A list of video positions to be included. When the included list is present, the excluded list must be empty. When the excluded list is present, the included list must be empty. */
   targetedPositionTypes?: VideoTargetingTargetedPositionTypesItemEnumList | undefined;
-}
-export type StringList = Array<string>;
-/** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. */
-export interface CriteriaTargeting {
-  /** A list of numeric IDs to be excluded. */
-  excludedCriteriaIds?: StringList | undefined;
-  /** A list of numeric IDs to be included. */
-  targetedCriteriaIds?: StringList | undefined;
-}
-/** Represents targeting information for operating systems. */
-export interface OperatingSystemTargeting {
-  /** IDs of operating systems to be included/excluded. */
-  operatingSystemCriteria?: CriteriaTargeting | undefined;
-  /** IDs of operating system versions to be included/excluded. */
-  operatingSystemVersionCriteria?: CriteriaTargeting | undefined;
-}
-/** Represents targeting about various types of technology. */
-export interface TechnologyTargeting {
-  /** IDs of device categories to be included/excluded. */
-  deviceCategoryTargeting?: CriteriaTargeting | undefined;
-  /** IDs of device capabilities to be included/excluded. */
-  deviceCapabilityTargeting?: CriteriaTargeting | undefined;
-  /** Operating system related targeting information. */
-  operatingSystemTargeting?: OperatingSystemTargeting | undefined;
-}
-/** Represents a list of targeted and excluded URLs (for example, google.com). For Private Auction and AdX Preferred Deals, URLs are either included or excluded. For Programmatic Guaranteed and Preferred Deals, this doesn't apply. */
-export interface UrlTargeting {
-  /** A list of URLs to be excluded. */
-  excludedUrls?: StringList | undefined;
-  /** A list of URLs to be included. */
-  targetedUrls?: StringList | undefined;
-}
-/** Represents a list of targeted and excluded mobile application IDs that publishers own. Mobile application IDs are from App Store and Google Play Store. Android App ID, for example, com.google.android.apps.maps, can be found in Google Play Store URL. iOS App ID (which is a number) can be found at the end of iTunes store URL. First party mobile applications is either included or excluded. */
-export interface FirstPartyMobileApplicationTargeting {
-  /** A list of application IDs to be excluded. */
-  excludedAppIds?: StringList | undefined;
-  /** A list of application IDs to be included. */
-  targetedAppIds?: StringList | undefined;
-}
-/** Mobile application targeting settings. */
-export interface MobileApplicationTargeting {
-  /** Publisher owned apps to be targeted or excluded by the publisher to display the ads in. */
-  firstPartyTargeting?: FirstPartyMobileApplicationTargeting | undefined;
-}
-/** Represents targeting about where the ads can appear, for example, certain sites or mobile applications. Different placement targeting types will be logically OR'ed. */
-export interface PlacementTargeting {
-  /** URLs to be included/excluded. */
-  urlTargeting?: UrlTargeting | undefined;
-  /** Mobile application targeting information in a deal. This doesn't apply to Auction Packages. */
-  mobileApplicationTargeting?: MobileApplicationTargeting | undefined;
-}
-/** Represents the size of an ad unit that can be targeted on an ad request. It only applies to Private Auction, AdX Preferred Deals and Auction Packages. This targeting does not apply to Programmatic Guaranteed and Preferred Deals in Ad Manager. */
-export interface InventorySizeTargeting {
-  /** A list of inventory sizes to be included. */
-  targetedInventorySizes?: AdSizeList | undefined;
-  /** A list of inventory sizes to be excluded. */
-  excludedInventorySizes?: AdSizeList | undefined;
+  /** A list of video positions to be excluded. Position types can either be included or excluded (XOR). */
+  excludedPositionTypes?: VideoTargetingExcludedPositionTypesItemEnumList | undefined;
 }
 /** Targeting represents different criteria that can be used by advertisers to target ad inventory. For example, they can choose to target ad requests only if the user is in the US. Multiple types of targeting are always applied as a logical AND, unless noted otherwise. */
 export interface MarketplaceTargeting {
-  /** Video targeting information. */
-  videoTargeting?: VideoTargeting | undefined;
-  /** Technology targeting information, for example, operating system, device category. */
-  technologyTargeting?: TechnologyTargeting | undefined;
   /** Placement targeting information, for example, URL, mobile applications. */
   placementTargeting?: PlacementTargeting | undefined;
-  /** Inventory sizes to be included/excluded. */
-  inventorySizeTargeting?: InventorySizeTargeting | undefined;
+  /** Technology targeting information, for example, operating system, device category. */
+  technologyTargeting?: TechnologyTargeting | undefined;
   /** Geo criteria IDs to be included/excluded. */
   geoTargeting?: CriteriaTargeting | undefined;
+  /** Inventory sizes to be included/excluded. */
+  inventorySizeTargeting?: InventorySizeTargeting | undefined;
+  /** Video targeting information. */
+  videoTargeting?: VideoTargeting | undefined;
 }
+export type DealPauseStatusFirstPausedByEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
+/** Tracks which parties (if any) have paused a deal. The deal is considered paused if either hasBuyerPaused or hasSellPaused is true. */
+export interface DealPauseStatus {
+  /** The seller's reason for pausing, if the seller paused the deal. */
+  sellerPauseReason?: string | undefined;
+  /** True, if the seller has paused the deal unilaterally. */
+  hasSellerPaused?: boolean | undefined;
+  /** The role of the person who first paused this deal. */
+  firstPausedBy?: DealPauseStatusFirstPausedByEnum | (string & {}) | undefined;
+  /** The buyer's reason for pausing, if the buyer paused the deal. */
+  buyerPauseReason?: string | undefined;
+  /** True, if the buyer has paused the deal unilaterally. */
+  hasBuyerPaused?: boolean | undefined;
+}
+/** Message captures metadata about the serving status of a deal. */
+export interface DealServingMetadata {
+  /** Output only. Tracks which parties (if any) have paused a deal. */
+  dealPauseStatus?: DealPauseStatus | undefined;
+}
+export type CreativeRestrictionsSkippableAdTypeEnum =
+  | "SKIPPABLE_AD_TYPE_UNSPECIFIED"
+  | "SKIPPABLE"
+  | "INSTREAM_SELECT"
+  | "NOT_SKIPPABLE";
+/** Represents information for a creative that is associated with a Programmatic Guaranteed/Preferred Deal in Ad Manager. */
+export interface CreativeSpecification {
+  /** Companion sizes may be filled in only when this is a video creative. */
+  creativeCompanionSizes?: AdSizeList | undefined;
+  /** The size of the creative. */
+  creativeSize?: AdSize | undefined;
+}
+export type CreativeSpecificationList = Array<CreativeSpecification>;
+export type CreativeRestrictionsCreativeFormatEnum =
+  | "CREATIVE_FORMAT_UNSPECIFIED"
+  | "DISPLAY"
+  | "VIDEO";
+/** Represents creative restrictions associated to Programmatic Guaranteed/ Preferred Deal in Ad Manager. This doesn't apply to Private Auction and AdX Preferred Deals. */
+export interface CreativeRestrictions {
+  /** Skippable video ads allow viewers to skip ads after 5 seconds. */
+  skippableAdType?: CreativeRestrictionsSkippableAdTypeEnum | (string & {}) | undefined;
+  creativeSpecifications?: CreativeSpecificationList | undefined;
+  /** The format of the environment that the creatives will be displayed in. */
+  creativeFormat?: CreativeRestrictionsCreativeFormatEnum | (string & {}) | undefined;
+}
+export type DealCreativeSafeFrameCompatibilityEnum =
+  | "CREATIVE_SAFE_FRAME_COMPATIBILITY_UNSPECIFIED"
+  | "COMPATIBLE"
+  | "INCOMPATIBLE";
+export type DayPartTargetingTimeZoneTypeEnum =
+  | "TIME_ZONE_SOURCE_UNSPECIFIED"
+  | "PUBLISHER"
+  | "USER";
+export type DayPartDayOfWeekEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+/** Daypart targeting message that specifies if the ad can be shown only during certain parts of a day/week. */
+export interface DayPart {
+  /** The day of the week to target. If unspecified, applicable to all days. */
+  dayOfWeek?: DayPartDayOfWeekEnum | (string & {}) | undefined;
+  /** The ending time of the day for the ad to show (minute level granularity). The end time is exclusive. This field is not available for filtering in PQL queries. */
+  endTime?: TimeOfDay | undefined;
+  /** The starting time of day for the ad to show (minute level granularity). The start time is inclusive. This field is not available for filtering in PQL queries. */
+  startTime?: TimeOfDay | undefined;
+}
+export type DayPartList = Array<DayPart>;
+/** Specifies the day part targeting criteria. */
+export interface DayPartTargeting {
+  /** The timezone to use for interpreting the day part targeting. */
+  timeZoneType?: DayPartTargetingTimeZoneTypeEnum | (string & {}) | undefined;
+  /** A list of day part targeting criterion. */
+  dayParts?: DayPartList | undefined;
+}
+/** Message depicting the size of the creative. The units of width and height depend on the type of the targeting. */
+export interface Size {
+  /** The width of the creative */
+  width?: number | undefined;
+  /** The height of the creative. */
+  height?: number | undefined;
+}
+export type SizeList = Array<Size>;
 export type CreativeSizeCreativeSizeTypeEnum =
   | "CREATIVE_SIZE_TYPE_UNSPECIFIED"
   | "REGULAR"
   | "INTERSTITIAL"
   | "VIDEO"
   | "NATIVE";
+export type CreativeSizeAllowedFormatsItemEnum = "UNKNOWN" | "AUDIO";
+export type CreativeSizeAllowedFormatsItemEnumList = Array<
+  CreativeSizeAllowedFormatsItemEnum | (string & {})
+>;
 export type CreativeSizeSkippableAdTypeEnum =
   | "SKIPPABLE_AD_TYPE_UNSPECIFIED"
   | "GENERIC"
@@ -356,195 +496,87 @@ export type CreativeSizeNativeTemplateEnum =
   | "NATIVE_APP_INSTALL_AD"
   | "NATIVE_VIDEO_CONTENT_AD"
   | "NATIVE_VIDEO_APP_INSTALL_AD";
-/** Message depicting the size of the creative. The units of width and height depend on the type of the targeting. */
-export interface Size {
-  /** The width of the creative */
-  width?: number | undefined;
-  /** The height of the creative. */
-  height?: number | undefined;
-}
-export type SizeList = Array<Size>;
-export type CreativeSizeAllowedFormatsItemEnum = "UNKNOWN" | "AUDIO";
-export type CreativeSizeAllowedFormatsItemEnumList = Array<
-  CreativeSizeAllowedFormatsItemEnum | (string & {})
->;
 /** Specifies the size of the creative. */
 export interface CreativeSize {
+  /** For video creatives specifies the sizes of companion ads (if present). Companion sizes may be filled in only when creative_size_type = VIDEO */
+  companionSizes?: SizeList | undefined;
   /** The creative size type. */
   creativeSizeType?: CreativeSizeCreativeSizeTypeEnum | (string & {}) | undefined;
+  /** For regular or video creative size type, specifies the size of the creative */
+  size?: Size | undefined;
+  /** What formats are allowed by the publisher. If this repeated field is empty then all formats are allowed. For example, if this field contains AllowedFormatType.AUDIO then the publisher only allows an audio ad (without any video). */
+  allowedFormats?: CreativeSizeAllowedFormatsItemEnumList | undefined;
   /** The type of skippable ad for this creative. It will have a value only if creative_size_type = CreativeSizeType.VIDEO. */
   skippableAdType?: CreativeSizeSkippableAdTypeEnum | (string & {}) | undefined;
   /** Output only. The native template for this creative. It will have a value only if creative_size_type = CreativeSizeType.NATIVE. */
   nativeTemplate?: CreativeSizeNativeTemplateEnum | (string & {}) | undefined;
-  /** For regular or video creative size type, specifies the size of the creative */
-  size?: Size | undefined;
-  /** For video creatives specifies the sizes of companion ads (if present). Companion sizes may be filled in only when creative_size_type = VIDEO */
-  companionSizes?: SizeList | undefined;
-  /** What formats are allowed by the publisher. If this repeated field is empty then all formats are allowed. For example, if this field contains AllowedFormatType.AUDIO then the publisher only allows an audio ad (without any video). */
-  allowedFormats?: CreativeSizeAllowedFormatsItemEnumList | undefined;
-}
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-}
-export type DayPartDayOfWeekEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Daypart targeting message that specifies if the ad can be shown only during certain parts of a day/week. */
-export interface DayPart {
-  /** The starting time of day for the ad to show (minute level granularity). The start time is inclusive. This field is not available for filtering in PQL queries. */
-  startTime?: TimeOfDay | undefined;
-  /** The ending time of the day for the ad to show (minute level granularity). The end time is exclusive. This field is not available for filtering in PQL queries. */
-  endTime?: TimeOfDay | undefined;
-  /** The day of the week to target. If unspecified, applicable to all days. */
-  dayOfWeek?: DayPartDayOfWeekEnum | (string & {}) | undefined;
-}
-export type DayPartList = Array<DayPart>;
-export type DayPartTargetingTimeZoneTypeEnum =
-  | "TIME_ZONE_SOURCE_UNSPECIFIED"
-  | "PUBLISHER"
-  | "USER";
-/** Specifies the day part targeting criteria. */
-export interface DayPartTargeting {
-  /** A list of day part targeting criterion. */
-  dayParts?: DayPartList | undefined;
-  /** The timezone to use for interpreting the day part targeting. */
-  timeZoneType?: DayPartTargetingTimeZoneTypeEnum | (string & {}) | undefined;
 }
 /** A polymorphic targeting value used as part of Shared Targeting. */
 export interface TargetingValue {
-  /** The long value to include/exclude. */
-  longValue?: string | undefined;
   /** The string value to include/exclude. */
   stringValue?: string | undefined;
-  /** The creative size value to include/exclude. Filled in when key = GOOG_CREATIVE_SIZE */
-  creativeSizeValue?: CreativeSize | undefined;
   /** The daypart targeting to include / exclude. Filled in when the key is GOOG_DAYPART_TARGETING. The definition of this targeting is derived from the structure used by Ad Manager. */
   dayPartTargetingValue?: DayPartTargeting | undefined;
+  /** The long value to include/exclude. */
+  longValue?: string | undefined;
+  /** The creative size value to include/exclude. Filled in when key = GOOG_CREATIVE_SIZE */
+  creativeSizeValue?: CreativeSize | undefined;
 }
 export type TargetingValueList = Array<TargetingValue>;
 /** Advertisers can target different attributes of an ad slot. For example, they can choose to show ads only if the user is in the U.S. Such targeting criteria can be specified as part of Shared Targeting. */
 export interface TargetingCriteria {
   /** The list of value to include as part of the targeting. Each value is OR'd together. */
   inclusions?: TargetingValueList | undefined;
-  /** The key representing the shared targeting criterion. Targeting criteria defined by Google ad servers will begin with GOOG_. Third parties may define their own keys. A list of permissible keys along with the acceptable values will be provided as part of the external documentation. */
-  key?: string | undefined;
   /** The list of values to exclude from targeting. Each value is AND'd together. */
   exclusions?: TargetingValueList | undefined;
+  /** The key representing the shared targeting criterion. Targeting criteria defined by Google ad servers will begin with GOOG_. Third parties may define their own keys. A list of permissible keys along with the acceptable values will be provided as part of the external documentation. */
+  key?: string | undefined;
 }
 export type TargetingCriteriaList = Array<TargetingCriteria>;
-export type GuaranteedFixedPriceTermsReservationTypeEnum =
-  | "RESERVATION_TYPE_UNSPECIFIED"
-  | "STANDARD"
-  | "SPONSORSHIP";
-/** Represents an amount of money with its currency type. */
-export interface Money {
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-}
-export type PricePricingTypeEnum = "PRICING_TYPE_UNSPECIFIED" | "COST_PER_MILLE" | "COST_PER_DAY";
-/** Represents a price and a pricing type for a product / deal. */
-export interface Price {
-  /** The actual price with currency specified. */
-  amount?: Money | undefined;
-  /** The pricing type for the deal/product. (default: CPM) */
-  pricingType?: PricePricingTypeEnum | (string & {}) | undefined;
-}
-/** Used to specify pricing rules for buyers/advertisers. Each PricePerBuyer in a product can become 0 or 1 deals. To check if there is a PricePerBuyer for a particular buyer or buyer/advertiser pair, we look for the most specific matching rule - we first look for a rule matching the buyer and advertiser, next a rule with the buyer but an empty advertiser list, and otherwise look for a matching rule where no buyer is set. */
-export interface PricePerBuyer {
-  /** The specified price. */
-  price?: Price | undefined;
-  /** The buyer who will pay this price. If unset, all buyers can pay this price (if the advertisers match, and there's no more specific rule matching the buyer). */
-  buyer?: Buyer | undefined;
-  /** The list of advertisers for this price when associated with this buyer. If empty, all advertisers with this buyer pay this price. */
-  advertiserIds?: StringList | undefined;
-}
-export type PricePerBuyerList = Array<PricePerBuyer>;
-/** Terms for Programmatic Guaranteed Deals. */
-export interface GuaranteedFixedPriceTerms {
-  /** The lifetime impression cap for CPM sponsorship deals. The deal will stop serving when the cap is reached. */
-  impressionCap?: string | undefined;
-  /** For sponsorship deals, this is the percentage of the seller's eligible impressions that the deal will serve until the cap is reached. */
-  percentShareOfVoice?: string | undefined;
-  /** Count of guaranteed looks. Required for deal, optional for product. For CPD deals, buyer changes to guaranteed_looks will be ignored. */
-  guaranteedLooks?: string | undefined;
-  /** The reservation type for a Programmatic Guaranteed deal. This indicates whether the number of impressions is fixed, or a percent of available impressions. If not specified, the default reservation type is STANDARD. */
-  reservationType?: GuaranteedFixedPriceTermsReservationTypeEnum | (string & {}) | undefined;
-  /** Guaranteed impressions as a percentage. This is the percentage of guaranteed looks that the buyer is guaranteeing to buy. */
-  guaranteedImpressions?: string | undefined;
-  /** Daily minimum looks for CPD deal types. For CPD deals, buyer should negotiate on this field instead of guaranteed_looks. */
-  minimumDailyLooks?: string | undefined;
-  /** Fixed price for the specified buyer. */
-  fixedPrices?: PricePerBuyerList | undefined;
-}
-/** Terms for Private Auctions. Note that Private Auctions can be created only by the seller, but they can be returned in a get or list request. */
-export interface NonGuaranteedAuctionTerms {
-  /** Reserve price for the specified buyer. */
-  reservePricesPerBuyer?: PricePerBuyerList | undefined;
-  /** True if open auction buyers are allowed to compete with invited buyers in this private auction. */
-  autoOptimizePrivateAuction?: boolean | undefined;
-}
-export type DealTermsBrandingTypeEnum =
-  | "BRANDING_TYPE_UNSPECIFIED"
-  | "BRANDED"
-  | "SEMI_TRANSPARENT";
-/** Terms for Preferred Deals. */
-export interface NonGuaranteedFixedPriceTerms {
-  /** Fixed price for the specified buyer. */
-  fixedPrices?: PricePerBuyerList | undefined;
-}
-/** The deal terms specify the details of a Product/deal. They specify things like price per buyer, the type of pricing model (for example, fixed price, auction) and expected impressions from the publisher. */
-export interface DealTerms {
-  /** The terms for guaranteed fixed price deals. */
-  guaranteedFixedPriceTerms?: GuaranteedFixedPriceTerms | undefined;
-  /** The terms for non-guaranteed auction deals. */
-  nonGuaranteedAuctionTerms?: NonGuaranteedAuctionTerms | undefined;
-  /** Visibility of the URL in bid requests. (default: BRANDED) */
-  brandingType?: DealTermsBrandingTypeEnum | (string & {}) | undefined;
-  /** Publisher provided description for the terms. */
-  description?: string | undefined;
-  /** Non-binding estimate of the impressions served per day. Can be set by buyer or seller. */
-  estimatedImpressionsPerDay?: string | undefined;
-  /** The terms for non-guaranteed fixed price deals. */
-  nonGuaranteedFixedPriceTerms?: NonGuaranteedFixedPriceTerms | undefined;
-  /** Non-binding estimate of the estimated gross spend for this deal. Can be set by buyer or seller. */
-  estimatedGrossSpend?: Price | undefined;
-  /** The time zone name. For deals with Cost Per Day billing, defines the time zone used to mark the boundaries of a day. It should be an IANA TZ name, such as "America/Los_Angeles". For more information, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. */
-  sellerTimeZone?: string | undefined;
-}
-export type DealCreativePreApprovalPolicyEnum =
-  | "CREATIVE_PRE_APPROVAL_POLICY_UNSPECIFIED"
-  | "SELLER_PRE_APPROVAL_REQUIRED"
-  | "SELLER_PRE_APPROVAL_NOT_REQUIRED";
+export type DealSyndicationProductEnum =
+  | "SYNDICATION_PRODUCT_UNSPECIFIED"
+  | "CONTENT"
+  | "MOBILE"
+  | "VIDEO"
+  | "GAMES";
+export type DealProgrammaticCreativeSourceEnum =
+  | "PROGRAMMATIC_CREATIVE_SOURCE_UNSPECIFIED"
+  | "ADVERTISER"
+  | "PUBLISHER";
 /** A deal represents a segment of inventory for displaying ads on. A proposal can contain multiple deals. A deal contains the terms and targeting information that is used for serving. */
 export interface Deal {
-  /** Output only. Restricitions about the creatives associated with the deal (for example, size) This is available for Programmatic Guaranteed/Preferred Deals in Ad Manager. */
-  creativeRestrictions?: CreativeRestrictions | undefined;
+  /** Output only. The external deal ID assigned to this deal once the deal is finalized. This is the deal ID that shows up in serving/reporting etc. */
+  externalDealId?: string | undefined;
+  /** Output only. Specifies the creative pre-approval policy. */
+  creativePreApprovalPolicy?: DealCreativePreApprovalPolicyEnum | (string & {}) | undefined;
+  /** Optional. Revision number of the product that the deal was created from. If present on create, and the server `product_revision` has advanced since the passed-in `create_product_revision`, an `ABORTED` error will be returned. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
+  createProductRevision?: string | undefined;
   /** Output only. The time when the deal was last updated. */
   updateTime?: string | undefined;
   /** The web property code for the seller copied over from the product. */
   webPropertyCode?: string | undefined;
   /** The set of fields around delivery control that are interesting for a buyer to see but are non-negotiable. These are set by the publisher. */
   deliveryControl?: DeliveryControl | undefined;
+  /** Proposed flight end time of the deal. This will generally be stored in a granularity of a second. A value is not required for Private Auction deals or Preferred Deals. */
+  availableEndTime?: string | undefined;
+  /** Output only. Seller contact information for the deal. */
+  sellerContacts?: ContactInformationList | undefined;
+  /** The name of the deal. */
+  displayName?: string | undefined;
   /** Output only. True, if the buyside inventory setup is complete for this deal. */
   isSetupComplete?: boolean | undefined;
+  /** The negotiable terms of the deal. */
+  dealTerms?: DealTerms | undefined;
+  /** Output only. Specifies the subset of inventory targeted by the deal. */
+  targeting?: MarketplaceTargeting | undefined;
+  /** The product ID from which this deal was created. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
+  createProductId?: string | undefined;
+  /** Output only. Metadata about the serving status of this deal. */
+  dealServingMetadata?: DealServingMetadata | undefined;
+  /** Output only. Restricitions about the creatives associated with the deal (for example, size) This is available for Programmatic Guaranteed/Preferred Deals in Ad Manager. */
+  creativeRestrictions?: CreativeRestrictions | undefined;
+  /** Description for the deal terms. */
+  description?: string | undefined;
   /** Buyer private data (hidden from seller). */
   buyerPrivateData?: PrivateData | undefined;
   /** Output only. Specifies whether the creative is safeFrame compatible. */
@@ -552,119 +584,87 @@ export interface Deal {
     | DealCreativeSafeFrameCompatibilityEnum
     | (string & {})
     | undefined;
-  /** Output only. ID of the proposal that this deal is part of. */
-  proposalId?: string | undefined;
-  /** Description for the deal terms. */
-  description?: string | undefined;
-  /** Optional. Revision number of the product that the deal was created from. If present on create, and the server `product_revision` has advanced since the passed-in `create_product_revision`, an `ABORTED` error will be returned. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
-  createProductRevision?: string | undefined;
-  /** Output only. Specifies the creative source for programmatic deals. PUBLISHER means creative is provided by seller and ADVERTISER means creative is provided by buyer. */
-  programmaticCreativeSource?: DealProgrammaticCreativeSourceEnum | (string & {}) | undefined;
-  /** The syndication product associated with the deal. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
-  syndicationProduct?: DealSyndicationProductEnum | (string & {}) | undefined;
-  /** Output only. A unique deal ID for the deal (server-assigned). */
-  dealId?: string | undefined;
-  /** The name of the deal. */
-  displayName?: string | undefined;
-  /** Output only. Seller contact information for the deal. */
-  sellerContacts?: ContactInformationList | undefined;
-  /** Optional. Proposed flight start time of the deal. This will generally be stored in the granularity of one second since deal serving starts at seconds boundary. Any time specified with more granularity (for example, in milliseconds) will be truncated towards the start of time in seconds. */
-  availableStartTime?: string | undefined;
   /** Output only. The time of the deal creation. */
   createTime?: string | undefined;
-  /** Output only. Metadata about the serving status of this deal. */
-  dealServingMetadata?: DealServingMetadata | undefined;
-  /** Output only. Specifies the subset of inventory targeted by the deal. */
-  targeting?: MarketplaceTargeting | undefined;
+  /** Output only. ID of the proposal that this deal is part of. */
+  proposalId?: string | undefined;
   /** The shared targeting visible to buyers and sellers. Each shared targeting entity is AND'd together. */
   targetingCriterion?: TargetingCriteriaList | undefined;
-  /** Output only. The external deal ID assigned to this deal once the deal is finalized. This is the deal ID that shows up in serving/reporting etc. */
-  externalDealId?: string | undefined;
-  /** The product ID from which this deal was created. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
-  createProductId?: string | undefined;
-  /** The negotiable terms of the deal. */
-  dealTerms?: DealTerms | undefined;
-  /** Output only. Specifies the creative pre-approval policy. */
-  creativePreApprovalPolicy?: DealCreativePreApprovalPolicyEnum | (string & {}) | undefined;
-  /** Proposed flight end time of the deal. This will generally be stored in a granularity of a second. A value is not required for Private Auction deals or Preferred Deals. */
-  availableEndTime?: string | undefined;
+  /** Output only. A unique deal ID for the deal (server-assigned). */
+  dealId?: string | undefined;
+  /** The syndication product associated with the deal. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
+  syndicationProduct?: DealSyndicationProductEnum | (string & {}) | undefined;
+  /** Optional. Proposed flight start time of the deal. This will generally be stored in the granularity of one second since deal serving starts at seconds boundary. Any time specified with more granularity (for example, in milliseconds) will be truncated towards the start of time in seconds. */
+  availableStartTime?: string | undefined;
+  /** Output only. Specifies the creative source for programmatic deals. PUBLISHER means creative is provided by seller and ADVERTISER means creative is provided by buyer. */
+  programmaticCreativeSource?: DealProgrammaticCreativeSourceEnum | (string & {}) | undefined;
 }
 export type DealList = Array<Deal>;
-export type ProposalLastUpdaterOrCommentorRoleEnum =
-  | "BUYER_SELLER_ROLE_UNSPECIFIED"
-  | "BUYER"
-  | "SELLER";
-export type ProposalProposalStateEnum =
-  | "PROPOSAL_STATE_UNSPECIFIED"
-  | "PROPOSED"
-  | "BUYER_ACCEPTED"
-  | "SELLER_ACCEPTED"
-  | "CANCELED"
-  | "FINALIZED";
+export type ProposalOriginatorRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
 export type NoteCreatorRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
 /** A proposal may be associated to several notes. */
 export interface Note {
-  /** Output only. The timestamp for when this note was created. */
-  createTime?: string | undefined;
   /** Output only. The revision number of the proposal when the note is created. */
   proposalRevision?: string | undefined;
-  /** Output only. The unique ID for the note. */
-  noteId?: string | undefined;
   /** The actual note to attach. (max-length: 1024 unicode code units) Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
   note?: string | undefined;
+  /** Output only. The timestamp for when this note was created. */
+  createTime?: string | undefined;
   /** Output only. The role of the person (buyer/seller) creating the note. */
   creatorRole?: NoteCreatorRoleEnum | (string & {}) | undefined;
+  /** Output only. The unique ID for the note. */
+  noteId?: string | undefined;
 }
 export type NoteList = Array<Note>;
 /** Represents a proposal in the Marketplace. A proposal is the unit of negotiation between a seller and a buyer and contains deals which are served. Note: You can't update, create, or otherwise modify Private Auction deals through the API. Fields are updatable unless noted otherwise. */
 export interface Proposal {
-  /** Output only. The unique ID of the proposal. */
-  proposalId?: string | undefined;
-  /** Output only. Indicates whether the buyer/seller created the proposal. */
-  originatorRole?: ProposalOriginatorRoleEnum | (string & {}) | undefined;
-  /** The name for the proposal. */
-  displayName?: string | undefined;
+  /** Output only. The role of the last user that either updated the proposal or left a comment. */
+  lastUpdaterOrCommentorRole?: ProposalLastUpdaterOrCommentorRoleEnum | (string & {}) | undefined;
+  /** Output only. The current state of the proposal. */
+  proposalState?: ProposalProposalStateEnum | (string & {}) | undefined;
   /** Output only. The terms and conditions set by the publisher for this proposal. */
   termsAndConditions?: string | undefined;
-  /** Private data for buyer. (hidden from seller). */
-  buyerPrivateData?: PrivateData | undefined;
-  /** Contact information for the buyer. */
-  buyerContacts?: ContactInformationList | undefined;
-  /** Output only. True, if the buyside inventory setup is complete for this proposal. */
-  isSetupComplete?: boolean | undefined;
   /** Output only. Contact information for the seller. */
   sellerContacts?: ContactInformationList | undefined;
-  /** Output only. Reference to the buyer that will get billed for this proposal. */
-  billedBuyer?: Buyer | undefined;
+  /** Output only. The revision number for the proposal. Each update to the proposal or the deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
+  proposalRevision?: string | undefined;
+  /** Private data for buyer. (hidden from seller). */
+  buyerPrivateData?: PrivateData | undefined;
+  /** Output only. The time when the proposal was last revised. */
+  updateTime?: string | undefined;
+  /** Output only. True, if the buyside inventory setup is complete for this proposal. */
+  isSetupComplete?: boolean | undefined;
+  /** Reference to the buyer on the proposal. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
+  buyer?: Buyer | undefined;
   /** Reference to the seller on the proposal. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
   seller?: Seller | undefined;
   /** The deals associated with this proposal. For Private Auction proposals (whose deals have NonGuaranteedAuctionTerms), there will only be one deal. */
   deals?: DealList | undefined;
+  /** Output only. Indicates whether the buyer/seller created the proposal. */
+  originatorRole?: ProposalOriginatorRoleEnum | (string & {}) | undefined;
   /** Output only. True if the proposal is being renegotiated. */
   isRenegotiating?: boolean | undefined;
-  /** Output only. The role of the last user that either updated the proposal or left a comment. */
-  lastUpdaterOrCommentorRole?: ProposalLastUpdaterOrCommentorRoleEnum | (string & {}) | undefined;
-  /** Output only. The time when the proposal was last revised. */
-  updateTime?: string | undefined;
-  /** Reference to the buyer on the proposal. Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
-  buyer?: Buyer | undefined;
-  /** Output only. The current state of the proposal. */
-  proposalState?: ProposalProposalStateEnum | (string & {}) | undefined;
-  /** Output only. The notes associated with this proposal. */
-  notes?: NoteList | undefined;
   /** Output only. Private auction ID if this proposal is a private auction proposal. */
   privateAuctionId?: string | undefined;
-  /** Output only. The revision number for the proposal. Each update to the proposal or the deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
-  proposalRevision?: string | undefined;
+  /** Output only. The unique ID of the proposal. */
+  proposalId?: string | undefined;
+  /** Output only. The notes associated with this proposal. */
+  notes?: NoteList | undefined;
+  /** Contact information for the buyer. */
+  buyerContacts?: ContactInformationList | undefined;
+  /** Output only. Reference to the buyer that will get billed for this proposal. */
+  billedBuyer?: Buyer | undefined;
+  /** The name for the proposal. */
+  displayName?: string | undefined;
 }
 /** The association between a creative and a deal. */
 export interface CreativeDealAssociation {
-  /** The externalDealId for the deal associated with the creative. */
-  dealsId?: string | undefined;
   /** The account the creative belongs to. */
   accountId?: string | undefined;
   /** The ID of the creative associated with the deal. */
   creativeId?: string | undefined;
+  /** The externalDealId for the deal associated with the creative. */
+  dealsId?: string | undefined;
 }
 /** A request for associating a deal and a creative. */
 export interface AddDealAssociationRequest {
@@ -672,10 +672,10 @@ export interface AddDealAssociationRequest {
   association?: CreativeDealAssociation | undefined;
 }
 export interface AddAccountsCreativesDealAssociationsRequest extends AddDealAssociationRequest {
-  /** The ID of the creative associated with the deal. */
-  creativeId: string;
   /** The account the creative belongs to. */
   accountId: string;
+  /** The ID of the creative associated with the deal. */
+  creativeId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -685,18 +685,18 @@ export interface AddNoteRequest {
   note?: Note | undefined;
 }
 export interface AddNoteAccountsProposalsRequest extends AddNoteRequest {
-  /** Account ID of the buyer. */
-  accountId: string;
   /** The ID of the proposal to attach the note to. */
   proposalId: string;
+  /** Account ID of the buyer. */
+  accountId: string;
 }
 /** Request to cancel an ongoing negotiation. */
 export interface CancelNegotiationRequest {}
 export interface CancelNegotiationAccountsProposalsRequest {
-  /** The ID of the proposal to cancel negotiation for. */
-  proposalId: string;
   /** Account ID of the buyer. */
   accountId: string;
+  /** The ID of the proposal to cancel negotiation for. */
+  proposalId: string;
   /** Request body */
   body?: CancelNegotiationRequest | undefined;
 }
@@ -706,16 +706,11 @@ export interface CompleteSetupRequest {
   externalDealIds?: StringList | undefined;
 }
 export interface CompleteSetupAccountsProposalsRequest extends CompleteSetupRequest {
-  /** The ID of the proposal to mark as setup completed. */
-  proposalId: string;
   /** Account ID of the buyer. */
   accountId: string;
+  /** The ID of the proposal to mark as setup completed. */
+  proposalId: string;
 }
-export type ClientRoleEnum =
-  | "CLIENT_ROLE_UNSPECIFIED"
-  | "CLIENT_DEAL_VIEWER"
-  | "CLIENT_DEAL_NEGOTIATOR"
-  | "CLIENT_DEAL_APPROVER";
 export type ClientStatusEnum = "CLIENT_STATUS_UNSPECIFIED" | "DISABLED" | "ACTIVE";
 export type ClientEntityTypeEnum =
   | "ENTITY_TYPE_UNSPECIFIED"
@@ -723,26 +718,31 @@ export type ClientEntityTypeEnum =
   | "BRAND"
   | "AGENCY"
   | "ENTITY_TYPE_UNCLASSIFIED";
+export type ClientRoleEnum =
+  | "CLIENT_ROLE_UNSPECIFIED"
+  | "CLIENT_DEAL_VIEWER"
+  | "CLIENT_DEAL_NEGOTIATOR"
+  | "CLIENT_DEAL_APPROVER";
 /** A client resource represents a client buyer--an agency, a brand, or an advertiser customer of the sponsor buyer. Users associated with the client buyer have restricted access to the Marketplace and certain other sections of the Authorized Buyers UI based on the role granted to the client buyer. All fields are required unless otherwise specified. */
 export interface Client {
-  /** The name of the entity. This field is automatically fetched based on the type and ID. The value of this field is ignored in create and update operations. */
-  entityName?: string | undefined;
-  /** The globally-unique numerical ID of the client. The value of this field is ignored in create and update operations. */
-  clientAccountId?: string | undefined;
-  /** Whether the client buyer will be visible to sellers. */
-  visibleToSeller?: boolean | undefined;
-  /** The role which is assigned to the client buyer. Each role implies a set of permissions granted to the client. Must be one of `CLIENT_DEAL_VIEWER`, `CLIENT_DEAL_NEGOTIATOR` or `CLIENT_DEAL_APPROVER`. */
-  role?: ClientRoleEnum | (string & {}) | undefined;
-  /** Optional arbitrary unique identifier of this client buyer from the standpoint of its Ad Exchange sponsor buyer. This field can be used to associate a client buyer with the identifier in the namespace of its sponsor buyer, lookup client buyers by that identifier and verify whether an Ad Exchange counterpart of a given client buyer already exists. If present, must be unique among all the client buyers for its Ad Exchange sponsor buyer. */
-  partnerClientId?: string | undefined;
   /** The status of the client buyer. */
   status?: ClientStatusEnum | (string & {}) | undefined;
+  /** The name of the entity. This field is automatically fetched based on the type and ID. The value of this field is ignored in create and update operations. */
+  entityName?: string | undefined;
   /** An optional field for specifying the type of the client entity: `ADVERTISER`, `BRAND`, or `AGENCY`. */
   entityType?: ClientEntityTypeEnum | (string & {}) | undefined;
-  /** Numerical identifier of the client entity. The entity can be an advertiser, a brand, or an agency. This identifier is unique among all the entities with the same type. The value of this field is ignored if the entity type is not provided. A list of all known advertisers with their identifiers is available in the [advertisers.txt](https://storage.googleapis.com/adx-rtb-dictionaries/advertisers.txt) file. A list of all known brands with their identifiers is available in the [brands.txt](https://storage.googleapis.com/adx-rtb-dictionaries/brands.txt) file. A list of all known agencies with their identifiers is available in the [agencies.txt](https://storage.googleapis.com/adx-rtb-dictionaries/agencies.txt) file. */
-  entityId?: string | undefined;
+  /** Optional arbitrary unique identifier of this client buyer from the standpoint of its Ad Exchange sponsor buyer. This field can be used to associate a client buyer with the identifier in the namespace of its sponsor buyer, lookup client buyers by that identifier and verify whether an Ad Exchange counterpart of a given client buyer already exists. If present, must be unique among all the client buyers for its Ad Exchange sponsor buyer. */
+  partnerClientId?: string | undefined;
+  /** The role which is assigned to the client buyer. Each role implies a set of permissions granted to the client. Must be one of `CLIENT_DEAL_VIEWER`, `CLIENT_DEAL_NEGOTIATOR` or `CLIENT_DEAL_APPROVER`. */
+  role?: ClientRoleEnum | (string & {}) | undefined;
   /** Name used to represent this client to publishers. You may have multiple clients that map to the same entity, but for each client the combination of `clientName` and entity must be unique. You can specify this field as empty. Maximum length of 255 characters is allowed. */
   clientName?: string | undefined;
+  /** The globally-unique numerical ID of the client. The value of this field is ignored in create and update operations. */
+  clientAccountId?: string | undefined;
+  /** Numerical identifier of the client entity. The entity can be an advertiser, a brand, or an agency. This identifier is unique among all the entities with the same type. The value of this field is ignored if the entity type is not provided. A list of all known advertisers with their identifiers is available in the [advertisers.txt](https://storage.googleapis.com/adx-rtb-dictionaries/advertisers.txt) file. A list of all known brands with their identifiers is available in the [brands.txt](https://storage.googleapis.com/adx-rtb-dictionaries/brands.txt) file. A list of all known agencies with their identifiers is available in the [agencies.txt](https://storage.googleapis.com/adx-rtb-dictionaries/agencies.txt) file. */
+  entityId?: string | undefined;
+  /** Whether the client buyer will be visible to sellers. */
+  visibleToSeller?: boolean | undefined;
 }
 export interface CreateAccountsClientsRequest extends Client {
   /** Unique numerical account ID for the buyer of which the client buyer is a customer; the sponsor buyer to create a client for. (required) */
@@ -750,12 +750,12 @@ export interface CreateAccountsClientsRequest extends Client {
 }
 /** An invitation for a new client user to get access to the Authorized Buyers UI. All fields are required unless otherwise specified. */
 export interface ClientUserInvitation {
-  /** The unique numerical ID of the invitation that is sent to the user. The value of this field is ignored in create operations. */
-  invitationId?: string | undefined;
-  /** Numerical account ID of the client buyer that the invited user is associated with. The value of this field is ignored in create operations. */
-  clientAccountId?: string | undefined;
   /** The email address to which the invitation is sent. Email addresses should be unique among all client users under each sponsor buyer. */
   email?: string | undefined;
+  /** Numerical account ID of the client buyer that the invited user is associated with. The value of this field is ignored in create operations. */
+  clientAccountId?: string | undefined;
+  /** The unique numerical ID of the invitation that is sent to the user. The value of this field is ignored in create operations. */
+  invitationId?: string | undefined;
 }
 export interface CreateAccountsClientsInvitationsRequest extends Omit<
   ClientUserInvitation,
@@ -769,143 +769,11 @@ export interface CreateAccountsClientsInvitationsRequest extends Omit<
 export type CreateAccountsCreativesDuplicateIdModeEnum =
   | "NO_DUPLICATES"
   | "FORCE_ENABLE_DUPLICATE_IDS";
-export type IntegerList = Array<number>;
-/** An image resource. You may provide a larger image than was requested, so long as the aspect ratio is preserved. */
-export interface Image {
-  /** The URL of the image. */
-  url?: string | undefined;
-  /** Image width in pixels. */
-  width?: number | undefined;
-  /** Image height in pixels. */
-  height?: number | undefined;
-}
-/** Native content for a creative. */
-export interface NativeContent {
-  /** A short title for the ad. */
-  headline?: string | undefined;
-  /** The app icon, for app download ads. */
-  appIcon?: Image | undefined;
-  /** The URL to use for click tracking. */
-  clickTrackingUrl?: string | undefined;
-  /** The URL that the browser/SDK will load when the user clicks the ad. */
-  clickLinkUrl?: string | undefined;
-  /** A large image. */
-  image?: Image | undefined;
-  /** The app rating in the app store. Must be in the range [0-5]. */
-  starRating?: number | undefined;
-  /** The name of the advertiser or sponsor, to be displayed in the ad creative. */
-  advertiserName?: string | undefined;
-  /** The URL to fetch a native video ad. */
-  videoUrl?: string | undefined;
-  /** The price of the promoted app including currency info. */
-  priceDisplayText?: string | undefined;
-  /** A smaller image, for the advertiser's logo. */
-  logo?: Image | undefined;
-  /** A long description of the ad. */
-  body?: string | undefined;
-  /** A label for the button that the user is supposed to click. */
-  callToAction?: string | undefined;
-  /** The URL to the app store to purchase/download the promoted app. */
-  storeUrl?: string | undefined;
-}
-/** Video content for a creative. */
-export interface VideoContent {
-  /** The URL to fetch a video ad. */
-  videoUrl?: string | undefined;
-  /** The contents of a VAST document for a video ad. This document should conform to the VAST 2.0 or 3.0 standard. */
-  videoVastXml?: string | undefined;
-}
 export type CreativeRestrictedCategoriesItemEnum = "NO_RESTRICTED_CATEGORIES" | "ALCOHOL";
 export type CreativeRestrictedCategoriesItemEnumList = Array<
   CreativeRestrictedCategoriesItemEnum | (string & {})
 >;
-export type CorrectionTypeEnum =
-  | "CORRECTION_TYPE_UNSPECIFIED"
-  | "VENDOR_IDS_ADDED"
-  | "SSL_ATTRIBUTE_REMOVED"
-  | "FLASH_FREE_ATTRIBUTE_REMOVED"
-  | "FLASH_FREE_ATTRIBUTE_ADDED"
-  | "REQUIRED_ATTRIBUTE_ADDED"
-  | "REQUIRED_VENDOR_ADDED"
-  | "SSL_ATTRIBUTE_ADDED"
-  | "IN_BANNER_VIDEO_ATTRIBUTE_ADDED"
-  | "MRAID_ATTRIBUTE_ADDED"
-  | "FLASH_ATTRIBUTE_REMOVED"
-  | "VIDEO_IN_SNIPPET_ATTRIBUTE_ADDED";
-/** Output only. The Geo criteria the restriction applies to. */
-export interface LocationContext {
-  /** IDs representing the geo location for this context. Refer to the [geo-table.csv](https://storage.googleapis.com/adx-rtb-dictionaries/geo-table.csv) file for different geo criteria IDs. */
-  geoCriteriaIds?: IntegerList | undefined;
-}
-export type PlatformContextPlatformsItemEnum = "DESKTOP" | "ANDROID" | "IOS";
-export type PlatformContextPlatformsItemEnumList = Array<
-  PlatformContextPlatformsItemEnum | (string & {})
->;
-/** Output only. The type of platform the restriction applies to. */
-export interface PlatformContext {
-  /** The platforms this restriction applies to. */
-  platforms?: PlatformContextPlatformsItemEnumList | undefined;
-}
-export type AppContextAppTypesItemEnum = "NATIVE" | "WEB";
-export type AppContextAppTypesItemEnumList = Array<AppContextAppTypesItemEnum | (string & {})>;
-/** Output only. The app type the restriction applies to for mobile device. */
-export interface AppContext {
-  /** The app types this restriction applies to. */
-  appTypes?: AppContextAppTypesItemEnumList | undefined;
-}
-export type ServingContextAllEnum = "SIMPLE_CONTEXT";
-export type AuctionContextAuctionTypesItemEnum = "OPEN_AUCTION" | "DIRECT_DEALS";
-export type AuctionContextAuctionTypesItemEnumList = Array<
-  AuctionContextAuctionTypesItemEnum | (string & {})
->;
-/** Output only. The auction type the restriction applies to. */
-export interface AuctionContext {
-  /** The auction types this restriction applies to. */
-  auctionTypes?: AuctionContextAuctionTypesItemEnumList | undefined;
-}
-export type SecurityContextSecuritiesItemEnum = "INSECURE" | "SSL";
-export type SecurityContextSecuritiesItemEnumList = Array<
-  SecurityContextSecuritiesItemEnum | (string & {})
->;
-/** Output only. A security context. */
-export interface SecurityContext {
-  /** The security types in this context. */
-  securities?: SecurityContextSecuritiesItemEnumList | undefined;
-}
-/** The serving context for this restriction. */
-export interface ServingContext {
-  /** Matches impressions coming from users *or* publishers in a specific location. */
-  location?: LocationContext | undefined;
-  /** Matches impressions coming from a particular platform. */
-  platform?: PlatformContext | undefined;
-  /** Matches impressions for a particular app type. */
-  appType?: AppContext | undefined;
-  /** Matches all contexts. */
-  all?: ServingContextAllEnum | (string & {}) | undefined;
-  /** Matches impressions for a particular auction type. */
-  auctionType?: AuctionContext | undefined;
-  /** Matches impressions for a particular security type. */
-  securityType?: SecurityContext | undefined;
-}
-export type ServingContextList = Array<ServingContext>;
-/** Output only. Shows any corrections that were applied to this creative. */
-export interface Correction {
-  /** The type of correction that was applied to the creative. */
-  type?: CorrectionTypeEnum | (string & {}) | undefined;
-  /** The contexts for the correction. */
-  contexts?: ServingContextList | undefined;
-  /** Additional details about what was corrected. */
-  details?: StringList | undefined;
-}
-export type CorrectionList = Array<Correction>;
-export type CreativeDealsStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "NOT_CHECKED"
-  | "CONDITIONALLY_APPROVED"
-  | "APPROVED"
-  | "DISAPPROVED"
-  | "PENDING_REVIEW"
-  | "STATUS_TYPE_UNSPECIFIED";
+export type IntegerList = Array<number>;
 export type CreativeAttributesItemEnum =
   | "ATTRIBUTE_UNSPECIFIED"
   | "IMAGE_RICH_MEDIA"
@@ -947,14 +815,6 @@ export type CreativeAttributesItemEnum =
   | "OMSDK_1_0"
   | "RENDERING_PLAYABLE";
 export type CreativeAttributesItemEnumList = Array<CreativeAttributesItemEnum | (string & {})>;
-export type CreativeOpenAuctionStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "NOT_CHECKED"
-  | "CONDITIONALLY_APPROVED"
-  | "APPROVED"
-  | "DISAPPROVED"
-  | "PENDING_REVIEW"
-  | "STATUS_TYPE_UNSPECIFIED";
 export type DisapprovalReasonEnum =
   | "LENGTH_OF_IMAGE_ANIMATION"
   | "BROKEN_URL"
@@ -1067,27 +927,120 @@ export interface Disapproval {
 }
 export type DisapprovalList = Array<Disapproval>;
 export type ServingRestrictionStatusEnum = "STATUS_UNSPECIFIED" | "DISAPPROVAL" | "PENDING_REVIEW";
+export type SecurityContextSecuritiesItemEnum = "INSECURE" | "SSL";
+export type SecurityContextSecuritiesItemEnumList = Array<
+  SecurityContextSecuritiesItemEnum | (string & {})
+>;
+/** Output only. A security context. */
+export interface SecurityContext {
+  /** The security types in this context. */
+  securities?: SecurityContextSecuritiesItemEnumList | undefined;
+}
+export type ServingContextAllEnum = "SIMPLE_CONTEXT";
+export type AuctionContextAuctionTypesItemEnum = "OPEN_AUCTION" | "DIRECT_DEALS";
+export type AuctionContextAuctionTypesItemEnumList = Array<
+  AuctionContextAuctionTypesItemEnum | (string & {})
+>;
+/** Output only. The auction type the restriction applies to. */
+export interface AuctionContext {
+  /** The auction types this restriction applies to. */
+  auctionTypes?: AuctionContextAuctionTypesItemEnumList | undefined;
+}
+export type PlatformContextPlatformsItemEnum = "DESKTOP" | "ANDROID" | "IOS";
+export type PlatformContextPlatformsItemEnumList = Array<
+  PlatformContextPlatformsItemEnum | (string & {})
+>;
+/** Output only. The type of platform the restriction applies to. */
+export interface PlatformContext {
+  /** The platforms this restriction applies to. */
+  platforms?: PlatformContextPlatformsItemEnumList | undefined;
+}
+export type AppContextAppTypesItemEnum = "NATIVE" | "WEB";
+export type AppContextAppTypesItemEnumList = Array<AppContextAppTypesItemEnum | (string & {})>;
+/** Output only. The app type the restriction applies to for mobile device. */
+export interface AppContext {
+  /** The app types this restriction applies to. */
+  appTypes?: AppContextAppTypesItemEnumList | undefined;
+}
+/** Output only. The Geo criteria the restriction applies to. */
+export interface LocationContext {
+  /** IDs representing the geo location for this context. Refer to the [geo-table.csv](https://storage.googleapis.com/adx-rtb-dictionaries/geo-table.csv) file for different geo criteria IDs. */
+  geoCriteriaIds?: IntegerList | undefined;
+}
+/** The serving context for this restriction. */
+export interface ServingContext {
+  /** Matches impressions for a particular security type. */
+  securityType?: SecurityContext | undefined;
+  /** Matches all contexts. */
+  all?: ServingContextAllEnum | (string & {}) | undefined;
+  /** Matches impressions for a particular auction type. */
+  auctionType?: AuctionContext | undefined;
+  /** Matches impressions coming from a particular platform. */
+  platform?: PlatformContext | undefined;
+  /** Matches impressions for a particular app type. */
+  appType?: AppContext | undefined;
+  /** Matches impressions coming from users *or* publishers in a specific location. */
+  location?: LocationContext | undefined;
+}
+export type ServingContextList = Array<ServingContext>;
 /** Output only. A representation of the status of an ad in a specific context. A context here relates to where something ultimately serves (for example, a user or publisher geo, a platform, an HTTPS versus HTTP request, or the type of auction). */
 export interface ServingRestriction {
   /** Disapproval bound to this restriction. Only present if status=DISAPPROVED. Can be used to filter the response of the creatives.list method. */
   disapproval?: Disapproval | undefined;
   /** Any disapprovals bound to this restriction. Only present if status=DISAPPROVED. Can be used to filter the response of the creatives.list method. Deprecated; use disapproval field instead. */
   disapprovalReasons?: DisapprovalList | undefined;
-  /** The contexts for the restriction. */
-  contexts?: ServingContextList | undefined;
   /** The status of the creative in this context (for example, it has been explicitly disapproved or is pending review). */
   status?: ServingRestrictionStatusEnum | (string & {}) | undefined;
+  /** The contexts for the restriction. */
+  contexts?: ServingContextList | undefined;
 }
 export type ServingRestrictionList = Array<ServingRestriction>;
-/** HTML content for a creative. */
-export interface HtmlContent {
-  /** The HTML snippet that displays the ad when inserted in the web page. */
-  snippet?: string | undefined;
-  /** The width of the HTML snippet in pixels. */
-  width?: number | undefined;
-  /** The height of the HTML snippet in pixels. */
+/** An image resource. You may provide a larger image than was requested, so long as the aspect ratio is preserved. */
+export interface Image {
+  /** Image height in pixels. */
   height?: number | undefined;
+  /** Image width in pixels. */
+  width?: number | undefined;
+  /** The URL of the image. */
+  url?: string | undefined;
 }
+/** Native content for a creative. */
+export interface NativeContent {
+  /** A short title for the ad. */
+  headline?: string | undefined;
+  /** A long description of the ad. */
+  body?: string | undefined;
+  /** A label for the button that the user is supposed to click. */
+  callToAction?: string | undefined;
+  /** The URL to fetch a native video ad. */
+  videoUrl?: string | undefined;
+  /** The price of the promoted app including currency info. */
+  priceDisplayText?: string | undefined;
+  /** The URL that the browser/SDK will load when the user clicks the ad. */
+  clickLinkUrl?: string | undefined;
+  /** The URL to use for click tracking. */
+  clickTrackingUrl?: string | undefined;
+  /** The app icon, for app download ads. */
+  appIcon?: Image | undefined;
+  /** The name of the advertiser or sponsor, to be displayed in the ad creative. */
+  advertiserName?: string | undefined;
+  /** The URL to the app store to purchase/download the promoted app. */
+  storeUrl?: string | undefined;
+  /** The app rating in the app store. Must be in the range [0-5]. */
+  starRating?: number | undefined;
+  /** A smaller image, for the advertiser's logo. */
+  logo?: Image | undefined;
+  /** A large image. */
+  image?: Image | undefined;
+}
+export type CreativeOpenAuctionStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "NOT_CHECKED"
+  | "CONDITIONALLY_APPROVED"
+  | "APPROVED"
+  | "DISAPPROVED"
+  | "PENDING_REVIEW"
+  | "STATUS_TYPE_UNSPECIFIED";
 /** Detected ad technology provider information. */
 export interface AdTechnologyProviders {
   /** Whether the creative contains an unidentified ad technology provider. If true for a given creative, any bid submitted with that creative for an impression that will serve to an EEA user will be filtered before the auction. */
@@ -1095,60 +1048,107 @@ export interface AdTechnologyProviders {
   /** The detected ad technology provider IDs for this creative. See https://storage.googleapis.com/adx-rtb-dictionaries/providers.csv for mapping of provider ID to provided name, a privacy policy URL, and a list of domains which can be attributed to the provider. If the creative contains provider IDs that are outside of those listed in the `BidRequest.adslot.consented_providers_settings.consented_providers` field on the (Google bid protocol)[https://developers.google.com/authorized-buyers/rtb/downloads/realtime-bidding-proto] and the `BidRequest.user.ext.consented_providers_settings.consented_providers` field on the (OpenRTB protocol)[https://developers.google.com/authorized-buyers/rtb/downloads/openrtb-adx-proto], and a bid is submitted with that creative for an impression that will serve to an EEA user, the bid will be filtered before the auction. */
   detectedProviderIds?: StringList | undefined;
 }
+export type CreativeDealsStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "NOT_CHECKED"
+  | "CONDITIONALLY_APPROVED"
+  | "APPROVED"
+  | "DISAPPROVED"
+  | "PENDING_REVIEW"
+  | "STATUS_TYPE_UNSPECIFIED";
+export type CorrectionTypeEnum =
+  | "CORRECTION_TYPE_UNSPECIFIED"
+  | "VENDOR_IDS_ADDED"
+  | "SSL_ATTRIBUTE_REMOVED"
+  | "FLASH_FREE_ATTRIBUTE_REMOVED"
+  | "FLASH_FREE_ATTRIBUTE_ADDED"
+  | "REQUIRED_ATTRIBUTE_ADDED"
+  | "REQUIRED_VENDOR_ADDED"
+  | "SSL_ATTRIBUTE_ADDED"
+  | "IN_BANNER_VIDEO_ATTRIBUTE_ADDED"
+  | "MRAID_ATTRIBUTE_ADDED"
+  | "FLASH_ATTRIBUTE_REMOVED"
+  | "VIDEO_IN_SNIPPET_ATTRIBUTE_ADDED";
+/** Output only. Shows any corrections that were applied to this creative. */
+export interface Correction {
+  /** Additional details about what was corrected. */
+  details?: StringList | undefined;
+  /** The type of correction that was applied to the creative. */
+  type?: CorrectionTypeEnum | (string & {}) | undefined;
+  /** The contexts for the correction. */
+  contexts?: ServingContextList | undefined;
+}
+export type CorrectionList = Array<Correction>;
+/** HTML content for a creative. */
+export interface HtmlContent {
+  /** The height of the HTML snippet in pixels. */
+  height?: number | undefined;
+  /** The HTML snippet that displays the ad when inserted in the web page. */
+  snippet?: string | undefined;
+  /** The width of the HTML snippet in pixels. */
+  width?: number | undefined;
+}
+/** Video content for a creative. */
+export interface VideoContent {
+  /** The contents of a VAST document for a video ad. This document should conform to the VAST 2.0 or 3.0 standard. */
+  videoVastXml?: string | undefined;
+  /** The URL to fetch a video ad. */
+  videoUrl?: string | undefined;
+}
 /** A creative and its classification data. */
 export interface Creative {
-  /** Output only. Detected advertiser IDs, if any. */
-  detectedAdvertiserIds?: StringList | undefined;
-  /** The set of URLs to be called to record an impression. */
-  impressionTrackingUrls?: StringList | undefined;
-  /** Output only. Detected product categories, if any. See the ad-product-categories.txt file in the technical documentation for a list of IDs. */
-  detectedProductCategories?: IntegerList | undefined;
-  /** A native creative. */
-  native?: NativeContent | undefined;
-  /** A video creative. */
-  video?: VideoContent | undefined;
-  /** The set of destination URLs for the creative. */
-  clickThroughUrls?: StringList | undefined;
   /** All restricted categories for the ads that may be shown from this creative. */
   restrictedCategories?: CreativeRestrictedCategoriesItemEnumList | undefined;
-  /** Output only. The version of this creative. */
-  version?: number | undefined;
-  /** Output only. Detected sensitive categories, if any. See the ad-sensitive-categories.txt file in the technical documentation for a list of IDs. You should use these IDs along with the excluded-sensitive-category field in the bid request to filter your bids. */
-  detectedSensitiveCategories?: IntegerList | undefined;
-  /** The link to AdChoices destination page. */
-  adChoicesDestinationUrl?: string | undefined;
-  /** The name of the company being advertised in the creative. */
-  advertiserName?: string | undefined;
-  /** Output only. The detected languages for this creative. The order is arbitrary. The codes are 2 or 5 characters and are documented at https://developers.google.com/adwords/api/docs/appendix/languagecodes. */
-  detectedLanguages?: StringList | undefined;
-  /** Output only. Shows any corrections that were applied to this creative. */
-  corrections?: CorrectionList | undefined;
-  /** Output only. The top-level deals status of this creative. If disapproved, an entry for 'auctionType=DIRECT_DEALS' (or 'ALL') in serving_restrictions will also exist. Note that this may be nuanced with other contextual restrictions, in which case, it may be preferable to read from serving_restrictions directly. Can be used to filter the response of the creatives.list method. */
-  dealsStatus?: CreativeDealsStatusEnum | (string & {}) | undefined;
-  /** The agency ID for this creative. */
-  agencyId?: string | undefined;
+  /** All vendor IDs for the ads that may be shown from this creative. See https://storage.googleapis.com/adx-rtb-dictionaries/vendors.txt for possible values. */
+  vendorIds?: IntegerList | undefined;
   /** All attributes for the ads that may be shown from this creative. Can be used to filter the response of the creatives.list method. */
   attributes?: CreativeAttributesItemEnumList | undefined;
-  /** Output only. The top-level open auction status of this creative. If disapproved, an entry for 'auctionType = OPEN_AUCTION' (or 'ALL') in serving_restrictions will also exist. Note that this may be nuanced with other contextual restrictions, in which case, it may be preferable to read from serving_restrictions directly. Can be used to filter the response of the creatives.list method. */
-  openAuctionStatus?: CreativeOpenAuctionStatusEnum | (string & {}) | undefined;
-  /** The buyer-defined creative ID of this creative. Can be used to filter the response of the creatives.list method. */
-  creativeId?: string | undefined;
+  /** Output only. Detected sensitive categories, if any. See the ad-sensitive-categories.txt file in the technical documentation for a list of IDs. You should use these IDs along with the excluded-sensitive-category field in the bid request to filter your bids. */
+  detectedSensitiveCategories?: IntegerList | undefined;
   /** Output only. The last update timestamp of the creative through the API. */
   apiUpdateTime?: string | undefined;
+  /** Output only. Detected advertiser IDs, if any. */
+  detectedAdvertiserIds?: StringList | undefined;
+  /** The agency ID for this creative. */
+  agencyId?: string | undefined;
+  /** The set of URLs to be called to record an impression. */
+  impressionTrackingUrls?: StringList | undefined;
   /** The set of declared destination URLs for the creative. */
   declaredClickThroughUrls?: StringList | undefined;
   /** Output only. The granular status of this ad in specific contexts. A context here relates to where something ultimately serves (for example, a physical location, a platform, an HTTPS versus HTTP request, or the type of auction). */
   servingRestrictions?: ServingRestrictionList | undefined;
-  /** Output only. The detected domains for this creative. */
-  detectedDomains?: StringList | undefined;
-  /** The account that this creative belongs to. Can be used to filter the response of the creatives.list method. */
-  accountId?: string | undefined;
-  /** An HTML creative. */
-  html?: HtmlContent | undefined;
-  /** All vendor IDs for the ads that may be shown from this creative. See https://storage.googleapis.com/adx-rtb-dictionaries/vendors.txt for possible values. */
-  vendorIds?: IntegerList | undefined;
+  /** A native creative. */
+  native?: NativeContent | undefined;
+  /** The name of the company being advertised in the creative. */
+  advertiserName?: string | undefined;
+  /** Output only. The top-level open auction status of this creative. If disapproved, an entry for 'auctionType = OPEN_AUCTION' (or 'ALL') in serving_restrictions will also exist. Note that this may be nuanced with other contextual restrictions, in which case, it may be preferable to read from serving_restrictions directly. Can be used to filter the response of the creatives.list method. */
+  openAuctionStatus?: CreativeOpenAuctionStatusEnum | (string & {}) | undefined;
   /** Output only. The detected ad technology providers. */
   adTechnologyProviders?: AdTechnologyProviders | undefined;
+  /** The account that this creative belongs to. Can be used to filter the response of the creatives.list method. */
+  accountId?: string | undefined;
+  /** Output only. The detected languages for this creative. The order is arbitrary. The codes are 2 or 5 characters and are documented at https://developers.google.com/adwords/api/docs/appendix/languagecodes. */
+  detectedLanguages?: StringList | undefined;
+  /** The link to AdChoices destination page. */
+  adChoicesDestinationUrl?: string | undefined;
+  /** Output only. The top-level deals status of this creative. If disapproved, an entry for 'auctionType=DIRECT_DEALS' (or 'ALL') in serving_restrictions will also exist. Note that this may be nuanced with other contextual restrictions, in which case, it may be preferable to read from serving_restrictions directly. Can be used to filter the response of the creatives.list method. */
+  dealsStatus?: CreativeDealsStatusEnum | (string & {}) | undefined;
+  /** The buyer-defined creative ID of this creative. Can be used to filter the response of the creatives.list method. */
+  creativeId?: string | undefined;
+  /** Output only. Shows any corrections that were applied to this creative. */
+  corrections?: CorrectionList | undefined;
+  /** Output only. Detected product categories, if any. See the ad-product-categories.txt file in the technical documentation for a list of IDs. */
+  detectedProductCategories?: IntegerList | undefined;
+  /** The set of destination URLs for the creative. */
+  clickThroughUrls?: StringList | undefined;
+  /** An HTML creative. */
+  html?: HtmlContent | undefined;
+  /** Output only. The detected domains for this creative. */
+  detectedDomains?: StringList | undefined;
+  /** Output only. The version of this creative. */
+  version?: number | undefined;
+  /** A video creative. */
+  video?: VideoContent | undefined;
 }
 export interface CreateAccountsCreativesRequest extends Omit<Creative, "accountId"> {
   /** Indicates if multiple creatives can share an ID or not. Default is NO_DUPLICATES (one ID per creative). */
@@ -1160,23 +1160,6 @@ export interface CreateAccountsProposalsRequest extends Proposal {
   /** Account ID of the buyer. */
   accountId: string;
 }
-export type FilterSetBreakdownDimensionsItemEnum =
-  | "BREAKDOWN_DIMENSION_UNSPECIFIED"
-  | "PUBLISHER_IDENTIFIER";
-export type FilterSetBreakdownDimensionsItemEnumList = Array<
-  FilterSetBreakdownDimensionsItemEnum | (string & {})
->;
-export type FilterSetTimeSeriesGranularityEnum =
-  | "TIME_SERIES_GRANULARITY_UNSPECIFIED"
-  | "HOURLY"
-  | "DAILY";
-export type FilterSetFormatsItemEnum =
-  | "FORMAT_UNSPECIFIED"
-  | "NATIVE_DISPLAY"
-  | "NATIVE_VIDEO"
-  | "NON_NATIVE_DISPLAY"
-  | "NON_NATIVE_VIDEO";
-export type FilterSetFormatsItemEnumList = Array<FilterSetFormatsItemEnum | (string & {})>;
 export type FilterSetFormatEnum =
   | "FORMAT_UNSPECIFIED"
   | "NATIVE_DISPLAY"
@@ -1190,14 +1173,15 @@ export interface RelativeDateRange {
   /** The number of days in the requested date range, for example, for a range spanning today: 1. For a range spanning the last 7 days: 7. */
   durationDays?: number | undefined;
 }
+export type FilterSetEnvironmentEnum = "ENVIRONMENT_UNSPECIFIED" | "WEB" | "APP";
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Adexchangebuyer2_Date {
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
 }
 /** An absolute date range, specified by its start date and end date. The supported range of dates begins 30 days before today and ends today. Validity checked upon filter set creation. If a filter set with an absolute date range is run at a later date more than 30 days after start_date, it will fail. */
 export interface AbsoluteDateRange {
@@ -1206,44 +1190,60 @@ export interface AbsoluteDateRange {
   /** The end date of the range (inclusive). Must be within the 30 days leading up to current date, and must be equal to or after start_date. */
   endDate?: Adexchangebuyer2_Date | undefined;
 }
-export type FilterSetEnvironmentEnum = "ENVIRONMENT_UNSPECIFIED" | "WEB" | "APP";
+export type FilterSetPlatformsItemEnum = "PLATFORM_UNSPECIFIED" | "DESKTOP" | "TABLET" | "MOBILE";
+export type FilterSetPlatformsItemEnumList = Array<FilterSetPlatformsItemEnum | (string & {})>;
 /** An open-ended realtime time range specified by the start timestamp. For filter sets that specify a realtime time range RTB metrics continue to be aggregated throughout the lifetime of the filter set. */
 export interface RealtimeTimeRange {
   /** The start timestamp of the real-time RTB metrics aggregation. */
   startTimestamp?: string | undefined;
 }
-export type FilterSetPlatformsItemEnum = "PLATFORM_UNSPECIFIED" | "DESKTOP" | "TABLET" | "MOBILE";
-export type FilterSetPlatformsItemEnumList = Array<FilterSetPlatformsItemEnum | (string & {})>;
+export type FilterSetBreakdownDimensionsItemEnum =
+  | "BREAKDOWN_DIMENSION_UNSPECIFIED"
+  | "PUBLISHER_IDENTIFIER";
+export type FilterSetBreakdownDimensionsItemEnumList = Array<
+  FilterSetBreakdownDimensionsItemEnum | (string & {})
+>;
+export type FilterSetFormatsItemEnum =
+  | "FORMAT_UNSPECIFIED"
+  | "NATIVE_DISPLAY"
+  | "NATIVE_VIDEO"
+  | "NON_NATIVE_DISPLAY"
+  | "NON_NATIVE_VIDEO";
+export type FilterSetFormatsItemEnumList = Array<FilterSetFormatsItemEnum | (string & {})>;
+export type FilterSetTimeSeriesGranularityEnum =
+  | "TIME_SERIES_GRANULARITY_UNSPECIFIED"
+  | "HOURLY"
+  | "DAILY";
 /** A set of filters that is applied to a request for data. Within a filter set, an AND operation is performed across the filters represented by each field. An OR operation is performed across the filters represented by the multiple values of a repeated field, for example, "format=VIDEO AND deal_id=12 AND (seller_network_id=34 OR seller_network_id=56)". */
 export interface FilterSet {
-  /** A user-defined name of the filter set. Filter set names must be unique globally and match one of the patterns: - `bidders/*\/filterSets/*` (for accessing bidder-level troubleshooting data) - `bidders/*\/accounts/*\/filterSets/*` (for accessing account-level troubleshooting data) This field is required in create operations. */
-  name?: string | undefined;
-  /** The ID of the deal on which to filter; optional. This field may be set only for a filter set that accesses account-level troubleshooting data, for example, one whose name matches the `bidders/*\/accounts/*\/filterSets/*` pattern. */
-  dealId?: string | undefined;
-  /** For Authorized Buyers only. The list of IDs of the seller (publisher) networks on which to filter; may be empty. The filters represented by multiple seller network IDs are ORed together (for example, if non-empty, results must match any one of the publisher networks). See [seller-network-ids](https://developers.google.com/authorized-buyers/rtb/downloads/seller-network-ids) file for the set of existing seller network IDs. */
-  sellerNetworkIds?: IntegerList | undefined;
-  /** The set of dimensions along which to break down the response; may be empty. If multiple dimensions are requested, the breakdown is along the Cartesian product of the requested dimensions. */
-  breakdownDimensions?: FilterSetBreakdownDimensionsItemEnumList | undefined;
-  /** The granularity of time intervals if a time series breakdown is preferred; optional. */
-  timeSeriesGranularity?: FilterSetTimeSeriesGranularityEnum | (string & {}) | undefined;
   /** The ID of the creative on which to filter; optional. This field may be set only for a filter set that accesses account-level troubleshooting data, for example, one whose name matches the `bidders/*\/accounts/*\/filterSets/*` pattern. */
   creativeId?: string | undefined;
-  /** For Open Bidding partners only. The list of publisher identifiers on which to filter; may be empty. The filters represented by multiple publisher identifiers are ORed together. */
-  publisherIdentifiers?: StringList | undefined;
-  /** Creative formats bidded on or allowed to bid on, can be empty. Although this field is a list, it can only be populated with a single item. A HTTP 400 bad request error will be returned in the response if you specify multiple items. */
-  formats?: FilterSetFormatsItemEnumList | undefined;
   /** Creative format bidded on or allowed to bid on, can be empty. */
   format?: FilterSetFormatEnum | (string & {}) | undefined;
   /** A relative date range, defined by an offset from today and a duration. Interpreted relative to Pacific time zone. */
   relativeDateRange?: RelativeDateRange | undefined;
-  /** An absolute date range, defined by a start date and an end date. Interpreted relative to Pacific time zone. */
-  absoluteDateRange?: AbsoluteDateRange | undefined;
   /** The environment on which to filter; optional. */
   environment?: FilterSetEnvironmentEnum | (string & {}) | undefined;
-  /** An open-ended realtime time range, defined by the aggregation start timestamp. */
-  realtimeTimeRange?: RealtimeTimeRange | undefined;
+  /** An absolute date range, defined by a start date and an end date. Interpreted relative to Pacific time zone. */
+  absoluteDateRange?: AbsoluteDateRange | undefined;
+  /** For Open Bidding partners only. The list of publisher identifiers on which to filter; may be empty. The filters represented by multiple publisher identifiers are ORed together. */
+  publisherIdentifiers?: StringList | undefined;
+  /** The ID of the deal on which to filter; optional. This field may be set only for a filter set that accesses account-level troubleshooting data, for example, one whose name matches the `bidders/*\/accounts/*\/filterSets/*` pattern. */
+  dealId?: string | undefined;
   /** The list of platforms on which to filter; may be empty. The filters represented by multiple platforms are ORed together (for example, if non-empty, results must match any one of the platforms). */
   platforms?: FilterSetPlatformsItemEnumList | undefined;
+  /** An open-ended realtime time range, defined by the aggregation start timestamp. */
+  realtimeTimeRange?: RealtimeTimeRange | undefined;
+  /** For Authorized Buyers only. The list of IDs of the seller (publisher) networks on which to filter; may be empty. The filters represented by multiple seller network IDs are ORed together (for example, if non-empty, results must match any one of the publisher networks). See [seller-network-ids](https://developers.google.com/authorized-buyers/rtb/downloads/seller-network-ids) file for the set of existing seller network IDs. */
+  sellerNetworkIds?: IntegerList | undefined;
+  /** The set of dimensions along which to break down the response; may be empty. If multiple dimensions are requested, the breakdown is along the Cartesian product of the requested dimensions. */
+  breakdownDimensions?: FilterSetBreakdownDimensionsItemEnumList | undefined;
+  /** A user-defined name of the filter set. Filter set names must be unique globally and match one of the patterns: - `bidders/*\/filterSets/*` (for accessing bidder-level troubleshooting data) - `bidders/*\/accounts/*\/filterSets/*` (for accessing account-level troubleshooting data) This field is required in create operations. */
+  name?: string | undefined;
+  /** Creative formats bidded on or allowed to bid on, can be empty. Although this field is a list, it can only be populated with a single item. A HTTP 400 bad request error will be returned in the response if you specify multiple items. */
+  formats?: FilterSetFormatsItemEnumList | undefined;
+  /** The granularity of time intervals if a time series breakdown is preferred; optional. */
+  timeSeriesGranularity?: FilterSetTimeSeriesGranularityEnum | (string & {}) | undefined;
 }
 export interface CreateBiddersAccountsFilterSetsRequest extends FilterSet {
   /** Whether the filter set is transient, or should be persisted indefinitely. By default, filter sets are not transient. If transient, it will be available for at least 1 hour after creation. */
@@ -1252,10 +1252,10 @@ export interface CreateBiddersAccountsFilterSetsRequest extends FilterSet {
   ownerName: string;
 }
 export interface CreateBiddersFilterSetsRequest extends FilterSet {
-  /** Whether the filter set is transient, or should be persisted indefinitely. By default, filter sets are not transient. If transient, it will be available for at least 1 hour after creation. */
-  isTransient?: boolean | undefined;
   /** Name of the owner (bidder or account) of the filter set to be created. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
+  /** Whether the filter set is transient, or should be persisted indefinitely. By default, filter sets are not transient. If transient, it will be available for at least 1 hour after creation. */
+  isTransient?: boolean | undefined;
 }
 export interface CreateBuyersFilterSetsRequest extends FilterSet {
   /** Name of the owner (bidder or account) of the filter set to be created. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
@@ -1282,12 +1282,12 @@ export interface GetAccountsClientsRequest {
   clientAccountId: string;
 }
 export interface GetAccountsClientsInvitationsRequest {
-  /** Numerical identifier of the user invitation to retrieve. (required) */
-  invitationId: string;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Numerical account ID of the client buyer that the user invitation to be retrieved is associated with. (required) */
   clientAccountId: string;
+  /** Numerical identifier of the user invitation to retrieve. (required) */
+  invitationId: string;
 }
 export interface GetAccountsClientsUsersRequest {
   /** Numerical account ID of the client buyer that the user to be retrieved is associated with. (required) */
@@ -1302,12 +1302,12 @@ export type ClientUserStatusEnum = "USER_STATUS_UNSPECIFIED" | "PENDING" | "ACTI
 export interface ClientUser {
   /** Numerical account ID of the client buyer with which the user is associated; the buyer must be a client of the current sponsor buyer. The value of this field is ignored in an update operation. */
   clientAccountId?: string | undefined;
-  /** The unique numerical ID of the client user that has accepted an invitation. The value of this field is ignored in an update operation. */
-  userId?: string | undefined;
-  /** The status of the client user. */
-  status?: ClientUserStatusEnum | (string & {}) | undefined;
   /** User's email address. The value of this field is ignored in an update operation. */
   email?: string | undefined;
+  /** The status of the client user. */
+  status?: ClientUserStatusEnum | (string & {}) | undefined;
+  /** The unique numerical ID of the client user that has accepted an invitation. The value of this field is ignored in an update operation. */
+  userId?: string | undefined;
 }
 export interface GetAccountsCreativesRequest {
   /** The ID of the creative to retrieve. */
@@ -1331,46 +1331,46 @@ export type ProductSyndicationProductEnum =
 export interface Product {
   /** Inventory availability dates. The start time will be truncated to seconds during serving. Thus, a field specified as 3:23:34.456 (HH:mm:ss.SSS) will be truncated to 3:23:34 when serving. */
   availableStartTime?: string | undefined;
-  /** Information about the seller that created this product. */
-  seller?: Seller | undefined;
-  /** An ID which can be used by the Publisher Profile API to get more information about the seller that created this product. */
-  publisherProfileId?: string | undefined;
-  /** The negotiable terms of the deal. */
-  terms?: DealTerms | undefined;
+  /** The syndication product associated with the deal. */
+  syndicationProduct?: ProductSyndicationProductEnum | undefined;
   /** Optional contact information for the creator of this product. */
   creatorContacts?: ContactInformationList | undefined;
-  /** The web-property code for the seller. This needs to be copied as is when adding a new deal to a proposal. */
-  webPropertyCode?: string | undefined;
+  /** The unique ID for the product. */
+  productId?: string | undefined;
   /** Creation time. */
   createTime?: string | undefined;
   /** Time of last update. */
   updateTime?: string | undefined;
-  /** If the creator has already signed off on the product, then the buyer can finalize the deal by accepting the product as is. When copying to a proposal, if any of the terms are changed, then auto_finalize is automatically set to false. */
-  hasCreatorSignedOff?: boolean | undefined;
-  /** The display name for this product as set by the seller. */
-  displayName?: string | undefined;
-  /** The unique ID for the product. */
-  productId?: string | undefined;
   /** Targeting that is shared between the buyer and the seller. Each targeting criterion has a specified key and for each key there is a list of inclusion value or exclusion values. */
   targetingCriterion?: TargetingCriteriaList | undefined;
-  /** The revision number of the product (auto-assigned by Marketplace). */
-  productRevision?: string | undefined;
+  /** Information about the seller that created this product. */
+  seller?: Seller | undefined;
+  /** The display name for this product as set by the seller. */
+  displayName?: string | undefined;
   /** The proposed end time for the deal. The field will be truncated to the order of seconds during serving. */
   availableEndTime?: string | undefined;
-  /** The syndication product associated with the deal. */
-  syndicationProduct?: ProductSyndicationProductEnum | undefined;
+  /** An ID which can be used by the Publisher Profile API to get more information about the seller that created this product. */
+  publisherProfileId?: string | undefined;
+  /** The negotiable terms of the deal. */
+  terms?: DealTerms | undefined;
+  /** The web-property code for the seller. This needs to be copied as is when adding a new deal to a proposal. */
+  webPropertyCode?: string | undefined;
+  /** The revision number of the product (auto-assigned by Marketplace). */
+  productRevision?: string | undefined;
+  /** If the creator has already signed off on the product, then the buyer can finalize the deal by accepting the product as is. When copying to a proposal, if any of the terms are changed, then auto_finalize is automatically set to false. */
+  hasCreatorSignedOff?: boolean | undefined;
 }
 export interface GetAccountsProposalsRequest {
+  /** Account ID of the buyer. */
+  accountId: string;
   /** The unique ID of the proposal */
   proposalId: string;
-  /** Account ID of the buyer. */
-  accountId: string;
 }
 export interface GetAccountsPublisherProfilesRequest {
-  /** The id for the publisher profile to get. */
-  publisherProfileId: string;
   /** Account ID of the buyer. */
   accountId: string;
+  /** The id for the publisher profile to get. */
+  publisherProfileId: string;
 }
 export type PublisherProfileMobileApplicationAppStoreEnum =
   | "APP_STORE_TYPE_UNSPECIFIED"
@@ -1389,50 +1389,50 @@ export type PublisherProfileMobileApplicationAppStoreEnum =
   | "LG_TV";
 /** A mobile application that contains a external app ID, name, and app store. */
 export interface PublisherProfileMobileApplication {
+  /** The name of the app. */
+  name?: string | undefined;
   /** The external ID for the app from its app store. */
   externalAppId?: string | undefined;
   /** The app store the app belongs to. */
   appStore?: PublisherProfileMobileApplicationAppStoreEnum | undefined;
-  /** The name of the app. */
-  name?: string | undefined;
 }
 export type PublisherProfileMobileApplicationList = Array<PublisherProfileMobileApplication>;
 /** Represents a publisher profile (https://support.google.com/admanager/answer/6035806) in Marketplace. All fields are read only. All string fields are free-form text entered by the publisher unless noted otherwise. */
 export interface PublisherProfile {
-  /** Indicates if this profile is the parent profile of the seller. A parent profile represents all the inventory from the seller, as opposed to child profile that is created to brand a portion of inventory. One seller should have only one parent publisher profile, and can have multiple child profiles. Publisher profiles for the same seller will have same value of field google.ads.adexchange.buyer.v2beta1.PublisherProfile.seller. See https://support.google.com/admanager/answer/6035806 for details. */
-  isParent?: boolean | undefined;
-  /** Seller of the publisher profile. */
-  seller?: Seller | undefined;
-  /** URL to a sample content page. */
-  samplePageUrl?: string | undefined;
-  /** URL to publisher's Google+ page. */
-  googlePlusUrl?: string | undefined;
-  /** Contact information for programmatic deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
-  programmaticDealsContact?: string | undefined;
-  /** Overview of the publisher. */
-  overview?: string | undefined;
-  /** Name of the publisher profile. */
-  displayName?: string | undefined;
-  /** Unique ID for publisher profile. */
-  publisherProfileId?: string | undefined;
-  /** Statement explaining what's unique about publisher's business, and why buyers should partner with the publisher. */
-  buyerPitchStatement?: string | undefined;
-  /** URL to additional marketing and sales materials. */
-  mediaKitUrl?: string | undefined;
   /** A Google public URL to the logo for this publisher profile. The logo is stored as a PNG, JPG, or GIF image. */
   logoUrl?: string | undefined;
-  /** URL to a publisher rate card. */
-  rateCardInfoUrl?: string | undefined;
+  /** Description on the publisher's audience. */
+  audienceDescription?: string | undefined;
   /** Up to three key metrics and rankings. Max 100 characters each. For example "#1 Mobile News Site for 20 Straight Months". */
   topHeadlines?: StringList | undefined;
   /** The list of apps represented in this publisher profile. Empty if this is a parent profile. */
   mobileApps?: PublisherProfileMobileApplicationList | undefined;
-  /** Contact information for direct reservation deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
-  directDealsContact?: string | undefined;
-  /** Description on the publisher's audience. */
-  audienceDescription?: string | undefined;
+  /** Overview of the publisher. */
+  overview?: string | undefined;
+  /** Indicates if this profile is the parent profile of the seller. A parent profile represents all the inventory from the seller, as opposed to child profile that is created to brand a portion of inventory. One seller should have only one parent publisher profile, and can have multiple child profiles. Publisher profiles for the same seller will have same value of field google.ads.adexchange.buyer.v2beta1.PublisherProfile.seller. See https://support.google.com/admanager/answer/6035806 for details. */
+  isParent?: boolean | undefined;
   /** The list of domains represented in this publisher profile. Empty if this is a parent profile. These are top private domains, meaning that these will not contain a string like "photos.google.co.uk/123", but will instead contain "google.co.uk". */
   domains?: StringList | undefined;
+  /** URL to a publisher rate card. */
+  rateCardInfoUrl?: string | undefined;
+  /** URL to a sample content page. */
+  samplePageUrl?: string | undefined;
+  /** Name of the publisher profile. */
+  displayName?: string | undefined;
+  /** Unique ID for publisher profile. */
+  publisherProfileId?: string | undefined;
+  /** URL to additional marketing and sales materials. */
+  mediaKitUrl?: string | undefined;
+  /** URL to publisher's Google+ page. */
+  googlePlusUrl?: string | undefined;
+  /** Statement explaining what's unique about publisher's business, and why buyers should partner with the publisher. */
+  buyerPitchStatement?: string | undefined;
+  /** Contact information for direct reservation deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
+  directDealsContact?: string | undefined;
+  /** Contact information for programmatic deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
+  programmaticDealsContact?: string | undefined;
+  /** Seller of the publisher profile. */
+  seller?: Seller | undefined;
 }
 export interface GetBiddersAccountsFilterSetsRequest {
   /** Full name of the resource being requested. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -1447,48 +1447,48 @@ export interface GetBuyersFilterSetsRequest {
   name: string;
 }
 export interface ListAccountsClientsRequest {
-  /** Optional unique identifier (from the standpoint of an Ad Exchange sponsor buyer partner) of the client to return. If specified, at most one client will be returned in the response. */
-  partnerClientId?: string | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientsResponse.nextPageToken returned from the previous call to the accounts.clients.list method. */
   pageToken?: string | undefined;
-  /** Unique numerical account ID of the sponsor buyer to list the clients for. */
-  accountId: string;
+  /** Optional unique identifier (from the standpoint of an Ad Exchange sponsor buyer partner) of the client to return. If specified, at most one client will be returned in the response. */
+  partnerClientId?: string | undefined;
   /** Requested page size. The server may return fewer clients than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Unique numerical account ID of the sponsor buyer to list the clients for. */
+  accountId: string;
 }
 export type ClientList = Array<Client>;
 export interface ListClientsResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListClientsRequest.pageToken field in the subsequent call to the accounts.clients.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The returned list of clients. */
   clients?: ClientList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListClientsRequest.pageToken field in the subsequent call to the accounts.clients.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsClientsInvitationsRequest {
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUserInvitationsResponse.nextPageToken returned from the previous call to the clients.invitations.list method. */
-  pageToken?: string | undefined;
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
   /** Requested page size. Server may return fewer clients than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUserInvitationsResponse.nextPageToken returned from the previous call to the clients.invitations.list method. */
+  pageToken?: string | undefined;
   /** Numerical account ID of the client buyer to list invitations for. (required) You must either specify a string representation of a numerical account identifier or the `-` character to list all the invitations for all the clients of a given sponsor buyer. */
   clientAccountId: string;
 }
 export type ClientUserInvitationList = Array<ClientUserInvitation>;
 export interface ListClientUserInvitationsResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListClientUserInvitationsRequest.pageToken field in the subsequent call to the clients.invitations.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The returned list of client users. */
   invitations?: ClientUserInvitationList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListClientUserInvitationsRequest.pageToken field in the subsequent call to the clients.invitations.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsClientsUsersRequest {
-  /** The account ID of the client buyer to list users for. (required) You must specify either a string representation of a numerical account identifier or the `-` character to list all the client users for all the clients of a given sponsor buyer. */
-  clientAccountId: string;
-  /** Requested page size. The server may return fewer clients than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUsersResponse.nextPageToken returned from the previous call to the accounts.clients.users.list method. */
-  pageToken?: string | undefined;
   /** Numerical account ID of the sponsor buyer of the client to list users for. (required) */
   accountId: string;
+  /** Requested page size. The server may return fewer clients than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** The account ID of the client buyer to list users for. (required) You must specify either a string representation of a numerical account identifier or the `-` character to list all the client users for all the clients of a given sponsor buyer. */
+  clientAccountId: string;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListClientUsersResponse.nextPageToken returned from the previous call to the accounts.clients.users.list method. */
+  pageToken?: string | undefined;
 }
 export type ClientUserList = Array<ClientUser>;
 export interface ListClientUsersResponse {
@@ -1500,10 +1500,10 @@ export interface ListClientUsersResponse {
 export interface ListAccountsCreativesRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativesResponse.next_page_token returned from the previous call to 'ListCreatives' method. */
   pageToken?: string | undefined;
-  /** Requested page size. The server may return fewer creatives than requested (due to timeout constraint) even if more are available through another call. If unspecified, server will pick an appropriate default. Acceptable values are 1 to 1000, inclusive. */
-  pageSize?: number | undefined;
   /** An optional query string to filter creatives. If no filter is specified, all active creatives will be returned. Supported queries are: - accountId=*account_id_string* - creativeId=*creative_id_string* - dealsStatus: {approved, conditionally_approved, disapproved, not_checked} - openAuctionStatus: {approved, conditionally_approved, disapproved, not_checked} - attribute: {a numeric attribute from the list of attributes} - disapprovalReason: {a reason from DisapprovalReason} Example: 'accountId=12345 AND (dealsStatus:disapproved AND disapprovalReason:unacceptable_content) OR attribute:47' */
   query?: string | undefined;
+  /** Requested page size. The server may return fewer creatives than requested (due to timeout constraint) even if more are available through another call. If unspecified, server will pick an appropriate default. Acceptable values are 1 to 1000, inclusive. */
+  pageSize?: number | undefined;
   /** The account to list the creatives from. Specify "-" to list all creatives the current user has access to. */
   accountId: string;
 }
@@ -1516,16 +1516,16 @@ export interface ListCreativesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsCreativesDealAssociationsRequest {
-  /** An optional query string to filter deal associations. If no filter is specified, all associations will be returned. Supported queries are: - accountId=*account_id_string* - creativeId=*creative_id_string* - dealsId=*deals_id_string* - dealsStatus:{approved, conditionally_approved, disapproved, not_checked} - openAuctionStatus:{approved, conditionally_approved, disapproved, not_checked} Example: 'dealsId=12345 AND dealsStatus:disapproved' */
-  query?: string | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListDealAssociationsResponse.next_page_token returned from the previous call to 'ListDealAssociations' method. */
-  pageToken?: string | undefined;
+  /** Requested page size. Server may return fewer associations than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** The creative ID to list the associations from. Specify "-" to list all creatives under the above account. */
   creativeId: string;
   /** The account to list the associations from. Specify "-" to list all creatives the current user has access to. */
   accountId: string;
-  /** Requested page size. Server may return fewer associations than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListDealAssociationsResponse.next_page_token returned from the previous call to 'ListDealAssociations' method. */
+  pageToken?: string | undefined;
+  /** An optional query string to filter deal associations. If no filter is specified, all associations will be returned. Supported queries are: - accountId=*account_id_string* - creativeId=*creative_id_string* - dealsId=*deals_id_string* - dealsStatus:{approved, conditionally_approved, disapproved, not_checked} - openAuctionStatus:{approved, conditionally_approved, disapproved, not_checked} Example: 'dealsId=12345 AND dealsStatus:disapproved' */
+  query?: string | undefined;
 }
 export type CreativeDealAssociationList = Array<CreativeDealAssociation>;
 /** A response for listing creative and deal associations */
@@ -1542,12 +1542,12 @@ export type ListAccountsFinalizedProposalsFilterSyntaxEnum =
 export interface ListAccountsFinalizedProposalsRequest {
   /** Syntax the filter is written in. Current implementation defaults to PQL but in the future it will be LIST_FILTER. */
   filterSyntax?: ListAccountsFinalizedProposalsFilterSyntaxEnum | (string & {}) | undefined;
+  /** Account ID of the buyer. */
+  accountId: string;
   /** The page token as returned from ListProposalsResponse. */
   pageToken?: string | undefined;
   /** An optional PQL filter query used to query for proposals. Nested repeated fields, such as proposal.deals.targetingCriterion, cannot be filtered. */
   filter?: string | undefined;
-  /** Account ID of the buyer. */
-  accountId: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
@@ -1560,14 +1560,14 @@ export interface ListProposalsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsProductsRequest {
-  /** An optional PQL query used to query for products. See https://developers.google.com/ad-manager/docs/pqlreference for documentation about PQL and examples. Nested repeated fields, such as product.targetingCriterion.inclusions, cannot be filtered. */
-  filter?: string | undefined;
-  /** The page token as returned from ListProductsResponse. */
-  pageToken?: string | undefined;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Account ID of the buyer. */
   accountId: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** The page token as returned from ListProductsResponse. */
+  pageToken?: string | undefined;
+  /** An optional PQL query used to query for products. See https://developers.google.com/ad-manager/docs/pqlreference for documentation about PQL and examples. Nested repeated fields, such as product.targetingCriterion.inclusions, cannot be filtered. */
+  filter?: string | undefined;
 }
 export type ProductList = Array<Product>;
 /** Response message for listing products visible to the buyer. */
@@ -1582,24 +1582,24 @@ export type ListAccountsProposalsFilterSyntaxEnum =
   | "PQL"
   | "LIST_FILTER";
 export interface ListAccountsProposalsRequest {
+  /** Account ID of the buyer. */
+  accountId: string;
+  /** An optional PQL filter query used to query for proposals. Nested repeated fields, such as proposal.deals.targetingCriterion, cannot be filtered. */
+  filter?: string | undefined;
   /** The page token as returned from ListProposalsResponse. */
   pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Syntax the filter is written in. Current implementation defaults to PQL but in the future it will be LIST_FILTER. */
   filterSyntax?: ListAccountsProposalsFilterSyntaxEnum | (string & {}) | undefined;
-  /** Account ID of the buyer. */
-  accountId: string;
-  /** An optional PQL filter query used to query for proposals. Nested repeated fields, such as proposal.deals.targetingCriterion, cannot be filtered. */
-  filter?: string | undefined;
 }
 export interface ListAccountsPublisherProfilesRequest {
   /** The page token as return from ListPublisherProfilesResponse. */
   pageToken?: string | undefined;
-  /** Account ID of the buyer. */
-  accountId: string;
   /** Specify the number of results to include per page. */
   pageSize?: number | undefined;
+  /** Account ID of the buyer. */
+  accountId: string;
 }
 export type PublisherProfileList = Array<PublisherProfile>;
 /** Response message for profiles visible to the buyer. */
@@ -1612,24 +1612,24 @@ export interface ListPublisherProfilesResponse {
 export interface ListBiddersAccountsFilterSetsRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilterSetsResponse.nextPageToken returned from the previous call to the accounts.filterSets.list method. */
   pageToken?: string | undefined;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the owner (bidder or account) of the filter sets to be listed. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type FilterSetList = Array<FilterSet>;
 /** Response message for listing filter sets. */
 export interface ListFilterSetsResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListFilterSetsRequest.pageToken field in the subsequent call to the accounts.filterSets.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The filter sets belonging to the buyer. */
   filterSets?: FilterSetList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListFilterSetsRequest.pageToken field in the subsequent call to the accounts.filterSets.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsBidMetricsRequest {
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidMetricsResponse.nextPageToken returned from the previous call to the bidMetrics.list method. */
   pageToken?: string | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
@@ -1649,54 +1649,54 @@ export interface TimeInterval {
 }
 /** A response may include multiple rows, breaking down along various dimensions. Encapsulates the values of all dimensions for a given row. */
 export interface RowDimensions {
-  /** The publisher identifier for this row, if a breakdown by [BreakdownDimension.PUBLISHER_IDENTIFIER](https://developers.google.com/authorized-buyers/apis/reference/rest/v2beta1/bidders.accounts.filterSets#FilterSet.BreakdownDimension) was requested. */
-  publisherIdentifier?: string | undefined;
   /** The time interval that this row represents. */
   timeInterval?: TimeInterval | undefined;
+  /** The publisher identifier for this row, if a breakdown by [BreakdownDimension.PUBLISHER_IDENTIFIER](https://developers.google.com/authorized-buyers/apis/reference/rest/v2beta1/bidders.accounts.filterSets#FilterSet.BreakdownDimension) was requested. */
+  publisherIdentifier?: string | undefined;
 }
 /** The set of metrics that are measured in numbers of bids, representing how many bids with the specified dimension values were considered eligible at each stage of the bidding funnel; */
 export interface BidMetricsRow {
-  /** The number of bids that won the auction and also won the mediation waterfall (if any). */
-  reachedQueries?: MetricValue | undefined;
-  /** The number of bids that Ad Exchange received from the buyer. */
-  bids?: MetricValue | undefined;
-  /** The number of bids for which the buyer was billed. Also called valid impressions as invalid impressions are not billed. */
-  billedImpressions?: MetricValue | undefined;
-  /** The number of bids that won the auction. */
-  impressionsWon?: MetricValue | undefined;
-  /** The number of bids for which the corresponding impression was viewable (as defined by Active View). */
-  viewableImpressions?: MetricValue | undefined;
-  /** The values of all dimensions associated with metric values in this row. */
-  rowDimensions?: RowDimensions | undefined;
-  /** The number of bids for which the corresponding impression was measurable for viewability (as defined by Active View). */
-  measurableImpressions?: MetricValue | undefined;
   /** The number of bids that were permitted to compete in the auction. */
   bidsInAuction?: MetricValue | undefined;
+  /** The number of bids that won the auction. */
+  impressionsWon?: MetricValue | undefined;
+  /** The number of bids for which the buyer was billed. Also called valid impressions as invalid impressions are not billed. */
+  billedImpressions?: MetricValue | undefined;
+  /** The number of bids that won the auction and also won the mediation waterfall (if any). */
+  reachedQueries?: MetricValue | undefined;
+  /** The values of all dimensions associated with metric values in this row. */
+  rowDimensions?: RowDimensions | undefined;
+  /** The number of bids for which the corresponding impression was viewable (as defined by Active View). */
+  viewableImpressions?: MetricValue | undefined;
+  /** The number of bids that Ad Exchange received from the buyer. */
+  bids?: MetricValue | undefined;
+  /** The number of bids for which the corresponding impression was measurable for viewability (as defined by Active View). */
+  measurableImpressions?: MetricValue | undefined;
 }
 export type BidMetricsRowList = Array<BidMetricsRow>;
 /** Response message for listing the metrics that are measured in number of bids. */
 export interface ListBidMetricsResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListBidMetricsRequest.pageToken field in the subsequent call to the bidMetrics.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** List of rows, each containing a set of bid metrics. */
   bidMetricsRows?: BidMetricsRowList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListBidMetricsRequest.pageToken field in the subsequent call to the bidMetrics.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsBidResponseErrorsRequest {
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponseErrorsResponse.nextPageToken returned from the previous call to the bidResponseErrors.list method. */
   pageToken?: string | undefined;
 }
 /** The number of impressions with the specified dimension values where the corresponding bid request or bid response was not successful, as described by the specified callout status. */
 export interface CalloutStatusRow {
-  /** The number of impressions for which there was a bid request or bid response with the specified callout status. */
-  impressionCount?: MetricValue | undefined;
-  /** The ID of the callout status. See [callout-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/callout-status-codes). */
-  calloutStatusId?: number | undefined;
   /** The values of all dimensions associated with metric values in this row. */
   rowDimensions?: RowDimensions | undefined;
+  /** The ID of the callout status. See [callout-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/callout-status-codes). */
+  calloutStatusId?: number | undefined;
+  /** The number of impressions for which there was a bid request or bid response with the specified callout status. */
+  impressionCount?: MetricValue | undefined;
 }
 export type CalloutStatusRowList = Array<CalloutStatusRow>;
 /** Response message for listing all reasons that bid responses resulted in an error. */
@@ -1707,10 +1707,10 @@ export interface ListBidResponseErrorsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsBidResponsesWithoutBidsRequest {
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponsesWithoutBidsResponse.nextPageToken returned from the previous call to the bidResponsesWithoutBids.list method. */
   pageToken?: string | undefined;
 }
@@ -1721,52 +1721,52 @@ export type BidResponseWithoutBidsStatusRowStatusEnum =
   | "RESPONSES_WITHOUT_BIDS_FOR_DEAL";
 /** The number of impressions with the specified dimension values that were considered to have no applicable bids, as described by the specified status. */
 export interface BidResponseWithoutBidsStatusRow {
+  /** The status specifying why the bid responses were considered to have no applicable bids. */
+  status?: BidResponseWithoutBidsStatusRowStatusEnum | undefined;
   /** The number of impressions for which there was a bid response with the specified status. */
   impressionCount?: MetricValue | undefined;
   /** The values of all dimensions associated with metric values in this row. */
   rowDimensions?: RowDimensions | undefined;
-  /** The status specifying why the bid responses were considered to have no applicable bids. */
-  status?: BidResponseWithoutBidsStatusRowStatusEnum | undefined;
 }
 export type BidResponseWithoutBidsStatusRowList = Array<BidResponseWithoutBidsStatusRow>;
 /** Response message for listing all reasons that bid responses were considered to have no applicable bids. */
 export interface ListBidResponsesWithoutBidsResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListBidResponsesWithoutBidsRequest.pageToken field in the subsequent call to the bidResponsesWithoutBids.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** List of rows, with counts of bid responses without bids aggregated by status. */
   bidResponseWithoutBidsStatusRows?: BidResponseWithoutBidsStatusRowList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListBidResponsesWithoutBidsRequest.pageToken field in the subsequent call to the bidResponsesWithoutBids.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidRequestsRequest {
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidRequestsResponse.nextPageToken returned from the previous call to the filteredBidRequests.list method. */
+  pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidRequestsResponse.nextPageToken returned from the previous call to the filteredBidRequests.list method. */
-  pageToken?: string | undefined;
 }
 /** Response message for listing all reasons that bid requests were filtered and not sent to the buyer. */
 export interface ListFilteredBidRequestsResponse {
-  /** List of rows, with counts of filtered bid requests aggregated by callout status. */
-  calloutStatusRows?: CalloutStatusRowList | undefined;
   /** A token to retrieve the next page of results. Pass this value in the ListFilteredBidRequestsRequest.pageToken field in the subsequent call to the filteredBidRequests.list method to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** List of rows, with counts of filtered bid requests aggregated by callout status. */
+  calloutStatusRows?: CalloutStatusRowList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidsRequest {
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
-  pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
+  pageToken?: string | undefined;
 }
 /** The number of bids with the specified dimension values that did not win the auction (either were filtered pre-auction or lost the auction), as described by the specified creative status. */
 export interface CreativeStatusRow {
-  /** The values of all dimensions associated with metric values in this row. */
-  rowDimensions?: RowDimensions | undefined;
   /** The number of bids with the specified status. */
   bidCount?: MetricValue | undefined;
   /** The ID of the creative status. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
   creativeStatusId?: number | undefined;
+  /** The values of all dimensions associated with metric values in this row. */
+  rowDimensions?: RowDimensions | undefined;
 }
 export type CreativeStatusRowList = Array<CreativeStatusRow>;
 /** Response message for listing all reasons that bids were filtered from the auction. */
@@ -1779,40 +1779,52 @@ export interface ListFilteredBidsResponse {
 export interface ListBiddersAccountsFilterSetsFilteredBidsCreativesRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByCreativeResponse.nextPageToken returned from the previous call to the filteredBids.creatives.list method. */
   pageToken?: string | undefined;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** The ID of the creative status for which to retrieve a breakdown by creative. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
   creativeStatusId: number;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** The number of filtered bids with the specified dimension values that have the specified creative. */
 export interface FilteredBidCreativeRow {
-  /** The ID of the creative. */
-  creativeId?: string | undefined;
   /** The values of all dimensions associated with metric values in this row. */
   rowDimensions?: RowDimensions | undefined;
   /** The number of bids with the specified creative. */
   bidCount?: MetricValue | undefined;
+  /** The ID of the creative. */
+  creativeId?: string | undefined;
 }
 export type FilteredBidCreativeRowList = Array<FilteredBidCreativeRow>;
 /** Response message for listing all creatives associated with a given filtered bid reason. */
 export interface ListCreativeStatusBreakdownByCreativeResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListCreativeStatusBreakdownByCreativeRequest.pageToken field in the subsequent call to the filteredBids.creatives.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** List of rows, with counts of bids with a given creative status aggregated by creative. */
   filteredBidCreativeRows?: FilteredBidCreativeRowList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListCreativeStatusBreakdownByCreativeRequest.pageToken field in the subsequent call to the filteredBids.creatives.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsFilteredBidsDetailsRequest {
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByDetailResponse.nextPageToken returned from the previous call to the filteredBids.details.list method. */
-  pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
   creativeStatusId: number;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByDetailResponse.nextPageToken returned from the previous call to the filteredBids.details.list method. */
+  pageToken?: string | undefined;
 }
+/** The number of filtered bids with the specified dimension values, among those filtered due to the requested filtering reason (for example, creative status), that have the specified detail. */
+export interface FilteredBidDetailRow {
+  /** The number of bids with the specified detail. */
+  bidCount?: MetricValue | undefined;
+  /** Note: this field will be deprecated, use "detail" field instead. When "detail" field represents an integer value, this field is populated as the same integer value "detail" field represents, otherwise this field will be 0. The ID of the detail. The associated value can be looked up in the dictionary file corresponding to the DetailType in the response message. */
+  detailId?: number | undefined;
+  /** The ID of the detail, can be numeric or text. The associated value can be looked up in the dictionary file corresponding to the DetailType in the response message. */
+  detail?: string | undefined;
+  /** The values of all dimensions associated with metric values in this row. */
+  rowDimensions?: RowDimensions | undefined;
+}
+export type FilteredBidDetailRowList = Array<FilteredBidDetailRow>;
 export type ListCreativeStatusBreakdownByDetailResponseDetailTypeEnum =
   | "DETAIL_TYPE_UNSPECIFIED"
   | "CREATIVE_ATTRIBUTE"
@@ -1824,47 +1836,35 @@ export type ListCreativeStatusBreakdownByDetailResponseDetailTypeEnum =
   | "ATP_VENDOR"
   | "VENDOR_DOMAIN"
   | "GVL_ID";
-/** The number of filtered bids with the specified dimension values, among those filtered due to the requested filtering reason (for example, creative status), that have the specified detail. */
-export interface FilteredBidDetailRow {
-  /** Note: this field will be deprecated, use "detail" field instead. When "detail" field represents an integer value, this field is populated as the same integer value "detail" field represents, otherwise this field will be 0. The ID of the detail. The associated value can be looked up in the dictionary file corresponding to the DetailType in the response message. */
-  detailId?: number | undefined;
-  /** The ID of the detail, can be numeric or text. The associated value can be looked up in the dictionary file corresponding to the DetailType in the response message. */
-  detail?: string | undefined;
-  /** The values of all dimensions associated with metric values in this row. */
-  rowDimensions?: RowDimensions | undefined;
-  /** The number of bids with the specified detail. */
-  bidCount?: MetricValue | undefined;
-}
-export type FilteredBidDetailRowList = Array<FilteredBidDetailRow>;
 /** Response message for listing all details associated with a given filtered bid reason. */
 export interface ListCreativeStatusBreakdownByDetailResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListCreativeStatusBreakdownByDetailRequest.pageToken field in the subsequent call to the filteredBids.details.list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
-  /** The type of detail that the detail IDs represent. */
-  detailType?: ListCreativeStatusBreakdownByDetailResponseDetailTypeEnum | undefined;
   /** List of rows, with counts of bids with a given creative status aggregated by detail. */
   filteredBidDetailRows?: FilteredBidDetailRowList | undefined;
+  /** The type of detail that the detail IDs represent. */
+  detailType?: ListCreativeStatusBreakdownByDetailResponseDetailTypeEnum | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListCreativeStatusBreakdownByDetailRequest.pageToken field in the subsequent call to the filteredBids.details.list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsImpressionMetricsRequest {
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListImpressionMetricsResponse.nextPageToken returned from the previous call to the impressionMetrics.list method. */
   pageToken?: string | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
 }
 /** The set of metrics that are measured in numbers of impressions, representing how many impressions with the specified dimension values were considered eligible at each stage of the bidding funnel. */
 export interface ImpressionMetricsRow {
-  /** The number of impressions available to the buyer on Ad Exchange. In some cases this value may be unavailable. */
-  availableImpressions?: MetricValue | undefined;
   /** The number of impressions that match the buyer's inventory pretargeting. */
   inventoryMatches?: MetricValue | undefined;
-  /** The number of impressions for which the buyer successfully sent a response to Ad Exchange. */
-  successfulResponses?: MetricValue | undefined;
   /** The number of impressions for which Ad Exchange sent the buyer a bid request. */
   bidRequests?: MetricValue | undefined;
+  /** The number of impressions for which the buyer successfully sent a response to Ad Exchange. */
+  successfulResponses?: MetricValue | undefined;
   /** The values of all dimensions associated with metric values in this row. */
   rowDimensions?: RowDimensions | undefined;
+  /** The number of impressions available to the buyer on Ad Exchange. In some cases this value may be unavailable. */
+  availableImpressions?: MetricValue | undefined;
   /** The number of impressions for which Ad Exchange received a response from the buyer that contained at least one applicable bid. */
   responsesWithBids?: MetricValue | undefined;
 }
@@ -1877,27 +1877,27 @@ export interface ListImpressionMetricsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersAccountsFilterSetsLosingBidsRequest {
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListLosingBidsResponse.nextPageToken returned from the previous call to the losingBids.list method. */
   pageToken?: string | undefined;
 }
 /** Response message for listing all reasons that bids lost in the auction. */
 export interface ListLosingBidsResponse {
-  /** List of rows, with counts of losing bids aggregated by loss reason (for example, creative status). */
-  creativeStatusRows?: CreativeStatusRowList | undefined;
   /** A token to retrieve the next page of results. Pass this value in the ListLosingBidsRequest.pageToken field in the subsequent call to the losingBids.list method to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** List of rows, with counts of losing bids aggregated by loss reason (for example, creative status). */
+  creativeStatusRows?: CreativeStatusRowList | undefined;
 }
 export interface ListBiddersAccountsFilterSetsNonBillableWinningBidsRequest {
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
   pageToken?: string | undefined;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type NonBillableWinningBidStatusRowStatusEnum =
   | "STATUS_UNSPECIFIED"
@@ -1908,12 +1908,12 @@ export type NonBillableWinningBidStatusRowStatusEnum =
   | "OVERDELIVERED_IMPRESSION";
 /** The number of winning bids with the specified dimension values for which the buyer was not billed, as described by the specified status. */
 export interface NonBillableWinningBidStatusRow {
+  /** The number of bids with the specified status. */
+  bidCount?: MetricValue | undefined;
   /** The status specifying why the winning bids were not billed. */
   status?: NonBillableWinningBidStatusRowStatusEnum | undefined;
   /** The values of all dimensions associated with metric values in this row. */
   rowDimensions?: RowDimensions | undefined;
-  /** The number of bids with the specified status. */
-  bidCount?: MetricValue | undefined;
 }
 export type NonBillableWinningBidStatusRowList = Array<NonBillableWinningBidStatusRow>;
 /** Response message for listing all reasons for which a buyer was not billed for a winning bid. */
@@ -1924,20 +1924,20 @@ export interface ListNonBillableWinningBidsResponse {
   nonBillableWinningBidStatusRows?: NonBillableWinningBidStatusRowList | undefined;
 }
 export interface ListBiddersFilterSetsRequest {
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilterSetsResponse.nextPageToken returned from the previous call to the accounts.filterSets.list method. */
+  pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Name of the owner (bidder or account) of the filter sets to be listed. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilterSetsResponse.nextPageToken returned from the previous call to the accounts.filterSets.list method. */
-  pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsBidMetricsRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidMetricsResponse.nextPageToken returned from the previous call to the bidMetrics.list method. */
   pageToken?: string | undefined;
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
 }
 export interface ListBiddersFilterSetsBidResponseErrorsRequest {
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -1950,46 +1950,46 @@ export interface ListBiddersFilterSetsBidResponseErrorsRequest {
 export interface ListBiddersFilterSetsBidResponsesWithoutBidsRequest {
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponsesWithoutBidsResponse.nextPageToken returned from the previous call to the bidResponsesWithoutBids.list method. */
-  pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponsesWithoutBidsResponse.nextPageToken returned from the previous call to the bidResponsesWithoutBids.list method. */
+  pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsFilteredBidRequestsRequest {
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidRequestsResponse.nextPageToken returned from the previous call to the filteredBidRequests.list method. */
-  pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidRequestsResponse.nextPageToken returned from the previous call to the filteredBidRequests.list method. */
+  pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsFilteredBidsRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
   pageToken?: string | undefined;
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
 }
 export interface ListBiddersFilterSetsFilteredBidsCreativesRequest {
-  /** The ID of the creative status for which to retrieve a breakdown by creative. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
-  creativeStatusId: number;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByCreativeResponse.nextPageToken returned from the previous call to the filteredBids.creatives.list method. */
   pageToken?: string | undefined;
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** The ID of the creative status for which to retrieve a breakdown by creative. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
+  creativeStatusId: number;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
 }
 export interface ListBiddersFilterSetsFilteredBidsDetailsRequest {
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByDetailResponse.nextPageToken returned from the previous call to the filteredBids.details.list method. */
+  pageToken?: string | undefined;
+  /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
+  creativeStatusId: number;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
-  creativeStatusId: number;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByDetailResponse.nextPageToken returned from the previous call to the filteredBids.details.list method. */
-  pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsImpressionMetricsRequest {
   /** A token identifying a page of results the server should return. Typically, this is the value of ListImpressionMetricsResponse.nextPageToken returned from the previous call to the impressionMetrics.list method. */
@@ -2000,36 +2000,36 @@ export interface ListBiddersFilterSetsImpressionMetricsRequest {
   filterSetName: string;
 }
 export interface ListBiddersFilterSetsLosingBidsRequest {
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListLosingBidsResponse.nextPageToken returned from the previous call to the losingBids.list method. */
   pageToken?: string | undefined;
 }
 export interface ListBiddersFilterSetsNonBillableWinningBidsRequest {
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
-  pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
+  pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
 export interface ListBuyersFilterSetsRequest {
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the owner (bidder or account) of the filter sets to be listed. For example: - For a bidder-level filter set for bidder 123: `bidders/123` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456` */
   ownerName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilterSetsResponse.nextPageToken returned from the previous call to the accounts.filterSets.list method. */
   pageToken?: string | undefined;
 }
 export interface ListBuyersFilterSetsBidMetricsRequest {
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidMetricsResponse.nextPageToken returned from the previous call to the bidMetrics.list method. */
   pageToken?: string | undefined;
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
 }
 export interface ListBuyersFilterSetsBidResponseErrorsRequest {
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
@@ -2040,79 +2040,79 @@ export interface ListBuyersFilterSetsBidResponseErrorsRequest {
   pageToken?: string | undefined;
 }
 export interface ListBuyersFilterSetsBidResponsesWithoutBidsRequest {
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBidResponsesWithoutBidsResponse.nextPageToken returned from the previous call to the bidResponsesWithoutBids.list method. */
   pageToken?: string | undefined;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
 }
 export interface ListBuyersFilterSetsFilteredBidRequestsRequest {
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidRequestsResponse.nextPageToken returned from the previous call to the filteredBidRequests.list method. */
   pageToken?: string | undefined;
-}
-export interface ListBuyersFilterSetsFilteredBidsRequest {
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+}
+export interface ListBuyersFilterSetsFilteredBidsRequest {
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListFilteredBidsResponse.nextPageToken returned from the previous call to the filteredBids.list method. */
   pageToken?: string | undefined;
 }
 export interface ListBuyersFilterSetsFilteredBidsCreativesRequest {
   /** The ID of the creative status for which to retrieve a breakdown by creative. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). */
   creativeStatusId: number;
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByCreativeResponse.nextPageToken returned from the previous call to the filteredBids.creatives.list method. */
   pageToken?: string | undefined;
-}
-export interface ListBuyersFilterSetsFilteredBidsDetailsRequest {
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
+}
+export interface ListBuyersFilterSetsFilteredBidsDetailsRequest {
+  /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
+  creativeStatusId: number;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListCreativeStatusBreakdownByDetailResponse.nextPageToken returned from the previous call to the filteredBids.details.list method. */
   pageToken?: string | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
-  /** The ID of the creative status for which to retrieve a breakdown by detail. See [creative-status-codes](https://developers.google.com/authorized-buyers/rtb/downloads/creative-status-codes). Details are only available for statuses 10, 14, 15, 17, 18, 19, 86, and 87. */
-  creativeStatusId: number;
-}
-export interface ListBuyersFilterSetsImpressionMetricsRequest {
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+}
+export interface ListBuyersFilterSetsImpressionMetricsRequest {
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListImpressionMetricsResponse.nextPageToken returned from the previous call to the impressionMetrics.list method. */
   pageToken?: string | undefined;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export interface ListBuyersFilterSetsLosingBidsRequest {
-  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
-  filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListLosingBidsResponse.nextPageToken returned from the previous call to the losingBids.list method. */
   pageToken?: string | undefined;
+  /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
+  filterSetName: string;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
 export interface ListBuyersFilterSetsNonBillableWinningBidsRequest {
-  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Name of the filter set that should be applied to the requested metrics. For example: - For a bidder-level filter set for bidder 123: `bidders/123/filterSets/abc` - For an account-level filter set for the buyer account representing bidder 123: `bidders/123/accounts/123/filterSets/abc` - For an account-level filter set for the child seat buyer account 456 whose bidder is 123: `bidders/123/accounts/456/filterSets/abc` */
   filterSetName: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListNonBillableWinningBidsResponse.nextPageToken returned from the previous call to the nonBillableWinningBids.list method. */
   pageToken?: string | undefined;
+  /** Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Request message to pause serving for finalized deals. */
 export interface PauseProposalDealsRequest {
-  /** The reason why the deals are being paused. This human readable message will be displayed in the seller's UI. (Max length: 1000 unicode code units.) */
-  reason?: string | undefined;
   /** The external_deal_id's of the deals to be paused. If empty, all the deals in the proposal will be paused. */
   externalDealIds?: StringList | undefined;
+  /** The reason why the deals are being paused. This human readable message will be displayed in the seller's UI. (Max length: 1000 unicode code units.) */
+  reason?: string | undefined;
 }
 export interface PauseAccountsFinalizedProposalsRequest extends PauseProposalDealsRequest {
   /** Account ID of the buyer. */
@@ -2137,10 +2137,10 @@ export interface RemoveDealAssociationRequest {
   association?: CreativeDealAssociation | undefined;
 }
 export interface RemoveAccountsCreativesDealAssociationsRequest extends RemoveDealAssociationRequest {
-  /** The ID of the creative associated with the deal. */
-  creativeId: string;
   /** The account the creative belongs to. */
   accountId: string;
+  /** The ID of the creative associated with the deal. */
+  creativeId: string;
 }
 /** Request message to resume (unpause) serving for already-finalized deals. */
 export interface ResumeProposalDealsRequest {
@@ -2148,18 +2148,18 @@ export interface ResumeProposalDealsRequest {
   externalDealIds?: StringList | undefined;
 }
 export interface ResumeAccountsFinalizedProposalsRequest extends ResumeProposalDealsRequest {
-  /** The proposal_id of the proposal containing the deals. */
-  proposalId: string;
   /** Account ID of the buyer. */
   accountId: string;
+  /** The proposal_id of the proposal containing the deals. */
+  proposalId: string;
 }
 /** Request message to resume (unpause) serving for an already-finalized proposal. */
 export type ResumeProposalRequest = CancelNegotiationRequest;
 export interface ResumeAccountsProposalsRequest {
-  /** The ID of the proposal to resume. */
-  proposalId: string;
   /** Account ID of the buyer. */
   accountId: string;
+  /** The ID of the proposal to resume. */
+  proposalId: string;
   /** Request body */
   body?: CancelNegotiationRequest | undefined;
 }
@@ -2185,22 +2185,22 @@ export interface UpdateAccountsClientsUsersRequest extends Omit<
 > {
   /** Numerical account ID of the client's sponsor buyer. (required) */
   accountId: string;
-  /** Numerical identifier of the user to retrieve. (required) */
-  userId: string;
   /** Numerical account ID of the client buyer that the user to be retrieved is associated with. (required) */
   clientAccountId: string;
+  /** Numerical identifier of the user to retrieve. (required) */
+  userId: string;
 }
-export interface UpdateAccountsCreativesRequest extends Omit<Creative, "creativeId" | "accountId"> {
-  /** The account that this creative belongs to. Can be used to filter the response of the creatives.list method. */
-  accountId: string;
+export interface UpdateAccountsCreativesRequest extends Omit<Creative, "accountId" | "creativeId"> {
   /** The buyer-defined creative ID of this creative. Can be used to filter the response of the creatives.list method. */
   creativeId: string;
+  /** The account that this creative belongs to. Can be used to filter the response of the creatives.list method. */
+  accountId: string;
 }
 export interface UpdateAccountsProposalsRequest extends Omit<Proposal, "proposalId"> {
-  /** The unique ID of the proposal. */
-  proposalId: string;
   /** Account ID of the buyer. */
   accountId: string;
+  /** The unique ID of the proposal. */
+  proposalId: string;
 }
 /** A request for watching changes to creative Status. */
 export interface WatchCreativeRequest {
@@ -2208,10 +2208,10 @@ export interface WatchCreativeRequest {
   topic?: string | undefined;
 }
 export interface WatchAccountsCreativesRequest extends WatchCreativeRequest {
-  /** The account of the creative to watch. */
-  accountId: string;
   /** The creative ID to watch for status changes. Specify "-" to watch all creatives under the above account. If both creative-level and account-level notifications are sent, only a single notification will be sent to the creative-level notification topic. */
   creativeId: string;
+  /** The account of the creative to watch. */
+  accountId: string;
 }
 export type AcceptAccountsProposalsError =
   | NotFound
@@ -2227,8 +2227,8 @@ export const acceptAccountsProposals: API.OperationMethod<
   AcceptAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1889, __c59, 1) as any as S.Schema<AcceptAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(2017, __c63, 1) as any as S.Schema<AcceptAccountsProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2251,8 +2251,8 @@ export const addAccountsCreativesDealAssociations: API.OperationMethod<
   AddAccountsCreativesDealAssociationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<AddAccountsCreativesDealAssociationsRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  input: __S(2560, __c80, 0) as any as S.Schema<AddAccountsCreativesDealAssociationsRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2275,8 +2275,8 @@ export const addNoteAccountsProposals: API.OperationMethod<
   AddNoteAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2881, __c90, 1) as any as S.Schema<AddNoteAccountsProposalsRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<Note>,
+  input: __S(3009, __c94, 1) as any as S.Schema<AddNoteAccountsProposalsRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<Note>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2299,8 +2299,8 @@ export const cancelNegotiationAccountsProposals: API.OperationMethod<
   CancelNegotiationAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<CancelNegotiationAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3360, __c105, 0) as any as S.Schema<CancelNegotiationAccountsProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2323,8 +2323,8 @@ export const completeSetupAccountsProposals: API.OperationMethod<
   CompleteSetupAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CompleteSetupAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3488, __c109, 0) as any as S.Schema<CompleteSetupAccountsProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2420,7 +2420,7 @@ export const createAccountsProposals: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2516,7 +2516,7 @@ export const deleteBiddersAccountsFilterSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteBiddersAccountsFilterSetsRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2540,7 +2540,7 @@ export const deleteBiddersFilterSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteBiddersFilterSetsRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2564,7 +2564,7 @@ export const deleteBuyersFilterSets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteBuyersFilterSetsRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2676,7 +2676,7 @@ export const getAccountsProposals: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3027,7 +3027,7 @@ export const listBiddersAccountsFilterSetsBidResponseErrors: API.PaginatedOperat
     __c43,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsBidResponseErrorsRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<ListBidResponseErrorsResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<ListBidResponseErrorsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3051,11 +3051,11 @@ export const listBiddersAccountsFilterSetsBidResponsesWithoutBids: API.Paginated
   ListBidResponsesWithoutBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1440,
-    __c45,
+    1472,
+    __c46,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsBidResponsesWithoutBidsRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
+  output: __S(1506, __c47, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3079,11 +3079,11 @@ export const listBiddersAccountsFilterSetsFilteredBidRequests: API.PaginatedOper
   ListFilteredBidRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1504,
-    __c47,
+    1536,
+    __c48,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsFilteredBidRequestsRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<ListFilteredBidRequestsResponse>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ListFilteredBidRequestsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3106,8 +3106,8 @@ export const listBiddersAccountsFilterSetsFilteredBids: API.PaginatedOperationMe
   GcpOpContext,
   ListFilteredBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<ListBiddersAccountsFilterSetsFilteredBidsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListFilteredBidsResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListBiddersAccountsFilterSetsFilteredBidsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<ListFilteredBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3131,11 +3131,11 @@ export const listBiddersAccountsFilterSetsFilteredBidsCreatives: API.PaginatedOp
   ListCreativeStatusBreakdownByCreativeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1600,
-    __c50,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsFilteredBidsCreativesRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
+  output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3159,11 +3159,11 @@ export const listBiddersAccountsFilterSetsFilteredBidsDetails: API.PaginatedOper
   ListCreativeStatusBreakdownByDetailResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1664,
-    __c52,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsFilteredBidsDetailsRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
+  output: __S(1794, __c56, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3187,11 +3187,11 @@ export const listBiddersAccountsFilterSetsImpressionMetrics: API.PaginatedOperat
   ListImpressionMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1728,
-    __c54,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsImpressionMetricsRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<ListImpressionMetricsResponse>,
+  output: __S(1858, __c58, 2) as any as S.Schema<ListImpressionMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3214,8 +3214,8 @@ export const listBiddersAccountsFilterSetsLosingBids: API.PaginatedOperationMeth
   GcpOpContext,
   ListLosingBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListBiddersAccountsFilterSetsLosingBidsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListLosingBidsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListBiddersAccountsFilterSetsLosingBidsRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<ListLosingBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3239,11 +3239,11 @@ export const listBiddersAccountsFilterSetsNonBillableWinningBids: API.PaginatedO
   ListNonBillableWinningBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1824,
-    __c57,
+    1952,
+    __c61,
     0,
   ) as any as S.Schema<ListBiddersAccountsFilterSetsNonBillableWinningBidsRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
+  output: __S(1986, __c62, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3262,7 +3262,7 @@ export const listBiddersFilterSets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilterSetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ListBiddersFilterSetsRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListBiddersFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3286,7 +3286,7 @@ export const listBiddersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBidMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ListBiddersFilterSetsBidMetricsRequest>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListBiddersFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3310,8 +3310,8 @@ export const listBiddersFilterSetsBidResponseErrors: API.PaginatedOperationMetho
   GcpOpContext,
   ListBidResponseErrorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListBiddersFilterSetsBidResponseErrorsRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<ListBidResponseErrorsResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListBiddersFilterSetsBidResponseErrorsRequest>,
+  output: __S(1440, __c45, 0) as any as S.Schema<ListBidResponseErrorsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3335,11 +3335,11 @@ export const listBiddersFilterSetsBidResponsesWithoutBids: API.PaginatedOperatio
   ListBidResponsesWithoutBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2208,
-    __c69,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<ListBiddersFilterSetsBidResponsesWithoutBidsRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
+  output: __S(1506, __c47, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3362,8 +3362,8 @@ export const listBiddersFilterSetsFilteredBidRequests: API.PaginatedOperationMet
   GcpOpContext,
   ListFilteredBidRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidRequestsRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<ListFilteredBidRequestsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidRequestsRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ListFilteredBidRequestsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3386,8 +3386,8 @@ export const listBiddersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilteredBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListFilteredBidsResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<ListFilteredBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3410,8 +3410,8 @@ export const listBiddersFilterSetsFilteredBidsCreatives: API.PaginatedOperationM
   GcpOpContext,
   ListCreativeStatusBreakdownByCreativeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsCreativesRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsCreativesRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3434,8 +3434,8 @@ export const listBiddersFilterSetsFilteredBidsDetails: API.PaginatedOperationMet
   GcpOpContext,
   ListCreativeStatusBreakdownByDetailResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsDetailsRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsDetailsRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3458,8 +3458,8 @@ export const listBiddersFilterSetsImpressionMetrics: API.PaginatedOperationMetho
   GcpOpContext,
   ListImpressionMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ListBiddersFilterSetsImpressionMetricsRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<ListImpressionMetricsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListBiddersFilterSetsImpressionMetricsRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<ListImpressionMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3482,8 +3482,8 @@ export const listBiddersFilterSetsLosingBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLosingBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ListBiddersFilterSetsLosingBidsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListLosingBidsResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<ListBiddersFilterSetsLosingBidsRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<ListLosingBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3506,8 +3506,8 @@ export const listBiddersFilterSetsNonBillableWinningBids: API.PaginatedOperation
   GcpOpContext,
   ListNonBillableWinningBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ListBiddersFilterSetsNonBillableWinningBidsRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ListBiddersFilterSetsNonBillableWinningBidsRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3526,7 +3526,7 @@ export const listBuyersFilterSets: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilterSetsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ListBuyersFilterSetsRequest>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListBuyersFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3550,7 +3550,7 @@ export const listBuyersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBidMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ListBuyersFilterSetsBidMetricsRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ListBuyersFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3574,8 +3574,8 @@ export const listBuyersFilterSetsBidResponseErrors: API.PaginatedOperationMethod
   GcpOpContext,
   ListBidResponseErrorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<ListBuyersFilterSetsBidResponseErrorsRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<ListBidResponseErrorsResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ListBuyersFilterSetsBidResponseErrorsRequest>,
+  output: __S(1440, __c45, 0) as any as S.Schema<ListBidResponseErrorsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3598,8 +3598,8 @@ export const listBuyersFilterSetsBidResponsesWithoutBids: API.PaginatedOperation
   GcpOpContext,
   ListBidResponsesWithoutBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ListBuyersFilterSetsBidResponsesWithoutBidsRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ListBuyersFilterSetsBidResponsesWithoutBidsRequest>,
+  output: __S(1506, __c47, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3622,8 +3622,8 @@ export const listBuyersFilterSetsFilteredBidRequests: API.PaginatedOperationMeth
   GcpOpContext,
   ListFilteredBidRequestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidRequestsRequest>,
-  output: __S(1410, __c44, 2) as any as S.Schema<ListFilteredBidRequestsResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidRequestsRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ListFilteredBidRequestsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3646,8 +3646,8 @@ export const listBuyersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListFilteredBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListFilteredBidsResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<ListFilteredBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3670,8 +3670,8 @@ export const listBuyersFilterSetsFilteredBidsCreatives: API.PaginatedOperationMe
   GcpOpContext,
   ListCreativeStatusBreakdownByCreativeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsCreativesRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsCreativesRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3694,8 +3694,8 @@ export const listBuyersFilterSetsFilteredBidsDetails: API.PaginatedOperationMeth
   GcpOpContext,
   ListCreativeStatusBreakdownByDetailResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsDetailsRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsDetailsRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3718,8 +3718,8 @@ export const listBuyersFilterSetsImpressionMetrics: API.PaginatedOperationMethod
   GcpOpContext,
   ListImpressionMetricsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListBuyersFilterSetsImpressionMetricsRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<ListImpressionMetricsResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListBuyersFilterSetsImpressionMetricsRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<ListImpressionMetricsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3742,8 +3742,8 @@ export const listBuyersFilterSetsLosingBids: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLosingBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ListBuyersFilterSetsLosingBidsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListLosingBidsResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ListBuyersFilterSetsLosingBidsRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<ListLosingBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3766,8 +3766,8 @@ export const listBuyersFilterSetsNonBillableWinningBids: API.PaginatedOperationM
   GcpOpContext,
   ListNonBillableWinningBidsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ListBuyersFilterSetsNonBillableWinningBidsRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ListBuyersFilterSetsNonBillableWinningBidsRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3791,8 +3791,8 @@ export const pauseAccountsFinalizedProposals: API.OperationMethod<
   PauseAccountsFinalizedProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2977, __c93, 1) as any as S.Schema<PauseAccountsFinalizedProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3105, __c97, 1) as any as S.Schema<PauseAccountsFinalizedProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3815,8 +3815,8 @@ export const pauseAccountsProposals: API.OperationMethod<
   PauseAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3009, __c94, 1) as any as S.Schema<PauseAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3137, __c98, 1) as any as S.Schema<PauseAccountsProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3839,8 +3839,8 @@ export const removeAccountsCreativesDealAssociations: API.OperationMethod<
   RemoveAccountsCreativesDealAssociationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<RemoveAccountsCreativesDealAssociationsRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  input: __S(3168, __c99, 0) as any as S.Schema<RemoveAccountsCreativesDealAssociationsRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3863,8 +3863,8 @@ export const resumeAccountsFinalizedProposals: API.OperationMethod<
   ResumeAccountsFinalizedProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ResumeAccountsFinalizedProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ResumeAccountsFinalizedProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3887,8 +3887,8 @@ export const resumeAccountsProposals: API.OperationMethod<
   ResumeAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ResumeAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ResumeAccountsProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3911,8 +3911,8 @@ export const stopWatchingAccountsCreatives: API.OperationMethod<
   StopWatchingAccountsCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<StopWatchingAccountsCreativesRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  input: __S(3264, __c102, 0) as any as S.Schema<StopWatchingAccountsCreativesRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3935,7 +3935,7 @@ export const updateAccountsClients: API.OperationMethod<
   UpdateAccountsClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<UpdateAccountsClientsRequest>,
+  input: __S(3296, __c103, 0) as any as S.Schema<UpdateAccountsClientsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<Client>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3959,7 +3959,7 @@ export const updateAccountsClientsUsers: API.OperationMethod<
   UpdateAccountsClientsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<UpdateAccountsClientsUsersRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateAccountsClientsUsersRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<ClientUser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -3983,7 +3983,7 @@ export const updateAccountsCreatives: API.OperationMethod<
   UpdateAccountsCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<UpdateAccountsCreativesRequest>,
+  input: __S(3392, __c106, 0) as any as S.Schema<UpdateAccountsCreativesRequest>,
   output: __S(210, __c6, 18) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -4007,8 +4007,8 @@ export const updateAccountsProposals: API.OperationMethod<
   UpdateAccountsProposalsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<UpdateAccountsProposalsRequest>,
-  output: __S(2104, __c65, 24) as any as S.Schema<Proposal>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateAccountsProposalsRequest>,
+  output: __S(2232, __c69, 24) as any as S.Schema<Proposal>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4031,8 +4031,8 @@ export const watchAccountsCreatives: API.OperationMethod<
   WatchAccountsCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3329, __c104, 1) as any as S.Schema<WatchAccountsCreativesRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Empty>,
+  input: __S(3457, __c108, 1) as any as S.Schema<WatchAccountsCreativesRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4066,15 +4066,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entityName: S.optional(S.String),
-          clientAccountId: S.optional(S.String),
-          visibleToSeller: S.optional(S.Boolean),
-          role: S.optional(S.String),
-          partnerClientId: S.optional(S.String),
           status: S.optional(S.String),
+          entityName: S.optional(S.String),
           entityType: S.optional(S.String),
-          entityId: S.optional(S.String),
+          partnerClientId: S.optional(S.String),
+          role: S.optional(S.String),
           clientName: S.optional(S.String),
+          clientAccountId: S.optional(S.String),
+          entityId: S.optional(S.String),
+          visibleToSeller: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Client" });
   }
@@ -4104,9 +4104,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          invitationId: S.optional(S.String),
-          clientAccountId: S.optional(S.String),
           email: S.optional(S.String),
+          clientAccountId: S.optional(S.String),
+          invitationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientUserInvitation" });
   }
@@ -4142,153 +4142,153 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          details: S.optional(__S(2080, __c65, 0)),
+          reason: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Image" });
+      ).annotate({ identifier: "Disapproval" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          headline: S.optional(S.String),
-          appIcon: S.optional(__S(192, __c6, 0)),
-          clickTrackingUrl: S.optional(S.String),
-          clickLinkUrl: S.optional(S.String),
-          image: S.optional(__S(192, __c6, 0)),
-          starRating: S.optional(S.Number),
-          advertiserName: S.optional(S.String),
-          videoUrl: S.optional(S.String),
-          priceDisplayText: S.optional(S.String),
-          logo: S.optional(__S(192, __c6, 0)),
-          body: S.optional(S.String),
-          callToAction: S.optional(S.String),
-          storeUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NativeContent" });
+      return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          videoUrl: S.optional(S.String),
-          videoVastXml: S.optional(S.String),
+          securities: S.optional(__S(2112, __c66, 0)),
         }),
-      ).annotate({ identifier: "VideoContent" });
+      ).annotate({ identifier: "SecurityContext" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          geoCriteriaIds: S.optional(__S(160, __c5, 0)),
+          auctionTypes: S.optional(__S(2112, __c66, 0)),
         }),
-      ).annotate({ identifier: "LocationContext" });
+      ).annotate({ identifier: "AuctionContext" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(__S(1984, __c62, 0)),
+          platforms: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "PlatformContext" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          appTypes: S.optional(__S(1984, __c62, 0)),
+          appTypes: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "AppContext" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          auctionTypes: S.optional(__S(1984, __c62, 0)),
+          geoCriteriaIds: S.optional(__S(160, __c5, 0)),
         }),
-      ).annotate({ identifier: "AuctionContext" });
+      ).annotate({ identifier: "LocationContext" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          securities: S.optional(__S(1984, __c62, 0)),
-        }),
-      ).annotate({ identifier: "SecurityContext" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(__S(195, __c6, 3)),
+          securityType: S.optional(__S(194, __c6, 2)),
+          all: S.optional(S.String),
+          auctionType: S.optional(__S(195, __c6, 3)),
           platform: S.optional(__S(196, __c6, 4)),
           appType: S.optional(__S(197, __c6, 5)),
-          all: S.optional(S.String),
-          auctionType: S.optional(__S(198, __c6, 6)),
-          securityType: S.optional(__S(199, __c6, 7)),
+          location: S.optional(__S(198, __c6, 6)),
         }),
       ).annotate({ identifier: "ServingContext" });
+    case 8:
+      return S.Array(__S(199, __c6, 7));
     case 9:
-      return S.Array(__S(200, __c6, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          contexts: S.optional(__S(201, __c6, 9)),
-          details: S.optional(__S(1952, __c61, 0)),
+          disapproval: S.optional(__S(192, __c6, 0)),
+          disapprovalReasons: S.optional(__S(193, __c6, 1)),
+          status: S.optional(S.String),
+          contexts: S.optional(__S(200, __c6, 8)),
         }),
-      ).annotate({ identifier: "Correction" });
+      ).annotate({ identifier: "ServingRestriction" });
+    case 10:
+      return S.Array(__S(201, __c6, 9));
     case 11:
-      return S.Array(__S(202, __c6, 10));
+      return S.suspend(() =>
+        S.Struct({
+          height: S.optional(S.Number),
+          width: S.optional(S.Number),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Image" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(1952, __c61, 0)),
-          reason: S.optional(S.String),
+          headline: S.optional(S.String),
+          body: S.optional(S.String),
+          callToAction: S.optional(S.String),
+          videoUrl: S.optional(S.String),
+          priceDisplayText: S.optional(S.String),
+          clickLinkUrl: S.optional(S.String),
+          clickTrackingUrl: S.optional(S.String),
+          appIcon: S.optional(__S(203, __c6, 11)),
+          advertiserName: S.optional(S.String),
+          storeUrl: S.optional(S.String),
+          starRating: S.optional(S.Number),
+          logo: S.optional(__S(203, __c6, 11)),
+          image: S.optional(__S(203, __c6, 11)),
         }),
-      ).annotate({ identifier: "Disapproval" });
+      ).annotate({ identifier: "NativeContent" });
     case 13:
-      return S.Array(__S(204, __c6, 12));
+      return S.suspend(() =>
+        S.Struct({
+          hasUnidentifiedProvider: S.optional(S.Boolean),
+          detectedProviderIds: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "AdTechnologyProviders" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          disapproval: S.optional(__S(204, __c6, 12)),
-          disapprovalReasons: S.optional(__S(205, __c6, 13)),
-          contexts: S.optional(__S(201, __c6, 9)),
-          status: S.optional(S.String),
+          details: S.optional(__S(2080, __c65, 0)),
+          type: S.optional(S.String),
+          contexts: S.optional(__S(200, __c6, 8)),
         }),
-      ).annotate({ identifier: "ServingRestriction" });
+      ).annotate({ identifier: "Correction" });
     case 15:
       return S.Array(__S(206, __c6, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
+          height: S.optional(S.Number),
           snippet: S.optional(S.String),
           width: S.optional(S.Number),
-          height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HtmlContent" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          hasUnidentifiedProvider: S.optional(S.Boolean),
-          detectedProviderIds: S.optional(__S(1952, __c61, 0)),
+          videoVastXml: S.optional(S.String),
+          videoUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AdTechnologyProviders" });
+      ).annotate({ identifier: "VideoContent" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          detectedAdvertiserIds: S.optional(__S(1952, __c61, 0)),
-          impressionTrackingUrls: S.optional(__S(1952, __c61, 0)),
-          detectedProductCategories: S.optional(__S(160, __c5, 0)),
-          native: S.optional(__S(193, __c6, 1)),
-          video: S.optional(__S(194, __c6, 2)),
-          clickThroughUrls: S.optional(__S(1952, __c61, 0)),
-          restrictedCategories: S.optional(__S(1984, __c62, 0)),
-          version: S.optional(S.Number),
-          detectedSensitiveCategories: S.optional(__S(160, __c5, 0)),
-          adChoicesDestinationUrl: S.optional(S.String),
-          advertiserName: S.optional(S.String),
-          detectedLanguages: S.optional(__S(1952, __c61, 0)),
-          corrections: S.optional(__S(203, __c6, 11)),
-          dealsStatus: S.optional(S.String),
-          agencyId: S.optional(S.String),
-          attributes: S.optional(__S(1984, __c62, 0)),
-          openAuctionStatus: S.optional(S.String),
-          creativeId: S.optional(S.String),
-          apiUpdateTime: S.optional(S.String),
-          declaredClickThroughUrls: S.optional(__S(1952, __c61, 0)),
-          servingRestrictions: S.optional(__S(207, __c6, 15)),
-          detectedDomains: S.optional(__S(1952, __c61, 0)),
-          accountId: S.optional(S.String),
-          html: S.optional(__S(208, __c6, 16)),
+          restrictedCategories: S.optional(__S(2112, __c66, 0)),
           vendorIds: S.optional(__S(160, __c5, 0)),
-          adTechnologyProviders: S.optional(__S(209, __c6, 17)),
+          attributes: S.optional(__S(2112, __c66, 0)),
+          detectedSensitiveCategories: S.optional(__S(160, __c5, 0)),
+          apiUpdateTime: S.optional(S.String),
+          detectedAdvertiserIds: S.optional(__S(2080, __c65, 0)),
+          agencyId: S.optional(S.String),
+          impressionTrackingUrls: S.optional(__S(2080, __c65, 0)),
+          declaredClickThroughUrls: S.optional(__S(2080, __c65, 0)),
+          servingRestrictions: S.optional(__S(202, __c6, 10)),
+          native: S.optional(__S(204, __c6, 12)),
+          advertiserName: S.optional(S.String),
+          openAuctionStatus: S.optional(S.String),
+          adTechnologyProviders: S.optional(__S(205, __c6, 13)),
+          accountId: S.optional(S.String),
+          detectedLanguages: S.optional(__S(2080, __c65, 0)),
+          adChoicesDestinationUrl: S.optional(S.String),
+          dealsStatus: S.optional(S.String),
+          creativeId: S.optional(S.String),
+          corrections: S.optional(__S(207, __c6, 15)),
+          detectedProductCategories: S.optional(__S(160, __c5, 0)),
+          clickThroughUrls: S.optional(__S(2080, __c65, 0)),
+          html: S.optional(__S(208, __c6, 16)),
+          detectedDomains: S.optional(__S(2080, __c65, 0)),
+          version: S.optional(S.Number),
+          video: S.optional(__S(209, __c6, 17)),
         }),
       ).annotate({ identifier: "Creative" });
   }
@@ -4298,7 +4298,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2104, __c65, 24),
+          __S(2232, __c69, 24),
           S.Struct({
             accountId: S.String.pipe(T.Label()),
           }),
@@ -4344,9 +4344,9 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          month: S.optional(S.Number),
           year: S.optional(S.Number),
           day: S.optional(S.Number),
-          month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Adexchangebuyer2_Date" });
     case 2:
@@ -4365,20 +4365,20 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          dealId: S.optional(S.String),
-          sellerNetworkIds: S.optional(__S(160, __c5, 0)),
-          breakdownDimensions: S.optional(__S(1984, __c62, 0)),
-          timeSeriesGranularity: S.optional(S.String),
           creativeId: S.optional(S.String),
-          publisherIdentifiers: S.optional(__S(1952, __c61, 0)),
-          formats: S.optional(__S(1984, __c62, 0)),
           format: S.optional(S.String),
           relativeDateRange: S.optional(__S(288, __c9, 0)),
-          absoluteDateRange: S.optional(__S(290, __c9, 2)),
           environment: S.optional(S.String),
+          absoluteDateRange: S.optional(__S(290, __c9, 2)),
+          publisherIdentifiers: S.optional(__S(2080, __c65, 0)),
+          dealId: S.optional(S.String),
+          platforms: S.optional(__S(2112, __c66, 0)),
           realtimeTimeRange: S.optional(__S(291, __c9, 3)),
-          platforms: S.optional(__S(1984, __c62, 0)),
+          sellerNetworkIds: S.optional(__S(160, __c5, 0)),
+          breakdownDimensions: S.optional(__S(2112, __c66, 0)),
+          name: S.optional(S.String),
+          formats: S.optional(__S(2112, __c66, 0)),
+          timeSeriesGranularity: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilterSet" });
   }
@@ -4390,8 +4390,8 @@ function __c10(j: number): any {
         S.Extend(
           __S(292, __c9, 4),
           S.Struct({
-            isTransient: S.optional(S.Boolean.pipe(T.Query())),
             ownerName: S.String.pipe(T.Label()),
+            isTransient: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4493,9 +4493,9 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          invitationId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
           clientAccountId: S.String.pipe(T.Label()),
+          invitationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4530,9 +4530,9 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientAccountId: S.optional(S.String),
-          userId: S.optional(S.String),
-          status: S.optional(S.String),
           email: S.optional(S.String),
+          status: S.optional(S.String),
+          userId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientUser" });
   }
@@ -4577,20 +4577,20 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           availableStartTime: S.optional(S.String),
-          seller: S.optional(__S(2016, __c63, 0)),
-          publisherProfileId: S.optional(S.String),
-          terms: S.optional(__S(2069, __c64, 21)),
-          creatorContacts: S.optional(__S(2049, __c64, 1)),
-          webPropertyCode: S.optional(S.String),
+          syndicationProduct: S.optional(S.String),
+          creatorContacts: S.optional(__S(2177, __c68, 1)),
+          productId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          hasCreatorSignedOff: S.optional(S.Boolean),
+          targetingCriterion: S.optional(__S(2197, __c68, 21)),
+          seller: S.optional(__S(2144, __c67, 0)),
           displayName: S.optional(S.String),
-          productId: S.optional(S.String),
-          targetingCriterion: S.optional(__S(2061, __c64, 13)),
-          productRevision: S.optional(S.String),
           availableEndTime: S.optional(S.String),
-          syndicationProduct: S.optional(S.String),
+          publisherProfileId: S.optional(S.String),
+          terms: S.optional(__S(2186, __c68, 10)),
+          webPropertyCode: S.optional(S.String),
+          productRevision: S.optional(S.String),
+          hasCreatorSignedOff: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Product" });
   }
@@ -4600,8 +4600,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposalId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
+          proposalId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4617,8 +4617,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publisherProfileId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
+          publisherProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4634,9 +4634,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           externalAppId: S.optional(S.String),
           appStore: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublisherProfileMobileApplication" });
     case 1:
@@ -4644,23 +4644,23 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isParent: S.optional(S.Boolean),
-          seller: S.optional(__S(2016, __c63, 0)),
-          samplePageUrl: S.optional(S.String),
-          googlePlusUrl: S.optional(S.String),
-          programmaticDealsContact: S.optional(S.String),
+          logoUrl: S.optional(S.String),
+          audienceDescription: S.optional(S.String),
+          topHeadlines: S.optional(__S(2080, __c65, 0)),
+          mobileApps: S.optional(__S(769, __c24, 1)),
           overview: S.optional(S.String),
+          isParent: S.optional(S.Boolean),
+          domains: S.optional(__S(2080, __c65, 0)),
+          rateCardInfoUrl: S.optional(S.String),
+          samplePageUrl: S.optional(S.String),
           displayName: S.optional(S.String),
           publisherProfileId: S.optional(S.String),
-          buyerPitchStatement: S.optional(S.String),
           mediaKitUrl: S.optional(S.String),
-          logoUrl: S.optional(S.String),
-          rateCardInfoUrl: S.optional(S.String),
-          topHeadlines: S.optional(__S(1952, __c61, 0)),
-          mobileApps: S.optional(__S(769, __c24, 1)),
+          googlePlusUrl: S.optional(S.String),
+          buyerPitchStatement: S.optional(S.String),
           directDealsContact: S.optional(S.String),
-          audienceDescription: S.optional(S.String),
-          domains: S.optional(__S(1952, __c61, 0)),
+          programmaticDealsContact: S.optional(S.String),
+          seller: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "PublisherProfile" });
   }
@@ -4718,10 +4718,10 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partnerClientId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
+          partnerClientId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          accountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4735,8 +4735,8 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           clients: S.optional(__S(897, __c28, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListClientsResponse" });
   }
@@ -4746,9 +4746,9 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           clientAccountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4763,8 +4763,8 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           invitations: S.optional(__S(929, __c29, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListClientUserInvitationsResponse" });
   }
@@ -4774,10 +4774,10 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientAccountId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          clientAccountId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4803,8 +4803,8 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4830,11 +4830,11 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           creativeId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4844,7 +4844,7 @@ function __c32(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsCreativesDealAssociationsRequest" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4860,9 +4860,9 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filterSyntax: S.optional(S.String.pipe(T.Query())),
+          accountId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4877,7 +4877,7 @@ function __c33(j: number): any {
 function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2104, __c65, 24));
+      return S.Array(__S(2232, __c69, 24));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4892,10 +4892,10 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           accountId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4920,11 +4920,11 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSyntax: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4941,8 +4941,8 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          accountId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          accountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4968,8 +4968,8 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           ownerName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4987,8 +4987,8 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           filterSets: S.optional(__S(1248, __c39, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFilterSetsResponse" });
   }
@@ -4998,8 +4998,8 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5030,8 +5030,8 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          publisherIdentifier: S.optional(S.String),
           timeInterval: S.optional(__S(1313, __c41, 1)),
+          publisherIdentifier: S.optional(S.String),
         }),
       ).annotate({ identifier: "RowDimensions" });
   }
@@ -5041,14 +5041,14 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reachedQueries: S.optional(__S(1312, __c41, 0)),
-          bids: S.optional(__S(1312, __c41, 0)),
-          billedImpressions: S.optional(__S(1312, __c41, 0)),
-          impressionsWon: S.optional(__S(1312, __c41, 0)),
-          viewableImpressions: S.optional(__S(1312, __c41, 0)),
-          rowDimensions: S.optional(__S(1314, __c41, 2)),
-          measurableImpressions: S.optional(__S(1312, __c41, 0)),
           bidsInAuction: S.optional(__S(1312, __c41, 0)),
+          impressionsWon: S.optional(__S(1312, __c41, 0)),
+          billedImpressions: S.optional(__S(1312, __c41, 0)),
+          reachedQueries: S.optional(__S(1312, __c41, 0)),
+          rowDimensions: S.optional(__S(1314, __c41, 2)),
+          viewableImpressions: S.optional(__S(1312, __c41, 0)),
+          bids: S.optional(__S(1312, __c41, 0)),
+          measurableImpressions: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "BidMetricsRow" });
     case 1:
@@ -5056,8 +5056,8 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           bidMetricsRows: S.optional(__S(1345, __c42, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBidMetricsResponse" });
   }
@@ -5067,8 +5067,8 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5085,14 +5085,18 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          impressionCount: S.optional(__S(1312, __c41, 0)),
-          calloutStatusId: S.optional(S.Number),
           rowDimensions: S.optional(__S(1314, __c41, 2)),
+          calloutStatusId: S.optional(S.Number),
+          impressionCount: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "CalloutStatusRow" });
     case 1:
       return S.Array(__S(1408, __c44, 0));
-    case 2:
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           calloutStatusRows: S.optional(__S(1409, __c44, 1)),
@@ -5101,13 +5105,13 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListBidResponseErrorsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5119,35 +5123,35 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsBidResponsesWithoutBidsRequest" });
   }
 }
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          impressionCount: S.optional(__S(1312, __c41, 0)),
-          rowDimensions: S.optional(__S(1314, __c41, 2)),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BidResponseWithoutBidsStatusRow" });
-    case 1:
-      return S.Array(__S(1472, __c46, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          bidResponseWithoutBidsStatusRows: S.optional(__S(1473, __c46, 1)),
-        }),
-      ).annotate({ identifier: "ListBidResponsesWithoutBidsResponse" });
-  }
-}
 function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(S.String),
+          impressionCount: S.optional(__S(1312, __c41, 0)),
+          rowDimensions: S.optional(__S(1314, __c41, 2)),
+        }),
+      ).annotate({ identifier: "BidResponseWithoutBidsStatusRow" });
+    case 1:
+      return S.Array(__S(1504, __c47, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bidResponseWithoutBidsStatusRows: S.optional(__S(1505, __c47, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListBidResponsesWithoutBidsResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5158,14 +5162,25 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsFilteredBidRequestsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          calloutStatusRows: S.optional(__S(1409, __c44, 1)),
+        }),
+      ).annotate({ identifier: "ListFilteredBidRequestsResponse" });
+  }
+}
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5176,36 +5191,40 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsFilteredBidsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rowDimensions: S.optional(__S(1314, __c41, 2)),
           bidCount: S.optional(__S(1312, __c41, 0)),
           creativeStatusId: S.optional(S.Number),
+          rowDimensions: S.optional(__S(1314, __c41, 2)),
         }),
       ).annotate({ identifier: "CreativeStatusRow" });
     case 1:
-      return S.Array(__S(1568, __c49, 0));
-    case 2:
+      return S.Array(__S(1632, __c51, 0));
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          creativeStatusRows: S.optional(__S(1569, __c49, 1)),
+          creativeStatusRows: S.optional(__S(1633, __c51, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFilteredBidsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           creativeStatusId: S.Number.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5216,36 +5235,36 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsFilteredBidsCreativesRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creativeId: S.optional(S.String),
           rowDimensions: S.optional(__S(1314, __c41, 2)),
           bidCount: S.optional(__S(1312, __c41, 0)),
+          creativeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilteredBidCreativeRow" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(1728, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          filteredBidCreativeRows: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
-          filteredBidCreativeRows: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "ListCreativeStatusBreakdownByCreativeResponse" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           creativeStatusId: S.Number.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5256,37 +5275,37 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsFilteredBidsDetailsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          bidCount: S.optional(__S(1312, __c41, 0)),
           detailId: S.optional(S.Number),
           detail: S.optional(S.String),
           rowDimensions: S.optional(__S(1314, __c41, 2)),
-          bidCount: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "FilteredBidDetailRow" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1792, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
+          filteredBidDetailRows: S.optional(__S(1793, __c56, 1)),
           detailType: S.optional(S.String),
-          filteredBidDetailRows: S.optional(__S(1697, __c53, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCreativeStatusBreakdownByDetailResponse" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5297,37 +5316,37 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsImpressionMetricsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          availableImpressions: S.optional(__S(1312, __c41, 0)),
           inventoryMatches: S.optional(__S(1312, __c41, 0)),
-          successfulResponses: S.optional(__S(1312, __c41, 0)),
           bidRequests: S.optional(__S(1312, __c41, 0)),
+          successfulResponses: S.optional(__S(1312, __c41, 0)),
           rowDimensions: S.optional(__S(1314, __c41, 2)),
+          availableImpressions: S.optional(__S(1312, __c41, 0)),
           responsesWithBids: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "ImpressionMetricsRow" });
     case 1:
-      return S.Array(__S(1760, __c55, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          impressionMetricsRows: S.optional(__S(1761, __c55, 1)),
+          impressionMetricsRows: S.optional(__S(1857, __c58, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListImpressionMetricsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5339,14 +5358,25 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsLosingBidsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
+          creativeStatusRows: S.optional(__S(1633, __c51, 1)),
+        }),
+      ).annotate({ identifier: "ListLosingBidsResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5357,28 +5387,28 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ListBiddersAccountsFilterSetsNonBillableWinningBidsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          bidCount: S.optional(__S(1312, __c41, 0)),
           status: S.optional(S.String),
           rowDimensions: S.optional(__S(1314, __c41, 2)),
-          bidCount: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "NonBillableWinningBidStatusRow" });
     case 1:
-      return S.Array(__S(1856, __c58, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          nonBillableWinningBidStatusRows: S.optional(__S(1857, __c58, 1)),
+          nonBillableWinningBidStatusRows: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "ListNonBillableWinningBidsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5389,7 +5419,7 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1888, __c59, 0),
+          __S(2016, __c63, 0),
           S.Struct({
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
@@ -5404,44 +5434,44 @@ function __c59(j: number): any {
       ).annotate({ identifier: "AcceptAccountsProposalsRequest" });
   }
 }
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
           proposalRevision: S.optional(S.String),
-          noteId: S.optional(S.String),
           note: S.optional(S.String),
+          createTime: S.optional(S.String),
           creatorRole: S.optional(S.String),
+          noteId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Note" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c62(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c63(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
           subAccountId: S.optional(S.String),
+          accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Seller" });
   }
 }
-function __c64(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5451,7 +5481,7 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ContactInformation" });
     case 1:
-      return S.Array(__S(2048, __c64, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5461,136 +5491,136 @@ function __c64(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          units: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          nanos: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Money" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.optional(__S(2179, __c68, 3)),
+          pricingType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Price" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          price: S.optional(__S(2180, __c68, 4)),
+          buyer: S.optional(__S(2178, __c68, 2)),
+          advertiserIds: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "PricePerBuyer" });
+    case 6:
+      return S.Array(__S(2181, __c68, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          reservePricesPerBuyer: S.optional(__S(2182, __c68, 6)),
+          autoOptimizePrivateAuction: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "NonGuaranteedAuctionTerms" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          fixedPrices: S.optional(__S(2182, __c68, 6)),
+        }),
+      ).annotate({ identifier: "NonGuaranteedFixedPriceTerms" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          fixedPrices: S.optional(__S(2182, __c68, 6)),
+          minimumDailyLooks: S.optional(S.String),
+          guaranteedImpressions: S.optional(S.String),
+          percentShareOfVoice: S.optional(S.String),
+          impressionCap: S.optional(S.String),
+          guaranteedLooks: S.optional(S.String),
+          reservationType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GuaranteedFixedPriceTerms" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          estimatedImpressionsPerDay: S.optional(S.String),
+          nonGuaranteedAuctionTerms: S.optional(__S(2183, __c68, 7)),
+          description: S.optional(S.String),
+          nonGuaranteedFixedPriceTerms: S.optional(__S(2184, __c68, 8)),
+          sellerTimeZone: S.optional(S.String),
+          guaranteedFixedPriceTerms: S.optional(__S(2185, __c68, 9)),
+          estimatedGrossSpend: S.optional(__S(2180, __c68, 4)),
+          brandingType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DealTerms" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TimeOfDay" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          dayOfWeek: S.optional(S.String),
+          endTime: S.optional(__S(2187, __c68, 11)),
+          startTime: S.optional(__S(2187, __c68, 11)),
+        }),
+      ).annotate({ identifier: "DayPart" });
+    case 13:
+      return S.Array(__S(2188, __c68, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          timeZoneType: S.optional(S.String),
+          dayParts: S.optional(__S(2189, __c68, 13)),
+        }),
+      ).annotate({ identifier: "DayPartTargeting" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
           width: S.optional(S.Number),
           height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Size" });
-    case 4:
-      return S.Array(__S(2051, __c64, 3));
-    case 5:
+    case 16:
+      return S.Array(__S(2191, __c68, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
+          companionSizes: S.optional(__S(2192, __c68, 16)),
           creativeSizeType: S.optional(S.String),
+          size: S.optional(__S(2191, __c68, 15)),
+          allowedFormats: S.optional(__S(2112, __c66, 0)),
           skippableAdType: S.optional(S.String),
           nativeTemplate: S.optional(S.String),
-          size: S.optional(__S(2051, __c64, 3)),
-          companionSizes: S.optional(__S(2052, __c64, 4)),
-          allowedFormats: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "CreativeSize" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          nanos: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TimeOfDay" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(__S(2054, __c64, 6)),
-          endTime: S.optional(__S(2054, __c64, 6)),
-          dayOfWeek: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DayPart" });
-    case 8:
-      return S.Array(__S(2055, __c64, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          dayParts: S.optional(__S(2056, __c64, 8)),
-          timeZoneType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DayPartTargeting" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          longValue: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          creativeSizeValue: S.optional(__S(2053, __c64, 5)),
-          dayPartTargetingValue: S.optional(__S(2057, __c64, 9)),
-        }),
-      ).annotate({ identifier: "TargetingValue" });
-    case 11:
-      return S.Array(__S(2058, __c64, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          inclusions: S.optional(__S(2059, __c64, 11)),
-          key: S.optional(S.String),
-          exclusions: S.optional(__S(2059, __c64, 11)),
-        }),
-      ).annotate({ identifier: "TargetingCriteria" });
-    case 13:
-      return S.Array(__S(2060, __c64, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          units: S.optional(S.String),
-          nanos: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Money" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(__S(2062, __c64, 14)),
-          pricingType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Price" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          price: S.optional(__S(2063, __c64, 15)),
-          buyer: S.optional(__S(2050, __c64, 2)),
-          advertiserIds: S.optional(__S(1952, __c61, 0)),
-        }),
-      ).annotate({ identifier: "PricePerBuyer" });
-    case 17:
-      return S.Array(__S(2064, __c64, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          impressionCap: S.optional(S.String),
-          percentShareOfVoice: S.optional(S.String),
-          guaranteedLooks: S.optional(S.String),
-          reservationType: S.optional(S.String),
-          guaranteedImpressions: S.optional(S.String),
-          minimumDailyLooks: S.optional(S.String),
-          fixedPrices: S.optional(__S(2065, __c64, 17)),
+          stringValue: S.optional(S.String),
+          dayPartTargetingValue: S.optional(__S(2190, __c68, 14)),
+          longValue: S.optional(S.String),
+          creativeSizeValue: S.optional(__S(2193, __c68, 17)),
         }),
-      ).annotate({ identifier: "GuaranteedFixedPriceTerms" });
+      ).annotate({ identifier: "TargetingValue" });
     case 19:
-      return S.suspend(() =>
-        S.Struct({
-          reservePricesPerBuyer: S.optional(__S(2065, __c64, 17)),
-          autoOptimizePrivateAuction: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "NonGuaranteedAuctionTerms" });
+      return S.Array(__S(2194, __c68, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          fixedPrices: S.optional(__S(2065, __c64, 17)),
+          inclusions: S.optional(__S(2195, __c68, 19)),
+          exclusions: S.optional(__S(2195, __c68, 19)),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NonGuaranteedFixedPriceTerms" });
+      ).annotate({ identifier: "TargetingCriteria" });
     case 21:
-      return S.suspend(() =>
-        S.Struct({
-          guaranteedFixedPriceTerms: S.optional(__S(2066, __c64, 18)),
-          nonGuaranteedAuctionTerms: S.optional(__S(2067, __c64, 19)),
-          brandingType: S.optional(S.String),
-          description: S.optional(S.String),
-          estimatedImpressionsPerDay: S.optional(S.String),
-          nonGuaranteedFixedPriceTerms: S.optional(__S(2068, __c64, 20)),
-          estimatedGrossSpend: S.optional(__S(2063, __c64, 15)),
-          sellerTimeZone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DealTerms" });
+      return S.Array(__S(2196, __c68, 20));
   }
 }
-function __c65(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5601,205 +5631,205 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          maxImpressions: S.optional(S.Number),
+          numTimeUnits: S.optional(S.Number),
+          timeUnitType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FrequencyCap" });
+    case 2:
+      return S.Array(__S(2209, __c69, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          frequencyCaps: S.optional(__S(2210, __c69, 2)),
+          creativeBlockingLevel: S.optional(S.String),
+          deliveryRateType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeliveryControl" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          targetedAppIds: S.optional(__S(2080, __c65, 0)),
+          excludedAppIds: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "FirstPartyMobileApplicationTargeting" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          firstPartyTargeting: S.optional(__S(2212, __c69, 4)),
+        }),
+      ).annotate({ identifier: "MobileApplicationTargeting" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          targetedUrls: S.optional(__S(2080, __c65, 0)),
+          excludedUrls: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "UrlTargeting" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          mobileApplicationTargeting: S.optional(__S(2213, __c69, 5)),
+          urlTargeting: S.optional(__S(2214, __c69, 6)),
+        }),
+      ).annotate({ identifier: "PlacementTargeting" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          targetedCriteriaIds: S.optional(__S(2080, __c65, 0)),
+          excludedCriteriaIds: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "CriteriaTargeting" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          operatingSystemVersionCriteria: S.optional(__S(2216, __c69, 8)),
+          operatingSystemCriteria: S.optional(__S(2216, __c69, 8)),
+        }),
+      ).annotate({ identifier: "OperatingSystemTargeting" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          operatingSystemTargeting: S.optional(__S(2217, __c69, 9)),
+          deviceCapabilityTargeting: S.optional(__S(2216, __c69, 8)),
+          deviceCategoryTargeting: S.optional(__S(2216, __c69, 8)),
+        }),
+      ).annotate({ identifier: "TechnologyTargeting" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           sizeType: S.optional(S.String),
           width: S.optional(S.String),
           height: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdSize" });
-    case 2:
-      return S.Array(__S(2081, __c65, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          creativeSize: S.optional(__S(2081, __c65, 1)),
-          creativeCompanionSizes: S.optional(__S(2082, __c65, 2)),
-        }),
-      ).annotate({ identifier: "CreativeSpecification" });
-    case 4:
-      return S.Array(__S(2083, __c65, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          creativeFormat: S.optional(S.String),
-          skippableAdType: S.optional(S.String),
-          creativeSpecifications: S.optional(__S(2084, __c65, 4)),
-        }),
-      ).annotate({ identifier: "CreativeRestrictions" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          numTimeUnits: S.optional(S.Number),
-          timeUnitType: S.optional(S.String),
-          maxImpressions: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FrequencyCap" });
-    case 7:
-      return S.Array(__S(2086, __c65, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          frequencyCaps: S.optional(__S(2087, __c65, 7)),
-          creativeBlockingLevel: S.optional(S.String),
-          deliveryRateType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeliveryControl" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          firstPausedBy: S.optional(S.String),
-          hasSellerPaused: S.optional(S.Boolean),
-          hasBuyerPaused: S.optional(S.Boolean),
-          sellerPauseReason: S.optional(S.String),
-          buyerPauseReason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DealPauseStatus" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          dealPauseStatus: S.optional(__S(2089, __c65, 9)),
-        }),
-      ).annotate({ identifier: "DealServingMetadata" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          excludedPositionTypes: S.optional(__S(1984, __c62, 0)),
-          targetedPositionTypes: S.optional(__S(1984, __c62, 0)),
-        }),
-      ).annotate({ identifier: "VideoTargeting" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          excludedCriteriaIds: S.optional(__S(1952, __c61, 0)),
-          targetedCriteriaIds: S.optional(__S(1952, __c61, 0)),
-        }),
-      ).annotate({ identifier: "CriteriaTargeting" });
+      return S.Array(__S(2219, __c69, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          operatingSystemCriteria: S.optional(__S(2092, __c65, 12)),
-          operatingSystemVersionCriteria: S.optional(__S(2092, __c65, 12)),
+          excludedInventorySizes: S.optional(__S(2220, __c69, 12)),
+          targetedInventorySizes: S.optional(__S(2220, __c69, 12)),
         }),
-      ).annotate({ identifier: "OperatingSystemTargeting" });
+      ).annotate({ identifier: "InventorySizeTargeting" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          deviceCategoryTargeting: S.optional(__S(2092, __c65, 12)),
-          deviceCapabilityTargeting: S.optional(__S(2092, __c65, 12)),
-          operatingSystemTargeting: S.optional(__S(2093, __c65, 13)),
+          targetedPositionTypes: S.optional(__S(2112, __c66, 0)),
+          excludedPositionTypes: S.optional(__S(2112, __c66, 0)),
         }),
-      ).annotate({ identifier: "TechnologyTargeting" });
+      ).annotate({ identifier: "VideoTargeting" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          excludedUrls: S.optional(__S(1952, __c61, 0)),
-          targetedUrls: S.optional(__S(1952, __c61, 0)),
+          placementTargeting: S.optional(__S(2215, __c69, 7)),
+          technologyTargeting: S.optional(__S(2218, __c69, 10)),
+          geoTargeting: S.optional(__S(2216, __c69, 8)),
+          inventorySizeTargeting: S.optional(__S(2221, __c69, 13)),
+          videoTargeting: S.optional(__S(2222, __c69, 14)),
         }),
-      ).annotate({ identifier: "UrlTargeting" });
+      ).annotate({ identifier: "MarketplaceTargeting" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          excludedAppIds: S.optional(__S(1952, __c61, 0)),
-          targetedAppIds: S.optional(__S(1952, __c61, 0)),
+          sellerPauseReason: S.optional(S.String),
+          hasSellerPaused: S.optional(S.Boolean),
+          firstPausedBy: S.optional(S.String),
+          buyerPauseReason: S.optional(S.String),
+          hasBuyerPaused: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "FirstPartyMobileApplicationTargeting" });
+      ).annotate({ identifier: "DealPauseStatus" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          firstPartyTargeting: S.optional(__S(2096, __c65, 16)),
+          dealPauseStatus: S.optional(__S(2224, __c69, 16)),
         }),
-      ).annotate({ identifier: "MobileApplicationTargeting" });
+      ).annotate({ identifier: "DealServingMetadata" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          urlTargeting: S.optional(__S(2095, __c65, 15)),
-          mobileApplicationTargeting: S.optional(__S(2097, __c65, 17)),
+          creativeCompanionSizes: S.optional(__S(2220, __c69, 12)),
+          creativeSize: S.optional(__S(2219, __c69, 11)),
         }),
-      ).annotate({ identifier: "PlacementTargeting" });
+      ).annotate({ identifier: "CreativeSpecification" });
     case 19:
-      return S.suspend(() =>
-        S.Struct({
-          targetedInventorySizes: S.optional(__S(2082, __c65, 2)),
-          excludedInventorySizes: S.optional(__S(2082, __c65, 2)),
-        }),
-      ).annotate({ identifier: "InventorySizeTargeting" });
+      return S.Array(__S(2226, __c69, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          videoTargeting: S.optional(__S(2091, __c65, 11)),
-          technologyTargeting: S.optional(__S(2094, __c65, 14)),
-          placementTargeting: S.optional(__S(2098, __c65, 18)),
-          inventorySizeTargeting: S.optional(__S(2099, __c65, 19)),
-          geoTargeting: S.optional(__S(2092, __c65, 12)),
+          skippableAdType: S.optional(S.String),
+          creativeSpecifications: S.optional(__S(2227, __c69, 19)),
+          creativeFormat: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MarketplaceTargeting" });
+      ).annotate({ identifier: "CreativeRestrictions" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          creativeRestrictions: S.optional(__S(2085, __c65, 5)),
+          externalDealId: S.optional(S.String),
+          creativePreApprovalPolicy: S.optional(S.String),
+          createProductRevision: S.optional(S.String),
           updateTime: S.optional(S.String),
           webPropertyCode: S.optional(S.String),
-          deliveryControl: S.optional(__S(2088, __c65, 8)),
-          isSetupComplete: S.optional(S.Boolean),
-          buyerPrivateData: S.optional(__S(2080, __c65, 0)),
-          creativeSafeFrameCompatibility: S.optional(S.String),
-          proposalId: S.optional(S.String),
-          description: S.optional(S.String),
-          createProductRevision: S.optional(S.String),
-          programmaticCreativeSource: S.optional(S.String),
-          syndicationProduct: S.optional(S.String),
-          dealId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          sellerContacts: S.optional(__S(2049, __c64, 1)),
-          availableStartTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          dealServingMetadata: S.optional(__S(2090, __c65, 10)),
-          targeting: S.optional(__S(2100, __c65, 20)),
-          targetingCriterion: S.optional(__S(2061, __c64, 13)),
-          externalDealId: S.optional(S.String),
-          createProductId: S.optional(S.String),
-          dealTerms: S.optional(__S(2069, __c64, 21)),
-          creativePreApprovalPolicy: S.optional(S.String),
+          deliveryControl: S.optional(__S(2211, __c69, 3)),
           availableEndTime: S.optional(S.String),
+          sellerContacts: S.optional(__S(2177, __c68, 1)),
+          displayName: S.optional(S.String),
+          isSetupComplete: S.optional(S.Boolean),
+          dealTerms: S.optional(__S(2186, __c68, 10)),
+          targeting: S.optional(__S(2223, __c69, 15)),
+          createProductId: S.optional(S.String),
+          dealServingMetadata: S.optional(__S(2225, __c69, 17)),
+          creativeRestrictions: S.optional(__S(2228, __c69, 20)),
+          description: S.optional(S.String),
+          buyerPrivateData: S.optional(__S(2208, __c69, 0)),
+          creativeSafeFrameCompatibility: S.optional(S.String),
+          createTime: S.optional(S.String),
+          proposalId: S.optional(S.String),
+          targetingCriterion: S.optional(__S(2197, __c68, 21)),
+          dealId: S.optional(S.String),
+          syndicationProduct: S.optional(S.String),
+          availableStartTime: S.optional(S.String),
+          programmaticCreativeSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "Deal" });
     case 22:
-      return S.Array(__S(2101, __c65, 21));
+      return S.Array(__S(2229, __c69, 21));
     case 23:
-      return S.Array(__S(1920, __c60, 0));
+      return S.Array(__S(2048, __c64, 0));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          proposalId: S.optional(S.String),
-          originatorRole: S.optional(S.String),
-          displayName: S.optional(S.String),
-          termsAndConditions: S.optional(S.String),
-          buyerPrivateData: S.optional(__S(2080, __c65, 0)),
-          buyerContacts: S.optional(__S(2049, __c64, 1)),
-          isSetupComplete: S.optional(S.Boolean),
-          sellerContacts: S.optional(__S(2049, __c64, 1)),
-          billedBuyer: S.optional(__S(2050, __c64, 2)),
-          seller: S.optional(__S(2016, __c63, 0)),
-          deals: S.optional(__S(2102, __c65, 22)),
-          isRenegotiating: S.optional(S.Boolean),
           lastUpdaterOrCommentorRole: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          buyer: S.optional(__S(2050, __c64, 2)),
           proposalState: S.optional(S.String),
-          notes: S.optional(__S(2103, __c65, 23)),
-          privateAuctionId: S.optional(S.String),
+          termsAndConditions: S.optional(S.String),
+          sellerContacts: S.optional(__S(2177, __c68, 1)),
           proposalRevision: S.optional(S.String),
+          buyerPrivateData: S.optional(__S(2208, __c69, 0)),
+          updateTime: S.optional(S.String),
+          isSetupComplete: S.optional(S.Boolean),
+          buyer: S.optional(__S(2178, __c68, 2)),
+          seller: S.optional(__S(2144, __c67, 0)),
+          deals: S.optional(__S(2230, __c69, 22)),
+          originatorRole: S.optional(S.String),
+          isRenegotiating: S.optional(S.Boolean),
+          privateAuctionId: S.optional(S.String),
+          proposalId: S.optional(S.String),
+          notes: S.optional(__S(2231, __c69, 23)),
+          buyerContacts: S.optional(__S(2177, __c68, 1)),
+          billedBuyer: S.optional(__S(2178, __c68, 2)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Proposal" });
   }
 }
-function __c66(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           ownerName: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5810,14 +5840,14 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5828,7 +5858,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsBidMetricsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5846,14 +5876,14 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsBidResponseErrorsRequest" });
   }
 }
-function __c69(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5864,14 +5894,14 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsBidResponsesWithoutBidsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5882,14 +5912,14 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidRequestsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5900,15 +5930,15 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creativeStatusId: S.Number.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          creativeStatusId: S.Number.pipe(T.Label()),
+          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5919,15 +5949,15 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidsCreativesRequest" });
   }
 }
-function __c73(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          creativeStatusId: S.Number.pipe(T.Label()),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          creativeStatusId: S.Number.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5938,7 +5968,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsFilteredBidsDetailsRequest" });
   }
 }
-function __c74(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5956,13 +5986,13 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsImpressionMetricsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5974,15 +6004,15 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsLosingBidsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2496, __c78, 0),
+          __S(2624, __c82, 0),
           S.Struct({
-            creativeId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
+            creativeId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5994,41 +6024,41 @@ function __c76(j: number): any {
       ).annotate({ identifier: "AddAccountsCreativesDealAssociationsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dealsId: S.optional(S.String),
           accountId: S.optional(S.String),
           creativeId: S.optional(S.String),
+          dealsId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeDealAssociation" });
   }
 }
-function __c78(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          association: S.optional(__S(2464, __c77, 0)),
+          association: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "AddDealAssociationRequest" });
   }
 }
-function __c79(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c80(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6040,13 +6070,13 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ListBiddersFilterSetsNonBillableWinningBidsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           ownerName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6058,14 +6088,14 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6076,7 +6106,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsBidMetricsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6094,14 +6124,14 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsBidResponseErrorsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filterSetName: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6112,14 +6142,14 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsBidResponsesWithoutBidsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6130,13 +6160,13 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidRequestsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6148,15 +6178,15 @@ function __c86(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           creativeStatusId: S.Number.pipe(T.Label()),
-          filterSetName: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6167,15 +6197,15 @@ function __c87(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidsCreativesRequest" });
   }
 }
-function __c88(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          creativeStatusId: S.Number.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
-          creativeStatusId: S.Number.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6186,14 +6216,14 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsFilteredBidsDetailsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6204,21 +6234,21 @@ function __c89(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsImpressionMetricsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          note: S.optional(__S(1920, __c60, 0)),
+          note: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "AddNoteRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2880, __c90, 0),
+          __S(3008, __c94, 0),
           S.Struct({
-            accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
+            accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6230,13 +6260,13 @@ function __c90(j: number): any {
       ).annotate({ identifier: "AddNoteAccountsProposalsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filterSetName: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6248,14 +6278,14 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsLosingBidsRequest" });
   }
 }
-function __c92(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filterSetName: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6266,19 +6296,19 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ListBuyersFilterSetsNonBillableWinningBidsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          externalDealIds: S.optional(__S(2080, __c65, 0)),
           reason: S.optional(S.String),
-          externalDealIds: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "PauseProposalDealsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2976, __c93, 0),
+          __S(3104, __c97, 0),
           S.Struct({
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
@@ -6293,7 +6323,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "PauseAccountsFinalizedProposalsRequest" });
   }
 }
-function __c94(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6304,7 +6334,7 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3008, __c94, 0),
+          __S(3136, __c98, 0),
           S.Struct({
             accountId: S.String.pipe(T.Label()),
             proposalId: S.String.pipe(T.Label()),
@@ -6319,15 +6349,15 @@ function __c94(j: number): any {
       ).annotate({ identifier: "PauseAccountsProposalsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2496, __c78, 0),
+          __S(2624, __c82, 0),
           S.Struct({
-            creativeId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
+            creativeId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6339,15 +6369,15 @@ function __c95(j: number): any {
       ).annotate({ identifier: "RemoveAccountsCreativesDealAssociationsRequest" });
   }
 }
-function __c96(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3392, __c106, 0),
+          __S(3520, __c110, 0),
           S.Struct({
-            proposalId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
+            proposalId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6359,14 +6389,14 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ResumeAccountsFinalizedProposalsRequest" });
   }
 }
-function __c97(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposalId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
-          body: S.optional(__S(2528, __c79, 0).pipe(T.HttpBody())),
+          proposalId: S.String.pipe(T.Label()),
+          body: S.optional(__S(2656, __c83, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6377,14 +6407,14 @@ function __c97(j: number): any {
       ).annotate({ identifier: "ResumeAccountsProposalsRequest" });
   }
 }
-function __c98(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           creativeId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
-          body: S.optional(__S(2528, __c79, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2656, __c83, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6395,7 +6425,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "StopWatchingAccountsCreativesRequest" });
   }
 }
-function __c99(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6415,7 +6445,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateAccountsClientsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6423,8 +6453,8 @@ function __c100(j: number): any {
           __S(576, __c18, 0),
           S.Struct({
             accountId: S.String.pipe(T.Label()),
-            userId: S.String.pipe(T.Label()),
             clientAccountId: S.String.pipe(T.Label()),
+            userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6436,14 +6466,14 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateAccountsClientsUsersRequest" });
   }
 }
-function __c101(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposalId: S.String.pipe(T.Label()),
           accountId: S.String.pipe(T.Label()),
-          body: S.optional(__S(2528, __c79, 0).pipe(T.HttpBody())),
+          proposalId: S.String.pipe(T.Label()),
+          body: S.optional(__S(2656, __c83, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6454,15 +6484,15 @@ function __c101(j: number): any {
       ).annotate({ identifier: "CancelNegotiationAccountsProposalsRequest" });
   }
 }
-function __c102(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(210, __c6, 18),
           S.Struct({
-            accountId: S.String.pipe(T.Label()),
             creativeId: S.String.pipe(T.Label()),
+            accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6474,15 +6504,15 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UpdateAccountsCreativesRequest" });
   }
 }
-function __c103(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2104, __c65, 24),
+          __S(2232, __c69, 24),
           S.Struct({
-            proposalId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
+            proposalId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6494,7 +6524,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateAccountsProposalsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6505,10 +6535,10 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3328, __c104, 0),
+          __S(3456, __c108, 0),
           S.Struct({
-            accountId: S.String.pipe(T.Label()),
             creativeId: S.String.pipe(T.Label()),
+            accountId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6520,15 +6550,15 @@ function __c104(j: number): any {
       ).annotate({ identifier: "WatchAccountsCreativesRequest" });
   }
 }
-function __c105(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3392, __c106, 0),
+          __S(3520, __c110, 0),
           S.Struct({
-            proposalId: S.String.pipe(T.Label()),
             accountId: S.String.pipe(T.Label()),
+            proposalId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6540,12 +6570,12 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CompleteSetupAccountsProposalsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          externalDealIds: S.optional(__S(1952, __c61, 0)),
+          externalDealIds: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "CompleteSetupRequest" });
   }

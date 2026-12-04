@@ -557,6 +557,7 @@ export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferen
   | "nebius"
   | "parasail"
   | "primeintellect"
+  | "amazon-bedrock"
   | "deepseek"
   | "liquid"
   | "mistral"
@@ -1307,6 +1308,16 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanPic
 }
 export type ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanPickleImportsList =
   Array<ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanPickleImportsItem>;
+export type ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel;
+}
+export type ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsList =
+  Array<ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItem>;
 export interface ListFolderContentResponseBodyItemSecurityFileStatusJFrogScan {
   status: ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanStatus;
   message?: string | undefined;
@@ -1314,6 +1325,9 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusJFrogScan {
   reportLabel?: string | undefined;
   pickleImports?:
     | ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1336,6 +1350,16 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusProtectAiSca
 }
 export type ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanPickleImportsList =
   Array<ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanPickleImportsItem>;
+export type ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel;
+}
+export type ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsList =
+  Array<ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem>;
 export interface ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScan {
   status: ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanStatus;
   message?: string | undefined;
@@ -1343,6 +1367,9 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusProtectAiSca
   reportLabel?: string | undefined;
   pickleImports?:
     | ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListFolderContentResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1365,6 +1392,16 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusAvScanPickle
 }
 export type ListFolderContentResponseBodyItemSecurityFileStatusAvScanPickleImportsList =
   Array<ListFolderContentResponseBodyItemSecurityFileStatusAvScanPickleImportsItem>;
+export type ListFolderContentResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListFolderContentResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListFolderContentResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel;
+}
+export type ListFolderContentResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsList =
+  Array<ListFolderContentResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItem>;
 export interface ListFolderContentResponseBodyItemSecurityFileStatusAvScan {
   status: ListFolderContentResponseBodyItemSecurityFileStatusAvScanStatus;
   message?: string | undefined;
@@ -1372,6 +1409,9 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusAvScan {
   reportLabel?: string | undefined;
   pickleImports?:
     | ListFolderContentResponseBodyItemSecurityFileStatusAvScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListFolderContentResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1394,6 +1434,16 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusPickleImport
 }
 export type ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanPickleImportsList =
   Array<ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanPickleImportsItem>;
+export type ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel;
+}
+export type ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsList =
+  Array<ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem>;
 export interface ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScan {
   status: ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanStatus;
   message?: string | undefined;
@@ -1401,6 +1451,9 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusPickleImport
   reportLabel?: string | undefined;
   pickleImports?:
     | ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListFolderContentResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1423,6 +1476,16 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalSc
 }
 export type ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanPickleImportsList =
   Array<ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanPickleImportsItem>;
+export type ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel;
+}
+export type ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsList =
+  Array<ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem>;
 export interface ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScan {
   status: ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanStatus;
   message?: string | undefined;
@@ -1430,6 +1493,9 @@ export interface ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalSc
   reportLabel?: string | undefined;
   pickleImports?:
     | ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListFolderContentResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1568,6 +1634,16 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanPickleI
 }
 export type ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanPickleImportsList =
   Array<ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanPickleImportsItem>;
+export type ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItemLevel;
+}
+export type ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsList =
+  Array<ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItem>;
 export interface ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScan {
   status: ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanStatus;
   message?: string | undefined;
@@ -1575,6 +1651,9 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScan {
   reportLabel?: string | undefined;
   pickleImports?:
     | ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListPathsInfoResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1597,6 +1676,16 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanPic
 }
 export type ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanPickleImportsList =
   Array<ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanPickleImportsItem>;
+export type ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItemLevel;
+}
+export type ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsList =
+  Array<ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsItem>;
 export interface ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScan {
   status: ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanStatus;
   message?: string | undefined;
@@ -1604,6 +1693,9 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScan {
   reportLabel?: string | undefined;
   pickleImports?:
     | ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListPathsInfoResponseBodyItemSecurityFileStatusProtectAiScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1626,6 +1718,16 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusAvScanPickleImpo
 }
 export type ListPathsInfoResponseBodyItemSecurityFileStatusAvScanPickleImportsList =
   Array<ListPathsInfoResponseBodyItemSecurityFileStatusAvScanPickleImportsItem>;
+export type ListPathsInfoResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListPathsInfoResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListPathsInfoResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItemLevel;
+}
+export type ListPathsInfoResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsList =
+  Array<ListPathsInfoResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsItem>;
 export interface ListPathsInfoResponseBodyItemSecurityFileStatusAvScan {
   status: ListPathsInfoResponseBodyItemSecurityFileStatusAvScanStatus;
   message?: string | undefined;
@@ -1633,6 +1735,9 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusAvScan {
   reportLabel?: string | undefined;
   pickleImports?:
     | ListPathsInfoResponseBodyItemSecurityFileStatusAvScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListPathsInfoResponseBodyItemSecurityFileStatusAvScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1655,6 +1760,16 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScan
 }
 export type ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanPickleImportsList =
   Array<ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanPickleImportsItem>;
+export type ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItemLevel;
+}
+export type ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsList =
+  Array<ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsItem>;
 export interface ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScan {
   status: ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanStatus;
   message?: string | undefined;
@@ -1662,6 +1777,9 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScan
   reportLabel?: string | undefined;
   pickleImports?:
     | ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListPathsInfoResponseBodyItemSecurityFileStatusPickleImportScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -1684,6 +1802,16 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanPi
 }
 export type ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanPickleImportsList =
   Array<ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanPickleImportsItem>;
+export type ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel =
+  | "innocuous"
+  | "suspicious"
+  | "dangerous";
+export interface ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem {
+  marker: string;
+  level: ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItemLevel;
+}
+export type ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsList =
+  Array<ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsItem>;
 export interface ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScan {
   status: ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanStatus;
   message?: string | undefined;
@@ -1691,6 +1819,9 @@ export interface ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScan {
   reportLabel?: string | undefined;
   pickleImports?:
     | ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanPickleImportsList
+    | undefined;
+  chatTemplateFindings?:
+    | ListPathsInfoResponseBodyItemSecurityFileStatusVirusTotalScanChatTemplateFindingsList
     | undefined;
   version?: string | undefined;
 }
@@ -3227,7 +3358,7 @@ function __c23(j: number): any {
           lfs: S.optional(__S(369, __c23, 1)),
           xetHash: S.optional(S.String),
           lastCommit: S.optional(__S(384, __c24, 0)),
-          securityFileStatus: S.optional(__S(388, __c24, 4)),
+          securityFileStatus: S.optional(__S(390, __c24, 6)),
         }),
       ).annotate({ identifier: "ListFolderContentResponseBodyItem" });
     case 3:
@@ -3263,23 +3394,36 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          marker: S.String,
+          level: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "ListFolderContentResponseBodyItemSecurityFileStatusJFrogScanChatTemplateFindingsItem",
+      });
+    case 4:
+      return S.Array(__S(387, __c24, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           status: S.String,
           message: S.optional(S.String),
           reportLink: S.optional(S.String),
           reportLabel: S.optional(S.String),
           pickleImports: S.optional(__S(386, __c24, 2)),
+          chatTemplateFindings: S.optional(__S(388, __c24, 4)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFolderContentResponseBodyItemSecurityFileStatusJFrogScan" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          jFrogScan: S.optional(__S(387, __c24, 3)),
-          protectAiScan: S.optional(__S(387, __c24, 3)),
-          avScan: __S(387, __c24, 3),
-          pickleImportScan: __S(387, __c24, 3),
-          virusTotalScan: S.optional(__S(387, __c24, 3)),
+          jFrogScan: S.optional(__S(389, __c24, 5)),
+          protectAiScan: S.optional(__S(389, __c24, 5)),
+          avScan: __S(389, __c24, 5),
+          pickleImportScan: __S(389, __c24, 5),
+          virusTotalScan: S.optional(__S(389, __c24, 5)),
         }),
       ).annotate({ identifier: "ListFolderContentResponseBodyItemSecurityFileStatus" });
   }
@@ -3427,7 +3571,7 @@ function __c29(j: number): any {
           xetHash: S.optional(S.String),
           path: S.String,
           lastCommit: S.optional(__S(384, __c24, 0)),
-          securityFileStatus: S.optional(__S(388, __c24, 4)),
+          securityFileStatus: S.optional(__S(390, __c24, 6)),
         }),
       ).annotate({ identifier: "ListPathsInfoResponseBodyItem" });
     case 3:

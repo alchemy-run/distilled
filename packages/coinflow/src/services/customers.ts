@@ -190,6 +190,8 @@ export interface CustomerPayPalAccount {
   alias: string;
   token: string | Redacted.Redacted<string>;
   type: CustomerPayPalAccountType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
   /** Derived, not persisted: true when the account holds a PayPal vault token and the merchant has vaulting enabled -- the frontend's signal to use the one-click vaulted checkout. */
   vaulted?: boolean | undefined;
 }
@@ -698,6 +700,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"
@@ -1382,7 +1385,7 @@ export interface TierSettings {
   enabled: boolean;
 }
 /** Crypto pay-in providers, ordered by the merchant in edit settings (mirrors `CryptoPayoutProvider`). The first provider in the ordered list that supports a chosen chain/token services the payment. */
-export type CryptoPayinProvider = "glide" | "relay" | "flashnet";
+export type CryptoPayinProvider = "glide" | "relay" | "flashnet" | "solana_direct";
 export type CryptoPayInSettingsCryptoPayinProvidersList = Array<CryptoPayinProvider>;
 export interface CryptoPayInSettings {
   stables: TierSettings;
@@ -1401,6 +1404,7 @@ export interface CryptoPayInSettings {
   fixedFee?: Cents | undefined;
   enableStableDepositAddresses?: boolean | undefined;
   inlineCheckout?: boolean | undefined;
+  directSolanaUsdcEnabled?: boolean | undefined;
   /** Cap on the number of simultaneously-active customer pay-in passive deposit addresses for this merchant. Undefined = no cap. Paused addresses don't count against the cap. */
   maxActivePassiveAddresses?: number | undefined;
 }
@@ -2111,6 +2115,19 @@ export interface MpcMigrationTransfer {
   reason?: string | undefined;
 }
 export type MpcMigrationTransfersList = Array<MpcMigrationTransfer>;
+export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
+export interface MerchantEditor {
+  editor: string;
+  editorType: EditorType;
+  /** `merchantId` of the ISV whose credentials made the change, for an ISV write or an embed session. May be a grandparent of the merchant changed. */
+  parentMerchantId?: string | undefined;
+  /** `publicUuid` of the API key the change was made with. */
+  apiKeyId?: string | undefined;
+  /** A Coinflow admin acting through merchant impersonation. */
+  impersonated?: boolean | undefined;
+  ipAddress: string;
+  userAgent?: string | undefined;
+}
 export interface MpcMigration {
   status: MpcMigrationStatus;
   priorAddress: string;
@@ -2120,6 +2137,9 @@ export interface MpcMigration {
   transfers?: MpcMigrationTransfersList | undefined;
   completedAt?: string | undefined;
   reason?: string | undefined;
+  /** Email of the dashboard user given signer access to the new Turnkey wallet */
+  grantAccessTo?: string | undefined;
+  startedBy?: MerchantEditor | undefined;
 }
 export interface MerchantBankSettlementOptions {
   token: string | Redacted.Redacted<string>;
@@ -2333,6 +2353,8 @@ export interface IMerchantString {
   firstPartyPayoutOverrides?: IMerchantStringFirstPartyPayoutOverrides | undefined;
   maxTransactionAmount?: Cents | undefined;
   minTransactionAmount?: Cents | undefined;
+  /** Sandbox-only per-purchase cap; when unset, the SandboxPurchaseLimitCents platform config applies. */
+  sandboxPurchaseLimit?: Cents | null | undefined;
   refundBalanceLimit: Cents;
   parent?: string | undefined;
   /** Set on a parent: lets its submerchants' customers inherit each other's fraud-control overrides. */
@@ -2500,8 +2522,8 @@ export interface IMobileAccountWithExpiry {
   disbursementStatus?: DisbursementStatus | undefined;
   currency?: Currency | undefined;
   retiredTokens?: IMobileAccountWithExpiryRetiredTokensList | undefined;
-  genus: MobileGenus;
   deletedAt?: string | undefined;
+  genus: MobileGenus;
   hasAddress: boolean;
   expMonth?: string | undefined;
   expYear?: string | undefined;
@@ -2803,7 +2825,7 @@ export const createCardForCustomer: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(193, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
-  output: __S(222, __c13, 14) as any as S.Schema<GetCustomerResponse>,
+  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2821,7 +2843,7 @@ export const createCustomer: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(222, __c13, 14) as any as S.Schema<GetCustomerResponse>,
+  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2965,7 +2987,7 @@ export const getCustomer: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(222, __c13, 14) as any as S.Schema<GetCustomerResponse>,
+  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
   errors: [PreconditionFailed, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3370,8 +3392,20 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CustomerVenmoAccount" });
     case 1:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          isDeleted: S.optional(S.Boolean),
+          alias: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+          linkedAt: S.optional(S.String),
+          deletedAt: S.optional(S.String),
+          vaulted: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CustomerPayPalAccount" });
     case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -3383,16 +3417,16 @@ function __c13(j: number): any {
           nameOnCard: S.optional(S.String),
           createdAt: S.String,
           walletGenus: S.optional(S.String),
-          retiredTokens: S.optional(__S(209, __c13, 1)),
+          retiredTokens: S.optional(__S(210, __c13, 2)),
           funding: S.optional(S.String),
           hasAddress: S.Boolean,
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "ICardAccountWithExpiry" });
-    case 3:
-      return S.Array(__S(210, __c13, 2));
     case 4:
+      return S.Array(__S(211, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -3409,12 +3443,12 @@ function __c13(j: number): any {
           rtpEligible: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SerializedBankAccount" });
-    case 5:
-      return S.Array(__S(212, __c13, 4));
     case 6:
+      return S.Array(__S(213, __c13, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          accountOwnerNames: S.optional(__S(209, __c13, 1)),
+          accountOwnerNames: S.optional(__S(210, __c13, 2)),
           nameMatchStatus: S.optional(S.String),
           accountHash: S.String,
           last4: S.String,
@@ -3428,9 +3462,9 @@ function __c13(j: number): any {
           bic: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIIbanAccountExcludeKeyofIIbanAccountVendorData" });
-    case 7:
-      return S.Array(__S(214, __c13, 6));
     case 8:
+      return S.Array(__S(215, __c13, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           isDeleted: S.optional(S.Boolean),
@@ -3439,9 +3473,9 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 9:
-      return S.Array(__S(216, __c13, 8));
     case 10:
+      return S.Array(__S(217, __c13, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -3449,50 +3483,50 @@ function __c13(j: number): any {
           type: S.String,
           disbursementStatus: S.optional(S.String),
           currency: S.optional(S.String),
-          retiredTokens: S.optional(__S(209, __c13, 1)),
-          genus: S.String,
+          retiredTokens: S.optional(__S(210, __c13, 2)),
           deletedAt: S.optional(S.String),
+          genus: S.String,
           hasAddress: S.Boolean,
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IMobileAccountWithExpiry" });
-    case 11:
-      return S.Array(__S(218, __c13, 10));
     case 12:
+      return S.Array(__S(219, __c13, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           createdAt: S.String,
           venmo: S.optional(__S(208, __c13, 0)),
-          paypal: S.optional(__S(208, __c13, 0)),
+          paypal: S.optional(__S(209, __c13, 1)),
           _id: S.String,
           blockchain: S.optional(S.String),
           merchant: S.Unknown,
           customerId: S.String,
-          cards: __S(211, __c13, 3),
-          bankAccounts: __S(213, __c13, 5),
-          sepas: __S(215, __c13, 7),
-          fasterPayments: __S(215, __c13, 7),
-          interacs: __S(217, __c13, 9),
-          mobiles: S.optional(__S(219, __c13, 11)),
+          cards: __S(212, __c13, 4),
+          bankAccounts: __S(214, __c13, 6),
+          sepas: __S(216, __c13, 8),
+          fasterPayments: __S(216, __c13, 8),
+          interacs: __S(218, __c13, 10),
+          mobiles: S.optional(__S(220, __c13, 12)),
         }),
       ).annotate({
         identifier: "PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFields",
       });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.Boolean,
           address: S.Boolean,
         }),
       ).annotate({ identifier: "CustomerInfoOnFile" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          customer: S.NullOr(__S(220, __c13, 12)),
+          customer: S.NullOr(__S(221, __c13, 13)),
           kycApproved: S.optional(S.Boolean),
-          customerInfoOnFile: S.optional(__S(221, __c13, 13)),
+          customerInfoOnFile: S.optional(__S(222, __c13, 14)),
         }),
       ).annotate({ identifier: "GetCustomerResponse" });
   }
