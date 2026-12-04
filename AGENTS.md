@@ -59,10 +59,13 @@ number.
    the provider's own published API description, pinned in its spec mirror.
    Example: do not hand-write a spec from docs pages, or generate from an
    unmirrored local or beta file.
-9. **No tests for patches or one-line fixes.** Core already tests error
-   matchers, nullability and sensitive marks. Ask first before you add a test
-   for new runtime behaviour. Example: delete a new
-   `packages/<pkg>/test/*.test.ts` that only checks a patch's generated shape.
+9. **No tests for single operations.** Do not add a test that checks one
+   operation's request, response or generated shape, and do not add tests for
+   patches or one-line fixes. Core already tests error matchers, nullability
+   and sensitive marks. Tests for shared behaviour are welcome: credentials,
+   credential providers, protocols, pagination, the generator. Example: delete
+   a new `packages/<pkg>/test/*.test.ts` that only checks a patch's generated
+   shape; keep a test that checks how a credentials layer refreshes a token.
 10. **One change per PR.** Do not carry another open PR's commits, and do not
     mix a spec fix with a runtime change. Example: patches plus a new
     credentials precedence are two PRs.
