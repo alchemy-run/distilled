@@ -7,11 +7,11 @@ every page as Markdown, and the generator reads the reference pages (one
 section and parameter table per endpoint) and the guides (the fields and the
 example responses of each endpoint).
 
-It has 28 operations: publishing (media containers, publish, repost, delete),
+It has 29 operations: publishing (media containers, publish, repost, delete),
 posts, replies and conversations, reply moderation (hide, approve), profiles
 and public profile lookup, keyword search, mentions, ghost posts, insights,
-publishing limits, locations, oEmbed, token debugging, and the long-lived token
-exchange and refresh.
+publishing limits, locations, oEmbed, token debugging, the authorization code
+exchange, and the long-lived token exchange and refresh.
 
 Facebook Pages, Instagram and the Marketing API are in
 [`@distilled.cloud/meta-business`](../meta-business).
@@ -98,6 +98,23 @@ Optional variables:
 `MetaThreads.fromAccessToken({ accessToken: Redacted.make(token) })` builds the
 same layer from values.
 
+The Threads login redirects the user to your `redirect_uri` with a `code`.
+Exchange it for a short-lived user token:
+
+```ts
+const { access_token } = yield* MetaThreads.createOauthAccessToken({
+  client_id: appId,
+  client_secret: Redacted.make(appSecret),
+  code: Redacted.make(code),
+  grant_type: "authorization_code",
+  redirect_uri: "https://example.com/auth/",
+});
+```
+
+The response's `user_id` is left out: it has more digits than a JavaScript
+number holds, so it would decode wrong. Read the user's ID with
+`getUser({ threads_user_id: "me", fields: ["id"] })` and the new token.
+
 A short-lived user token lasts one hour. Exchange it for a long-lived token
 (60 days) with the short-lived token in the layer, and refresh a long-lived
 token with that token in the layer:
@@ -131,7 +148,9 @@ rest the edge.
 Every parameter goes in the query string, POST included, as Meta's
 [sample app](https://github.com/fbsamples/threads_api) sends them: lists
 comma-separated (`children`, `fields`, `metric`), objects JSON-encoded
-(`poll_attachment`, `text_entities`, `text_attachment`).
+(`poll_attachment`, `text_entities`, `text_attachment`). The exception is
+`createOauthAccessToken`, which sends its parameters as a form body, as the
+documentation and the sample app do.
 
 The Threads API returns only the fields you ask for, so every field of a
 response is optional. The documentation types few responses; the SDK types

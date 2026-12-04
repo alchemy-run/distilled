@@ -70,18 +70,18 @@ export type LogicalProductLifecycleStateEnum =
   | "LIFECYCLE_STATE_DEPRECATED";
 /** Represents an independent service offering that can be provisioned by a customer. */
 export interface LogicalProduct {
+  /** Product suite associated with the logical product. Format: productSuites/{product_suite}. */
+  productSuite?: string | undefined;
   /** Output only. Child variant resource references. Format: logicalProducts/{logical_product}/variants/{variant} */
   variants?: StringList | undefined;
   /** Display name of the LogicalProduct. */
   title?: string | undefined;
   /** Output only. Indicates whether the logical product has been replaced. If `false`, the product is active. If `true`, the product has been replaced by another type, and the `replacement` field contains the resource name of that replacement. */
   replaced?: boolean | undefined;
-  /** Output only. The resource name of the Logical Entity that the logical product is replaced by. This field is only populated when this logical product is replaced by some other type. Eg: logicalProducts/{logical_product}/variants/{variant}, productSuites/{product_suite}, etc. */
-  replacement?: string | undefined;
   /** Output only. Current Lifecycle state of the logical product. */
   lifecycleState?: LogicalProductLifecycleStateEnum | undefined;
-  /** Product suite associated with the logical product. Format: productSuites/{product_suite}. */
-  productSuite?: string | undefined;
+  /** Output only. The resource name of the Logical Entity that the logical product is replaced by. This field is only populated when this logical product is replaced by some other type. Eg: logicalProducts/{logical_product}/variants/{variant}, productSuites/{product_suite}, etc. */
+  replacement?: string | undefined;
   /** Identifier. The resource name of the LogicalProduct. Format: logicalProducts/{logical_product}. */
   name?: string | undefined;
 }
@@ -99,14 +99,14 @@ export type LogicalProductVariantLifecycleStateEnum =
 export interface LogicalProductVariant {
   /** Output only. Indicates whether the logical product variant has been replaced. If `false`, the variant is active. If `true`, the variant has been replaced by another type, and the `replacement` field contains the resource name of that replacement. */
   replaced?: boolean | undefined;
-  /** Output only. The resource name of the Logical Entity that the logical product variant is replaced by. This field is only populated when this logical product variant is replaced by some other type. Eg: logicalProducts/{logical_product}, productSuites/{product_suite}, etc. */
-  replacement?: string | undefined;
-  /** Identifier. The resource name of the LogicalProductVariant. Format: logicalProducts/{logical_product}/variants/{variant} */
-  name?: string | undefined;
   /** Output only. Current Lifecycle state of the logical product variant. */
   lifecycleState?: LogicalProductVariantLifecycleStateEnum | undefined;
   /** Display name of the LogicalProductVariant. */
   title?: string | undefined;
+  /** Identifier. The resource name of the LogicalProductVariant. Format: logicalProducts/{logical_product}/variants/{variant} */
+  name?: string | undefined;
+  /** Output only. The resource name of the Logical Entity that the logical product variant is replaced by. This field is only populated when this logical product variant is replaced by some other type. Eg: logicalProducts/{logical_product}, productSuites/{product_suite}, etc. */
+  replacement?: string | undefined;
 }
 export interface GetProductSuitesRequest {
   /** Required. The name of the ProductSuite to retrieve. Format: productSuites/{product_suite} */
@@ -114,24 +114,24 @@ export interface GetProductSuitesRequest {
 }
 /** Represents a unified grouping of products sharing a common brand and market positioning. */
 export interface ProductSuite {
-  /** Output only. LogicalProducts under this suite. Format: logicalProducts/{logical_product} */
-  logicalProducts?: StringList | undefined;
-  /** Output only. Indicates whether the product suite has been replaced. If `false`, the product suite is active. If `true`, the product suite has been replaced by another type, and the `replacement` field contains the resource name of that replacement. */
-  replaced?: boolean | undefined;
   /** Identifier. The resource name of the ProductSuite. Format: productSuites/{product_suite} */
   name?: string | undefined;
   /** Title of the ProductSuite. */
   title?: string | undefined;
+  /** Output only. LogicalProducts under this suite. Format: logicalProducts/{logical_product} */
+  logicalProducts?: StringList | undefined;
+  /** Output only. Indicates whether the product suite has been replaced. If `false`, the product suite is active. If `true`, the product suite has been replaced by another type, and the `replacement` field contains the resource name of that replacement. */
+  replaced?: boolean | undefined;
   /** Output only. The resource name of the Logical Entity that the product suite is replaced by. This field is only populated when this product suite is replaced by some other type. Eg: logicalProducts/{logical_product}, logicalProducts/{logical_product}/variants/{variant}, etc. */
   replacement?: string | undefined;
 }
 export interface ListLogicalProductsRequest {
-  /** Optional. The maximum number of logical products to return. The service may return fewer than this value. If unspecified, at most 100 logical products will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListLogicalProducts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLogicalProducts` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The filter expression for listing logical products. Filter syntax: https://google.aip.dev/160 Supported fields: suite_id */
   filter?: string | undefined;
+  /** Optional. The maximum number of logical products to return. The service may return fewer than this value. If unspecified, at most 100 logical products will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
+  pageSize?: number | undefined;
 }
 export type LogicalProductList = Array<LogicalProduct>;
 /** Response message for ListLogicalProducts. */
@@ -144,10 +144,10 @@ export interface ListLogicalProductsResponse {
 export interface ListLogicalProductsVariantsRequest {
   /** Required. Parent logical product id. Format: logicalProducts/{logical_product} */
   parent: string;
-  /** Optional. A page token, received from a previous `ListLogicalProductVariants` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLogicalProductVariants` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of logical product variants to return. The service may return fewer than this value. If unspecified, at most 100 logical product variants will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListLogicalProductVariants` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLogicalProductVariants` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type LogicalProductVariantList = Array<LogicalProductVariant>;
 /** Response message for ListLogicalProductVariants. */
@@ -158,10 +158,10 @@ export interface ListLogicalProductVariantsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProductSuitesRequest {
-  /** Optional. The maximum number of suites to return. The service may return fewer than this value. If unspecified, at most 100 suites will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListProductSuites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProductSuites` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of suites to return. The service may return fewer than this value. If unspecified, at most 100 suites will be returned. The maximum value is 500; values above 500 will be coerced to 500. */
+  pageSize?: number | undefined;
 }
 export type ProductSuiteList = Array<ProductSuite>;
 /** Response message for ListProductSuites. */
@@ -404,12 +404,12 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          productSuite: S.optional(S.String),
           variants: S.optional(__S(8, __c2, 0)),
           title: S.optional(S.String),
           replaced: S.optional(S.Boolean),
-          replacement: S.optional(S.String),
           lifecycleState: S.optional(S.String),
-          productSuite: S.optional(S.String),
+          replacement: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogicalProduct" });
@@ -437,10 +437,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           replaced: S.optional(S.Boolean),
-          replacement: S.optional(S.String),
-          name: S.optional(S.String),
           lifecycleState: S.optional(S.String),
           title: S.optional(S.String),
+          name: S.optional(S.String),
+          replacement: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogicalProductVariant" });
   }
@@ -466,10 +466,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logicalProducts: S.optional(__S(8, __c2, 0)),
-          replaced: S.optional(S.Boolean),
           name: S.optional(S.String),
           title: S.optional(S.String),
+          logicalProducts: S.optional(__S(8, __c2, 0)),
+          replaced: S.optional(S.Boolean),
           replacement: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductSuite" });
@@ -480,9 +480,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -508,8 +508,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -534,8 +534,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

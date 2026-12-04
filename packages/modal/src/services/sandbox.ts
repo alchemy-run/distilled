@@ -355,6 +355,8 @@ export interface Sandbox {
   drainTimeoutSecs?: number | undefined;
   /** GPUs the Sandbox may run on, in order of preference. When set, `resources.gpu_config` must be one of the entries and every entry must request a GPU. */
   rankedGpus?: GPUConfigList | undefined;
+  /** If set, a paused Sandbox resumes when a client connects to one of its encrypted tunnels. Only persistent Sandboxes accept it, and only with an encrypted port, network access that isn't blocked, and no custom domain. */
+  resumeOnConnect?: boolean | undefined;
 }
 export interface SandboxTag {
   tagName?: string | undefined;
@@ -2446,6 +2448,7 @@ function __c24(j: number): any {
           oidcSubjectVersion: S.optional(S.String),
           drainTimeoutSecs: S.optional(S.Number),
           rankedGpus: S.optional(__S(786, __c24, 18)),
+          resumeOnConnect: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Sandbox" });
   }

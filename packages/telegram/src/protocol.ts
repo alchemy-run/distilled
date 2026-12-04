@@ -12,7 +12,10 @@ import {
  *   request:  every method is `POST /<method>` under
  *             `<apiBaseUrl>/bot<token>`: the bot token is in the path, and
  *             there is no auth header. Parameters go as JSON, or as
- *             multipart/form-data for a method with a file parameter.
+ *             multipart/form-data for a method with a parameter that can
+ *             hold a file. A file nested in a parameter (`InputMedia.media`)
+ *             goes as its own part, named in the parameter as
+ *             `attach://<name>` (see `attachNestedFiles`).
  *
  *   response: `{ ok: true, result }` -- the operation's output is `result`.
  *             `{ ok: false, error_code, description, parameters? }` with the
@@ -131,16 +134,86 @@ const withoutToken = (error: HttpClientError.HttpClientError): HttpClientError.H
   return new HttpClientError.HttpClientError({ reason: new Reason(props) });
 };
 
+type FileValue = Blob | Uint8Array | ArrayBuffer;
+
+const isFile = (u: unknown): u is FileValue =>
+  u instanceof Blob || u instanceof Uint8Array || u instanceof ArrayBuffer;
+
+const isPlainObject = (u: unknown): u is Record<string, unknown> => {
+  if (!isRecord(u)) return false;
+  const proto = Object.getPrototypeOf(u);
+  return proto === Object.prototype || proto === null;
+};
+
+/**
+ * `input` with every file nested inside a parameter (`InputMedia.media`,
+ * its `thumbnail`, `InputSticker.sticker`, ...) replaced by
+ * `attach://<name>`, and the file itself added as a top-level `<name>`
+ * parameter, which the multipart encoder sends as a file part
+ * (https://core.telegram.org/bots/api#sending-files). A file that is itself
+ * a parameter (`sendPhoto`'s `photo`) is already a part and stays. Names are
+ * `file0`, `file1`, ..., skipping any name the input already has. An input
+ * with no nested file is returned as it is.
+ */
+const attachNestedFiles = (input: unknown): unknown => {
+  if (!isPlainObject(input)) return input;
+  const parts: Record<string, FileValue> = {};
+  let next = 0;
+  const seen = new WeakSet<object>();
+  const attach = (file: FileValue): string => {
+    let name = `file${next++}`;
+    while (Object.hasOwn(input, name)) name = `file${next++}`;
+    parts[name] = file;
+    return `attach://${name}`;
+  };
+  const walk = (value: unknown): unknown => {
+    if (isFile(value)) return attach(value);
+    if (Array.isArray(value)) {
+      // An input that contains itself is left as it is; the REST protocol
+      // refuses it. `seen` holds only the current path, so an object used
+      // twice (`[item, item]`) is walked both times.
+      if (seen.has(value)) return value;
+      seen.add(value);
+      const walked = value.map(walk);
+      seen.delete(value);
+      return walked.some((element, i) => element !== value[i]) ? walked : value;
+    }
+    if (isPlainObject(value)) {
+      if (seen.has(value)) return value;
+      seen.add(value);
+      let changed = false;
+      const walked: Record<string, unknown> = {};
+      for (const [key, member] of Object.entries(value)) {
+        walked[key] = walk(member);
+        if (walked[key] !== member) changed = true;
+      }
+      seen.delete(value);
+      return changed ? walked : value;
+    }
+    return value;
+  };
+  seen.add(input);
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(input)) out[key] = isFile(value) ? value : walk(value);
+  return next === 0 ? input : { ...out, ...parts };
+};
+
 // Outside the object literal: there, `satisfies` would infer the effect's
 // error and requirements from `Protocol<unknown, unknown>` as `unknown`.
 const call = (op: Operation, input: unknown) =>
   Effect.catchIf(
     // The REST protocol always has `call`.
-    RestProtocol.call!(op, input),
+    RestProtocol.call!(op, attachNestedFiles(input)),
     HttpClientError.isHttpClientError,
     (error) => Effect.fail(withoutToken(error)),
   );
 
-const telegramProtocolMethods = { ...RestProtocol, call } satisfies Protocol<unknown, unknown>;
+const encode: typeof RestProtocol.encode = (args) =>
+  RestProtocol.encode({ ...args, input: attachNestedFiles(args.input) });
+
+const telegramProtocolMethods = { ...RestProtocol, encode, call } satisfies Protocol<
+  unknown,
+  unknown
+>;
 
 export const TelegramProtocol: ProtocolOf<typeof telegramProtocolMethods> = telegramProtocolMethods;

@@ -14,7 +14,8 @@
   "type": "module",
   "sideEffects": false,
   "browser": {
-    "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js"
+    "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js",
+    "./lib/resumable-upload.js": "./lib/_browser/resumable-upload.js"
   },
   "exports": {
     "./Credentials": {
@@ -60,6 +61,12 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./ResumableUpload": {
+      "types": "./lib/resumable-upload.d.ts",
+      "bun": "./src/resumable-upload.ts",
+      "worker": "./src/resumable-upload.ts",
+      "default": "./lib/resumable-upload.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
@@ -92,7 +99,8 @@
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-gcp"
   },
   "dependencies": {
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/upload": "workspace:*"
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
@@ -102,7 +110,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-03",
-    "specUpdatedAt": "2026-12-02"
+    "generatedAt": "2026-12-04",
+    "specUpdatedAt": "2026-12-04"
   }
 }

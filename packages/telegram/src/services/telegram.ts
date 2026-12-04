@@ -24,6 +24,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** The added sticker. Pass a *file_id* as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new file using multipart/form-data under &lt;file_attach_name&gt; name. Animated and video stickers can't be uploaded via HTTP URL. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputStickerSticker = string | Blob | Uint8Array | ArrayBuffer;
 /** List of 1-20 emoji associated with the sticker */
 export type InputStickerEmojiListList = Array<string>;
 /** This object describes the position on faces where a mask should be placed by default. */
@@ -42,7 +44,7 @@ export type InputStickerKeywordsList = Array<string>;
 /** This object describes a sticker to be added to a sticker set. */
 export interface InputSticker {
   /** The added sticker. Pass a *file_id* as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new file using multipart/form-data under &lt;file_attach_name&gt; name. Animated and video stickers can't be uploaded via HTTP URL. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  sticker: string;
+  sticker: InputStickerSticker;
   /** Format of the added sticker, must be one of "static" for a **.WEBP** or **.PNG** image, "animated" for a **.TGS** animation, "video" for a **.WEBM** video */
   format: string;
   /** List of 1-20 emoji associated with the sticker */
@@ -819,6 +821,10 @@ export interface InputRichBlockButtons {
 export type InputRichBlockAnimationType = "animation";
 /** Type of the media, must be *animation* */
 export type InputMediaAnimationType = "animation";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaAnimationMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaAnimationThumbnail = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaAnimationCaptionEntitiesList = Array<MessageEntity>;
 /** Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent. */
@@ -826,9 +832,9 @@ export interface InputMediaAnimation {
   /** Type of the media, must be *animation* */
   type: InputMediaAnimationType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaAnimationMedia;
   /** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  thumbnail?: string | undefined;
+  thumbnail?: InputMediaAnimationThumbnail | undefined;
   /** *Optional*. Caption of the animation to be sent, 0-1024 characters after entities parsing */
   caption?: string | undefined;
   /** *Optional*. Mode for parsing entities in the animation caption. See [formatting options](https://core.telegram.org/bots/api/formatting) for more details. */
@@ -859,6 +865,10 @@ export interface InputRichBlockAnimation {
 export type InputRichBlockAudioType = "audio";
 /** Type of the media, must be *audio* */
 export type InputMediaAudioType = "audio";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaAudioMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaAudioThumbnail = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaAudioCaptionEntitiesList = Array<MessageEntity>;
 /** Represents an audio file to be treated as music to be sent. */
@@ -866,9 +876,9 @@ export interface InputMediaAudio {
   /** Type of the media, must be *audio* */
   type: InputMediaAudioType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaAudioMedia;
   /** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  thumbnail?: string | undefined;
+  thumbnail?: InputMediaAudioThumbnail | undefined;
   /** *Optional*. Caption of the audio to be sent, 0-1024 characters after entities parsing */
   caption?: string | undefined;
   /** *Optional*. Mode for parsing entities in the audio caption. See [formatting options](https://core.telegram.org/bots/api/formatting) for more details. */
@@ -895,6 +905,10 @@ export interface InputRichBlockAudio {
 export type InputRichBlockDocumentType = "document";
 /** Type of the media, must be *document* */
 export type InputMediaDocumentType = "document";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaDocumentMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaDocumentThumbnail = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaDocumentCaptionEntitiesList = Array<MessageEntity>;
 /** Represents a general file to be sent. */
@@ -902,9 +916,9 @@ export interface InputMediaDocument {
   /** Type of the media, must be *document* */
   type: InputMediaDocumentType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaDocumentMedia;
   /** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  thumbnail?: string | undefined;
+  thumbnail?: InputMediaDocumentThumbnail | undefined;
   /** *Optional*. Caption of the document to be sent, 0-1024 characters after entities parsing */
   caption?: string | undefined;
   /** *Optional*. Mode for parsing entities in the document caption. See [formatting options](https://core.telegram.org/bots/api/formatting) for more details. */
@@ -927,6 +941,8 @@ export interface InputRichBlockDocument {
 export type InputRichBlockPhotoType = "photo";
 /** Type of the media, must be *photo* */
 export type InputMediaPhotoType = "photo";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaPhotoMedia = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaPhotoCaptionEntitiesList = Array<MessageEntity>;
 /** Represents a photo to be sent. */
@@ -934,7 +950,7 @@ export interface InputMediaPhoto {
   /** Type of the media, must be *photo* */
   type: InputMediaPhotoType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaPhotoMedia;
   /** *Optional*. Caption of the photo to be sent, 0-1024 characters after entities parsing */
   caption?: string | undefined;
   /** *Optional*. Mode for parsing entities in the photo caption. See [formatting options](https://core.telegram.org/bots/api/formatting) for more details. */
@@ -959,6 +975,12 @@ export interface InputRichBlockPhoto {
 export type InputRichBlockVideoType = "video";
 /** Type of the media, must be *video* */
 export type InputMediaVideoType = "video";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaVideoMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaVideoThumbnail = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaVideoCover = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaVideoCaptionEntitiesList = Array<MessageEntity>;
 /** Represents a video to be sent. */
@@ -966,11 +988,11 @@ export interface InputMediaVideo {
   /** Type of the media, must be *video* */
   type: InputMediaVideoType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaVideoMedia;
   /** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  thumbnail?: string | undefined;
+  thumbnail?: InputMediaVideoThumbnail | undefined;
   /** *Optional*. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  cover?: string | undefined;
+  cover?: InputMediaVideoCover | undefined;
   /** *Optional*. Start timestamp for the video in the message */
   start_timestamp?: number | undefined;
   /** *Optional*. Caption of the video to be sent, 0-1024 characters after entities parsing */
@@ -1005,6 +1027,8 @@ export interface InputRichBlockVideo {
 export type InputRichBlockVoiceNoteType = "voice_note";
 /** Type of the media, must be *voice_note* */
 export type InputMediaVoiceNoteType = "voice_note";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaVoiceNoteMedia = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaVoiceNoteCaptionEntitiesList = Array<MessageEntity>;
 /** Represents a voice message file to be sent. */
@@ -1012,7 +1036,7 @@ export interface InputMediaVoiceNote {
   /** Type of the media, must be *voice_note* */
   type: InputMediaVoiceNoteType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaVoiceNoteMedia;
   /** *Optional*. Caption of the voice message to be sent, 0-1024 characters after entities parsing */
   caption?: string | undefined;
   /** *Optional*. Mode for parsing entities in the voice message caption. See [formatting options](https://core.telegram.org/bots/api/formatting) for more details. */
@@ -2691,6 +2715,10 @@ export type EditEphemeralMessageCaptionResponse = boolean;
 export type EditEphemeralMessageMediaRequestChatId = number | string;
 /** Type of the media, must be *live_photo* */
 export type InputMediaLivePhotoType = "live_photo";
+/** Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
+export type InputMediaLivePhotoMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** The static photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
+export type InputMediaLivePhotoPhoto = string | Blob | Uint8Array | ArrayBuffer;
 /** *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* */
 export type InputMediaLivePhotoCaptionEntitiesList = Array<MessageEntity>;
 /** Represents a live photo to be sent. */
@@ -2698,9 +2726,9 @@ export interface InputMediaLivePhoto {
   /** Type of the media, must be *live_photo* */
   type: InputMediaLivePhotoType;
   /** Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
-  media: string;
+  media: InputMediaLivePhotoMedia;
   /** The static photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
-  photo: string;
+  photo: InputMediaLivePhotoPhoto;
   /** *Optional*. Caption of the live photo to be sent, 0-1024 characters after entities parsing */
   caption?: string | undefined;
   /** *Optional*. Mode for parsing entities in the live photo caption. See [formatting options](https://core.telegram.org/bots/api/formatting) for more details. */
@@ -4979,21 +5007,25 @@ export interface EditSharedWidgetDataRequest {
 export type EditSharedWidgetDataResponse = boolean;
 /** Type of the content, must be *photo* */
 export type InputStoryContentPhotoType = "photo";
+/** The photo to post as a story. The photo must be of the size 1080x1920 and must not exceed 10 MB. The photo can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the photo was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputStoryContentPhotoPhoto = string | Blob | Uint8Array | ArrayBuffer;
 /** Describes a photo to post as a story. */
 export interface InputStoryContentPhoto {
   /** Type of the content, must be *photo* */
   type: InputStoryContentPhotoType;
   /** The photo to post as a story. The photo must be of the size 1080x1920 and must not exceed 10 MB. The photo can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the photo was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  photo: string;
+  photo: InputStoryContentPhotoPhoto;
 }
 /** Type of the content, must be *video* */
 export type InputStoryContentVideoType = "video";
+/** The video to post as a story. The video must be of the size 720x1280, streamable, encoded with H.265 codec, with key frames added each second in the MPEG4 format, and must not exceed 30 MB. The video can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the video was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputStoryContentVideoVideo = string | Blob | Uint8Array | ArrayBuffer;
 /** Describes a video to post as a story. */
 export interface InputStoryContentVideo {
   /** Type of the content, must be *video* */
   type: InputStoryContentVideoType;
   /** The video to post as a story. The video must be of the size 720x1280, streamable, encoded with H.265 codec, with key frames added each second in the MPEG4 format, and must not exceed 30 MB. The video can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the video was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  video: string;
+  video: InputStoryContentVideoVideo;
   /** *Optional*. Precise duration of the video in seconds; 0-60 */
   duration?: number | undefined;
   /** *Optional*. Timestamp in seconds of the frame that will be used as the static cover for the story. Defaults to 0.0. */
@@ -7686,36 +7718,48 @@ export type SendMessageDraftResponse = boolean;
 export type SendPaidMediaRequestChatId = number | string;
 /** Type of the media, must be *live_photo* */
 export type InputPaidMediaLivePhotoType = "live_photo";
+/** Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
+export type InputPaidMediaLivePhotoMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** The static photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
+export type InputPaidMediaLivePhotoPhoto = string | Blob | Uint8Array | ArrayBuffer;
 /** The paid media to send is a live photo. */
 export interface InputPaidMediaLivePhoto {
   /** Type of the media, must be *live_photo* */
   type: InputPaidMediaLivePhotoType;
   /** Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
-  media: string;
+  media: InputPaidMediaLivePhotoMedia;
   /** The static photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. */
-  photo: string;
+  photo: InputPaidMediaLivePhotoPhoto;
 }
 /** Type of the media, must be *photo* */
 export type InputPaidMediaPhotoType = "photo";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputPaidMediaPhotoMedia = string | Blob | Uint8Array | ArrayBuffer;
 /** The paid media to send is a photo. */
 export interface InputPaidMediaPhoto {
   /** Type of the media, must be *photo* */
   type: InputPaidMediaPhotoType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputPaidMediaPhotoMedia;
 }
 /** Type of the media, must be *video* */
 export type InputPaidMediaVideoType = "video";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputPaidMediaVideoMedia = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputPaidMediaVideoThumbnail = string | Blob | Uint8Array | ArrayBuffer;
+/** *Optional*. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputPaidMediaVideoCover = string | Blob | Uint8Array | ArrayBuffer;
 /** The paid media to send is a video. */
 export interface InputPaidMediaVideo {
   /** Type of the media, must be *video* */
   type: InputPaidMediaVideoType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputPaidMediaVideoMedia;
   /** *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  thumbnail?: string | undefined;
+  thumbnail?: InputPaidMediaVideoThumbnail | undefined;
   /** *Optional*. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  cover?: string | undefined;
+  cover?: InputPaidMediaVideoCover | undefined;
   /** *Optional*. Start timestamp for the video in the message */
   start_timestamp?: number | undefined;
   /** *Optional*. Video width */
@@ -7855,12 +7899,14 @@ export interface InputMediaLocation {
 }
 /** Type of the media, must be *sticker* */
 export type InputMediaStickerType = "sticker";
+/** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a .WEBP sticker from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputMediaStickerMedia = string | Blob | Uint8Array | ArrayBuffer;
 /** Represents a sticker file to be sent. */
 export interface InputMediaSticker {
   /** Type of the media, must be *sticker* */
   type: InputMediaStickerType;
   /** File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a .WEBP sticker from the Internet, or pass "attach://&lt;file_attach_name&gt;" to upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data under &lt;file_attach_name&gt; name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  media: string;
+  media: InputMediaStickerMedia;
   /** *Optional*. Emoji associated with the sticker; only for just uploaded stickers */
   emoji?: string | undefined;
 }
@@ -8424,21 +8470,25 @@ export interface SetBusinessAccountNameRequest {
 export type SetBusinessAccountNameResponse = boolean;
 /** Type of the profile photo, must be *static* */
 export type InputProfilePhotoStaticType = "static";
+/** The static profile photo. Profile photos can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the photo was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputProfilePhotoStaticPhoto = string | Blob | Uint8Array | ArrayBuffer;
 /** A static profile photo in the .JPG format. */
 export interface InputProfilePhotoStatic {
   /** Type of the profile photo, must be *static* */
   type: InputProfilePhotoStaticType;
   /** The static profile photo. Profile photos can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the photo was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  photo: string;
+  photo: InputProfilePhotoStaticPhoto;
 }
 /** Type of the profile photo, must be *animated* */
 export type InputProfilePhotoAnimatedType = "animated";
+/** The animated profile photo. Profile photos can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the photo was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
+export type InputProfilePhotoAnimatedAnimation = string | Blob | Uint8Array | ArrayBuffer;
 /** An animated profile photo in the MPEG4 format. */
 export interface InputProfilePhotoAnimated {
   /** Type of the profile photo, must be *animated* */
   type: InputProfilePhotoAnimatedType;
   /** The animated profile photo. Profile photos can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the photo was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) */
-  animation: string;
+  animation: InputProfilePhotoAnimatedAnimation;
   /** *Optional*. Timestamp in seconds of the frame that will be used as the static profile photo. Defaults to 0.0. */
   main_frame_timestamp?: number | undefined;
 }
@@ -12534,7 +12584,9 @@ function __c0(j: number): any {
           user_id: S.Number,
           name: S.String,
           sticker: __S(64, __c2, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/addStickerToSet", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/addStickerToSet", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "AddStickerToSetRequest" });
   }
 }
@@ -12551,7 +12603,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sticker: S.String,
+          sticker: S.Unknown,
           format: S.String,
           emoji_list: __S(128, __c4, 0),
           mask_position: S.optional(__S(96, __c3, 0)),
@@ -12632,7 +12684,7 @@ function __c8(j: number): any {
           areas: S.optional(__S(5889, __c184, 1)),
           post_to_chat_page: S.optional(S.Boolean),
           protect_content: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/postStory", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/postStory", code: 200, contentType: "multipart" })),
       ).annotate({ identifier: "PostStoryRequest" });
   }
 }
@@ -12780,7 +12832,14 @@ function __c20(j: number): any {
           name: S.String,
           old_sticker: S.String,
           sticker: __S(64, __c2, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/replaceStickerInSet", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/replaceStickerInSet",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "ReplaceStickerInSetRequest" });
   }
 }
@@ -12835,7 +12894,14 @@ function __c24(j: number): any {
           allow_bot_chats: S.optional(S.Boolean),
           allow_group_chats: S.optional(S.Boolean),
           allow_channel_chats: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/savePreparedInlineMessage", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/savePreparedInlineMessage",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "SavePreparedInlineMessageRequest" });
     case 1:
       return S.suspend(() =>
@@ -13278,7 +13344,9 @@ function __c42(j: number): any {
           allow_paid_broadcast: S.optional(S.Boolean),
           message_effect_id: S.optional(S.String),
           reply_parameters: S.optional(__S(2720, __c85, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/sendMediaGroup", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/sendMediaGroup", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "SendMediaGroupRequest" });
   }
 }
@@ -13348,7 +13416,9 @@ function __c45(j: number): any {
           suggested_post_parameters: S.optional(__S(2880, __c90, 0)),
           reply_parameters: S.optional(__S(2720, __c85, 0)),
           reply_markup: S.optional(S.Unknown),
-        }).pipe(T.Http({ method: "POST", uri: "/sendPaidMedia", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/sendPaidMedia", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "SendPaidMediaRequest" });
   }
 }
@@ -13429,7 +13499,7 @@ function __c47(j: number): any {
           message_effect_id: S.optional(S.String),
           reply_parameters: S.optional(__S(2720, __c85, 0)),
           reply_markup: S.optional(S.Unknown),
-        }).pipe(T.Http({ method: "POST", uri: "/sendPoll", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/sendPoll", code: 200, contentType: "multipart" })),
       ).annotate({ identifier: "SendPollRequest" });
   }
 }
@@ -13451,7 +13521,9 @@ function __c48(j: number): any {
           suggested_post_parameters: S.optional(__S(2880, __c90, 0)),
           reply_parameters: S.optional(__S(2720, __c85, 0)),
           reply_markup: S.optional(S.Unknown),
-        }).pipe(T.Http({ method: "POST", uri: "/sendRichMessage", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/sendRichMessage", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "SendRichMessageRequest" });
   }
 }
@@ -13466,7 +13538,14 @@ function __c49(j: number): any {
           rich_message: __S(4931, __c154, 3),
           can_stop: S.optional(S.Boolean),
           keep_on_stop: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/sendRichMessageDraft", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/sendRichMessageDraft",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "SendRichMessageDraftRequest" });
   }
 }
@@ -13716,7 +13795,14 @@ function __c61(j: number): any {
           business_connection_id: S.String,
           photo: S.Unknown,
           is_public: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/setBusinessAccountProfilePhoto", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/setBusinessAccountProfilePhoto",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "SetBusinessAccountProfilePhotoRequest" });
   }
 }
@@ -13952,7 +14038,14 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           photo: S.Unknown,
-        }).pipe(T.Http({ method: "POST", uri: "/setMyProfilePhoto", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/setMyProfilePhoto",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "SetMyProfilePhotoRequest" });
   }
 }
@@ -14587,7 +14680,14 @@ function __c125(j: number): any {
           stickers: __S(4000, __c125, 0),
           sticker_type: S.optional(S.String),
           needs_repainting: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/createNewStickerSet", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/createNewStickerSet",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "CreateNewStickerSetRequest" });
   }
 }
@@ -14665,7 +14765,9 @@ function __c132(j: number): any {
         S.Struct({
           guest_query_id: S.String,
           result: S.Unknown,
-        }).pipe(T.Http({ method: "POST", uri: "/answerGuestQuery", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/answerGuestQuery", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "AnswerGuestQueryRequest" });
     case 1:
       return S.suspend(() =>
@@ -14806,7 +14908,14 @@ function __c143(j: number): any {
           is_personal: S.optional(S.Boolean),
           next_offset: S.optional(S.String),
           button: S.optional(__S(4577, __c143, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/answerInlineQuery", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/answerInlineQuery",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "AnswerInlineQueryRequest" });
   }
 }
@@ -14943,7 +15052,14 @@ function __c150(j: number): any {
           ephemeral_message_id: S.Number,
           media: S.Unknown,
           reply_markup: S.optional(__S(4774, __c149, 6)),
-        }).pipe(T.Http({ method: "POST", uri: "/editEphemeralMessageMedia", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/editEphemeralMessageMedia",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "EditEphemeralMessageMediaRequest" });
   }
 }
@@ -14974,7 +15090,14 @@ function __c152(j: number): any {
           rich_message: S.optional(__S(4931, __c154, 3)),
           link_preview_options: S.optional(__S(4896, __c153, 0)),
           reply_markup: S.optional(__S(4774, __c149, 6)),
-        }).pipe(T.Http({ method: "POST", uri: "/editEphemeralMessageText", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/editEphemeralMessageText",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "EditEphemeralMessageTextRequest" });
   }
 }
@@ -16216,7 +16339,9 @@ function __c178(j: number): any {
           inline_message_id: S.optional(S.String),
           media: S.Unknown,
           reply_markup: S.optional(__S(4774, __c149, 6)),
-        }).pipe(T.Http({ method: "POST", uri: "/editMessageMedia", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/editMessageMedia", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "EditMessageMediaRequest" });
     case 1:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -16257,7 +16382,9 @@ function __c180(j: number): any {
           link_preview_options: S.optional(__S(4896, __c153, 0)),
           rich_message: S.optional(__S(4931, __c154, 3)),
           reply_markup: S.optional(__S(4774, __c149, 6)),
-        }).pipe(T.Http({ method: "POST", uri: "/editMessageText", code: 200 })),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/editMessageText", code: 200, contentType: "multipart" }),
+        ),
       ).annotate({ identifier: "EditMessageTextRequest" });
     case 1:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -16303,7 +16430,7 @@ function __c183(j: number): any {
           parse_mode: S.optional(S.String),
           caption_entities: S.optional(__S(2817, __c88, 1)),
           areas: S.optional(__S(5889, __c184, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/editStory", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/editStory", code: 200, contentType: "multipart" })),
       ).annotate({ identifier: "EditStoryRequest" });
   }
 }
@@ -16809,7 +16936,14 @@ function __c205(j: number): any {
         S.Struct({
           web_app_query_id: S.String,
           result: S.Unknown,
-        }).pipe(T.Http({ method: "POST", uri: "/answerWebAppQuery", code: 200 })),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/answerWebAppQuery",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "AnswerWebAppQueryRequest" });
     case 1:
       return S.suspend(() =>

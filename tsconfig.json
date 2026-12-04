@@ -30,6 +30,8 @@
       "path": "./packages/aws4signer/tsconfig.json"
     },
     { "path": "./packages/aws4signer/tsconfig.test.json" },
+    { "path": "./packages/upload/tsconfig.json" },
+    { "path": "./packages/upload/tsconfig.test.json" },
     { "path": "./packages/s3/tsconfig.json" },
     { "path": "./packages/s3/tsconfig.test.json" },
     {
@@ -238,6 +240,8 @@
     {
       "path": "./packages/vercel/tsconfig.scripts.json"
     },
+    { "path": "./packages/verified/tsconfig.json" },
+    { "path": "./packages/verified/tsconfig.scripts.json" },
     { "path": "./packages/wechat/tsconfig.json" },
     { "path": "./packages/wechat/tsconfig.scripts.json" },
     {
@@ -576,6 +580,8 @@
     },
     { "path": "./packages/telegram/tsconfig.json" },
     { "path": "./packages/telegram/tsconfig.scripts.json" },
+    { "path": "./packages/viber/tsconfig.json" },
+    { "path": "./packages/viber/tsconfig.scripts.json" },
     {
       "path": "./packages/temporal/tsconfig.json"
     },
@@ -645,6 +651,12 @@
       "path": "./packages/pinterest/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/snapchat/tsconfig.json"
+    },
+    {
+      "path": "./packages/snapchat/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/x/tsconfig.json"
     },
     {
@@ -699,13 +711,6 @@
     },
     {
       "path": "./packages/growthbook/tsconfig.scripts.json"
-    },
-    {
-      "path": "./packages/google-workspace/tsconfig.json"
-    },
-    { "path": "./packages/google-workspace/tsconfig.test.json" },
-    {
-      "path": "./packages/google-workspace/tsconfig.scripts.json"
     },
     {
       "path": "./packages/forgejo/tsconfig.json"

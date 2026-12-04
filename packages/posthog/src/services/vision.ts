@@ -1082,6 +1082,7 @@ export interface CreateVisionScannersScoutRequest {
 /** * `canonical` - canonical * `custom` - custom */
 export type ScoutOriginEnum = "canonical" | "custom";
 export type ScoutRoleEnum = "specialist" | "operational";
+export type ScoutRunBillingEnum = "included" | "billed";
 /** * `announced` - announced * `retired` - retired */
 export type ScoutDeprecationPhaseEnum = "announced" | "retired";
 /** What PostHog has said about retiring this scout, for the chip and the banner to render. */
@@ -1153,6 +1154,8 @@ export type SignalScoutConfigRepositoriesList = Array<string>;
 export type SignalScoutConfigWriteScopesList = Array<string>;
 /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
 export type SignalScoutConfigReportActionsList = Array<string>;
+/** * `day` - Day * `week` - Week * `month` - Month */
+export type CalendarUnitEnum = "day" | "week" | "month";
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
@@ -1173,6 +1176,8 @@ export interface SignalScoutConfig {
   scout_origin: ScoutOriginEnum;
   /** What this scout is to the harness: `specialist` for one that watches a product surface, or `operational` for one PostHog ships to watch the self-driving system itself. An operational scout is exempt from the inactivity sweep and from the enabled-scout cap, and is not a scout a project should delete. Always `specialist` for a custom scout. */
   scout_role: ScoutRoleEnum;
+  /** Whether this scout's runs cost the project credits: `included` for a scout PostHog runs at no charge, or `billed` for one whose runs are charged. A scout is `included` when it is a PostHog system scout, such as an operational one, and the project has not edited it. Editing an `included` scout makes it `billed`, like a custom scout. Pausing an `included` scout saves the project nothing, so do not pause one to cut cost. */
+  run_billing: ScoutRunBillingEnum;
   /** Set when PostHog is retiring this scout, and null otherwise. Carries the phase, the reason to show, what replaces the scout, and when it stops running. Only a canonical scout the project has not edited is ever marked: a project's own copy keeps running and reads as null. */
   deprecation: ScoutDeprecation | null;
   /** Who answers for this scout, seed-creator first. Ownership is recorded on the scout's skill rather than on this config, so editing the skill or toggling the scout leaves it unchanged. Reports the scout files suggest these people as reviewers. Prefer this over `created_by`-style fields, which only say who last flipped a switch. Empty when nobody owns the scout, when the owners are no longer members with access to the project, or when the caller is a scout sandbox token: owners are member PII, and a scout reads them through the skill API instead. */
@@ -1219,6 +1224,16 @@ export interface SignalScoutConfig {
   message_cap_default: number;
   /** The highest `max_messages_per_day` this project allows. */
   message_cap_ceiling: number;
+  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts, so one run can take the scout over it. Set it together with `spend_limit_window`, or set both to null. */
+  spend_limit_usd: number | null;
+  /** The rolling window `spend_limit_usd` covers: `day` (the last 24 hours), `week` (the last 7 days), or `month` (the last 30 days). Set it together with `spend_limit_usd`, or set both to null. * `day` - Day * `week` - Week * `month` - Month */
+  spend_limit_window: CalendarUnitEnum | null;
+  /** What this scout spent in its current spend limit window, in USD. Null when no limit is set, or when spend limits are not available on this project. */
+  spend_in_window_usd: number | null;
+  /** Whether this scout is at or over its spend limit. While it is, no new run starts, whether scheduled, from Run now, or from a workflow. The scout stays enabled and runs again when earlier spend leaves the window, or when the limit is raised or removed. */
+  spend_limit_reached: boolean;
+  /** The earliest time this scout's spend in its window drops below its limit if it spends nothing more, so runs can start again. An estimate, because a run in progress can still add cost. Null when the scout is under its limit, has none, or spend limits are not available on this project. */
+  spend_limit_resumes_at: string | null;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -1491,6 +1506,10 @@ export interface GetVisionObservationRequest {
   date_to?: string | undefined;
   /** Only issue observations in this group of near duplicates, an `id` from the groups list. Pair it with the same `date_from`, `date_to`, `include_routine` and `variant` to list the observations the group counted. */
   group?: string | undefined;
+  /** Only observations the highlight feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `highlight_group` and the feed's `categories`. */
+  highlight_category?: string | undefined;
+  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
+  highlight_group?: string | undefined;
   /** With `group`, also list the group's routine observations, as the groups list does with the same flag. */
   include_routine?: boolean | undefined;
   /** When true, return only observations that have a shared label (thumbs up or down); when false, only unlabeled observations. */
@@ -1517,10 +1536,6 @@ export interface GetVisionObservationRequest {
   variant?: string | undefined;
   /** Filter monitor observations by verdict. Accepts a comma-separated list (e.g. `yes,inconclusive`). */
   verdict?: string | undefined;
-  /** Only observations the watch feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `watch_group` and the feed's `categories`. */
-  watch_category?: string | undefined;
-  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
-  watch_group?: string | undefined;
 }
 /** * `configured` - Configured * `inline` - Inline */
 export type ScannerOriginEnum = "configured" | "inline";
@@ -1696,7 +1711,7 @@ export interface HighlightFeedReason {
   /** Why the observation is in the feed: `embedding_pick` (the session reads like a failure, struggle, or revenue moment and ranks in its scanner's top fifth), `unviewed_recent` (new to you), `recent` (nothing special, newest available). * `embedding_pick` - Embedding Pick * `unviewed_recent` - Unviewed Recent * `recent` - Recent */
   kind: HighlightFeedReasonEnum;
   /** What the session reads like, for `embedding_pick`. * `failure` - Failure * `struggle` - Struggle * `revenue` - Revenue */
-  watch_category?: HighlightFeedCategoryEnum | undefined;
+  highlight_category?: HighlightFeedCategoryEnum | undefined;
   /** Other sessions from the same scanner in the window that describe nearly the same thing, for `embedding_pick`. The feed shows one session per group. */
   similar_count?: number | null | undefined;
   /** Distinct people across the session's feed group in the window, for `embedding_pick`. A finding that reached more people ranks higher. */
@@ -1783,6 +1798,10 @@ export interface GetVisionScannersObservationRequest {
   date_to?: string | undefined;
   /** Only issue observations in this group of near duplicates, an `id` from the groups list. Pair it with the same `date_from`, `date_to`, `include_routine` and `variant` to list the observations the group counted. */
   group?: string | undefined;
+  /** Only observations the highlight feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `highlight_group` and the feed's `categories`. */
+  highlight_category?: string | undefined;
+  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
+  highlight_group?: string | undefined;
   /** With `group`, also list the group's routine observations, as the groups list does with the same flag. */
   include_routine?: boolean | undefined;
   /** When true, return only observations that have a shared label (thumbs up or down); when false, only unlabeled observations. */
@@ -1809,10 +1828,6 @@ export interface GetVisionScannersObservationRequest {
   variant?: string | undefined;
   /** Filter monitor observations by verdict. Accepts a comma-separated list (e.g. `yes,inconclusive`). */
   verdict?: string | undefined;
-  /** Only observations the watch feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `watch_group` and the feed's `categories`. */
-  watch_category?: string | undefined;
-  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
-  watch_group?: string | undefined;
 }
 export interface GetVisionScannersObservationsStatRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1826,6 +1841,10 @@ export interface GetVisionScannersObservationsStatRequest {
   date_to?: string | undefined;
   /** Only issue observations in this group of near duplicates, an `id` from the groups list. Pair it with the same `date_from`, `date_to`, `include_routine` and `variant` to list the observations the group counted. */
   group?: string | undefined;
+  /** Only observations the highlight feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `highlight_group` and the feed's `categories`. */
+  highlight_category?: string | undefined;
+  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
+  highlight_group?: string | undefined;
   /** With `group`, also list the group's routine observations, as the groups list does with the same flag. */
   include_routine?: boolean | undefined;
   /** When true, return only observations that have a shared label (thumbs up or down); when false, only unlabeled observations. */
@@ -1852,10 +1871,6 @@ export interface GetVisionScannersObservationsStatRequest {
   variant?: string | undefined;
   /** Filter monitor observations by verdict. Accepts a comma-separated list (e.g. `yes,inconclusive`). */
   verdict?: string | undefined;
-  /** Only observations the watch feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `watch_group` and the feed's `categories`. */
-  watch_category?: string | undefined;
-  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
-  watch_group?: string | undefined;
 }
 export interface ObservationStatusCounts {
   /** Total observations in the filtered set. */
@@ -2463,6 +2478,10 @@ export interface ListVisionScannersObservationsRequest {
   date_to?: string | undefined;
   /** Only issue observations in this group of near duplicates, an `id` from the groups list. Pair it with the same `date_from`, `date_to`, `include_routine` and `variant` to list the observations the group counted. */
   group?: string | undefined;
+  /** Only observations the highlight feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `highlight_group` and the feed's `categories`. */
+  highlight_category?: string | undefined;
+  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
+  highlight_group?: string | undefined;
   /** With `group`, also list the group's routine observations, as the groups list does with the same flag. */
   include_routine?: boolean | undefined;
   /** When true, return only observations that have a shared label (thumbs up or down); when false, only unlabeled observations. */
@@ -2493,10 +2512,6 @@ export interface ListVisionScannersObservationsRequest {
   variant?: string | undefined;
   /** Filter monitor observations by verdict. Accepts a comma-separated list (e.g. `yes,inconclusive`). */
   verdict?: string | undefined;
-  /** Only observations the watch feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `watch_group` and the feed's `categories`. */
-  watch_category?: string | undefined;
-  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
-  watch_group?: string | undefined;
 }
 export interface ListVisionScannersObservationsSignalReportsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2512,6 +2527,10 @@ export interface ListVisionScannersObservationsSignalReportsRequest {
   date_to?: string | undefined;
   /** Only issue observations in this group of near duplicates, an `id` from the groups list. Pair it with the same `date_from`, `date_to`, `include_routine` and `variant` to list the observations the group counted. */
   group?: string | undefined;
+  /** Only observations the highlight feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `highlight_group` and the feed's `categories`. */
+  highlight_category?: string | undefined;
+  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
+  highlight_group?: string | undefined;
   /** With `group`, also list the group's routine observations, as the groups list does with the same flag. */
   include_routine?: boolean | undefined;
   /** When true, return only observations that have a shared label (thumbs up or down); when false, only unlabeled observations. */
@@ -2538,10 +2557,6 @@ export interface ListVisionScannersObservationsSignalReportsRequest {
   variant?: string | undefined;
   /** Filter monitor observations by verdict. Accepts a comma-separated list (e.g. `yes,inconclusive`). */
   verdict?: string | undefined;
-  /** Only observations the watch feed ranks under any of these kinds (comma-separated: failure, struggle, revenue). Pair it with `watch_group` and the feed's `categories`. */
-  watch_category?: string | undefined;
-  /** Only observations the highlight feed groups with this observation as near duplicates, including itself. Pair it with the feed's `date_from` to list the sessions a feed card counts. */
-  watch_group?: string | undefined;
 }
 export type ListVisionScannersObservationsSignalReportsResponseBodyList =
   Array<ObservationSignalReport>;
@@ -4947,6 +4962,7 @@ function __c16(j: number): any {
           display_name: S.optional(S.String),
           scout_origin: S.String,
           scout_role: S.String,
+          run_billing: S.String,
           deprecation: S.NullOr(__S(517, __c16, 5)),
           owners: __S(544, __c17, 0),
           enabled: S.Boolean,
@@ -4970,6 +4986,11 @@ function __c16(j: number): any {
           message_cap: S.Number,
           message_cap_default: S.Number,
           message_cap_ceiling: S.Number,
+          spend_limit_usd: S.NullOr(S.Number),
+          spend_limit_window: S.NullOr(S.String),
+          spend_in_window_usd: S.NullOr(S.Number),
+          spend_limit_reached: S.Boolean,
+          spend_limit_resumes_at: S.NullOr(S.String),
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1344, __c42, 0)),
           tool_preset: S.NullOr(S.String),
@@ -5198,6 +5219,8 @@ function __c23(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           group: S.optional(S.String.pipe(T.Query())),
+          highlight_category: S.optional(S.String.pipe(T.Query())),
+          highlight_group: S.optional(S.String.pipe(T.Query())),
           include_routine: S.optional(S.Boolean.pipe(T.Query())),
           labeled: S.optional(S.Boolean.pipe(T.Query())),
           max_score: S.optional(S.Number.pipe(T.Query())),
@@ -5211,8 +5234,6 @@ function __c23(j: number): any {
           triggered_by: S.optional(S.String.pipe(T.Query())),
           variant: S.optional(S.String.pipe(T.Query())),
           verdict: S.optional(S.String.pipe(T.Query())),
-          watch_category: S.optional(S.String.pipe(T.Query())),
-          watch_group: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5405,7 +5426,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          watch_category: S.optional(S.String),
+          highlight_category: S.optional(S.String),
           similar_count: S.optional(S.NullOr(S.Number)),
           affected_people: S.optional(S.NullOr(S.Number)),
         }),
@@ -5472,6 +5493,8 @@ function __c32(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           group: S.optional(S.String.pipe(T.Query())),
+          highlight_category: S.optional(S.String.pipe(T.Query())),
+          highlight_group: S.optional(S.String.pipe(T.Query())),
           include_routine: S.optional(S.Boolean.pipe(T.Query())),
           labeled: S.optional(S.Boolean.pipe(T.Query())),
           max_score: S.optional(S.Number.pipe(T.Query())),
@@ -5485,8 +5508,6 @@ function __c32(j: number): any {
           triggered_by: S.optional(S.String.pipe(T.Query())),
           variant: S.optional(S.String.pipe(T.Query())),
           verdict: S.optional(S.String.pipe(T.Query())),
-          watch_category: S.optional(S.String.pipe(T.Query())),
-          watch_group: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5508,6 +5529,8 @@ function __c33(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           group: S.optional(S.String.pipe(T.Query())),
+          highlight_category: S.optional(S.String.pipe(T.Query())),
+          highlight_group: S.optional(S.String.pipe(T.Query())),
           include_routine: S.optional(S.Boolean.pipe(T.Query())),
           labeled: S.optional(S.Boolean.pipe(T.Query())),
           max_score: S.optional(S.Number.pipe(T.Query())),
@@ -5521,8 +5544,6 @@ function __c33(j: number): any {
           triggered_by: S.optional(S.String.pipe(T.Query())),
           variant: S.optional(S.String.pipe(T.Query())),
           verdict: S.optional(S.String.pipe(T.Query())),
-          watch_category: S.optional(S.String.pipe(T.Query())),
-          watch_group: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6321,6 +6342,8 @@ function __c60(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           group: S.optional(S.String.pipe(T.Query())),
+          highlight_category: S.optional(S.String.pipe(T.Query())),
+          highlight_group: S.optional(S.String.pipe(T.Query())),
           include_routine: S.optional(S.Boolean.pipe(T.Query())),
           labeled: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -6336,8 +6359,6 @@ function __c60(j: number): any {
           triggered_by: S.optional(S.String.pipe(T.Query())),
           variant: S.optional(S.String.pipe(T.Query())),
           verdict: S.optional(S.String.pipe(T.Query())),
-          watch_category: S.optional(S.String.pipe(T.Query())),
-          watch_group: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6360,6 +6381,8 @@ function __c61(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           group: S.optional(S.String.pipe(T.Query())),
+          highlight_category: S.optional(S.String.pipe(T.Query())),
+          highlight_group: S.optional(S.String.pipe(T.Query())),
           include_routine: S.optional(S.Boolean.pipe(T.Query())),
           labeled: S.optional(S.Boolean.pipe(T.Query())),
           max_score: S.optional(S.Number.pipe(T.Query())),
@@ -6373,8 +6396,6 @@ function __c61(j: number): any {
           triggered_by: S.optional(S.String.pipe(T.Query())),
           variant: S.optional(S.String.pipe(T.Query())),
           verdict: S.optional(S.String.pipe(T.Query())),
-          watch_category: S.optional(S.String.pipe(T.Query())),
-          watch_group: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

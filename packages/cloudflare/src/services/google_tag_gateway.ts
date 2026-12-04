@@ -52,7 +52,9 @@ export interface GetConfigResponse {
   endpoint: string;
   /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
   measurementId: string;
-  /** Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
+  /** Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true. */
+  forwardClientIpHeaders?: boolean | null | undefined;
+  /** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
   hideOriginalIp?: boolean | null | undefined;
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | null | undefined;
@@ -66,7 +68,9 @@ export interface PutConfigRequest {
   endpoint: string;
   /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
   measurementId: string;
-  /** Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
+  /** Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true. */
+  forwardClientIpHeaders?: boolean | undefined;
+  /** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
   hideOriginalIp?: boolean | undefined;
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | undefined;
@@ -79,7 +83,9 @@ export interface PutConfigResponse {
   endpoint: string;
   /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
   measurementId: string;
-  /** Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
+  /** Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true. */
+  forwardClientIpHeaders?: boolean | null | undefined;
+  /** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
   hideOriginalIp?: boolean | null | undefined;
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | null | undefined;
@@ -145,6 +151,7 @@ function __c1(j: number): any {
           enabled: S.Boolean,
           endpoint: S.String,
           measurementId: S.String,
+          forwardClientIpHeaders: S.optional(S.NullOr(S.Boolean)),
           hideOriginalIp: S.optional(S.NullOr(S.Boolean)),
           setUpTag: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -160,6 +167,7 @@ function __c2(j: number): any {
           enabled: S.Boolean,
           endpoint: S.String,
           measurementId: S.String,
+          forwardClientIpHeaders: S.optional(S.Boolean),
           hideOriginalIp: S.optional(S.Boolean),
           setUpTag: S.optional(S.Boolean),
         }).pipe(

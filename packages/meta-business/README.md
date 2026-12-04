@@ -11,8 +11,9 @@ insights, pixels and the Conversions API, lead forms, catalogs), Pages
 `messages`, `conversations` and `messenger_profile`), Instagram business
 accounts (`IGUser`, `IGMedia`, comments, insights) and Business Manager.
 
-The node specs do not describe Threads (`graph.threads.net`) or Instagram
-Login (`graph.instagram.com`), so this SDK does not cover them.
+The node specs do not describe Threads (`graph.threads.net`), so this SDK
+does not cover it. Instagram Login's operations (`…ForIGOnlyAPI`) are here,
+on their own host (see [Instagram Login](#instagram-login)).
 
 ## Installation
 
@@ -90,6 +91,32 @@ Page or system user access token with the permissions the call needs
 `MetaBusiness.fromAccessToken({ accessToken: Redacted.make(token), apiVersion })`
 builds the same layer from values.
 
+## Instagram Login
+
+An Instagram User access token from Business Login for Instagram works only
+on `graph.instagram.com`. The operations whose node ends in `ForIGOnlyAPI`
+(`getIGUserForIGOnlyAPI`, `createIGUserForIGOnlyAPIMedia`, …) are the ones
+Instagram serves there, on the same paths. Give them a layer with that base
+URL:
+
+```ts
+const InstagramLogin = MetaBusiness.fromAccessToken({
+  accessToken: Redacted.make(instagramUserToken),
+  apiBaseUrl: "https://graph.instagram.com",
+});
+
+// Trade the short-lived token for a 60-day one, then refresh it.
+const long = yield* MetaBusiness.getIGAccessTokenForIGOnlyAPI({
+  grant_type: "ig_exchange_token",
+  client_secret: Redacted.make(instagramAppSecret),
+  access_token: Redacted.make(instagramUserToken),
+}).pipe(Effect.provide(InstagramLogin));
+const refreshed = yield* MetaBusiness.getIGRefreshAccessTokenForIGOnlyAPI({
+  grant_type: "ig_refresh_token",
+  access_token: long.access_token!,
+}).pipe(Effect.provide(InstagramLogin));
+```
+
 ## Operations
 
 Each Graph API node gets these operations, named from the node and the edge:
@@ -106,6 +133,21 @@ Each Graph API node gets these operations, named from the node and the edge:
 Every GET takes `fields`. The Graph API returns only the fields you ask for,
 so every field of a returned node is optional. `/me` is the `User` node:
 `listUserAccounts({ user_id: "me" })` lists the Pages you manage.
+
+Two reads hang off the root instead of a node: `searchTargeting`
+(`GET /search`, the places, interests and other values a targeting spec can
+name) and `listAdsArchive` (`GET /ads_archive`, the Ad Library API).
+
+```ts
+const countries = yield* MetaBusiness.searchTargeting({
+  type: "adgeolocation",
+  location_types: ["country"],
+  q: "un",
+});
+const ads = yield* MetaBusiness.listAdsArchive
+  .items({ ad_reached_countries: ["FR"], search_terms: "velo", fields: ["id", "page_name"] })
+  .pipe(Stream.take(100), Stream.runCollect);
+```
 
 ## Pagination
 

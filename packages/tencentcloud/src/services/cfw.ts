@@ -1716,6 +1716,7 @@ export interface EdgeIpInfo {
   Domain?: string | undefined;
   OverUsedStatus?: number | undefined;
   SwitchSupportType?: number | undefined;
+  EipChecked?: number | undefined;
 }
 export type EdgeIpInfoList = Array<EdgeIpInfo>;
 export interface DescribeFwEdgeIpsResponse {
@@ -10673,6 +10674,7 @@ function __c167(j: number): any {
           Domain: S.optional(S.String),
           OverUsedStatus: S.optional(S.Number),
           SwitchSupportType: S.optional(S.Number),
+          EipChecked: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EdgeIpInfo" });
     case 2:

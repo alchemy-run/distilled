@@ -68,10 +68,10 @@ export interface CustomerioSegment {
   name: string;
   /** The segment's type: `dynamic`, or `static` for a hand-made list. */
   type: string;
-  /** The segment's rules: the `conditions` object from `GET /v1/environments/{environment_id}/segments/{segment_id}`. Never its members. With rules, a real import turns a dynamic segment the automations check into a realtime cohort when every rule has an exact cohort condition, and uses that cohort. */
+  /** The segment's rules: the `conditions` object from `GET /v1/environments/{environment_id}/segments/{segment_id}`. Never its members. With rules, a real import turns a dynamic segment the automations check into a real-time cohort when every rule has an exact cohort condition, and uses that cohort. */
   conditions?: unknown | undefined;
 }
-/** Customer.io segments, without members: ids, names and types, so the notes can name each segment and flag static ones, and the rules of each segment the automations check, so the import can turn it into a realtime cohort. */
+/** Customer.io segments, without members: ids, names and types, so the notes can name each segment and flag static ones, and the rules of each segment the automations check, so the import can turn it into a real-time cohort. */
 export type CreateWorkflowImportRequestSegmentsList = Array<CustomerioSegment>;
 export interface CreateWorkflowImportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -88,7 +88,7 @@ export interface CreateWorkflowImportRequest {
   layouts?: CreateWorkflowImportRequestLayoutsMap | undefined;
   /** Customer.io sender identities, from `GET /v1/environments/{environment_id}/identities?type=email`. Each email gets the PostHog sender with the same address. */
   sender_identities?: CreateWorkflowImportRequestSenderIdentitiesList | undefined;
-  /** Customer.io segments, without members: ids, names and types, so the notes can name each segment and flag static ones, and the rules of each segment the automations check, so the import can turn it into a realtime cohort. */
+  /** Customer.io segments, without members: ids, names and types, so the notes can name each segment and flag static ones, and the rules of each segment the automations check, so the import can turn it into a real-time cohort. */
   segments?: CreateWorkflowImportRequestSegmentsList | undefined;
   /** When true, translate and check the automations but save nothing, to preview the import. */
   dry_run?: boolean | undefined;
@@ -138,7 +138,7 @@ export interface WorkflowImportSegmentCohort {
   segment_id: string;
   /** The segment's name. */
   segment_name: string;
-  /** `created`: the import made a realtime cohort from the segment's rules. `reused`: an earlier import made it. `would_create`: a real import makes one, in a preview. `not_converted`: no cohort is used, see `reason`. * `created` - Created * `reused` - Reused * `would_create` - Would create * `not_converted` - Not converted */
+  /** `created`: the import made a real-time cohort from the segment's rules. `reused`: an earlier import made it. `would_create`: a real import makes one, in a preview. `not_converted`: no cohort is used, see `reason`. * `created` - Created * `reused` - Reused * `would_create` - Would create * `not_converted` - Not converted */
   status: WorkflowImportSegmentCohortStatusEnum;
   /** The cohort's id, when there is one. */
   cohort_id: number | null;

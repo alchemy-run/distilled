@@ -2473,7 +2473,7 @@ export interface CreateSessionRequest {
   proxyUrl?: string | undefined;
   /** Record the headful session for playback after it ends. Default is true. Disabling recording does not affect live WHEP viewing. */
   recording?: boolean | undefined;
-  /** The desired region for the session. Available: us-east, us-west, us-central, eu-west, eu-central, ap-northeast, ap-southeast, sa-east. Legacy codes (iad, lax, ord) are also accepted. */
+  /** The desired region for the session. Sessions are only scheduled in regions with live capacity; any other region returns 400 listing the regions available right now. Recognized codes: us-east, us-west, us-central, eu-west, eu-central, ap-northeast, ap-southeast, sa-east. Legacy codes (iad, lax, ord) are also accepted. */
   region?: unknown | undefined;
   /** Session context data to be used in the created session. Sessions will start with an empty context by default. */
   sessionContext?: CreateSessionRequestSessionContext | undefined;

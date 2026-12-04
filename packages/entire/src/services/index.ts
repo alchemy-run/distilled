@@ -23,7 +23,6 @@ export * as plugins from "./plugins.ts";
 export * as preferences from "./preferences.ts";
 export * as projectTrails from "./project_trails.ts";
 export * as projects from "./projects.ts";
-export * as pullRequests from "./pull_requests.ts";
 export * as refs from "./refs.ts";
 export * as repoDetails from "./repo_details.ts";
 export * as repoSettings from "./repo_settings.ts";

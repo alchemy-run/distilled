@@ -183,6 +183,7 @@ export interface CreateResponseMetaTenantFlags {
   accountDeletion: string;
   accountMigration: string;
   accountMobility: string;
+  enterpriseAccountCreation: string;
   enterpriseCapability: string;
   memberManagement: string;
   subOrgCreation: string;
@@ -1725,6 +1726,7 @@ function __c16(j: number): any {
           accountDeletion: S.String.pipe(T.Body("account_deletion")),
           accountMigration: S.String.pipe(T.Body("account_migration")),
           accountMobility: S.String.pipe(T.Body("account_mobility")),
+          enterpriseAccountCreation: S.String.pipe(T.Body("enterprise_account_creation")),
           enterpriseCapability: S.String.pipe(T.Body("enterprise_capability")),
           memberManagement: S.String.pipe(T.Body("member_management")),
           subOrgCreation: S.String.pipe(T.Body("sub_org_creation")),

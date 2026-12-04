@@ -141,14 +141,14 @@ export interface QueryBatchTime {
 }
 /** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
 export type QueryBatchQueryVariablesMap = { [key: string]: unknown | undefined };
-/** * `event` - Event * `person` - Person */
-export type QueryBatchPropertyTypeEnum = "event" | "person";
+/** * `event` - Event * `person` - Person * `cohort` - Cohort */
+export type QueryBatchPropertyTypeEnum = "event" | "person" | "cohort";
 /** The values the operator compares against. Left out for `is_set` and `is_not_set`. */
 export type QueryBatchPropertyValueList = Array<string>;
 export interface QueryBatchProperty {
-  /** The property's name, such as `$browser`. */
+  /** The property's name, such as `$browser`. For a cohort, the cohort's ID. */
   key: string;
-  /** Whether `key` is an event or a person property. * `event` - Event * `person` - Person */
+  /** Whether `key` is an event property, a person property, or a cohort the person is in. * `event` - Event * `person` - Person * `cohort` - Cohort */
   type: QueryBatchPropertyTypeEnum | (string & {});
   /** A PostHog property operator, such as `exact`, `is_not` or `icontains`. */
   operator: string;
@@ -208,6 +208,12 @@ export interface DashboardV2BoardsRestoreCreateRequest {
   version: number;
   /** The `version` this restore is based on. A board at another version answers 409. */
   base_version?: number | undefined;
+}
+export interface DashboardV2BoardsUndeleteCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
 }
 export interface GetDashboardV2BoardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -309,8 +315,8 @@ export const createDashboardV2Board: API.OperationMethod<
   CreateDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(24, __c3, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -327,8 +333,8 @@ export const createDashboardV2QueryBatch: API.OperationMethod<
   CreateDashboardV2QueryBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(54, __c6, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
+  input: __S(62, __c7, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -338,15 +344,15 @@ export const createDashboardV2QueryBatch: API.OperationMethod<
 }));
 
 export type DashboardV2BoardsDestroyError = Forbidden | NotFound | PosthogOpError;
-/** Delete a board. Its uid can then be reused. */
+/** Delete a board. Its uid can then be reused. `undelete` brings it back. */
 export const dashboardV2BoardsDestroy: API.OperationMethod<
   DashboardV2BoardsDestroyRequest,
   DashboardV2BoardsDestroyResponse,
   DashboardV2BoardsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -363,14 +369,32 @@ export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
   DashboardV2BoardsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(80, __c10, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DashboardV2BoardsRestoreCreate",
+}));
+
+export type DashboardV2BoardsUndeleteCreateError = NotFound | Conflict | PosthogOpError;
+/** Bring back the most recently deleted board with this uid, with its document and history. */
+export const dashboardV2BoardsUndeleteCreate: API.OperationMethod<
+  DashboardV2BoardsUndeleteCreateRequest,
+  BoardDetail,
+  DashboardV2BoardsUndeleteCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
+  errors: [NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DashboardV2BoardsUndeleteCreate",
 }));
 
 export type GetDashboardV2BoardError = NotFound | PosthogOpError;
@@ -381,8 +405,8 @@ export const getDashboardV2Board: API.OperationMethod<
   GetDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -399,8 +423,8 @@ export const listDashboardV2Boards: API.OperationMethod<
   ListDashboardV2BoardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
-  output: __S(91, __c11, 3) as any as S.Schema<PaginatedBoardSummaryList>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<PaginatedBoardSummaryList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -417,8 +441,8 @@ export const listDashboardV2BoardsVersions: API.OperationMethod<
   ListDashboardV2BoardsVersionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListDashboardV2BoardsVersionsRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<PaginatedBoardVersionList>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListDashboardV2BoardsVersionsRequest>,
+  output: __S(11, __c1, 3) as any as S.Schema<PaginatedBoardVersionList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -440,8 +464,8 @@ export const updateDashboardV2Board: API.OperationMethod<
   UpdateDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(16, __c2, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -452,242 +476,6 @@ export const updateDashboardV2Board: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/versions/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListDashboardV2BoardsVersionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.Number,
-          message: S.String,
-          created_at: S.String,
-          created_by_id: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "BoardVersion" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: __S(2, __c0, 2),
-        }),
-      ).annotate({ identifier: "PaginatedBoardVersionList" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-          spec: __S(24, __c3, 0),
-          message: S.optional(S.String),
-          base_version: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDashboardV2BoardRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          spec: __S(24, __c3, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateDashboardV2BoardRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          uid: S.String,
-          title: S.String,
-          tags: __S(32, __c4, 0),
-          folder: S.String,
-          version: S.Number,
-          managed_by: S.String,
-          template_id: S.NullOr(S.String),
-          template_version: S.NullOr(S.Number),
-          created_at: S.String,
-          created_by_id: S.NullOr(S.Number),
-          last_modified_at: S.String,
-          last_modified_by_id: S.NullOr(S.Number),
-          spec: __S(24, __c3, 0),
-        }),
-      ).annotate({ identifier: "BoardDetail" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          refId: S.String,
-          language: S.String,
-          query: S.String,
-          legend: S.optional(S.String),
-          format: S.optional(S.String),
-          engine: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryBatchTarget" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.String,
-          from: S.String,
-        }),
-      ).annotate({ identifier: "QueryBatchTime" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          type: S.String,
-          operator: S.String,
-          value: S.optional(__S(32, __c4, 0)),
-        }),
-      ).annotate({ identifier: "QueryBatchProperty" });
-    case 3:
-      return S.Array(__S(50, __c6, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          target: __S(48, __c6, 0),
-          time: S.optional(S.NullOr(__S(49, __c6, 1))),
-          variables: S.optional(S.NullOr(__S(24, __c3, 0))),
-          interval: S.optional(S.String),
-          maxDataPoints: S.optional(S.Number),
-          swr: S.optional(S.Boolean),
-          cacheOnly: S.optional(S.Boolean),
-          tile: S.optional(S.String),
-          properties: S.optional(__S(51, __c6, 3)),
-        }),
-      ).annotate({ identifier: "QueryBatchQuery" });
-    case 5:
-      return S.Array(__S(52, __c6, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          queries: __S(53, __c6, 5),
-          format: S.optional(S.String),
-          dashboard: S.optional(S.NullOr(S.Number)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/dashboard_v2/query_batch/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateDashboardV2QueryBatchRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "CreateDashboardV2QueryBatchResponse",
-      });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DashboardV2BoardsDestroyRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-          version: S.Number,
-          base_version: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/restore/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DashboardV2BoardsRestoreCreateRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDashboardV2BoardRequest" });
-  }
-}
-function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -722,16 +510,269 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "BoardSummary" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(1, __c0, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(90, __c11, 2),
+          results: __S(2, __c0, 2),
         }),
       ).annotate({ identifier: "PaginatedBoardSummaryList" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/versions/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDashboardV2BoardsVersionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.Number,
+          message: S.String,
+          created_at: S.String,
+          created_by_id: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "BoardVersion" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: __S(10, __c1, 2),
+        }),
+      ).annotate({ identifier: "PaginatedBoardVersionList" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          spec: __S(40, __c5, 0),
+          message: S.optional(S.String),
+          base_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDashboardV2BoardRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          spec: __S(40, __c5, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDashboardV2BoardRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          uid: S.String,
+          title: S.String,
+          tags: __S(32, __c4, 0),
+          folder: S.String,
+          version: S.Number,
+          managed_by: S.String,
+          template_id: S.NullOr(S.String),
+          template_version: S.NullOr(S.Number),
+          created_at: S.String,
+          created_by_id: S.NullOr(S.Number),
+          last_modified_at: S.String,
+          last_modified_by_id: S.NullOr(S.Number),
+          spec: __S(40, __c5, 0),
+        }),
+      ).annotate({ identifier: "BoardDetail" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          refId: S.String,
+          language: S.String,
+          query: S.String,
+          legend: S.optional(S.String),
+          format: S.optional(S.String),
+          engine: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryBatchTarget" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          to: S.String,
+          from: S.String,
+        }),
+      ).annotate({ identifier: "QueryBatchTime" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          type: S.String,
+          operator: S.String,
+          value: S.optional(__S(32, __c4, 0)),
+        }),
+      ).annotate({ identifier: "QueryBatchProperty" });
+    case 3:
+      return S.Array(__S(58, __c7, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          target: __S(56, __c7, 0),
+          time: S.optional(S.NullOr(__S(57, __c7, 1))),
+          variables: S.optional(S.NullOr(__S(40, __c5, 0))),
+          interval: S.optional(S.String),
+          maxDataPoints: S.optional(S.Number),
+          swr: S.optional(S.Boolean),
+          cacheOnly: S.optional(S.Boolean),
+          tile: S.optional(S.String),
+          properties: S.optional(__S(59, __c7, 3)),
+        }),
+      ).annotate({ identifier: "QueryBatchQuery" });
+    case 5:
+      return S.Array(__S(60, __c7, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          queries: __S(61, __c7, 5),
+          format: S.optional(S.String),
+          dashboard: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/query_batch/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDashboardV2QueryBatchRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "CreateDashboardV2QueryBatchResponse",
+      });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2BoardsDestroyRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version: S.Number,
+          base_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/restore/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2BoardsRestoreCreateRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/undelete/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2BoardsUndeleteCreateRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDashboardV2BoardRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -576,12 +576,29 @@ export interface CancelDeploymentResponseGitRepoCase4 {
   repoId: string;
   type: CancelDeploymentResponseGitRepoCase4Type;
 }
+export type CancelDeploymentResponseGitRepoCase5OwnerType = "team" | "user";
+export type CancelDeploymentResponseGitRepoCase5Type = "entire";
+export interface CancelDeploymentResponseGitRepoCase5 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  defaultBranch: string;
+  entireCloneUrl?: string | undefined;
+  name: string;
+  owner: string;
+  ownerType: CancelDeploymentResponseGitRepoCase5OwnerType;
+  path: string;
+  private: boolean;
+  repo: string;
+  repoId: string;
+  type: CancelDeploymentResponseGitRepoCase5Type;
+}
 export type CancelDeploymentResponseGitRepo =
   | CancelDeploymentResponseGitRepoCase0
   | CancelDeploymentResponseGitRepoCase1
   | CancelDeploymentResponseGitRepoCase2
   | CancelDeploymentResponseGitRepoCase3
-  | CancelDeploymentResponseGitRepoCase4;
+  | CancelDeploymentResponseGitRepoCase4
+  | CancelDeploymentResponseGitRepoCase5;
 export type CancelDeploymentResponseGitSourceCase0RepoId = string | number;
 export type CancelDeploymentResponseGitSourceCase0Type = "github";
 export interface CancelDeploymentResponseGitSourceCase0 {
@@ -701,26 +718,36 @@ export interface CancelDeploymentResponseGitSourceCase10 {
   sha?: string | undefined;
   type: CancelDeploymentResponseGitSourceCase10Type;
 }
-export type CancelDeploymentResponseGitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type CancelDeploymentResponseGitSourceCase11Type = "entire";
 export interface CancelDeploymentResponseGitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: CancelDeploymentResponseGitSourceCase11Type;
+}
+export type CancelDeploymentResponseGitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface CancelDeploymentResponseGitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: CancelDeploymentResponseGitSourceCase11Type;
-}
-export type CancelDeploymentResponseGitSourceCase12Type = "github";
-export interface CancelDeploymentResponseGitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: CancelDeploymentResponseGitSourceCase12Type;
 }
-export type CancelDeploymentResponseGitSourceCase13Type = "github-custom-host";
+export type CancelDeploymentResponseGitSourceCase13Type = "github";
 export interface CancelDeploymentResponseGitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -728,8 +755,9 @@ export interface CancelDeploymentResponseGitSourceCase13 {
   sha: string;
   type: CancelDeploymentResponseGitSourceCase13Type;
 }
-export type CancelDeploymentResponseGitSourceCase14Type = "github-limited";
+export type CancelDeploymentResponseGitSourceCase14Type = "github-custom-host";
 export interface CancelDeploymentResponseGitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -737,31 +765,40 @@ export interface CancelDeploymentResponseGitSourceCase14 {
   sha: string;
   type: CancelDeploymentResponseGitSourceCase14Type;
 }
-export type CancelDeploymentResponseGitSourceCase15Type = "gitlab";
+export type CancelDeploymentResponseGitSourceCase15Type = "github-limited";
 export interface CancelDeploymentResponseGitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: CancelDeploymentResponseGitSourceCase15Type;
 }
-export type CancelDeploymentResponseGitSourceCase16Type = "bitbucket";
+export type CancelDeploymentResponseGitSourceCase16Type = "gitlab";
 export interface CancelDeploymentResponseGitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: CancelDeploymentResponseGitSourceCase16Type;
+}
+export type CancelDeploymentResponseGitSourceCase17Type = "bitbucket";
+export interface CancelDeploymentResponseGitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: CancelDeploymentResponseGitSourceCase16Type;
+  type: CancelDeploymentResponseGitSourceCase17Type;
   workspaceUuid: string;
 }
-export type CancelDeploymentResponseGitSourceCase17CommitMetadataAuthor =
+export type CancelDeploymentResponseGitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CancelDeploymentResponseGitSourceCase17CommitMetadataCommitter =
+export type CancelDeploymentResponseGitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CancelDeploymentResponseGitSourceCase17CommitMetadata =
+export type CancelDeploymentResponseGitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type CancelDeploymentResponseGitSourceCase17Type = "vercel";
-export interface CancelDeploymentResponseGitSourceCase17 {
+export type CancelDeploymentResponseGitSourceCase18Type = "vercel";
+export interface CancelDeploymentResponseGitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -769,16 +806,29 @@ export interface CancelDeploymentResponseGitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: CancelDeploymentResponseGitSourceCase17Type;
+  type: CancelDeploymentResponseGitSourceCase18Type;
 }
-export type CancelDeploymentResponseGitSourceCase18Type = "cursor-origin";
-export interface CancelDeploymentResponseGitSourceCase18 {
+export type CancelDeploymentResponseGitSourceCase19Type = "cursor-origin";
+export interface CancelDeploymentResponseGitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: CancelDeploymentResponseGitSourceCase18Type;
+  type: CancelDeploymentResponseGitSourceCase19Type;
+}
+export type CancelDeploymentResponseGitSourceCase20Type = "entire";
+export interface CancelDeploymentResponseGitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: CancelDeploymentResponseGitSourceCase20Type;
 }
 export type CancelDeploymentResponseGitSource =
   | CancelDeploymentResponseGitSourceCase0
@@ -799,7 +849,9 @@ export type CancelDeploymentResponseGitSource =
   | CancelDeploymentResponseGitSourceCase15
   | CancelDeploymentResponseGitSourceCase16
   | CancelDeploymentResponseGitSourceCase17
-  | CancelDeploymentResponseGitSourceCase18;
+  | CancelDeploymentResponseGitSourceCase18
+  | CancelDeploymentResponseGitSourceCase19
+  | CancelDeploymentResponseGitSourceCase20;
 export type CancelDeploymentResponseImagesContentDispositionType = "attachment" | "inline";
 export type CancelDeploymentResponseImagesDomainsList = Array<string>;
 export type CancelDeploymentResponseImagesFormatsItem = "image/avif" | "image/webp";
@@ -1763,6 +1815,8 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -2096,6 +2150,8 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -3380,6 +3436,21 @@ export interface CreateDeploymentRequestGitSourceCase8 {
   sha?: string | undefined;
   type: CreateDeploymentRequestGitSourceCase8Type;
 }
+export type CreateDeploymentRequestGitSourceCase9Type = "entire";
+/** Deploys from the Entire repository linked to the target project. The repository ID must match the linked repository; Vercel resolves routing and repository names from the project link. */
+export interface CreateDeploymentRequestGitSourceCase9 {
+  /** The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project. */
+  owner?: string | undefined;
+  /** The branch or Git reference to deploy. */
+  ref: string;
+  /** The Entire repository name. Optional because Vercel resolves it from the linked project. */
+  repo?: string | undefined;
+  /** The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API. */
+  repoId: string;
+  /** The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`. */
+  sha?: string | undefined;
+  type: CreateDeploymentRequestGitSourceCase9Type;
+}
 /** Defines the Git Repository source to be deployed. This property can not be used in combination with `files`. */
 export type CreateDeploymentRequestGitSource =
   | CreateDeploymentRequestGitSourceCase0
@@ -3390,7 +3461,8 @@ export type CreateDeploymentRequestGitSource =
   | CreateDeploymentRequestGitSourceCase5
   | CreateDeploymentRequestGitSourceCase6
   | CreateDeploymentRequestGitSourceCase7
-  | CreateDeploymentRequestGitSourceCase8;
+  | CreateDeploymentRequestGitSourceCase8
+  | CreateDeploymentRequestGitSourceCase9;
 /** An object containing the deployment's metadata. Multiple key-value pairs can be attached to a deployment. For deployments created with a Cursor Origin `gitSource`, Vercel automatically adds `cursorOriginDeployment`, `cursorOriginCommitSha`, `cursorOriginCommitRef`, `cursorOriginCommitMessage`, `cursorOriginCommitAuthorName`, `cursorOriginCommitAuthorEmail` when available, `cursorOriginOwner`, `cursorOriginRepo`, `cursorOriginRepoId`, and `cursorOriginPrId` for pull request deployments. */
 export type CreateDeploymentRequestMetaMap = { [key: string]: string | undefined };
 /** The framework that is being used for this project. When `null` is used no framework is selected */
@@ -4019,12 +4091,29 @@ export interface CreateDeploymentResponseBodyCase1GitRepoCase4 {
   repoId: string;
   type: CreateDeploymentResponseBodyCase1GitRepoCase4Type;
 }
+export type CreateDeploymentResponseBodyCase1GitRepoCase5OwnerType = "team" | "user";
+export type CreateDeploymentResponseBodyCase1GitRepoCase5Type = "entire";
+export interface CreateDeploymentResponseBodyCase1GitRepoCase5 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  defaultBranch: string;
+  entireCloneUrl?: string | undefined;
+  name: string;
+  owner: string;
+  ownerType: CreateDeploymentResponseBodyCase1GitRepoCase5OwnerType;
+  path: string;
+  private: boolean;
+  repo: string;
+  repoId: string;
+  type: CreateDeploymentResponseBodyCase1GitRepoCase5Type;
+}
 export type CreateDeploymentResponseBodyCase1GitRepo =
   | CreateDeploymentResponseBodyCase1GitRepoCase0
   | CreateDeploymentResponseBodyCase1GitRepoCase1
   | CreateDeploymentResponseBodyCase1GitRepoCase2
   | CreateDeploymentResponseBodyCase1GitRepoCase3
-  | CreateDeploymentResponseBodyCase1GitRepoCase4;
+  | CreateDeploymentResponseBodyCase1GitRepoCase4
+  | CreateDeploymentResponseBodyCase1GitRepoCase5;
 export type CreateDeploymentResponseBodyCase1GitSourceCase0RepoId = string | number;
 export type CreateDeploymentResponseBodyCase1GitSourceCase0Type = "github";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase0 {
@@ -4138,26 +4227,36 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase10 {
   sha?: string | undefined;
   type: CreateDeploymentResponseBodyCase1GitSourceCase10Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type CreateDeploymentResponseBodyCase1GitSourceCase11Type = "entire";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase11Type;
+}
+export type CreateDeploymentResponseBodyCase1GitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface CreateDeploymentResponseBodyCase1GitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase11Type;
-}
-export type CreateDeploymentResponseBodyCase1GitSourceCase12Type = "github";
-export interface CreateDeploymentResponseBodyCase1GitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase12Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase13Type = "github-custom-host";
+export type CreateDeploymentResponseBodyCase1GitSourceCase13Type = "github";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -4165,8 +4264,9 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase13 {
   sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase13Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase14Type = "github-limited";
+export type CreateDeploymentResponseBodyCase1GitSourceCase14Type = "github-custom-host";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -4174,31 +4274,40 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase14 {
   sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase14Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase15Type = "gitlab";
+export type CreateDeploymentResponseBodyCase1GitSourceCase15Type = "github-limited";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase15Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase16Type = "bitbucket";
+export type CreateDeploymentResponseBodyCase1GitSourceCase16Type = "gitlab";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase16Type;
+}
+export type CreateDeploymentResponseBodyCase1GitSourceCase17Type = "bitbucket";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase16Type;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase17Type;
   workspaceUuid: string;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase17CommitMetadataAuthor =
+export type CreateDeploymentResponseBodyCase1GitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CreateDeploymentResponseBodyCase1GitSourceCase17CommitMetadataCommitter =
+export type CreateDeploymentResponseBodyCase1GitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CreateDeploymentResponseBodyCase1GitSourceCase17CommitMetadata =
+export type CreateDeploymentResponseBodyCase1GitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type CreateDeploymentResponseBodyCase1GitSourceCase17Type = "vercel";
-export interface CreateDeploymentResponseBodyCase1GitSourceCase17 {
+export type CreateDeploymentResponseBodyCase1GitSourceCase18Type = "vercel";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -4206,16 +4315,29 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase17Type;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase18Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase18Type = "cursor-origin";
-export interface CreateDeploymentResponseBodyCase1GitSourceCase18 {
+export type CreateDeploymentResponseBodyCase1GitSourceCase19Type = "cursor-origin";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase18Type;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase19Type;
+}
+export type CreateDeploymentResponseBodyCase1GitSourceCase20Type = "entire";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase20Type;
 }
 export type CreateDeploymentResponseBodyCase1GitSource =
   | CreateDeploymentResponseBodyCase1GitSourceCase0
@@ -4236,7 +4358,9 @@ export type CreateDeploymentResponseBodyCase1GitSource =
   | CreateDeploymentResponseBodyCase1GitSourceCase15
   | CreateDeploymentResponseBodyCase1GitSourceCase16
   | CreateDeploymentResponseBodyCase1GitSourceCase17
-  | CreateDeploymentResponseBodyCase1GitSourceCase18;
+  | CreateDeploymentResponseBodyCase1GitSourceCase18
+  | CreateDeploymentResponseBodyCase1GitSourceCase19
+  | CreateDeploymentResponseBodyCase1GitSourceCase20;
 export type CreateDeploymentResponseBodyCase1ImagesContentDispositionType = "attachment" | "inline";
 export type CreateDeploymentResponseBodyCase1ImagesDomainsList = Array<string>;
 export type CreateDeploymentResponseBodyCase1ImagesFormatsItem = "image/avif" | "image/webp";
@@ -5226,6 +5350,8 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -5590,6 +5716,8 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -7306,12 +7434,29 @@ export interface GetDeploymentResponseBodyCase1GitRepoCase4 {
   repoId: string;
   type: GetDeploymentResponseBodyCase1GitRepoCase4Type;
 }
+export type GetDeploymentResponseBodyCase1GitRepoCase5OwnerType = "team" | "user";
+export type GetDeploymentResponseBodyCase1GitRepoCase5Type = "entire";
+export interface GetDeploymentResponseBodyCase1GitRepoCase5 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  defaultBranch: string;
+  entireCloneUrl?: string | undefined;
+  name: string;
+  owner: string;
+  ownerType: GetDeploymentResponseBodyCase1GitRepoCase5OwnerType;
+  path: string;
+  private: boolean;
+  repo: string;
+  repoId: string;
+  type: GetDeploymentResponseBodyCase1GitRepoCase5Type;
+}
 export type GetDeploymentResponseBodyCase1GitRepo =
   | GetDeploymentResponseBodyCase1GitRepoCase0
   | GetDeploymentResponseBodyCase1GitRepoCase1
   | GetDeploymentResponseBodyCase1GitRepoCase2
   | GetDeploymentResponseBodyCase1GitRepoCase3
-  | GetDeploymentResponseBodyCase1GitRepoCase4;
+  | GetDeploymentResponseBodyCase1GitRepoCase4
+  | GetDeploymentResponseBodyCase1GitRepoCase5;
 export type GetDeploymentResponseBodyCase1GitSourceCase0RepoId = string | number;
 export type GetDeploymentResponseBodyCase1GitSourceCase0Type = "github";
 export interface GetDeploymentResponseBodyCase1GitSourceCase0 {
@@ -7425,26 +7570,36 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase10 {
   sha?: string | undefined;
   type: GetDeploymentResponseBodyCase1GitSourceCase10Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type GetDeploymentResponseBodyCase1GitSourceCase11Type = "entire";
 export interface GetDeploymentResponseBodyCase1GitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentResponseBodyCase1GitSourceCase11Type;
+}
+export type GetDeploymentResponseBodyCase1GitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface GetDeploymentResponseBodyCase1GitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase1GitSourceCase11Type;
-}
-export type GetDeploymentResponseBodyCase1GitSourceCase12Type = "github";
-export interface GetDeploymentResponseBodyCase1GitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase12Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase13Type = "github-custom-host";
+export type GetDeploymentResponseBodyCase1GitSourceCase13Type = "github";
 export interface GetDeploymentResponseBodyCase1GitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -7452,8 +7607,9 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase13 {
   sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase13Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase14Type = "github-limited";
+export type GetDeploymentResponseBodyCase1GitSourceCase14Type = "github-custom-host";
 export interface GetDeploymentResponseBodyCase1GitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -7461,31 +7617,40 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase14 {
   sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase14Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase15Type = "gitlab";
+export type GetDeploymentResponseBodyCase1GitSourceCase15Type = "github-limited";
 export interface GetDeploymentResponseBodyCase1GitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase15Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase16Type = "bitbucket";
+export type GetDeploymentResponseBodyCase1GitSourceCase16Type = "gitlab";
 export interface GetDeploymentResponseBodyCase1GitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase1GitSourceCase16Type;
+}
+export type GetDeploymentResponseBodyCase1GitSourceCase17Type = "bitbucket";
+export interface GetDeploymentResponseBodyCase1GitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: GetDeploymentResponseBodyCase1GitSourceCase16Type;
+  type: GetDeploymentResponseBodyCase1GitSourceCase17Type;
   workspaceUuid: string;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase17CommitMetadataAuthor =
+export type GetDeploymentResponseBodyCase1GitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase1GitSourceCase17CommitMetadataCommitter =
+export type GetDeploymentResponseBodyCase1GitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase1GitSourceCase17CommitMetadata =
+export type GetDeploymentResponseBodyCase1GitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type GetDeploymentResponseBodyCase1GitSourceCase17Type = "vercel";
-export interface GetDeploymentResponseBodyCase1GitSourceCase17 {
+export type GetDeploymentResponseBodyCase1GitSourceCase18Type = "vercel";
+export interface GetDeploymentResponseBodyCase1GitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -7493,16 +7658,29 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: GetDeploymentResponseBodyCase1GitSourceCase17Type;
+  type: GetDeploymentResponseBodyCase1GitSourceCase18Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase18Type = "cursor-origin";
-export interface GetDeploymentResponseBodyCase1GitSourceCase18 {
+export type GetDeploymentResponseBodyCase1GitSourceCase19Type = "cursor-origin";
+export interface GetDeploymentResponseBodyCase1GitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase1GitSourceCase18Type;
+  type: GetDeploymentResponseBodyCase1GitSourceCase19Type;
+}
+export type GetDeploymentResponseBodyCase1GitSourceCase20Type = "entire";
+export interface GetDeploymentResponseBodyCase1GitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase1GitSourceCase20Type;
 }
 export type GetDeploymentResponseBodyCase1GitSource =
   | GetDeploymentResponseBodyCase1GitSourceCase0
@@ -7523,7 +7701,9 @@ export type GetDeploymentResponseBodyCase1GitSource =
   | GetDeploymentResponseBodyCase1GitSourceCase15
   | GetDeploymentResponseBodyCase1GitSourceCase16
   | GetDeploymentResponseBodyCase1GitSourceCase17
-  | GetDeploymentResponseBodyCase1GitSourceCase18;
+  | GetDeploymentResponseBodyCase1GitSourceCase18
+  | GetDeploymentResponseBodyCase1GitSourceCase19
+  | GetDeploymentResponseBodyCase1GitSourceCase20;
 export type GetDeploymentResponseBodyCase1ImagesContentDispositionType = "attachment" | "inline";
 export type GetDeploymentResponseBodyCase1ImagesDomainsList = Array<string>;
 export type GetDeploymentResponseBodyCase1ImagesFormatsItem = "image/avif" | "image/webp";
@@ -8487,6 +8667,8 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -8843,6 +9025,8 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -10271,26 +10455,36 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase10 {
   sha?: string | undefined;
   type: GetDeploymentResponseBodyCase2GitSourceCase10Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type GetDeploymentResponseBodyCase2GitSourceCase11Type = "entire";
 export interface GetDeploymentResponseBodyCase2GitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentResponseBodyCase2GitSourceCase11Type;
+}
+export type GetDeploymentResponseBodyCase2GitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface GetDeploymentResponseBodyCase2GitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase2GitSourceCase11Type;
-}
-export type GetDeploymentResponseBodyCase2GitSourceCase12Type = "github";
-export interface GetDeploymentResponseBodyCase2GitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase12Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase13Type = "github-custom-host";
+export type GetDeploymentResponseBodyCase2GitSourceCase13Type = "github";
 export interface GetDeploymentResponseBodyCase2GitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -10298,8 +10492,9 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase13 {
   sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase13Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase14Type = "github-limited";
+export type GetDeploymentResponseBodyCase2GitSourceCase14Type = "github-custom-host";
 export interface GetDeploymentResponseBodyCase2GitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -10307,31 +10502,40 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase14 {
   sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase14Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase15Type = "gitlab";
+export type GetDeploymentResponseBodyCase2GitSourceCase15Type = "github-limited";
 export interface GetDeploymentResponseBodyCase2GitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase15Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase16Type = "bitbucket";
+export type GetDeploymentResponseBodyCase2GitSourceCase16Type = "gitlab";
 export interface GetDeploymentResponseBodyCase2GitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase2GitSourceCase16Type;
+}
+export type GetDeploymentResponseBodyCase2GitSourceCase17Type = "bitbucket";
+export interface GetDeploymentResponseBodyCase2GitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: GetDeploymentResponseBodyCase2GitSourceCase16Type;
+  type: GetDeploymentResponseBodyCase2GitSourceCase17Type;
   workspaceUuid: string;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase17CommitMetadataAuthor =
+export type GetDeploymentResponseBodyCase2GitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase2GitSourceCase17CommitMetadataCommitter =
+export type GetDeploymentResponseBodyCase2GitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase2GitSourceCase17CommitMetadata =
+export type GetDeploymentResponseBodyCase2GitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type GetDeploymentResponseBodyCase2GitSourceCase17Type = "vercel";
-export interface GetDeploymentResponseBodyCase2GitSourceCase17 {
+export type GetDeploymentResponseBodyCase2GitSourceCase18Type = "vercel";
+export interface GetDeploymentResponseBodyCase2GitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -10339,16 +10543,29 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: GetDeploymentResponseBodyCase2GitSourceCase17Type;
+  type: GetDeploymentResponseBodyCase2GitSourceCase18Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase18Type = "cursor-origin";
-export interface GetDeploymentResponseBodyCase2GitSourceCase18 {
+export type GetDeploymentResponseBodyCase2GitSourceCase19Type = "cursor-origin";
+export interface GetDeploymentResponseBodyCase2GitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase2GitSourceCase18Type;
+  type: GetDeploymentResponseBodyCase2GitSourceCase19Type;
+}
+export type GetDeploymentResponseBodyCase2GitSourceCase20Type = "entire";
+export interface GetDeploymentResponseBodyCase2GitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase2GitSourceCase20Type;
 }
 export type GetDeploymentResponseBodyCase2GitSource =
   | GetDeploymentResponseBodyCase2GitSourceCase0
@@ -10369,7 +10586,9 @@ export type GetDeploymentResponseBodyCase2GitSource =
   | GetDeploymentResponseBodyCase2GitSourceCase15
   | GetDeploymentResponseBodyCase2GitSourceCase16
   | GetDeploymentResponseBodyCase2GitSourceCase17
-  | GetDeploymentResponseBodyCase2GitSourceCase18;
+  | GetDeploymentResponseBodyCase2GitSourceCase18
+  | GetDeploymentResponseBodyCase2GitSourceCase19
+  | GetDeploymentResponseBodyCase2GitSourceCase20;
 export type GetDeploymentResponseBodyCase2LambdasItemReadyState =
   | "BUILDING"
   | "ERROR"
@@ -11090,28 +11309,38 @@ export interface GetDeploymentsResponseDeploymentsItemGitSourceCase10 {
   sha?: string | undefined;
   type: GetDeploymentsResponseDeploymentsItemGitSourceCase10Type;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase11Type = "custom";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase11Type = "entire";
 /** The Git source the deployment was created from, if any. */
 export interface GetDeploymentsResponseDeploymentsItemGitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase11Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase12Type = "custom";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: GetDeploymentsResponseDeploymentsItemGitSourceCase11Type;
-}
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase12Type = "github";
-/** The Git source the deployment was created from, if any. */
-export interface GetDeploymentsResponseDeploymentsItemGitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: GetDeploymentsResponseDeploymentsItemGitSourceCase12Type;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase13Type = "github-custom-host";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase13Type = "github";
 /** The Git source the deployment was created from, if any. */
 export interface GetDeploymentsResponseDeploymentsItemGitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -11119,9 +11348,10 @@ export interface GetDeploymentsResponseDeploymentsItemGitSourceCase13 {
   sha: string;
   type: GetDeploymentsResponseDeploymentsItemGitSourceCase13Type;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase14Type = "github-limited";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase14Type = "github-custom-host";
 /** The Git source the deployment was created from, if any. */
 export interface GetDeploymentsResponseDeploymentsItemGitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -11129,34 +11359,44 @@ export interface GetDeploymentsResponseDeploymentsItemGitSourceCase14 {
   sha: string;
   type: GetDeploymentsResponseDeploymentsItemGitSourceCase14Type;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase15Type = "gitlab";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase15Type = "github-limited";
 /** The Git source the deployment was created from, if any. */
 export interface GetDeploymentsResponseDeploymentsItemGitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: GetDeploymentsResponseDeploymentsItemGitSourceCase15Type;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase16Type = "bitbucket";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase16Type = "gitlab";
 /** The Git source the deployment was created from, if any. */
 export interface GetDeploymentsResponseDeploymentsItemGitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase16Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: GetDeploymentsResponseDeploymentsItemGitSourceCase16Type;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase17Type;
   workspaceUuid: string;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadataAuthor =
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadataCommitter =
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase17CommitMetadata =
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase17Type = "vercel";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18Type = "vercel";
 /** The Git source the deployment was created from, if any. */
-export interface GetDeploymentsResponseDeploymentsItemGitSourceCase17 {
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -11164,17 +11404,31 @@ export interface GetDeploymentsResponseDeploymentsItemGitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: GetDeploymentsResponseDeploymentsItemGitSourceCase17Type;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase18Type;
 }
-export type GetDeploymentsResponseDeploymentsItemGitSourceCase18Type = "cursor-origin";
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase19Type = "cursor-origin";
 /** The Git source the deployment was created from, if any. */
-export interface GetDeploymentsResponseDeploymentsItemGitSourceCase18 {
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: GetDeploymentsResponseDeploymentsItemGitSourceCase18Type;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase19Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase20Type = "entire";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase20Type;
 }
 export type GetDeploymentsResponseDeploymentsItemGitSource =
   | GetDeploymentsResponseDeploymentsItemGitSourceCase0
@@ -11195,7 +11449,9 @@ export type GetDeploymentsResponseDeploymentsItemGitSource =
   | GetDeploymentsResponseDeploymentsItemGitSourceCase15
   | GetDeploymentsResponseDeploymentsItemGitSourceCase16
   | GetDeploymentsResponseDeploymentsItemGitSourceCase17
-  | GetDeploymentsResponseDeploymentsItemGitSourceCase18;
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase18
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase19
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase20;
 /** Current provisioning state */
 export type GetDeploymentsResponseDeploymentsItemManualProvisioningState =
   | "COMPLETE"

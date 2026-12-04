@@ -662,7 +662,7 @@ function __c0(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/memories/{fact_id}/accept",
+            uri: "/api/v1/brain/repos/{repo_id}/memories/{fact_id}/accept",
             code: 200,
           }),
         ),
@@ -723,7 +723,7 @@ function __c3(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/reconcile/runs/{run_id}/commit",
+            uri: "/api/v1/brain/repos/{repo_id}/reconcile/runs/{run_id}/commit",
             code: 200,
           }),
         ),
@@ -756,7 +756,7 @@ function __c4(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/reconcile/runs",
+            uri: "/api/v1/brain/repos/{repo_id}/reconcile/runs",
             code: 200,
           }),
         ),
@@ -794,7 +794,7 @@ function __c5(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/memories/queries",
+            uri: "/api/v1/brain/repos/{repo_id}/memories/queries",
             code: 200,
           }),
         ),
@@ -818,7 +818,7 @@ function __c6(j: number): any {
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/memories/{fact_id}",
+            uri: "/api/v1/brain/repos/{repo_id}/memories/{fact_id}",
             code: 200,
           }),
         ),
@@ -853,7 +853,7 @@ function __c7(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/reconcile/runs/{run_id}/proposals",
+            uri: "/api/v1/brain/repos/{repo_id}/reconcile/runs/{run_id}/proposals",
             code: 200,
           }),
         ),
@@ -872,9 +872,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/v1/brain/repos/{repo_id}/brain/facts", code: 200 }),
-        ),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/brain/repos/{repo_id}/facts", code: 200 })),
       ).annotate({ identifier: "UpsertFactsRequest" });
     case 1:
       return S.suspend(() =>
@@ -899,7 +897,7 @@ function __c9(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/trails/{trailId}/merged",
+            uri: "/api/v1/brain/repos/{repo_id}/trails/{trailId}/merged",
             code: 200,
           }),
         ),
@@ -923,7 +921,7 @@ function __c10(j: number): any {
         }).pipe(
           T.Http({
             method: "PATCH",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/memories/{fact_id}",
+            uri: "/api/v1/brain/repos/{repo_id}/memories/{fact_id}",
             code: 200,
           }),
         ),
@@ -958,7 +956,7 @@ function __c12(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/memories/{fact_id}",
+            uri: "/api/v1/brain/repos/{repo_id}/memories/{fact_id}",
             code: 200,
           }),
         ),
@@ -975,7 +973,7 @@ function __c13(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/reconcile/runs/{run_id}",
+            uri: "/api/v1/brain/repos/{repo_id}/reconcile/runs/{run_id}",
             code: 200,
           }),
         ),
@@ -1012,9 +1010,7 @@ function __c14(j: number): any {
           repo_id: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/v1/brain/repos/{repo_id}/brain/facts", code: 200 }),
-        ),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/brain/repos/{repo_id}/facts", code: 200 })),
       ).annotate({ identifier: "ListFactChangesRequest" });
     case 1:
       return S.suspend(() =>
@@ -1086,7 +1082,7 @@ function __c15(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
-          T.Http({ method: "GET", uri: "/api/v1/brain/repos/{repo_id}/brain/memories", code: 200 }),
+          T.Http({ method: "GET", uri: "/api/v1/brain/repos/{repo_id}/memories", code: 200 }),
         ),
       ).annotate({ identifier: "ListMemoriesRequest" });
     case 1:
@@ -1113,7 +1109,7 @@ function __c17(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/v1/brain/repos/{repo_id}/brain/memories/facet-candidates",
+            uri: "/api/v1/brain/repos/{repo_id}/memories/facet-candidates",
             code: 200,
           }),
         ),

@@ -28,6 +28,11 @@
  *     (+required), query params → `smithy.api#httpQuery`, request body →
  *     optional `body` member with `smithy.api#httpPayload` (generate.ts
  *     flattens a structure body into top-level input fields).
+ *   • a method with `mediaUpload` gets optional `media` and
+ *     `mediaContentType` input members and a `mediaUpload` op trait
+ *     (`{ root, path, resumable }`, from `protocols.simple.path` and
+ *     whether `protocols.resumable` exists); GcpProtocol sends the file
+ *     to that URL.
  *   • outputs reference the response schema directly (none → synthesized
  *     empty `<Op>Response`).
  *   • pagination → `smithy.api#paginated { inputToken: "pageToken",
@@ -114,6 +119,22 @@ interface MethodObject {
   parameters?: Record<string, ParameterSchema>;
   request?: { $ref: string };
   response?: { $ref: string };
+  mediaUpload?: MediaUpload;
+}
+
+/**
+ * A method that takes a file (https://developers.google.com/discovery/v1/reference/apis):
+ * `protocols.simple.path` is the upload URL's path from the root URL, and
+ * `protocols.resumable` is there when the method also takes resumable
+ * uploads.
+ */
+interface MediaUpload {
+  accept?: string[];
+  maxSize?: string;
+  protocols?: {
+    simple?: { path: string; multipart?: boolean };
+    resumable?: { path: string; multipart?: boolean };
+  };
 }
 
 interface ResourceObject {
@@ -126,6 +147,16 @@ interface ResourceObject {
 // =============================================================================
 
 const ERROR_MATCHERS_TRAIT = "com.gcp.protocols#errorMatchers";
+
+/**
+ * Media upload: the operation trait carries where the file goes
+ * (`{ root, path, resumable }`), and the two input members it adds carry
+ * the file and its content type. generate.ts binds them to `T.Http`'s
+ * `media`, `T.Media()` and `T.MediaContentType()`.
+ */
+const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
+const MEDIA_TRAIT = "com.gcp.protocols#media";
+const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
 
 /**
  * Names that collide with generated-module imports, the emitted error
@@ -251,6 +282,7 @@ interface CollectedOperation {
   requestRef?: string;
   responseRef?: string;
   description?: string;
+  mediaUpload?: MediaUpload;
 }
 
 const collectOperations = (doc: DiscoveryDoc): CollectedOperation[] => {
@@ -283,6 +315,7 @@ const collectOperations = (doc: DiscoveryDoc): CollectedOperation[] => {
       requestRef: method.request?.$ref,
       responseRef: method.response?.$ref,
       description: method.description,
+      mediaUpload: method.mediaUpload,
     };
   };
   const walkResources = (resources: Record<string, ResourceObject>, parentPath: string[]): void => {
@@ -606,6 +639,40 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
         },
       };
     }
+    // A method that takes a file gets it as `media`, sent to the upload URL
+    // its discovery entry names (simple, or resumable when it declares it).
+    const mediaPath = op.mediaUpload?.protocols?.simple?.path;
+    if (mediaPath !== undefined) {
+      const bodyFields = op.requestRef
+        ? Object.keys(doc.schemas?.[op.requestRef]?.properties ?? {})
+        : [];
+      for (const name of ["media", "mediaContentType"]) {
+        if (name in inputMembers || bodyFields.includes(name)) {
+          throw new Error(`${op.id}: the media upload's \`${name}\` member is taken`);
+        }
+      }
+      const accept = op.mediaUpload?.accept?.length
+        ? ` Accepted types: ${op.mediaUpload.accept.join(", ")}.`
+        : "";
+      const maxSize = op.mediaUpload?.maxSize ? ` At most ${op.mediaUpload.maxSize} bytes.` : "";
+      inputMembers["media"] = {
+        target: "smithy.api#Blob",
+        traits: {
+          [MEDIA_TRAIT]: {},
+          "smithy.api#documentation":
+            `The file to upload: bytes, a string, a Blob or a stream of bytes.${accept}${maxSize}` +
+            " The other members of the input are its metadata.",
+        },
+      };
+      inputMembers["mediaContentType"] = {
+        target: "smithy.api#String",
+        traits: {
+          [MEDIA_CONTENT_TYPE_TRAIT]: {},
+          "smithy.api#documentation":
+            "The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`.",
+        },
+      };
+    }
     shapes[inputId] = { type: "structure", members: inputMembers };
 
     // Pagination (v0 rules: a pageToken-ish input param + a literal
@@ -636,6 +703,13 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
     }
     const retry = op.flatPath === undefined ? undefined : retryOf(host, op.httpMethod, op.flatPath);
     if (retry !== undefined) opTraits[RETRY_POLICY_TRAIT] = retry;
+    if (mediaPath !== undefined) {
+      opTraits[MEDIA_UPLOAD_TRAIT] = {
+        root: doc.rootUrl,
+        path: mediaPath.replace(/^\/+/, ""),
+        resumable: op.mediaUpload?.protocols?.resumable !== undefined,
+      };
+    }
     if (isPaginated) {
       opTraits["smithy.api#paginated"] = {
         inputToken: "pageToken",

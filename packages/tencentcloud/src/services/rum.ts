@@ -2558,6 +2558,7 @@ export interface DialProbe {
   SkipReason?: string | null | undefined;
   Region?: string | undefined;
   Operator?: string | undefined;
+  Status?: string | undefined;
 }
 export type DialProbeList = Array<DialProbe>;
 export interface DescribeTDEMDialExecutionDetailResponse {
@@ -2576,6 +2577,7 @@ export interface DescribeTDEMDialExecutionDetailResponse {
   Region?: string | undefined;
   TargetIps?: StringList | undefined;
   Probes?: DialProbeList | undefined;
+  Os?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTDEMDialExecutionListRequest {
@@ -2621,6 +2623,7 @@ export interface DialExecution {
   AvgDuration?: number | undefined;
   HasMTR?: boolean | undefined;
   SessionId?: string | undefined;
+  Os?: string | undefined;
 }
 export type DialExecutionList = Array<DialExecution>;
 export interface DescribeTDEMDialExecutionListResponse {
@@ -7556,6 +7559,7 @@ function __c24(j: number): any {
           SkipReason: S.optional(S.NullOr(S.String)),
           Region: S.optional(S.String),
           Operator: S.optional(S.String),
+          Status: S.optional(S.String),
         }),
       ).annotate({ identifier: "DialProbe" });
     case 2:
@@ -7578,6 +7582,7 @@ function __c24(j: number): any {
           Region: S.optional(S.String),
           TargetIps: S.optional(__S(1840, __c115, 0)),
           Probes: S.optional(__S(386, __c24, 2)),
+          Os: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTDEMDialExecutionDetailResponse" });
@@ -7642,6 +7647,7 @@ function __c25(j: number): any {
           AvgDuration: S.optional(S.Number),
           HasMTR: S.optional(S.Boolean),
           SessionId: S.optional(S.String),
+          Os: S.optional(S.String),
         }),
       ).annotate({ identifier: "DialExecution" });
     case 4:

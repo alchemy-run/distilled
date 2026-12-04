@@ -601,6 +601,8 @@ export interface ChartDataQueryObject {
   is_rowcount?: boolean | null | undefined;
   /** Is the `query_object` a timeseries. */
   is_timeseries?: boolean | null | undefined;
+  /** Return the sum of each metric over the first `row_limit` rows of the query. Used as the denominator of percentages over the row limit when the chart is paged; see the `window_row_limit` option of the `contribution` post-processing operation. */
+  is_window_totals?: boolean | null | undefined;
   /** Aggregate expressions. Metrics can be passed as both references to datasource metrics (strings), or ad-hoc metricswhich are defined only within the query object. See `ChartDataAdhocMetricSchema` for the structure of ad-hoc metrics. */
   metrics?: ChartDataQueryObjectMetricsList | null | undefined;
   /** Reverse order. Default: `false` */
@@ -648,6 +650,8 @@ export type CreateChartDataRequestResultType =
   | "post_processed"
   | "drill_detail";
 export interface CreateChartDataRequest {
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
   /** Opt this request into asynchronous execution on the Global Task Framework (requires the GLOBAL_ASYNC_QUERIES feature flag). When true the response is HTTP 202 with the query task ids to poll; when absent or false the query runs synchronously (HTTP 200). Default: `false`. */
   async_mode?: boolean | null | undefined;
   /** Client-generated id identifying this chart query run. When the database supports query cancellation, it lets the client stop the running query via POST /api/v1/chart/data/stop. Scoped to the requesting user, so it can never address another user's query. */
@@ -3396,6 +3400,8 @@ export type ExportDashboardXlsxRequestMode = "data" | "images";
 export interface ExportDashboardXlsxRequest {
   /** The dashboard id */
   pk: number;
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
   /** Live dashboard filter state keyed by native filter id, each carrying an extraFormData object. */
   active_data_mask?: ExportDashboardXlsxRequestActiveDataMaskMap | undefined;
   /** Export mode: 'data' streams each chart's tabular result (default); 'images' embeds non-table charts as rendered images and keeps table charts tabular. */
@@ -3403,6 +3409,8 @@ export interface ExportDashboardXlsxRequest {
 }
 export interface ExportDashboardXlsxResponse {}
 export interface ExportSqllabStreamingRequest {
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
   /** The SQL query result identifier */
   client_id?: string | undefined;
   /** Optional expected row count for progress tracking */
@@ -5926,17 +5934,17 @@ export interface GetSecurityUserRequest {
 export type GetSecurityUserResponseDescriptionColumns =
   GetAnnotationLayerResponseDescriptionColumns;
 export type GetSecurityUserResponseLabelColumns = GetAnnotationLayerResponseLabelColumns;
-export type SupersetUserApiGetUser1 = LogRestApiPost;
-export type SupersetUserApiGetUser = LogRestApiPost;
+export type SupersetUserApiGetUser1 = WidgetRestApiGetUser1;
+export type SupersetUserApiGetUser = WidgetRestApiGetUser1;
 export type SupersetUserApiGetGroup = SubjectRestApiGetGroup;
 export type SupersetUserApiGetGroupsList = Array<SubjectRestApiGetGroup>;
 export type SupersetUserApiGetRole = SupersetGroupApiGetRole;
 export type SupersetUserApiGetRolesList = Array<SupersetGroupApiGetRole>;
 export interface SupersetUserApiGet {
   active?: boolean | null | undefined;
-  changed_by?: LogRestApiPost | undefined;
+  changed_by?: WidgetRestApiGetUser1 | undefined;
   changed_on?: string | null | undefined;
-  created_by?: LogRestApiPost | undefined;
+  created_by?: WidgetRestApiGetUser1 | undefined;
   created_on?: string | null | undefined;
   email: string;
   fail_login_count?: number | null | undefined;
@@ -6035,17 +6043,17 @@ export type GetSecurityUsersResponseLabelColumns = GetAnnotationLayerResponseLab
 export type GetSecurityUsersResponseListColumnsList = Array<string>;
 /** A list of allowed columns to sort */
 export type GetSecurityUsersResponseOrderColumnsList = Array<string>;
-export type SupersetUserApiGetListUser1 = LogRestApiPost;
-export type SupersetUserApiGetListUser = LogRestApiPost;
+export type SupersetUserApiGetListUser1 = WidgetRestApiGetUser1;
+export type SupersetUserApiGetListUser = WidgetRestApiGetUser1;
 export type SupersetUserApiGetListGroup = SubjectRestApiGetGroup;
 export type SupersetUserApiGetListGroupsList = Array<SubjectRestApiGetGroup>;
 export type SupersetUserApiGetListRole = SupersetGroupApiGetRole;
 export type SupersetUserApiGetListRolesList = Array<SupersetGroupApiGetRole>;
 export interface SupersetUserApiGetList {
   active?: boolean | null | undefined;
-  changed_by?: LogRestApiPost | undefined;
+  changed_by?: WidgetRestApiGetUser1 | undefined;
   changed_on?: string | null | undefined;
-  created_by?: LogRestApiPost | undefined;
+  created_by?: WidgetRestApiGetUser1 | undefined;
   created_on?: string | null | undefined;
   email: string;
   fail_login_count?: number | null | undefined;
@@ -6095,6 +6103,8 @@ export interface GetSemanticViewStructureResponse {}
 export interface GetSqllabExportRequest {
   /** The SQL query result identifier */
   client_id: number;
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
 }
 export interface GetSqllabExportResponse {}
 export interface GetSqllabPermalinkRequest {
@@ -6814,6 +6824,8 @@ export interface ListChartDataRequest {
   force?: boolean | undefined;
   /** Dashboard ID whose filter defaults should be applied to the chart's query context. The chart must belong to the specified dashboard. Only in scope filters with static default values are applied; filters that require a database query (I.E. defaultToFirstItem) or have no default are reported in the dashboard_filters response metadata. */
   filters_dashboard_id?: number | undefined;
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
 }
 export interface ListChartDeckLayersRequest {
   /** The id of the Multiple Layers container chart */
@@ -18872,6 +18884,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pk: S.Number.pipe(T.Label()),
+          download_reason: S.optional(S.String.pipe(T.Query())),
           active_data_mask: S.optional(__S(2672, __c167, 0)),
           mode: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/export_xlsx/", code: 200 })),
@@ -18883,6 +18896,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          download_reason: S.optional(S.String.pipe(T.Query())),
           client_id: S.optional(S.String),
           expected_rows: S.optional(S.Number),
           filename: S.optional(S.String),
@@ -20821,6 +20835,7 @@ function __c100(j: number): any {
           having: S.optional(S.NullOr(S.String)),
           is_rowcount: S.optional(S.NullOr(S.Boolean)),
           is_timeseries: S.optional(S.NullOr(S.Boolean)),
+          is_window_totals: S.optional(S.NullOr(S.Boolean)),
           metrics: S.optional(S.NullOr(__S(6128, __c383, 0))),
           order_desc: S.optional(S.NullOr(S.Boolean)),
           orderby: S.optional(S.NullOr(__S(6128, __c383, 0))),
@@ -20846,6 +20861,7 @@ function __c100(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          download_reason: S.optional(S.String.pipe(T.Query())),
           async_mode: S.optional(S.NullOr(S.Boolean)),
           client_id: S.optional(S.NullOr(S.String)),
           custom_cache_timeout: S.optional(S.NullOr(S.Number)),
@@ -22455,9 +22471,9 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          changed_by: S.optional(__S(5040, __c315, 0)),
+          changed_by: S.optional(__S(6320, __c395, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(__S(5040, __c315, 0)),
+          created_by: S.optional(__S(6320, __c395, 0)),
           created_on: S.optional(S.NullOr(S.String)),
           email: S.String,
           fail_login_count: S.optional(S.NullOr(S.Number)),
@@ -22654,6 +22670,7 @@ function __c183(j: number): any {
       return S.suspend(() =>
         S.Struct({
           client_id: S.Number.pipe(T.Label()),
+          download_reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/sqllab/export/{client_id}/", code: 200 })),
       ).annotate({ identifier: "GetSqllabExportRequest" });
   }
@@ -23488,6 +23505,7 @@ function __c224(j: number): any {
           type: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           filters_dashboard_id: S.optional(S.Number.pipe(T.Query())),
+          download_reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/chart/{pk}/data/", code: 200 })),
       ).annotate({ identifier: "ListChartDataRequest" });
   }
