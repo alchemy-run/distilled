@@ -22,7 +22,6 @@ export * as metrics from "./metrics.ts";
 export * as mount from "./mount.ts";
 export * as object from "./object.ts";
 export * as oidc from "./oidc.ts";
-export * as persistent from "./persistent.ts";
 export * as proxy from "./proxy.ts";
 export * as queue from "./queue.ts";
 export * as sandbox from "./sandbox.ts";
