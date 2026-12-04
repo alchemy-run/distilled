@@ -206,6 +206,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "typesafe-ai",
       "exa",
       "opencode",
+      "executor",
     ],
   ],
   [
@@ -276,6 +277,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   bitbucket: "git repos pull requests pipelines atlassian",
   jira: "issues projects jql agile atlassian",
   forgejo: "git gitea",
+  executor: "mcp agents apps tools self-hosted",
   npm: "registry packages publish javascript node trusted publishing",
   linear: "issues project management",
   auth0: "auth oidc",

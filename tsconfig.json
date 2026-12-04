@@ -425,6 +425,12 @@
       "path": "./packages/exa/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/executor/tsconfig.json"
+    },
+    {
+      "path": "./packages/executor/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/gusto/tsconfig.json"
     },
     {
