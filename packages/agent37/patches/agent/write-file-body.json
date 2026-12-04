@@ -1,0 +1,22 @@
+{
+  "description": "`PUT /v1/files/content` takes the file's exact bytes as an `application/octet-stream` body (https://www.agent37.com/docs/agents-api/files). The OpenAPI converter flattens only JSON, form and multipart bodies, so the raw payload member and the body media type are added here, as packages/fly-io does for Sprites' writeFile.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#WriteFileRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The file's exact bytes."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#WriteFile/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    }
+  ]
+}

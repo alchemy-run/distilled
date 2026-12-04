@@ -1,0 +1,10 @@
+{
+  "description": "`POST /v1/signup` takes no credentials: \"It is the only endpoint on the Sandbox API that takes no `Authorization` header, because it is where the key comes from\" (https://www.agent37.com/docs/agents-api/signup). The fragment declares `security: []`, which the OpenAPI converter does not carry; Smithy's empty `auth` trait says the same, and scripts/generate.ts sends operations that carry it through `Agent37PublicProtocol`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#Signup/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

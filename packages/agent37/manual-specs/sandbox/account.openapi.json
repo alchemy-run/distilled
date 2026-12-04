@@ -1,0 +1,850 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agent37 Account",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/signup": {
+      "post": {
+        "tags": ["Account"],
+        "operationId": "signup",
+        "summary": "Sign up",
+        "description": "Creates a workspace, an empty wallet, and its first `sk_live_` API key. It is the only unauthenticated endpoint: it takes no `Authorization` header. Every call creates a new workspace, and the key is shown only once.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/signup"
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The new workspace and its key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing": {
+      "get": {
+        "tags": ["Account"],
+        "operationId": "getBilling",
+        "summary": "Read the wallet",
+        "description": "Reads what the workspace wallet holds, its tier and memory limit, the automatic top-up rule, and suspension state.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/billing#read-the-wallet"
+        },
+        "responses": {
+          "200": {
+            "description": "The wallet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Billing"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/top-up": {
+      "post": {
+        "tags": ["Account"],
+        "operationId": "createBillingTopUp",
+        "summary": "Fund the wallet from the API",
+        "description": "Returns a Stripe-hosted Checkout link for `amount_usd`; nothing is charged when the call returns. The balance changes when Stripe confirms the payment, and paying saves the card for automatic top-up.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/billing#fund-the-wallet-from-the-api"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBillingTopUpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "A Checkout URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateBillingTopUpResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage": {
+      "get": {
+        "tags": ["Account"],
+        "operationId": "getUsage",
+        "summary": "Read workspace usage",
+        "description": "Returns everything the workspace spent by UTC day, by instance, and by model, for a window of up to 90 days. Compute lands within the hour; models, search, and tools land as each call is billed.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/billing#read-workspace-usage"
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "First UTC day covered, `YYYY-MM-DD`. Defaults to 30 days ending at `to`."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Last UTC day covered, inclusive, `YYYY-MM-DD`. Defaults to today."
+          },
+          {
+            "name": "instance_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Narrow `instances` to one instance. The totals, days, and models still cover the whole workspace."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workspace spend for the window.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/members": {
+      "get": {
+        "tags": ["Account"],
+        "operationId": "listMembers",
+        "summary": "List members",
+        "description": "Returns everyone in the workspace plus every invitation nobody has accepted yet.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/members#list-members"
+        },
+        "responses": {
+          "200": {
+            "description": "Members and pending invitations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMembersResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Account"],
+        "operationId": "inviteMember",
+        "summary": "Invite a member",
+        "description": "Sends an invitation the invitee must accept; no endpoint writes a membership directly. Inviting an existing member or pending invitee is `409`, and a signup workspace with an unfunded wallet gets `402 insufficient_balance`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/members#invite-a-member"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteMemberRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The invitation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteMemberResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/members/{id}": {
+      "delete": {
+        "tags": ["Account"],
+        "operationId": "removeMember",
+        "summary": "Remove a member or revoke an invitation",
+        "description": "Removes a member's access at once, or makes an invitation's link dead. Nothing the member created is deleted and their API keys keep working. Removing the last admin is `409`; a repeat is `404 not_found`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/members#remove-a-member-or-revoke-an-invitation"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A member's user id or a pending invitation's id, as listed by `GET /v1/members`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deletion confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoveMemberResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/feedback": {
+      "post": {
+        "tags": ["Account"],
+        "operationId": "sendFeedback",
+        "summary": "Send feedback",
+        "description": "Sends the Agent37 team a note about a bug, a missing feature, or a docs gap. It sends no reply. A workspace may send 20 reports a day, reset at midnight UTC; past that it is `429 rate_limited`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/feedback"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendFeedbackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The feedback was filed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendFeedbackResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SignupRequest": {
+        "type": "object",
+        "required": ["email"],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Where to reach the workspace's owner, and the address `claim_url` is scoped to. Not a login and not verified. A disposable address is refused with `400 invalid_request`."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "The workspace name, up to 100 characters. Defaults to a name derived from the email address."
+          },
+          "top_up_usd": {
+            "type": "number",
+            "description": "What `top_up_url` is worth, $5 to $10,000. It only sizes the payment link; nothing is charged.",
+            "default": 5,
+            "minimum": 5,
+            "maximum": 10000
+          }
+        }
+      },
+      "SignupResponse": {
+        "type": "object",
+        "required": [
+          "workspace_id",
+          "api_key",
+          "email",
+          "balance_usd",
+          "top_up_url",
+          "top_up_usd",
+          "claim_url"
+        ],
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace the key belongs to."
+          },
+          "api_key": {
+            "type": "string",
+            "description": "The `sk_live_` key, shown once and never again."
+          },
+          "email": {
+            "type": "string",
+            "description": "The address the account was created on, lowercased."
+          },
+          "balance_usd": {
+            "type": "number",
+            "description": "Always `0`. Fund the wallet before creating an instance."
+          },
+          "top_up_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "A hosted Stripe Checkout link for `top_up_usd`. `null` if the link could not be created; `POST /v1/billing/top-up` mints another.",
+            "x-sensitive": true
+          },
+          "top_up_usd": {
+            "type": "number",
+            "description": "The amount `top_up_url` charges."
+          },
+          "claim_url": {
+            "type": "string",
+            "description": "A single-use, non-expiring admin invitation link for `email`, so a human can take over the workspace in the dashboard.",
+            "x-sensitive": true
+          }
+        }
+      },
+      "Billing": {
+        "type": "object",
+        "required": [
+          "balance_usd",
+          "tier",
+          "memory_limit_gb",
+          "instance_limit",
+          "auto_top_up",
+          "past_due"
+        ],
+        "properties": {
+          "balance_usd": {
+            "type": "number",
+            "description": "What the wallet holds, in dollars. Negative while the workspace is past due."
+          },
+          "tier": {
+            "type": "integer",
+            "enum": [0, 1, 2, 3, 4],
+            "description": "`0` before the first top-up, then `1` to `4` as total top-ups pass the memory-limit thresholds."
+          },
+          "memory_limit_gb": {
+            "type": "integer",
+            "description": "The memory, in GB, the workspace may have running at once: `32` on the free tier, then `40`, `200`, `800` or `3200` by tier, unless a limit was set for the workspace."
+          },
+          "instance_limit": {
+            "type": "integer",
+            "description": "The same limit as a number of the smallest instance (2 vCPU / 4 GB): `memory_limit_gb` divided by 4."
+          },
+          "auto_top_up": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BillingAutoTopUp"
+              }
+            ],
+            "nullable": true,
+            "description": "The refill rule, or `null` until a top-up arms one."
+          },
+          "past_due": {
+            "type": "boolean",
+            "description": "`true` when non-payment has suspended the workspace's instances. A top-up clears it."
+          }
+        }
+      },
+      "BillingAutoTopUp": {
+        "type": "object",
+        "required": ["enabled", "threshold_usd", "amount_usd"],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether automatic top-up is on."
+          },
+          "threshold_usd": {
+            "type": "number",
+            "description": "The balance below which the card is charged, $3 to $10,000.",
+            "minimum": 3,
+            "maximum": 10000
+          },
+          "amount_usd": {
+            "type": "number",
+            "description": "The amount each automatic top-up buys, $5 to $10,000.",
+            "minimum": 5,
+            "maximum": 10000
+          }
+        }
+      },
+      "CreateBillingTopUpRequest": {
+        "type": "object",
+        "required": ["amount_usd"],
+        "properties": {
+          "amount_usd": {
+            "type": "number",
+            "description": "How much to add, $5 to $10,000.",
+            "minimum": 5,
+            "maximum": 10000
+          }
+        }
+      },
+      "CreateBillingTopUpResponse": {
+        "type": "object",
+        "required": ["url", "amount_usd", "paid"],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "A hosted Stripe Checkout link for `amount_usd`.",
+            "x-sensitive": true
+          },
+          "amount_usd": {
+            "type": "number",
+            "description": "The amount the link charges."
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "`false`: nothing has moved when the call returns; the money lands when the payment confirms."
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "total_micros",
+          "by_integration",
+          "by_model",
+          "days",
+          "instances"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "description": "First UTC day covered, `YYYY-MM-DD`."
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "description": "Last UTC day covered, inclusive."
+          },
+          "total_micros": {
+            "type": "integer",
+            "description": "Everything spent in the window, in USD millionths."
+          },
+          "by_integration": {
+            "$ref": "#/components/schemas/UsageByIntegration"
+          },
+          "by_model": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageModel"
+            },
+            "description": "One entry per model called in the window, highest spend first."
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageDay"
+            },
+            "description": "One entry per UTC day in the window, oldest first. Days with no spend are present with zeros."
+          },
+          "instances": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/UsageInstance"
+            },
+            "description": "One entry per instance that spent anything in the window, highest total first. `null` when the window holds more than 50,000 instance-days; shorten it or pass `instance_id`."
+          }
+        }
+      },
+      "UsageByIntegration": {
+        "type": "object",
+        "description": "Spend in the window by managed integration.",
+        "required": ["compute", "llm", "brave", "composio", "perflo"],
+        "properties": {
+          "compute": {
+            "type": "object",
+            "required": ["cost_micros", "awake_minutes"],
+            "description": "Compute spend.",
+            "properties": {
+              "cost_micros": {
+                "type": "integer",
+                "description": "Compute spend, in USD millionths."
+              },
+              "awake_minutes": {
+                "type": "integer",
+                "description": "Minutes billed at the running rate."
+              }
+            }
+          },
+          "llm": {
+            "type": "object",
+            "required": ["cost_micros", "calls", "input_tokens", "output_tokens"],
+            "description": "Managed LLM spend.",
+            "properties": {
+              "cost_micros": {
+                "type": "integer",
+                "description": "Managed LLM spend, in USD millionths."
+              },
+              "calls": {
+                "type": "integer",
+                "description": "Managed LLM calls."
+              },
+              "input_tokens": {
+                "type": "integer",
+                "description": "LLM input tokens."
+              },
+              "output_tokens": {
+                "type": "integer",
+                "description": "LLM output tokens."
+              }
+            }
+          },
+          "brave": {
+            "type": "object",
+            "required": ["cost_micros"],
+            "properties": {
+              "cost_micros": {
+                "type": "integer",
+                "description": "Brave search spend, in USD millionths."
+              }
+            },
+            "description": "Brave search spend."
+          },
+          "composio": {
+            "type": "object",
+            "required": ["cost_micros"],
+            "properties": {
+              "cost_micros": {
+                "type": "integer",
+                "description": "Managed Composio spend, in USD millionths."
+              }
+            },
+            "description": "Managed Composio spend."
+          },
+          "perflo": {
+            "type": "object",
+            "required": ["cost_micros"],
+            "properties": {
+              "cost_micros": {
+                "type": "integer",
+                "description": "Paid tools spend, in USD millionths."
+              }
+            },
+            "description": "Paid tools spend."
+          }
+        }
+      },
+      "UsageModel": {
+        "type": "object",
+        "required": ["model", "cost_micros", "calls", "input_tokens", "output_tokens"],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "The model id as the provider reports it. Calls whose model was not recorded are grouped under `unknown`."
+          },
+          "cost_micros": {
+            "type": "integer",
+            "description": "Spend on this model, in USD millionths."
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Calls to this model."
+          },
+          "input_tokens": {
+            "type": "integer",
+            "description": "Input tokens."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "description": "Output tokens."
+          }
+        }
+      },
+      "UsageDay": {
+        "type": "object",
+        "required": [
+          "date",
+          "total_micros",
+          "compute_micros",
+          "llm_micros",
+          "brave_micros",
+          "composio_micros",
+          "perflo_micros",
+          "llm_calls",
+          "input_tokens",
+          "output_tokens",
+          "awake_minutes"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "The UTC day, `YYYY-MM-DD`."
+          },
+          "total_micros": {
+            "type": "integer",
+            "description": "Everything spent, in USD millionths."
+          },
+          "compute_micros": {
+            "type": "integer",
+            "description": "Compute spend, in USD millionths."
+          },
+          "llm_micros": {
+            "type": "integer",
+            "description": "Managed LLM spend, in USD millionths."
+          },
+          "brave_micros": {
+            "type": "integer",
+            "description": "Brave search spend, in USD millionths."
+          },
+          "composio_micros": {
+            "type": "integer",
+            "description": "Managed Composio spend, in USD millionths."
+          },
+          "perflo_micros": {
+            "type": "integer",
+            "description": "Paid tools spend, in USD millionths."
+          },
+          "llm_calls": {
+            "type": "integer",
+            "description": "Managed LLM calls."
+          },
+          "input_tokens": {
+            "type": "integer",
+            "description": "LLM input tokens."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "description": "LLM output tokens."
+          },
+          "awake_minutes": {
+            "type": "integer",
+            "description": "Minutes billed at the running rate; sleeping and stopped time is not counted. Recorded from 2026-11-08, so earlier days report `0`."
+          }
+        }
+      },
+      "UsageInstance": {
+        "type": "object",
+        "required": [
+          "id",
+          "total_micros",
+          "compute_micros",
+          "llm_micros",
+          "brave_micros",
+          "composio_micros",
+          "perflo_micros",
+          "llm_calls",
+          "input_tokens",
+          "output_tokens",
+          "awake_minutes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The instance id. Deleted instances stay listed for the days they spent."
+          },
+          "total_micros": {
+            "type": "integer",
+            "description": "Everything spent, in USD millionths."
+          },
+          "compute_micros": {
+            "type": "integer",
+            "description": "Compute spend, in USD millionths."
+          },
+          "llm_micros": {
+            "type": "integer",
+            "description": "Managed LLM spend, in USD millionths."
+          },
+          "brave_micros": {
+            "type": "integer",
+            "description": "Brave search spend, in USD millionths."
+          },
+          "composio_micros": {
+            "type": "integer",
+            "description": "Managed Composio spend, in USD millionths."
+          },
+          "perflo_micros": {
+            "type": "integer",
+            "description": "Paid tools spend, in USD millionths."
+          },
+          "llm_calls": {
+            "type": "integer",
+            "description": "Managed LLM calls."
+          },
+          "input_tokens": {
+            "type": "integer",
+            "description": "LLM input tokens."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "description": "LLM output tokens."
+          },
+          "awake_minutes": {
+            "type": "integer",
+            "description": "Minutes billed at the running rate; sleeping and stopped time is not counted. Recorded from 2026-11-08, so earlier days report `0`."
+          }
+        }
+      },
+      "Member": {
+        "type": "object",
+        "required": ["id", "email", "role", "created"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The member's user id, or the invitation's id for a pending invitation. `DELETE /v1/members/{id}` takes either."
+          },
+          "email": {
+            "type": "string",
+            "description": "The member's or invitee's email address."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["admin", "user"],
+            "description": "`admin` can do everything; `user` can use the workspace's apps only."
+          },
+          "created": {
+            "type": "integer",
+            "description": "Epoch milliseconds."
+          }
+        }
+      },
+      "ListMembersResponse": {
+        "type": "object",
+        "required": ["members", "invitations"],
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            },
+            "description": "One entry per member."
+          },
+          "invitations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            },
+            "description": "One entry per pending invitation."
+          }
+        }
+      },
+      "InviteMemberRequest": {
+        "type": "object",
+        "required": ["email"],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Who to invite. The invitation email comes from the workspace owner's address."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["admin", "user"],
+            "default": "user",
+            "description": "`admin` or `user`."
+          }
+        }
+      },
+      "InviteMemberResponse": {
+        "type": "object",
+        "required": ["id", "email", "role", "invited"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The invitation's id, which `DELETE /v1/members/{id}` takes to revoke it."
+          },
+          "email": {
+            "type": "string",
+            "description": "The invited address."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["admin", "user"],
+            "description": "The role granted on acceptance."
+          },
+          "invited": {
+            "type": "boolean",
+            "description": "`true` once the invitation is sent."
+          }
+        }
+      },
+      "RemoveMemberResponse": {
+        "type": "object",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The removed member's or revoked invitation's id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "SendFeedbackRequest": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "The feedback, in plain text, up to 4,000 characters. Leave out secrets and API keys."
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["bug", "feature", "docs", "other"],
+            "default": "other",
+            "description": "One of `bug`, `feature`, `docs`, or `other`."
+          },
+          "instance_id": {
+            "type": "string",
+            "description": "The instance the feedback is about, if any. It must belong to your workspace."
+          }
+        }
+      },
+      "SendFeedbackResponse": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id the feedback was filed under. Quote it to support."
+          }
+        }
+      }
+    }
+  }
+}

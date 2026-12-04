@@ -1,0 +1,16 @@
+{
+  "description": "Page the integration app catalog. `GET /v1/instances/{id}/integrations/toolkits` takes `cursor` and `limit` and returns `items` with `nextCursor`, `null` on the last page (https://www.agent37.com/docs/agents-api/integrations). The converter's detection does not recognise `nextCursor`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#ListInstanceIntegrationToolkits/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

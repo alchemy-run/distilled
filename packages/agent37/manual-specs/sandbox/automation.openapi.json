@@ -1,0 +1,886 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agent37 Automation",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/instances/{id}/crons": {
+      "get": {
+        "tags": ["Crons"],
+        "operationId": "listInstanceCrons",
+        "summary": "List crons",
+        "description": "Lists the instance's crons, oldest first.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#list-crons"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The instance's crons.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstanceCronsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Crons"],
+        "operationId": "createInstanceCron",
+        "summary": "Create a cron",
+        "description": "Schedules a prompt to the instance's agent. Each firing wakes the instance and runs the turn on a fresh session. An instance holds at most 50 crons, and `agent37-base` and `agent37-n8n` take none.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#create-a-cron"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInstanceCronRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The created cron.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cron"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/crons/{cronId}": {
+      "get": {
+        "tags": ["Crons"],
+        "operationId": "getInstanceCron",
+        "summary": "Read a cron",
+        "description": "Reads one cron.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#read-a-cron"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "cronId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The cron's 12-character hex id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cron.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cron"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Crons"],
+        "operationId": "editInstanceCron",
+        "summary": "Edit a cron",
+        "description": "Changes only the keys you send; `\"agent\": null` and `\"profile\": null` hand the firing back to the template's agent and the agent's own setup. Changing `schedule`, `timezone` or `enabled` recomputes `next_run` from now, so a missed window is never replayed.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#list-read-edit-delete"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "cronId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The cron's 12-character hex id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditInstanceCronRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The edited cron.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cron"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Crons"],
+        "operationId": "deleteInstanceCron",
+        "summary": "Delete a cron",
+        "description": "Deletes a cron and its run history. Delete acts once: a repeat is `404`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#delete-a-cron"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "cronId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The cron's 12-character hex id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deletion confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteInstanceCronResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/crons/{cronId}/run": {
+      "post": {
+        "tags": ["Crons"],
+        "operationId": "runInstanceCron",
+        "summary": "Run one now",
+        "description": "Fires the cron immediately, whether or not it is enabled, without touching its schedule or `last_run`. Answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a `triggered` run can still end up `skipped` with `wake_failed`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#run-one-now"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "cronId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The cron's 12-character hex id."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The run record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CronRun"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/crons/{cronId}/runs": {
+      "get": {
+        "tags": ["Crons"],
+        "operationId": "listInstanceCronRuns",
+        "summary": "Run history",
+        "description": "Returns the latest 50 firings, newest first.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/crons#run-history"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "cronId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The cron's 12-character hex id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cron's latest runs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstanceCronRunsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/integrations/toolkits": {
+      "get": {
+        "tags": ["Integrations"],
+        "operationId": "listInstanceIntegrationToolkits",
+        "summary": "Browse the app catalog",
+        "description": "Lists the managed Composio apps the instance can connect, paginated by cursor. Free: it never debits the wallet or the budget.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/integrations#browse-the-app-catalog"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 3
+            },
+            "description": "Filter the catalog by name or slug. At least 3 characters; a shorter value returns `400`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 12,
+              "minimum": 1,
+              "maximum": 24
+            },
+            "description": "Page size, clamped to 1-24."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `nextCursor` from a previous page. Omit for the first page."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of available apps.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstanceIntegrationToolkitsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/integrations/connect": {
+      "post": {
+        "tags": ["Integrations"],
+        "operationId": "connectInstanceIntegration",
+        "summary": "Connect an app",
+        "description": "Starts an OAuth connection for one toolkit on the instance's Composio entity and returns an authorization link to open in a browser. A toolkit with no managed OAuth app returns `422 custom_auth_required`; unavailable managed Composio returns `503`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/integrations#connect-an-app"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectInstanceIntegrationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "An authorization link.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectInstanceIntegrationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/integrations/connections": {
+      "get": {
+        "tags": ["Integrations"],
+        "operationId": "listInstanceIntegrationConnections",
+        "summary": "List connections",
+        "description": "Returns the accounts connected to the instance, as Composio connected-account objects passed through as-is, with epoch-millisecond timestamps.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/integrations#list-connections"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "toolkit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only connections for this toolkit slug."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Connected accounts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstanceIntegrationConnectionsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/integrations/connections/{connectedAccountId}": {
+      "delete": {
+        "tags": ["Integrations"],
+        "operationId": "deleteInstanceIntegrationConnection",
+        "summary": "Disconnect an app",
+        "description": "Removes one connected account; other accounts on the instance are untouched. The account must belong to this instance's entity, or the call returns `404`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/integrations#disconnect-an-app"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The instance id."
+          },
+          {
+            "name": "connectedAccountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The connected account id, as returned by connect or listed in connections. It must belong to this instance's entity."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deletion confirmation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteInstanceIntegrationConnectionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Cron": {
+        "type": "object",
+        "required": [
+          "id",
+          "prompt",
+          "schedule",
+          "timezone",
+          "enabled",
+          "last_run",
+          "next_run",
+          "created"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "12-character hex id."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A label for your own UI. Up to 80 characters.",
+            "nullable": true
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which harness runs the firing, for an image that ships more than one: `hermes`, `openclaw`, `claude-code`, `codex`, `opencode`, `grok` or `pi`. Omitted, the firing goes to the template's own agent. A harness the image does not ship records the run as `skipped` with `wake_failed`. `null` when the firing goes to the template's own agent.",
+            "nullable": true
+          },
+          "profile": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Which profile the firing runs in. `null` for the agent's own setup.",
+            "nullable": true
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 8000,
+            "description": "What to say to the agent, the same thing you would send as `input` on `POST /v1/responses`. Up to 8,000 characters."
+          },
+          "schedule": {
+            "type": "string",
+            "description": "A five-field cron expression: minute, hour, day of month, month, day of week (for example `0 9 * * 1-5`). Ranges, lists, steps, and three-letter day and month names work; a six-field expression is rejected."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The IANA timezone the schedule is read in."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "`false` while the cron is paused."
+          },
+          "last_run": {
+            "type": "integer",
+            "nullable": true,
+            "description": "When it last fired on its schedule, epoch seconds. `null` until it has. Running it now does not change it."
+          },
+          "next_run": {
+            "type": "integer",
+            "nullable": true,
+            "description": "When it fires next, epoch seconds. `null` while `enabled` is `false`."
+          },
+          "created": {
+            "type": "integer",
+            "description": "Epoch seconds."
+          }
+        }
+      },
+      "CreateInstanceCronRequest": {
+        "type": "object",
+        "required": ["prompt", "schedule"],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 8000,
+            "description": "What to say to the agent, the same thing you would send as `input` on `POST /v1/responses`. Up to 8,000 characters."
+          },
+          "schedule": {
+            "type": "string",
+            "description": "A five-field cron expression: minute, hour, day of month, month, day of week (for example `0 9 * * 1-5`). Ranges, lists, steps, and three-letter day and month names work; a six-field expression is rejected."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which harness runs the firing, for an image that ships more than one: `hermes`, `openclaw`, `claude-code`, `codex`, `opencode`, `grok` or `pi`. Omitted, the firing goes to the template's own agent. A harness the image does not ship records the run as `skipped` with `wake_failed`."
+          },
+          "profile": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Which profile the firing runs in; omit it or send `default` for the agent's own setup. Supported on `hermes` only; any other harness, an invalid name, or an image older than profiles is `400 invalid_request`. A profile the instance lacks records the run as `skipped` with `wake_failed`."
+          },
+          "timezone": {
+            "type": "string",
+            "default": "UTC",
+            "description": "An IANA timezone name, for example `America/New_York`. The schedule is read in this zone."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A label for your own UI. Up to 80 characters."
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "`false` creates it paused. A paused cron has `next_run: null` and never fires."
+          }
+        }
+      },
+      "EditInstanceCronRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 8000,
+            "description": "What to say to the agent, the same thing you would send as `input` on `POST /v1/responses`. Up to 8,000 characters."
+          },
+          "schedule": {
+            "type": "string",
+            "description": "A five-field cron expression: minute, hour, day of month, month, day of week (for example `0 9 * * 1-5`). Ranges, lists, steps, and three-letter day and month names work; a six-field expression is rejected."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which harness runs the firing, for an image that ships more than one: `hermes`, `openclaw`, `claude-code`, `codex`, `opencode`, `grok` or `pi`. Omitted, the firing goes to the template's own agent. A harness the image does not ship records the run as `skipped` with `wake_failed`. `null` hands the firing back to the template's own agent.",
+            "nullable": true
+          },
+          "profile": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Which profile the firing runs in; omit it or send `default` for the agent's own setup. Supported on `hermes` only; any other harness, an invalid name, or an image older than profiles is `400 invalid_request`. A profile the instance lacks records the run as `skipped` with `wake_failed`. `null` hands the firing back to the agent's own setup.",
+            "nullable": true
+          },
+          "timezone": {
+            "type": "string",
+            "description": "An IANA timezone name. Changing it recomputes `next_run` from now."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "A label for your own UI. Up to 80 characters."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "`false` pauses the cron. Changing it recomputes `next_run` from now."
+          }
+        }
+      },
+      "ListInstanceCronsResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cron"
+            },
+            "description": "The instance's crons, oldest first."
+          }
+        }
+      },
+      "DeleteInstanceCronResponse": {
+        "type": "object",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The deleted cron's id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "CronRun": {
+        "type": "object",
+        "required": ["id", "ran_at", "session_id", "status", "reason"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The run's id."
+          },
+          "ran_at": {
+            "type": "integer",
+            "description": "When the cron fired, epoch seconds."
+          },
+          "session_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "The session the firing ran on. For `hermes`, `openclaw` and `claude-code` it is set when the run is recorded; for other harnesses, and on a workspace template with no `agent`, it is `null` until the turn finishes. `null` on a skip and on a turn still running about 13 minutes after the firing."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["triggered", "skipped"],
+            "description": "`triggered` (the turn was started, not necessarily succeeded) or `skipped` (nothing was sent)."
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["instance_stopped", "past_due", "free_hours_exhausted", "wake_failed"],
+            "description": "Why it was skipped. `null` on a triggered run."
+          }
+        }
+      },
+      "ListInstanceCronRunsResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CronRun"
+            },
+            "description": "The latest 50 runs, newest first."
+          }
+        }
+      },
+      "IntegrationToolkit": {
+        "type": "object",
+        "required": ["slug", "name", "description", "logo", "enabled", "isNoAuth", "authSchemes"],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "The toolkit slug, passed as `toolkit` to connect."
+          },
+          "name": {
+            "type": "string",
+            "description": "The app's display name."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the app does."
+          },
+          "logo": {
+            "type": "string",
+            "description": "URL of the app's logo."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the toolkit is enabled."
+          },
+          "isNoAuth": {
+            "type": "boolean",
+            "description": "Whether the toolkit needs no authentication."
+          },
+          "authSchemes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The toolkit's auth schemes, for example `OAUTH2`."
+          }
+        }
+      },
+      "ListInstanceIntegrationToolkitsResponse": {
+        "type": "object",
+        "required": ["items", "nextCursor", "totalItems"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationToolkit"
+            },
+            "description": "The page of toolkits."
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Pass back as `cursor` to fetch the next page. `null` on the last page."
+          },
+          "totalItems": {
+            "type": "integer",
+            "description": "Total matches for the query."
+          }
+        }
+      },
+      "ConnectInstanceIntegrationRequest": {
+        "type": "object",
+        "required": ["toolkit"],
+        "properties": {
+          "toolkit": {
+            "type": "string",
+            "description": "The toolkit slug to connect, for example `gmail`."
+          },
+          "callbackUrl": {
+            "type": "string",
+            "pattern": "^https://",
+            "description": "Where to send the user after they grant access. Must be an absolute `https://` URL, else `400`. Omit it to use Composio's hosted \"you can close this window\" page."
+          }
+        }
+      },
+      "ConnectInstanceIntegrationResponse": {
+        "type": "object",
+        "required": ["toolkit", "connectedAccountId", "redirectUrl"],
+        "properties": {
+          "toolkit": {
+            "type": "string",
+            "description": "The toolkit slug, echoed back."
+          },
+          "connectedAccountId": {
+            "type": "string",
+            "description": "The id of the pending connected account. Becomes active once the user completes the link."
+          },
+          "redirectUrl": {
+            "type": "string",
+            "description": "The authorization URL to open in a browser.",
+            "x-sensitive": true
+          }
+        }
+      },
+      "IntegrationConnection": {
+        "type": "object",
+        "required": ["id", "toolkitSlug", "toolkitName", "status", "statusReason"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The connected account id."
+          },
+          "toolkitSlug": {
+            "type": "string",
+            "description": "The connected toolkit's slug."
+          },
+          "toolkitName": {
+            "type": "string",
+            "description": "The connected toolkit's display name."
+          },
+          "status": {
+            "type": "string",
+            "description": "Composio's connection status, for example `ACTIVE`, `FAILED` or `EXPIRED`."
+          },
+          "statusReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Composio's explanation when `status` is not `ACTIVE`; `null` otherwise."
+          },
+          "userId": {
+            "type": "string",
+            "description": "The Composio user the account belongs to: the instance's entity, `agent37:{workspaceId}:{instanceId}`."
+          },
+          "authConfigId": {
+            "type": "string",
+            "description": "The Composio auth config the account uses."
+          },
+          "authScheme": {
+            "type": "string",
+            "description": "The account's auth scheme, for example `OAUTH2`."
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "Whether the account is disabled."
+          },
+          "createdAt": {
+            "type": "integer",
+            "description": "When the account was created, epoch milliseconds."
+          },
+          "updatedAt": {
+            "type": "integer",
+            "description": "When the account was last updated, epoch milliseconds."
+          }
+        }
+      },
+      "ListInstanceIntegrationConnectionsResponse": {
+        "type": "object",
+        "required": ["connections"],
+        "properties": {
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationConnection"
+            },
+            "description": "Composio connected-account objects, passed through as-is."
+          }
+        }
+      },
+      "DeleteInstanceIntegrationConnectionResponse": {
+        "type": "object",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The removed connected account's id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      }
+    }
+  }
+}

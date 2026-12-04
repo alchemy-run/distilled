@@ -1,0 +1,1514 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agent37 Platform",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/templates": {
+      "get": {
+        "operationId": "listTemplates",
+        "tags": ["Templates"],
+        "summary": "List templates",
+        "description": "Lists the system catalog first, then your workspace templates sorted by name. Entries do not include `revisions`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#endpoints"
+        },
+        "responses": {
+          "200": {
+            "description": "The system and workspace templates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTemplatesResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTemplate",
+        "tags": ["Templates"],
+        "summary": "Register a workspace template",
+        "description": "Registers a `linux/amd64` image of at most 15 GB under a name you choose. Registration copies the image into private storage before it returns, so it is synchronous and can take a few minutes for a large image. An image from an outside registry requires a non-empty wallet.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#register-a-workspace-template"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTemplateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new workspace template.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Template"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates/{name}": {
+      "get": {
+        "operationId": "getTemplate",
+        "tags": ["Templates"],
+        "summary": "Get a template",
+        "description": "Returns one system or workspace template, including its `revisions`. A pinned name (`agent37-hermes@<tag>`, `my-agent@2`) returns that version, or `404` if it was never published.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#endpoints"
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The template name. On reads it may carry a version pin: `@<tag>` for a system template or `@<revision>` for a workspace template.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The template.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Template"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateTemplate",
+        "tags": ["Templates"],
+        "summary": "Update a template",
+        "description": "Changes a workspace template's name, image, description, default port, entrypoint or sharing; send at least one field. A changed `image_ref` is copied into private storage synchronously, and a changed `image_ref` or `entrypoint` publishes a new revision. System templates are read-only.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#update-a-template"
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The workspace template name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTemplateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated workspace template.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Template"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteTemplate",
+        "tags": ["Templates"],
+        "summary": "Delete a template",
+        "description": "Removes a workspace template and every snapshot revision it holds; a repeat returns `404`. Existing instances created from it keep running. System templates are read-only.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#delete-a-template"
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The workspace template name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The template was deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteTemplateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/template-builds": {
+      "post": {
+        "operationId": "createTemplateBuild",
+        "tags": ["TemplateBuilds"],
+        "summary": "Create a build",
+        "description": "Creates a cloud build and returns a presigned `PUT` URL, valid for one hour, for the gzipped build context. Requires a non-empty wallet. Upload the context, then start the build.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#1-create-a-build"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTemplateBuildRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new build and its upload URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTemplateBuildResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/template-builds/{id}/start": {
+      "post": {
+        "operationId": "startTemplateBuild",
+        "tags": ["TemplateBuilds"],
+        "summary": "Start the build",
+        "description": "Starts a build whose context has been uploaded; the body is optional and its secrets and registry logins are used for this build only. Up to three builds run at once per workspace, and a build times out after 45 minutes. If no build machine comes up the build is marked `failed`, so retry on a new build.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#3-start-the-build"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The template build id, `tb_` followed by 20 lowercase hex characters.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartTemplateBuildRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The build, now `building`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartTemplateBuildResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/template-builds/{id}": {
+      "get": {
+        "operationId": "getTemplateBuild",
+        "tags": ["TemplateBuilds"],
+        "summary": "Get a build",
+        "description": "Returns the build, including the published template once it succeeds. The poll that finds the build finished triggers template registration; an unpolled build is completed by a platform sweep within about five minutes.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#4-poll-it-and-tail-the-log"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The template build id, `tb_` followed by 20 lowercase hex characters.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The build. A failed build is still `200`, with `status: failed` and `error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateBuild"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/template-builds/{id}/logs": {
+      "get": {
+        "operationId": "getTemplateBuildLogs",
+        "tags": ["TemplateBuilds"],
+        "summary": "Read the build log",
+        "description": "Returns the build plus a chunk of its Docker build log starting at `offset`. Pass the returned `offset` back to tail incrementally; the log stays readable after the build finishes.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/templates#4-poll-it-and-tail-the-log"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The template build id, `tb_` followed by 20 lowercase hex characters.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Byte offset at which the log chunk starts; `0` on the first request, then the previous response's `offset`.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The build and a log chunk.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTemplateBuildLogsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains": {
+      "post": {
+        "operationId": "createDomain",
+        "tags": ["Domains"],
+        "summary": "Register the domain",
+        "description": "Registers a dedicated custom domain that mirrors every URL the workspace serves on `agent37.app`, and returns the nameservers to set at its registrar. Requires total top-ups of $50. Up to 10 domains per workspace, and each domain can be held by one workspace across the platform.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/domains#register-the-domain"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDomainRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The registered domain, `pending` until verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Domain"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listDomains",
+        "tags": ["Domains"],
+        "summary": "List domains",
+        "description": "Lists the workspace's custom domains, each with its `dns` block so the nameservers can be re-read.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/domains#list-domains"
+        },
+        "responses": {
+          "200": {
+            "description": "The workspace's domains.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDomainsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{domain}/verify": {
+      "post": {
+        "operationId": "verifyDomain",
+        "tags": ["Domains"],
+        "summary": "Verify",
+        "description": "Checks that the nameserver delegation has landed; the domain routes once the status is `active`. Idempotent and safe to poll, and each call nudges the delegation re-check.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/domains#verify"
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The registered custom domain, for example `acme-agents.com`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The domain's verification status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyDomainResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{domain}": {
+      "get": {
+        "operationId": "getDomain",
+        "tags": ["Domains"],
+        "summary": "Read a domain",
+        "description": "Reads one custom domain. A domain registered by another workspace returns the same `404` as one that does not exist.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/domains#read-a-domain"
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The registered custom domain, for example `acme-agents.com`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The domain.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Domain"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteDomain",
+        "tags": ["Domains"],
+        "summary": "Delete a domain",
+        "description": "Stops routing under the domain within seconds and releases its DNS hosting; `agent37.app` URLs are unaffected. The delete acts once; a repeat returns `404`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/domains#delete-a-domain"
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "The registered custom domain, for example `acme-agents.com`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The domain was deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteDomainResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ssh-keys": {
+      "post": {
+        "operationId": "createSshKey",
+        "tags": ["SshKeys"],
+        "summary": "Register a key",
+        "description": "Registers an OpenSSH public key that opens every instance in the workspace; changes reach running instances within about two minutes. A fingerprint registers once per workspace, and a workspace holds at most 20 keys.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/ssh#register-a-key"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSshKeyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The registered key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SshKey"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listSshKeys",
+        "tags": ["SshKeys"],
+        "summary": "List keys",
+        "description": "Lists the workspace's SSH keys, newest first. The public key blob is not echoed back; match on `fingerprint`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/ssh#list-keys"
+        },
+        "responses": {
+          "200": {
+            "description": "The workspace's SSH keys.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSshKeysResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ssh-keys/{id}": {
+      "delete": {
+        "operationId": "deleteSshKey",
+        "tags": ["SshKeys"],
+        "summary": "Delete a key",
+        "description": "Stops the keypair from logging in anywhere in the workspace within about two minutes; open sessions keep running until they exit. The delete acts once; a repeat or another workspace's key id returns `404`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/ssh#delete-a-key"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The SSH key id returned when the key was registered.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The key was deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSshKeyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/webhooks": {
+      "post": {
+        "operationId": "createWebhook",
+        "tags": ["Webhooks"],
+        "summary": "Register a webhook",
+        "description": "Registers a URL that receives a signed `instance.status.updated` event for every status change of any instance in the workspace. The signing `secret` is returned in this response only. A workspace holds at most 5 webhooks.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/webhooks#register-a-webhook"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWebhookRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The webhook and its signing secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateWebhookResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listWebhooks",
+        "tags": ["Webhooks"],
+        "summary": "List webhooks",
+        "description": "Lists the workspace's webhooks, newest first. The list never includes `secret`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/webhooks#list-webhooks"
+        },
+        "responses": {
+          "200": {
+            "description": "The workspace's webhooks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListWebhooksResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/webhooks/{id}": {
+      "delete": {
+        "operationId": "deleteWebhook",
+        "tags": ["Webhooks"],
+        "summary": "Delete a webhook",
+        "description": "Deletes a webhook. The delete acts once; a repeat returns `404 not_found`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/webhooks#delete-a-webhook"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The webhook id returned when the webhook was registered.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The webhook was deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteWebhookResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Template": {
+        "type": "object",
+        "description": "A named image instances are created from: a read-only system template or a workspace template.",
+        "required": [
+          "name",
+          "scope",
+          "agents",
+          "revision",
+          "description",
+          "default_port",
+          "created",
+          "updated"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name you pass as `template` when creating an instance."
+          },
+          "scope": {
+            "type": "string",
+            "description": "`system` for built-in `agent37-` templates, `workspace` for ones you register.",
+            "enum": ["system", "workspace"]
+          },
+          "status": {
+            "type": "string",
+            "description": "On workspace templates: `ready`, or `saving` or `failed` for a template that is a snapshot of an instance. A template built from an image always reads `ready`. Absent on system templates.",
+            "enum": ["ready", "saving", "failed"]
+          },
+          "agents": {
+            "type": "array",
+            "description": "The agents the template installs, for example `[\"hermes\"]` on `agent37-hermes` and `[]` on `agent37-base`. Workspace templates report `[]`.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "description": "The platform-controlled workspace image revision. Starts at `1` and increments for a changed `image_ref`, a changed `entrypoint`, or every successful cloud build. `null` for system templates.",
+            "nullable": true
+          },
+          "revisions": {
+            "type": "array",
+            "description": "Every published release of a workspace template, newest first. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates.",
+            "items": {
+              "$ref": "#/components/schemas/TemplateRevision"
+            }
+          },
+          "image_ref": {
+            "type": "string",
+            "description": "The image reference, for system templates and workspace templates registered from a registry. Absent on a workspace template published by a cloud build."
+          },
+          "image_digest": {
+            "type": "string",
+            "description": "On workspace templates, the `sha256:...` digest of the private snapshot instances run. Absent on system templates."
+          },
+          "description": {
+            "type": "string",
+            "description": "Your optional description.",
+            "nullable": true
+          },
+          "default_port": {
+            "type": "integer",
+            "description": "The declared default port, or `null` when the template relies on the `3737` fallback.",
+            "nullable": true
+          },
+          "entrypoint": {
+            "type": "array",
+            "description": "The command that replaces the image's own, or `null` when the image decides. A pinned read reports the command that revision was published with.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "public": {
+            "type": "boolean",
+            "description": "On workspace templates, whether other workspaces can create instances from it. Absent on system templates."
+          },
+          "created": {
+            "type": "integer",
+            "description": "Creation time in epoch seconds. `null` for system templates.",
+            "nullable": true
+          },
+          "updated": {
+            "type": "integer",
+            "description": "Last update time in epoch seconds. `null` for system templates.",
+            "nullable": true
+          }
+        }
+      },
+      "TemplateRevision": {
+        "type": "object",
+        "description": "One published release of a workspace template.",
+        "required": ["revision", "image_digest", "created"],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "description": "The revision number; pin it with `name@<revision>`."
+          },
+          "image_digest": {
+            "type": "string",
+            "description": "The `sha256:...` digest of the image that revision runs."
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the revision was published, in epoch seconds."
+          }
+        }
+      },
+      "TemplateRegistryAuth": {
+        "type": "object",
+        "description": "A private-registry login, used once for the copy into private storage and not stored.",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The registry username."
+          },
+          "password": {
+            "type": "string",
+            "description": "The registry password; on GHCR, a personal access token with `read:packages`."
+          }
+        }
+      },
+      "ListTemplatesResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "System templates first, then workspace templates sorted by name.",
+            "items": {
+              "$ref": "#/components/schemas/Template"
+            }
+          }
+        }
+      },
+      "CreateTemplateRequest": {
+        "type": "object",
+        "required": ["name", "image_ref"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "2 to 63 characters: lowercase letters, digits and hyphens, starting with a letter. The `agent37-` prefix is reserved.",
+            "pattern": "^[a-z][a-z0-9-]{1,62}$",
+            "minLength": 2,
+            "maxLength": 63
+          },
+          "image_ref": {
+            "type": "string",
+            "description": "A fully qualified `linux/amd64` image reference with a registry or namespace path, like `ghcr.io/acme/my-agent:v1`. The image must be at most 15 GB and public or reachable with `registry_auth`.",
+            "maxLength": 255
+          },
+          "registry_auth": {
+            "$ref": "#/components/schemas/TemplateRegistryAuth"
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional free-text description."
+          },
+          "default_port": {
+            "type": "integer",
+            "description": "The port the bare instance URL routes to. `22022` (SSH) is rejected. Omitted, the bare URL falls back to `3737`.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "entrypoint": {
+            "type": "array",
+            "description": "The command the instance runs, replacing the image's `ENTRYPOINT` and `CMD`, as an array of arguments. Omitted, the image decides.",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "public": {
+            "type": "boolean",
+            "description": "`true` lets any other workspace create instances from this template.",
+            "default": false
+          }
+        }
+      },
+      "UpdateTemplateRequest": {
+        "type": "object",
+        "description": "Send at least one field.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "A new name for the template. Renaming onto an existing name returns `409 template_conflict`.",
+            "pattern": "^[a-z][a-z0-9-]{1,62}$",
+            "minLength": 2,
+            "maxLength": 63
+          },
+          "image_ref": {
+            "type": "string",
+            "description": "A new fully qualified image reference. A changed value is copied into private storage and publishes a new revision; the same exact string does not.",
+            "maxLength": 255
+          },
+          "registry_auth": {
+            "$ref": "#/components/schemas/TemplateRegistryAuth"
+          },
+          "description": {
+            "type": "string",
+            "description": "A new free-text description."
+          },
+          "default_port": {
+            "type": "integer",
+            "description": "A new default port. Send `null` to clear it back to the `3737` fallback.",
+            "minimum": 1,
+            "maximum": 65535,
+            "nullable": true
+          },
+          "entrypoint": {
+            "type": "array",
+            "description": "A new command. Send `null` to go back to the image's own command. A change publishes a new revision.",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "nullable": true
+          },
+          "public": {
+            "type": "boolean",
+            "description": "Whether other workspaces can create instances from this template."
+          }
+        },
+        "minProperties": 1
+      },
+      "DeleteTemplateResponse": {
+        "type": "object",
+        "required": ["name", "deleted"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The deleted template's name."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "CreateTemplateBuildRequest": {
+        "type": "object",
+        "required": ["name", "size_bytes"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The template the build publishes, following the template name rules. A new name is created at revision `1`; an existing name gets a new revision.",
+            "pattern": "^[a-z][a-z0-9-]{1,62}$",
+            "minLength": 2,
+            "maxLength": 63
+          },
+          "size_bytes": {
+            "type": "integer",
+            "description": "Exact size of the gzipped context in bytes.",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "default_port": {
+            "type": "integer",
+            "description": "Applied to the published template, with the same semantics as on template create.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional free-text description for the published template."
+          }
+        }
+      },
+      "CreateTemplateBuildResponse": {
+        "type": "object",
+        "required": ["id", "upload_url", "expires_at", "max_bytes"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The workspace-scoped build id, `tb_` followed by 20 lowercase hex characters.",
+            "pattern": "^tb_[0-9a-f]{20}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The template the build publishes."
+          },
+          "status": {
+            "type": "string",
+            "description": "`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.",
+            "enum": ["created", "building", "ingesting", "succeeded", "failed"]
+          },
+          "upload_url": {
+            "type": "string",
+            "description": "A presigned `PUT` URL for the gzipped context, valid for one hour. It is a bearer credential: send no Agent37 key to it, and do not log or share it.",
+            "x-sensitive": true
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "When `upload_url` expires, in epoch seconds."
+          },
+          "max_bytes": {
+            "type": "integer",
+            "description": "The context cap: exactly `1,000,000,000` bytes (1 GB)."
+          }
+        }
+      },
+      "TemplateBuildRegistryAuth": {
+        "type": "object",
+        "description": "A registry login for a `FROM` image, used for this build only and not stored.",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "The registry username."
+          },
+          "password": {
+            "type": "string",
+            "description": "The registry password or access token."
+          }
+        }
+      },
+      "StartTemplateBuildRequest": {
+        "type": "object",
+        "properties": {
+          "secrets": {
+            "type": "object",
+            "description": "Build secrets, `{ \"<id>\": \"<value>\" }`, mounted at `/run/secrets/<id>` for `RUN --mount=type=secret,id=<id>` steps only. Each id is 1 to 64 letters, digits, `_`, `.` or `-`, starting with a letter or `_`. Up to 32 entries, 256 KB in total.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 32,
+            "x-sensitive": true
+          },
+          "registry_auth": {
+            "type": "object",
+            "description": "Registry logins for `FROM`, keyed by registry host. Up to 8 registries.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TemplateBuildRegistryAuth"
+            },
+            "maxProperties": 8
+          }
+        }
+      },
+      "StartTemplateBuildResponse": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The workspace-scoped build id, `tb_` followed by 20 lowercase hex characters.",
+            "pattern": "^tb_[0-9a-f]{20}$"
+          },
+          "status": {
+            "type": "string",
+            "description": "`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.",
+            "enum": ["created", "building", "ingesting", "succeeded", "failed"]
+          }
+        }
+      },
+      "TemplateBuild": {
+        "type": "object",
+        "description": "A cloud template build.",
+        "required": ["id", "name", "status", "created"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The workspace-scoped build id, `tb_` followed by 20 lowercase hex characters.",
+            "pattern": "^tb_[0-9a-f]{20}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The template the build publishes."
+          },
+          "status": {
+            "type": "string",
+            "description": "`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.",
+            "enum": ["created", "building", "ingesting", "succeeded", "failed"]
+          },
+          "error": {
+            "$ref": "#/components/schemas/TemplateBuildError"
+          },
+          "template": {
+            "$ref": "#/components/schemas/TemplateBuildResult"
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the build was created, in epoch seconds."
+          },
+          "started": {
+            "type": "integer",
+            "description": "When the build started, in epoch seconds. Set once it starts."
+          },
+          "finished": {
+            "type": "integer",
+            "description": "When the build finished, in epoch seconds. Set once it succeeds or fails."
+          }
+        }
+      },
+      "TemplateBuildError": {
+        "type": "object",
+        "description": "On `failed`, the reason the build failed.",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "`build_failed` (a Dockerfile step failed), `build_timeout` (past the 45-minute limit), `invalid_request` (not a gzipped tar, or no `Dockerfile` at its root), `invalid_image_archive` (not a readable single `linux/amd64` image), `image_too_large` (over 15 GB), `image_ingest_failed` or `internal_error` (a failure on Agent37's side), or `try_again` (no build machine was available).",
+            "enum": [
+              "build_failed",
+              "build_timeout",
+              "invalid_request",
+              "invalid_image_archive",
+              "image_too_large",
+              "image_ingest_failed",
+              "internal_error",
+              "try_again"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable reason."
+          }
+        }
+      },
+      "TemplateBuildResult": {
+        "type": "object",
+        "description": "On `succeeded`, the published template.",
+        "required": ["name", "revision", "image_digest"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The published template's name."
+          },
+          "revision": {
+            "type": "integer",
+            "description": "The template's new revision."
+          },
+          "image_digest": {
+            "type": "string",
+            "description": "The pinned `sha256:...` image digest."
+          }
+        }
+      },
+      "GetTemplateBuildLogsResponse": {
+        "type": "object",
+        "required": ["id", "name", "status", "created", "offset", "data"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The workspace-scoped build id, `tb_` followed by 20 lowercase hex characters.",
+            "pattern": "^tb_[0-9a-f]{20}$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The template the build publishes."
+          },
+          "status": {
+            "type": "string",
+            "description": "`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.",
+            "enum": ["created", "building", "ingesting", "succeeded", "failed"]
+          },
+          "error": {
+            "$ref": "#/components/schemas/TemplateBuildError"
+          },
+          "template": {
+            "$ref": "#/components/schemas/TemplateBuildResult"
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the build was created, in epoch seconds."
+          },
+          "started": {
+            "type": "integer",
+            "description": "When the build started, in epoch seconds. Set once it starts."
+          },
+          "finished": {
+            "type": "integer",
+            "description": "When the build finished, in epoch seconds. Set once it succeeds or fails."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "The next offset to request."
+          },
+          "data": {
+            "type": "string",
+            "description": "The log chunk starting at your offset, the real Docker build output."
+          }
+        }
+      },
+      "Domain": {
+        "type": "object",
+        "description": "A workspace custom domain.",
+        "required": ["domain", "status", "dns", "created"],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The domain you registered, lowercased. What the workspace serves lives one label below it."
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending` until verification passes, then `active`. Only an active domain routes.",
+            "enum": ["pending", "active"]
+          },
+          "dns": {
+            "$ref": "#/components/schemas/DomainDns"
+          },
+          "created": {
+            "type": "integer",
+            "description": "Unix seconds when the domain was registered."
+          }
+        }
+      },
+      "DomainDns": {
+        "type": "object",
+        "description": "The nameservers to set at the domain's registrar.",
+        "required": ["nameservers"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The DNS record type to set, `NS`."
+          },
+          "name": {
+            "type": "string",
+            "description": "The domain the nameservers are set on."
+          },
+          "nameservers": {
+            "type": "array",
+            "description": "The two nameservers that replace the domain's existing nameservers at its registrar.",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CreateDomainRequest": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The dedicated registrable domain to register, like `acme-agents.com`, not `*.acme-agents.com` and not a subdomain. Domains under `agent37.app` or `agent37.com` are reserved."
+          }
+        }
+      },
+      "VerifyDomainResponse": {
+        "type": "object",
+        "required": ["domain", "status"],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The domain."
+          },
+          "status": {
+            "type": "string",
+            "description": "`pending` until the delegation has landed, then `active`.",
+            "enum": ["pending", "active"]
+          }
+        }
+      },
+      "ListDomainsResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "The workspace's domains.",
+            "items": {
+              "$ref": "#/components/schemas/Domain"
+            }
+          }
+        }
+      },
+      "DeleteDomainResponse": {
+        "type": "object",
+        "required": ["domain", "deleted"],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The deleted domain."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "SshKey": {
+        "type": "object",
+        "description": "A registered SSH public key. The key blob itself is not returned.",
+        "required": ["id", "name", "fingerprint", "type", "created"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The key's id. Pass it to `DELETE /v1/ssh-keys/{id}` to revoke."
+          },
+          "name": {
+            "type": "string",
+            "description": "The label you sent, the key's trailing comment when you omitted `name`, or `null` when the key carries no comment either.",
+            "nullable": true
+          },
+          "fingerprint": {
+            "type": "string",
+            "description": "The key's SHA256 fingerprint, as `ssh-keygen -lf` prints it."
+          },
+          "type": {
+            "type": "string",
+            "description": "The key type, for example `ssh-ed25519`."
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the key was registered, in epoch seconds.",
+            "nullable": true
+          }
+        }
+      },
+      "CreateSshKeyRequest": {
+        "type": "object",
+        "required": ["public_key"],
+        "properties": {
+          "public_key": {
+            "type": "string",
+            "description": "One OpenSSH public key line, the contents of a `.pub` file. Accepted types are `ssh-ed25519`, `ssh-rsa`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `sk-ssh-ed25519@openssh.com` and `sk-ecdsa-sha2-nistp256@openssh.com`."
+          },
+          "name": {
+            "type": "string",
+            "description": "A label for the key, such as `laptop`. Omitted, the key's trailing comment is used."
+          }
+        }
+      },
+      "ListSshKeysResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "The workspace's SSH keys, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/SshKey"
+            }
+          }
+        }
+      },
+      "DeleteSshKeyResponse": {
+        "type": "object",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The deleted key's id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "WebhookFailure": {
+        "type": "object",
+        "description": "Why the last event failed every try.",
+        "required": ["at", "status", "error"],
+        "properties": {
+          "at": {
+            "type": "integer",
+            "description": "When the event failed its last try, in epoch seconds."
+          },
+          "status": {
+            "type": "integer",
+            "description": "The HTTP status your URL answered with, or `null` when it gave no answer.",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "description": "`timeout`, `connection_failed` or `tls_error` when `status` is `null`; otherwise `null`.",
+            "nullable": true
+          }
+        }
+      },
+      "Webhook": {
+        "type": "object",
+        "description": "A workspace webhook. `last_failure` is `null` while events are being delivered.",
+        "required": ["id", "url", "last_failure", "created"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The webhook's id, used to delete it."
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL you registered."
+          },
+          "last_failure": {
+            "nullable": true,
+            "description": "`null` while events are being delivered; after an event has failed every try, why it failed. The next delivered event sets it back to `null`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookFailure"
+              }
+            ]
+          },
+          "created": {
+            "type": "integer",
+            "description": "Unix seconds when the webhook was registered."
+          }
+        }
+      },
+      "CreateWebhookRequest": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send events: an `https` URL with a public hostname. `http`, an IP address, `localhost`, or a username and password in the URL are rejected."
+          }
+        }
+      },
+      "CreateWebhookResponse": {
+        "type": "object",
+        "required": ["id", "url", "secret", "last_failure", "created"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The webhook's id, used to delete it."
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL you registered."
+          },
+          "secret": {
+            "type": "string",
+            "description": "The signing secret (`whsec_...`) used to verify events. Returned in this response only; to rotate it, delete the webhook and register it again."
+          },
+          "last_failure": {
+            "nullable": true,
+            "description": "`null` while events are being delivered; after an event has failed every try, why it failed.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookFailure"
+              }
+            ]
+          },
+          "created": {
+            "type": "integer",
+            "description": "Unix seconds when the webhook was registered."
+          }
+        }
+      },
+      "ListWebhooksResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "The workspace's webhooks, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/Webhook"
+            }
+          }
+        }
+      },
+      "DeleteWebhookResponse": {
+        "type": "object",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The deleted webhook's id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "WebhookEvent": {
+        "type": "object",
+        "description": "The signed JSON body Agent37 POSTs to a registered webhook URL when an instance changes status. Signed the Standard Webhooks way with the `webhook-id`, `webhook-timestamp` and `webhook-signature` headers.",
+        "required": ["type", "timestamp", "data"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Always `instance.status.updated` today. Check it anyway, so a handler ignores event types added later."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "When the status changed, as an ISO 8601 time with milliseconds; the time of the change, not of the send.",
+            "format": "date-time"
+          },
+          "data": {
+            "$ref": "#/components/schemas/WebhookEventData"
+          }
+        }
+      },
+      "WebhookEventData": {
+        "type": "object",
+        "description": "The instance whose status changed.",
+        "required": ["id", "status", "previous_status", "status_reason", "name", "metadata"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The instance id."
+          },
+          "status": {
+            "type": "string",
+            "description": "The instance's status now: `provisioning`, `running`, `stopping`, `stopped`, `starting`, `restarting`, `updating`, `sleeping`, `waking`, `failed`, `deleting` or `deleted`."
+          },
+          "previous_status": {
+            "type": "string",
+            "description": "The status it left. `null` on the first event of a new instance, whose `status` is `provisioning`.",
+            "nullable": true
+          },
+          "status_reason": {
+            "nullable": true,
+            "description": "Why the instance is `failed`, the same `status_reason` the instance object carries; `null` when there is no failure reason.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookEventStatusReason"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The instance's `name`.",
+            "nullable": true
+          },
+          "metadata": {
+            "type": "object",
+            "description": "The instance's `metadata`, to route the event to your own user or job.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "WebhookEventStatusReason": {
+        "type": "object",
+        "description": "The instance's `status_reason`: why its most recent lifecycle operation failed, or `null`.",
+        "required": ["code", "message", "operation", "at"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The failure code."
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable reason."
+          },
+          "detail": {
+            "type": "string",
+            "description": "The raw failure output, including the tail of the container's console log, when present."
+          },
+          "operation": {
+            "type": "string",
+            "description": "The lifecycle operation that failed."
+          },
+          "at": {
+            "type": "integer",
+            "description": "When the failure happened, in epoch seconds."
+          }
+        }
+      }
+    }
+  }
+}

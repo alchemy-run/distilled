@@ -1,0 +1,1010 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agent37 InstanceRuntime",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/instances/{id}/exec": {
+      "post": {
+        "operationId": "execInstance",
+        "tags": ["InstanceRuntime"],
+        "summary": "Run commands",
+        "description": "Runs a shell command inside the instance through `sh -c` and answers once it exits, with nonzero exits still a 200; with `background: true` it answers at once with the process ID. A sleeping instance is woken first, one instance runs up to 48 commands at a time, the body is capped at 1 MB, and on api.agent37.com the call waits up to 780 seconds before failing while the command keeps running. Also served at https://sandbox.agent37.app/v1/instances/{id}/exec with the key in the `X-Agent37-Key` header, where the wait is 900 seconds.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/exec"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The command's result, or its process ID when `background` is `true`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecInstanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/logs": {
+      "get": {
+        "operationId": "getInstanceLogs",
+        "tags": ["InstanceRuntime"],
+        "summary": "Read logs",
+        "description": "Returns a snapshot of the container's combined stdout and stderr plus a compact health readout, in any instance state, without waking a sleeping instance. A container that was never created returns empty `logs` and a null `health`. Also served at https://sandbox.agent37.app/v1/instances/{id}/logs with the key in the `X-Agent37-Key` header.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/logs"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tail",
+            "in": "query",
+            "description": "How many of the most recent log lines to return. Capped at 2000; a larger value is clamped down, and a value that is not a positive integer returns 400.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The log snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetInstanceLogsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/metrics": {
+      "get": {
+        "operationId": "getInstanceMetrics",
+        "tags": ["InstanceRuntime"],
+        "summary": "Read metrics",
+        "description": "Returns up to 14 days of CPU, memory and disk history, sampled about once a minute, alongside the instance's configured limits. A just-created instance answers with empty series, and CPU and memory show gaps while the instance is sleeping or stopped. A 503 `try_again` means the metrics store is briefly unreachable.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/metrics"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "description": "The window to return, ending now. Capped at 336 (14 days, which is also the retention); a value that is not an integer in range returns 400.",
+            "schema": {
+              "type": "integer",
+              "maximum": 336,
+              "default": 24
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The metrics history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetInstanceMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/events": {
+      "get": {
+        "operationId": "listInstanceEvents",
+        "tags": ["InstanceRuntime"],
+        "summary": "Read an instance's start and sleep history",
+        "description": "Lists when an instance started, slept, woke and stopped, oldest first, read from the per-minute compute meter for a window of up to 90 days. Each time falls on the billed minute, up to a minute after the change; restarts and updates add no event, and history is recorded from 2026-11-08. A deleted instance answers 404.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/billing#read-an-instances-start-and-sleep-history"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First UTC day covered, formatted `YYYY-MM-DD`. Defaults to 30 days ending at `to`.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last UTC day covered, inclusive, formatted `YYYY-MM-DD`. Defaults to today.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The instance's lifecycle events in the window.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstanceEventsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/signed-url": {
+      "post": {
+        "operationId": "createInstanceSignedUrl",
+        "tags": ["InstanceRuntime"],
+        "summary": "Browser access with signed URLs",
+        "description": "Mints a time-boxed URL a browser can open with no header for one port of the instance. The instance must be running, sleeping or waking, and port 22022 (SSH) is refused. A minted link cannot be revoked before it expires.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/urls#browser-access-with-signed-urls"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInstanceSignedUrlRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The signed URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateInstanceSignedUrlResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/public-ports": {
+      "get": {
+        "operationId": "listInstancePublicPorts",
+        "tags": ["InstanceRuntime"],
+        "summary": "List public ports",
+        "description": "Lists the instance's public ports on their own; the same entries ride on every instance read as `public_ports`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/public-ports#create-one"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The instance's public ports.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstancePublicPortsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createInstancePublicPort",
+        "tags": ["InstanceRuntime"],
+        "summary": "Create a public port",
+        "description": "Gives one port of the instance a permanent HTTPS URL anyone can reach with no credential, until it is deleted. One URL per port and at most 50 per instance: a second entry for the same port returns 409 `public_port_exists`, and port 22022 returns 400. Traffic to the URL wakes a sleeping instance and is billed as ordinary instance traffic.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/public-ports#create-one"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInstancePublicPortRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The new public-port entry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstancePublicPort"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/public-ports/{port}": {
+      "delete": {
+        "operationId": "deleteInstancePublicPort",
+        "tags": ["InstanceRuntime"],
+        "summary": "Delete (revoke)",
+        "description": "Revokes a public port; revocation reaches the edge in seconds. The delete acts once, and repeating it returns 404. Signed URLs for the same port are not affected.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/public-ports#delete-revoke"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "port",
+            "in": "path",
+            "required": true,
+            "description": "The container port whose public URL to revoke.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The revoked port.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteInstancePublicPortResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/budget": {
+      "get": {
+        "operationId": "getInstanceBudget",
+        "tags": ["InstanceRuntime"],
+        "summary": "The budget object",
+        "description": "Returns the instance's managed-spend budget: a monthly cap that resets each UTC month plus one-time credit consumed after the monthly portion. Budget figures are ceilings, not money; spend debits the workspace wallet.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/budgets#the-budget-object"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The budget object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceBudget"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "setInstanceBudget",
+        "tags": ["InstanceRuntime"],
+        "summary": "Set the monthly cap",
+        "description": "Sets the monthly managed-spend cap for the current and future months, effective immediately. A cap of 0 turns managed services off once any remaining top-up headroom is consumed.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/budgets#set-the-monthly-cap"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInstanceBudgetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated budget object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceBudget"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/budget/top-up": {
+      "post": {
+        "operationId": "topUpInstanceBudget",
+        "tags": ["InstanceRuntime"],
+        "summary": "Add one-time headroom",
+        "description": "Adds to the budget's `credit_remaining_micros`, for a burst of work you don't want to bake into the monthly cap. It moves no funds into the wallet; repeating a request with the same `idempotency_key` returns the current budget without adding again.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/budgets#add-one-time-headroom"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopUpInstanceBudgetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated budget object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceBudget"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/usage": {
+      "get": {
+        "operationId": "getInstanceUsage",
+        "tags": ["InstanceRuntime"],
+        "summary": "Read managed spend",
+        "description": "Returns the instance's managed-spend rollup for one UTC month. It covers managed services only; workspace-wide spend, compute included, is `GET /v1/usage`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/budgets#read-managed-spend"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "description": "The UTC month to cover, formatted `YYYY-MM`. Omit for the current month; an invalid value returns 400.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The managed-spend rollup.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetInstanceUsageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ExecInstanceRequest": {
+        "type": "object",
+        "required": ["command"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The shell command to run, passed to `sh -c` so pipes, redirects and `&&` chains work. It must not contain a null byte, and the whole request body is capped at 1 MB."
+          },
+          "user": {
+            "type": "string",
+            "enum": ["root"],
+            "description": "Who runs the command. Omit it to run as the image's default user, or pass `root` to run as root; any other value returns 400."
+          },
+          "background": {
+            "type": "boolean",
+            "description": "Pass `true` to start the command and answer at once with its process ID. The command keeps running with no time limit, and its output is discarded unless the command redirects it."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "A label that makes a resend safe: an identical request with the same name returns that run's result instead of running again. Remembered while the command runs and for 5 minutes after; the same name with a different command returns 400."
+          }
+        }
+      },
+      "ExecInstanceResponse": {
+        "type": "object",
+        "properties": {
+          "exit_code": {
+            "type": "integer",
+            "description": "The command's exit code; nonzero is still a 200. Values 125, 126 and 127 may come from the container runtime. Absent with `background: true`."
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Standard output, capped at 512 KB. Absent with `background: true`."
+          },
+          "stderr": {
+            "type": "string",
+            "description": "Standard error, with its own separate 512 KB cap. Absent with `background: true`."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "`true` when either stream spilled past its 512 KB cap; the middle of the output is cut and a marker left in its place. Absent with `background: true`."
+          },
+          "pid": {
+            "type": "integer",
+            "description": "The process ID of the command inside the instance, returned alone when `background` is `true`. `kill -- -{pid}` from a later exec stops it and everything it started."
+          }
+        }
+      },
+      "GetInstanceLogsResponse": {
+        "type": "object",
+        "required": ["logs", "truncated", "health", "fetched_at"],
+        "properties": {
+          "logs": {
+            "type": "string",
+            "description": "The container's combined stdout and stderr, most recent `tail` lines, capped at 512 KB. Empty when there is no container."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "`true` when the output spilled past the 512 KB cap and the oldest lines were dropped."
+          },
+          "health": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceHealth"
+              }
+            ],
+            "description": "A compact runtime readout, or `null` when there is no container."
+          },
+          "fetched_at": {
+            "type": "integer",
+            "description": "When the snapshot was taken, in epoch seconds."
+          }
+        }
+      },
+      "InstanceHealth": {
+        "type": "object",
+        "required": ["running", "restart_count", "exit_code", "oom_suspected", "resource_verdict"],
+        "properties": {
+          "running": {
+            "type": "boolean",
+            "description": "Whether the container is currently up."
+          },
+          "restart_count": {
+            "type": "integer",
+            "description": "How many times the container has booted beyond its first start, wakes from auto-sleep included. A count that climbs while the instance never sleeps is a crash loop."
+          },
+          "exit_code": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The last exit code when the runtime still has one, `null` otherwise (the usual case)."
+          },
+          "oom_suspected": {
+            "type": "boolean",
+            "description": "Best-effort inference that the container was killed for exceeding its memory limit."
+          },
+          "resource_verdict": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceResourceVerdict"
+              }
+            ],
+            "description": "Per-dimension resource pressure, or `null` when the container is not running."
+          }
+        }
+      },
+      "InstanceResourceVerdict": {
+        "type": "object",
+        "required": ["memory", "cpu", "disk", "overall"],
+        "properties": {
+          "memory": {
+            "$ref": "#/components/schemas/InstanceResourcePressure"
+          },
+          "cpu": {
+            "$ref": "#/components/schemas/InstanceResourcePressure"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/InstanceResourcePressure"
+          },
+          "overall": {
+            "$ref": "#/components/schemas/InstanceResourcePressure"
+          }
+        }
+      },
+      "InstanceResourcePressure": {
+        "type": "string",
+        "enum": ["healthy", "pressure", "critical"],
+        "description": "Pressure on one resource dimension. Memory reads `critical` after the instance has been killed for exceeding its memory limit."
+      },
+      "GetInstanceMetricsResponse": {
+        "type": "object",
+        "required": ["series", "limits", "hours", "step_seconds", "fetched_at"],
+        "properties": {
+          "series": {
+            "$ref": "#/components/schemas/InstanceMetricsSeries"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/InstanceMetricsLimits"
+          },
+          "hours": {
+            "type": "integer",
+            "description": "The window that was returned."
+          },
+          "step_seconds": {
+            "type": "integer",
+            "description": "Spacing between points, which widens with the window (60s at one hour, coarser at 14 days)."
+          },
+          "fetched_at": {
+            "type": "integer",
+            "description": "When the query ran, in epoch seconds."
+          }
+        }
+      },
+      "InstanceMetricsSeries": {
+        "type": "object",
+        "description": "Three time series, each an array of `[unixSeconds, value]` pairs in ascending time order.",
+        "required": ["cpu_cores", "memory_bytes", "disk_bytes"],
+        "properties": {
+          "cpu_cores": {
+            "type": "array",
+            "description": "CPU in use, in cores, as `[unixSeconds, value]` pairs. Compare against `limits.cpu_cores`.",
+            "items": {
+              "$ref": "#/components/schemas/InstanceMetricsPoint"
+            }
+          },
+          "memory_bytes": {
+            "type": "array",
+            "description": "Memory in use, in bytes, as `[unixSeconds, value]` pairs. Empty on a `vm` or `performance` instance.",
+            "items": {
+              "$ref": "#/components/schemas/InstanceMetricsPoint"
+            }
+          },
+          "disk_bytes": {
+            "type": "array",
+            "description": "Disk used by the instance's data volume, in bytes, as `[unixSeconds, value]` pairs.",
+            "items": {
+              "$ref": "#/components/schemas/InstanceMetricsPoint"
+            }
+          }
+        }
+      },
+      "InstanceMetricsPoint": {
+        "type": "array",
+        "description": "One sample: `[unixSeconds, value]`.",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "InstanceMetricsLimits": {
+        "type": "object",
+        "description": "The instance's configured shape, in the same units as the series.",
+        "required": ["cpu_cores", "memory_bytes", "disk_bytes"],
+        "properties": {
+          "cpu_cores": {
+            "type": "number",
+            "description": "Configured CPU, in cores."
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "description": "Configured memory, in bytes."
+          },
+          "disk_bytes": {
+            "type": "integer",
+            "description": "Configured disk, in bytes."
+          }
+        }
+      },
+      "ListInstanceEventsResponse": {
+        "type": "object",
+        "required": ["from", "to", "events"],
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date",
+            "description": "First UTC day covered, formatted `YYYY-MM-DD`."
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "description": "Last UTC day covered, inclusive."
+          },
+          "events": {
+            "type": "array",
+            "description": "One entry per change, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/InstanceEvent"
+            }
+          }
+        }
+      },
+      "InstanceEvent": {
+        "type": "object",
+        "required": ["type", "at"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["instance.started", "instance.woke", "instance.slept", "instance.stopped"],
+            "description": "What changed."
+          },
+          "at": {
+            "type": "integer",
+            "description": "When it changed, in epoch seconds, on the billed minute."
+          }
+        }
+      },
+      "CreateInstanceSignedUrlRequest": {
+        "type": "object",
+        "required": ["port"],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "The port the URL routes to, 1 to 65535 except 22022 (SSH). A missing or invalid port returns 400."
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 3600,
+            "description": "How long the URL lives, clamped to 60 through 604800 (one minute to seven days). A value that is not a positive integer returns 400."
+          },
+          "embed": {
+            "type": "boolean",
+            "description": "Pass `true` for a link that works inside an `<iframe>`: the token is carried in the hostname instead of a cookie. A non-boolean returns 400."
+          }
+        }
+      },
+      "CreateInstanceSignedUrlResponse": {
+        "type": "object",
+        "required": ["url", "domain_urls", "port", "expires_at"],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The browser-openable URL, a credential until it expires. A default link carries the token in the `a37_token` query param and promotes it to a cookie on first request; an embed link carries it in the hostname.",
+            "x-sensitive": true
+          },
+          "domain_urls": {
+            "type": "array",
+            "description": "The same link on each of the workspace's active custom domains, oldest first. Empty without one.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "port": {
+            "type": "integer",
+            "description": "The port the URL routes to."
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix seconds when the URL stops working."
+          }
+        }
+      },
+      "ListInstancePublicPortsResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "description": "The instance's public-port entries.",
+            "items": {
+              "$ref": "#/components/schemas/InstancePublicPort"
+            }
+          }
+        }
+      },
+      "CreateInstancePublicPortRequest": {
+        "type": "object",
+        "required": ["port"],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "description": "The container port to expose. Any port except 22022 (SSH), which returns 400."
+          },
+          "prefix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "description": "Gives a deterministic, guessable hostname `{prefix}-{instanceId}` instead of a random 20-character slug. 1 to 30 lowercase letters, digits or hyphens, with no leading or trailing hyphen."
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "A cosmetic display name shown in listings and the dashboard; it never affects the URL."
+          }
+        }
+      },
+      "DeleteInstancePublicPortResponse": {
+        "type": "object",
+        "required": ["port", "deleted"],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "description": "The port whose public URL was revoked."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "`true` once the entry is deleted."
+          }
+        }
+      },
+      "InstanceBudget": {
+        "type": "object",
+        "description": "An instance's managed-spend budget. All money fields are integer micros (USD x 1,000,000).",
+        "required": [
+          "monthly_cap_micros",
+          "monthly_consumed_micros",
+          "monthly_remaining_micros",
+          "monthly_period",
+          "credit_remaining_micros",
+          "updated_at"
+        ],
+        "properties": {
+          "monthly_cap_micros": {
+            "type": "integer",
+            "description": "The monthly spending ceiling, reset at the start of each UTC month. Defaults to 0."
+          },
+          "monthly_consumed_micros": {
+            "type": "integer",
+            "description": "Managed spend counted against the cap this month."
+          },
+          "monthly_remaining_micros": {
+            "type": "integer",
+            "description": "`monthly_cap_micros` minus `monthly_consumed_micros`, floored at 0."
+          },
+          "monthly_period": {
+            "type": "string",
+            "description": "The UTC month the counters cover, formatted `YYYY-MM`."
+          },
+          "credit_remaining_micros": {
+            "type": "integer",
+            "description": "One-time headroom left, consumed only after the monthly portion is exhausted."
+          },
+          "updated_at": {
+            "type": "integer",
+            "description": "Epoch seconds of the last budget write: creation, cap changes, top-ups and managed spend all update it."
+          }
+        }
+      },
+      "SetInstanceBudgetRequest": {
+        "type": "object",
+        "required": ["monthly_cap_micros"],
+        "properties": {
+          "monthly_cap_micros": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The new monthly cap in micros. Must be a non-negative integer."
+          }
+        }
+      },
+      "TopUpInstanceBudgetRequest": {
+        "type": "object",
+        "required": ["amount_micros"],
+        "properties": {
+          "amount_micros": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Headroom to add, in micros. Must be a positive integer."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "Makes retries safe: repeating a request with the same key returns the current budget without adding again."
+          }
+        }
+      },
+      "GetInstanceUsageResponse": {
+        "type": "object",
+        "required": ["period", "total_micros", "by_integration"],
+        "properties": {
+          "period": {
+            "type": "string",
+            "description": "The UTC month covered, formatted `YYYY-MM`."
+          },
+          "total_micros": {
+            "type": "integer",
+            "description": "Total managed spend for the month, in micros."
+          },
+          "by_integration": {
+            "$ref": "#/components/schemas/InstanceUsageByIntegration"
+          }
+        }
+      },
+      "InstanceUsageByIntegration": {
+        "type": "object",
+        "description": "Per-service breakdown of the month's managed spend.",
+        "required": ["llm", "brave", "composio", "perflo"],
+        "properties": {
+          "llm": {
+            "$ref": "#/components/schemas/InstanceUsageLlm"
+          },
+          "brave": {
+            "$ref": "#/components/schemas/InstanceUsageService"
+          },
+          "composio": {
+            "$ref": "#/components/schemas/InstanceUsageService"
+          },
+          "perflo": {
+            "$ref": "#/components/schemas/InstanceUsageService"
+          }
+        }
+      },
+      "InstanceUsageLlm": {
+        "type": "object",
+        "description": "Managed LLM spend for the month.",
+        "required": ["cost_micros", "calls", "input_tokens", "output_tokens"],
+        "properties": {
+          "cost_micros": {
+            "type": "integer",
+            "description": "Spend, in micros."
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Number of calls."
+          },
+          "input_tokens": {
+            "type": "integer",
+            "description": "Input tokens billed."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "description": "Output tokens billed."
+          }
+        }
+      },
+      "InstanceUsageService": {
+        "type": "object",
+        "description": "Spend on one metered managed service (Brave search, Composio, or Perflo paid tools) for the month.",
+        "required": ["cost_micros", "calls"],
+        "properties": {
+          "cost_micros": {
+            "type": "integer",
+            "description": "Spend, in micros."
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Number of calls."
+          }
+        }
+      }
+    }
+  }
+}
