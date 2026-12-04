@@ -708,3 +708,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-snapchat.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/mastodon/specs/spec-mirror-mastodon"]
+	path = packages/mastodon/specs/spec-mirror-mastodon
+	url = https://github.com/distilled-mirror/spec-mirror-mastodon.git
+	ignore = dirty
+	shallow = true

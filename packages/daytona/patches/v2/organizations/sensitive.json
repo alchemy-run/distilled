@@ -1,0 +1,10 @@
+{
+  "description": "Redact the webhook portal URL: `WebhookPortalAccess.url` is \"The portal URL to embed, carrying the token\", the short-lived bearer credential `token` the converter already marks sensitive. Source: daytona/clients contract/api-openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.daytona.organizations#WebhookPortalAccess/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
