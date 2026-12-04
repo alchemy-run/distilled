@@ -84,6 +84,8 @@ export interface CreateDestinationRequest {
   secretAccessKey: string | Redacted.Redacted<string>;
   additionalFlags: CreateDestinationRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
+  encryptionEnabled?: boolean | undefined;
+  encryptionKey?: string | Redacted.Redacted<string> | undefined;
 }
 export type CreateDestinationResponse = unknown;
 export interface DeleteDestinationRequest {
@@ -107,6 +109,8 @@ export interface TestDestinationConnectionRequest {
   secretAccessKey: string | Redacted.Redacted<string>;
   additionalFlags: TestDestinationConnectionRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
+  encryptionEnabled?: boolean | undefined;
+  encryptionKey?: string | Redacted.Redacted<string> | undefined;
 }
 export type TestDestinationConnectionResponse = unknown;
 export type UpdateDestinationRequestAdditionalFlagsList = Array<string>;
@@ -121,6 +125,8 @@ export interface UpdateDestinationRequest {
   provider: string | null;
   additionalFlags: UpdateDestinationRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
+  encryptionEnabled?: boolean | undefined;
+  encryptionKey?: string | Redacted.Redacted<string> | undefined;
 }
 export type UpdateDestinationResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {
@@ -298,6 +304,8 @@ function __c1(j: number): any {
           secretAccessKey: S.String.pipe(T.SensitiveValue({})),
           additionalFlags: S.NullOr(__S(12, __c3, 0)),
           serverId: S.optional(S.String),
+          encryptionEnabled: S.optional(S.Boolean),
+          encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/destination.create", code: 200 })),
       ).annotate({ identifier: "CreateDestinationRequest" });
   }
@@ -358,6 +366,8 @@ function __c7(j: number): any {
           secretAccessKey: S.String.pipe(T.SensitiveValue({})),
           additionalFlags: S.NullOr(__S(12, __c3, 0)),
           serverId: S.optional(S.String),
+          encryptionEnabled: S.optional(S.Boolean),
+          encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/destination.testConnection", code: 200 })),
       ).annotate({ identifier: "TestDestinationConnectionRequest" });
   }
@@ -377,6 +387,8 @@ function __c8(j: number): any {
           provider: S.NullOr(S.String),
           additionalFlags: S.NullOr(__S(12, __c3, 0)),
           serverId: S.optional(S.String),
+          encryptionEnabled: S.optional(S.Boolean),
+          encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/destination.update", code: 200 })),
       ).annotate({ identifier: "UpdateDestinationRequest" });
   }
