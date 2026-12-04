@@ -18,7 +18,7 @@ import * as Clawhub from "@distilled.cloud/clawhub";
 const program = Effect.gen(function* () {
   const page = yield* Clawhub.listSkills({ limit: 5 });
   const first = page.items?.[0];
-  if (!first) return null;
+  if (!first?.slug) return null;
   return yield* Clawhub.getSkill({
     slug: first.slug,
     ownerHandle: first.ownerHandle ?? undefined,
