@@ -44,7 +44,7 @@ export class KuduDeploymentInProgress
     [{ status: 409 }],
   ) {}
 
-/** The deployment service could not write the package to the app's deployment storage (HTTP 400 `BlobUploadFailedException: ... 403 (This request is not authorized to perform this operation using this permission.)`). A new app's identity is granted its storage role first, and the grant takes minutes to propagate; retry until it does. */
+/** The deployment service could not write the package to the app's deployment storage (HTTP 400 `{"error":"BlobUploadFailedException: ... 403 (This request is not authorized to perform this operation using this permission.)"}`). A new app's identity is granted its storage role first, and the grant takes minutes to propagate; retry until it does. */
 export class KuduDeploymentStorageForbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<KuduDeploymentStorageForbidden>()(
@@ -55,7 +55,7 @@ export class KuduDeploymentStorageForbidden
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
     ).pipe(C.withBadRequestError),
-    [{ status: 400, message: { includes: "BlobUploadFailedException" } }],
+    [{ status: 400, body: { "/error": { includes: "BlobUploadFailedException" } } }],
   ) {}
 
 export interface DeployArtifactRequest {
