@@ -9,8 +9,8 @@
  *   method page  `# sendMessage`, a description, then a
  *                `|Parameter|Type|Required|Description|` table (no table:
  *                no parameters). Every method is `POST /<method>`; a method
- *                with an `InputFile` parameter takes multipart/form-data,
- *                every other one JSON. The result type is only in the
+ *                with a parameter that can hold a file (see `InputFile`
+ *                below) takes multipart/form-data, every other one JSON. The result type is only in the
  *                description's prose ("Returns an Array of [Update] objects",
  *                "On success, the sent [Message] is returned; otherwise,
  *                *True* is returned"), so it is read from the sentences that
@@ -30,8 +30,12 @@
  * cases can be told apart by type.
  *
  * `InputFile` is a file upload: a top-level parameter of that type takes
- * bytes (a multipart part); inside a type it is the `attach://<name>` string
- * the reference describes.
+ * bytes (a multipart part). Inside a type, a file is a String field whose
+ * description offers "attach://<file_attach_name>" (`InputMedia*.media`,
+ * `thumbnail`, `InputSticker.sticker`, ...): such a field takes bytes too,
+ * which the protocol sends as a part and names in the field as
+ * `attach://<name>`. A method with a parameter that can hold a file, at any
+ * depth, takes multipart/form-data.
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -167,6 +171,16 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
     return value === undefined ? schema : { ...schema, enum: [value] };
   };
 
+  /**
+   * A String field of a type that the reference says takes
+   * "attach://<file_attach_name>" (https://core.telegram.org/bots/api#sending-files):
+   * a file_id, a URL, or a new file, which the protocol uploads as a part.
+   */
+  const withUpload = (schema: Schema, description: string): Schema =>
+    schema.type === "string" && schema.enum === undefined && description.includes("attach://")
+      ? { oneOf: [{ type: "string" }, { type: "string", format: "binary" }] }
+      : schema;
+
   // ---- Types ----
 
   const schemas: Record<string, Schema> = {};
@@ -186,7 +200,10 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
         if (field === undefined || type === undefined) continue;
         const optional = fieldDescription.startsWith("*Optional*.");
         properties[field] = {
-          ...withTag(typeOf(type, false, `${page.name}.${field}`), fieldDescription),
+          ...withUpload(
+            withTag(typeOf(type, false, `${page.name}.${field}`), fieldDescription),
+            fieldDescription,
+          ),
           description: absoluteLinks(fieldDescription),
         };
         if (!optional) required.push(field);
@@ -220,6 +237,34 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
     // "Currently holds no information" / "A placeholder".
     schemas[page.name] = { type: "object", description, properties: {} };
   }
+
+  /** The types that can hold a file, directly or through the types they name. */
+  const BINARY = '"format":"binary"';
+  const holdsFile = new Set<string>();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [name, schema] of Object.entries(schemas)) {
+      if (holdsFile.has(name)) continue;
+      const text = JSON.stringify(schema);
+      const refs = [...text.matchAll(/"#\/components\/schemas\/([A-Za-z0-9]+)"/g)].map(
+        (m) => m[1]!,
+      );
+      if (text.includes(BINARY) || refs.some((ref) => holdsFile.has(ref))) {
+        holdsFile.add(name);
+        grew = true;
+      }
+    }
+  }
+  /** A parameter that can hold a file: the method takes multipart/form-data. */
+  const takesFile = (schema: Schema): boolean => {
+    const text = JSON.stringify(schema);
+    return (
+      text.includes(BINARY) ||
+      [...text.matchAll(/"#\/components\/schemas\/([A-Za-z0-9]+)"/g)].some((m) =>
+        holdsFile.has(m[1]!),
+      )
+    );
+  };
 
   // ---- Methods ----
 
@@ -267,7 +312,7 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
       for (const [parameter, type, isRequired, parameterDescription = ""] of page.table.rows) {
         if (parameter === undefined || type === undefined) continue;
         const schema = typeOf(type, true, `${page.name}.${parameter}`);
-        if (JSON.stringify(schema).includes('"format":"binary"')) upload = true;
+        if (takesFile(schema)) upload = true;
         properties[parameter] = {
           ...withTag(schema, parameterDescription),
           description: absoluteLinks(parameterDescription),
