@@ -230,7 +230,7 @@ export interface BillingPurchase {
   _schema?: string | undefined;
   /** Credit being bought, in USD cents. */
   amount_cents: number;
-  /** Matches the charges list id once settled. */
+  /** Settled invoice id: Metronome (card) or Stripe (manual). */
   charge_id?: string | undefined;
   /** Payable Checkout URL. Present only while checkout_ready. */
   checkout_url?: string | undefined;

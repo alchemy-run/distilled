@@ -86,235 +86,88 @@ export class NotFound
 
 export type StringList = Array<string>;
 export interface BatchGetStatsVideosRequest {
-  /** Required. The `**part**` parameter specifies a comma-separated list of one or more `videoStat` resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a `videoStat` resource, the `statistics` property contains `view_count` and `like_count`. As such, if you set `**part=snippet**`, the API response will contain all of those properties. */
+  /** Required. Specifies a comma-separated list of one or more `videoStat` resource properties that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `statistics`. */
   part?: StringList | undefined;
-  /** Required. Return videos with the given ids. The number of IDs specified cannot exceed 50. */
+  /** Required. Specifies a comma-separated list (or repeated query parameters) of YouTube video IDs. The number of IDs specified can't exceed 50. Invalid or inaccessible video IDs are omitted from `items`. */
   id?: StringList | undefined;
-  /** Optional. **Note:** This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Optional. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+}
+/** Details about the content of a YouTube video. This is a subset of the information in VideoContentDetails. */
+export interface VideoStatsContentDetails {
+  /** Output only. The length of the video. */
+  duration?: string | undefined;
 }
 /** Statistics about the video, such as the number of times the video was viewed or liked. */
 export interface VideoStatsStatistics {
+  /** Output only. The number of comments for the video. */
+  commentCount?: string | undefined;
   /** Output only. The number of times the video has been viewed. For all video formats (long-form, Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a television screen. */
   viewCount?: string | undefined;
   /** Output only. The number of users who have indicated that they liked the video by giving it a positive rating. */
   likeCount?: string | undefined;
-  /** Output only. The number of comments for the video. */
-  commentCount?: string | undefined;
 }
-/** Details about the content of a YouTube Video. This is a subset of the information in VideoContentDetails specifically for the Videos.stats API. */
-export interface VideoStatsContentDetails {
-  /** Output only. The length of the video. The property value is a [`google.protobuf.Duration`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#duration) object. */
-  duration?: string | undefined;
-}
-/** Basic details about a video. This is a subset of the information in VideoSnippet specifically for the Videos.stats API. */
+/** Basic details about a video. This is a subset of the information in VideoSnippet. */
 export interface VideoStatsSnippet {
-  /** Output only. The date and time that the video was uploaded. The property value is a [`google.protobuf.Timestamp`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#timestamp) object. */
+  /** Output only. The date and time that the video was published (or uploaded, if never published). */
   publishTime?: string | undefined;
 }
-/** A *VideoStat* resource represents a YouTube video's stats. */
+/** A `VideoStat` resource represents a YouTube video's stats. */
 export interface VideoStat {
-  /** Output only. Identifies what kind of resource this is. Value: the fixed string "youtube#videoStats". */
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#videoStats"`. */
   kind?: string | undefined;
-  /** Output only. The VideoStatsStatistics object contains statistics about the video. */
-  statistics?: VideoStatsStatistics | undefined;
-  /** Output only. Etag of this resource. */
-  etag?: string | undefined;
-  /** Output only. The VideoStatsContentDetails object contains information about the video content, including the length of the video. */
+  /** Output only. The `VideoStatsContentDetails` object contains information about the video content, including the length of the video. */
   contentDetails?: VideoStatsContentDetails | undefined;
-  /** Output only. The VideoStatsSnippet object contains basic details about the video, such publish time. */
-  snippet?: VideoStatsSnippet | undefined;
+  /** Output only. The `VideoStatsStatistics` object contains statistics about the video. */
+  statistics?: VideoStatsStatistics | undefined;
   /** Output only. The ID that YouTube uses to uniquely identify the video. */
   id?: string | undefined;
+  /** Output only. Etag of this resource. */
+  etag?: string | undefined;
+  /** Output only. The `VideoStatsSnippet` object contains basic details about the video, such as publish time. */
+  snippet?: VideoStatsSnippet | undefined;
 }
 export type VideoStatList = Array<VideoStat>;
-/** Response for the Videos.stats API. Returns VideoStat information about a batch of videos. VideoStat contains a subset of the information in Video that is relevant to statistics and content details. BatchGetStats is intentionally not atomic to provide a better user experience. BatchGetStatsResponse returns a summary to help users understand the outcome of the operation. */
+/** Returns video statistics for the requested videos. */
 export interface BatchGetStatsResponse {
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#batchGetStatsResponse"`. */
+  kind?: string | undefined;
   /** The videos' stats information. */
   items?: VideoStatList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#batchGetStatsResponse". */
-  kind?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
 }
 export interface BindLiveBroadcastsRequest {
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** Stream to bind, if not set unbind the current one. */
-  streamId?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-  /** Broadcast to bind to the stream */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Required. Unique ID of the YouTube live broadcast to bind or unbind. */
   id: string;
-  /** The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that the API response will include. The part names that you can include in the parameter value are id, snippet, contentDetails, and status. */
+  /** Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API response includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`, and `statistics`. */
   part: StringList;
+  /** Unique ID of the stream to bind to the broadcast. If omitted, removes any existing stream binding from the broadcast. */
+  streamId?: string | undefined;
 }
-/** A thumbnail is an image representing a YouTube resource. */
-export interface Thumbnail {
-  /** (Optional) Width of the thumbnail image. */
-  width?: number | undefined;
-  /** The thumbnail image's URL. */
-  url?: string | undefined;
-  /** (Optional) Height of the thumbnail image. */
-  height?: number | undefined;
+export type CuepointScheduleScheduleStrategyEnum =
+  | "scheduleStrategyUnspecified"
+  | "concurrent"
+  | "nonConcurrent";
+/** Schedule for inserting automated midroll ad cuepoints into a broadcast. */
+export interface CuepointSchedule {
+  /** Interval frequency in seconds that api uses to insert cuepoints automatically. */
+  repeatIntervalSecs?: number | undefined;
+  /** The strategy to use when scheduling cuepoints. */
+  scheduleStrategy?: CuepointScheduleScheduleStrategyEnum | (string & {}) | undefined;
+  /** Pauses automatic cuepoint insertion until this timestamp, in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The timestamp can be at most 10 minutes in the future and is valid only while the broadcast is `live` and ads automation is enabled. Setting an empty string or a past timestamp resumes automatic cuepoint insertion. */
+  pauseAdsUntil?: string | undefined;
+  /** Whether automated midroll ad insertion is enabled (`false` by default). Required when updating `monetizationDetails` with `adsMonetizationStatus` set to `on`, except for pause-only updates that specify only `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule` fields must be omitted. */
+  enabled?: boolean | undefined;
 }
-/** Internal representation of thumbnails for a YouTube resource. */
-export interface ThumbnailDetails {
-  /** The full high definition (1080p) quality image for this resource. */
-  fhd?: Thumbnail | undefined;
-  /** The quad high definition (1440p / 2K) quality image for this resource. */
-  qhd?: Thumbnail | undefined;
-  /** The high quality image for this resource. */
-  high?: Thumbnail | undefined;
-  /** The default image for this resource. */
-  default?: Thumbnail | undefined;
-  /** The standard quality image for this resource. */
-  standard?: Thumbnail | undefined;
-  /** The Shorts aspect ratio (9:16) image for this resource. */
-  shortsAspectRatio?: Thumbnail | undefined;
-  /** The maximum resolution quality image for this resource. */
-  maxres?: Thumbnail | undefined;
-  /** The ultra-high resolution (4K) quality image for this resource. */
-  uhd?: Thumbnail | undefined;
-  /** The medium quality image for this resource. */
-  medium?: Thumbnail | undefined;
-}
-/** Basic broadcast information. */
-export interface LiveBroadcastSnippet {
-  /** The broadcast's description. As with the title, you can set this field by modifying the broadcast resource or by setting the [`description`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.description) field of the corresponding video resource. */
-  description?: string | undefined;
-  /** The date and time that the broadcast actually started. This information is only available once the broadcast's state is live. */
-  actualStartTime?: string | undefined;
-  /** The broadcast's title. Note that the broadcast represents exactly one YouTube video. You can set this field by modifying the broadcast resource or by setting the [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.title) field of the corresponding video resource. */
-  title?: string | undefined;
-  /** Indicates whether this broadcast is the default broadcast. Internal only. */
-  isDefaultBroadcast?: boolean | undefined;
-  /** The date and time that the broadcast is scheduled to end. */
-  scheduledEndTime?: string | undefined;
-  /** The date and time that the broadcast actually ended. This information is only available once the broadcast's state is complete. */
-  actualEndTime?: string | undefined;
-  /** The date and time that the broadcast is scheduled to start. */
-  scheduledStartTime?: string | undefined;
-  /** A map of thumbnail images associated with the broadcast. For each nested object in this object, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
-  thumbnails?: ThumbnailDetails | undefined;
-  /** The id of the live chat for this broadcast. */
-  liveChatId?: string | undefined;
-  /** The date and time that the broadcast was added to YouTube's live broadcast schedule. */
-  publishedAt?: string | undefined;
-  /** The YouTube [video category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list) associated with the video broadcast. */
-  categoryId?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast. */
-  channelId?: string | undefined;
-}
-/** Statistics about the live broadcast. These represent a snapshot of the values at the time of the request. Statistics are only returned for live broadcasts. */
-export interface LiveBroadcastStatistics {
-  /** The number of viewers currently watching the broadcast. The property and its value will be present if the broadcast has current viewers and the broadcast owner has not hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for a broadcast when the broadcast ends. So, this property would not identify the number of viewers watching an archived video of a live broadcast that already ended. */
-  concurrentViewers?: string | undefined;
-}
-export type LiveBroadcastContentDetailsStereoLayoutEnum =
-  | "stereoLayoutUnspecified"
-  | "mono"
-  | "leftRight"
-  | "topBottom";
-export type LiveBroadcastContentDetailsLatencyPreferenceEnum =
-  | "latencyPreferenceUnspecified"
-  | "normal"
-  | "low"
-  | "ultraLow";
-export type LiveBroadcastContentDetailsProjectionEnum =
-  | "projectionUnspecified"
-  | "rectangular"
-  | "360"
-  | "mesh";
-/** Settings and Info of the monitor stream */
-export interface MonitorStreamInfo {
-  /** HTML code that embeds a player that plays the monitor stream. */
-  embedHtml?: string | undefined;
-  /** This value determines whether the monitor stream is enabled for the broadcast. If the monitor stream is enabled, then YouTube will broadcast the event content on a special stream intended only for the broadcaster's consumption. The broadcaster can use the stream to review the event content and also to identify the optimal times to insert cuepoints. You need to set this value to true if you intend to have a broadcast delay for your event. *Note:* This property cannot be updated once the broadcast is in the testing or live state. */
-  enableMonitorStream?: boolean | undefined;
-  /** If you have set the [`enableMonitorStream`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts#contentDetails.monitorStream.enableMonitorStream) property to true, then this property determines the length of the live broadcast delay. */
-  broadcastStreamDelayMs?: number | undefined;
-}
-export type LiveBroadcastContentDetailsClosedCaptionsTypeEnum =
-  | "closedCaptionsTypeUnspecified"
-  | "closedCaptionsDisabled"
-  | "closedCaptionsHttpPost"
-  | "closedCaptionsEmbedded";
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface Interval {
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-}
-/** Region and time window where video is available for the region. */
-export interface AvailabilityConfigRegionsConfigRegionInterval {
-  /** Required. Region where video is available */
-  regionCode?: string | undefined;
-  /** Time window where video is available for the region. Not supported for upcoming / active live broadcasts. If start time is unspecified, video is already available If end time is unspecified, video is available forever Specified start and end times cannot be more than five years in the future. */
-  interval?: Interval | undefined;
-}
-export type AvailabilityConfigRegionsConfigRegionIntervalList =
-  Array<AvailabilityConfigRegionsConfigRegionInterval>;
-/** Video is available in the specified regions only. */
-export interface AvailabilityConfigRegionsConfig {
-  /** Required. List of regions and time windows where video is available. If a region is specified multiple times, the union of all intervals is used. */
-  regionIntervals?: AvailabilityConfigRegionsConfigRegionIntervalList | undefined;
-}
-/** Video is available in all regions except the ones specified in the excluded_region_codes list. */
-export interface AvailabilityConfigGlobalConfig {
-  /** Default time window where video is available for all non-blocked regions Not supported for upcoming / active live broadcasts. If start time is unspecified, video is already available If end time is unspecified, video is available forever Specified start and end times cannot be more than five years in the future. */
-  interval?: Interval | undefined;
-  /** Optional. Regions where video is blocked */
-  excludedRegionCodes?: StringList | undefined;
-}
-/** Common proto for Live and VOD geo-restrictions */
-export interface AvailabilityConfig {
-  /** Video is available in the specified regions only. */
-  regionsConfig?: AvailabilityConfigRegionsConfig | undefined;
-  /** Video is available in all regions except the ones specified in the config. */
-  globalConfig?: AvailabilityConfigGlobalConfig | undefined;
-}
-/** Detailed settings of a broadcast. */
-export interface LiveBroadcastContentDetails {
-  /** This value uniquely identifies the [`live stream`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveStreams) bound to the broadcast. */
-  boundStreamId?: string | undefined;
-  /** The 3D stereo layout of this broadcast. This defaults to mono. */
-  stereoLayout?: LiveBroadcastContentDetailsStereoLayoutEnum | (string & {}) | undefined;
-  /** If both this and enable_low_latency are set, they must match. LATENCY_NORMAL should match enable_low_latency=false LATENCY_LOW should match enable_low_latency=true LATENCY_ULTRA_LOW should have enable_low_latency omitted. */
-  latencyPreference?: LiveBroadcastContentDetailsLatencyPreferenceEnum | (string & {}) | undefined;
-  /** This setting indicates whether HTTP POST closed captioning is enabled for this broadcast. The ingestion URL of the closed captions is returned through the liveStreams API. This is mutually exclusive with using the closed_captions_type property, and is equivalent to setting closed_captions_type to CLOSED_CAPTIONS_HTTP_POST. */
-  enableClosedCaptions?: boolean | undefined;
-  /** The date and time that the live stream referenced by boundStreamId was last updated. */
-  boundStreamLastUpdateTimeMs?: string | undefined;
-  /** The projection format of this broadcast. This defaults to rectangular. */
-  projection?: LiveBroadcastContentDetailsProjectionEnum | (string & {}) | undefined;
-  /** This setting indicates whether the broadcast video can be played in an embedded player. If you choose to archive the video (using the enableArchive property), this setting will also apply to the archived video. */
-  enableEmbed?: boolean | undefined;
-  /** This setting indicates whether YouTube should enable content encryption for the broadcast. */
-  enableContentEncryption?: boolean | undefined;
-  /** Automatically start recording after the event goes live. The default value for this property is true. *Important:* You must also set the enableDvr property's value to true if you want the playback to be available immediately after the broadcast ends. If you set this property's value to true but do not also set the enableDvr property to true, there may be a delay of around one day before the archived video will be available for playback. */
-  recordFromStart?: boolean | undefined;
-  /** This setting indicates whether auto stop is enabled for this broadcast. The default value for this property is false. This setting can only be used by Events. */
-  enableAutoStop?: boolean | undefined;
-  /** This setting indicates whether auto start is enabled for this broadcast. The default value for this property is false. This setting can only be used by Events. */
-  enableAutoStart?: boolean | undefined;
-  /** The monitorStream object contains information about the monitor stream, which the broadcaster can use to review the event content before the broadcast stream is shown publicly. */
-  monitorStream?: MonitorStreamInfo | undefined;
-  closedCaptionsType?:
-    | LiveBroadcastContentDetailsClosedCaptionsTypeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The broadcast's availability config. Used to set specific region availability or block specific regions It is optional - if not set, it is not enforced. */
-  availabilityConfig?: AvailabilityConfig | undefined;
-  /** This setting indicates whether the broadcast should automatically begin with an [in-stream slate](https://developers.google.com/youtube/data/live/getting-started#Displaying_Slates) when you update the broadcast's status to live. After updating the status, you then need to send a [`liveCuepoints.insert`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveCuepoints/insert) request that sets the cuepoint's eventState to end to remove the in-stream slate and make your broadcast stream visible to viewers. */
-  startWithSlate?: boolean | undefined;
-  /** This setting determines whether viewers can access DVR controls while watching the video. DVR controls enable the viewer to control the video playback experience by pausing, rewinding, or fast forwarding content. The default value for this property is true. *Important:* You must set the value to true and also set the enableArchive property's value to true if you want to make playback available immediately after the broadcast ends. */
-  enableDvr?: boolean | undefined;
-  /** Indicates whether this broadcast has low latency enabled. */
-  enableLowLatency?: boolean | undefined;
-  /** The mesh for projecting the video if projection is mesh. The mesh value must be a UTF-8 string containing the base-64 encoding of 3D mesh data that follows the [Spherical Video V2 RFC specification](https://github.com/google/spatial-media/blob/master/docs/spherical-video-v2-rfc.md) for an mshp box, excluding the box size and type but including the following four reserved zero bytes for the version and flags. */
-  mesh?: string | undefined;
+/** Monetization settings of a broadcast. */
+export interface LiveBroadcastMonetizationDetails {
+  /** Automated midroll ad cuepoint schedule for the broadcast. Required when `adsMonetizationStatus` is `on`, and must be omitted when `adsMonetizationStatus` is `off`. Pause-only updates can set only `cuepointSchedule.pauseAdsUntil` without specifying `adsMonetizationStatus` or `cuepointSchedule.enabled`. */
+  cuepointSchedule?: CuepointSchedule | undefined;
 }
 export type LiveBroadcastStatusLifeCycleStatusEnum =
   | "lifeCycleStatusUnspecified"
@@ -339,108 +192,263 @@ export type LiveBroadcastStatusLiveBroadcastPriorityEnum =
   | "high";
 /** Live broadcast state. */
 export interface LiveBroadcastStatus {
-  /** Whether the broadcast is made for kids or not, decided by YouTube instead of the creator. This field is read only. */
-  madeForKids?: boolean | undefined;
-  /** The broadcast's status. The status can be updated using the API's [`liveBroadcasts.transition`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/transition) method. */
+  /** Output only. The broadcast's status, updated using the [`liveBroadcasts.transition`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts/transition) method. Valid values are `complete` (the broadcast is finished), `created` (incomplete settings, but otherwise valid), `live` (the broadcast is visible to its audience), `liveStarting` (moving into the `live` state), `ready` (complete settings, ready to start), `revoked` (removed by admin action), `testStarting` (moving into the `testing` state), and `testing` (visible only to the partner). */
   lifeCycleStatus?: LiveBroadcastStatusLifeCycleStatusEnum | (string & {}) | undefined;
-  /** The broadcast's privacy status. Note that the broadcast represents exactly one YouTube video, so the privacy settings are identical to those supported for videos. In addition, you can set this field by modifying the broadcast resource or by setting the [`privacyStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the corresponding video resource. */
+  /** Whether YouTube designates the broadcast as made for kids. This field is read-only; setting it in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update` returns an error. */
+  madeForKids?: boolean | undefined;
+  /** Whether the creator declares the broadcast to be made for kids. You can set this value only when creating a broadcast with `liveBroadcasts.insert`; it can't be modified in `liveBroadcasts.update`. In `liveBroadcasts.list` responses, this property is returned only when the request is authorized by the channel owner. */
+  selfDeclaredMadeForKids?: boolean | undefined;
+  /** The broadcast's privacy status. Each broadcast represents one YouTube video, so privacy settings match those supported for videos. You can set this field by modifying the broadcast resource or by setting the [`privacyStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.status) field of the corresponding video resource. Valid values are `private`, `public`, and `unlisted`. */
   privacyStatus?: LiveBroadcastStatusPrivacyStatusEnum | (string & {}) | undefined;
-  /** The broadcast's recording status. */
+  /** Output only. The broadcast's recording status. Valid values are `notRecording` (the recording has not started), `recorded` (the recording is complete and can't restart), and `recording` (the recording is active). */
   recordingStatus?: LiveBroadcastStatusRecordingStatusEnum | (string & {}) | undefined;
   /** Priority of the live broadcast event (internal state). */
   liveBroadcastPriority?: LiveBroadcastStatusLiveBroadcastPriorityEnum | (string & {}) | undefined;
-  /** This field will be set to True if the creator declares the broadcast to be kids only: go/live-cw-work. */
-  selfDeclaredMadeForKids?: boolean | undefined;
 }
-export type CuepointScheduleScheduleStrategyEnum =
-  | "scheduleStrategyUnspecified"
-  | "concurrent"
-  | "nonConcurrent";
-/** Schedule to insert cuepoints into a broadcast by ads automator. */
-export interface CuepointSchedule {
-  /** If set, automatic cuepoint insertion is paused until this timestamp ("No Ad Zone"). The value is specified in ISO 8601 format. */
-  pauseAdsUntil?: string | undefined;
-  /** The strategy to use when scheduling cuepoints. */
-  scheduleStrategy?: CuepointScheduleScheduleStrategyEnum | (string & {}) | undefined;
-  /** This field is semantically required. If it is set false or not set, other fields in this message will be ignored. */
-  enabled?: boolean | undefined;
-  /** Interval frequency in seconds that api uses to insert cuepoints automatically. */
-  repeatIntervalSecs?: number | undefined;
+/** Statistics about a live broadcast, representing a snapshot at the time of the request. */
+export interface LiveBroadcastStatistics {
+  /** Output only. Number of viewers watching the broadcast. Defaults to `0` when the broadcast isn't live or when view counts are hidden or unavailable. YouTube stops tracking concurrent viewers when the broadcast ends, so this property doesn't reflect viewers watching an archived replay. */
+  concurrentViewers?: string | undefined;
 }
-/** Monetization settings of a broadcast. */
-export interface LiveBroadcastMonetizationDetails {
-  cuepointSchedule?: CuepointSchedule | undefined;
+/** A thumbnail image representing a YouTube resource. */
+export interface Thumbnail {
+  /** The thumbnail image's height in pixels. */
+  height?: number | undefined;
+  /** The thumbnail image's URL. */
+  url?: string | undefined;
+  /** The thumbnail image's width in pixels. */
+  width?: number | undefined;
 }
-/** A *liveBroadcast* resource represents an event that will be streamed, via live video, on YouTube. */
+/** Identifies different thumbnail image sizes associated with a YouTube resource. * A resource's `snippet.thumbnails` property contains the thumbnail images available for that resource, keyed by image size (`default`, `medium`, `high`, and so on). * Different resource types support different thumbnail sizes and define different dimensions for the same size name. For example, the `default` thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and 88px tall for a channel resource. * Resources of the same type can expose different thumbnail sizes depending on the resolution of the original image or video. For example, higher resolution videos or custom thumbnails can support `standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object has `width` and `height` properties, though these dimensions might not be returned for every resource (for example, channel search results return only `url`). * If an uploaded thumbnail image doesn't match the required dimensions, YouTube resizes it without changing its aspect ratio. For standard videos, the image isn't cropped and might include black bars to fill the frame. For YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait aspect ratio (up to 2160px wide and 3840px tall). */
+export interface ThumbnailDetails {
+  /** A higher resolution version of the thumbnail image. For a video (or a resource that refers to a video), this image is 320px wide and 180px tall. For a channel, this image is 240px wide and 240px tall. */
+  medium?: Thumbnail | undefined;
+  /** A higher resolution version of the thumbnail image than the `high` resolution image. This image size is available for some videos and other resources that refer to videos, such as playlist items or search results. This image is 640px wide and 480px tall. */
+  standard?: Thumbnail | undefined;
+  /** The full high definition (1080p) version of the thumbnail image. This image size is available for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the highest resolution the source image supports. This image is 1920px wide and 1080px tall. */
+  fhd?: Thumbnail | undefined;
+  /** The quad high definition (1440p / 2K) version of the thumbnail image. This image size is available for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the highest resolution the source image supports. This image is 2560px wide and 1440px tall. */
+  qhd?: Thumbnail | undefined;
+  /** A high resolution (720p) version of the thumbnail image. This image size is available for some videos and other resources that refer to videos, such as playlist items or search results. This image is 1280px wide and 720px tall. */
+  maxres?: Thumbnail | undefined;
+  /** The ultra-high resolution (4K) version of the thumbnail image. This image size is available for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the highest resolution the source image supports. This image is 3840px wide and 2160px tall. */
+  uhd?: Thumbnail | undefined;
+  /** A high resolution version of the thumbnail image. For a video (or a resource that refers to a video), this image is 480px wide and 360px tall. For a channel, this image is 800px wide and 800px tall. */
+  high?: Thumbnail | undefined;
+  /** The default thumbnail image. For a video (or a resource that refers to a video, such as a playlist item or search result), this image is 120px wide and 90px tall. For a channel, this image is 88px wide and 88px tall. */
+  default?: Thumbnail | undefined;
+  /** The Shorts aspect ratio (9:16) version of the thumbnail image. This image size is available for YouTube Shorts that have a custom thumbnail set. Its dimensions depend on the uploaded image, up to 2160px wide and 3840px tall. */
+  shortsAspectRatio?: Thumbnail | undefined;
+}
+/** Basic broadcast information. */
+export interface LiveBroadcastSnippet {
+  /** The date and time that the broadcast actually ended. This information is only available once the broadcast's state is complete. */
+  actualEndTime?: string | undefined;
+  /** Output only. A map of thumbnail images associated with the broadcast. For each nested object in this object, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
+  thumbnails?: ThumbnailDetails | undefined;
+  /** Whether this broadcast is the channel's default broadcast for the deprecated Stream Now workflow. See the [YouTube Live Streaming API revision history](https://developers.google.com/youtube/data/live/revision_history#release_notes_04_16_2020) for details. This field is read-only; setting it to `true` in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update` returns an error. */
+  isDefaultBroadcast?: boolean | undefined;
+  /** The broadcast's description, up to 5000 characters long. You can set this field by modifying the broadcast resource or by setting the [`description`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.snippet) field of the corresponding video resource. */
+  description?: string | undefined;
+  /** The YouTube [video category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list) associated with the broadcast. If omitted when creating a broadcast, YouTube assigns the Entertainment category. */
+  categoryId?: string | undefined;
+  /** The date and time that the broadcast actually started. This information is only available once the broadcast's state is live. */
+  actualStartTime?: string | undefined;
+  /** Output only. The ID of the live chat bound to this broadcast. You can use this value with `liveChatMessages`, `liveChatModerators`, and `liveChatBans` methods to manage live chat messages (see the [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages#LiveChatMessage) resource). */
+  liveChatId?: string | undefined;
+  /** The date and time that the broadcast is scheduled to end. */
+  scheduledEndTime?: string | undefined;
+  /** The broadcast's title, up to 100 characters long. Required when creating a broadcast. Each broadcast represents one YouTube video, so you can set this field by modifying the broadcast resource or by setting the [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.snippet) field of the corresponding video resource. */
+  title?: string | undefined;
+  /** The date and time that the broadcast was added to YouTube's live broadcast schedule. */
+  publishedAt?: string | undefined;
+  /** The date and time that the broadcast is scheduled to start. */
+  scheduledStartTime?: string | undefined;
+  /** Output only. The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast. */
+  channelId?: string | undefined;
+}
+export type LiveBroadcastContentDetailsProjectionEnum =
+  | "projectionUnspecified"
+  | "rectangular"
+  | "360"
+  | "mesh";
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface Interval {
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+}
+/** Region and time window where video is available for the region. */
+export interface AvailabilityConfigRegionsConfigRegionInterval {
+  /** Time window when the video is available for the region. Required for VODs and completed live broadcasts (pass an empty `{}` object for immediate, indefinite availability); not supported for upcoming or active live broadcasts. If the start time is unspecified, the video is available immediately. If the end time is unspecified, the video is available indefinitely. Start and end times can't be more than five years in the future. */
+  interval?: Interval | undefined;
+  /** Required. Region where the video is available, specified as an uppercase two-letter ISO 3166-1 alpha-2 country code. */
+  regionCode?: string | undefined;
+}
+export type AvailabilityConfigRegionsConfigRegionIntervalList =
+  Array<AvailabilityConfigRegionsConfigRegionInterval>;
+/** Video is available in the specified regions only. */
+export interface AvailabilityConfigRegionsConfig {
+  /** Required. A list of regions and time windows where the video is available. If a region is specified multiple times, the union of all intervals is used. */
+  regionIntervals?: AvailabilityConfigRegionsConfigRegionIntervalList | undefined;
+}
+/** Video is available in all regions except the ones specified in the excluded_region_codes list. */
+export interface AvailabilityConfigGlobalConfig {
+  /** Optional. Regions where the video is blocked, specified as uppercase two-letter ISO 3166-1 alpha-2 country codes. */
+  excludedRegionCodes?: StringList | undefined;
+  /** Default time window when the video is available for all non-blocked regions. Required for VODs and completed live broadcasts (pass an empty `{}` object for immediate, indefinite availability); not supported for upcoming or active live broadcasts. If the start time is unspecified, the video is available immediately. If the end time is unspecified, the video is available indefinitely. Start and end times can't be more than five years in the future. */
+  interval?: Interval | undefined;
+}
+/** Common proto for Live and VOD geo-restrictions */
+export interface AvailabilityConfig {
+  /** Video is available in the specified regions only. */
+  regionsConfig?: AvailabilityConfigRegionsConfig | undefined;
+  /** Video is available in all regions except the ones specified in the config. */
+  globalConfig?: AvailabilityConfigGlobalConfig | undefined;
+}
+export type LiveBroadcastContentDetailsLatencyPreferenceEnum =
+  | "latencyPreferenceUnspecified"
+  | "normal"
+  | "low"
+  | "ultraLow";
+export type LiveBroadcastContentDetailsClosedCaptionsTypeEnum =
+  | "closedCaptionsTypeUnspecified"
+  | "closedCaptionsDisabled"
+  | "closedCaptionsHttpPost"
+  | "closedCaptionsEmbedded";
+export type LiveBroadcastContentDetailsStereoLayoutEnum =
+  | "stereoLayoutUnspecified"
+  | "mono"
+  | "leftRight"
+  | "topBottom";
+/** Settings and details of the monitor stream. */
+export interface MonitorStreamInfo {
+  /** Length of the live broadcast delay in milliseconds when `enableMonitorStream` is `true`. The default value is `0`. Nonzero delays aren't supported with `low` or `ultraLow` latency. This property is required in `liveBroadcasts.update` when `part` includes `contentDetails` and `enableMonitorStream` is `true`. */
+  broadcastStreamDelayMs?: number | undefined;
+  /** Output only. HTML code that embeds a player for the monitor stream, populated when `enableMonitorStream` is `true`. */
+  embedHtml?: string | undefined;
+  /** Whether the monitor stream is enabled for the broadcast. When `true` (the default), YouTube streams event content to a special stream visible only to the broadcaster so you can review the video before going live, and you must change the broadcast status to `testing` before moving to `live`. Set this to `true` to use `broadcastStreamDelayMs`. When `false`, you can move directly to `live`. This property is required in `liveBroadcasts.update` when `part` includes `contentDetails`, and can't be modified once `testing` or `live` starts. */
+  enableMonitorStream?: boolean | undefined;
+}
+/** Detailed settings of a broadcast. */
+export interface LiveBroadcastContentDetails {
+  /** The projection format of this broadcast. Valid values are `rectangular` (the default), `360`, and `mesh`. Can't be modified once `testing` or `live` starts. When updating `contentDetails` on a `360` broadcast after testing starts, continue to include `projection: "360"`. */
+  projection?: LiveBroadcastContentDetailsProjectionEnum | (string & {}) | undefined;
+  /** The projection mesh when `projection` is `mesh`. Required if and only if `projection` is `mesh` when creating a broadcast, and can't be modified once `testing` or `live` starts. The value must be a UTF-8 string containing the base64-encoded 3D mesh data following the [Spherical Video V2 RFC specification](https://github.com/google/spatial-media/blob/master/docs/spherical-video-v2-rfc.md) for an `mshp` box, excluding the box size and type but including the following four reserved zero bytes for the version and flags. */
+  mesh?: string | undefined;
+  /** Deprecated: Use `closedCaptionsType` instead. Whether HTTP POST closed captioning is enabled for this broadcast (`false` corresponds to `closedCaptionsDisabled`, and `true` corresponds to `closedCaptionsHttpPost`). When enabled, the captions ingestion URL is returned on the bound [`liveStream`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.content_details) resource. Setting this to `true` is mutually exclusive with setting `closedCaptionsType` to `closedCaptionsEmbedded`. Omitting both closed-caption properties in `liveBroadcasts.update` when `part` includes `contentDetails` disables captions before testing; once `testing` or `live` starts, omitting them fails if captions are enabled on the broadcast and succeeds if captions are already disabled. */
+  enableClosedCaptions?: boolean | undefined;
+  /** Deprecated: Use `latencyPreference` instead. Whether low latency is enabled for this broadcast. Incompatible with a nonzero `broadcastStreamDelayMs`. If both `enableLowLatency` and `latencyPreference` are set, they must match (`false` matches `normal`, `true` matches `low`, and `ultraLow` requires omitting `enableLowLatency`). Can't be modified once `testing` or `live` starts. */
+  enableLowLatency?: boolean | undefined;
+  /** The date and time that the live stream referenced by boundStreamId was last updated. */
+  boundStreamLastUpdateTimeMs?: string | undefined;
+  /** This setting indicates whether the broadcast should automatically begin with an [in-stream slate](https://developers.google.com/youtube/data/live/getting-started#Displaying_Slates) when you update the broadcast's status to live. After updating the status, you then need to send a [`liveCuepoints.insert`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveCuepoints/insert) request that sets the cuepoint's eventState to end to remove the in-stream slate and make your broadcast stream visible to viewers. */
+  startWithSlate?: boolean | undefined;
+  /** Whether the broadcast stops automatically about one minute after you stop streaming video to the bound live stream. The default value is `false`. This setting can be used only for events. */
+  enableAutoStop?: boolean | undefined;
+  /** Output only. The unique ID of the [live stream](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams) bound to the broadcast. */
+  boundStreamId?: string | undefined;
+  /** Optional. The broadcast's region availability or restriction configuration. If unset, no region restriction is enforced. Setting this property requires creator geo-restriction eligibility (`403 forbidden` otherwise). */
+  availabilityConfig?: AvailabilityConfig | undefined;
+  /** The broadcast latency mode. Valid values are `normal` (best for highest-quality viewer playback and higher resolutions), `low` (near real-time interaction with minimal buffering; doesn't support a nonzero `broadcastStreamDelayMs`), and `ultraLow` (real-time interaction; doesn't support closed captions, a nonzero `broadcastStreamDelayMs`, or resolutions above 1080p such as 1440p and 4K). If both `latencyPreference` and the deprecated `enableLowLatency` property are set, they must match (`normal` matches `false`, `low` matches `true`, and `ultraLow` requires omitting `enableLowLatency`). Can't be modified once `testing` or `live` starts. */
+  latencyPreference?: LiveBroadcastContentDetailsLatencyPreferenceEnum | (string & {}) | undefined;
+  /** Whether YouTube enables content encryption for the broadcast. Accepted in `liveBroadcasts.insert` and returned in responses; ignored in `liveBroadcasts.update`. */
+  enableContentEncryption?: boolean | undefined;
+  /** Whether the broadcast video can play in an embedded player. If you also record the video (using `recordFromStart`), this setting applies to the recorded video. The default value is `true`. Omitting this property in `liveBroadcasts.update` preserves its existing value. Enabling embedding requires live embedding eligibility for the video. */
+  enableEmbed?: boolean | undefined;
+  /** Whether the broadcast starts automatically when you begin streaming video to the bound live stream, transitioning directly to `live` without calling `liveBroadcasts.transition`. The default value is `false`. This property can be modified only before `testing` or `live` starts and while the bound ingestion is inactive. This setting can be used only for events. */
+  enableAutoStart?: boolean | undefined;
+  /** Configures closed captioning for the broadcast. Valid values are `closedCaptionsDisabled` (the default; disables closed captions), `closedCaptionsHttpPost` (send captions using HTTP POST to the ingestion URL returned on the bound [`liveStream`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.content_details) resource), and `closedCaptionsEmbedded` (captions encoded in the video using EIA-608 or CEA-708). This property is unsupported with `ultraLow` latency and can't be modified once `testing` or `live` starts. Omitting both `closedCaptionsType` and `enableClosedCaptions` in `liveBroadcasts.update` when `part` includes `contentDetails` disables captions before testing; once `testing` or `live` starts, omitting them fails if captions are enabled on the broadcast and succeeds if captions are already disabled. */
+  closedCaptionsType?:
+    | LiveBroadcastContentDetailsClosedCaptionsTypeEnum
+    | (string & {})
+    | undefined;
+  /** The 3D stereo layout of this broadcast. This defaults to mono. */
+  stereoLayout?: LiveBroadcastContentDetailsStereoLayoutEnum | (string & {}) | undefined;
+  /** Whether YouTube automatically starts recording when the event goes live. The default value is `true`. Setting this property to `false` requires permission to modify recording settings (`403 forbidden` otherwise), and it can't be modified once the broadcast is `live`. Set both `recordFromStart` and `enableDvr` to `true` to make recorded playback available immediately after the broadcast ends; if `recordFromStart` is `true` and `enableDvr` is `false`, recorded playback can take up to one day to become available. */
+  recordFromStart?: boolean | undefined;
+  /** The `monitorStream` object contains information about the monitor stream, which the broadcaster can use to review the event content before the broadcast stream is shown publicly. */
+  monitorStream?: MonitorStreamInfo | undefined;
+  /** Whether viewers can access DVR controls (pausing, rewinding, or fast forwarding) while watching the video. The default value is `true`. Set both `enableDvr` and `recordFromStart` to `true` to make playback available immediately after the broadcast ends. Omitting this property in `liveBroadcasts.update` preserves its existing value, and it can be updated while the broadcast is live. */
+  enableDvr?: boolean | undefined;
+}
+/** A `liveBroadcast` resource represents an event that is streamed as live video on YouTube. */
 export interface LiveBroadcast {
-  /** The snippet object contains basic details about the event, including its title, description, start time, and end time. */
-  snippet?: LiveBroadcastSnippet | undefined;
-  /** The statistics object contains info about the event's current stats. These include concurrent viewers and total chat count. Statistics can change (in either direction) during the lifetime of an event. Statistics are only returned while the event is live. */
-  statistics?: LiveBroadcastStatistics | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveBroadcast"`. */
+  kind?: string | undefined;
+  /** The `monetizationDetails` object contains monetization details for the broadcast. This object is available only to channels eligible for monetization through the YouTube Partner Program (YPP). */
+  monetizationDetails?: LiveBroadcastMonetizationDetails | undefined;
   /** The ID that YouTube assigns to uniquely identify the broadcast. */
   id?: string | undefined;
-  /** The contentDetails object contains information about the event's video content, such as whether the content can be shown in an embedded video player or if it will be archived and therefore available for viewing after the event has concluded. */
-  contentDetails?: LiveBroadcastContentDetails | undefined;
-  /** The status object contains information about the event's status. */
+  /** The `status` object contains information about the event's status. */
   status?: LiveBroadcastStatus | undefined;
-  /** The monetizationDetails object contains information about the event's monetization details. */
-  monetizationDetails?: LiveBroadcastMonetizationDetails | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcast". */
-  kind?: string | undefined;
+  /** Output only. The `statistics` object contains snapshot statistics for the broadcast, such as the number of concurrent viewers. Statistics can increase or decrease over the lifetime of an event. */
+  statistics?: LiveBroadcastStatistics | undefined;
+  /** The `snippet` object contains basic details about the event, including its title, description, start time, and end time. */
+  snippet?: LiveBroadcastSnippet | undefined;
+  /** The `contentDetails` object contains information about the event's video content, such as whether the content can play in an embedded player or is recorded so viewers can watch it after the event ends. */
+  contentDetails?: LiveBroadcastContentDetails | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export interface DeleteCaptionsRequest {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
   /** ID of the Google+ Page for the channel that the request is be on behalf of */
   onBehalfOf?: string | undefined;
+  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
   id: string;
 }
 export interface DeleteCaptionsResponse {}
 export interface DeleteChannelSectionsRequest {
+  /** Required. Specifies the ID that uniquely identifies the channel section to delete. In a `channelSection` resource, the `id` property specifies the section's ID. */
   id: string;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface DeleteChannelSectionsResponse {}
 export interface DeleteCommentsRequest {
+  /** Required. The `id` parameter specifies the comment ID for the resource being deleted. */
   id: string;
 }
 export interface DeleteCommentsResponse {}
 export interface DeleteLiveBroadcastsRequest {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** Broadcast to delete. */
+  /** Required. Unique ID of the YouTube live broadcast to delete. */
   id: string;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
 }
 export interface DeleteLiveBroadcastsResponse {}
 export interface DeleteLiveChatBansRequest {
+  /** Required. Identifies the permanent chat ban to remove. The value uniquely identifies both the ban and the chat (use the `id` returned by `liveChatBans.insert` for a permanent ban). */
   id: string;
 }
 export interface DeleteLiveChatBansResponse {}
 export interface DeleteLiveChatMessagesRequest {
+  /** Required. Specifies the YouTube live chat message ID of the resource to delete. */
   id: string;
 }
 export interface DeleteLiveChatMessagesResponse {}
 export interface DeleteLiveChatModeratorsRequest {
+  /** Required. Identifies the chat moderator to remove. The value uniquely identifies both the moderator and the live chat, as returned by `liveChatModerators.list` or `liveChatModerators.insert`. */
   id: string;
 }
 export interface DeleteLiveChatModeratorsResponse {}
 export interface DeleteLiveStreamsRequest {
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Specifies the YouTube live stream ID for the resource to delete. */
   id: string;
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
 }
 export interface DeleteLiveStreamsResponse {}
 export interface DeletePlaylistImagesRequest {
-  /** Id to identify this image. This is returned from by the List method. */
+  /** Required. Identifies the playlist image to delete, using the `id` property returned by `playlistImages.list` or `playlistImages.insert`. */
   id?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface DeletePlaylistImagesResponse {}
@@ -451,12 +459,14 @@ export interface DeletePlaylistItemsRequest {
 }
 export interface DeletePlaylistItemsResponse {}
 export interface DeletePlaylistsRequest {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
+  /** Required. Specifies the YouTube playlist ID of the playlist to delete, using the `id` property from a `playlist` resource. */
   id: string;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage playlists for linked channels. */
+  onBehalfOfContentOwner?: string | undefined;
 }
 export interface DeletePlaylistsResponse {}
 export interface DeleteSubscriptionsRequest {
+  /** Required. Identifies the YouTube subscription to delete, using the `id` property from a `subscription` resource. The authenticated user must own the subscription. */
   id: string;
 }
 export interface DeleteSubscriptionsResponse {}
@@ -476,49 +486,51 @@ export interface DeleteThirdPartyLinksRequest {
 }
 export interface DeleteThirdPartyLinksResponse {}
 export interface DeleteVideosRequest {
-  id: string;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Specifies the YouTube video ID for the resource that is being deleted. */
+  id: string;
 }
 export interface DeleteVideosResponse {}
 export interface DownloadCaptionsRequest {
+  /** The ID of the caption track to download, required for One Platform. */
+  id: string;
+  /** tlang is the language code; machine translate the captions into this language. */
+  tlang?: string | undefined;
+  /** ID of the Google+ Page for the channel that the request is be on behalf of */
+  onBehalfOf?: string | undefined;
   /** Convert the captions into this format. Supported options are sbv, srt, and vtt. */
   tfmt?: string | undefined;
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-  /** The ID of the caption track to download, required for One Platform. */
-  id: string;
-  /** ID of the Google+ Page for the channel that the request is be on behalf of */
-  onBehalfOf?: string | undefined;
-  /** tlang is the language code; machine translate the captions into this language. */
-  tlang?: string | undefined;
 }
 export interface DownloadCaptionsResponse {}
 export interface GetRatingVideosRequest {
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Specifies a comma-separated list (or repeated query parameters) of up to 50 YouTube video IDs for which you are retrieving rating data. Invalid video IDs are silently omitted from `items`. */
   id: StringList;
 }
 export type VideoRatingRatingEnum = "none" | "like" | "dislike";
 /** Basic details about rating of a video. */
 export interface VideoRating {
-  /** Rating of a video. */
-  rating?: VideoRatingRatingEnum | undefined;
   /** The ID that YouTube uses to uniquely identify the video. */
   videoId?: string | undefined;
+  /** The rating that the authorized user gave to the video. A value of `none` indicates the user hasn't rated the video or removed a previous rating. */
+  rating?: VideoRatingRatingEnum | undefined;
 }
 export type VideoRatingList = Array<VideoRating>;
 export interface VideoGetRatingResponse {
   /** A list of ratings that match the request criteria. */
   items?: VideoRatingList | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#videoGetRatingResponse". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoGetRatingResponse"`. */
   kind?: string | undefined;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** The visitorId identifies the visitor. */
+  visitorId?: string | undefined;
 }
 export interface GetVideoTrainabilityRequest {
   /** The ID of the video to retrieve. */
@@ -526,22 +538,22 @@ export interface GetVideoTrainabilityRequest {
 }
 /** Specifies who is allowed to train on the video. */
 export interface VideoTrainability {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#videoTrainability". */
-  kind?: string | undefined;
   /** Specifies who is allowed to train on the video. Valid values are: - a single string "all" - a single string "none" - a list of allowed parties */
   permitted?: StringList | undefined;
-  /** The ID of the video. */
-  videoId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#videoTrainability". */
+  kind?: string | undefined;
+  /** The ID of the video. */
+  videoId?: string | undefined;
 }
 export interface AbuseType {
   id?: string | undefined;
 }
 export type AbuseTypeList = Array<AbuseType>;
 export interface Entity {
-  id?: string | undefined;
   url?: string | undefined;
+  id?: string | undefined;
   typeId?: string | undefined;
 }
 export interface RelatedEntity {
@@ -551,69 +563,69 @@ export type RelatedEntityList = Array<RelatedEntity>;
 export interface AbuseReport {
   description?: string | undefined;
   abuseTypes?: AbuseTypeList | undefined;
-  subject?: Entity | undefined;
   relatedEntities?: RelatedEntityList | undefined;
+  subject?: Entity | undefined;
 }
 export interface InsertAbuseReportsRequest extends AbuseReport {
   /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. */
   part: StringList;
 }
-export type CaptionSnippetAudioTrackTypeEnum = "unknown" | "primary" | "commentary" | "descriptive";
+export type CaptionSnippetTrackKindEnum = "standard" | "ASR" | "forced";
 export type CaptionSnippetFailureReasonEnum =
   | "unknownFormat"
   | "unsupportedFormat"
   | "processingFailed";
 export type CaptionSnippetStatusEnum = "serving" | "syncing" | "failed";
-export type CaptionSnippetTrackKindEnum = "standard" | "ASR" | "forced";
+export type CaptionSnippetAudioTrackTypeEnum = "unknown" | "primary" | "commentary" | "descriptive";
 /** Basic details about a caption track, such as its language and name. */
 export interface CaptionSnippet {
-  /** The name of the caption track. The name is intended to be visible to the user as an option during playback. */
-  name?: string | undefined;
-  /** The language of the caption track. The property value is a BCP-47 language tag. */
-  language?: string | undefined;
-  /** Indicates whether YouTube synchronized the caption track to the audio track in the video. The value will be true if a sync was explicitly requested when the caption track was uploaded. For example, when calling the captions.insert or captions.update methods, you can set the sync parameter to true to instruct YouTube to sync the uploaded track to the video. If the value is false, YouTube uses the time codes in the uploaded caption track to determine when to display captions. */
-  isAutoSynced?: boolean | undefined;
-  /** The ID that YouTube uses to uniquely identify the video associated with the caption track. @mutable youtube.captions.insert */
-  videoId?: string | undefined;
   /** Indicates whether the track contains closed captions for the deaf and hard of hearing. The default value is false. */
   isCC?: boolean | undefined;
-  /** The type of audio track associated with the caption track. */
-  audioTrackType?: CaptionSnippetAudioTrackTypeEnum | (string & {}) | undefined;
-  /** The reason that YouTube failed to process the caption track. This property is only present if the state property's value is failed. */
-  failureReason?: CaptionSnippetFailureReasonEnum | (string & {}) | undefined;
-  /** The date and time when the caption track was last updated. */
-  lastUpdated?: string | undefined;
-  /** The caption track's status. */
-  status?: CaptionSnippetStatusEnum | (string & {}) | undefined;
-  /** Indicates whether the caption track is a draft. If the value is true, then the track is not publicly visible. The default value is false. @mutable youtube.captions.insert youtube.captions.update */
-  isDraft?: boolean | undefined;
-  /** The caption track's type. */
-  trackKind?: CaptionSnippetTrackKindEnum | (string & {}) | undefined;
-  /** Indicates whether caption track is formatted for "easy reader," meaning it is at a third-grade level for language learners. The default value is false. */
-  isEasyReader?: boolean | undefined;
   /** Indicates whether the caption track uses large text for the vision-impaired. The default value is false. */
   isLarge?: boolean | undefined;
+  /** The language of the caption track. The property value is a BCP-47 language tag. */
+  language?: string | undefined;
+  /** Indicates whether caption track is formatted for "easy reader," meaning it is at a third-grade level for language learners. The default value is false. */
+  isEasyReader?: boolean | undefined;
+  /** The name of the caption track. The name is intended to be visible to the user as an option during playback. */
+  name?: string | undefined;
+  /** Indicates whether YouTube synchronized the caption track to the audio track in the video. The value will be true if a sync was explicitly requested when the caption track was uploaded. For example, when calling the captions.insert or captions.update methods, you can set the sync parameter to true to instruct YouTube to sync the uploaded track to the video. If the value is false, YouTube uses the time codes in the uploaded caption track to determine when to display captions. */
+  isAutoSynced?: boolean | undefined;
+  /** The caption track's type. */
+  trackKind?: CaptionSnippetTrackKindEnum | (string & {}) | undefined;
+  /** The reason that YouTube failed to process the caption track. This property is only present if the state property's value is failed. */
+  failureReason?: CaptionSnippetFailureReasonEnum | (string & {}) | undefined;
+  /** The caption track's status. */
+  status?: CaptionSnippetStatusEnum | (string & {}) | undefined;
+  /** The date and time when the caption track was last updated. */
+  lastUpdated?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the video associated with the caption track. @mutable youtube.captions.insert */
+  videoId?: string | undefined;
+  /** The type of audio track associated with the caption track. */
+  audioTrackType?: CaptionSnippetAudioTrackTypeEnum | (string & {}) | undefined;
+  /** Indicates whether the caption track is a draft. If the value is true, then the track is not publicly visible. The default value is false. @mutable youtube.captions.insert youtube.captions.update */
+  isDraft?: boolean | undefined;
 }
 /** A *caption* resource represents a YouTube caption track. A caption track is associated with exactly one YouTube video. */
 export interface Caption {
-  /** The ID that YouTube uses to uniquely identify the caption track. */
-  id?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
   /** The snippet object contains basic details about the caption. */
   snippet?: CaptionSnippet | undefined;
+  /** The ID that YouTube uses to uniquely identify the caption track. */
+  id?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#caption". */
   kind?: string | undefined;
 }
 export interface InsertCaptionsRequest extends Caption {
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-  /** ID of the Google+ Page for the channel that the request is be on behalf of */
-  onBehalfOf?: string | undefined;
   /** Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio. */
   sync?: boolean | undefined;
   /** The *part* parameter specifies the caption resource parts that the API response will include. Set the parameter value to snippet. */
   part: StringList;
+  /** ID of the Google+ Page for the channel that the request is be on behalf of */
+  onBehalfOf?: string | undefined;
 }
 /** A channel banner returned as the response to a channel_banner.insert call. */
 export interface ChannelBannerResource {
@@ -626,19 +638,34 @@ export interface ChannelBannerResource {
 export interface InsertChannelBannersRequest extends ChannelBannerResource {
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
   /** Unused, channel_id is currently derived from the security context of the requestor. */
   channelId?: string | undefined;
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
 }
-export type ChannelSectionSnippetStyleEnum =
-  | "channelsectionStyleUnspecified"
-  | "horizontalRow"
-  | "verticalList";
+/** ChannelSection targeting setting. */
+export interface ChannelSectionTargeting {
+  /** The language the channel section is targeting. */
+  languages?: StringList | undefined;
+  /** The country the channel section is targeting. */
+  countries?: StringList | undefined;
+  /** The region the channel section is targeting. */
+  regions?: StringList | undefined;
+}
 /** ChannelSection localization setting */
 export interface ChannelSectionLocalization {
   /** The localized strings for channel section's title. */
   title?: string | undefined;
+}
+export type ChannelSectionLocalizationMap = {
+  [key: string]: ChannelSectionLocalization | undefined;
+};
+/** Details about a channel section, including featured playlists and channels. */
+export interface ChannelSectionContentDetails {
+  /** A list of one or more unique public playlist IDs featured in a channel section. Specify this property only when `snippet.type` is `singlePlaylist` or `multiplePlaylists`. The API returns `playlistsNotExpected` for `multipleChannels` sections and ignores the property for other section types. For `singlePlaylist`, specify exactly one playlist ID. For `multiplePlaylists`, specify between 1 and 100 playlist IDs. */
+  playlists?: StringList | undefined;
+  /** A list of 1 to 100 unique public channel IDs featured in a channel section. Specify this property only when `snippet.type` is `multipleChannels`. The API returns `channelsNotExpected` for `singlePlaylist` and `multiplePlaylists` sections and ignores the property for other section types. */
+  channels?: StringList | undefined;
 }
 export type ChannelSectionSnippetTypeEnum =
   | "channelsectionTypeUndefined"
@@ -658,266 +685,238 @@ export type ChannelSectionSnippetTypeEnum =
   | "postedVideos"
   | "postedPlaylists"
   | "subscriptions";
-/** Basic details about a channel section, including title, style and position. */
+export type ChannelSectionSnippetStyleEnum =
+  | "channelsectionStyleUnspecified"
+  | "horizontalRow"
+  | "verticalList";
+/** Basic details about a channel section, including title and position. */
 export interface ChannelSectionSnippet {
-  /** The language of the channel section's default title and description. */
-  defaultLanguage?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel that published the channel section. */
-  channelId?: string | undefined;
-  /** The channel section's title for multiple_playlists and multiple_channels. */
+  /** The section's title. This property should be set when `snippet.type` is `multiplePlaylists` or `multipleChannels` and has a maximum length of 100 bytes. */
   title?: string | undefined;
-  /** The style of the channel section. */
-  style?: ChannelSectionSnippetStyleEnum | (string & {}) | undefined;
+  /** Output only. The ID that YouTube uses to uniquely identify the channel that published the channel section. */
+  channelId?: string | undefined;
+  /** The section's position on the channel page. This property uses a 0-based index, where `0` identifies the first section, `1` identifies the second section, and so forth. When omitted in a `channelSections.insert` request, the new section is appended to the end of the channel's sections; however, if the channel already has sections, the insert response returns the first existing section (`position` `0`) instead of the newly created section. When omitted in a `channelSections.update` request, the section keeps its existing position. */
+  position?: number | undefined;
   /** Localized title, read-only. */
   localized?: ChannelSectionLocalization | undefined;
-  /** The position of the channel section in the channel. */
-  position?: number | undefined;
-  /** The type of the channel section. */
+  /** The language of the channel section's default title and description. */
+  defaultLanguage?: string | undefined;
+  /** The channel section's type. `channelsectionTypeUndefined` is returned in read responses for channel section types that the API doesn't represent and can't be set in `channelSections.insert` or `channelSections.update` requests. */
   type?: ChannelSectionSnippetTypeEnum | (string & {}) | undefined;
+  /** The style of the channel section. */
+  style?: ChannelSectionSnippetStyleEnum | (string & {}) | undefined;
 }
-/** Details about a channelsection, including playlists and channels. */
-export interface ChannelSectionContentDetails {
-  /** The playlist ids for type single_playlist and multiple_playlists. For singlePlaylist, only one playlistId is allowed. */
-  playlists?: StringList | undefined;
-  /** The channel ids for type multiple_channels. */
-  channels?: StringList | undefined;
-}
-export type ChannelSectionLocalizationMap = {
-  [key: string]: ChannelSectionLocalization | undefined;
-};
-/** ChannelSection targeting setting. */
-export interface ChannelSectionTargeting {
-  /** The country the channel section is targeting. */
-  countries?: StringList | undefined;
-  /** The region the channel section is targeting. */
-  regions?: StringList | undefined;
-  /** The language the channel section is targeting. */
-  languages?: StringList | undefined;
-}
+/** A `channelSection` resource contains information about a set of videos that a channel has chosen to feature. For example, a section can feature a channel's latest uploads, most popular uploads, or videos from one or more playlists. A channel can create a maximum of 10 channel sections. */
 export interface ChannelSection {
-  /** The snippet object contains basic details about the channel section, such as its type, style and title. */
-  snippet?: ChannelSectionSnippet | undefined;
-  /** The contentDetails object contains details about the channel section content, such as a list of playlists or channels featured in the section. */
-  contentDetails?: ChannelSectionContentDetails | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#channelSection". */
-  kind?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel section. */
-  id?: string | undefined;
-  /** Localizations for different languages */
-  localizations?: ChannelSectionLocalizationMap | undefined;
-  /** The targeting object contains basic targeting settings about the channel section. */
-  targeting?: ChannelSectionTargeting | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the channel section. */
+  id?: string | undefined;
+  /** The targeting object contains basic targeting settings about the channel section. */
+  targeting?: ChannelSectionTargeting | undefined;
+  /** Localizations for different languages */
+  localizations?: ChannelSectionLocalizationMap | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSection"`. */
+  kind?: string | undefined;
+  /** The `contentDetails` object contains details about the channel section's content, such as a list of playlists or channels featured in the section. */
+  contentDetails?: ChannelSectionContentDetails | undefined;
+  /** The `snippet` object contains basic details about the channel section, such as its type, title, and position. */
+  snippet?: ChannelSectionSnippet | undefined;
 }
 export interface InsertChannelSectionsRequest extends ChannelSection {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The part names that you can include in the parameter value are snippet and contentDetails. */
-  part: StringList;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To add a channel section to a channel managed by the content owner, also specify the `onBehalfOfContentOwnerChannel` parameter. */
   onBehalfOfContentOwner?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter specifies the YouTube channel ID of the channel to which the channel section is being added. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner; without it, the request targets the authenticated user's own channel. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
   onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Required. Serves two purposes in this operation: identifies the properties that the write operation sets and the properties that the API response includes. Valid values are `contentDetails`, `id`, and `snippet`. You must include `snippet`, and you must also include `contentDetails` when `snippet.type` is `singlePlaylist`, `multiplePlaylists`, or `multipleChannels`. */
+  part: StringList;
 }
+export type CommentSnippetViewerRatingEnum = "none" | "like" | "dislike";
 export type CommentSnippetModerationStatusEnum =
   | "published"
   | "heldForReview"
   | "likelySpam"
   | "rejected";
-/** Contains the id of the author's YouTube channel, if any. */
+/** Encapsulates information about the comment author's YouTube channel. */
 export interface CommentSnippetAuthorChannelId {
-  /** The id of the author's YouTube channel. */
+  /** The ID of the comment author's YouTube channel, if available. */
   value?: string | undefined;
 }
-export type CommentSnippetViewerRatingEnum = "none" | "like" | "dislike";
 /** Basic details about a comment, such as its author and text. */
 export interface CommentSnippet {
-  /** The id of the corresponding YouTube channel. In case of a channel comment this is the channel the comment refers to. In case of a video or post comment it's the video/post's channel. */
-  channelId?: string | undefined;
-  /** The ID of the video the comment refers to, if any. */
-  videoId?: string | undefined;
-  /** Whether the current viewer can rate this comment. */
-  canRate?: boolean | undefined;
-  /** The name of the user who posted the comment. */
-  authorDisplayName?: string | undefined;
-  /** The unique id of the top-level comment, only set for replies. */
-  parentId?: string | undefined;
-  /** The comment's original raw text as initially posted or last updated. The original text will only be returned if it is accessible to the viewer, which is only guaranteed if the viewer is the comment's author. */
-  textOriginal?: string | undefined;
-  /** The comment's moderation status. Will not be set if the comments were requested through the id filter. */
-  moderationStatus?: CommentSnippetModerationStatusEnum | (string & {}) | undefined;
-  /** Output only. The URL of the image or animated GIF attached to the comment, if any. This property is only present when a comment contains an image or GIF. The URL is served as a signed link with a six-hour time to live (TTL) and expires six hours after retrieval. */
-  imageUrl?: string | undefined;
-  authorChannelId?: CommentSnippetAuthorChannelId | undefined;
-  /** The comment's text. The format is either plain text or HTML dependent on what has been requested. Even the plain text representation may differ from the text originally posted in that it may replace video links with video titles etc. */
+  /** The comment's text, formatted as either HTML or plain text depending on the `textFormat` parameter in `comments.list` and `commentThreads.list` requests (or plain text in `comments.insert` and `comments.update` responses). */
   textDisplay?: string | undefined;
-  /** The total number of likes this comment has received. */
-  likeCount?: number | undefined;
-  /** Link to the author's YouTube channel, if any. */
-  authorChannelUrl?: string | undefined;
-  /** The rating the viewer has given to this comment. For the time being this will never return RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This may change in the future. */
+  /** The rating the viewer has given to this comment. */
   viewerRating?: CommentSnippetViewerRatingEnum | (string & {}) | undefined;
-  /** The date and time when the comment was last updated. */
-  updatedAt?: string | undefined;
+  /** The comment's moderation status. This property is populated whenever a returned comment is held for review (`heldForReview`) or flagged as spam (`likelySpam`), and is omitted for published comments. */
+  moderationStatus?: CommentSnippetModerationStatusEnum | (string & {}) | undefined;
   /** The date and time when the comment was originally published. */
   publishedAt?: string | undefined;
+  /** The total number of likes (positive ratings) the comment has received. */
+  likeCount?: number | undefined;
+  /** The date and time when the comment was last updated. */
+  updatedAt?: string | undefined;
+  /** Output only. The URL of the image or animated GIF attached to the comment, if any. This property is only present when a comment contains an image or GIF. The URL is served as a signed link with a six-hour time to live (TTL) and expires six hours after retrieval. */
+  imageUrl?: string | undefined;
+  /** The unique ID of the parent top-level comment. This property is only set if the comment was submitted as a reply to another comment. */
+  parentId?: string | undefined;
+  /** The ID of the YouTube channel associated with the comment (the channel that owns the video or post the comment refers to). */
+  channelId?: string | undefined;
+  /** The ID of the video the comment refers to, if any. The API returns this field only for comments in a `commentThread` resource, in `snippet.topLevelComment` and `replies.comments[]`. */
+  videoId?: string | undefined;
+  /** Encapsulates information about the comment author's YouTube channel, if available. */
+  authorChannelId?: CommentSnippetAuthorChannelId | undefined;
+  /** The display name of the user who posted the comment. */
+  authorDisplayName?: string | undefined;
   /** The URL for the avatar of the user who posted the comment. */
   authorProfileImageUrl?: string | undefined;
+  /** The URL of the comment author's YouTube channel, if available. */
+  authorChannelUrl?: string | undefined;
+  /** The original, raw text of the comment as initially posted or last updated. */
+  textOriginal?: string | undefined;
+  /** Indicates whether the viewer can rate the comment. */
+  canRate?: boolean | undefined;
 }
-/** A *comment* represents a single YouTube comment. */
+/** A `comment` resource contains information about a single YouTube comment on a video or a post. The comment can be a top-level comment or a reply to a top-level comment. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. */
 export interface Comment {
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** The snippet object contains basic details about the comment. */
-  snippet?: CommentSnippet | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#comment". */
-  kind?: string | undefined;
   /** The ID that YouTube uses to uniquely identify the comment. */
   id?: string | undefined;
+  /** The `snippet` object contains basic details about the comment. */
+  snippet?: CommentSnippet | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#comment"`. */
+  kind?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export interface InsertCommentsRequest extends Comment {
-  /** The *part* parameter identifies the properties that the API response will include. Set the parameter value to snippet. The snippet part has a quota cost of 2 units. */
+  /** Required. The `part` parameter identifies the properties that the API response includes. Set the parameter value to `snippet`. */
   part: StringList;
-}
-export type CommentList = Array<Comment>;
-/** Comments written in (direct or indirect) reply to the top level comment. */
-export interface CommentThreadReplies {
-  /** A limited number of replies. Unless the number of replies returned equals total_reply_count in the snippet the returned replies are only a subset of the total number of replies. */
-  comments?: CommentList | undefined;
 }
 /** Basic details about a comment thread. */
 export interface CommentThreadSnippet {
-  /** Whether the current viewer of the thread can reply to it. This is viewer specific - other viewers may see a different value for this field. */
-  canReply?: boolean | undefined;
-  /** The YouTube channel the comments in the thread refer to or the channel with the video the comments refer to. If neither video_id nor post_id is set the comments refer to the channel itself. */
-  channelId?: string | undefined;
-  /** The top level comment of this thread. */
+  /** The thread's top-level comment. */
   topLevelComment?: Comment | undefined;
-  /** The total number of replies (not including the top level comment). */
+  /** The YouTube channel associated with the comments in the thread. The `snippet.videoId` or `snippet.postId` property identifies the video or post. */
+  channelId?: string | undefined;
+  /** The total number of replies submitted in response to the top-level comment (excluding the top-level comment itself). */
   totalReplyCount?: number | undefined;
+  /** Indicates whether the viewer can reply to the thread. This value is viewer-specific; other viewers might see a different value. */
+  canReply?: boolean | undefined;
   /** The ID of the video the comments refer to, if any. */
   videoId?: string | undefined;
-  /** Whether the thread (and therefore all its comments) is visible to all YouTube users. */
+  /** Indicates whether the thread, including all of its comments and replies, is visible to all YouTube users. Always `true`. */
   isPublic?: boolean | undefined;
 }
-/** A *comment thread* represents information that applies to a top level comment and all its replies. It can also include the top level comment itself and some of the replies. */
+export type CommentList = Array<Comment>;
+/** Comments written in direct or indirect reply to the top-level comment. */
+export interface CommentThreadReplies {
+  /** A list of one or more replies to the top-level comment. The list contains a limited number of replies (at most 5). Unless the number of returned items equals `snippet.totalReplyCount`, the list is only a subset of the total replies. To retrieve all replies for the top-level comment, call [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list) and set the `parentId` parameter to the top-level comment's ID. */
+  comments?: CommentList | undefined;
+}
+/** A `commentThread` resource contains information about a YouTube comment thread, which comprises a top-level comment and replies, if any exist, to that comment. A `commentThread` resource represents comments on a video or a post. Both the top-level comment and the replies are [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resources nested inside the `commentThread` resource. A `commentThread` resource doesn't necessarily contain all replies to a comment; call the [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list) method to retrieve all replies for a particular comment. Some comments don't have replies. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. */
 export interface CommentThread {
-  /** The ID that YouTube uses to uniquely identify the comment thread. */
-  id?: string | undefined;
-  /** The replies object contains a limited number of replies (if any) to the top level comment found in the snippet. */
-  replies?: CommentThreadReplies | undefined;
-  /** The snippet object contains basic details about the comment thread and also the top level comment. */
-  snippet?: CommentThreadSnippet | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#commentThread". */
+  /** The `snippet` object contains basic details about the comment thread. It also contains the thread's top-level comment, which is a [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resource. */
+  snippet?: CommentThreadSnippet | undefined;
+  /** The `replies` object contains a limited number of replies, if any exist, to the top-level comment in the `snippet` object. */
+  replies?: CommentThreadReplies | undefined;
+  /** The ID that YouTube uses to uniquely identify the comment thread. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThread"`. */
   kind?: string | undefined;
 }
 export interface InsertCommentThreadsRequest extends CommentThread {
-  /** The *part* parameter identifies the properties that the API response will include. Set the parameter value to snippet. The snippet part has a quota cost of 2 units. */
+  /** Required. Identifies the `commentThread` resource properties that the API response includes. Valid values are `id`, `replies`, and `snippet`. The value must include `snippet` (for example, `part=snippet`). */
   part: StringList;
 }
 export type CuepointCueTypeEnum = "cueTypeUnspecified" | "cueTypeAd";
-/** Note that there may be a 5-second end-point resolution issue. For instance, if a cuepoint comes in for 22:03:27, we may stuff the cuepoint into 22:03:25 or 22:03:30, depending. This is an artifact of HLS. */
+/** Represents an ad cuepoint inserted into a live broadcast. Because of HLS segment boundaries, the actual insertion point can shift by up to 5 seconds from the requested time. */
 export interface Cuepoint {
-  /** The duration of this cuepoint. */
-  durationSecs?: number | undefined;
-  /** The wall clock time at which the cuepoint should be inserted. Only one of insertion_offset_time_ms and walltime_ms may be set at a time. */
-  walltimeMs?: string | undefined;
-  /** The identifier for cuepoint resource. */
+  /** Output only. Unique identifier assigned by YouTube for the inserted cuepoint resource. */
   id?: string | undefined;
-  /** The time when the cuepoint should be inserted by offset to the broadcast actual start time. */
-  insertionOffsetTimeMs?: string | undefined;
-  cueType?: CuepointCueTypeEnum | (string & {}) | undefined;
+  /** Etag of this resource. */
   etag?: string | undefined;
+  /** Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break). */
+  cueType?: CuepointCueTypeEnum | (string & {}) | undefined;
+  /** Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint. Mutually exclusive with `insertionOffsetTimeMs`. */
+  walltimeMs?: string | undefined;
+  /** Non-negative offset in milliseconds from the beginning of the broadcast's monitor stream (including the `testing` phase, if applicable) at which to insert the cuepoint; see [Setting time offsets](https://developers.google.com/youtube/data/live/getting-started#Setting_Time_Offsets). Setting this field (including `0`) requires `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and `walltimeMs` to insert the cuepoint immediately without requiring a monitor stream. Mutually exclusive with `walltimeMs`. */
+  insertionOffsetTimeMs?: string | undefined;
+  /** Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with fixed-duration ad breaks and `60` otherwise. */
+  durationSecs?: number | undefined;
 }
 export interface InsertCuepointLiveBroadcastsRequest extends Omit<Cuepoint, "id"> {
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** Broadcast to insert ads to, or equivalently `external_video_id` for internal use. */
+  /** Required. Unique ID of the broadcast into which the cuepoint is inserted. */
   id?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
   /** The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that the API response will include. The part names that you can include in the parameter value are id, snippet, contentDetails, and status. */
   part?: StringList | undefined;
 }
 export interface InsertLiveBroadcastsRequest extends LiveBroadcast {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The part properties that you can include in the parameter value are id, snippet, contentDetails, and status. */
-  part: StringList;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
   onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Required. Identifies the properties that the write operation sets as well as the properties that the API response includes. Settable parts are `contentDetails`, `snippet`, and `status`. Response parts are `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`. */
+  part: StringList;
 }
 export interface ChannelProfileDetails {
   /** The YouTube channel ID. */
   channelId?: string | undefined;
-  /** The channels's avatar URL. */
+  /** The channel's display name. */
+  displayName?: string | undefined;
+  /** The channel's avatar URL. */
   profileImageUrl?: string | undefined;
   /** The channel's URL. */
   channelUrl?: string | undefined;
-  /** The channel's display name. */
-  displayName?: string | undefined;
 }
 export type LiveChatBanSnippetTypeEnum = "liveChatBanTypeUnspecified" | "permanent" | "temporary";
 export interface LiveChatBanSnippet {
+  /** Required. Identifies the banned user. In `liveChatBans.insert` requests, set only `channelId`; the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response. */
   bannedUserDetails?: ChannelProfileDetails | undefined;
-  /** The duration of a ban, only filled if the ban has type TEMPORARY. */
-  banDurationSeconds?: string | undefined;
-  /** The type of ban. */
+  /** Required. The type of ban. */
   type?: LiveChatBanSnippetTypeEnum | (string & {}) | undefined;
-  /** The chat this ban is pertinent to. */
+  /** Required. Input only. The live chat to which the ban applies. The live chat ID associated with a broadcast is returned in the [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts) resource's `snippet.liveChatId` property. */
   liveChatId?: string | undefined;
+  /** Optional. Input only. The duration of the ban, in seconds. Set a value for this property only if the ban's type is `temporary`; the property is ignored for `permanent` bans. Acceptable values are up to `86400` (24 hours). The default value is `300` (5 minutes). */
+  banDurationSeconds?: string | undefined;
 }
-/** A `__liveChatBan__` resource represents a ban for a YouTube live chat. */
+/** A `liveChatBan` resource identifies a YouTube user and a YouTube live chat that the user is banned from participating in. */
 export interface LiveChatBan {
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** The ID that YouTube assigns to uniquely identify the ban. */
-  id?: string | undefined;
-  /** The `snippet` object contains basic details about the ban. */
+  /** Required. The `snippet` object identifies the banned user and contains details about the ban. */
   snippet?: LiveChatBanSnippet | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`. */
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`. */
   kind?: string | undefined;
+  /** Output only. Etag of this resource. */
+  etag?: string | undefined;
+  /** Output only. The ID that YouTube assigns to uniquely identify the ban. */
+  id?: string | undefined;
 }
 export interface InsertLiveChatBansRequest extends LiveChatBan {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response returns. Set the parameter value to snippet. */
+  /** Required. Serves two purposes in this operation: identifies the properties that the write operation sets and the properties that the API response returns. Set the parameter value to `snippet`. */
   part: StringList;
 }
 export interface LiveChatMessageAuthorDetails {
-  /** The channels's avatar URL. */
-  profileImageUrl?: string | undefined;
-  /** The channel's URL. */
-  channelUrl?: string | undefined;
-  /** The channel's display name. */
-  displayName?: string | undefined;
-  /** Whether the author is a moderator of the live chat. */
-  isChatModerator?: boolean | undefined;
   /** Whether the author is the owner of the live chat. */
   isChatOwner?: boolean | undefined;
-  /** The YouTube channel ID. */
+  /** The author's YouTube channel ID. */
   channelId?: string | undefined;
   /** Whether the author's identity has been verified by YouTube. */
   isVerified?: boolean | undefined;
+  /** The URL of the author's YouTube channel. */
+  channelUrl?: string | undefined;
+  /** The display name of the author's YouTube channel. */
+  displayName?: string | undefined;
+  /** Whether the author is a moderator of the live chat. */
+  isChatModerator?: boolean | undefined;
   /** Whether the author is a sponsor of the live chat. */
   isChatSponsor?: boolean | undefined;
-}
-export interface LiveChatFanFundingEventDetails {
-  /** The comment added by the user to this fan funding event. */
-  userComment?: string | undefined;
-  /** A rendered string that displays the fund amount and currency to the user. */
-  amountDisplayString?: string | undefined;
-  /** The currency in which the fund was made. */
-  currency?: string | undefined;
-  /** The amount of the fund. */
-  amountMicros?: string | undefined;
-}
-export interface LiveChatMemberMilestoneChatDetails {
-  /** The name of the Level at which the viever is a member. The Level names are defined by the YouTube channel offering the Membership. In some situations this field isn't filled. */
-  memberLevelName?: string | undefined;
-  /** The total amount of months (rounded up) the viewer has been a member that granted them this Member Milestone Chat. This is the same number of months as is being displayed to YouTube users. */
-  memberMonth?: number | undefined;
-  /** The comment added by the member to this Member Milestone Chat. This field is empty for messages without a comment from the member. */
-  userComment?: string | undefined;
+  /** The avatar URL of the author's YouTube channel. */
+  profileImageUrl?: string | undefined;
 }
 export type LiveChatMessageSnippetTypeEnum =
   | "invalidType"
@@ -938,205 +937,275 @@ export type LiveChatMessageSnippetTypeEnum =
   | "superStickerEvent"
   | "pollEvent"
   | "giftEvent";
-export interface LiveChatMembershipGiftingDetails {
-  /** The number of gift memberships purchased by the user. */
-  giftMembershipsCount?: number | undefined;
-  /** The name of the level of the gift memberships purchased by the user. The Level names are defined by the YouTube channel offering the Membership. In some situations this field isn't filled. */
-  giftMembershipsLevelName?: string | undefined;
-}
-export interface LiveChatGiftMembershipReceivedDetails {
-  /** The name of the Level at which the viewer is a member. This matches the `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated membership gifting message. The Level names are defined by the YouTube channel offering the Membership. In some situations this field isn't filled. */
-  memberLevelName?: string | undefined;
-  /** The ID of the user that made the membership gifting purchase. This matches the `snippet.authorChannelId` of the associated membership gifting message. */
-  gifterChannelId?: string | undefined;
-  /** The ID of the membership gifting message that is related to this gift membership. This ID will always refer to a message whose type is `membershipGiftingEvent`. */
-  associatedMembershipGiftingMessageId?: string | undefined;
-}
-/** Details about the gift event, this is only set if the type is `giftEvent`. */
-export interface LiveChatGiftDetails {
-  /** Whether the gift involves a visual effect. */
-  hasVisualEffect?: boolean | undefined;
-  /** The URL of the gift image. */
-  giftUrl?: string | undefined;
-  /** The value of the gift in jewels. */
-  jewelsAmount?: number | undefined;
-  /** The number of times the gift has been sent in a row. */
-  comboCount?: number | undefined;
-  /** The alternative text to be used for accessibility. */
-  altText?: string | undefined;
-  /** The BCP-47 language code of the gift. */
-  language?: string | undefined;
-  /** The duration of the gift. */
-  giftDuration?: string | undefined;
-  /** The name of the gift. */
-  giftName?: string | undefined;
-}
 export interface LiveChatMessageDeletedDetails {
   deletedMessageId?: string | undefined;
 }
 export interface LiveChatNewSponsorDetails {
-  /** The name of the Level that the viewer just had joined. The Level names are defined by the YouTube channel offering the Membership. In some situations this field isn't filled. */
-  memberLevelName?: string | undefined;
-  /** If the viewer just had upgraded from a lower level. For viewers that were not members at the time of purchase, this field is false. */
+  /** Whether the viewer upgraded from a lower membership level. Set to `true` on upgrades; omitted or `false` when the viewer wasn't a member at the time of purchase. */
   isUpgrade?: boolean | undefined;
+  /** The name of the level that the viewer joined. Level names are defined by the YouTube channel offering the membership. In some situations this field isn't filled. */
+  memberLevelName?: string | undefined;
 }
-export interface LiveChatSuperChatDetails {
-  /** A rendered string that displays the fund amount and currency to the user. */
-  amountDisplayString?: string | undefined;
-  /** The currency in which the purchase was made. */
-  currency?: string | undefined;
-  /** The comment added by the user to this Super Chat event. */
-  userComment?: string | undefined;
-  /** The amount purchased by the user, in micros (1,750,000 micros = 1.75). */
-  amountMicros?: string | undefined;
-  /** The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is `1`. */
-  tier?: number | undefined;
+export interface LiveChatGiftMembershipReceivedDetails {
+  /** The ID of the user that made the membership gifting purchase. This matches the `snippet.authorChannelId` of the associated membership gifting message. */
+  gifterChannelId?: string | undefined;
+  /** The ID of the membership gifting message that is related to this gift membership. This ID refers to a message whose `snippet.type` is `membershipGiftingEvent`. */
+  associatedMembershipGiftingMessageId?: string | undefined;
+  /** The name of the level at which the viewer is a member. This matches the `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated membership gifting message. Level names are defined by the YouTube channel offering the membership. In some situations this field isn't filled. */
+  memberLevelName?: string | undefined;
 }
-export interface LiveChatTextMessageDetails {
-  /** The user's message. */
-  messageText?: string | undefined;
-}
-export interface SuperStickerMetadata {
-  /** Unique identifier of the Super Sticker. This is a shorter form of the alt_text that includes pack name and a recognizable characteristic of the sticker. */
-  stickerId?: string | undefined;
-  /** Internationalized alt text that describes the sticker image and any animation associated with it. */
+/** Details about the gift event. Only set if `snippet.type` is `giftEvent`. */
+export interface LiveChatGiftDetails {
+  /** The BCP-47 language code of `altText` and `giftName`. */
+  language?: string | undefined;
+  /** The name of the gift. */
+  giftName?: string | undefined;
+  /** Whether the gift involves a visual effect. */
+  hasVisualEffect?: boolean | undefined;
+  /** The URL of the gift asset. */
+  giftUrl?: string | undefined;
+  /** The duration to display the gift. */
+  giftDuration?: string | undefined;
+  /** The number of times the gift has been sent in a row. Omitted when the gift is not part of a combo. */
+  comboCount?: number | undefined;
+  /** The alternative text to use for accessibility. */
   altText?: string | undefined;
-  /** Specifies the localization language in which the alt text is returned. */
-  altTextLanguage?: string | undefined;
-}
-export interface LiveChatSuperStickerDetails {
-  /** Information about the Super Sticker. */
-  superStickerMetadata?: SuperStickerMetadata | undefined;
-  /** A rendered string that displays the fund amount and currency to the user. */
-  amountDisplayString?: string | undefined;
-  /** The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is `1`. */
-  tier?: number | undefined;
-  /** The currency in which the purchase was made. */
-  currency?: string | undefined;
-  /** The amount purchased by the user, in micros (1,750,000 micros = 1.75). */
-  amountMicros?: string | undefined;
-}
-export type LiveChatUserBannedMessageDetailsBanTypeEnum = "permanent" | "temporary";
-export interface LiveChatUserBannedMessageDetails {
-  /** The details of the user that was banned. */
-  bannedUserDetails?: ChannelProfileDetails | undefined;
-  /** The type of ban. */
-  banType?: LiveChatUserBannedMessageDetailsBanTypeEnum | (string & {}) | undefined;
-  /** The duration of the ban. This property is only present if the `banType` is `temporary`. */
-  banDurationSeconds?: string | undefined;
+  /** The number of Jewels redeemed for the gift. */
+  jewelsAmount?: number | undefined;
 }
 export interface LiveChatMessageRetractedDetails {
   retractedMessageId?: string | undefined;
 }
 export type LiveChatPollDetailsStatusEnum = "unknown" | "active" | "closed";
 export interface LiveChatPollDetailsPollMetadataPollOption {
+  /** The text displayed for this poll choice. Maximum length is 35 characters. */
   optionText?: string | undefined;
+  /** Output only. The vote count for this poll option. For an active poll, present only when the request is authorized by the channel owner or a user who has voted; for a closed poll, present with the final vote count. Do not set this field when creating a poll. */
   tally?: string | undefined;
 }
 export type LiveChatPollDetailsPollMetadataPollOptionList =
   Array<LiveChatPollDetailsPollMetadataPollOption>;
 export interface LiveChatPollDetailsPollMetadata {
+  /** The question text for the live poll. Maximum length is 100 characters. */
   questionText?: string | undefined;
-  /** The options will be returned in the order that is displayed in 1P */
+  /** The list of poll choices, returned in display order. When creating a poll, provide between 2 and 4 options. */
   options?: LiveChatPollDetailsPollMetadataPollOptionList | undefined;
 }
 export interface LiveChatPollDetails {
+  /** Output only. The poll's lifecycle status: `active` while open for voting, or `closed` once ended. Do not set this field when creating a poll. */
   status?: LiveChatPollDetailsStatusEnum | (string & {}) | undefined;
+  /** Metadata for the live poll, including the question and options. */
   metadata?: LiveChatPollDetailsPollMetadata | undefined;
 }
-/** Next ID: 35 */
+export interface LiveChatSuperChatDetails {
+  /** The tier for the paid message, matching the `snippet.messageType` property in a [superChatEvent](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent) resource. The tier is based on the purchase amount and determines the highlight color in the live chat UI, maximum message length, and ticker pin duration. Super Chat tiers are documented in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest purchase amount is tier `1`. */
+  tier?: number | undefined;
+  /** The comment added by the user to this Super Chat event. */
+  userComment?: string | undefined;
+  /** A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the user. */
+  amountDisplayString?: string | undefined;
+  /** The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75). */
+  amountMicros?: string | undefined;
+  /** The currency in which the purchase was made, specified as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code. */
+  currency?: string | undefined;
+}
+export interface LiveChatMembershipGiftingDetails {
+  /** The name of the level of the gift memberships purchased by the user. Level names are defined by the YouTube channel offering the membership. In some situations this field isn't filled. */
+  giftMembershipsLevelName?: string | undefined;
+  /** The number of gift memberships purchased by the user. */
+  giftMembershipsCount?: number | undefined;
+}
+export type LiveChatUserBannedMessageDetailsBanTypeEnum = "permanent" | "temporary";
+export interface LiveChatUserBannedMessageDetails {
+  /** The type of ban. Valid values are `permanent` and `temporary`. */
+  banType?: LiveChatUserBannedMessageDetailsBanTypeEnum | (string & {}) | undefined;
+  /** The details of the user that was banned. */
+  bannedUserDetails?: ChannelProfileDetails | undefined;
+  /** The duration of the ban, in seconds. This property is only present if `banType` is `temporary`. */
+  banDurationSeconds?: string | undefined;
+}
+export interface LiveChatFanFundingEventDetails {
+  /** The amount of the fan funding contribution, in micros of the contribution currency. */
+  amountMicros?: string | undefined;
+  /** The currency in which the fan funding contribution was made. */
+  currency?: string | undefined;
+  /** The comment added by the user to this fan funding event. */
+  userComment?: string | undefined;
+  /** A rendered string that displays the contribution amount and currency to the user. */
+  amountDisplayString?: string | undefined;
+}
+export interface LiveChatTextMessageDetails {
+  /** The user's message. */
+  messageText?: string | undefined;
+}
+export interface LiveChatMemberMilestoneChatDetails {
+  /** The total number of months (rounded up) the viewer has been a member that granted them this Member Milestone Chat. This is the same number of months displayed to YouTube users. */
+  memberMonth?: number | undefined;
+  /** The name of the level at which the viewer is a member. Level names are defined by the YouTube channel offering the membership. In some situations this field isn't filled. */
+  memberLevelName?: string | undefined;
+  /** The comment added by the member to this Member Milestone Chat. Empty for messages without a comment from the member. */
+  userComment?: string | undefined;
+}
+export interface SuperStickerMetadata {
+  /** Specifies the localization language in which `altText` is returned. The value is derived from the `hl` request parameter. */
+  altTextLanguage?: string | undefined;
+  /** Unique identifier of the Super Sticker. This is a shorter form of `altText` that includes the pack name and a recognizable characteristic of the sticker. The sticker image is displayed in YouTube live chat, and the image URL isn't available through the API. For reference, see the [Super Sticker ID to URL mapping CSV](https://youtube.googleapis.com/super_stickers/sticker_ids_to_urls.csv). */
+  stickerId?: string | undefined;
+  /** Internationalized alt text that describes the sticker image and any animation associated with it. The `altTextLanguage` field identifies the language of this text. Set the `hl` request parameter to retrieve the text in a specific language. */
+  altText?: string | undefined;
+}
+export interface LiveChatSuperStickerDetails {
+  /** The currency in which the purchase was made, specified as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code. */
+  currency?: string | undefined;
+  /** The tier for the paid message, matching the `snippet.messageType` property in a [superChatEvent](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent) resource. The tier is based on the purchase amount and determines the highlight color in the live chat UI, maximum message length, and ticker pin duration. Super Chat tiers, which also cover Super Stickers, are documented in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest purchase amount is tier `1`. */
+  tier?: number | undefined;
+  /** A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the user. */
+  amountDisplayString?: string | undefined;
+  /** Information about the Super Sticker. */
+  superStickerMetadata?: SuperStickerMetadata | undefined;
+  /** The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75). */
+  amountMicros?: string | undefined;
+}
 export interface LiveChatMessageSnippet {
-  /** Details about the funding event, this is only set if the type is `fanFundingEvent`. */
-  fanFundingEventDetails?: LiveChatFanFundingEventDetails | undefined;
-  /** Whether the message has display content that should be displayed to users. */
-  hasDisplayContent?: boolean | undefined;
-  /** Details about the Member Milestone Chat event, this is only set if the type is `memberMilestoneChatEvent`. */
-  memberMilestoneChatDetails?: LiveChatMemberMilestoneChatDetails | undefined;
-  /** The type of message, this will always be present, it determines the contents of the message as well as which fields will be present. */
+  /** The type of message. This property is always present and determines the contents of the message and which fields appear in the resource. * `textMessageEvent`: A user sent a text message. * `tombstone`: Signifies that a message used to exist with this ID and publish time, but has since been deleted. Only `snippet.liveChatId`, `snippet.type`, `snippet.authorChannelId`, and `snippet.publishedAt` are populated. Removed `superChatEvent`, `superStickerEvent`, `newSponsorEvent`, `membershipGiftingEvent`, `giftMembershipReceivedEvent`, and `giftEvent` messages are omitted instead of returning tombstones; removed `memberMilestoneChatEvent` messages return tombstones. * `fanFundingEvent`: Deprecated. As of February 28, 2017, `liveChatMessage` resources no longer return Fan Funding events. * `chatEndedEvent`: Legacy event type no longer emitted by the API. Once a live chat ends, requests return HTTP 403 `liveChatEnded`. * `sponsorOnlyModeStartedEvent`: The chat entered members-only mode, restricting new messages to channel members. Includes localized text in `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat exited members-only mode, allowing non-members to send messages. Includes localized text in `snippet.displayMessage`. * `newSponsorEvent`: A viewer joined or upgraded a channel membership. `snippet.authorChannelId` and `authorDetails` identify the member. * `memberMilestoneChatEvent`: A channel member sent a [Member Milestone Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased gift memberships for other viewers. * `giftMembershipReceivedEvent`: A viewer received a gift membership. * `userBannedEvent`: A moderator banned or timed out a user. `snippet.authorChannelId` and `authorDetails` identify the moderator. * `superChatEvent`: A user purchased a Super Chat. * `superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A live poll was created or closed. * `giftEvent`: A user redeemed Jewels for a virtual gift. */
   type?: LiveChatMessageSnippetTypeEnum | (string & {}) | undefined;
-  /** Details about the Membership Gifting event, this is only set if the type is `membershipGiftingEvent`. */
-  membershipGiftingDetails?: LiveChatMembershipGiftingDetails | undefined;
-  /** Details about the Gift Membership Received event, this is only set if the type is `giftMembershipReceivedEvent`. */
-  giftMembershipReceivedDetails?: LiveChatGiftMembershipReceivedDetails | undefined;
-  /** Details about the gift event, this is only set if the type is `giftEvent`. */
-  giftDetails?: LiveChatGiftDetails | undefined;
   messageDeletedDetails?: LiveChatMessageDeletedDetails | undefined;
-  /** Details about the New Member Announcement event, this is only set if the type is `newSponsorEvent`. The term "member" replaces "sponsor". */
-  newSponsorDetails?: LiveChatNewSponsorDetails | undefined;
-  /** Details about the Super Chat event, this is only set if the type is `superChatEvent`. */
-  superChatDetails?: LiveChatSuperChatDetails | undefined;
-  /** Details about the text message, this is only set if the type is `textMessageEvent`. */
-  textMessageDetails?: LiveChatTextMessageDetails | undefined;
-  /** The ID of the user that authored this message, this field is not always filled. textMessageEvent - the user that wrote the message fanFundingEvent - the user that funded the broadcast newSponsorEvent - the user that just became a sponsor memberMilestoneChatEvent - the member that sent the message membershipGiftingEvent - the user that made the purchase giftMembershipReceivedEvent - the user that received the gift membership messageDeletedEvent - the moderator that took the action. Unused. messageRetractedEvent - the author that retracted their message. Unused. userBannedEvent - the moderator that took the action superChatEvent - the user that made the purchase superStickerEvent - the user that made the purchase pollEvent - the user that created the poll */
+  /** Output only. The ID of the user associated with authoring this message. This field is populated based on `snippet.type`: * `textMessageEvent`: The user who wrote the message. * `tombstone`: The original author of the deleted message. * `sponsorOnlyModeStartedEvent` and `sponsorOnlyModeEndedEvent`: The channel owner. * `superChatEvent`: The user who purchased the Super Chat. * `superStickerEvent`: The user who purchased the Super Sticker. * `newSponsorEvent`: The user who joined or upgraded a membership. * `memberMilestoneChatEvent`: The member who sent the milestone message. * `membershipGiftingEvent`: The user who purchased the gift memberships. * `giftMembershipReceivedEvent`: The user who received the gift membership. * `userBannedEvent`: The moderator who took the ban or timeout action. * `pollEvent`: The user who created the poll. * `giftEvent`: The user who sent the gift. * `fanFundingEvent` (deprecated): The user who funded the broadcast. */
   authorChannelId?: string | undefined;
-  /** Details about the Super Sticker event, this is only set if the type is `superStickerEvent`. */
-  superStickerDetails?: LiveChatSuperStickerDetails | undefined;
+  /** Output only. Whether the message has display content that should be displayed to users. */
+  hasDisplayContent?: boolean | undefined;
+  /** The ID that uniquely identifies the live chat associated with this message. The live chat ID for a broadcast appears in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details) resource's `liveStreamingDetails.activeLiveChatId` property. */
+  liveChatId?: string | undefined;
+  /** Output only. Details about the New Member Announcement event. Only set if `snippet.type` is `newSponsorEvent`. The term "member" replaces "sponsor". */
+  newSponsorDetails?: LiveChatNewSponsorDetails | undefined;
+  /** Output only. Details about the Gift Membership Received event. Only set if `snippet.type` is `giftMembershipReceivedEvent`. */
+  giftMembershipReceivedDetails?: LiveChatGiftMembershipReceivedDetails | undefined;
+  /** Output only. Details about the gift event. Only set if `snippet.type` is `giftEvent`. */
+  giftDetails?: LiveChatGiftDetails | undefined;
+  messageRetractedDetails?: LiveChatMessageRetractedDetails | undefined;
+  /** Details about the poll event. Only set if `snippet.type` is `pollEvent`. */
+  pollDetails?: LiveChatPollDetails | undefined;
+  /** Output only. Details about the Super Chat event. Only set if `snippet.type` is `superChatEvent`. */
+  superChatDetails?: LiveChatSuperChatDetails | undefined;
+  /** Output only. Details about the Membership Gifting event. Only set if `snippet.type` is `membershipGiftingEvent`. */
+  membershipGiftingDetails?: LiveChatMembershipGiftingDetails | undefined;
+  /** Output only. Details about a user banned or timed out from the live chat and details about the ban. Only set if `snippet.type` is `userBannedEvent`. */
   userBannedDetails?: LiveChatUserBannedMessageDetails | undefined;
   /** The date and time when the message was orignally published. */
   publishedAt?: string | undefined;
-  messageRetractedDetails?: LiveChatMessageRetractedDetails | undefined;
-  /** Contains a string that can be displayed to the user. If this field is not present the message is silent, at the moment only messages of type TOMBSTONE and CHAT_ENDED_EVENT are silent. */
+  /** Output only. Contains a string that can be displayed to users. Omitted for silent events that have no display message, such as `tombstone`, `userBannedEvent`, and `pollEvent`. */
   displayMessage?: string | undefined;
-  /** Details about the poll event, this is only set if the type is `pollEvent`. */
-  pollDetails?: LiveChatPollDetails | undefined;
-  liveChatId?: string | undefined;
+  /** Output only. Deprecated: As of February 28, 2017, `liveChatMessage` resources no longer return details for Fan Funding events. Only set if `snippet.type` is `fanFundingEvent`. */
+  fanFundingEventDetails?: LiveChatFanFundingEventDetails | undefined;
+  /** Details about the text message. Only set if `snippet.type` is `textMessageEvent`. */
+  textMessageDetails?: LiveChatTextMessageDetails | undefined;
+  /** Output only. Details about the [Member Milestone Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization) event. Only set if `snippet.type` is `memberMilestoneChatEvent`. */
+  memberMilestoneChatDetails?: LiveChatMemberMilestoneChatDetails | undefined;
+  /** Output only. Details about the Super Sticker event. Only set if `snippet.type` is `superStickerEvent`. */
+  superStickerDetails?: LiveChatSuperStickerDetails | undefined;
 }
-/** A *liveChatMessage* resource represents a chat message in a YouTube Live Chat. */
+/** A `liveChatMessage` resource represents a chat message in a YouTube live chat. The resource can contain details about several types of messages, such as text messages, Super Chats, Super Stickers, membership events, live polls, and virtual gifts. Live chat is enabled by default for live broadcasts and is available while the live broadcast is active. After the broadcast ends, live chat is no longer available for that event. */
 export interface LiveChatMessage {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatMessage". */
-  kind?: string | undefined;
-  /** The ID that YouTube assigns to uniquely identify the message. */
-  id?: string | undefined;
-  /** The authorDetails object contains basic details about the user that posted this message. */
+  /** Output only. The `authorDetails` object contains basic details about the user that posted this message. */
   authorDetails?: LiveChatMessageAuthorDetails | undefined;
-  /** The snippet object contains basic details about the message. */
-  snippet?: LiveChatMessageSnippet | undefined;
-  /** Etag of this resource. */
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatMessage"`. */
+  kind?: string | undefined;
+  /** Output only. Etag of this resource. */
   etag?: string | undefined;
+  /** The `snippet` object contains basic details about the message. */
+  snippet?: LiveChatMessageSnippet | undefined;
+  /** Output only. The ID that YouTube assigns to uniquely identify the message. For `giftEvent` messages, the same ID can be reused across combo updates to increment `snippet.giftDetails.comboCount`. */
+  id?: string | undefined;
 }
 export interface InsertLiveChatMessagesRequest extends LiveChatMessage {
-  /** The `part` parameter serves two purposes. It identifies the properties that the write operation sets as well as the properties that the API response includes. Set the parameter value to `snippet`. */
+  /** Required. Specifies the properties that the write operation sets and the resource parts that the API response includes. This parameter must include `snippet`, and can also include `id` and `authorDetails`. */
   part: StringList;
 }
 export interface LiveChatModeratorSnippet {
-  /** The ID of the live chat this moderator can act on. */
+  /** Required. Input only. The ID of a live chat on the channel that the moderator has privileges to administer. The moderator role applies to all live chats on that channel. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property. Specify this property in `liveChatModerators.insert` requests. API responses don't populate this property. */
   liveChatId?: string | undefined;
-  /** Details about the moderator. */
+  /** Required. Details about the moderator. In `liveChatModerators.insert` requests, set only `channelId`; the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response. */
   moderatorDetails?: ChannelProfileDetails | undefined;
 }
-/** A *liveChatModerator* resource represents a moderator for a YouTube live chat. A chat moderator has the ability to ban/unban users from a chat, remove message, etc. */
+/** A *liveChatModerator* resource represents a moderator for a YouTube live chat. A chat moderator has the ability to ban or unban users from a chat, remove messages, and perform other administrative actions for the live chat. */
 export interface LiveChatModerator {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator". */
-  kind?: string | undefined;
-  /** The snippet object contains basic details about the moderator. */
-  snippet?: LiveChatModeratorSnippet | undefined;
-  /** The ID that YouTube assigns to uniquely identify the moderator. */
-  id?: string | undefined;
-  /** Etag of this resource. */
+  /** Output only. Etag of this resource. */
   etag?: string | undefined;
+  /** Required. The snippet object contains basic details about the moderator. */
+  snippet?: LiveChatModeratorSnippet | undefined;
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator". */
+  kind?: string | undefined;
+  /** Output only. The ID that YouTube assigns to uniquely identify the moderator for a specific live chat. Pass this value to `liveChatModerators.delete`. */
+  id?: string | undefined;
 }
 export interface InsertLiveChatModeratorsRequest extends LiveChatModerator {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response returns. Set the parameter value to snippet. */
+  /** Required. The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response returns. Set the parameter value to snippet . */
   part: StringList;
+}
+export interface LiveStreamSnippet {
+  /** Output only. The ID that YouTube uses to uniquely identify the channel that is transmitting the stream. */
+  channelId?: string | undefined;
+  /** The date and time that the stream was created. */
+  publishedAt?: string | undefined;
+  /** The stream's description. The value can't exceed 10,000 bytes (UTF-8 encoded) and can't contain `<` or `>` characters. Leading and trailing whitespace is trimmed. */
+  description?: string | undefined;
+  /** Output only. Deprecated: Indicates whether this stream is the channel's default stream. YouTube stopped creating default streams in October 2020, so this value is `false` for streams created after that time. */
+  isDefaultStream?: boolean | undefined;
+  /** The stream's title. The value must be between 1 and 128 characters long and can't contain `<` or `>` characters. Leading and trailing whitespace is trimmed. */
+  title?: string | undefined;
 }
 /** Detailed settings of a stream. */
 export interface LiveStreamContentDetails {
-  /** The ingestion URL where the closed captions of this stream are sent. */
+  /** Output only. The ingestion URL where the closed captions of this stream are sent. */
   closedCaptionsIngestionUrl?: string | undefined;
-  /** Indicates whether the stream is reusable, which means that it can be bound to multiple broadcasts. It is common for broadcasters to reuse the same stream for many different broadcasts if those broadcasts occur at different times. If you set this value to false, then the stream will not be reusable, which means that it can only be bound to one broadcast. Non-reusable streams differ from reusable streams in the following ways: * A non-reusable stream can only be bound to one broadcast. * A non-reusable stream might be deleted by an automated process after the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/youtube/data/live/reference/rest/v3/liveStreams/list) method does not list non-reusable streams if you call the method and set the mine parameter to true. The only way to use that method to retrieve the resource for a non-reusable stream is to use the id parameter to identify the stream. */
+  /** Indicates whether the stream is reusable, which means that it can be bound to multiple broadcasts. It is common for broadcasters to reuse the same stream for many different broadcasts if those broadcasts occur at different times. The default value is `true`, and this property can't be changed after the stream is created. If you set this value to `false`, the stream isn't reusable, which means that it can only be bound to one broadcast. Non-reusable streams differ from reusable streams in the following ways: * A non-reusable stream can only be bound to one broadcast. * A non-reusable stream might be deleted by an automated process after the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/list) method doesn't list non-reusable streams if you call the method and set the `mine` parameter to `true`. The only way to retrieve the resource for a non-reusable stream using that method is to specify the stream's `id` parameter. */
   isReusable?: boolean | undefined;
 }
-export interface LiveStreamSnippet {
-  /** The stream's description. The value cannot be longer than 10000 characters. */
-  description?: string | undefined;
-  isDefaultStream?: boolean | undefined;
-  /** The stream's title. The value must be between 1 and 128 characters long. */
-  title?: string | undefined;
-  /** The date and time that the stream was created. */
-  publishedAt?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel that is transmitting the stream. */
-  channelId?: string | undefined;
+export type CdnSettingsFrameRateEnum = "30fps" | "60fps" | "variable";
+export type CdnSettingsResolutionEnum =
+  | "240p"
+  | "360p"
+  | "480p"
+  | "720p"
+  | "1080p"
+  | "1440p"
+  | "2160p"
+  | "variable";
+export type CdnSettingsIngestionTypeEnum = "rtmp" | "dash" | "webrtc" | "hls";
+/** Describes information necessary for ingesting an RTMP, DASH, or HLS stream. */
+export interface IngestionInfo {
+  /** Output only. The stream name that YouTube assigns to the video stream. */
+  streamName?: string | undefined;
+  /** Output only. The backup ingestion URL that you should use to stream video to YouTube instead of `backupIngestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams. */
+  rtmpsBackupIngestionAddress?: string | undefined;
+  /** Output only. The primary ingestion URL that you should use to stream video to YouTube if you use RTMP, DASH, or HLS. You must stream video to this URL. Depending on which application or tool you use to encode your video stream, you may need to enter the stream URL and stream name separately or concatenate them in the format `STREAM_URL/STREAM_NAME`. */
+  ingestionAddress?: string | undefined;
+  /** Output only. The primary ingestion URL that you should use to stream video to YouTube instead of `ingestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams. Depending on which application or tool you use to encode your video stream, you may need to enter the stream URL and stream name separately or concatenate them in the format `STREAM_URL/STREAM_NAME`. */
+  rtmpsIngestionAddress?: string | undefined;
+  /** Output only. The backup ingestion URL that you should use to stream video to YouTube if you use RTMP, DASH, or HLS. You have the option of simultaneously streaming the content that you are sending to `ingestionAddress` to this URL. */
+  backupIngestionAddress?: string | undefined;
 }
+/** Brief description of the live stream cdn settings. */
+export interface CdnSettings {
+  /** The frame rate of the inbound video data. Set this property to `variable` to have YouTube automatically detect your streamed video's frame rate; when using `variable`, you must also set `cdn.resolution` to `variable`. The `60fps` value is only valid when `cdn.resolution` is `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder settings](https://support.google.com/youtube/answer/2853702). */
+  frameRate?: CdnSettingsFrameRateEnum | (string & {}) | undefined;
+  /** The resolution of the inbound video data. Set this property to `variable` to have YouTube automatically detect your streamed video's resolution; when using `variable`, you must also set `cdn.frameRate` to `variable`. Setting `cdn.frameRate` to `60fps` requires a resolution of `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder settings](https://support.google.com/youtube/answer/2853702). */
+  resolution?: CdnSettingsResolutionEnum | (string & {}) | undefined;
+  /** The method or protocol used to transmit the video stream. The `rtmp` value includes RTMPS. */
+  ingestionType?: CdnSettingsIngestionTypeEnum | (string & {}) | undefined;
+  /** Deprecated: No longer supported; any supplied value is ignored. Use `cdn.frameRate` and `cdn.resolution` instead to specify the frame rate and resolution separately. */
+  format?: string | undefined;
+  /** Output only. The `ingestionInfo` object contains information that YouTube provides that you need to transmit your stream to YouTube. */
+  ingestionInfo?: IngestionInfo | undefined;
+}
+export type LiveStreamStatusStreamStatusEnum =
+  | "created"
+  | "ready"
+  | "active"
+  | "inactive"
+  | "error";
+export type LiveStreamHealthStatusStatusEnum = "good" | "ok" | "bad" | "noData" | "revoked";
+export type LiveStreamConfigurationIssueSeverityEnum = "info" | "warning" | "error";
 export type LiveStreamConfigurationIssueTypeEnum =
   | "gopSizeOver"
   | "gopSizeLong"
@@ -1172,175 +1241,85 @@ export type LiveStreamConfigurationIssueTypeEnum =
   | "videoResolutionUnsupported"
   | "videoIngestionStarved"
   | "videoIngestionFasterThanRealtime";
-export type LiveStreamConfigurationIssueSeverityEnum = "info" | "warning" | "error";
 export interface LiveStreamConfigurationIssue {
-  /** The kind of error happening. */
-  type?: LiveStreamConfigurationIssueTypeEnum | (string & {}) | undefined;
-  /** The short-form reason for this issue. */
-  reason?: string | undefined;
-  /** How severe this issue is to the stream. */
-  severity?: LiveStreamConfigurationIssueSeverityEnum | (string & {}) | undefined;
-  /** The long-form description of the issue and how to resolve it. */
+  /** Output only. A detailed description of the issue and, when possible, how to resolve it. See [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_messages) for details. */
   description?: string | undefined;
+  /** Output only. A short description of the issue. See [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_messages) for the reason associated with each issue type. */
+  reason?: string | undefined;
+  /** Output only. Indicates how severe the issue is to the stream. `info` means the video is broadcast to viewers with no adverse effect on performance; `warning` means the video is broadcast to viewers, but performance isn't optimal; `error` means the video can't be broadcast to viewers. */
+  severity?: LiveStreamConfigurationIssueSeverityEnum | (string & {}) | undefined;
+  /** Output only. Identifies the type of configuration issue affecting the stream. See [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_messages) for issue details. The `videoResolutionSuboptimal` enum value isn't emitted. */
+  type?: LiveStreamConfigurationIssueTypeEnum | (string & {}) | undefined;
 }
 export type LiveStreamConfigurationIssueList = Array<LiveStreamConfigurationIssue>;
-export type LiveStreamHealthStatusStatusEnum = "good" | "ok" | "bad" | "noData" | "revoked";
 export interface LiveStreamHealthStatus {
-  /** The last time this status was updated (in seconds) */
-  lastUpdateTimeSeconds?: string | undefined;
-  /** The configurations issues on this stream */
-  configurationIssues?: LiveStreamConfigurationIssueList | undefined;
-  /** The status code of this stream */
+  /** Output only. The health status code of the stream. Live health data is populated only when `status.streamStatus` is `active`; otherwise the value is `noData`. Valid values: `good` (no configuration issues with severity `warning` or worse), `ok` (one or more configuration issues with severity `warning`, and none with severity `error`), `bad` (one or more configuration issues with severity `error`), and `noData` (YouTube's live streaming servers have no health information for the stream). The `revoked` enum value isn't returned. */
   status?: LiveStreamHealthStatusStatusEnum | (string & {}) | undefined;
+  /** Output only. A list of configuration issues affecting the stream. */
+  configurationIssues?: LiveStreamConfigurationIssueList | undefined;
+  /** Output only. The last time that the stream's health status was updated, as a UNIX timestamp in seconds. The API doesn't populate this field. */
+  lastUpdateTimeSeconds?: string | undefined;
 }
-export type LiveStreamStatusStreamStatusEnum =
-  | "created"
-  | "ready"
-  | "active"
-  | "inactive"
-  | "error";
 /** Brief description of the live stream status. */
 export interface LiveStreamStatus {
-  /** The health status of the stream. */
-  healthStatus?: LiveStreamHealthStatus | undefined;
+  /** Output only. The stream's status. The API returns `ready` (the stream has valid CDN settings), `active` (YouTube is receiving data on the stream), or `inactive` (YouTube isn't receiving data on the stream). Legacy enum values `created` (stream created without valid CDN settings) and `error` (an error condition exists on the stream) aren't returned. */
   streamStatus?: LiveStreamStatusStreamStatusEnum | (string & {}) | undefined;
+  /** Output only. Contains information about the live stream's health status, which helps identify, diagnose, and resolve streaming problems. */
+  healthStatus?: LiveStreamHealthStatus | undefined;
 }
-export type CdnSettingsFrameRateEnum = "30fps" | "60fps" | "variable";
-export type CdnSettingsResolutionEnum =
-  | "240p"
-  | "360p"
-  | "480p"
-  | "720p"
-  | "1080p"
-  | "1440p"
-  | "2160p"
-  | "variable";
-/** Describes information necessary for ingesting an RTMP, HTTP, or SRT stream. */
-export interface IngestionInfo {
-  /** This ingestion url may be used instead of backupIngestionAddress in order to stream via RTMPS. Not applicable to non-RTMP streams. */
-  rtmpsBackupIngestionAddress?: string | undefined;
-  /** The stream name that YouTube assigns to the video stream. */
-  streamName?: string | undefined;
-  /** The backup ingestion URL that you should use to stream video to YouTube. You have the option of simultaneously streaming the content that you are sending to the ingestionAddress to this URL. */
-  backupIngestionAddress?: string | undefined;
-  /** The primary ingestion URL that you should use to stream video to YouTube. You must stream video to this URL. Depending on which application or tool you use to encode your video stream, you may need to enter the stream URL and stream name separately or you may need to concatenate them in the following format: *STREAM_URL/STREAM_NAME* */
-  ingestionAddress?: string | undefined;
-  /** This ingestion url may be used instead of ingestionAddress in order to stream via RTMPS. Not applicable to non-RTMP streams. */
-  rtmpsIngestionAddress?: string | undefined;
-}
-export type CdnSettingsIngestionTypeEnum = "rtmp" | "dash" | "webrtc" | "hls";
-/** Brief description of the live stream cdn settings. */
-export interface CdnSettings {
-  /** The format of the video stream that you are sending to Youtube. */
-  format?: string | undefined;
-  /** The frame rate of the inbound video data. */
-  frameRate?: CdnSettingsFrameRateEnum | (string & {}) | undefined;
-  /** The resolution of the inbound video data. */
-  resolution?: CdnSettingsResolutionEnum | (string & {}) | undefined;
-  /** The ingestionInfo object contains information that YouTube provides that you need to transmit your RTMP or HTTP stream to YouTube. */
-  ingestionInfo?: IngestionInfo | undefined;
-  /** The method or protocol used to transmit the video stream. */
-  ingestionType?: CdnSettingsIngestionTypeEnum | (string & {}) | undefined;
-}
-/** A live stream describes a live ingestion point. */
+/** A `liveStream` resource contains information about the video stream that you are transmitting to YouTube. The stream provides the content that is broadcast to YouTube users. Once created, a `liveStream` resource can be bound to one or more [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts) resources. */
 export interface LiveStream {
-  /** The content_details object contains information about the stream, including the closed captions ingestion URL. */
-  contentDetails?: LiveStreamContentDetails | undefined;
-  /** The snippet object contains basic details about the stream, including its channel, title, and description. */
-  snippet?: LiveStreamSnippet | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveStream". */
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveStream"`. */
   kind?: string | undefined;
-  /** The status object contains information about live stream's status. */
-  status?: LiveStreamStatus | undefined;
-  /** The cdn object defines the live stream's content delivery network (CDN) settings. These settings provide details about the manner in which you stream your content to YouTube. */
-  cdn?: CdnSettings | undefined;
+  /** Output only. Etag of this resource. */
+  etag?: string | undefined;
   /** The ID that YouTube assigns to uniquely identify the stream. */
   id?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
+  /** The `snippet` object contains basic details about the stream, including its channel, title, and description. */
+  snippet?: LiveStreamSnippet | undefined;
+  /** The `contentDetails` object contains information about the stream, including the closed captions ingestion URL. */
+  contentDetails?: LiveStreamContentDetails | undefined;
+  /** The `cdn` object defines the live stream's content delivery network (CDN) settings. These settings provide details about the manner in which you stream your content to YouTube. */
+  cdn?: CdnSettings | undefined;
+  /** The `status` object contains information about the live stream's status. */
+  status?: LiveStreamStatus | undefined;
 }
 export interface InsertLiveStreamsRequest extends LiveStream {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The part properties that you can include in the parameter value are id, snippet, cdn, content_details, and status. */
-  part: StringList;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
   onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. Valid `part` values are `cdn`, `contentDetails`, `id`, `snippet`, and `status`. */
+  part: StringList;
+  /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel. */
+  onBehalfOfContentOwner?: string | undefined;
 }
 export type PlaylistImageSnippetTypeEnum = "hero";
-/** A *playlistImage* resource identifies another resource, such as a image, that is associated with a playlist. In addition, the playlistImage resource contains details about the included resource that pertain specifically to how that resource is used in that playlist. YouTube uses playlists to identify special collections of videos for a channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history To be more specific, these lists are associated with a channel, which is a collection of a person, group, or company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of these lists from the [`channel resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given channel. You can then use the [`playlistImages.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/list) method to retrieve image data for any of those playlists. You can also add or remove images from those lists by calling the [`playlistImages.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert) and [`playlistImages.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/delete) methods. */
+/** Basic details about a playlist image, including its associated playlist, type, and dimensions. */
 export interface PlaylistImageSnippet {
-  /** The image height. */
-  height?: number | undefined;
-  /** The image width. */
-  width?: number | undefined;
-  /** The Playlist ID of the playlist this image is associated with. */
+  /** The ID of the playlist that this image is associated with. */
   playlistId?: string | undefined;
-  /** The image type. */
+  /** Read-only. The image height, in pixels. The server computes this value from the uploaded image and rejects requests that specify it on insert or update. */
+  height?: number | undefined;
+  /** The image type. `hero` identifies the main custom thumbnail image for the playlist. */
   type?: PlaylistImageSnippetTypeEnum | (string & {}) | undefined;
+  /** Read-only. The image width, in pixels. The server computes this value from the uploaded image and rejects requests that specify it on insert or update. */
+  width?: number | undefined;
 }
+/** A `playlistImage` resource identifies a thumbnail image associated with a playlist. */
 export interface PlaylistImage {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImages". */
-  kind?: string | undefined;
-  /** Identifies this resource (playlist id and image type). */
+  /** The ID that YouTube uses to uniquely identify the playlist image (combines the playlist ID and image type). */
   id?: string | undefined;
+  /** The `snippet` object contains basic details about the playlist image, such as its associated playlist, type, and dimensions. */
   snippet?: PlaylistImageSnippet | undefined;
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistImage"`. */
+  kind?: string | undefined;
 }
 export interface InsertPlaylistImagesRequest extends PlaylistImage {
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter specifies the properties that the API response will include. */
+  /** Required. Specifies a comma-separated list of one or more `playlistImage` resource properties that the API response includes. The only supported value is `snippet`, which returns `snippet` and its child properties. */
   part?: StringList | undefined;
-}
-export interface PlaylistItemContentDetails {
-  /** The ID that YouTube uses to uniquely identify a video. To [retrieve the `video` resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), set the id query parameter to this value in your API request. */
-  videoId?: string | undefined;
-  /** The time, measured in seconds from the start of the video, when the video should stop playing. (The playlist owner can specify the times when the video should start and stop playing when the video is played in the context of the playlist.) By default, assume that the video.endTime is the end of the video. */
-  endAt?: string | undefined;
-  /** A user-generated note for this item. */
-  note?: string | undefined;
-  /** The time, measured in seconds from the start of the video, when the video should start playing. (The playlist owner can specify the times when the video should start and stop playing when the video is played in the context of the playlist.) The default value is 0. */
-  startAt?: string | undefined;
-  /** The date and time that the video was published to YouTube. */
-  videoPublishedAt?: string | undefined;
-}
-/** A resource id is a generic reference that points to another YouTube resource. */
-export interface ResourceId {
-  /** The ID that YouTube uses to uniquely identify the referred resource, if that resource is a channel. This property is only present if the resourceId.kind value is youtube#channel. */
-  channelId?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the referred resource, if that resource is a playlist. This property is only present if the resourceId.kind value is youtube#playlist. */
-  playlistId?: string | undefined;
-  /** The type of the API resource. */
-  kind?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the referred resource, if that resource is a video. This property is only present if the resourceId.kind value is youtube#video. */
-  videoId?: string | undefined;
-}
-/** Basic details about a playlist, including title, description and thumbnails. Basic details of a YouTube Playlist item provided by the author. Next ID: 15 */
-export interface PlaylistItemSnippet {
-  /** Channel id for the channel this video belongs to. */
-  videoOwnerChannelId?: string | undefined;
-  /** Channel title for the channel this video belongs to. */
-  videoOwnerChannelTitle?: string | undefined;
-  /** The item's title. */
-  title?: string | undefined;
-  /** The date and time that the item was added to the playlist. */
-  publishedAt?: string | undefined;
-  /** A map of thumbnail images associated with the playlist item. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
-  thumbnails?: ThumbnailDetails | undefined;
-  /** The ID that YouTube uses to uniquely identify thGe playlist that the playlist item is in. */
-  playlistId?: string | undefined;
-  /** The order in which the item appears in the playlist. The value uses a zero-based index, so the first item has a position of 0, the second item has a position of 1, and so forth. */
-  position?: number | undefined;
-  /** The ID that YouTube uses to uniquely identify the user that added the item to the playlist. */
-  channelId?: string | undefined;
-  /** The id object contains information that can be used to uniquely identify the resource that is included in the playlist as the playlist item. */
-  resourceId?: ResourceId | undefined;
-  /** Channel title for the channel that the playlist item belongs to. */
-  channelTitle?: string | undefined;
-  /** The item's description. */
-  description?: string | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is optional when `onBehalfOfContentOwner` is set, and can only be used together with `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked to that content owner. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
+  onBehalfOfContentOwner?: string | undefined;
 }
 export type PlaylistItemStatusPrivacyStatusEnum = "public" | "unlisted" | "private";
 /** Information about the playlist item's privacy status. */
@@ -1348,165 +1327,213 @@ export interface PlaylistItemStatus {
   /** This resource's privacy status. */
   privacyStatus?: PlaylistItemStatusPrivacyStatusEnum | (string & {}) | undefined;
 }
-/** A *playlistItem* resource identifies another resource, such as a video, that is included in a playlist. In addition, the playlistItem resource contains details about the included resource that pertain specifically to how that resource is used in that playlist. YouTube uses playlists to identify special collections of videos for a channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history * watch later To be more specific, these lists are associated with a channel, which is a collection of a person, group, or company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of these lists from the [`channel resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given channel. You can then use the [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) method to retrieve any of those lists. You can also add or remove items from those lists by calling the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods. For example, if a user gives a positive rating to a video, you would insert that video into the liked videos playlist for that user's channel. */
-export interface PlaylistItem {
-  /** The ID that YouTube uses to uniquely identify the playlist item. */
-  id?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** The contentDetails object is included in the resource if the included item is a YouTube video. The object contains additional information about the video. */
-  contentDetails?: PlaylistItemContentDetails | undefined;
-  /** The snippet object contains basic details about the playlist item, such as its title and position in the playlist. */
-  snippet?: PlaylistItemSnippet | undefined;
-  /** The status object contains information about the playlist item's privacy status. */
-  status?: PlaylistItemStatus | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItem". */
+export interface PlaylistItemContentDetails {
+  /** The time, measured in seconds from the start of the video, when the video should start playing. (The playlist owner can specify the times when the video should start and stop playing when the video is played in the context of the playlist.) The default value is 0. */
+  startAt?: string | undefined;
+  /** The time, measured in seconds from the start of the video, when the video should stop playing. (The playlist owner can specify the times when the video should start and stop playing when the video is played in the context of the playlist.) By default, assume that the video.endTime is the end of the video. */
+  endAt?: string | undefined;
+  /** The date and time that the video was published to YouTube. */
+  videoPublishedAt?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify a video. To [retrieve the `video` resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), set the id query parameter to this value in your API request. */
+  videoId?: string | undefined;
+  /** A user-generated note for this item. */
+  note?: string | undefined;
+}
+/** A resource id is a generic reference that points to another YouTube resource. */
+export interface ResourceId {
+  /** The ID that YouTube uses to uniquely identify the referred resource, if that resource is a channel. This property is only present if the resourceId.kind value is youtube#channel. */
+  channelId?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the referred resource, if that resource is a playlist. This property is only present if the resourceId.kind value is youtube#playlist. */
+  playlistId?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the referred resource, if that resource is a video. This property is only present if the resourceId.kind value is youtube#video. */
+  videoId?: string | undefined;
+  /** The type of the API resource. */
   kind?: string | undefined;
 }
+/** Basic details about a playlist, including title, description and thumbnails. Basic details of a YouTube Playlist item provided by the author. Next ID: 15 */
+export interface PlaylistItemSnippet {
+  /** The id object contains information that can be used to uniquely identify the resource that is included in the playlist as the playlist item. */
+  resourceId?: ResourceId | undefined;
+  /** A map of thumbnail images associated with the playlist item. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
+  thumbnails?: ThumbnailDetails | undefined;
+  /** The item's title. */
+  title?: string | undefined;
+  /** The date and time that the item was added to the playlist. */
+  publishedAt?: string | undefined;
+  /** Channel title for the channel that the playlist item belongs to. */
+  channelTitle?: string | undefined;
+  /** Channel id for the channel this video belongs to. */
+  videoOwnerChannelId?: string | undefined;
+  /** The order in which the item appears in the playlist. The value uses a zero-based index, so the first item has a position of 0, the second item has a position of 1, and so forth. */
+  position?: number | undefined;
+  /** Channel title for the channel this video belongs to. */
+  videoOwnerChannelTitle?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the user that added the item to the playlist. */
+  channelId?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify thGe playlist that the playlist item is in. */
+  playlistId?: string | undefined;
+  /** The item's description. */
+  description?: string | undefined;
+}
+/** A *playlistItem* resource identifies another resource, such as a video, that is included in a playlist. In addition, the playlistItem resource contains details about the included resource that pertain specifically to how that resource is used in that playlist. YouTube uses playlists to identify special collections of videos for a channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history * watch later To be more specific, these lists are associated with a channel, which is a collection of a person, group, or company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of these lists from the [`channel resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given channel. You can then use the [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) method to retrieve any of those lists. You can also add or remove items from those lists by calling the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods. For example, if a user gives a positive rating to a video, you would insert that video into the liked videos playlist for that user's channel. */
+export interface PlaylistItem {
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** The status object contains information about the playlist item's privacy status. */
+  status?: PlaylistItemStatus | undefined;
+  /** The ID that YouTube uses to uniquely identify the playlist item. */
+  id?: string | undefined;
+  /** The contentDetails object is included in the resource if the included item is a YouTube video. The object contains additional information about the video. */
+  contentDetails?: PlaylistItemContentDetails | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItem". */
+  kind?: string | undefined;
+  /** The snippet object contains basic details about the playlist item, such as its title and position in the playlist. */
+  snippet?: PlaylistItemSnippet | undefined;
+}
 export interface InsertPlaylistItemsRequest extends PlaylistItem {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. */
-  part: StringList;
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-}
-export interface PlaylistPlayer {
-  /** An <iframe> tag that embeds a player that will play the playlist. */
-  embedHtml?: string | undefined;
+  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. */
+  part: StringList;
 }
 /** Playlist localization setting */
 export interface PlaylistLocalization {
-  /** The localized strings for playlist's title. */
-  title?: string | undefined;
-  /** The localized strings for playlist's description. */
+  /** The localized playlist description. */
   description?: string | undefined;
+  /** The localized playlist title. */
+  title?: string | undefined;
 }
+export type PlaylistLocalizationMap = { [key: string]: PlaylistLocalization | undefined };
 /** Basic details about a playlist, including title, description and thumbnails. */
 export interface PlaylistSnippet {
-  /** The channel title of the channel that the video belongs to. */
-  channelTitle?: string | undefined;
-  /** The playlist's title. */
+  /** The playlist's title. The title must be 1 to 150 characters long and can't contain HTML tags. */
   title?: string | undefined;
-  /** The playlist's description. */
-  description?: string | undefined;
-  /** Keyword tags associated with the playlist. */
+  /** Deprecated: Keyword tags associated with the playlist. YouTube no longer supports playlist keyword tags. */
   tags?: StringList | undefined;
-  /** The language of the playlist's default title and description. */
-  defaultLanguage?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel that published the playlist. */
-  channelId?: string | undefined;
-  /** Note: if the playlist has a custom thumbnail, this field will not be populated. The video id selected by the user that will be used as the thumbnail of this playlist. This field defaults to the first publicly viewable video in the playlist, if: 1. The user has never selected a video to be the thumbnail of the playlist. 2. The user selects a video to be the thumbnail, and then removes that video from the playlist. 3. The user selects a non-owned video to be the thumbnail, but that video becomes private, or gets deleted. */
-  thumbnailVideoId?: string | undefined;
-  /** Localized title and description, read-only. */
-  localized?: PlaylistLocalization | undefined;
-  /** A map of thumbnail images associated with the playlist. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
-  thumbnails?: ThumbnailDetails | undefined;
   /** The date and time that the playlist was created. */
   publishedAt?: string | undefined;
+  /** Note: if the playlist has a custom thumbnail, this field will not be populated. The video id selected by the user that will be used as the thumbnail of this playlist. This field defaults to the first publicly viewable video in the playlist, if: 1. The user has never selected a video to be the thumbnail of the playlist. 2. The user selects a video to be the thumbnail, and then removes that video from the playlist. 3. The user selects a non-owned video to be the thumbnail, but that video becomes private, or gets deleted. */
+  thumbnailVideoId?: string | undefined;
+  /** The language of the text in the `playlist` resource's `snippet.title` and `snippet.description` properties, specified as a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code. Required whenever `localizations` is included in the `part` parameter on `playlists.insert` and `playlists.update` requests. */
+  defaultLanguage?: string | undefined;
+  /** Output only. The ID that YouTube uses to uniquely identify the channel that published the playlist. */
+  channelId?: string | undefined;
+  /** Output only. Contains either a localized title and description for the playlist or the title and description in the playlist's default language. Localized text is returned when a [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list) request specifies the `hl` parameter and localized text is available in that language. Otherwise, metadata for the default language is returned. Use the `localizations` object to add, update, or delete localized metadata. */
+  localized?: PlaylistLocalization | undefined;
+  /** The playlist's description. The description can be up to 5,000 characters long and can't contain HTML tags. */
+  description?: string | undefined;
+  /** Output only. The channel title of the channel that the playlist belongs to. */
+  channelTitle?: string | undefined;
+  /** Output only. A map of thumbnail images associated with the playlist. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
+  thumbnails?: ThumbnailDetails | undefined;
 }
 export type PlaylistStatusPrivacyStatusEnum = "public" | "unlisted" | "private";
 export type PlaylistStatusPodcastStatusEnum = "enabled" | "disabled";
 export interface PlaylistStatus {
-  /** The playlist's privacy status. */
+  /** The playlist's privacy status. Defaults to `private` when omitted in a `playlists.insert` request. */
   privacyStatus?: PlaylistStatusPrivacyStatusEnum | (string & {}) | undefined;
-  /** The playlist's podcast status. */
+  /** The playlist's podcast status. When set to `enabled`, the playlist is marked as a podcast show. This property is writable only in [`playlists.update`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/update) requests. Before setting `podcastStatus` to `enabled`, the playlist must have a square [playlist image](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert) (aspect ratio within 5% of 1:1), or the API returns `400 failedPrecondition`. */
   podcastStatus?: PlaylistStatusPodcastStatusEnum | (string & {}) | undefined;
 }
-export type PlaylistLocalizationMap = { [key: string]: PlaylistLocalization | undefined };
+export interface PlaylistPlayer {
+  /** Output only. An `` tag that embeds a player that plays the playlist. */
+  embedHtml?: string | undefined;
+}
 export interface PlaylistContentDetails {
-  /** The number of videos in the playlist. */
+  /** Output only. The number of videos in the playlist. */
   itemCount?: number | undefined;
 }
-/** A *playlist* resource represents a YouTube playlist. A playlist is a collection of videos that can be viewed sequentially and shared with other users. A playlist can contain up to 200 videos, and YouTube does not limit the number of playlists that each user creates. By default, playlists are publicly visible to other users, but playlists can be public or private. YouTube also uses playlists to identify special collections of videos for a channel, such as: * uploaded videos * favorite videos * positively rated (liked) videos * watch history * watch later To be more specific, these lists are associated with a channel, which is a collection of a person, group, or company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of these lists from the [`channel resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given channel. You can then use the [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) method to retrieve any of those lists. You can also add or remove items from those lists by calling the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods. */
+/** A `playlist` resource represents a YouTube playlist. A playlist is a collection of videos that can be viewed sequentially and shared with other users. Playlists can be `public`, `private`, or `unlisted`; playlists created with the API default to `private`. YouTube also uses playlists to identify special collections of videos for a channel, such as uploaded videos and positively rated (liked) videos. These lists are associated with a channel, and you can retrieve their playlist IDs from the [channel resource](https://developers.google.com/youtube/data/reference/rest/v3/channels). You can call [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list) to retrieve any of those lists, and [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) or [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from supported lists. */
 export interface Playlist {
-  /** The player object contains information that you would use to play the playlist in an embedded player. */
-  player?: PlaylistPlayer | undefined;
-  /** The snippet object contains basic details about the playlist, such as its title and description. */
+  /** The `localizations` object encapsulates translations of the playlist's metadata. Each map key is a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code identifying the language of the localized title and description. Read responses include this object only when the playlist has a `defaultLanguage` or translations set. */
+  localizations?: PlaylistLocalizationMap | undefined;
+  /** The `snippet` object contains basic details about the playlist, such as its title and description. */
   snippet?: PlaylistSnippet | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlist". */
-  kind?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the playlist. */
-  id?: string | undefined;
+  /** The `status` object contains status information for the playlist. */
+  status?: PlaylistStatus | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** The status object contains status information for the playlist. */
-  status?: PlaylistStatus | undefined;
-  /** Localizations for different languages */
-  localizations?: PlaylistLocalizationMap | undefined;
-  /** The contentDetails object contains information like video count. */
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#playlist"`. */
+  kind?: string | undefined;
+  /** Output only. The `player` object contains information that you use to play the playlist in an embedded player. */
+  player?: PlaylistPlayer | undefined;
+  /** Output only. The `contentDetails` object contains information about the playlist content, including the number of videos in the playlist. */
   contentDetails?: PlaylistContentDetails | undefined;
+  /** The ID that YouTube uses to uniquely identify the playlist. */
+  id?: string | undefined;
 }
 export interface InsertPlaylistsRequest extends Playlist {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. */
-  part: StringList;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and act on behalf of linked channels. You must also specify `onBehalfOfContentOwnerChannel` when using this parameter. */
   onBehalfOfContentOwner?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel for which the playlist is being created. This parameter is required when `onBehalfOfContentOwner` is specified, and can only be used together with it. Both the authenticating CMS account and the specified channel must be linked to the content owner identified by `onBehalfOfContentOwner`. */
   onBehalfOfContentOwnerChannel?: string | undefined;
-}
-/** Basic details about a subscription, including title, description and thumbnails of the subscribed item. */
-export interface SubscriptionSnippet {
-  /** The date and time that the subscription was created. */
-  publishedAt?: string | undefined;
-  /** A map of thumbnail images associated with the video. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
-  thumbnails?: ThumbnailDetails | undefined;
-  /** The subscription's details. */
-  description?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the subscriber's channel. */
-  channelId?: string | undefined;
-  /** The subscription's title. */
-  title?: string | undefined;
-  /** The id object contains information about the channel that the user subscribed to. */
-  resourceId?: ResourceId | undefined;
+  /** Required. Identifies the `playlist` resource properties that the write operation sets as well as the properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`, `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or `localizations`) provided in the request body. */
+  part: StringList;
 }
 export type SubscriptionContentDetailsActivityTypeEnum =
   | "subscriptionActivityTypeUnspecified"
   | "all"
   | "uploads";
-/** Details about the content to witch a subscription refers. */
+/** Details about the content to which a subscription refers. */
 export interface SubscriptionContentDetails {
-  /** The number of new items in the subscription since its content was last read. */
+  /** Output only. The number of new items in the subscription since its content was last read. `subscriptions.list` returns `0` or `1` to indicate whether new content is available when listing the authenticated user's own subscriptions (`mine=true`, or `channelId` matching the caller), and `0` for `subscriptions.insert` and other `subscriptions.list` filters. */
   newItemCount?: number | undefined;
-  /** The approximate number of items that the subscription points to. */
-  totalItemCount?: number | undefined;
-  /** The type of activity this subscription is for (only uploads, everything). */
+  /** The type of activity this subscription is for: `all` for all public activity or `uploads` for uploads only. `subscriptions.insert` always creates subscriptions with all public activity enabled; passing `uploads` only changes the immediate response. */
   activityType?: SubscriptionContentDetailsActivityTypeEnum | (string & {}) | undefined;
+  /** Output only. The approximate number of items that the subscription points to. */
+  totalItemCount?: number | undefined;
 }
-/** Basic details about a subscription's subscriber including title, description, channel ID and thumbnails. */
+/** Basic details about a subscription's subscriber, including title, description, channel ID, and thumbnails. */
 export interface SubscriptionSubscriberSnippet {
-  /** The channel ID of the subscriber. */
-  channelId?: string | undefined;
-  /** The description of the subscriber. */
-  description?: string | undefined;
-  /** The title of the subscriber. */
-  title?: string | undefined;
-  /** Thumbnails for this subscriber. */
+  /** Output only. Thumbnail images for the subscriber's channel. Subscriptions populate only the `default` (88x88 px), `medium` (240x240 px), and `high` (800x800 px) `url` fields without `width` or `height` values. */
   thumbnails?: ThumbnailDetails | undefined;
+  /** Output only. The ID that YouTube assigns to uniquely identify the subscriber's channel. */
+  channelId?: string | undefined;
+  /** Output only. The title of the subscriber's channel. */
+  title?: string | undefined;
+  /** Output only. The description of the subscriber's channel. */
+  description?: string | undefined;
 }
-/** A *subscription* resource contains information about a YouTube user subscription. A subscription notifies a user when new videos are added to a channel or when another user takes one of several actions on YouTube, such as uploading a video, rating a video, or commenting on a video. */
+/** Basic details about a subscription, including title, description, and thumbnails of the subscribed channel. */
+export interface SubscriptionSnippet {
+  /** The ID that YouTube uses to uniquely identify the subscriber's channel. The `snippet.resourceId` object identifies the channel that the user subscribed to. In `subscriptions.insert` requests, if this property is specified, it must match the authenticated user's channel ID. */
+  channelId?: string | undefined;
+  /** Output only. The subscription's title. */
+  title?: string | undefined;
+  /** The date and time that the subscription was created. */
+  publishedAt?: string | undefined;
+  /** Output only. A map of thumbnail images associated with the subscribed channel. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains the image URL. Subscriptions populate only the `default` (88x88 px), `medium` (240x240 px), and `high` (800x800 px) `url` fields without `width` or `height` values. */
+  thumbnails?: ThumbnailDetails | undefined;
+  /** Output only. The subscription's details. */
+  description?: string | undefined;
+  /** The `resourceId` object contains information about the channel that the user subscribed to. For subscriptions, `resourceId.kind` is always `"youtube#channel"` and `resourceId.channelId` identifies the subscribed channel (`videoId` and `playlistId` aren't used). In `subscriptions.insert` requests, `snippet.resourceId.channelId` is required. */
+  resourceId?: ResourceId | undefined;
+}
+/** A `subscription` resource contains information about a YouTube user subscription. A subscription notifies a user when new videos are added to a channel or when another user takes one of several actions on YouTube, such as uploading a video, rating a video, or commenting on a video. */
 export interface Subscription {
-  /** The ID that YouTube uses to uniquely identify the subscription. */
-  id?: string | undefined;
-  /** The snippet object contains basic details about the subscription, including its title and the channel that the user subscribed to. */
-  snippet?: SubscriptionSnippet | undefined;
-  /** The contentDetails object contains basic statistics about the subscription. */
+  /** The `contentDetails` object contains basic statistics about the subscription. */
   contentDetails?: SubscriptionContentDetails | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#subscription". */
-  kind?: string | undefined;
-  /** The subscriberSnippet object contains basic details about the subscriber. */
+  /** Output only. The `subscriberSnippet` object contains basic details about the subscriber. This object is empty (`{}`) if the subscriber doesn't have a YouTube channel. */
   subscriberSnippet?: SubscriptionSubscriberSnippet | undefined;
+  /** Output only. Etag of this resource. */
+  etag?: string | undefined;
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#subscription"`. */
+  kind?: string | undefined;
+  /** The `snippet` object contains basic details about the subscription, including its title and the channel that the user subscribed to. */
+  snippet?: SubscriptionSnippet | undefined;
+  /** Output only. The ID that YouTube uses to uniquely identify the subscription. */
+  id?: string | undefined;
 }
 export interface InsertSubscriptionsRequest extends Subscription {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. */
+  /** Required. The `part` parameter serves two purposes in this operation. It identifies the properties that the write operation sets as well as the properties that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `subscriberSnippet`. Set `part` to include `snippet`, because the request body must contain the `snippet` object. */
   part: StringList;
 }
 export interface TestItemTestItemSnippet {}
 export interface TestItem {
-  gaia?: string | undefined;
+  id?: string | undefined;
   featuredPart?: boolean | undefined;
   snippet?: TestItemTestItemSnippet | undefined;
-  id?: string | undefined;
+  gaia?: string | undefined;
   /** Etag for the resource. See https://en.wikipedia.org/wiki/HTTP_ETag. */
   etag?: string | undefined;
 }
@@ -1515,20 +1542,42 @@ export interface InsertTestsRequest extends TestItem {
   externalChannelId?: string | undefined;
   onBehalfOfContentOwnerChannel?: string | undefined;
 }
+export type ThirdPartyLinkStatusLinkStatusEnum = "unknown" | "failed" | "pending" | "linked";
+/** The third-party link status object contains information about the status of the link. */
+export interface ThirdPartyLinkStatus {
+  linkStatus?: ThirdPartyLinkStatusLinkStatusEnum | (string & {}) | undefined;
+}
 export type ChannelToAffiliateProgramLinkDetailsProgramStatusEnum =
   | "affiliateProgramStatusUnspecified"
   | "active"
   | "inactive";
 /** Information specific to a creator in an affiliate program linked to a YouTube channel. */
 export interface ChannelToAffiliateProgramLinkDetails {
+  /** Required. Google Merchant Center ID of the partner. */
+  merchantId?: string | undefined;
+  /** Optional. Timestamp when the affiliate program status was last updated. */
+  statusUpdateTime?: string | undefined;
   /** Optional. Reason for the last update of the affiliate program status. */
   statusUpdateReason?: string | undefined;
   /** Required. Affiliate program status. */
   programStatus?: ChannelToAffiliateProgramLinkDetailsProgramStatusEnum | (string & {}) | undefined;
-  /** Optional. Timestamp when the affiliate program status was last updated. */
-  statusUpdateTime?: string | undefined;
-  /** Required. Google Merchant Center ID of the partner. */
-  merchantId?: string | undefined;
+}
+export type ThirdPartyLinkSnippetTypeEnum =
+  | "linkUnspecified"
+  | "channelToStoreLink"
+  | "channelToAffiliateProgramLink";
+export type ChannelToStoreLinkDetailsBillingDetailsBillingStatusEnum =
+  | "billingStatusUnspecified"
+  | "billingStatusPending"
+  | "billingStatusActive"
+  | "billingStatusInactive";
+/** Information specific to billing. */
+export interface ChannelToStoreLinkDetailsBillingDetails {
+  /** The current billing profile status. */
+  billingStatus?:
+    | ChannelToStoreLinkDetailsBillingDetailsBillingStatusEnum
+    | (string & {})
+    | undefined;
 }
 export type ChannelToStoreLinkDetailsMerchantAffiliateProgramDetailsStatusEnum =
   | "merchantAffiliateProgramStatusUnspecified"
@@ -1543,21 +1592,12 @@ export interface ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails {
     | (string & {})
     | undefined;
 }
-export type ChannelToStoreLinkDetailsBillingDetailsBillingStatusEnum =
-  | "billingStatusUnspecified"
-  | "billingStatusPending"
-  | "billingStatusActive"
-  | "billingStatusInactive";
-/** Information specific to billing. */
-export interface ChannelToStoreLinkDetailsBillingDetails {
-  /** The current billing profile status. */
-  billingStatus?:
-    | ChannelToStoreLinkDetailsBillingDetailsBillingStatusEnum
-    | (string & {})
-    | undefined;
-}
 /** Information specific to a store on a merchandising platform linked to a YouTube channel. */
 export interface ChannelToStoreLinkDetails {
+  /** Name of the store. */
+  storeName?: string | undefined;
+  /** Information specific to billing (read-only). */
+  billingDetails?: ChannelToStoreLinkDetailsBillingDetails | undefined;
   /** Google Merchant Center id of the store. */
   merchantId?: string | undefined;
   /** Information specific to merchant affiliate program (read-only). */
@@ -1566,48 +1606,37 @@ export interface ChannelToStoreLinkDetails {
     | undefined;
   /** Landing page of the store. */
   storeUrl?: string | undefined;
-  /** Name of the store. */
-  storeName?: string | undefined;
-  /** Information specific to billing (read-only). */
-  billingDetails?: ChannelToStoreLinkDetailsBillingDetails | undefined;
 }
-export type ThirdPartyLinkSnippetTypeEnum =
-  | "linkUnspecified"
-  | "channelToStoreLink"
-  | "channelToAffiliateProgramLink";
 /** Basic information about a third party account link, including its type and type-specific information. */
 export interface ThirdPartyLinkSnippet {
   /** Information specific to a link between a channel and an affiliate program of a partner. */
   channelToAffiliateProgramLink?: ChannelToAffiliateProgramLinkDetails | undefined;
-  /** Information specific to a link between a channel and a store on a merchandising platform. */
-  channelToStoreLink?: ChannelToStoreLinkDetails | undefined;
   /** Type of the link named after the entities that are being linked. */
   type?: ThirdPartyLinkSnippetTypeEnum | (string & {}) | undefined;
-}
-export type ThirdPartyLinkStatusLinkStatusEnum = "unknown" | "failed" | "pending" | "linked";
-/** The third-party link status object contains information about the status of the link. */
-export interface ThirdPartyLinkStatus {
-  linkStatus?: ThirdPartyLinkStatusLinkStatusEnum | (string & {}) | undefined;
+  /** Information specific to a link between a channel and a store on a merchandising platform. */
+  channelToStoreLink?: ChannelToStoreLinkDetails | undefined;
 }
 /** A *third party account link* resource represents a link between a YouTube account or a channel and an account on a third-party service. */
 export interface ThirdPartyLink {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#thirdPartyLink". */
-  kind?: string | undefined;
-  /** The snippet object contains basic details about the third- party account link. */
-  snippet?: ThirdPartyLinkSnippet | undefined;
   /** The status object contains information about the status of the link. */
   status?: ThirdPartyLinkStatus | undefined;
   /** Etag of this resource */
   etag?: string | undefined;
   /** The linking_token identifies a YouTube account and channel with which the third party account is linked. */
   linkingToken?: string | Redacted.Redacted<string> | undefined;
+  /** The snippet object contains basic details about the third- party account link. */
+  snippet?: ThirdPartyLinkSnippet | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#thirdPartyLink". */
+  kind?: string | undefined;
 }
 export interface InsertThirdPartyLinksRequest extends ThirdPartyLink {
-  /** The *part* parameter specifies the thirdPartyLink resource parts that the API request and response will include. Supported values are linkingToken, status, and snippet. */
-  part: StringList;
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
+  /** The *part* parameter specifies the thirdPartyLink resource parts that the API request and response will include. Supported values are linkingToken, status, and snippet. */
+  part: StringList;
 }
+/** DEPRECATED. b/157517979: This part was never populated after it was added. However, it sees non-zero traffic because there is generated client code in the wild that refers to it [1]. We keep this field and do NOT remove it because otherwise V3 would return an error when this part gets requested [2]. [1] https://developers.google.com/resources/api-libraries/documentation/youtube/v3/csharp/latest/classGoogle_1_1Apis_1_1YouTube_1_1v3_1_1Data_1_1VideoProjectDetails.html [2] http://google3/video/youtube/src/python/servers/data_api/common.py?l=1565-1569&rcl=344141677 */
+export type VideoProjectDetails = TestItemTestItemSnippet;
 /** Rights management policy for YouTube resources. */
 export interface AccessPolicy {
   /** The value of allowed indicates whether the access to the policy is allowed or denied by default. */
@@ -1615,414 +1644,31 @@ export interface AccessPolicy {
   /** A list of region codes that identify countries where the default policy do not apply. */
   exception?: StringList | undefined;
 }
-/** Details about monetization of a YouTube Video. */
-export interface VideoMonetizationDetails {
-  /** The value of access indicates whether the video can be monetized or not. */
-  access?: AccessPolicy | undefined;
-}
-/** Information about an audio stream. */
-export interface VideoFileDetailsAudioStream {
-  /** A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor code. */
-  vendor?: string | undefined;
-  /** The audio stream's bitrate, in bits per second. */
-  bitrateBps?: string | undefined;
-  /** The audio codec that the stream uses. */
-  codec?: string | undefined;
-  /** The number of audio channels that the stream contains. */
-  channelCount?: number | undefined;
-}
-export type VideoFileDetailsAudioStreamList = Array<VideoFileDetailsAudioStream>;
-export type VideoFileDetailsVideoStreamRotationEnum =
-  | "none"
-  | "clockwise"
-  | "upsideDown"
-  | "counterClockwise"
-  | "other";
-/** Information about a video stream. */
-export interface VideoFileDetailsVideoStream {
-  /** The amount that YouTube needs to rotate the original source content to properly display the video. */
-  rotation?: VideoFileDetailsVideoStreamRotationEnum | (string & {}) | undefined;
-  /** The video stream's frame rate, in frames per second. */
-  frameRateFps?: number | undefined;
-  /** A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor code. */
-  vendor?: string | undefined;
-  /** The encoded video content's height in pixels. */
-  heightPixels?: number | undefined;
-  /** The video content's display aspect ratio, which specifies the aspect ratio in which the video should be displayed. */
-  aspectRatio?: number | undefined;
-  /** The video stream's bitrate, in bits per second. */
-  bitrateBps?: string | undefined;
-  /** The encoded video content's width in pixels. You can calculate the video's encoding aspect ratio as width_pixels / height_pixels. */
-  widthPixels?: number | undefined;
-  /** The video codec that the stream uses. */
-  codec?: string | undefined;
-}
-export type VideoFileDetailsVideoStreamList = Array<VideoFileDetailsVideoStream>;
-export type VideoFileDetailsFileTypeEnum =
-  | "video"
-  | "audio"
-  | "image"
-  | "archive"
-  | "document"
-  | "project"
-  | "other";
-/** Describes original video file properties, including technical details about audio and video streams, but also metadata information like content length, digitization time, or geotagging information. */
-export interface VideoFileDetails {
-  /** The uploaded video file's combined (video and audio) bitrate in bits per second. */
-  bitrateBps?: string | undefined;
-  /** A list of audio streams contained in the uploaded video file. Each item in the list contains detailed metadata about an audio stream. */
-  audioStreams?: VideoFileDetailsAudioStreamList | undefined;
-  /** A list of video streams contained in the uploaded video file. Each item in the list contains detailed metadata about a video stream. */
-  videoStreams?: VideoFileDetailsVideoStreamList | undefined;
-  /** The uploaded file's name. This field is present whether a video file or another type of file was uploaded. */
-  fileName?: string | undefined;
-  /** The uploaded file's type as detected by YouTube's video processing engine. Currently, YouTube only processes video files, but this field is present whether a video file or another type of file was uploaded. */
-  fileType?: VideoFileDetailsFileTypeEnum | (string & {}) | undefined;
-  /** The date and time when the uploaded video file was created. The value is specified in ISO 8601 format. Currently, the following ISO 8601 formats are supported: - Date only: YYYY-MM-DD - Naive time: YYYY-MM-DDTHH:MM:SS - Time with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM */
-  creationTime?: string | undefined;
-  /** The uploaded file's size in bytes. This field is present whether a video file or another type of file was uploaded. */
-  fileSize?: string | undefined;
-  /** The length of the uploaded video in milliseconds. */
-  durationMs?: string | undefined;
-  /** The uploaded video file's container format. */
-  container?: string | undefined;
-}
-/** Statistics about the video, such as the number of times the video was viewed or liked. */
-export interface VideoStatistics {
-  /** The number of times the video has been viewed. For all video formats (long-form, Live, and Shorts), `viewCount` counts views the moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a television screen. */
-  viewCount?: string | undefined;
-  /** The number of users who have indicated that they liked the video by giving it a positive rating. */
-  likeCount?: string | undefined;
-  /** The number of users who have indicated that they disliked the video by giving it a negative rating. */
-  dislikeCount?: string | undefined;
-  /** The number of users who currently have the video marked as a favorite video. */
-  favoriteCount?: string | undefined;
-  /** The number of comments for the video. */
-  commentCount?: string | undefined;
-}
-/** Details about the brand partner linked to the video for Creator Initiated Linking (CIL). Next ID: 6 */
-export interface BrandPartner {
-  /** Required. External Channel ID, must begin with "UC" */
-  channelId?: string | undefined;
-  /** Required. Channel handle, must begin with "@" */
-  channelHandle?: string | undefined;
-}
-/** DEPRECATED. b/157517979: This part was never populated after it was added. However, it sees non-zero traffic because there is generated client code in the wild that refers to it [1]. We keep this field and do NOT remove it because otherwise V3 would return an error when this part gets requested [2]. [1] https://developers.google.com/resources/api-libraries/documentation/youtube/v3/csharp/latest/classGoogle_1_1Apis_1_1YouTube_1_1v3_1_1Data_1_1VideoProjectDetails.html [2] http://google3/video/youtube/src/python/servers/data_api/common.py?l=1565-1569&rcl=344141677 */
-export type VideoProjectDetails = TestItemTestItemSnippet;
-/** Geographical coordinates of a point, in WGS84. */
-export interface GeoPoint {
-  /** Latitude in degrees. */
-  latitude?: number | undefined;
-  /** Longitude in degrees. */
-  longitude?: number | undefined;
-  /** Altitude above the reference ellipsoid, in meters. */
-  altitude?: number | undefined;
-}
-/** Recording information associated with the video. */
-export interface VideoRecordingDetails {
-  /** The text description of the location where the video was recorded. */
-  locationDescription?: string | undefined;
-  /** The date and time when the video was recorded. */
-  recordingDate?: string | undefined;
-  /** The geolocation information associated with the video. */
-  location?: GeoPoint | undefined;
-}
-/** Details about the live streaming metadata. */
-export interface VideoLiveStreamingDetails {
-  /** The number of viewers watching the broadcast at the time of the request. This count includes co-viewers when multiple people watch together on a television screen. The property and its value will be present if the broadcast has current viewers and the broadcast owner has not hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for a broadcast when the broadcast ends. So, this property would not identify the number of viewers watching an archived video of a live broadcast that already ended. The concurrent viewer counts that the YouTube Data API returns might differ from the processed, despammed concurrent viewer counts available through YouTube Analytics. Learn more about live streaming metrics in the [YouTube Help Center](https://support.google.com/youtube/answer/2853833). */
-  concurrentViewers?: string | undefined;
-  /** The time that the broadcast actually ended. This value will not be available until the broadcast is over. */
-  actualEndTime?: string | undefined;
-  /** The time that the broadcast actually started. This value will not be available until the broadcast begins. */
-  actualStartTime?: string | undefined;
-  /** The time that the broadcast is scheduled to begin. */
-  scheduledStartTime?: string | undefined;
-  /** The ID of the currently active live chat attached to this video. This field is filled only if the video is a currently live broadcast that has live chat. Once the broadcast transitions to complete this field will be removed and the live chat closed down. For persistent broadcasts that live chat id will no longer be tied to this video but rather to the new video being displayed at the persistent page. */
-  activeLiveChatId?: string | undefined;
-  /** The time that the broadcast is scheduled to end. If the value is empty or the property is not present, then the broadcast is scheduled to continue indefinitely. */
-  scheduledEndTime?: string | undefined;
-}
-export type VideoProcessingDetailsProcessingStatusEnum =
-  | "processing"
-  | "succeeded"
-  | "failed"
-  | "terminated";
-export type VideoProcessingDetailsProcessingFailureReasonEnum =
-  | "uploadFailed"
-  | "transcodeFailed"
-  | "streamingFailed"
-  | "other";
-/** Video processing progress and completion time estimate. */
-export interface VideoProcessingDetailsProcessingProgress {
-  /** An estimate of the total number of parts that need to be processed for the video. The number may be updated with more precise estimates while YouTube processes the video. */
-  partsTotal?: string | undefined;
-  /** The number of parts of the video that YouTube has already processed. You can estimate the percentage of the video that YouTube has already processed by calculating: 100 * parts_processed / parts_total Note that since the estimated number of parts could increase without a corresponding increase in the number of parts that have already been processed, it is possible that the calculated progress could periodically decrease while YouTube processes a video. */
-  partsProcessed?: string | undefined;
-  /** An estimate of the amount of time, in millseconds, that YouTube needs to finish processing the video. */
-  timeLeftMs?: string | undefined;
-}
-/** Describes processing status and progress and availability of some other Video resource parts. */
-export interface VideoProcessingDetails {
-  /** The video's processing status. This value indicates whether YouTube was able to process the video or if the video is still being processed. */
-  processingStatus?: VideoProcessingDetailsProcessingStatusEnum | (string & {}) | undefined;
-  /** This value indicates whether keyword (tag) suggestions are available for the video. Tags can be added to a video's metadata to make it easier for other users to find the video. You can retrieve these suggestions by requesting the suggestions part in your videos.list() request. */
-  tagSuggestionsAvailability?: string | undefined;
-  /** The reason that YouTube failed to process the video. This property will only have a value if the processingStatus property's value is failed. */
-  processingFailureReason?:
-    | VideoProcessingDetailsProcessingFailureReasonEnum
-    | (string & {})
-    | undefined;
-  /** This value indicates whether the video processing engine has generated suggestions that might improve YouTube's ability to process the the video, warnings that explain video processing problems, or errors that cause video processing problems. You can retrieve these suggestions by requesting the suggestions part in your videos.list() request. */
-  processingIssuesAvailability?: string | undefined;
-  /** This value indicates whether file details are available for the uploaded video. You can retrieve a video's file details by requesting the fileDetails part in your videos.list() request. */
-  fileDetailsAvailability?: string | undefined;
-  /** This value indicates whether video editing suggestions, which might improve video quality or the playback experience, are available for the video. You can retrieve these suggestions by requesting the suggestions part in your videos.list() request. */
-  editorSuggestionsAvailability?: string | undefined;
-  /** The processingProgress object contains information about the progress YouTube has made in processing the video. The values are really only relevant if the video's processing status is processing. */
-  processingProgress?: VideoProcessingDetailsProcessingProgress | undefined;
-  /** This value indicates whether thumbnail images have been generated for the video. */
-  thumbnailsAvailability?: string | undefined;
-}
-export type VideoAgeGatingVideoGameRatingEnum = "anyone" | "m15Plus" | "m16Plus" | "m17Plus";
-export interface VideoAgeGating {
-  /** Video game rating, if any. */
-  videoGameRating?: VideoAgeGatingVideoGameRatingEnum | (string & {}) | undefined;
-  /** Age-restricted trailers. For redband trailers and adult-rated video-games. Only users aged 18+ can view the content. The the field is true the content is restricted to viewers aged 18+. Otherwise The field won't be present. */
-  restricted?: boolean | undefined;
-  /** Indicates whether or not the video has alcoholic beverage content. Only users of legal purchasing age in a particular country, as identified by ICAP, can view the content. */
-  alcoholContent?: boolean | undefined;
-}
-export type VideoStatusUploadStatusEnum =
-  | "uploaded"
-  | "processed"
-  | "failed"
-  | "rejected"
-  | "deleted";
-export type VideoStatusFailureReasonEnum =
-  | "conversion"
-  | "invalidFile"
-  | "emptyFile"
-  | "tooSmall"
-  | "codec"
-  | "uploadAborted";
-export type VideoStatusPrivacyStatusEnum = "public" | "unlisted" | "private";
-export type VideoStatusLicenseEnum = "youtube" | "creativeCommon";
-export type VideoStatusRejectionReasonEnum =
-  | "copyright"
-  | "inappropriate"
-  | "duplicate"
-  | "termsOfUse"
-  | "uploaderAccountSuspended"
-  | "length"
-  | "claim"
-  | "uploaderAccountClosed"
-  | "trademark"
-  | "legal";
-/** Basic details about a video category, such as its localized title. Next Id: 20 */
-export interface VideoStatus {
-  selfDeclaredMadeForKids?: boolean | undefined;
-  /** The status of the uploaded video. */
-  uploadStatus?: VideoStatusUploadStatusEnum | (string & {}) | undefined;
-  /** Indicates if the video contains altered or synthetic media. */
-  containsSyntheticMedia?: boolean | undefined;
-  /** This value indicates if the extended video statistics on the watch page can be viewed by everyone. Note that the view count, likes, etc will still be visible if this is disabled. @mutable youtube.videos.insert youtube.videos.update */
-  publicStatsViewable?: boolean | undefined;
-  /** The date and time when the video is scheduled to publish. It can be set only if the privacy status of the video is private.. */
-  publishAt?: string | undefined;
-  /** This value explains why a video failed to upload. This property is only present if the `uploadStatus` property indicates that the upload failed. */
-  failureReason?: VideoStatusFailureReasonEnum | (string & {}) | undefined;
-  /** The video's privacy status. In a `videos.insert` request, if you don't specify a value for this property, the uploaded video's privacy status defaults to `public`. Videos uploaded from unverified API projects are not restricted to private viewing mode. */
-  privacyStatus?: VideoStatusPrivacyStatusEnum | (string & {}) | undefined;
-  /** This value indicates if the video can be embedded on another website. @mutable youtube.videos.insert youtube.videos.update */
-  embeddable?: boolean | undefined;
-  /** The video's license. @mutable youtube.videos.insert youtube.videos.update */
-  license?: VideoStatusLicenseEnum | (string & {}) | undefined;
-  /** This value explains why YouTube rejected an uploaded video. This property is only present if the `uploadStatus` property indicates that the upload was rejected. */
-  rejectionReason?: VideoStatusRejectionReasonEnum | (string & {}) | undefined;
-  madeForKids?: boolean | undefined;
-}
-/** Details about paid content, such as paid product placement, sponsorships or endorsement, contained in a YouTube video and a method to inform viewers of paid promotion. This data can only be retrieved by the video owner. */
-export interface VideoPaidProductPlacementDetails {
-  /** This boolean represents whether the video contains Paid Product Placement, Studio equivalent: https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png */
-  hasPaidProductPlacement?: boolean | undefined;
-}
-/** Localized versions of certain video properties (e.g. title). */
-export interface VideoLocalization {
-  /** Localized version of the video's description. */
-  description?: string | undefined;
-  /** Localized version of the video's title. */
-  title?: string | undefined;
-}
-export type VideoLocalizationMap = { [key: string]: VideoLocalization | undefined };
-export type VideoContentDetailsCaptionEnum = "true" | "false";
-export type VideoContentDetailsDefinitionEnum = "sd" | "hd";
-export type VideoContentDetailsProjectionEnum = "rectangular" | "360";
-/** DEPRECATED Region restriction of the video. */
+/** Region restriction of the video. */
 export interface VideoContentDetailsRegionRestriction {
-  /** A list of region codes that identify countries where the video is viewable. If this property is present and a country is not listed in its value, then the video is blocked from appearing in that country. If this property is present and contains an empty list, the video is blocked in all countries. */
-  allowed?: StringList | undefined;
   /** A list of region codes that identify countries where the video is blocked. If this property is present and a country is not listed in its value, then the video is viewable in that country. If this property is present and contains an empty list, the video is viewable in all countries. */
   blocked?: StringList | undefined;
+  /** A list of region codes that identify countries where the video is viewable. If this property is present and a country is not listed in its value, then the video is blocked from appearing in that country. If this property is present and contains an empty list, the video is blocked in all countries. */
+  allowed?: StringList | undefined;
 }
-export type ContentRatingKijkwijzerRatingEnum =
-  | "kijkwijzerUnspecified"
-  | "kijkwijzerAl"
-  | "kijkwijzer6"
-  | "kijkwijzer9"
-  | "kijkwijzer12"
-  | "kijkwijzer16"
-  | "kijkwijzer18"
-  | "kijkwijzerUnrated";
-export type ContentRatingFpbRatingReasonsItemEnum =
-  | "fpbRatingReasonUnspecified"
-  | "fpbBlasphemy"
-  | "fpbLanguage"
-  | "fpbNudity"
-  | "fpbPrejudice"
-  | "fpbSex"
-  | "fpbViolence"
-  | "fpbDrugs"
-  | "fpbSexualViolence"
-  | "fpbHorror"
-  | "fpbCriminalTechniques"
-  | "fpbImitativeActsTechniques";
-export type ContentRatingFpbRatingReasonsItemEnumList = Array<
-  ContentRatingFpbRatingReasonsItemEnum | (string & {})
->;
-export type ContentRatingKmrbRatingEnum =
-  | "kmrbUnspecified"
-  | "kmrbAll"
-  | "kmrb12plus"
-  | "kmrb15plus"
-  | "kmrbTeenr"
-  | "kmrbR"
-  | "kmrbUnrated";
-export type ContentRatingResorteviolenciaRatingEnum =
-  | "resorteviolenciaUnspecified"
-  | "resorteviolenciaA"
-  | "resorteviolenciaB"
-  | "resorteviolenciaC"
-  | "resorteviolenciaD"
-  | "resorteviolenciaE"
-  | "resorteviolenciaUnrated";
-export type ContentRatingMenaMpaaRatingEnum =
-  | "menaMpaaUnspecified"
-  | "menaMpaaG"
-  | "menaMpaaPg"
-  | "menaMpaaPg13"
-  | "menaMpaaR"
-  | "menaMpaaUnrated";
-export type ContentRatingEirinRatingEnum =
-  | "eirinUnspecified"
-  | "eirinG"
-  | "eirinPg12"
-  | "eirinR15plus"
-  | "eirinR18plus"
-  | "eirinUnrated";
-export type ContentRatingAgcomRatingEnum =
-  | "agcomUnspecified"
-  | "agcomT"
-  | "agcomVm14"
-  | "agcomVm18"
-  | "agcomUnrated";
-export type ContentRatingChfilmRatingEnum =
-  | "chfilmUnspecified"
-  | "chfilm0"
-  | "chfilm6"
-  | "chfilm12"
-  | "chfilm16"
-  | "chfilm18"
-  | "chfilmUnrated";
-export type ContentRatingRteRatingEnum =
-  | "rteUnspecified"
-  | "rteGa"
-  | "rteCh"
-  | "rtePs"
-  | "rteMa"
-  | "rteUnrated";
-export type ContentRatingRussiaRatingEnum =
-  | "russiaUnspecified"
-  | "russia0"
-  | "russia6"
-  | "russia12"
-  | "russia16"
-  | "russia18"
-  | "russiaUnrated";
-export type ContentRatingMpaatRatingEnum = "mpaatUnspecified" | "mpaatGb" | "mpaatRb";
-export type ContentRatingMdaRatingEnum =
-  | "mdaUnspecified"
-  | "mdaG"
-  | "mdaPg"
-  | "mdaPg13"
-  | "mdaNc16"
-  | "mdaM18"
-  | "mdaR21"
-  | "mdaUnrated";
-export type ContentRatingNfrcRatingEnum =
-  | "nfrcUnspecified"
-  | "nfrcA"
-  | "nfrcB"
-  | "nfrcC"
-  | "nfrcD"
-  | "nfrcX"
-  | "nfrcUnrated";
-export type ContentRatingMccypRatingEnum =
-  | "mccypUnspecified"
-  | "mccypA"
-  | "mccyp7"
-  | "mccyp11"
-  | "mccyp15"
-  | "mccypUnrated";
-export type ContentRatingSkfilmRatingEnum =
-  | "skfilmUnspecified"
-  | "skfilmG"
-  | "skfilmP2"
-  | "skfilmP5"
-  | "skfilmP8"
-  | "skfilmUnrated";
-export type ContentRatingKfcbRatingEnum =
-  | "kfcbUnspecified"
-  | "kfcbG"
-  | "kfcbPg"
-  | "kfcb16plus"
-  | "kfcbR"
-  | "kfcbUnrated";
-export type ContentRatingMtrcbRatingEnum =
-  | "mtrcbUnspecified"
-  | "mtrcbG"
-  | "mtrcbPg"
-  | "mtrcbR13"
-  | "mtrcbR16"
-  | "mtrcbR18"
-  | "mtrcbX"
-  | "mtrcbUnrated";
-export type ContentRatingCsaRatingEnum =
-  | "csaUnspecified"
-  | "csaT"
-  | "csa10"
-  | "csa12"
-  | "csa16"
-  | "csa18"
-  | "csaInterdiction"
-  | "csaUnrated";
-export type ContentRatingFcoRatingEnum =
-  | "fcoUnspecified"
-  | "fcoI"
-  | "fcoIia"
-  | "fcoIib"
-  | "fcoIi"
-  | "fcoIii"
-  | "fcoUnrated";
-export type ContentRatingAnatelRatingEnum =
-  | "anatelUnspecified"
-  | "anatelF"
-  | "anatelI"
-  | "anatelI7"
-  | "anatelI10"
-  | "anatelI12"
-  | "anatelR"
-  | "anatelA"
-  | "anatelUnrated";
+export type VideoContentDetailsDefinitionEnum = "sd" | "hd";
+export type VideoContentDetailsProjectionEnum = "rectangular" | "360";
+export type VideoContentDetailsCaptionEnum = "true" | "false";
+export type ContentRatingFmocRatingEnum =
+  | "fmocUnspecified"
+  | "fmocU"
+  | "fmoc10"
+  | "fmoc12"
+  | "fmoc16"
+  | "fmoc18"
+  | "fmocE"
+  | "fmocUnrated";
+export type ContentRatingEgfilmRatingEnum =
+  | "egfilmUnspecified"
+  | "egfilmGn"
+  | "egfilm18"
+  | "egfilmBn"
+  | "egfilmUnrated";
 export type ContentRatingMedietilsynetRatingEnum =
   | "medietilsynetUnspecified"
   | "medietilsynetA"
@@ -2034,32 +1680,29 @@ export type ContentRatingMedietilsynetRatingEnum =
   | "medietilsynet15"
   | "medietilsynet18"
   | "medietilsynetUnrated";
-export type ContentRatingChvrsRatingEnum =
-  | "chvrsUnspecified"
-  | "chvrsG"
-  | "chvrsPg"
-  | "chvrs14a"
-  | "chvrs18a"
-  | "chvrsR"
-  | "chvrsE"
-  | "chvrsUnrated";
-export type ContentRatingFskRatingEnum =
-  | "fskUnspecified"
-  | "fsk0"
-  | "fsk6"
-  | "fsk12"
-  | "fsk16"
-  | "fsk18"
-  | "fskUnrated";
-export type ContentRatingFmocRatingEnum =
-  | "fmocUnspecified"
-  | "fmocU"
-  | "fmoc10"
-  | "fmoc12"
-  | "fmoc16"
-  | "fmoc18"
-  | "fmocE"
-  | "fmocUnrated";
+export type ContentRatingCsaRatingEnum =
+  | "csaUnspecified"
+  | "csaT"
+  | "csa10"
+  | "csa12"
+  | "csa16"
+  | "csa18"
+  | "csaInterdiction"
+  | "csaUnrated";
+export type ContentRatingCicfRatingEnum =
+  | "cicfUnspecified"
+  | "cicfE"
+  | "cicfKtEa"
+  | "cicfKntEna"
+  | "cicfUnrated";
+export type ContentRatingNfrcRatingEnum =
+  | "nfrcUnspecified"
+  | "nfrcA"
+  | "nfrcB"
+  | "nfrcC"
+  | "nfrcD"
+  | "nfrcX"
+  | "nfrcUnrated";
 export type ContentRatingCatvRatingEnum =
   | "catvUnspecified"
   | "catvC"
@@ -2070,6 +1713,75 @@ export type ContentRatingCatvRatingEnum =
   | "catv18plus"
   | "catvUnrated"
   | "catvE";
+export type ContentRatingMccaaRatingEnum =
+  | "mccaaUnspecified"
+  | "mccaaU"
+  | "mccaaPg"
+  | "mccaa12a"
+  | "mccaa12"
+  | "mccaa14"
+  | "mccaa15"
+  | "mccaa16"
+  | "mccaa18"
+  | "mccaaUnrated";
+export type ContentRatingLsfRatingEnum =
+  | "lsfUnspecified"
+  | "lsfSu"
+  | "lsfA"
+  | "lsfBo"
+  | "lsf13"
+  | "lsfR"
+  | "lsf17"
+  | "lsfD"
+  | "lsf21"
+  | "lsfUnrated";
+export type ContentRatingCbfcRatingEnum =
+  | "cbfcUnspecified"
+  | "cbfcU"
+  | "cbfcUA"
+  | "cbfcUA7plus"
+  | "cbfcUA13plus"
+  | "cbfcUA16plus"
+  | "cbfcA"
+  | "cbfcS"
+  | "cbfcUnrated";
+export type ContentRatingAgcomRatingEnum =
+  | "agcomUnspecified"
+  | "agcomT"
+  | "agcomVm14"
+  | "agcomVm18"
+  | "agcomUnrated";
+export type ContentRatingAnatelRatingEnum =
+  | "anatelUnspecified"
+  | "anatelF"
+  | "anatelI"
+  | "anatelI7"
+  | "anatelI10"
+  | "anatelI12"
+  | "anatelR"
+  | "anatelA"
+  | "anatelUnrated";
+export type ContentRatingIfcoRatingEnum =
+  | "ifcoUnspecified"
+  | "ifcoG"
+  | "ifcoPg"
+  | "ifco12"
+  | "ifco12a"
+  | "ifco15"
+  | "ifco15a"
+  | "ifco16"
+  | "ifco18"
+  | "ifcoUnrated";
+export type ContentRatingNmcRatingEnum =
+  | "nmcUnspecified"
+  | "nmcG"
+  | "nmcPg"
+  | "nmcPg13"
+  | "nmcPg15"
+  | "nmc15plus"
+  | "nmc18plus"
+  | "nmc18tc"
+  | "nmcUnrated";
 export type ContentRatingCccRatingEnum =
   | "cccUnspecified"
   | "cccTe"
@@ -2088,6 +1800,22 @@ export type ContentRatingCceRatingEnum =
   | "cceM18"
   | "cceUnrated"
   | "cceM14";
+export type ContentRatingFpbRatingReasonsItemEnum =
+  | "fpbRatingReasonUnspecified"
+  | "fpbBlasphemy"
+  | "fpbLanguage"
+  | "fpbNudity"
+  | "fpbPrejudice"
+  | "fpbSex"
+  | "fpbViolence"
+  | "fpbDrugs"
+  | "fpbSexualViolence"
+  | "fpbHorror"
+  | "fpbCriminalTechniques"
+  | "fpbImitativeActsTechniques";
+export type ContentRatingFpbRatingReasonsItemEnumList = Array<
+  ContentRatingFpbRatingReasonsItemEnum | (string & {})
+>;
 export type ContentRatingIcaaRatingEnum =
   | "icaaUnspecified"
   | "icaaApta"
@@ -2098,6 +1826,26 @@ export type ContentRatingIcaaRatingEnum =
   | "icaa18"
   | "icaaX"
   | "icaaUnrated";
+export type ContentRatingFpbRatingEnum =
+  | "fpbUnspecified"
+  | "fpbA"
+  | "fpbPg"
+  | "fpb79Pg"
+  | "fpb1012Pg"
+  | "fpb13"
+  | "fpb16"
+  | "fpb18"
+  | "fpbX18"
+  | "fpbXx"
+  | "fpbUnrated"
+  | "fpb10";
+export type ContentRatingSkfilmRatingEnum =
+  | "skfilmUnspecified"
+  | "skfilmG"
+  | "skfilmP2"
+  | "skfilmP5"
+  | "skfilmP8"
+  | "skfilmUnrated";
 export type ContentRatingBmukkRatingEnum =
   | "bmukkUnspecified"
   | "bmukkAa"
@@ -2108,52 +1856,16 @@ export type ContentRatingBmukkRatingEnum =
   | "bmukk14"
   | "bmukk16"
   | "bmukkUnrated";
-export type ContentRatingYtRatingEnum = "ytUnspecified" | "ytAgeRestricted";
-export type ContentRatingCzfilmRatingEnum =
-  | "czfilmUnspecified"
-  | "czfilmU"
-  | "czfilm12"
-  | "czfilm14"
-  | "czfilm18"
-  | "czfilmUnrated";
-export type ContentRatingMibacRatingEnum =
-  | "mibacUnspecified"
-  | "mibacT"
-  | "mibacVap"
-  | "mibacVm6"
-  | "mibacVm12"
-  | "mibacVm14"
-  | "mibacVm16"
-  | "mibacVm18"
-  | "mibacUnrated";
-export type ContentRatingSmaisRatingEnum =
-  | "smaisUnspecified"
-  | "smaisL"
-  | "smais7"
-  | "smais12"
-  | "smais14"
-  | "smais16"
-  | "smais18"
-  | "smaisUnrated";
-export type ContentRatingRtcRatingEnum =
-  | "rtcUnspecified"
-  | "rtcAa"
-  | "rtcA"
-  | "rtcB"
-  | "rtcB15"
-  | "rtcC"
-  | "rtcD"
-  | "rtcUnrated";
-export type ContentRatingMcstRatingEnum =
-  | "mcstUnspecified"
-  | "mcstP"
-  | "mcst0"
-  | "mcstC13"
-  | "mcstC16"
-  | "mcst16plus"
-  | "mcstC18"
-  | "mcstGPg"
-  | "mcstUnrated";
+export type ContentRatingBbfcRatingEnum =
+  | "bbfcUnspecified"
+  | "bbfcU"
+  | "bbfcPg"
+  | "bbfc12a"
+  | "bbfc12"
+  | "bbfc15"
+  | "bbfc18"
+  | "bbfcR18"
+  | "bbfcUnrated";
 export type ContentRatingPefilmRatingEnum =
   | "pefilmUnspecified"
   | "pefilmPt"
@@ -2161,34 +1873,32 @@ export type ContentRatingPefilmRatingEnum =
   | "pefilm14"
   | "pefilm18"
   | "pefilmUnrated";
-export type ContentRatingLsfRatingEnum =
-  | "lsfUnspecified"
-  | "lsfSu"
-  | "lsfA"
-  | "lsfBo"
-  | "lsf13"
-  | "lsfR"
-  | "lsf17"
-  | "lsfD"
-  | "lsf21"
-  | "lsfUnrated";
-export type ContentRatingCicfRatingEnum =
-  | "cicfUnspecified"
-  | "cicfE"
-  | "cicfKtEa"
-  | "cicfKntEna"
-  | "cicfUnrated";
-export type ContentRatingEcbmctRatingEnum =
-  | "ecbmctUnspecified"
-  | "ecbmctG"
-  | "ecbmct7a"
-  | "ecbmct7plus"
-  | "ecbmct13a"
-  | "ecbmct13plus"
-  | "ecbmct15a"
-  | "ecbmct15plus"
-  | "ecbmct18plus"
-  | "ecbmctUnrated";
+export type ContentRatingMtrcbRatingEnum =
+  | "mtrcbUnspecified"
+  | "mtrcbG"
+  | "mtrcbPg"
+  | "mtrcbR13"
+  | "mtrcbR16"
+  | "mtrcbR18"
+  | "mtrcbX"
+  | "mtrcbUnrated";
+export type ContentRatingFskRatingEnum =
+  | "fskUnspecified"
+  | "fsk0"
+  | "fsk6"
+  | "fsk12"
+  | "fsk16"
+  | "fsk18"
+  | "fskUnrated";
+export type ContentRatingRcnofRatingEnum =
+  | "rcnofUnspecified"
+  | "rcnofI"
+  | "rcnofIi"
+  | "rcnofIii"
+  | "rcnofIv"
+  | "rcnofV"
+  | "rcnofVi"
+  | "rcnofUnrated";
 export type ContentRatingMocRatingEnum =
   | "mocUnspecified"
   | "mocE"
@@ -2200,6 +1910,74 @@ export type ContentRatingMocRatingEnum =
   | "mocX"
   | "mocBanned"
   | "mocUnrated";
+export type ContentRatingCatvfrRatingEnum =
+  | "catvfrUnspecified"
+  | "catvfrG"
+  | "catvfr8plus"
+  | "catvfr13plus"
+  | "catvfr16plus"
+  | "catvfr18plus"
+  | "catvfrUnrated"
+  | "catvfrE";
+export type ContentRatingMccypRatingEnum =
+  | "mccypUnspecified"
+  | "mccypA"
+  | "mccyp7"
+  | "mccyp11"
+  | "mccyp15"
+  | "mccypUnrated";
+export type ContentRatingOflcRatingEnum =
+  | "oflcUnspecified"
+  | "oflcG"
+  | "oflcPg"
+  | "oflcM"
+  | "oflcR13"
+  | "oflcR15"
+  | "oflcR16"
+  | "oflcR18"
+  | "oflcUnrated"
+  | "oflcRp13"
+  | "oflcRp16"
+  | "oflcRp18";
+export type ContentRatingMibacRatingEnum =
+  | "mibacUnspecified"
+  | "mibacT"
+  | "mibacVap"
+  | "mibacVm6"
+  | "mibacVm12"
+  | "mibacVm14"
+  | "mibacVm16"
+  | "mibacVm18"
+  | "mibacUnrated";
+export type ContentRatingGrfilmRatingEnum =
+  | "grfilmUnspecified"
+  | "grfilmK"
+  | "grfilmE"
+  | "grfilmK12"
+  | "grfilmK13"
+  | "grfilmK15"
+  | "grfilmK17"
+  | "grfilmK18"
+  | "grfilmUnrated";
+export type ContentRatingFcbmRatingEnum =
+  | "fcbmUnspecified"
+  | "fcbmU"
+  | "fcbmPg13"
+  | "fcbmP13"
+  | "fcbm18"
+  | "fcbm18sx"
+  | "fcbm18pa"
+  | "fcbm18sg"
+  | "fcbm18pl"
+  | "fcbmUnrated";
+export type ContentRatingMenaMpaaRatingEnum =
+  | "menaMpaaUnspecified"
+  | "menaMpaaG"
+  | "menaMpaaPg"
+  | "menaMpaaPg13"
+  | "menaMpaaR"
+  | "menaMpaaUnrated";
+export type ContentRatingMpaatRatingEnum = "mpaatUnspecified" | "mpaatGb" | "mpaatRb";
 export type ContentRatingTvpgRatingEnum =
   | "tvpgUnspecified"
   | "tvpgY"
@@ -2210,6 +1988,108 @@ export type ContentRatingTvpgRatingEnum =
   | "pg14"
   | "tvpgMa"
   | "tvpgUnrated";
+export type ContentRatingAcbRatingEnum =
+  | "acbUnspecified"
+  | "acbE"
+  | "acbP"
+  | "acbC"
+  | "acbG"
+  | "acbPg"
+  | "acbM"
+  | "acbMa15plus"
+  | "acbR18plus"
+  | "acbUnrated";
+export type ContentRatingKfcbRatingEnum =
+  | "kfcbUnspecified"
+  | "kfcbG"
+  | "kfcbPg"
+  | "kfcb16plus"
+  | "kfcbR"
+  | "kfcbUnrated";
+export type ContentRatingChvrsRatingEnum =
+  | "chvrsUnspecified"
+  | "chvrsG"
+  | "chvrsPg"
+  | "chvrs14a"
+  | "chvrs18a"
+  | "chvrsR"
+  | "chvrsE"
+  | "chvrsUnrated";
+export type ContentRatingIncaaRatingEnum =
+  | "incaaUnspecified"
+  | "incaaAtp"
+  | "incaaSam13"
+  | "incaaSam16"
+  | "incaaSam18"
+  | "incaaC"
+  | "incaaUnrated";
+export type ContentRatingMoctwRatingEnum =
+  | "moctwUnspecified"
+  | "moctwG"
+  | "moctwP"
+  | "moctwPg"
+  | "moctwR"
+  | "moctwUnrated"
+  | "moctwR12"
+  | "moctwR15";
+export type ContentRatingNbcRatingEnum =
+  | "nbcUnspecified"
+  | "nbcG"
+  | "nbcPg"
+  | "nbc12plus"
+  | "nbc15plus"
+  | "nbc18plus"
+  | "nbc18plusr"
+  | "nbcPu"
+  | "nbcUnrated";
+export type ContentRatingYtRatingEnum = "ytUnspecified" | "ytAgeRestricted";
+export type ContentRatingKijkwijzerRatingEnum =
+  | "kijkwijzerUnspecified"
+  | "kijkwijzerAl"
+  | "kijkwijzer6"
+  | "kijkwijzer9"
+  | "kijkwijzer12"
+  | "kijkwijzer16"
+  | "kijkwijzer18"
+  | "kijkwijzerUnrated";
+export type ContentRatingMdaRatingEnum =
+  | "mdaUnspecified"
+  | "mdaG"
+  | "mdaPg"
+  | "mdaPg13"
+  | "mdaNc16"
+  | "mdaM18"
+  | "mdaR21"
+  | "mdaUnrated";
+export type ContentRatingMcstRatingEnum =
+  | "mcstUnspecified"
+  | "mcstP"
+  | "mcst0"
+  | "mcstC13"
+  | "mcstC16"
+  | "mcst16plus"
+  | "mcstC18"
+  | "mcstGPg"
+  | "mcstUnrated";
+export type ContentRatingCncRatingEnum =
+  | "cncUnspecified"
+  | "cncT"
+  | "cnc10"
+  | "cnc12"
+  | "cnc16"
+  | "cnc18"
+  | "cncE"
+  | "cncInterdiction"
+  | "cncUnrated";
+export type ContentRatingMpaaRatingEnum =
+  | "mpaaUnspecified"
+  | "mpaaG"
+  | "mpaaPg"
+  | "mpaaPg13"
+  | "mpaaR"
+  | "mpaaNc17"
+  | "mpaaX"
+  | "mpaaUnrated";
 export type ContentRatingCscfRatingEnum =
   | "cscfUnspecified"
   | "cscfAl"
@@ -2220,16 +2100,61 @@ export type ContentRatingCscfRatingEnum =
   | "cscf16"
   | "cscf18"
   | "cscfUnrated";
-export type ContentRatingNmcRatingEnum =
-  | "nmcUnspecified"
-  | "nmcG"
-  | "nmcPg"
-  | "nmcPg13"
-  | "nmcPg15"
-  | "nmc15plus"
-  | "nmc18plus"
-  | "nmc18tc"
-  | "nmcUnrated";
+export type ContentRatingNkclvRatingEnum =
+  | "nkclvUnspecified"
+  | "nkclvU"
+  | "nkclv7plus"
+  | "nkclv12plus"
+  | "nkclv16plus"
+  | "nkclv18plus"
+  | "nkclvUnrated";
+export type ContentRatingNfvcbRatingEnum =
+  | "nfvcbUnspecified"
+  | "nfvcbG"
+  | "nfvcbPg"
+  | "nfvcb12"
+  | "nfvcb12a"
+  | "nfvcb15"
+  | "nfvcb18"
+  | "nfvcbRe"
+  | "nfvcbUnrated";
+export type ContentRatingCnaRatingEnum =
+  | "cnaUnspecified"
+  | "cnaAp"
+  | "cna12"
+  | "cna15"
+  | "cna18"
+  | "cna18plus"
+  | "cnaUnrated";
+export type ContentRatingEefilmRatingEnum =
+  | "eefilmUnspecified"
+  | "eefilmPere"
+  | "eefilmL"
+  | "eefilmMs6"
+  | "eefilmK6"
+  | "eefilmMs12"
+  | "eefilmK12"
+  | "eefilmK14"
+  | "eefilmK16"
+  | "eefilmUnrated";
+export type ContentRatingBfvcRatingEnum =
+  | "bfvcUnspecified"
+  | "bfvcG"
+  | "bfvcE"
+  | "bfvc13"
+  | "bfvc15"
+  | "bfvc18"
+  | "bfvc20"
+  | "bfvcB"
+  | "bfvcUnrated";
+export type ContentRatingChfilmRatingEnum =
+  | "chfilmUnspecified"
+  | "chfilm0"
+  | "chfilm6"
+  | "chfilm12"
+  | "chfilm16"
+  | "chfilm18"
+  | "chfilmUnrated";
 export type ContentRatingDjctqRatingReasonsItemEnum =
   | "djctqRatingReasonUnspecified"
   | "djctqViolence"
@@ -2251,19 +2176,6 @@ export type ContentRatingDjctqRatingReasonsItemEnum =
 export type ContentRatingDjctqRatingReasonsItemEnumList = Array<
   ContentRatingDjctqRatingReasonsItemEnum | (string & {})
 >;
-export type ContentRatingOflcRatingEnum =
-  | "oflcUnspecified"
-  | "oflcG"
-  | "oflcPg"
-  | "oflcM"
-  | "oflcR13"
-  | "oflcR15"
-  | "oflcR16"
-  | "oflcR18"
-  | "oflcUnrated"
-  | "oflcRp13"
-  | "oflcRp16"
-  | "oflcRp18";
 export type ContentRatingMekuRatingEnum =
   | "mekuUnspecified"
   | "mekuS"
@@ -2272,6 +2184,22 @@ export type ContentRatingMekuRatingEnum =
   | "meku16"
   | "meku18"
   | "mekuUnrated";
+export type ContentRatingFcoRatingEnum =
+  | "fcoUnspecified"
+  | "fcoI"
+  | "fcoIia"
+  | "fcoIib"
+  | "fcoIi"
+  | "fcoIii"
+  | "fcoUnrated";
+export type ContentRatingNbcplRatingEnum =
+  | "nbcplUnspecified"
+  | "nbcplI"
+  | "nbcplIi"
+  | "nbcplIii"
+  | "nbcplIv"
+  | "nbcpl18plus"
+  | "nbcplUnrated";
 export type ContentRatingSmsaRatingEnum =
   | "smsaUnspecified"
   | "smsaA"
@@ -2279,6 +2207,72 @@ export type ContentRatingSmsaRatingEnum =
   | "smsa11"
   | "smsa15"
   | "smsaUnrated";
+export type ContentRatingEirinRatingEnum =
+  | "eirinUnspecified"
+  | "eirinG"
+  | "eirinPg12"
+  | "eirinR15plus"
+  | "eirinR18plus"
+  | "eirinUnrated";
+export type ContentRatingEcbmctRatingEnum =
+  | "ecbmctUnspecified"
+  | "ecbmctG"
+  | "ecbmct7a"
+  | "ecbmct7plus"
+  | "ecbmct13a"
+  | "ecbmct13plus"
+  | "ecbmct15a"
+  | "ecbmct15plus"
+  | "ecbmct18plus"
+  | "ecbmctUnrated";
+export type ContentRatingSmaisRatingEnum =
+  | "smaisUnspecified"
+  | "smaisL"
+  | "smais7"
+  | "smais12"
+  | "smais14"
+  | "smais16"
+  | "smais18"
+  | "smaisUnrated";
+export type ContentRatingRussiaRatingEnum =
+  | "russiaUnspecified"
+  | "russia0"
+  | "russia6"
+  | "russia12"
+  | "russia16"
+  | "russia18"
+  | "russiaUnrated";
+export type ContentRatingCzfilmRatingEnum =
+  | "czfilmUnspecified"
+  | "czfilmU"
+  | "czfilm12"
+  | "czfilm14"
+  | "czfilm18"
+  | "czfilmUnrated";
+export type ContentRatingResorteviolenciaRatingEnum =
+  | "resorteviolenciaUnspecified"
+  | "resorteviolenciaA"
+  | "resorteviolenciaB"
+  | "resorteviolenciaC"
+  | "resorteviolenciaD"
+  | "resorteviolenciaE"
+  | "resorteviolenciaUnrated";
+export type ContentRatingKmrbRatingEnum =
+  | "kmrbUnspecified"
+  | "kmrbAll"
+  | "kmrb12plus"
+  | "kmrb15plus"
+  | "kmrbTeenr"
+  | "kmrbR"
+  | "kmrbUnrated";
+export type ContentRatingIlfilmRatingEnum =
+  | "ilfilmUnspecified"
+  | "ilfilmAa"
+  | "ilfilm12"
+  | "ilfilm14"
+  | "ilfilm16"
+  | "ilfilm18"
+  | "ilfilmUnrated";
 export type ContentRatingDjctqRatingEnum =
   | "djctqUnspecified"
   | "djctqL"
@@ -2304,404 +2298,221 @@ export type ContentRatingDjctqRatingEnum =
   | "djctq1418"
   | "djctq1618"
   | "djctqUnrated";
-export type ContentRatingEgfilmRatingEnum =
-  | "egfilmUnspecified"
-  | "egfilmGn"
-  | "egfilm18"
-  | "egfilmBn"
-  | "egfilmUnrated";
-export type ContentRatingRcnofRatingEnum =
-  | "rcnofUnspecified"
-  | "rcnofI"
-  | "rcnofIi"
-  | "rcnofIii"
-  | "rcnofIv"
-  | "rcnofV"
-  | "rcnofVi"
-  | "rcnofUnrated";
-export type ContentRatingMccaaRatingEnum =
-  | "mccaaUnspecified"
-  | "mccaaU"
-  | "mccaaPg"
-  | "mccaa12a"
-  | "mccaa12"
-  | "mccaa14"
-  | "mccaa15"
-  | "mccaa16"
-  | "mccaa18"
-  | "mccaaUnrated";
-export type ContentRatingNfvcbRatingEnum =
-  | "nfvcbUnspecified"
-  | "nfvcbG"
-  | "nfvcbPg"
-  | "nfvcb12"
-  | "nfvcb12a"
-  | "nfvcb15"
-  | "nfvcb18"
-  | "nfvcbRe"
-  | "nfvcbUnrated";
-export type ContentRatingCatvfrRatingEnum =
-  | "catvfrUnspecified"
-  | "catvfrG"
-  | "catvfr8plus"
-  | "catvfr13plus"
-  | "catvfr16plus"
-  | "catvfr18plus"
-  | "catvfrUnrated"
-  | "catvfrE";
-export type ContentRatingCncRatingEnum =
-  | "cncUnspecified"
-  | "cncT"
-  | "cnc10"
-  | "cnc12"
-  | "cnc16"
-  | "cnc18"
-  | "cncE"
-  | "cncInterdiction"
-  | "cncUnrated";
-export type ContentRatingGrfilmRatingEnum =
-  | "grfilmUnspecified"
-  | "grfilmK"
-  | "grfilmE"
-  | "grfilmK12"
-  | "grfilmK13"
-  | "grfilmK15"
-  | "grfilmK17"
-  | "grfilmK18"
-  | "grfilmUnrated";
-export type ContentRatingIfcoRatingEnum =
-  | "ifcoUnspecified"
-  | "ifcoG"
-  | "ifcoPg"
-  | "ifco12"
-  | "ifco12a"
-  | "ifco15"
-  | "ifco15a"
-  | "ifco16"
-  | "ifco18"
-  | "ifcoUnrated";
-export type ContentRatingAcbRatingEnum =
-  | "acbUnspecified"
-  | "acbE"
-  | "acbP"
-  | "acbC"
-  | "acbG"
-  | "acbPg"
-  | "acbM"
-  | "acbMa15plus"
-  | "acbR18plus"
-  | "acbUnrated";
-export type ContentRatingFcbmRatingEnum =
-  | "fcbmUnspecified"
-  | "fcbmU"
-  | "fcbmPg13"
-  | "fcbmP13"
-  | "fcbm18"
-  | "fcbm18sx"
-  | "fcbm18pa"
-  | "fcbm18sg"
-  | "fcbm18pl"
-  | "fcbmUnrated";
-export type ContentRatingBbfcRatingEnum =
-  | "bbfcUnspecified"
-  | "bbfcU"
-  | "bbfcPg"
-  | "bbfc12a"
-  | "bbfc12"
-  | "bbfc15"
-  | "bbfc18"
-  | "bbfcR18"
-  | "bbfcUnrated";
-export type ContentRatingNbcRatingEnum =
-  | "nbcUnspecified"
-  | "nbcG"
-  | "nbcPg"
-  | "nbc12plus"
-  | "nbc15plus"
-  | "nbc18plus"
-  | "nbc18plusr"
-  | "nbcPu"
-  | "nbcUnrated";
-export type ContentRatingIlfilmRatingEnum =
-  | "ilfilmUnspecified"
-  | "ilfilmAa"
-  | "ilfilm12"
-  | "ilfilm14"
-  | "ilfilm16"
-  | "ilfilm18"
-  | "ilfilmUnrated";
-export type ContentRatingBfvcRatingEnum =
-  | "bfvcUnspecified"
-  | "bfvcG"
-  | "bfvcE"
-  | "bfvc13"
-  | "bfvc15"
-  | "bfvc18"
-  | "bfvc20"
-  | "bfvcB"
-  | "bfvcUnrated";
-export type ContentRatingMoctwRatingEnum =
-  | "moctwUnspecified"
-  | "moctwG"
-  | "moctwP"
-  | "moctwPg"
-  | "moctwR"
-  | "moctwUnrated"
-  | "moctwR12"
-  | "moctwR15";
-export type ContentRatingEefilmRatingEnum =
-  | "eefilmUnspecified"
-  | "eefilmPere"
-  | "eefilmL"
-  | "eefilmMs6"
-  | "eefilmK6"
-  | "eefilmMs12"
-  | "eefilmK12"
-  | "eefilmK14"
-  | "eefilmK16"
-  | "eefilmUnrated";
-export type ContentRatingMpaaRatingEnum =
-  | "mpaaUnspecified"
-  | "mpaaG"
-  | "mpaaPg"
-  | "mpaaPg13"
-  | "mpaaR"
-  | "mpaaNc17"
-  | "mpaaX"
-  | "mpaaUnrated";
-export type ContentRatingFpbRatingEnum =
-  | "fpbUnspecified"
-  | "fpbA"
-  | "fpbPg"
-  | "fpb79Pg"
-  | "fpb1012Pg"
-  | "fpb13"
-  | "fpb16"
-  | "fpb18"
-  | "fpbX18"
-  | "fpbXx"
-  | "fpbUnrated"
-  | "fpb10";
-export type ContentRatingNbcplRatingEnum =
-  | "nbcplUnspecified"
-  | "nbcplI"
-  | "nbcplIi"
-  | "nbcplIii"
-  | "nbcplIv"
-  | "nbcpl18plus"
-  | "nbcplUnrated";
-export type ContentRatingCnaRatingEnum =
-  | "cnaUnspecified"
-  | "cnaAp"
-  | "cna12"
-  | "cna15"
-  | "cna18"
-  | "cna18plus"
-  | "cnaUnrated";
-export type ContentRatingCbfcRatingEnum =
-  | "cbfcUnspecified"
-  | "cbfcU"
-  | "cbfcUA"
-  | "cbfcUA7plus"
-  | "cbfcUA13plus"
-  | "cbfcUA16plus"
-  | "cbfcA"
-  | "cbfcS"
-  | "cbfcUnrated";
-export type ContentRatingIncaaRatingEnum =
-  | "incaaUnspecified"
-  | "incaaAtp"
-  | "incaaSam13"
-  | "incaaSam16"
-  | "incaaSam18"
-  | "incaaC"
-  | "incaaUnrated";
-export type ContentRatingNkclvRatingEnum =
-  | "nkclvUnspecified"
-  | "nkclvU"
-  | "nkclv7plus"
-  | "nkclv12plus"
-  | "nkclv16plus"
-  | "nkclv18plus"
-  | "nkclvUnrated";
+export type ContentRatingRtcRatingEnum =
+  | "rtcUnspecified"
+  | "rtcAa"
+  | "rtcA"
+  | "rtcB"
+  | "rtcB15"
+  | "rtcC"
+  | "rtcD"
+  | "rtcUnrated";
+export type ContentRatingRteRatingEnum =
+  | "rteUnspecified"
+  | "rteGa"
+  | "rteCh"
+  | "rtePs"
+  | "rteMa"
+  | "rteUnrated";
 /** Ratings schemes. The country-specific ratings are mostly for movies and shows. LINT.IfChange */
 export interface ContentRating {
-  /** The video's NICAM/Kijkwijzer rating from the Nederlands Instituut voor de Classificatie van Audiovisuele Media (Netherlands). */
-  kijkwijzerRating?: ContentRatingKijkwijzerRatingEnum | (string & {}) | undefined;
-  /** Reasons that explain why the video received its FPB (South Africa) rating. */
-  fpbRatingReasons?: ContentRatingFpbRatingReasonsItemEnumList | undefined;
-  /** The video's Korea Media Rating Board (U+C601U+C0C1U+BB3CU+B4F1U+AE09U+C704U+C6D0U+D68C) rating. The KMRB rates videos in South Korea. */
-  kmrbRating?: ContentRatingKmrbRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Venezuela. */
-  resorteviolenciaRating?: ContentRatingResorteviolenciaRatingEnum | (string & {}) | undefined;
-  /** The rating system for MENA countries, a clone of MPAA. It is needed to prevent titles go live w/o additional QC check, since some of them can be inappropriate for the countries at all. See b/33408548 for more details. */
-  menaMpaaRating?: ContentRatingMenaMpaaRatingEnum | (string & {}) | undefined;
-  /** The video's Eirin (U+6620U+502B) rating. Eirin is the Japanese rating system. */
-  eirinRating?: ContentRatingEirinRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Italy's Autorità per le Garanzie nelle Comunicazioni (AGCOM). */
-  agcomRating?: ContentRatingAgcomRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Switzerland. */
-  chfilmRating?: ContentRatingChfilmRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Ireland's Raidió Teilifís Éireann. */
-  rteRating?: ContentRatingRteRatingEnum | (string & {}) | undefined;
-  /** The video's National Film Registry of the Russian Federation (MKRF - Russia) rating. */
-  russiaRating?: ContentRatingRussiaRatingEnum | (string & {}) | undefined;
-  /** The rating system for trailer, DVD, and Ad in the US. See http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html. */
-  mpaatRating?: ContentRatingMpaatRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Singapore's Media Development Authority (MDA) and, specifically, it's Board of Film Censors (BFC). */
-  mdaRating?: ContentRatingMdaRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Bulgarian National Film Center. */
-  nfrcRating?: ContentRatingNfrcRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Danish Film Institute's (Det Danske Filminstitut) Media Council for Children and Young People. */
-  mccypRating?: ContentRatingMccypRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Slovakia. */
-  skfilmRating?: ContentRatingSkfilmRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Kenya Film Classification Board. */
-  kfcbRating?: ContentRatingKfcbRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Movie and Television Review and Classification Board (Philippines). */
-  mtrcbRating?: ContentRatingMtrcbRatingEnum | (string & {}) | undefined;
-  /** The video's rating from France's Conseil supérieur de l'audiovisuel, which rates broadcast content. */
-  csaRating?: ContentRatingCsaRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Hong Kong's Office for Film, Newspaper and Article Administration. */
-  fcoRating?: ContentRatingFcoRatingEnum | (string & {}) | undefined;
-  /** The video's Anatel (Asociación Nacional de Televisión) rating for Chilean television. */
-  anatelRating?: ContentRatingAnatelRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Medietilsynet, the Norwegian Media Authority. */
-  medietilsynetRating?: ContentRatingMedietilsynetRatingEnum | (string & {}) | undefined;
-  /** The video's Canadian Home Video Rating System (CHVRS) rating. */
-  chvrsRating?: ContentRatingChvrsRatingEnum | (string & {}) | undefined;
-  /** The video's Freiwillige Selbstkontrolle der Filmwirtschaft (FSK - Germany) rating. */
-  fskRating?: ContentRatingFskRatingEnum | (string & {}) | undefined;
-  /** This property has been deprecated. Use the contentDetails.contentRating.cncRating instead. */
+  /** Deprecated: As of November 4, 2015, use `contentDetails.contentRating.cncRating` instead. The video's Centre national du cinéma et de l'image animée (French Ministry of Culture) rating. */
   fmocRating?: ContentRatingFmocRatingEnum | (string & {}) | undefined;
-  /** Rating system for Canadian TV - Canadian TV Classification System The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian English-language broadcasts. For more information, see the Canadian Broadcast Standards Council website. */
-  catvRating?: ContentRatingCatvRatingEnum | (string & {}) | undefined;
-  /** The video's Consejo de Calificación Cinematográfica (Chile) rating. */
-  cccRating?: ContentRatingCccRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Portugal's Comissão de Classificação de Espect´culos. */
-  cceRating?: ContentRatingCceRatingEnum | (string & {}) | undefined;
-  /** The video's Instituto de la Cinematografía y de las Artes Audiovisuales (ICAA - Spain) rating. */
-  icaaRating?: ContentRatingIcaaRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Austrian Board of Media Classification (Bundesministerium für Unterricht, Kunst und Kultur). */
-  bmukkRating?: ContentRatingBmukkRatingEnum | (string & {}) | undefined;
-  /** A rating that YouTube uses to identify age-restricted content. */
-  ytRating?: ContentRatingYtRatingEnum | (string & {}) | undefined;
-  /** The video's rating in the Czech Republic. */
-  czfilmRating?: ContentRatingCzfilmRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Ministero dei Beni e delle Attività Culturali e del Turismo (Italy). */
-  mibacRating?: ContentRatingMibacRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Iceland. */
-  smaisRating?: ContentRatingSmaisRatingEnum | (string & {}) | undefined;
-  /** The video's General Directorate of Radio, Television and Cinematography (Mexico) rating. */
-  rtcRating?: ContentRatingRtcRatingEnum | (string & {}) | undefined;
-  /** The video's rating system for Vietnam - MCST */
-  mcstRating?: ContentRatingMcstRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Peru. */
-  pefilmRating?: ContentRatingPefilmRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Indonesia's Lembaga Sensor Film. */
-  lsfRating?: ContentRatingLsfRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Commission de Contrôle des Films (Belgium). */
-  cicfRating?: ContentRatingCicfRatingEnum | (string & {}) | undefined;
-  /** Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and Tourism */
-  ecbmctRating?: ContentRatingEcbmctRatingEnum | (string & {}) | undefined;
-  /** The video's Ministerio de Cultura (Colombia) rating. */
-  mocRating?: ContentRatingMocRatingEnum | (string & {}) | undefined;
-  /** The video's TV Parental Guidelines (TVPG) rating. */
-  tvpgRating?: ContentRatingTvpgRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Luxembourg's Commission de surveillance de la classification des films (CSCF). */
-  cscfRating?: ContentRatingCscfRatingEnum | (string & {}) | undefined;
-  /** The National Media Council ratings system for United Arab Emirates. */
-  nmcRating?: ContentRatingNmcRatingEnum | (string & {}) | undefined;
-  /** Reasons that explain why the video received its DJCQT (Brazil) rating. */
-  djctqRatingReasons?: ContentRatingDjctqRatingReasonsItemEnumList | undefined;
-  /** The video's Office of Film and Literature Classification (OFLC - New Zealand) rating. */
-  oflcRating?: ContentRatingOflcRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Finland's Kansallinen Audiovisuaalinen Instituutti (National Audiovisual Institute). */
-  mekuRating?: ContentRatingMekuRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Statens medieråd (Sweden's National Media Council). */
-  smsaRating?: ContentRatingSmsaRatingEnum | (string & {}) | undefined;
-  /** The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCQT - Brazil) rating. */
-  djctqRating?: ContentRatingDjctqRatingEnum | (string & {}) | undefined;
   /** The video's rating in Egypt. */
   egfilmRating?: ContentRatingEgfilmRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Hungarian Nemzeti Filmiroda, the Rating Committee of the National Office of Film. */
-  rcnofRating?: ContentRatingRcnofRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Medietilsynet, the Norwegian Media Authority. */
+  medietilsynetRating?: ContentRatingMedietilsynetRatingEnum | (string & {}) | undefined;
+  /** The video's rating from France's Conseil supérieur de l'audiovisuel, which rates broadcast content. */
+  csaRating?: ContentRatingCsaRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Commission de Contrôle des Films (Belgium). */
+  cicfRating?: ContentRatingCicfRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the [Bulgarian National Film Center](https://www.nfc.bg/). */
+  nfrcRating?: ContentRatingNfrcRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian English-language broadcasts. For more information, see the [Canadian Broadcast Standards Council](https://www.cbsc.ca/tools/ratings-classifications) website. */
+  catvRating?: ContentRatingCatvRatingEnum | (string & {}) | undefined;
   /** The video's rating from Malta's Film Age-Classification Board. */
   mccaaRating?: ContentRatingMccaaRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Nigeria's National Film and Video Censors Board. */
-  nfvcbRating?: ContentRatingNfvcbRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian French-language broadcasts. For more information, see the Canadian Broadcast Standards Council website. */
-  catvfrRating?: ContentRatingCatvfrRatingEnum | (string & {}) | undefined;
-  /** Rating system in France - Commission de classification cinematographique */
-  cncRating?: ContentRatingCncRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Greece. */
-  grfilmRating?: ContentRatingGrfilmRatingEnum | (string & {}) | undefined;
-  /** The video's Irish Film Classification Office (IFCO - Ireland) rating. See the IFCO website for more information. */
-  ifcoRating?: ContentRatingIfcoRatingEnum | (string & {}) | undefined;
-  /** The video's Australian Classification Board (ACB) or Australian Communications and Media Authority (ACMA) rating. ACMA ratings are used to classify children's television programming. */
-  acbRating?: ContentRatingAcbRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Malaysia's Film Censorship Board. */
-  fcbmRating?: ContentRatingFcbmRatingEnum | (string & {}) | undefined;
-  /** The video's British Board of Film Classification (BBFC) rating. */
-  bbfcRating?: ContentRatingBbfcRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Maldives National Bureau of Classification. */
-  nbcRating?: ContentRatingNbcRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Israel. */
-  ilfilmRating?: ContentRatingIlfilmRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Thailand's Board of Film and Video Censors. */
-  bfvcRating?: ContentRatingBfvcRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Taiwan's Ministry of Culture (U+6587U+5316U+90E8). */
-  moctwRating?: ContentRatingMoctwRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Estonia. */
-  eefilmRating?: ContentRatingEefilmRatingEnum | (string & {}) | undefined;
-  /** The video's Motion Picture Association of America (MPAA) rating. */
-  mpaaRating?: ContentRatingMpaaRatingEnum | (string & {}) | undefined;
-  /** The video's rating from South Africa's Film and Publication Board. */
-  fpbRating?: ContentRatingFpbRatingEnum | (string & {}) | undefined;
-  /** The video's rating in Poland. */
-  nbcplRating?: ContentRatingNbcplRatingEnum | (string & {}) | undefined;
-  /** The video's rating from Romania's CONSILIUL NATIONAL AL AUDIOVIZUALULUI (CNA). */
-  cnaRating?: ContentRatingCnaRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Indonesia's Lembaga Sensor Film. */
+  lsfRating?: ContentRatingLsfRatingEnum | (string & {}) | undefined;
   /** The video's Central Board of Film Certification (CBFC - India) rating. */
   cbfcRating?: ContentRatingCbfcRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Italy's Autorità per le Garanzie nelle Comunicazioni (AGCOM). */
+  agcomRating?: ContentRatingAgcomRatingEnum | (string & {}) | undefined;
+  /** The video's Anatel (Asociación Nacional de Televisión) rating for Chilean television. */
+  anatelRating?: ContentRatingAnatelRatingEnum | (string & {}) | undefined;
+  /** The video's Irish Film Classification Office (IFCO - Ireland) rating. See the [IFCO](https://www.ifco.ie/) website for more information. */
+  ifcoRating?: ContentRatingIfcoRatingEnum | (string & {}) | undefined;
+  /** The National Media Council ratings system for United Arab Emirates. */
+  nmcRating?: ContentRatingNmcRatingEnum | (string & {}) | undefined;
+  /** The video's Consejo de Calificación Cinematográfica (Chile) rating. */
+  cccRating?: ContentRatingCccRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Portugal's Comissão de Classificação de Espectáculos. */
+  cceRating?: ContentRatingCceRatingEnum | (string & {}) | undefined;
+  /** Reasons that explain why the video received its FPB (South Africa) rating. */
+  fpbRatingReasons?: ContentRatingFpbRatingReasonsItemEnumList | undefined;
+  /** The video's Instituto de la Cinematografía y de las Artes Audiovisuales (ICAA - Spain) rating. */
+  icaaRating?: ContentRatingIcaaRatingEnum | (string & {}) | undefined;
+  /** The video's rating from South Africa's Film and Publication Board. */
+  fpbRating?: ContentRatingFpbRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Slovakia. */
+  skfilmRating?: ContentRatingSkfilmRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Austrian Board of Media Classification (Bundesministerium für Unterricht, Kunst und Kultur). */
+  bmukkRating?: ContentRatingBmukkRatingEnum | (string & {}) | undefined;
+  /** The video's British Board of Film Classification (BBFC) rating. */
+  bbfcRating?: ContentRatingBbfcRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Peru. */
+  pefilmRating?: ContentRatingPefilmRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Movie and Television Review and Classification Board (Philippines). */
+  mtrcbRating?: ContentRatingMtrcbRatingEnum | (string & {}) | undefined;
+  /** The video's Freiwillige Selbstkontrolle der Filmwirtschaft (FSK - Germany) rating. */
+  fskRating?: ContentRatingFskRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Hungarian Nemzeti Filmiroda, the Rating Committee of the National Office of Film. */
+  rcnofRating?: ContentRatingRcnofRatingEnum | (string & {}) | undefined;
+  /** The video's Ministerio de Cultura (Colombia) rating. */
+  mocRating?: ContentRatingMocRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian French-language broadcasts. For more information, see the [Canadian Broadcast Standards Council](https://www.cbsc.ca/fr/les-outils/classifications) website. */
+  catvfrRating?: ContentRatingCatvfrRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Danish Film Institute's (Det Danske Filminstitut) Media Council for Children and Young People. */
+  mccypRating?: ContentRatingMccypRatingEnum | (string & {}) | undefined;
+  /** The video's Office of Film and Literature Classification (OFLC - New Zealand) rating. */
+  oflcRating?: ContentRatingOflcRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Ministero dei Beni e delle Attività Culturali e del Turismo (Italy). */
+  mibacRating?: ContentRatingMibacRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Greece. */
+  grfilmRating?: ContentRatingGrfilmRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Malaysia's Film Censorship Board. */
+  fcbmRating?: ContentRatingFcbmRatingEnum | (string & {}) | undefined;
+  /** The rating system for MENA countries, a clone of MPAA. */
+  menaMpaaRating?: ContentRatingMenaMpaaRatingEnum | (string & {}) | undefined;
+  /** The rating system for trailer, DVD, and Ad in the US. See [US MPAAT Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html). */
+  mpaatRating?: ContentRatingMpaatRatingEnum | (string & {}) | undefined;
+  /** The video's TV Parental Guidelines (TVPG) rating. */
+  tvpgRating?: ContentRatingTvpgRatingEnum | (string & {}) | undefined;
+  /** The video's Australian Classification Board (ACB) or Australian Communications and Media Authority (ACMA) rating. ACMA ratings are used to classify children's television programming. */
+  acbRating?: ContentRatingAcbRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Kenya Film Classification Board. */
+  kfcbRating?: ContentRatingKfcbRatingEnum | (string & {}) | undefined;
+  /** The video's Canadian Home Video Rating System (CHVRS) rating. */
+  chvrsRating?: ContentRatingChvrsRatingEnum | (string & {}) | undefined;
   /** The video's INCAA (Instituto Nacional de Cine y Artes Audiovisuales - Argentina) rating. */
   incaaRating?: ContentRatingIncaaRatingEnum | (string & {}) | undefined;
-  /** The video's rating from the Nacionãlais Kino centrs (National Film Centre of Latvia). */
+  /** The video's rating from Taiwan's Ministry of Culture (U+6587U+5316U+90E8). */
+  moctwRating?: ContentRatingMoctwRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the Maldives National Bureau of Classification. */
+  nbcRating?: ContentRatingNbcRatingEnum | (string & {}) | undefined;
+  /** A rating that YouTube uses to identify age-restricted content. */
+  ytRating?: ContentRatingYtRatingEnum | (string & {}) | undefined;
+  /** The video's NICAM/Kijkwijzer rating from the Nederlands Instituut voor de Classificatie van Audiovisuele Media (Netherlands). */
+  kijkwijzerRating?: ContentRatingKijkwijzerRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Singapore's Media Development Authority (MDA) and, specifically, its Board of Film Censors (BFC). */
+  mdaRating?: ContentRatingMdaRatingEnum | (string & {}) | undefined;
+  /** The video's rating system for Vietnam - MCST. */
+  mcstRating?: ContentRatingMcstRatingEnum | (string & {}) | undefined;
+  /** Rating system in France - Commission de classification cinématographique. */
+  cncRating?: ContentRatingCncRatingEnum | (string & {}) | undefined;
+  /** The video's Motion Picture Association of America (MPAA) rating. */
+  mpaaRating?: ContentRatingMpaaRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Luxembourg's Commission de surveillance de la classification des films (CSCF). */
+  cscfRating?: ContentRatingCscfRatingEnum | (string & {}) | undefined;
+  /** The video's rating from the NacionU+0101lais Kino centrs (National Film Centre of Latvia). */
   nkclvRating?: ContentRatingNkclvRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Nigeria's National Film and Video Censors Board. */
+  nfvcbRating?: ContentRatingNfvcbRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Romania's CONSILIUL NATIONAL AL AUDIOVIZUALULUI (CNA). */
+  cnaRating?: ContentRatingCnaRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Estonia. */
+  eefilmRating?: ContentRatingEefilmRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Thailand's Board of Film and Video Censors. */
+  bfvcRating?: ContentRatingBfvcRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Switzerland. */
+  chfilmRating?: ContentRatingChfilmRatingEnum | (string & {}) | undefined;
+  /** Reasons that explain why the video received its DJCTQ (Brazil) rating. */
+  djctqRatingReasons?: ContentRatingDjctqRatingReasonsItemEnumList | undefined;
+  /** The video's rating from Finland's Kansallinen Audiovisuaalinen Instituutti (National Audiovisual Institute). */
+  mekuRating?: ContentRatingMekuRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Hong Kong's Office for Film, Newspaper and Article Administration. */
+  fcoRating?: ContentRatingFcoRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Poland. */
+  nbcplRating?: ContentRatingNbcplRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Statens medieråd (Sweden's National Media Council). */
+  smsaRating?: ContentRatingSmsaRatingEnum | (string & {}) | undefined;
+  /** The video's Eirin (U+6620U+502B) rating. Eirin is the Japanese rating system. */
+  eirinRating?: ContentRatingEirinRatingEnum | (string & {}) | undefined;
+  /** Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and Tourism. */
+  ecbmctRating?: ContentRatingEcbmctRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Iceland. */
+  smaisRating?: ContentRatingSmaisRatingEnum | (string & {}) | undefined;
+  /** The video's National Film Registry of the Russian Federation (MKRF - Russia) rating. */
+  russiaRating?: ContentRatingRussiaRatingEnum | (string & {}) | undefined;
+  /** The video's rating in the Czech Republic. */
+  czfilmRating?: ContentRatingCzfilmRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Venezuela. */
+  resorteviolenciaRating?: ContentRatingResorteviolenciaRatingEnum | (string & {}) | undefined;
+  /** The video's Korea Media Rating Board (U+C601U+C0C1U+BB3CU+B4F1U+AE09U+C704U+C6D0U+D68C) rating. The KMRB rates videos in South Korea. */
+  kmrbRating?: ContentRatingKmrbRatingEnum | (string & {}) | undefined;
+  /** The video's rating in Israel. */
+  ilfilmRating?: ContentRatingIlfilmRatingEnum | (string & {}) | undefined;
+  /** The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCTQ - Brazil) rating. */
+  djctqRating?: ContentRatingDjctqRatingEnum | (string & {}) | undefined;
+  /** The video's General Directorate of Radio, Television and Cinematography (Mexico) rating. */
+  rtcRating?: ContentRatingRtcRatingEnum | (string & {}) | undefined;
+  /** The video's rating from Ireland's Raidió Teilifís Éireann. */
+  rteRating?: ContentRatingRteRatingEnum | (string & {}) | undefined;
 }
 /** Details about the content of a YouTube Video. */
 export interface VideoContentDetails {
-  /** The value of captions indicates whether the video has captions or not. */
-  caption?: VideoContentDetailsCaptionEnum | (string & {}) | undefined;
-  /** The length of the video. The tag value is an ISO 8601 duration in the format PT#M#S, in which the letters PT indicate that the value specifies a period of time, and the letters M and S refer to length in minutes and seconds, respectively. The # characters preceding the M and S letters are both integers that specify the number of minutes (or seconds) of the video. For example, a value of PT15M51S indicates that the video is 15 minutes and 51 seconds long. */
+  /** The `countryRestriction` object contains information about the countries where a video is (or is not) viewable. */
+  countryRestriction?: AccessPolicy | undefined;
+  /** The length of the video. The value is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration. For a video at least one minute long and less than one hour long, the duration is formatted as `PT#M#S` (`PT` indicates a period of time, and `M` and `S` specify minutes and seconds; for example, `PT15M51S`). For videos at least one hour long, the format is `PT#H#M#S`. For videos at least one day long, the format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts with zero duration return `P0D`, and upcoming or active live premieres omit this property. The returned duration might differ slightly (for example, by 1 second) from the actual playback duration due to transcoding and encoding differences. */
   duration?: string | undefined;
-  /** Indicates whether the video uploader has provided a custom thumbnail image for the video. This property is only visible to the video uploader. */
-  hasCustomThumbnail?: boolean | undefined;
-  /** The value of definition indicates whether the video is available in high definition or only in standard definition. */
+  /** The `regionRestriction` object contains information about the countries where a video is (or is not) viewable. The object contains either `contentDetails.regionRestriction.allowed` or `contentDetails.regionRestriction.blocked`. */
+  regionRestriction?: VideoContentDetailsRegionRestriction | undefined;
+  /** Indicates whether the video is available in high definition (`hd`) or only in standard definition (`sd`). */
   definition?: VideoContentDetailsDefinitionEnum | (string & {}) | undefined;
+  /** Indicates whether the video is available in 3D or in 2D. Valid values are `2d` and `3d`. */
+  dimension?: string | undefined;
   /** Specifies the projection format of the video. */
   projection?: VideoContentDetailsProjectionEnum | (string & {}) | undefined;
-  /** The regionRestriction object contains information about the countries where a video is (or is not) viewable. The object will contain either the contentDetails.regionRestriction.allowed property or the contentDetails.regionRestriction.blocked property. */
-  regionRestriction?: VideoContentDetailsRegionRestriction | undefined;
-  /** The value of is_license_content indicates whether the video is licensed content. */
+  /** Indicates whether the video uploader has provided a custom thumbnail image for the video. This property is only visible to the video uploader. */
+  hasCustomThumbnail?: boolean | undefined;
+  /** Indicates whether captions are available for the video. */
+  caption?: VideoContentDetailsCaptionEnum | (string & {}) | undefined;
+  /** Indicates whether the video represents licensed content, meaning that the content was uploaded to a channel linked to a YouTube content partner and then claimed by that partner. */
   licensedContent?: boolean | undefined;
-  /** The countryRestriction object contains information about the countries where a video is (or is not) viewable. */
-  countryRestriction?: AccessPolicy | undefined;
   /** Specifies the ratings that the video received under various rating schemes. */
   contentRating?: ContentRating | undefined;
-  /** The value of dimension indicates whether the video is available in 3D or in 2D. */
-  dimension?: string | undefined;
 }
-export type VideoSuggestionsProcessingErrorsItemEnum =
-  | "audioFile"
-  | "imageFile"
-  | "projectFile"
-  | "notAVideoFile"
-  | "docFile"
-  | "archiveFile"
-  | "unsupportedSpatialAudioLayout";
-export type VideoSuggestionsProcessingErrorsItemEnumList = Array<
-  VideoSuggestionsProcessingErrorsItemEnum | (string & {})
+/** Details about the live streaming metadata. */
+export interface VideoLiveStreamingDetails {
+  /** The ID of the active live chat attached to this video. This field is populated only if the video is an active live broadcast with live chat enabled. Once the broadcast transitions to complete, this field is removed and the live chat closes. For persistent broadcasts, the live chat ID is no longer tied to this video, and instead moves to the new video displayed on the persistent page. */
+  activeLiveChatId?: string | undefined;
+  /** The number of viewers watching the broadcast at the time of the request. This count includes co-viewers when multiple people watch together on a television screen. The property and its value are present if the broadcast has active viewers and the broadcast owner hasn't hidden the viewcount for the video. YouTube stops tracking concurrent viewers when a broadcast ends, so this property isn't present for archived videos of completed broadcasts. The concurrent viewer counts that the YouTube Data API returns might differ from the processed, despammed concurrent viewer counts available through YouTube Analytics. Learn more about live streaming metrics in the [YouTube Help Center](https://support.google.com/youtube/answer/2853833). */
+  concurrentViewers?: string | undefined;
+  /** The time that the broadcast actually ended. This value will not be available until the broadcast is over. */
+  actualEndTime?: string | undefined;
+  /** The time that the broadcast is scheduled to end. If the value is empty or the property is not present, then the broadcast is scheduled to continue indefinitely. */
+  scheduledEndTime?: string | undefined;
+  /** The time that the broadcast is scheduled to begin. */
+  scheduledStartTime?: string | undefined;
+  /** The time that the broadcast actually started. This value will not be available until the broadcast begins. */
+  actualStartTime?: string | undefined;
+}
+/** Player to be used for a video playback. */
+export interface VideoPlayer {
+  /** The width of the embedded player returned in `player.embedHtml`. Returned only if the request specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and the video's aspect ratio is known. */
+  embedWidth?: string | undefined;
+  /** An `` tag that embeds a player that plays the video. * If the request specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), the embedded player scales proportionally to fit within those dimensions. * If the video's aspect ratio is unknown, the embedded player defaults to a 4:3 format. */
+  embedHtml?: string | undefined;
+  /** The height of the embedded player returned in `player.embedHtml`. Returned only if the request specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and the video's aspect ratio is known. */
+  embedHeight?: string | undefined;
+}
+export type VideoSuggestionsEditorSuggestionsItemEnum =
+  | "videoAutoLevels"
+  | "videoStabilize"
+  | "videoCrop"
+  | "audioQuietAudioSwap";
+export type VideoSuggestionsEditorSuggestionsItemEnumList = Array<
+  VideoSuggestionsEditorSuggestionsItemEnum | (string & {})
 >;
 export type VideoSuggestionsProcessingWarningsItemEnum =
   | "unknownContainer"
@@ -2719,14 +2530,14 @@ export type VideoSuggestionsProcessingWarningsItemEnum =
 export type VideoSuggestionsProcessingWarningsItemEnumList = Array<
   VideoSuggestionsProcessingWarningsItemEnum | (string & {})
 >;
-export type VideoSuggestionsEditorSuggestionsItemEnum =
-  | "videoAutoLevels"
-  | "videoStabilize"
-  | "videoCrop"
-  | "audioQuietAudioSwap";
-export type VideoSuggestionsEditorSuggestionsItemEnumList = Array<
-  VideoSuggestionsEditorSuggestionsItemEnum | (string & {})
->;
+/** A single tag suggestion with its relevance information. */
+export interface VideoSuggestionsTagSuggestion {
+  /** The keyword tag suggested for the video. */
+  tag?: string | undefined;
+  /** A set of category name strings (such as `MUSIC` or `GAMING`) for which the tag is relevant. You can use this information to display appropriate tag suggestions based on the video category that the video uploader associates with the video. By default, tag suggestions are relevant for all categories if there are no restricts defined for the keyword. */
+  categoryRestricts?: StringList | undefined;
+}
+export type VideoSuggestionsTagSuggestionList = Array<VideoSuggestionsTagSuggestion>;
 export type VideoSuggestionsProcessingHintsItemEnum =
   | "nonStreamableMov"
   | "sendBestQualityVideo"
@@ -2737,258 +2548,366 @@ export type VideoSuggestionsProcessingHintsItemEnum =
 export type VideoSuggestionsProcessingHintsItemEnumList = Array<
   VideoSuggestionsProcessingHintsItemEnum | (string & {})
 >;
-/** A single tag suggestion with its relevance information. */
-export interface VideoSuggestionsTagSuggestion {
-  /** The keyword tag suggested for the video. */
-  tag?: string | undefined;
-  /** A set of video categories for which the tag is relevant. You can use this information to display appropriate tag suggestions based on the video category that the video uploader associates with the video. By default, tag suggestions are relevant for all categories if there are no restricts defined for the keyword. */
-  categoryRestricts?: StringList | undefined;
-}
-export type VideoSuggestionsTagSuggestionList = Array<VideoSuggestionsTagSuggestion>;
+export type VideoSuggestionsProcessingErrorsItemEnum =
+  | "audioFile"
+  | "imageFile"
+  | "projectFile"
+  | "notAVideoFile"
+  | "docFile"
+  | "archiveFile"
+  | "unsupportedSpatialAudioLayout";
+export type VideoSuggestionsProcessingErrorsItemEnumList = Array<
+  VideoSuggestionsProcessingErrorsItemEnum | (string & {})
+>;
 /** Specifies suggestions on how to improve video content, including encoding hints, tag suggestions, and editor suggestions. */
 export interface VideoSuggestions {
-  /** A list of errors that will prevent YouTube from successfully processing the uploaded video video. These errors indicate that, regardless of the video's current processing status, eventually, that status will almost certainly be failed. */
-  processingErrors?: VideoSuggestionsProcessingErrorsItemEnumList | undefined;
-  /** A list of reasons why YouTube may have difficulty transcoding the uploaded video or that might result in an erroneous transcoding. These warnings are generated before YouTube actually processes the uploaded video file. In addition, they identify issues that are unlikely to cause the video processing to fail but that might cause problems such as sync issues, video artifacts, or a missing audio track. */
-  processingWarnings?: VideoSuggestionsProcessingWarningsItemEnumList | undefined;
   /** A list of video editing operations that might improve the video quality or playback experience of the uploaded video. */
   editorSuggestions?: VideoSuggestionsEditorSuggestionsItemEnumList | undefined;
-  /** A list of suggestions that may improve YouTube's ability to process the video. */
-  processingHints?: VideoSuggestionsProcessingHintsItemEnumList | undefined;
+  /** A list of reasons why YouTube might have difficulty transcoding the uploaded video or that might result in an erroneous transcoding. These warnings are generated before YouTube processes the uploaded video file, and identify issues that don't necessarily indicate that video processing will fail, though they might cause problems such as sync issues, video artifacts, or a missing audio track. */
+  processingWarnings?: VideoSuggestionsProcessingWarningsItemEnumList | undefined;
   /** A list of keyword tags that could be added to the video's metadata to increase the likelihood that users will locate your video when searching or browsing on YouTube. */
   tagSuggestions?: VideoSuggestionsTagSuggestionList | undefined;
+  /** A list of suggestions that may improve YouTube's ability to process the video. */
+  processingHints?: VideoSuggestionsProcessingHintsItemEnumList | undefined;
+  /** A list of errors that will prevent YouTube from successfully processing the uploaded video. These errors indicate that, regardless of the video's `processingDetails.processingStatus` value, that status will almost certainly become `failed`. */
+  processingErrors?: VideoSuggestionsProcessingErrorsItemEnumList | undefined;
 }
-/** Player to be used for a video playback. */
-export interface VideoPlayer {
-  /** The embed width */
-  embedWidth?: string | undefined;
-  /** An <iframe> tag that embeds a player that will play the video. */
-  embedHtml?: string | undefined;
-  embedHeight?: string | undefined;
+/** Geographical coordinates of a point, in WGS84. */
+export interface GeoPoint {
+  /** Latitude in degrees. */
+  latitude?: number | undefined;
+  /** Longitude in degrees. */
+  longitude?: number | undefined;
+  /** Altitude above the reference ellipsoid, in meters. */
+  altitude?: number | undefined;
 }
-export type VideoSnippetLiveBroadcastContentEnum = "none" | "upcoming" | "live" | "completed";
-/** Basic details about a video, including title, description, uploader, thumbnails and category. */
-export interface VideoSnippet {
-  /** The language of the videos's default snippet. */
-  defaultLanguage?: string | undefined;
-  /** The date and time when the video was uploaded. */
-  publishedAt?: string | undefined;
-  /** A list of keyword tags associated with the video. Tags may contain spaces. */
-  tags?: StringList | undefined;
-  /** The YouTube [video category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list) associated with the video. */
-  categoryId?: string | undefined;
-  /** A map of thumbnail images associated with the video. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
-  thumbnails?: ThumbnailDetails | undefined;
-  /** The video's title. @mutable youtube.videos.insert youtube.videos.update */
-  title?: string | undefined;
-  /** The default_audio_language property specifies the language spoken in the video's default audio track. */
-  defaultAudioLanguage?: string | undefined;
-  /** Localized snippet selected with the hl parameter. If no such localization exists, this field is populated with the default snippet. (Read-only) */
-  localized?: VideoLocalization | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel that the video was uploaded to. */
-  channelId?: string | undefined;
-  /** Indicates if the video is an upcoming/active live broadcast. Or it's "none" if the video is not an upcoming/active live broadcast. */
-  liveBroadcastContent?: VideoSnippetLiveBroadcastContentEnum | (string & {}) | undefined;
-  /** Channel title for the channel that the video belongs to. */
-  channelTitle?: string | undefined;
-  /** The video's description. @mutable youtube.videos.insert youtube.videos.update */
-  description?: string | undefined;
+/** Recording information associated with the video. */
+export interface VideoRecordingDetails {
+  /** Deprecated: Effective June 1, 2017. See the [deprecation announcement](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) for details. This field is cleared on `videos.insert` and `videos.update` requests, though legacy values can still appear in `videos.list` responses. The text description of the location where the video was recorded. */
+  locationDescription?: string | undefined;
+  /** Deprecated: Effective June 1, 2017 (`latitude` and `longitude`) and July 9, 2018 (`altitude`). See the [June 1, 2017](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) and [July 9, 2018](https://developers.google.com/youtube/data/revision_history#release_notes_07_09_2018) deprecation announcements for details. This field is cleared on `videos.insert` and `videos.update` requests, though legacy coordinates (with `altitude` set to `0`) can still appear in `videos.list` responses. The geolocation information associated with the video. */
+  location?: GeoPoint | undefined;
+  /** The date and time when the video was recorded. */
+  recordingDate?: string | undefined;
 }
-/** Freebase topic information related to the video. */
+/** Topic information related to the video. */
 export interface VideoTopicDetails {
-  /** Similar to topic_id, except that these topics are merely relevant to the video. These are topics that may be mentioned in, or appear in the video. You can retrieve information about each topic using Freebase Topic API. */
-  relevantTopicIds?: StringList | undefined;
-  /** A list of Freebase topic IDs that are centrally associated with the video. These are topics that are centrally featured in the video, and it can be said that the video is mainly about each of these. You can retrieve information about each topic using the < a href="http://wiki.freebase.com/wiki/Topic_API">Freebase Topic API. */
+  /** Deprecated: Announced November 10, 2016; the API stopped returning values for this property after February 10, 2017. Use `topicDetails.topicCategories` instead. */
   topicIds?: StringList | undefined;
+  /** Deprecated: Announced November 10, 2016, and supported until November 10, 2017. The API no longer returns values for this property; use `topicDetails.topicCategories` instead. */
+  relevantTopicIds?: StringList | undefined;
   /** A list of Wikipedia URLs that provide a high-level description of the video's content. */
   topicCategories?: StringList | undefined;
 }
-/** A *video* resource represents a YouTube video. */
+export type VideoStatusUploadStatusEnum =
+  | "uploaded"
+  | "processed"
+  | "failed"
+  | "rejected"
+  | "deleted";
+export type VideoStatusLicenseEnum = "youtube" | "creativeCommon";
+export type VideoStatusPrivacyStatusEnum = "public" | "unlisted" | "private";
+export type VideoStatusRejectionReasonEnum =
+  | "copyright"
+  | "inappropriate"
+  | "duplicate"
+  | "termsOfUse"
+  | "uploaderAccountSuspended"
+  | "length"
+  | "claim"
+  | "uploaderAccountClosed"
+  | "trademark"
+  | "legal";
+export type VideoStatusFailureReasonEnum =
+  | "conversion"
+  | "invalidFile"
+  | "emptyFile"
+  | "tooSmall"
+  | "codec"
+  | "uploadAborted";
+/** Basic details about a video's upload, processing, and privacy statuses. */
+export interface VideoStatus {
+  /** In a [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) request, allows the channel owner to designate the video as child-directed. In a [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) request, this property is returned only if the channel owner authorized the request. */
+  selfDeclaredMadeForKids?: boolean | undefined;
+  /** Output only. The status of the uploaded video. */
+  uploadStatus?: VideoStatusUploadStatusEnum | (string & {}) | undefined;
+  /** The date and time when the video is scheduled to publish. It can be set only if the privacy status of the video is private.. */
+  publishAt?: string | undefined;
+  /** The video's license. */
+  license?: VideoStatusLicenseEnum | (string & {}) | undefined;
+  /** Indicates if the video can be embedded on another website. Defaults to `true` on upload; if omitted in a `videos.update` request with `part` including `status`, resets to `false`. Even if uploader settings allow embedding, videos can still be blocked from playback in embedded players due to platform policies or third-party claims (such as Content ID). */
+  embeddable?: boolean | undefined;
+  /** The video's privacy status. In a [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) request, if you don't specify a value for this property, the uploaded video's privacy status defaults to `public`. Videos uploaded from unverified API projects are not restricted to private viewing mode. */
+  privacyStatus?: VideoStatusPrivacyStatusEnum | (string & {}) | undefined;
+  /** Output only. This value explains why YouTube rejected an uploaded video. This property is only present if the `uploadStatus` property indicates that the upload was rejected. */
+  rejectionReason?: VideoStatusRejectionReasonEnum | (string & {}) | undefined;
+  /** Output only. Indicates whether the video is designated as child-directed ("made for kids"). For example, this status can reflect `selfDeclaredMadeForKids`. See the [YouTube Help Center](https://support.google.com/youtube/answer/9527654) for details on setting audience designations. */
+  madeForKids?: boolean | undefined;
+  /** Output only. This value explains why a video failed to upload. This property is only present if the `uploadStatus` property indicates that the upload failed. */
+  failureReason?: VideoStatusFailureReasonEnum | (string & {}) | undefined;
+  /** In a [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) request, allows the channel owner to disclose that a video contains realistic **Altered or Synthetic** (A/S) content (echoed in write responses, not returned by [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)). Learn more about [YouTube policies related to A/S content](https://blog.youtube/inside-youtube/our-approach-to-responsible-ai-innovation/). Examples of A/S content include videos that: * Make a real person appear to say or do something they didn't actually say or do * Alter footage of a real event or place * Generate a realistic-looking scene that did not actually occur */
+  containsSyntheticMedia?: boolean | undefined;
+  /** Indicates if the extended video statistics on the watch page can be viewed by everyone. Defaults to `true` on upload; if omitted in a `videos.update` request with `part` including `status`, resets to `false`. Statistics such as view counts and ratings remain publicly visible even if this property is set to `false`. */
+  publicStatsViewable?: boolean | undefined;
+}
+/** Statistics about the video, such as the number of times the video was viewed or liked. */
+export interface VideoStatistics {
+  /** The number of users who have indicated that they disliked the video by giving it a negative rating. The `statistics.dislikeCount` property was made private as of December 13, 2021. This property is included in an API response only if the API request is authenticated by the video owner. See the [revision history](https://developers.google.com/youtube/data/revision_history#release_notes_12_15_2021) for details. */
+  dislikeCount?: string | undefined;
+  /** The number of times the video has been viewed. For all video formats (long-form, Live, and Shorts), `viewCount` counts views the moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a television screen. */
+  viewCount?: string | undefined;
+  /** The number of comments for the video. */
+  commentCount?: string | undefined;
+  /** Deprecated: Effective August 28, 2015, the property value is always `0`. */
+  favoriteCount?: string | undefined;
+  /** The number of users who have indicated that they liked the video by giving it a positive rating. */
+  likeCount?: string | undefined;
+}
+export type VideoAgeGatingVideoGameRatingEnum = "anyone" | "m15Plus" | "m16Plus" | "m17Plus";
+export interface VideoAgeGating {
+  /** Age-restricted trailers. For redband trailers and adult-rated video-games. Only users aged 18+ can view the content. The the field is true the content is restricted to viewers aged 18+. Otherwise The field won't be present. */
+  restricted?: boolean | undefined;
+  /** Indicates whether or not the video has alcoholic beverage content. Only users of legal purchasing age in a particular country, as identified by ICAP, can view the content. */
+  alcoholContent?: boolean | undefined;
+  /** Video game rating, if any. */
+  videoGameRating?: VideoAgeGatingVideoGameRatingEnum | (string & {}) | undefined;
+}
+export type VideoSnippetLiveBroadcastContentEnum = "none" | "upcoming" | "live" | "completed";
+/** Localized versions of certain video properties (such as title). */
+export interface VideoLocalization {
+  /** Localized version of the video's title. */
+  title?: string | undefined;
+  /** Localized version of the video's description. */
+  description?: string | undefined;
+}
+/** Basic details about a video, including title, description, uploader, thumbnails and category. */
+export interface VideoSnippet {
+  /** Output only. The ID that YouTube uses to uniquely identify the channel that the video was uploaded to. This value can change over time, such as when a video is reassigned to a different channel (for example, a topic channel or artist channel). */
+  channelId?: string | undefined;
+  /** The video's description. The value has a maximum length of 5,000 characters and can contain any valid UTF-8 characters except `<` and `>`. For URLs in the description to render as clickable links in YouTube UIs, the channel must meet platform-level requirements, such as channel verification or having Advanced Features enabled. You can create video chapters by including formatted timestamps (starting at `00:00`) in the description text. */
+  description?: string | undefined;
+  /** Output only. Channel title for the channel that the video belongs to. */
+  channelTitle?: string | undefined;
+  /** Output only. Indicates if the video is an upcoming or active live broadcast, or `none` if the video is not an upcoming or active live broadcast. For `video` resources, valid returned values are `live`, `none`, and `upcoming` (`completed` is not returned). */
+  liveBroadcastContent?: VideoSnippetLiveBroadcastContentEnum | (string & {}) | undefined;
+  /** Output only. Localized snippet selected with the `hl` parameter, containing either a localized title and description or the default-language metadata. Localized text is returned if the `videos.list` request specifies a supported `hl` value and localization is available in that language. Otherwise, default-language metadata is returned. Use the `localizations` object to add, update, or delete localized metadata. */
+  localized?: VideoLocalization | undefined;
+  /** The YouTube [video category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list) associated with the video. You must set a value for this property if you call [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) and are updating the `snippet` part of a `video` resource. */
+  categoryId?: string | undefined;
+  /** The video's title. The value has a maximum length of 100 characters and can contain any valid UTF-8 characters except `<` and `>`. You must set a value for this property if you call [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update) and are updating the `snippet` part of a `video` resource. */
+  title?: string | undefined;
+  /** Output only. A map of thumbnail images associated with the video. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
+  thumbnails?: ThumbnailDetails | undefined;
+  /** The date and time when the video was uploaded. */
+  publishedAt?: string | undefined;
+  /** A list of keyword tags associated with the video. Tags can contain spaces. The value has a maximum total length of 500 characters, checked before filtering (each single-space separator between tags counts toward the limit, and tags containing spaces count as wrapped in quotation marks, adding 2 characters). Within the 500-character total limit, tags longer than 100 characters, single-character ASCII or Latin-1 tags, and duplicates are silently dropped without returning an error. */
+  tags?: StringList | undefined;
+  /** The language spoken in the video's default audio track. */
+  defaultAudioLanguage?: string | undefined;
+  /** The language of the text in the `video` resource's `snippet.title` and `snippet.description` properties. This property is required when setting `localizations` on insert, or on update if the video doesn't already have a default language. */
+  defaultLanguage?: string | undefined;
+}
+export type VideoFileDetailsVideoStreamRotationEnum =
+  | "none"
+  | "clockwise"
+  | "upsideDown"
+  | "counterClockwise"
+  | "other";
+/** Information about a video stream. */
+export interface VideoFileDetailsVideoStream {
+  /** The amount that YouTube needs to rotate the original source content to properly display the video. */
+  rotation?: VideoFileDetailsVideoStreamRotationEnum | (string & {}) | undefined;
+  /** The encoded video content's width in pixels. You can calculate the video's encoding aspect ratio as `widthPixels` / `heightPixels`. */
+  widthPixels?: number | undefined;
+  /** The video stream's frame rate, in frames per second. */
+  frameRateFps?: number | undefined;
+  /** The video content's display aspect ratio, which specifies the aspect ratio in which the video should be displayed. */
+  aspectRatio?: number | undefined;
+  /** The video codec that the stream uses. */
+  codec?: string | undefined;
+  /** The video stream's bitrate, in bits per second. */
+  bitrateBps?: string | undefined;
+  /** The encoded video content's height in pixels. */
+  heightPixels?: number | undefined;
+  /** A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor code. */
+  vendor?: string | undefined;
+}
+export type VideoFileDetailsVideoStreamList = Array<VideoFileDetailsVideoStream>;
+/** Information about an audio stream. */
+export interface VideoFileDetailsAudioStream {
+  /** The audio stream's bitrate, in bits per second. */
+  bitrateBps?: string | undefined;
+  /** The audio codec that the stream uses. */
+  codec?: string | undefined;
+  /** The number of audio channels that the stream contains. */
+  channelCount?: number | undefined;
+  /** A value that uniquely identifies an audio vendor. Typically, the value is a four-letter vendor code. */
+  vendor?: string | undefined;
+}
+export type VideoFileDetailsAudioStreamList = Array<VideoFileDetailsAudioStream>;
+export type VideoFileDetailsFileTypeEnum =
+  | "video"
+  | "audio"
+  | "image"
+  | "archive"
+  | "document"
+  | "project"
+  | "other";
+/** Describes original video file properties, including technical details about audio and video streams, but also metadata information like content length, digitization time, or geotagging information. */
+export interface VideoFileDetails {
+  /** A list of video streams contained in the uploaded video file. Each item in the list contains detailed metadata about a video stream. */
+  videoStreams?: VideoFileDetailsVideoStreamList | undefined;
+  /** The uploaded file's size in bytes. This field is present whether a video file or another type of file was uploaded. */
+  fileSize?: string | undefined;
+  /** The uploaded video file's combined (video and audio) bitrate in bits per second. */
+  bitrateBps?: string | undefined;
+  /** The uploaded video file's container format. */
+  container?: string | undefined;
+  /** The length of the uploaded video in milliseconds. */
+  durationMs?: string | undefined;
+  /** The uploaded file's name. This field is present whether a video file or another type of file was uploaded. */
+  fileName?: string | undefined;
+  /** A list of audio streams contained in the uploaded video file. Each item in the list contains detailed metadata about an audio stream. */
+  audioStreams?: VideoFileDetailsAudioStreamList | undefined;
+  /** The date and time when the uploaded video file was created. The value is specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-DDTHH:MM:SS+HH:MM` */
+  creationTime?: string | undefined;
+  /** The uploaded file's type as detected by YouTube's video processing engine. YouTube only processes video files, though this field is present whether a video file or another type of file was uploaded. */
+  fileType?: VideoFileDetailsFileTypeEnum | (string & {}) | undefined;
+}
+/** Details about paid content, such as paid product placement, sponsorships, or endorsement, contained in a YouTube video and a method to inform viewers of paid promotion. */
+export interface VideoPaidProductPlacementDetails {
+  /** Set to `true` if the content uses paid product placement. Set to `false` if the content doesn't use paid product placement. Omitting the `paidProductPlacementDetails` object leaves the declaration unset on `videos.insert` and unchanged on `videos.update`; sending `paidProductPlacementDetails` without this property sets the declaration to `false`. Linking a `brandPartner` on insert or update automatically sets this property to `true`. */
+  hasPaidProductPlacement?: boolean | undefined;
+}
+export type VideoLocalizationMap = { [key: string]: VideoLocalization | undefined };
+/** Details about the brand partner linked to the video for Creator Initiated Brand Partner Access (CI BPA). */
+export interface BrandPartner {
+  /** Optional. Input only. Channel handle (must begin with `"@"`). Set either `channelId` or `channelHandle` when linking a brand partner. This field is accepted on write requests only; responses return `channelId`. */
+  channelHandle?: string | undefined;
+  /** Optional. External channel ID (must begin with `"UC"`). Set either `channelId` or `channelHandle` when linking a brand partner (only `channelId` is returned in responses). Omitting both (or omitting the `brandPartner` object from the request body) when updating the `brandPartner` part removes an existing link. */
+  channelId?: string | undefined;
+}
+/** Details about monetization of a YouTube Video. */
+export interface VideoMonetizationDetails {
+  /** The value of access indicates whether the video can be monetized or not. */
+  access?: AccessPolicy | undefined;
+}
+export type VideoProcessingDetailsProcessingStatusEnum =
+  | "processing"
+  | "succeeded"
+  | "failed"
+  | "terminated";
+/** Video processing progress and completion time estimate. */
+export interface VideoProcessingDetailsProcessingProgress {
+  /** An estimate of the amount of time, in milliseconds, that YouTube needs to finish processing the video. */
+  timeLeftMs?: string | undefined;
+  /** The number of parts of the video that YouTube has already processed. You can estimate the percentage of the video that YouTube has already processed by calculating `100 * partsProcessed / partsTotal`. Since the estimated number of parts could increase without a corresponding increase in the number of parts that have already been processed, the calculated progress could periodically decrease while YouTube processes a video. */
+  partsProcessed?: string | undefined;
+  /** An estimate of the total number of parts that need to be processed for the video. The number may be updated with more precise estimates while YouTube processes the video. */
+  partsTotal?: string | undefined;
+}
+export type VideoProcessingDetailsProcessingFailureReasonEnum =
+  | "uploadFailed"
+  | "transcodeFailed"
+  | "streamingFailed"
+  | "other";
+/** Describes processing status and progress and availability of some other Video resource parts. */
+export interface VideoProcessingDetails {
+  /** The video's processing status. This value indicates whether YouTube was able to process the video or if the video is still being processed. */
+  processingStatus?: VideoProcessingDetailsProcessingStatusEnum | (string & {}) | undefined;
+  /** Indicates whether video editing suggestions, which might improve video quality or the playback experience, are available for the video. Valid values are `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve these suggestions by requesting the `suggestions` part in your `videos.list` request. */
+  editorSuggestionsAvailability?: string | undefined;
+  /** Indicates whether keyword (tag) suggestions are available for the video. Valid values are `available` and `inProgress` (omitted if `processingStatus` is `terminated`). Tags can be added to a video's metadata to make it easier for other users to find the video. You can retrieve these suggestions by requesting the `suggestions` part in your `videos.list` request. */
+  tagSuggestionsAvailability?: string | undefined;
+  /** The `processingProgress` object contains information about the progress YouTube has made in processing the video. The values are relevant only if the video's processing status is `processing`. */
+  processingProgress?: VideoProcessingDetailsProcessingProgress | undefined;
+  /** Indicates whether the video processing engine has generated suggestions that might improve YouTube's ability to process the video, warnings that explain video processing problems, or errors that cause video processing problems. Valid values are `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve these suggestions by requesting the `suggestions` part in your `videos.list` request. */
+  processingIssuesAvailability?: string | undefined;
+  /** Indicates whether thumbnail images have been generated for the video. Valid values are `available`, `inProgress`, and `notAvailable`. */
+  thumbnailsAvailability?: string | undefined;
+  /** The reason that YouTube failed to process the video. This property has a value only if the `processingStatus` property's value is `failed`. */
+  processingFailureReason?:
+    | VideoProcessingDetailsProcessingFailureReasonEnum
+    | (string & {})
+    | undefined;
+  /** Indicates whether file details are available for the uploaded video. Valid values are `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve a video's file details by requesting the `fileDetails` part in your `videos.list` request. */
+  fileDetailsAvailability?: string | undefined;
+}
+/** A `video` resource represents a YouTube video. */
 export interface Video {
-  /** The monetizationDetails object encapsulates information about the monetization status of the video. */
-  monetizationDetails?: VideoMonetizationDetails | undefined;
-  /** The fileDetails object encapsulates information about the video file that was uploaded to YouTube, including the file's resolution, duration, audio and video codecs, stream bitrates, and more. This data can only be retrieved by the video owner. */
-  fileDetails?: VideoFileDetails | undefined;
-  /** The statistics object contains statistics about the video. */
-  statistics?: VideoStatistics | undefined;
-  brandPartner?: BrandPartner | undefined;
-  /** The projectDetails object contains information about the project specific video metadata. b/157517979: This part was never populated after it was added. However, it sees non-zero traffic because there is generated client code in the wild that refers to it [1]. We keep this field and do NOT remove it because otherwise V3 would return an error when this part gets requested [2]. [1] https://developers.google.com/resources/api-libraries/documentation/youtube/v3/csharp/latest/classGoogle_1_1Apis_1_1YouTube_1_1v3_1_1Data_1_1VideoProjectDetails.html [2] http://google3/video/youtube/src/python/servers/data_api/common.py?l=1565-1569&rcl=344141677 */
-  projectDetails?: TestItemTestItemSnippet | undefined;
-  /** The ID that YouTube uses to uniquely identify the video. */
-  id?: string | undefined;
-  /** The recordingDetails object encapsulates information about the location, date and address where the video was recorded. */
-  recordingDetails?: VideoRecordingDetails | undefined;
-  /** The liveStreamingDetails object contains metadata about a live video broadcast. The object will only be present in a video resource if the video is an upcoming, live, or completed live broadcast. */
-  liveStreamingDetails?: VideoLiveStreamingDetails | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#video". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#video"`. */
   kind?: string | undefined;
-  /** The processingDetails object encapsulates information about YouTube's progress in processing the uploaded video file. The properties in the object identify the current processing status and an estimate of the time remaining until YouTube finishes processing the video. This part also indicates whether different types of data or content, such as file details or thumbnail images, are available for the video. The processingProgress object is designed to be polled so that the video uploaded can track the progress that YouTube has made in processing the uploaded video file. This data can only be retrieved by the video owner. */
-  processingDetails?: VideoProcessingDetails | undefined;
+  /** Deprecated: This part is never populated. The `projectDetails` object contains information about the project specific video metadata. */
+  projectDetails?: TestItemTestItemSnippet | undefined;
+  /** The `contentDetails` object contains information about the video content, including the length of the video and an indication of whether captions are available for the video. */
+  contentDetails?: VideoContentDetails | undefined;
+  /** The `liveStreamingDetails` object contains metadata about a live video broadcast. The object is only present in a `video` resource if the video is an upcoming, live, or completed live broadcast. */
+  liveStreamingDetails?: VideoLiveStreamingDetails | undefined;
+  /** The `player` object contains information that you would use to play the video in an embedded player. */
+  player?: VideoPlayer | undefined;
+  /** The `suggestions` object encapsulates suggestions that identify opportunities to improve the video quality or the metadata for the uploaded video. This data can only be retrieved by the video owner. The `suggestions` object is returned when processing issues, tag suggestions, or editor suggestions are available (`processingDetails.processingIssuesAvailability`, `processingDetails.tagSuggestionsAvailability`, or `processingDetails.editorSuggestionsAvailability` is `available`). */
+  suggestions?: VideoSuggestions | undefined;
+  /** The `recordingDetails` object encapsulates information about the location, date, and address where the video was recorded. */
+  recordingDetails?: VideoRecordingDetails | undefined;
+  /** The `topicDetails` object encapsulates information about topics associated with the video. */
+  topicDetails?: VideoTopicDetails | undefined;
+  /** The `status` object contains information about the video's uploading, processing, and privacy statuses. */
+  status?: VideoStatus | undefined;
+  /** The `statistics` object contains statistics about the video. */
+  statistics?: VideoStatistics | undefined;
   /** Age restriction details related to a video. This data can only be retrieved by the video owner. */
   ageGating?: VideoAgeGating | undefined;
-  /** The status object contains information about the video's uploading, processing, and privacy statuses. */
-  status?: VideoStatus | undefined;
+  /** The `snippet` object contains basic details about the video, such as its title, description, and category. */
+  snippet?: VideoSnippet | undefined;
+  /** The `fileDetails` object encapsulates information about the video file that was uploaded to YouTube, including the file's resolution, duration, audio and video codecs, stream bitrates, and more. This data can only be retrieved by the video owner. Full file details are returned only when `processingDetails.fileDetailsAvailability` is `available` (basic fields such as `fileName` and `fileSize` can still appear from upload metadata). */
+  fileDetails?: VideoFileDetails | undefined;
+  /** The `paidProductPlacementDetails` object contains information about paid product placement in the video. */
   paidProductPlacementDetails?: VideoPaidProductPlacementDetails | undefined;
-  /** The localizations object contains localized versions of the basic details about the video, such as its title and description. */
+  /** The `localizations` object contains localized versions of the basic details about the video, such as its title and description. Each key is a [BCP-47](https://tools.ietf.org/html/bcp47) language code, and its value contains localized `title` and `description` properties. Setting non-empty `localizations` requires `snippet.defaultLanguage` (or an existing default language on update). On update, a non-empty `localizations` map replaces existing non-default localizations. */
   localizations?: VideoLocalizationMap | undefined;
-  /** The contentDetails object contains information about the video content, including the length of the video and its aspect ratio. */
-  contentDetails?: VideoContentDetails | undefined;
-  /** The suggestions object encapsulates suggestions that identify opportunities to improve the video quality or the metadata for the uploaded video. This data can only be retrieved by the video owner. */
-  suggestions?: VideoSuggestions | undefined;
-  /** The player object contains information that you would use to play the video in an embedded player. */
-  player?: VideoPlayer | undefined;
+  /** The `brandPartner` object contains details about the brand partner linked to the video for Creator Initiated Brand Partner Access (CI BPA). Linking a brand partner automatically sets `paidProductPlacementDetails.hasPaidProductPlacement` to `true`. */
+  brandPartner?: BrandPartner | undefined;
+  /** The `monetizationDetails` object encapsulates information about the monetization status of the video. */
+  monetizationDetails?: VideoMonetizationDetails | undefined;
+  /** The `processingDetails` object encapsulates information about YouTube's progress in processing the uploaded video file. The properties in the object identify the processing status and an estimate of the time remaining until YouTube finishes processing the video. This part also indicates whether different types of data or content, such as file details or thumbnail images, are available for the video. The `processingProgress` object is designed to be polled so that the video uploader can track the progress that YouTube has made in processing the uploaded video file. This data can only be retrieved by the video owner. */
+  processingDetails?: VideoProcessingDetails | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** The snippet object contains basic details about the video, such as its title, description, and category. */
-  snippet?: VideoSnippet | undefined;
-  /** The topicDetails object encapsulates information about [Freebase](http://www.freebase.com) topics associated with the video. */
-  topicDetails?: VideoTopicDetails | undefined;
+  /** The ID that YouTube uses to uniquely identify the video. */
+  id?: string | undefined;
 }
 export interface InsertVideosRequest extends Video {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** Should auto-levels be applied to the upload. */
-  autoLevels?: boolean | undefined;
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. Note that not all parts contain properties that can be set when inserting or updating a video. For example, the statistics object encapsulates statistics that YouTube calculates for a video and does not contain values that you can set or modify. If the parameter value specifies a part that does not contain mutable values, that part will still be included in the API response. */
-  part: StringList;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** Notify the channel subscribers about the new video. As default, the notification is enabled. */
-  notifySubscribers?: boolean | undefined;
   /** Should stabilize be applied to the upload. */
   stabilize?: boolean | undefined;
-}
-export interface ListActivitiesRequest {
-  publishedAfter?: string | undefined;
-  regionCode?: string | undefined;
-  channelId?: string | undefined;
-  mine?: boolean | undefined;
-  home?: boolean | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  publishedBefore?: string | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more activity resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in an activity resource, the snippet property contains other properties that identify the type of activity, a display title for the activity, and so forth. If you set *part=snippet*, the API response will also contain all of those nested properties. */
+  /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. You must also specify `onBehalfOfContentOwnerChannel` when using this parameter with `videos.insert`. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** Indicates whether YouTube should notify channel subscribers about the new video. Set to `true` (default) to notify subscribers, or `false` to suppress notifications. */
+  notifySubscribers?: boolean | undefined;
+  /** Specifies the YouTube channel ID of the channel to which a video is being added. This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication) and is intended exclusively for YouTube content partners. This parameter is required when `onBehalfOfContentOwner` is set, and can only be used in conjunction with that parameter. The request must be authorized using a CMS account linked to the content owner specified by `onBehalfOfContentOwner`, and the channel specified by `onBehalfOfContentOwnerChannel` must also be linked to that content owner. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Should auto-levels be applied to the upload. */
+  autoLevels?: boolean | undefined;
+  /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. Accepted values are `brandPartner`, `contentDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`, `recordingDetails`, `snippet`, `statistics`, and `status`. Parts that don't contain writable values (such as `statistics`) are still included in the API response when specified. Passing `fileDetails`, `processingDetails`, `suggestions`, or `topicDetails` returns `400 unexpectedPart`. */
   part: StringList;
 }
-/** Stub token pagination template to suppress results. */
-export type TokenPagination = TestItemTestItemSnippet;
-/** Paging details for lists of resources, including total number of items available and number of resources returned in a single page. */
-export interface PageInfo {
-  /** The total number of results in the result set. */
-  totalResults?: number | undefined;
-  /** The number of results included in the API response. */
-  resultsPerPage?: number | undefined;
-}
-/** Information about a new playlist item. */
-export interface ActivityContentDetailsPlaylistItem {
-  /** The value that YouTube uses to uniquely identify the playlist. */
-  playlistId?: string | undefined;
-  /** ID of the item within the playlist. */
-  playlistItemId?: string | undefined;
-  /** The `resourceId` object contains information about the resource that was added to the playlist. */
-  resourceId?: ResourceId | undefined;
-}
-export type ActivityContentDetailsSocialTypeEnum =
-  | "unspecified"
-  | "googlePlus"
-  | "facebook"
-  | "twitter";
-/** Details about a social network post. */
-export interface ActivityContentDetailsSocial {
-  /** The `resourceId` object encapsulates information that identifies the resource associated with a social network post. */
-  resourceId?: ResourceId | undefined;
-  /** An image of the post's author. */
-  imageUrl?: string | undefined;
-  /** The URL of the social network post. */
-  referenceUrl?: string | undefined;
-  /** The name of the social network. */
-  type?: ActivityContentDetailsSocialTypeEnum | undefined;
-  /** The author of the social network post. */
-  author?: string | undefined;
-}
-export type ActivityContentDetailsRecommendationReasonEnum = "reasonUnspecified" | "videoWatched";
-/** Information that identifies the recommended resource. */
-export interface ActivityContentDetailsRecommendation {
-  /** The `resourceId` object contains information that identifies the recommended resource. */
-  resourceId?: ResourceId | undefined;
-  /** The `seedResourceId` object contains information about the resource that caused the recommendation. */
-  seedResourceId?: ResourceId | undefined;
-  /** The reason that the resource is recommended to the user. */
-  reason?: ActivityContentDetailsRecommendationReasonEnum | undefined;
-}
-/** Information about the uploaded video. */
-export interface ActivityContentDetailsUpload {
-  /** The ID that YouTube uses to uniquely identify the uploaded video. */
-  videoId?: string | undefined;
-}
-/** Information about a resource that received a comment. */
-export interface ActivityContentDetailsComment {
-  /** The `resourceId` object contains information that identifies the resource associated with the comment. */
-  resourceId?: ResourceId | undefined;
-}
-/** Information about a channel that a user subscribed to. */
-export interface ActivityContentDetailsSubscription {
-  /** The `resourceId` object contains information that identifies the resource that the user subscribed to. */
-  resourceId?: ResourceId | undefined;
-}
-/** Details about a channel bulletin post. */
-export interface ActivityContentDetailsBulletin {
-  /** The `resourceId` object contains information that identifies the resource associated with a bulletin post. @mutable youtube.activities.insert */
-  resourceId?: ResourceId | undefined;
-}
-export type ActivityContentDetailsPromotedItemCtaTypeEnum =
-  | "ctaTypeUnspecified"
-  | "visitAdvertiserSite";
-/** Details about a resource which is being promoted. */
-export interface ActivityContentDetailsPromotedItem {
-  /** The ID that YouTube uses to uniquely identify the promoted video. */
-  videoId?: string | undefined;
-  /** The list of forecasting URLs. The client should ping all of these URLs when a promoted item is not available, to indicate that a promoted item could have been shown. */
-  forecastingUrl?: StringList | undefined;
-  /** The URL the client should ping to indicate that the user was shown this promoted item. */
-  creativeViewUrl?: string | undefined;
-  /** The URL the client should direct the user to, if the user chooses to visit the advertiser's website. */
-  destinationUrl?: string | undefined;
-  /** The list of impression URLs. The client should ping all of these URLs to indicate that the user was shown this promoted item. */
-  impressionUrl?: StringList | undefined;
-  /** The custom call-to-action button text. If specified, it will override the default button text for the cta_type. */
-  customCtaButtonText?: string | undefined;
-  /** The text description to accompany the promoted item. */
-  descriptionText?: string | undefined;
-  /** The URL the client should ping to indicate that the user clicked through on this promoted item. */
-  clickTrackingUrl?: string | undefined;
-  /** The URL the client should fetch to request a promoted item. */
-  adTag?: string | undefined;
-  /** The type of call-to-action, a message to the user indicating action that can be taken. */
-  ctaType?: ActivityContentDetailsPromotedItemCtaTypeEnum | undefined;
-}
-/** Details about a resource which was added to a channel. */
-export interface ActivityContentDetailsChannelItem {
-  /** The `resourceId` object contains information that identifies the resource that was added to the channel. */
-  resourceId?: ResourceId | undefined;
-}
-/** Details about the content of an activity: the video that was shared, the channel that was subscribed to, etc. */
-export interface ActivityContentDetails {
-  /** The `playlistItem` object contains information about a new playlist item. This property is only present if the `snippet.type` is `playlistItem`. */
-  playlistItem?: ActivityContentDetailsPlaylistItem | undefined;
-  /** The `social` object contains details about a social network post. This property is only present if the `snippet.type` is `social`. */
-  social?: ActivityContentDetailsSocial | undefined;
-  /** The `recommendation` object contains information about a recommended resource. This property is only present if the `snippet.type` is `recommendation`. */
-  recommendation?: ActivityContentDetailsRecommendation | undefined;
-  /** The `upload` object contains information about the uploaded video. This property is only present if the `snippet.type` is `upload`. */
-  upload?: ActivityContentDetailsUpload | undefined;
-  /** The `comment` object contains information about a resource that received a comment. This property is only present if the `snippet.type` is `comment`. */
-  comment?: ActivityContentDetailsComment | undefined;
-  /** The `subscription` object contains information about a channel that a user subscribed to. This property is only present if the `snippet.type` is `subscription`. */
-  subscription?: ActivityContentDetailsSubscription | undefined;
-  /** The `bulletin` object contains details about a channel bulletin post. This object is only present if the `snippet.type` is `bulletin`. */
-  bulletin?: ActivityContentDetailsBulletin | undefined;
-  /** The `promotedItem` object contains details about a resource which is being promoted. This property is only present if the `snippet.type` is `promotedItem`. */
-  promotedItem?: ActivityContentDetailsPromotedItem | undefined;
-  /** The `channelItem` object contains details about a resource which was added to a channel. This property is only present if the `snippet.type` is `channelItem`. */
-  channelItem?: ActivityContentDetailsChannelItem | undefined;
+export interface ListActivitiesRequest {
+  regionCode?: string | undefined;
+  /** Specifies the latest date and time before which an activity must occur to be included in the response. */
+  publishedBefore?: string | undefined;
+  /** Specifies the earliest date and time that an activity must occur to be included in the response. */
+  publishedAfter?: string | undefined;
+  /** The `pageToken` parameter identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that could be retrieved. */
+  pageToken?: string | undefined;
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
+  maxResults?: number | undefined;
+  /** Specifies a unique YouTube channel ID to retrieve that channel's activities. Specify exactly one filter parameter (`channelId` or `mine`). Requests that specify `channelId` don't require OAuth 2.0 authorization. */
+  channelId?: string | undefined;
+  /** Required. Specifies a comma-separated list of one or more `activity` resource properties that the API response includes. If the parameter identifies a property that contains child properties, the child properties are included in the response. For example, in an `activity` resource, the `snippet` property contains properties that identify the activity type, display title, and description. Setting `part=snippet` returns all of those nested properties. Valid values are `contentDetails`, `id`, and `snippet`. */
+  part: StringList;
+  /** Set this parameter's value to `true` to retrieve a feed of the authenticated user's activities. Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId` or `mine`). */
+  mine?: boolean | undefined;
+  /** Deprecated: Home activity feeds are no longer supported; use `channelId` or `mine` to retrieve a channel's activities instead. Requires OAuth 2.0 authorization and returns an empty response when set to `true`. */
+  home?: boolean | undefined;
 }
 export type ActivitySnippetTypeEnum =
   | "typeUnspecified"
@@ -3001,58 +2920,179 @@ export type ActivitySnippetTypeEnum =
   | "social"
   | "channelItem"
   | "promotedItem";
-/** Basic details about an activity, including title, description, thumbnails, activity type and group. Next ID: 12 */
+/** Basic details about an activity, including title, description, thumbnails, and activity type. */
 export interface ActivitySnippet {
-  /** The type of activity that the resource describes. */
-  type?: ActivitySnippetTypeEnum | undefined;
-  /** The date and time that the video was uploaded. */
-  publishedAt?: string | undefined;
   /** The ID that YouTube uses to uniquely identify the channel associated with the activity. */
   channelId?: string | undefined;
-  /** A map of thumbnail images associated with the resource that is primarily associated with the activity. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
-  thumbnails?: ThumbnailDetails | undefined;
-  /** The title of the resource primarily associated with the activity. */
-  title?: string | undefined;
-  /** The description of the resource primarily associated with the activity. @mutable youtube.activities.insert */
+  /** The date and time that the video was uploaded. */
+  publishedAt?: string | undefined;
+  /** The description of the resource primarily associated with the activity. */
   description?: string | undefined;
-  /** The group ID associated with the activity. A group ID identifies user events that are associated with the same user and resource. For example, if a user uploads a video and watches the same video, the entries for those events would have the same group ID in the user's activity feed. In your user interface, you can avoid repetition by grouping events with the same `groupId` value. */
-  groupId?: string | undefined;
   /** Channel title for the channel responsible for this activity */
   channelTitle?: string | undefined;
+  /** The title of the resource primarily associated with the activity. */
+  title?: string | undefined;
+  /** The type of activity that the resource describes. */
+  type?: ActivitySnippetTypeEnum | undefined;
+  /** A map of thumbnail images associated with the resource that is primarily associated with the activity. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
+  thumbnails?: ThumbnailDetails | undefined;
+  /** The group ID associated with the activity. A group ID identifies user events that are associated with the same user and resource. For example, if a user uploads a video and watches the same video, the entries for those events would have the same group ID in the user's activity feed. In your user interface, you can avoid repetition by grouping events with the same `groupId` value. */
+  groupId?: string | undefined;
 }
-/** An `activity` resource contains information about an action that a particular channel, or user, has taken on YouTube. The actions reported in activity feeds include sharing a video, uploading a video, and so forth. Each `activity` resource identifies the type of action, the channel associated with the action, and the resource(s) associated with the action, such as the video that was rated or uploaded. */
+/** Details about a resource which was added to a channel. */
+export interface ActivityContentDetailsChannelItem {
+  /** The `resourceId` object contains information that identifies the resource that was added to the channel. */
+  resourceId?: ResourceId | undefined;
+}
+/** Information about a new playlist item. */
+export interface ActivityContentDetailsPlaylistItem {
+  /** The value that YouTube uses to uniquely identify the playlist. */
+  playlistId?: string | undefined;
+  /** ID of the item within the playlist. */
+  playlistItemId?: string | undefined;
+  /** The `resourceId` object contains information about the resource that was added to the playlist. */
+  resourceId?: ResourceId | undefined;
+}
+/** Information about the uploaded video. */
+export interface ActivityContentDetailsUpload {
+  /** The ID that YouTube uses to uniquely identify the uploaded video. */
+  videoId?: string | undefined;
+}
+export type ActivityContentDetailsPromotedItemCtaTypeEnum =
+  | "ctaTypeUnspecified"
+  | "visitAdvertiserSite";
+/** Details about a resource which is being promoted. */
+export interface ActivityContentDetailsPromotedItem {
+  /** The URL the client should direct the user to, if the user chooses to visit the advertiser's website. */
+  destinationUrl?: string | undefined;
+  /** The custom call-to-action button text. If specified, it will override the default button text for the cta_type. */
+  customCtaButtonText?: string | undefined;
+  /** The URL the client should ping to indicate that the user clicked through on this promoted item. */
+  clickTrackingUrl?: string | undefined;
+  /** The text description to accompany the promoted item. */
+  descriptionText?: string | undefined;
+  /** The list of impression URLs. The client should ping all of these URLs to indicate that the user was shown this promoted item. */
+  impressionUrl?: StringList | undefined;
+  /** The type of call-to-action, a message to the user indicating action that can be taken. */
+  ctaType?: ActivityContentDetailsPromotedItemCtaTypeEnum | undefined;
+  /** The URL the client should fetch to request a promoted item. */
+  adTag?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the promoted video. */
+  videoId?: string | undefined;
+  /** The URL the client should ping to indicate that the user was shown this promoted item. */
+  creativeViewUrl?: string | undefined;
+  /** The list of forecasting URLs. The client should ping all of these URLs when a promoted item is not available, to indicate that a promoted item could have been shown. */
+  forecastingUrl?: StringList | undefined;
+}
+/** Information about a resource that received a comment. */
+export interface ActivityContentDetailsComment {
+  /** The `resourceId` object contains information that identifies the resource associated with the comment. */
+  resourceId?: ResourceId | undefined;
+}
+export type ActivityContentDetailsSocialTypeEnum =
+  | "unspecified"
+  | "googlePlus"
+  | "facebook"
+  | "twitter";
+/** Details about a social network post. */
+export interface ActivityContentDetailsSocial {
+  /** The URL of the social network post. */
+  referenceUrl?: string | undefined;
+  /** The name of the social network. */
+  type?: ActivityContentDetailsSocialTypeEnum | undefined;
+  /** The author of the social network post. */
+  author?: string | undefined;
+  /** An image of the post's author. */
+  imageUrl?: string | undefined;
+  /** The `resourceId` object encapsulates information that identifies the resource associated with a social network post. */
+  resourceId?: ResourceId | undefined;
+}
+/** Details about a channel bulletin post. */
+export interface ActivityContentDetailsBulletin {
+  /** The `resourceId` object contains information that identifies the resource associated with a bulletin post. */
+  resourceId?: ResourceId | undefined;
+}
+/** Information about a channel that a user subscribed to. */
+export interface ActivityContentDetailsSubscription {
+  /** The `resourceId` object contains information that identifies the resource that the user subscribed to. */
+  resourceId?: ResourceId | undefined;
+}
+export type ActivityContentDetailsRecommendationReasonEnum = "reasonUnspecified" | "videoWatched";
+/** Information that identifies the recommended resource. */
+export interface ActivityContentDetailsRecommendation {
+  /** The `seedResourceId` object contains information about the resource that caused the recommendation. */
+  seedResourceId?: ResourceId | undefined;
+  /** The reason that the resource is recommended to the user. */
+  reason?: ActivityContentDetailsRecommendationReasonEnum | undefined;
+  /** The `resourceId` object contains information that identifies the recommended resource. */
+  resourceId?: ResourceId | undefined;
+}
+/** Details about the content of an activity: the video that was shared, the channel that was subscribed to, etc. */
+export interface ActivityContentDetails {
+  /** The `channelItem` object contains details about a resource which was added to a channel. This property is only present if the `snippet.type` is `channelItem`. */
+  channelItem?: ActivityContentDetailsChannelItem | undefined;
+  /** The `playlistItem` object contains information about a new playlist item. This property is only present if the `snippet.type` is `playlistItem`. */
+  playlistItem?: ActivityContentDetailsPlaylistItem | undefined;
+  /** The `upload` object contains information about the uploaded video. This property is only present if the `snippet.type` is `upload`. */
+  upload?: ActivityContentDetailsUpload | undefined;
+  /** The `promotedItem` object contains details about a resource which is being promoted. This property is only present if the `snippet.type` is `promotedItem`. */
+  promotedItem?: ActivityContentDetailsPromotedItem | undefined;
+  /** The `comment` object contains information about a resource that received a comment. This property is only present if the `snippet.type` is `comment`. */
+  comment?: ActivityContentDetailsComment | undefined;
+  /** The `social` object contains details about a social network post. This property is only present if the `snippet.type` is `social`. */
+  social?: ActivityContentDetailsSocial | undefined;
+  /** The `bulletin` object contains details about a channel bulletin post. This object is only present if the `snippet.type` is `bulletin`. */
+  bulletin?: ActivityContentDetailsBulletin | undefined;
+  /** The `subscription` object contains information about a channel that a user subscribed to. This property is only present if the `snippet.type` is `subscription` and the channel's subscriptions are public. */
+  subscription?: ActivityContentDetailsSubscription | undefined;
+  /** The `recommendation` object contains information about a recommended resource. This property is only present if the `snippet.type` is `recommendation`. */
+  recommendation?: ActivityContentDetailsRecommendation | undefined;
+}
+/** An `activity` resource contains information about an action that a particular channel, or user, has taken on YouTube. The actions reported in activity feeds include uploading a video, subscribing to a channel, and adding a video to a playlist. Each `activity` resource identifies the type of action, the channel associated with the action, and the resource(s) associated with the action, such as the uploaded video or subscribed channel. */
 export interface Activity {
-  /** The `contentDetails` object contains information about the content associated with the activity. For example, if the `snippet.type` value is `videoRated`, then the `contentDetails` object's content identifies the rated video. */
-  contentDetails?: ActivityContentDetails | undefined;
-  /** Identifies what kind of resource this is. Value: The fixed string `"youtube#activity"`. */
-  kind?: string | undefined;
-  /** The `snippet` object contains basic details about the activity, including the activity's type and group ID. */
+  /** Etag of this resource */
+  etag?: string | undefined;
+  /** The `snippet` object contains basic details about the activity, including the activity's type, title, description, and thumbnails. */
   snippet?: ActivitySnippet | undefined;
   /** The ID that YouTube uses to uniquely identify the activity. */
   id?: string | undefined;
-  /** Etag of this resource */
-  etag?: string | undefined;
+  /** The `contentDetails` object contains information about the content associated with the activity. For example, if the `snippet.type` value is `upload`, then the `contentDetails` object identifies the uploaded video. */
+  contentDetails?: ActivityContentDetails | undefined;
+  /** Identifies what kind of resource this is. Value: The fixed string `"youtube#activity"`. */
+  kind?: string | undefined;
 }
 export type ActivityList = Array<Activity>;
+/** Stub token pagination template to suppress results. */
+export type TokenPagination = TestItemTestItemSnippet;
+/** Paging details for lists of resources, including total number of items available and number of resources returned in a single page. */
+export interface PageInfo {
+  /** The number of results included in the API response. */
+  resultsPerPage?: number | undefined;
+  /** The total number of results in the result set. */
+  totalResults?: number | undefined;
+}
 export interface ActivityListResponse {
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#activityListResponse". */
   kind?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** A list of activities that match the request criteria. */
+  items: ActivityList;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
-  items: ActivityList;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export interface ListCaptionsRequest {
+  /** Returns the captions with the given IDs for Stubby or Apiary. */
+  id?: StringList | undefined;
   /** The *part* parameter specifies a comma-separated list of one or more caption resource parts that the API response will include. The part names that you can include in the parameter value are id and snippet. */
   part: StringList;
   /** ID of the Google+ Page for the channel that the request is on behalf of. */
@@ -3061,209 +3101,122 @@ export interface ListCaptionsRequest {
   videoId: string;
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
-  /** Returns the captions with the given IDs for Stubby or Apiary. */
-  id?: StringList | undefined;
 }
 export type CaptionList = Array<Caption>;
 export interface CaptionListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#captionListResponse". */
-  kind?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
   /** A list of captions that match the request criteria. */
   items?: CaptionList | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#captionListResponse". */
+  kind?: string | undefined;
 }
 export interface ListChannelsRequest {
-  /** Return the channels managed by the authenticated user. */
+  /** Specifies the maximum number of items that should be returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
+  maxResults?: number | undefined;
+  /** Deprecated: This parameter isn't supported. */
+  categoryId?: string | undefined;
+  /** Specifies a comma-separated list of the YouTube channel ID(s) for the resource(s) that are being retrieved. A single request can specify up to 50 channel IDs. */
+  id?: StringList | undefined;
+  /** Indicates whether to return only channels managed by the authenticated YouTube content owner. This parameter is intended only for YouTube content partners, and you must also set the `onBehalfOfContentOwner` parameter. */
   managedByMe?: boolean | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended exclusively for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and access all their video and channel data, without having to provide authentication credentials for each individual channel. You must use OAuth 2.0 authorization when setting this parameter, and the CMS account that the user authenticates with must be linked to the specified YouTube content owner. This parameter can't be combined with the `mine` filter, and is intended for use with the `id` and `managedByMe` filters. */
   onBehalfOfContentOwner?: string | undefined;
-  /** Return the channel associated with a YouTube username. */
+  /** Identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` property identifies the next page that can be retrieved. */
+  pageToken?: string | undefined;
+  /** Required. Specifies a comma-separated list of one or more `channel` resource properties that the API response includes. If the parameter identifies a property that contains child properties, the child properties are included in the response. For example, in a `channel` resource, the `contentDetails` property contains other properties, such as `uploads`. As such, if you set `part=contentDetails`, the API response also contains all of those nested properties. Valid part values are `auditDetails`, `brandingSettings`, `contentDetails`, `contentOwnerDetails`, `id`, `localizations`, `snippet`, `statistics`, `status`, and `topicDetails`. */
+  part: StringList;
+  /** Specifies a YouTube handle, thereby requesting the channel associated with that handle. The string can optionally begin with the `@` symbol. For example, specify `GoogleDevelopers` or `@GoogleDevelopers` for the Google for Developers channel. */
+  forHandle?: string | undefined;
+  /** Specifies a YouTube username, thereby requesting the channel associated with that username. */
   forUsername?: string | undefined;
   /** Return the channels subscribed to the authenticated user */
   mySubscribers?: boolean | undefined;
-  /** Return the channels within the specified guide category ID. */
-  categoryId?: string | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** Return the channels with the specified IDs. */
-  id?: StringList | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more channel resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a channel resource, the contentDetails property contains other properties, such as the uploads properties. As such, if you set *part=contentDetails*, the API response will also contain all of those nested properties. */
-  part: StringList;
-  /** Stands for "host language". Specifies the localization language of the metadata to be filled into snippet.localized. The field is filled with the default metadata if there is no localization in the specified language. The parameter value must be a language code included in the list returned by the i18nLanguages.list method (e.g. en_US, es_MX). */
-  hl?: string | undefined;
-  /** Return the ids of channels owned by the authenticated user. */
+  /** Indicates whether to return only channels owned by the authenticated user. Set this parameter to `true` to instruct the API to only return channels owned by the authenticated user. */
   mine?: boolean | undefined;
-  /** Return the channel associated with a YouTube handle. */
-  forHandle?: string | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
+  /** Instructs the API to return localized resource metadata for a specific application language that the YouTube website supports. The API returns the localized metadata in `snippet.localized`. If no localization exists for the specified language, the API falls back to `snippet.defaultLanguage`. The parameter value must be a language code included in the list returned by the [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) method of the [`i18nLanguages`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages) resource (for example, `en_US` or `es_MX`). */
+  hl?: string | undefined;
 }
-/** Freebase topic information related to the channel. */
+/** Wikipedia topic information related to the channel. */
 export interface ChannelTopicDetails {
-  /** A list of Freebase topic IDs associated with the channel. You can retrieve information about each topic using the Freebase Topic API. */
+  /** Deprecated: A list of Freebase topic IDs associated with the channel. Freebase topic IDs were deprecated on November 10, 2016, as announced in the [API revision history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016); use `topicCategories` instead. */
   topicIds?: StringList | undefined;
   /** A list of Wikipedia URLs that describe the channel's content. */
   topicCategories?: StringList | undefined;
 }
-/** Channel localization setting */
+/** Channel localization setting. */
 export interface ChannelLocalization {
-  /** The localized strings for channel's title. */
-  title?: string | undefined;
-  /** The localized strings for channel's description. */
+  /** The localized channel description. */
   description?: string | undefined;
+  /** The localized channel title. */
+  title?: string | undefined;
 }
 /** Basic details about a channel, including title, description and thumbnails. */
 export interface ChannelSnippet {
-  /** A map of thumbnail images associated with the channel. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. When displaying thumbnails in your application, make sure that your code uses the image URLs exactly as they are returned in API responses. For example, your application should not use the http domain instead of the https domain in a URL returned in an API response. Beginning in July 2018, channel thumbnail URLs will only be available in the https domain, which is how the URLs appear in API responses. After that time, you might see broken images in your application if it tries to load YouTube images from the http domain. Thumbnail images might be empty for newly created channels and might take up to one day to populate. */
-  thumbnails?: ThumbnailDetails | undefined;
-  /** The description of the channel. */
-  description?: string | undefined;
-  /** The custom url of the channel. */
-  customUrl?: string | undefined;
-  /** Localized title and description, read-only. */
-  localized?: ChannelLocalization | undefined;
   /** The channel's title. */
   title?: string | undefined;
+  /** The description of the channel. The property value has a maximum length of 1,000 characters. */
+  description?: string | undefined;
+  /** The channel's custom URL (`@handle` or legacy custom URL). The [YouTube Help Center](https://support.google.com/youtube/answer/2657968) explains custom URLs and handles. */
+  customUrl?: string | undefined;
   /** The date and time that the channel was created. */
   publishedAt?: string | undefined;
   /** The language of the channel's default title and description. */
   defaultLanguage?: string | undefined;
-  /** The country of the channel. */
+  /** The country with which the channel is associated. Set this value using `brandingSettings.channel.country`. */
   country?: string | undefined;
+  /** A map of thumbnail images associated with the channel. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. Valid key values are `default` (88px wide and 88px tall), `medium` (240px wide and 240px tall), and `high` (800px wide and 800px tall). When displaying thumbnails in your application, use the image URLs exactly as returned in API responses. Channel thumbnail URLs use the `https` domain; loading them over `http` might fail. Thumbnail images might be empty for newly created channels and can take up to one day to populate. */
+  thumbnails?: ThumbnailDetails | undefined;
+  /** Localized title and description, read-only. This object contains the localized metadata for the language requested in the `hl` parameter, or falls back to the channel's `defaultLanguage` if no matching localization exists in `localizations`. */
+  localized?: ChannelLocalization | undefined;
 }
-/** The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners linked with the channel. */
-export interface ChannelContentOwnerDetails {
-  /** The ID of the content owner linked to the channel. */
-  contentOwner?: string | undefined;
-  /** The date and time when the channel was linked to the content owner. */
-  timeLinked?: string | undefined;
+export interface ChannelContentDetailsRelatedPlaylists {
+  /** The ID of the playlist that contains the channel's liked videos. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods to add or remove items from that list. Populated with `"LL"` only for the channel owner (empty string for other callers). */
+  likes?: string | undefined;
+  /** The ID of the playlist that contains the channel's uploaded videos. Use the [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) method to upload new videos and the [`videos.delete`](https://developers.google.com/youtube/data/reference/rest/v3/videos/delete) method to delete previously uploaded videos. */
+  uploads?: string | undefined;
+  /** The ID of the playlist that contains the channel"s watch later playlist. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
+  watchLater?: string | undefined;
+  /** The ID of the playlist that contains the channel"s favorite videos. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
+  favorites?: string | undefined;
+  /** The ID of the playlist that contains the channel"s watch history. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
+  watchHistory?: string | undefined;
 }
-/** The auditDetails object encapsulates channel data that is relevant for YouTube Partners during the audit process. */
-export interface ChannelAuditDetails {
-  /** Whether or not the channel respects the community guidelines. */
-  communityGuidelinesGoodStanding?: boolean | undefined;
-  /** Whether or not the channel has any copyright strikes. */
-  copyrightStrikesGoodStanding?: boolean | undefined;
-  /** Whether or not the channel has any unresolved claims. */
-  contentIdClaimsGoodStanding?: boolean | undefined;
+/** Details about the content of a channel. */
+export interface ChannelContentDetails {
+  /** Encapsulates information about the playlists associated with the channel, such as its uploaded or liked videos. Retrieve playlist metadata with [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list) or the videos in a playlist with [`playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/list). */
+  relatedPlaylists?: ChannelContentDetailsRelatedPlaylists | undefined;
+}
+/** Statistics about a channel: number of subscribers, number of videos in the channel, etc. */
+export interface ChannelStatistics {
+  /** The number of subscribers that the channel has. This value is rounded down to three significant figures, as explained in the [API revision history](https://developers.google.com/youtube/data/revision_history#release_notes_09_10_2019) and the [YouTube Help Center](https://support.google.com/youtube/answer/6051134). If `hiddenSubscriberCount` is `true`, this value is returned only to the channel owner. */
+  subscriberCount?: string | undefined;
+  /** Indicates whether the channel's subscriber count is hidden from public view (`true` means the subscriber count is hidden). */
+  hiddenSubscriberCount?: boolean | undefined;
+  /** The number of public videos uploaded to the channel. Private and unlisted videos aren't included, even when requested by the channel owner. */
+  videoCount?: string | undefined;
+  /** The sum of the number of times all the videos in all formats have been viewed for a channel. For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` counts views the moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` includes co-views when multiple people watch together on a television screen. */
+  viewCount?: string | undefined;
+  /** Deprecated: This property isn't populated. */
+  commentCount?: string | undefined;
 }
 export type ChannelConversionPingContextEnum = "subscribe" | "unsubscribe" | "cview";
 /** Pings that the app shall fire (authenticated by biscotti cookie). Each ping has a context, in which the app must fire the ping, and a url identifying the ping. */
 export interface ChannelConversionPing {
-  /** The url (without the schema) that the player shall send the ping to. It's at caller's descretion to decide which schema to use (http vs https) Example of a returned url: //googleads.g.doubleclick.net/pagead/ viewthroughconversion/962985656/?data=path%3DtHe_path%3Btype%3D cview%3Butuid%3DGISQtTNGYqaYl4sKxoVvKA&labe=default The caller must append biscotti authentication (ms param in case of mobile, for example) to this ping. */
-  conversionUrl?: string | undefined;
   /** Defines the context of the ping. */
   context?: ChannelConversionPingContextEnum | (string & {}) | undefined;
+  /** The url (without the schema) that the player shall send the ping to. It's at caller's descretion to decide which schema to use (http vs https) Example of a returned url: //googleads.g.doubleclick.net/pagead/ viewthroughconversion/962985656/?data=path%3DtHe_path%3Btype%3D cview%3Butuid%3DGISQtTNGYqaYl4sKxoVvKA&labe=default The caller must append biscotti authentication (ms param in case of mobile, for example) to this ping. */
+  conversionUrl?: string | undefined;
 }
 export type ChannelConversionPingList = Array<ChannelConversionPing>;
 /** The conversionPings object encapsulates information about conversion pings that need to be respected by the channel. */
 export interface ChannelConversionPings {
   /** Pings that the app shall fire (authenticated by biscotti cookie). Each ping has a context, in which the app must fire the ping, and a url identifying the ping. */
   pings?: ChannelConversionPingList | undefined;
-}
-/** Branding properties for the channel view. */
-export interface ChannelSettings {
-  /** The ID for a Google Analytics account to track and measure traffic to the channels. */
-  trackingAnalyticsAccountId?: string | undefined;
-  /** The country of the channel. */
-  country?: string | undefined;
-  /** The trailer of the channel, for users that are not subscribers. */
-  unsubscribedTrailer?: string | undefined;
-  /** Whether user-submitted comments left on the channel page need to be approved by the channel owner to be publicly visible. */
-  moderateComments?: boolean | undefined;
-  /** Specifies the channel title. */
-  title?: string | undefined;
-  /** Whether related channels should be proposed. */
-  showRelatedChannels?: boolean | undefined;
-  /** The list of featured channels. */
-  featuredChannelsUrls?: StringList | undefined;
-  /** Title for the featured channels tab. */
-  featuredChannelsTitle?: string | undefined;
-  /** Which content tab users should see when viewing the channel. */
-  defaultTab?: string | undefined;
-  defaultLanguage?: string | undefined;
-  /** Lists keywords associated with the channel, comma-separated. */
-  keywords?: string | undefined;
-  /** Whether the tab to browse the videos should be displayed. */
-  showBrowseView?: boolean | undefined;
-  /** A prominent color that can be rendered on this channel page. */
-  profileColor?: string | undefined;
-  /** Specifies the channel description. */
-  description?: string | undefined;
-}
-export interface LanguageTag {
-  value?: string | undefined;
-}
-export interface LocalizedString {
-  language?: string | undefined;
-  value?: string | undefined;
-}
-export type LocalizedStringList = Array<LocalizedString>;
-export interface LocalizedProperty {
-  /** The language of the default property. */
-  defaultLanguage?: LanguageTag | undefined;
-  localized?: LocalizedStringList | undefined;
-  default?: string | undefined;
-}
-/** Branding properties for images associated with the channel. */
-export interface ImageSettings {
-  watchIconImageUrl?: string | undefined;
-  /** Banner image. Mobile size (640x175). */
-  bannerMobileImageUrl?: string | undefined;
-  /** The URL for the 640px by 70px banner image that appears below the video player in the default view of the video watch page. The URL for the image that appears above the top-left corner of the video player. This is a 25-pixel-high image with a flexible width that cannot exceed 170 pixels. */
-  smallBrandedBannerImageUrl?: LocalizedProperty | undefined;
-  /** Banner image. Tablet size low resolution (1138x188). */
-  bannerTabletLowImageUrl?: string | undefined;
-  /** This is generated when a ChannelBanner.Insert request has succeeded for the given channel. */
-  bannerExternalUrl?: string | undefined;
-  /** Banner image. Mobile size high resolution (1440x395). */
-  bannerMobileExtraHdImageUrl?: string | undefined;
-  /** Banner image. TV size medium resolution (1280x720). */
-  bannerTvMediumImageUrl?: string | undefined;
-  /** Banner image. Desktop size (1060x175). */
-  bannerImageUrl?: string | undefined;
-  /** The image map script for the large banner image. */
-  largeBrandedBannerImageImapScript?: LocalizedProperty | undefined;
-  /** The image map script for the small banner image. */
-  smallBrandedBannerImageImapScript?: LocalizedProperty | undefined;
-  /** Banner image. TV size extra high resolution (2120x1192). */
-  bannerTvImageUrl?: string | undefined;
-  /** Banner image. Tablet size extra high resolution (2560x424). */
-  bannerTabletExtraHdImageUrl?: string | undefined;
-  /** The URL for the 854px by 70px image that appears below the video player in the expanded video view of the video watch page. */
-  largeBrandedBannerImageUrl?: LocalizedProperty | undefined;
-  /** Banner image. Mobile size high resolution (1280x360). */
-  bannerMobileHdImageUrl?: string | undefined;
-  /** Banner image. TV size high resolution (1920x1080). */
-  bannerTvHighImageUrl?: string | undefined;
-  /** Banner image. TV size low resolution (854x480). */
-  bannerTvLowImageUrl?: string | undefined;
-  /** The URL for a 1px by 1px tracking pixel that can be used to collect statistics for views of the channel or video pages. */
-  trackingImageUrl?: string | undefined;
-  /** Banner image. Tablet size high resolution (2276x377). */
-  bannerTabletHdImageUrl?: string | undefined;
-  /** Banner image. Mobile size medium/high resolution (960x263). */
-  bannerMobileMediumHdImageUrl?: string | undefined;
-  /** Banner image. Tablet size (1707x283). */
-  bannerTabletImageUrl?: string | undefined;
-  /** Banner image. Mobile size low resolution (320x88). */
-  bannerMobileLowImageUrl?: string | undefined;
-  /** The URL for the background image shown on the video watch page. The image should be 1200px by 615px, with a maximum file size of 128k. */
-  backgroundImageUrl?: LocalizedProperty | undefined;
-}
-/** Branding properties for the watch. All deprecated. */
-export interface WatchSettings {
-  /** An ID that uniquely identifies a playlist that displays next to the video player. */
-  featuredPlaylistId?: string | undefined;
-  /** The background color for the video watch page's branded area. */
-  textColor?: string | undefined;
-  /** The text color for the video watch page's branded area. */
-  backgroundColor?: string | undefined;
 }
 /** A pair Property / Value. */
 export interface PropertyValue {
@@ -3273,16 +3226,124 @@ export interface PropertyValue {
   value?: string | undefined;
 }
 export type PropertyValueList = Array<PropertyValue>;
+/** Branding properties for the channel view. */
+export interface ChannelSettings {
+  /** The channel's title. When updating `brandingSettings`, the API ignores this field; update the title in YouTube Studio instead. */
+  title?: string | undefined;
+  /** Whether user-submitted comments left on the channel page need to be approved by the channel owner to be publicly visible. */
+  moderateComments?: boolean | undefined;
+  /** The video ID of the trailer that plays on the channel page for users who aren't subscribed to the channel. */
+  unsubscribedTrailer?: string | undefined;
+  /** The list of featured channels. */
+  featuredChannelsUrls?: StringList | undefined;
+  /** A prominent color that can be rendered on this channel page. */
+  profileColor?: string | undefined;
+  /** Whether related channels should be proposed. */
+  showRelatedChannels?: boolean | undefined;
+  /** Which content tab users should see when viewing the channel. */
+  defaultTab?: string | undefined;
+  /** Whether the tab to browse the videos should be displayed. */
+  showBrowseView?: boolean | undefined;
+  /** The default language of the channel's title and description. When updating `brandingSettings`, omitting this property sets the default language to `"en"`. */
+  defaultLanguage?: string | undefined;
+  /** Specifies the channel description. The property value has a maximum length of 1,000 characters. */
+  description?: string | undefined;
+  /** Lists keywords associated with the channel, separated by spaces. Use quotation marks around multi-word keywords. The property value has a maximum length of 500 characters. */
+  keywords?: string | undefined;
+  /** The country with which the channel is associated. */
+  country?: string | undefined;
+  /** Title for the featured channels tab. */
+  featuredChannelsTitle?: string | undefined;
+  /** The ID for a [Google Analytics](https://marketingplatform.google.com/about/analytics/) account to track and measure traffic to the channel. */
+  trackingAnalyticsAccountId?: string | undefined;
+}
+export interface LocalizedString {
+  value?: string | undefined;
+  language?: string | undefined;
+}
+export type LocalizedStringList = Array<LocalizedString>;
+export interface LanguageTag {
+  value?: string | undefined;
+}
+export interface LocalizedProperty {
+  default?: string | undefined;
+  localized?: LocalizedStringList | undefined;
+  /** The language of the default property. */
+  defaultLanguage?: LanguageTag | undefined;
+}
+/** Branding properties for images associated with the channel. */
+export interface ImageSettings {
+  /** Banner image. TV size low resolution (854x480). */
+  bannerTvLowImageUrl?: string | undefined;
+  /** The image map script for the large banner image. */
+  largeBrandedBannerImageImapScript?: LocalizedProperty | undefined;
+  watchIconImageUrl?: string | undefined;
+  /** This value is generated when a [`channelBanners.insert`](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert) request succeeds for the channel. */
+  bannerExternalUrl?: string | undefined;
+  /** The URL for the 854px by 70px image that appears below the video player in the expanded video view of the video watch page. */
+  largeBrandedBannerImageUrl?: LocalizedProperty | undefined;
+  /** Banner image. Mobile size high resolution (1440x395). */
+  bannerMobileExtraHdImageUrl?: string | undefined;
+  /** Banner image. Mobile size low resolution (320x88). */
+  bannerMobileLowImageUrl?: string | undefined;
+  /** Banner image. Tablet size extra high resolution (2560x424). */
+  bannerTabletExtraHdImageUrl?: string | undefined;
+  /** Banner image. TV size high resolution (1920x1080). */
+  bannerTvHighImageUrl?: string | undefined;
+  /** The URL for the 640px by 70px banner image that appears below the video player in the default view of the video watch page. The URL for the image that appears above the top-left corner of the video player. This is a 25-pixel-high image with a flexible width that cannot exceed 170 pixels. */
+  smallBrandedBannerImageUrl?: LocalizedProperty | undefined;
+  /** Banner image. Tablet size high resolution (2276x377). */
+  bannerTabletHdImageUrl?: string | undefined;
+  /** The image map script for the small banner image. */
+  smallBrandedBannerImageImapScript?: LocalizedProperty | undefined;
+  /** The URL for a 1px by 1px tracking pixel that can be used to collect statistics for views of the channel or video pages. */
+  trackingImageUrl?: string | undefined;
+  /** Banner image. TV size medium resolution (1280x720). */
+  bannerTvMediumImageUrl?: string | undefined;
+  /** Banner image. TV size extra high resolution (2120x1192). */
+  bannerTvImageUrl?: string | undefined;
+  /** Banner image. Mobile size medium/high resolution (960x263). */
+  bannerMobileMediumHdImageUrl?: string | undefined;
+  /** Banner image. Desktop size (1060x175). */
+  bannerImageUrl?: string | undefined;
+  /** Banner image. Mobile size high resolution (1280x360). */
+  bannerMobileHdImageUrl?: string | undefined;
+  /** The URL for the background image shown on the video watch page. The image should be 1200px by 615px, with a maximum file size of 128k. */
+  backgroundImageUrl?: LocalizedProperty | undefined;
+  /** Banner image. Tablet size low resolution (1138x188). */
+  bannerTabletLowImageUrl?: string | undefined;
+  /** Banner image. Mobile size (640x175). */
+  bannerMobileImageUrl?: string | undefined;
+  /** Banner image. Tablet size (1707x283). */
+  bannerTabletImageUrl?: string | undefined;
+}
+/** Branding properties for the watch. All deprecated. */
+export interface WatchSettings {
+  /** The background color for the video watch page's branded area. */
+  textColor?: string | undefined;
+  /** The text color for the video watch page's branded area. */
+  backgroundColor?: string | undefined;
+  /** An ID that uniquely identifies a playlist that displays next to the video player. */
+  featuredPlaylistId?: string | undefined;
+}
 /** Branding properties of a YouTube channel. */
 export interface ChannelBrandingSettings {
+  /** Additional experimental branding properties. */
+  hints?: PropertyValueList | undefined;
   /** Branding properties for the channel view. */
   channel?: ChannelSettings | undefined;
   /** Branding properties for branding images. */
   image?: ImageSettings | undefined;
   /** Branding properties for the watch page. */
   watch?: WatchSettings | undefined;
-  /** Additional experimental branding properties. */
-  hints?: PropertyValueList | undefined;
+}
+export type ChannelLocalizationMap = { [key: string]: ChannelLocalization | undefined };
+/** The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners linked with the channel. */
+export interface ChannelContentOwnerDetails {
+  /** The date and time when the channel was linked to the content owner. */
+  timeLinked?: string | undefined;
+  /** The ID of the content owner linked to the channel. */
+  contentOwner?: string | undefined;
 }
 export type ChannelStatusPrivacyStatusEnum = "public" | "unlisted" | "private";
 export type ChannelStatusLongUploadsStatusEnum =
@@ -3292,201 +3353,181 @@ export type ChannelStatusLongUploadsStatusEnum =
   | "disallowed";
 /** JSON template for the status part of a channel. */
 export interface ChannelStatus {
-  madeForKids?: boolean | undefined;
-  /** Privacy status of the channel. */
-  privacyStatus?: ChannelStatusPrivacyStatusEnum | (string & {}) | undefined;
-  /** If true, then the user is linked to either a YouTube username or G+ account. Otherwise, the user doesn't have a public YouTube identity. */
-  isLinked?: boolean | undefined;
-  /** The long uploads status of this channel. See https://support.google.com/youtube/answer/71673 for more information. */
-  longUploadsStatus?: ChannelStatusLongUploadsStatusEnum | (string & {}) | undefined;
-  selfDeclaredMadeForKids?: boolean | undefined;
-  /** Whether the channel is considered ypp monetization enabled. See go/yppornot for more details. */
   isChannelMonetizationEnabled?: boolean | undefined;
+  /** Privacy status of the channel. Although the shared enum includes `unlisted`, channels only use `public` and `private`. Private channels are returned only to the channel owner or authorized delegates. */
+  privacyStatus?: ChannelStatusPrivacyStatusEnum | (string & {}) | undefined;
+  /** In a `channels.list` response, this property indicates whether the channel owner designated the channel as child-directed. In a [`channels.update`](https://developers.google.com/youtube/data/reference/rest/v3/channels/update) request, set this property to designate the channel as "made for kids" (`true`) or not (`false`). This property is writable and is returned only to an authorized owner of the channel. */
+  selfDeclaredMadeForKids?: boolean | undefined;
+  /** The long uploads status of this channel, indicating whether it can upload videos longer than 15 minutes. An `allowed` channel can upload longer videos. An `eligible` channel can upload longer videos after the owner verifies their account at [youtube.com/verify](https://www.youtube.com/verify). A `disallowed` channel isn't eligible to upload longer videos and can't unlock the feature through account verification (for example, due to account eligibility restrictions or a copyright or [Community Guidelines](https://www.youtube.com/t/community_guidelines) strike). Requests not authorized by the channel owner always return `longUploadsUnspecified`. See the [YouTube Help Center](https://support.google.com/youtube/answer/71673) for details. */
+  longUploadsStatus?: ChannelStatusLongUploadsStatusEnum | (string & {}) | undefined;
+  /** Indicates whether the user is linked to a YouTube channel identity. For existing channels, this property is always `true`. */
+  isLinked?: boolean | undefined;
+  /** Indicates whether the channel is designated as child-directed, and contains the channel's "made for kids" status as determined by the creator's setting (`selfDeclaredMadeForKids`) or YouTube's determination. See the [YouTube Help Center](https://support.google.com/youtube/answer/9527654) for details. This property is read-only. */
+  madeForKids?: boolean | undefined;
 }
-export interface ChannelContentDetailsRelatedPlaylists {
-  /** The ID of the playlist that contains the channel"s watch history. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
-  watchHistory?: string | undefined;
-  /** The ID of the playlist that contains the channel"s favorite videos. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
-  favorites?: string | undefined;
-  /** The ID of the playlist that contains the channel"s uploaded videos. Use the [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert) method to upload new videos and the [`videos.delete`](https://developers.google.com/youtube/data/reference/rest/v3/videos/delete) method to delete previously uploaded videos. */
-  uploads?: string | undefined;
-  /** The ID of the playlist that contains the channel"s liked videos. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
-  likes?: string | undefined;
-  /** The ID of the playlist that contains the channel"s watch later playlist. Use the [`playlistItems.insert`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from that list. */
-  watchLater?: string | undefined;
-}
-/** Details about the content of a channel. */
-export interface ChannelContentDetails {
-  relatedPlaylists?: ChannelContentDetailsRelatedPlaylists | undefined;
-}
-export type ChannelLocalizationMap = { [key: string]: ChannelLocalization | undefined };
-/** Statistics about a channel: number of subscribers, number of videos in the channel, etc. */
-export interface ChannelStatistics {
-  /** The sum of the number of times all the videos in all formats have been viewed for a channel. For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` counts views the moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` includes co-views when multiple people watch together on a television screen. */
-  viewCount?: string | undefined;
-  /** The number of subscribers that the channel has. */
-  subscriberCount?: string | undefined;
-  /** The number of videos uploaded to the channel. */
-  videoCount?: string | undefined;
-  /** Whether or not the number of subscribers is shown for this user. */
-  hiddenSubscriberCount?: boolean | undefined;
-  /** The number of comments for the channel. */
-  commentCount?: string | undefined;
+/** Encapsulates channel data that is relevant for YouTube Partners during the audit process. */
+export interface ChannelAuditDetails {
+  /** Whether the channel has any unresolved Content ID claims (`true` indicates no unresolved claims). This property always returns `true`. */
+  contentIdClaimsGoodStanding?: boolean | undefined;
+  /** Whether the channel has any copyright strikes (`true` indicates no copyright strikes). */
+  copyrightStrikesGoodStanding?: boolean | undefined;
+  /** Whether the channel respects the community guidelines (`true` indicates good standing). */
+  communityGuidelinesGoodStanding?: boolean | undefined;
 }
 /** A *channel* resource contains information about a YouTube channel. */
 export interface Channel {
-  /** The topicDetails object encapsulates information about Freebase topics associated with the channel. */
+  /** Encapsulates information about topics associated with the channel. Freebase topic IDs (`topicDetails.topicIds`) were deprecated on November 10, 2016, as announced in the [API revision history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016); use `topicDetails.topicCategories` instead. */
   topicDetails?: ChannelTopicDetails | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#channel". */
-  kind?: string | undefined;
   /** The snippet object contains basic details about the channel, such as its title, description, and thumbnail images. */
   snippet?: ChannelSnippet | undefined;
-  /** The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners linked with the channel. */
-  contentOwnerDetails?: ChannelContentOwnerDetails | undefined;
-  /** The auditionDetails object encapsulates channel data that is relevant for YouTube Partners during the audition process. */
-  auditDetails?: ChannelAuditDetails | undefined;
-  /** The conversionPings object encapsulates information about conversion pings that need to be respected by the channel. */
-  conversionPings?: ChannelConversionPings | undefined;
-  /** The ID that YouTube uses to uniquely identify the channel. */
-  id?: string | undefined;
-  /** The brandingSettings object encapsulates information about the branding of the channel. */
-  brandingSettings?: ChannelBrandingSettings | undefined;
-  /** The status object encapsulates information about the privacy status of the channel. */
-  status?: ChannelStatus | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#channel". */
+  kind?: string | undefined;
   /** The contentDetails object encapsulates information about the channel's content. */
   contentDetails?: ChannelContentDetails | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** Localizations for different languages */
-  localizations?: ChannelLocalizationMap | undefined;
   /** The statistics object encapsulates statistics for the channel. */
   statistics?: ChannelStatistics | undefined;
+  /** The conversionPings object encapsulates information about conversion pings that need to be respected by the channel. */
+  conversionPings?: ChannelConversionPings | undefined;
+  /** The brandingSettings object encapsulates information about the branding of the channel. */
+  brandingSettings?: ChannelBrandingSettings | undefined;
+  /** Encapsulates translations of the channel's metadata. The property value is a map of string keys to objects. Each key is a [BCP-47 language tag](https://www.rfc-editor.org/info/bcp47) that identifies a language to which the channel's metadata has been translated. */
+  localizations?: ChannelLocalizationMap | undefined;
+  /** Encapsulates channel data that is relevant for YouTube Partners linked with the channel. This object's fields are populated only when the request sets the `onBehalfOfContentOwner` parameter and is authorized by the linked content owner; other requests return an empty `contentOwnerDetails` object. */
+  contentOwnerDetails?: ChannelContentOwnerDetails | undefined;
+  /** The status object encapsulates information about the privacy status of the channel. */
+  status?: ChannelStatus | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** The ID that YouTube uses to uniquely identify the channel. */
+  id?: string | undefined;
+  /** Encapsulates channel data that is relevant for YouTube Partners during the audit process. Accessing this object requires authorization from the channel owner with the `youtubepartner-channel-audit` OAuth scope, which is revoked when an audit decision is made or two weeks after authorization. Requests for unowned channels return an empty `auditDetails` object. */
+  auditDetails?: ChannelAuditDetails | undefined;
 }
 export type ChannelList = Array<Channel>;
 export interface ChannelListResponse {
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** The visitorId identifies the visitor. */
+  /** Identifies the visitor. */
   visitorId?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  items: ChannelList;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#channelListResponse". */
   kind?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
+  /** General pagination information. */
+  pageInfo?: PageInfo | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the result set. The `channels.list` method doesn't populate this property. */
+  prevPageToken?: string | undefined;
+  /** A list of channels that match the request criteria. */
+  items: ChannelList;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export interface ListChannelSectionsRequest {
-  /** Return the ChannelSections with the given IDs for Stubby or Apiary. */
+  /** Specifies a comma-separated list of IDs that uniquely identify the `channelSection` resources to retrieve (up to 50 IDs by default). Specify exactly one filter parameter (`channelId`, `id`, or `mine`). Requests that specify `id` don't require OAuth 2.0 authorization for public channels. */
   id?: StringList | undefined;
-  /** Return the ChannelSections owned by the authenticated user. */
-  mine?: boolean | undefined;
-  /** Return the ChannelSections owned by the specified channel ID. */
-  channelId?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. This parameter can't be combined with `mine=true`. */
   onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more channelSection resource properties that the API response will include. The part names that you can include in the parameter value are id, snippet, and contentDetails. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a channelSection resource, the snippet property contains other properties, such as a display title for the channelSection. If you set *part=snippet*, the API response will also contain all of those nested properties. */
-  part: StringList;
-  /** Return content in specified language */
+  /** Specifies a YouTube channel ID to retrieve only that channel's sections. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). Requests that specify `channelId` don't require OAuth 2.0 authorization for public channels. */
+  channelId?: string | undefined;
+  /** Deprecated: Previously supported retrieving localized metadata for a channel section, which is no longer supported in YouTube Studio or the YouTube app. When set, the API still validates the value as a supported language code but ignores it when building the response. */
   hl?: string | undefined;
+  /** Set this parameter's value to `true` to retrieve a feed of the channel sections associated with the authenticated user's YouTube channel. Requires OAuth 2.0 authorization and can't be combined with `onBehalfOfContentOwner`. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). */
+  mine?: boolean | undefined;
+  /** Required. Specifies a comma-separated list of one or more `channelSection` resource properties that the API response includes. If the parameter identifies a property that contains child properties, the child properties are included in the response. For example, in a `channelSection` resource, the `snippet` property contains properties such as a display title for the section. Setting `part=snippet` returns all of those nested properties. Valid values are `contentDetails`, `id`, and `snippet`. */
+  part: StringList;
 }
 export type ChannelSectionList = Array<ChannelSection>;
 export interface ChannelSectionListResponse {
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#channelSectionListResponse". */
-  kind?: string | undefined;
-  /** A list of ChannelSections that match the request criteria. */
-  items?: ChannelSectionList | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** A list of channel sections that match the request criteria. */
+  items?: ChannelSectionList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSectionListResponse"`. */
+  kind?: string | undefined;
 }
 export type ListCommentsTextFormatEnum = "textFormatUnspecified" | "html" | "plainText";
 export interface ListCommentsRequest {
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** The requested text format for the returned comments. */
+  /** The requested text format for the returned comments. Defaults to `html`. */
   textFormat?: ListCommentsTextFormatEnum | (string & {}) | undefined;
-  /** Returns replies to the specified comment. Note, currently YouTube features only one level of replies (ie replies to top level comments). However replies to replies may be supported in the future. */
-  parentId?: string | undefined;
-  /** Returns the comments with the given IDs for One Platform. */
+  /** Returns the comments with the given IDs. Specify a single comment ID or a comma-separated list of comment IDs. A request must specify a value for either `id` or `parentId`, but not both. When using the `id` parameter, specify at most 50 comment IDs. */
   id?: StringList | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more comment resource properties that the API response will include. */
-  part: StringList;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
+  /** Returns replies to the specified comment. YouTube supports one level of replies (replies to top-level comments), though replies to replies may be supported in the future. A request must specify a value for either `parentId` or `id`, but not both. */
+  parentId?: string | undefined;
+  /** The `pageToken` parameter identifies a specific page in the result set to return. In an API response, the `nextPageToken` property identifies another page that can be retrieved. This parameter isn't supported when filtering by `id`. */
+  pageToken?: string | undefined;
+  /** The `maxResults` parameter specifies the maximum number of items returned in the result set. Acceptable values are `1` to `100`, inclusive. The default value is `20`. This parameter isn't supported when filtering by `id`. */
   maxResults?: number | undefined;
+  /** Required. The `part` parameter specifies a comma-separated list of `comment` resource properties that the API response includes. Valid values are `id` and `snippet`. */
+  part: StringList;
 }
 export interface CommentListResponse {
-  /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#commentListResponse". */
-  kind?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#commentListResponse"`. */
+  kind?: string | undefined;
   /** A list of comments that match the request criteria. */
   items: CommentList;
+  /** General pagination information. */
+  pageInfo?: PageInfo | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  eventId?: string | undefined;
 }
-export type ListCommentThreadsTextFormatEnum = "textFormatUnspecified" | "html" | "plainText";
 export type ListCommentThreadsModerationStatusEnum =
   | "published"
   | "heldForReview"
   | "likelySpam"
   | "rejected";
 export type ListCommentThreadsOrderEnum = "orderUnspecified" | "time" | "relevance";
+export type ListCommentThreadsTextFormatEnum = "textFormatUnspecified" | "html" | "plainText";
 export interface ListCommentThreadsRequest {
-  /** The requested text format for the returned comments. */
-  textFormat?: ListCommentThreadsTextFormatEnum | (string & {}) | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** Returns the comment threads of all videos of the channel and the channel comments as well. */
-  allThreadsRelatedToChannelId?: string | undefined;
-  /** Returns the comment threads of the specified video. */
-  videoId?: string | undefined;
-  /** Limits the returned comment threads to those with the specified moderation status. Not compatible with the 'id' filter. Valid values: published, heldForReview, likelySpam. */
+  /** Specifies a comma-separated list of comment thread IDs to retrieve. Specify exactly one filter parameter (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`). Up to 50 IDs can be requested per call. */
+  id?: StringList | undefined;
+  /** Limits the returned comment threads to those with the specified moderation status. The default value is `published`. The API ignores this parameter when the request specifies `id` or `order=relevance` (except for deprecated `likelySpam`, which returns an empty list); with `order=relevance`, the response contains published comment threads. Setting `moderationStatus=heldForReview` requires an [authorized request](https://developers.google.com/youtube/data/guides/authentication) from the channel owner or a user with permission to manage comments for the channel. Valid values for this method: * `published` (default): Retrieve threads of published comments. * `heldForReview`: Retrieve comment threads awaiting review, including comments classified as likely spam. A thread is included if its top-level comment or at least one reply is awaiting review. * `likelySpam`: Deprecated. Always returns an empty list; comments classified as likely spam are returned under `heldForReview`. The `rejected` enum value isn't supported for this method and falls back to `published`. */
   moderationStatus?: ListCommentThreadsModerationStatusEnum | (string & {}) | undefined;
-  /** Limits the returned comment threads to those matching the specified key words. Not compatible with the 'id' filter. */
-  searchTerms?: string | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more commentThread resource properties that the API response will include. */
+  /** Required. Specifies a comma-separated list of one or more `commentThread` resource properties that the API response includes. Valid values are `id`, `replies`, and `snippet`. */
   part: StringList;
   /** Returns the comment threads for all the channel comments (ie does not include comments left on videos). */
   channelId?: string | undefined;
-  /** Returns the comment threads with the given IDs for Stubby or Apiary. */
-  id?: StringList | undefined;
-  order?: ListCommentThreadsOrderEnum | (string & {}) | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
+  /** Identifies a specific page in the result set to return. In an API response, the `nextPageToken` property identifies the next page that can be retrieved. This parameter isn't supported with the `id` parameter. */
   pageToken?: string | undefined;
+  /** Returns comment threads associated with the specified video ID. Specify exactly one filter parameter (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`). */
+  videoId?: string | undefined;
+  /** Specifies the order in which the API response lists comment threads. The default value is `time`. The `relevance` value isn't supported with `allThreadsRelatedToChannelId` or `searchTerms`, and this parameter isn't supported with `id`. */
+  order?: ListCommentThreadsOrderEnum | (string & {}) | undefined;
+  /** Specifies whether the API returns comments formatted as HTML or plain text. The default value is `html`. */
+  textFormat?: ListCommentThreadsTextFormatEnum | (string & {}) | undefined;
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `100`, inclusive. The default value is `20`. This parameter isn't supported with the `id` parameter. */
+  maxResults?: number | undefined;
+  /** Limits the API response to comment threads containing the specified search terms. This parameter isn't supported with `id` or `order=relevance`. */
+  searchTerms?: string | undefined;
+  /** Returns comment threads for all videos associated with the specified channel ID. Comment threads for posts are omitted even for approved projects, and comments on unlisted videos are included only when the authorized caller is the channel owner or a user with permission to manage comments for the channel. Specify exactly one filter parameter (`allThreadsRelatedToChannelId`, `id`, `postId`, or `videoId`). This parameter isn't supported with `order=relevance`. */
+  allThreadsRelatedToChannelId?: string | undefined;
 }
 export type CommentThreadList = Array<CommentThread>;
 export interface CommentThreadListResponse {
-  /** Etag of this resource. */
-  etag?: string | undefined;
+  /** A list of comment threads that match the request criteria. */
+  items: CommentThreadList;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** A list of comment threads that match the request criteria. */
-  items: CommentThreadList;
   tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#commentThreadListResponse". */
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** Encapsulates paging information for the result set. In `commentThreads.list` responses, `pageInfo.totalResults` is the number of items in the current response, not the total number of matching comment threads, and `pageInfo.resultsPerPage` is the `maxResults` value clamped to the range 1 to 100. */
+  pageInfo?: PageInfo | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThreadListResponse"`. */
   kind?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
 }
 export interface ListI18nLanguagesRequest {
   /** The *part* parameter specifies the i18nLanguage resource properties that the API response will include. Set the parameter value to snippet. */
@@ -3495,10 +3536,10 @@ export interface ListI18nLanguagesRequest {
 }
 /** Basic details about an i18n language, such as language code and human-readable name. */
 export interface I18nLanguageSnippet {
-  /** A short BCP-47 code that uniquely identifies a language. */
-  hl?: string | undefined;
   /** The human-readable name of the language in the language itself. */
   name?: string | undefined;
+  /** A short BCP-47 code that uniquely identifies a language. */
+  hl?: string | undefined;
 }
 /** An *i18nLanguage* resource identifies a UI language currently supported by YouTube. */
 export interface I18nLanguage {
@@ -3513,20 +3554,21 @@ export interface I18nLanguage {
 }
 export type I18nLanguageList = Array<I18nLanguage>;
 export interface I18nLanguageListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#i18nLanguageListResponse". */
-  kind?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
   /** A list of supported i18n languages. In this map, the i18n language ID is the map key, and its value is the corresponding i18nLanguage resource. */
   items?: I18nLanguageList | undefined;
+  /** The visitorId identifies the visitor. */
+  visitorId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#i18nLanguageListResponse". */
+  kind?: string | undefined;
 }
 export interface ListI18nRegionsRequest {
+  /** Specifies the language used for text values in the API response. The default value is `en_US`. */
   hl?: string | undefined;
-  /** The *part* parameter specifies the i18nRegion resource properties that the API response will include. Set the parameter value to snippet. */
+  /** Required. Specifies the `i18nRegion` resource properties that the API response includes. Set the parameter value to `snippet` (or `id` to return only region IDs). */
   part: StringList;
 }
 /** Basic details about an i18n region, such as region code and human-readable name. */
@@ -3536,255 +3578,260 @@ export interface I18nRegionSnippet {
   /** The human-readable name of the region. */
   name?: string | undefined;
 }
-/** A *i18nRegion* resource identifies a region where YouTube is available. */
+/** An `i18nRegion` resource identifies a geographic area that a YouTube user can select as the preferred content region, also called a content locale. On the YouTube website, a content region can be selected automatically from heuristics such as the YouTube domain or the user's IP location, or manually from the YouTube site footer. Each `i18nRegion` resource identifies a region code and a name. Use the region code as the value of the `regionCode` parameter when calling API methods such as `search.list`, `videos.list`, and `videoCategories.list`. */
 export interface I18nRegion {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegion". */
-  kind?: string | undefined;
-  /** The snippet object contains basic details about the i18n region, such as region code and human-readable name. */
-  snippet?: I18nRegionSnippet | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** The ID that YouTube uses to uniquely identify the i18n region. */
   id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegion"`. */
+  kind?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** The `snippet` object contains basic details about the i18n region, such as region code and human-readable name. */
+  snippet?: I18nRegionSnippet | undefined;
 }
 export type I18nRegionList = Array<I18nRegion>;
 export interface I18nRegionListResponse {
-  /** The visitorId identifies the visitor. */
+  /** Identifies the visitor. */
   visitorId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegionListResponse". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegionListResponse"`. */
   kind?: string | undefined;
-  /** A list of regions where YouTube is available. In this map, the i18n region ID is the map key, and its value is the corresponding i18nRegion resource. */
+  /** A list of regions where YouTube is available. */
   items?: I18nRegionList | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  eventId?: string | undefined;
 }
+export type ListLiveBroadcastsBroadcastTypeEnum =
+  | "broadcastTypeFilterUnspecified"
+  | "all"
+  | "event"
+  | "persistent";
 export type ListLiveBroadcastsBroadcastStatusEnum =
   | "broadcastStatusFilterUnspecified"
   | "all"
   | "active"
   | "upcoming"
   | "completed";
-export type ListLiveBroadcastsBroadcastTypeEnum =
-  | "broadcastTypeFilterUnspecified"
-  | "all"
-  | "event"
-  | "persistent";
 export interface ListLiveBroadcastsRequest {
-  mine?: boolean | undefined;
-  /** Return broadcasts with a certain status, e.g. active broadcasts. */
-  broadcastStatus?: ListLiveBroadcastsBroadcastStatusEnum | (string & {}) | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that the API response will include. The part names that you can include in the parameter value are id, snippet, contentDetails, status and statistics. */
-  part: StringList;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** Return only broadcasts with the selected type. */
-  broadcastType?: ListLiveBroadcastsBroadcastTypeEnum | (string & {}) | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** Return broadcasts with the given ids from Stubby or Apiary. */
-  id?: StringList | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
+  /** Identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved. Applies only to `broadcastStatus` and `mine` queries; `id` lookups return all matching broadcasts without pagination. */
   pageToken?: string | undefined;
+  /** The maximum number of items that should be returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. Applies only to `broadcastStatus` and `mine` queries; `id` lookups return all matching broadcasts without capping or pagination. */
+  maxResults?: number | undefined;
+  /** Filters results to broadcasts of the specified type. The default value is `event`. Valid values are `all` (behaves identically to `event`), `event` (event broadcasts), and `persistent` (returns empty results because the Stream Now workflow is deprecated). */
+  broadcastType?: ListLiveBroadcastsBroadcastTypeEnum | (string & {}) | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** A comma-separated list of YouTube broadcast IDs to retrieve. You must specify exactly one filter parameter per request (`broadcastStatus`, `id`, or `mine`). */
+  id?: StringList | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Set to `true` to retrieve only broadcasts owned by the authenticated user. You must specify exactly one filter parameter per request (`broadcastStatus`, `id`, or `mine`). */
+  mine?: boolean | undefined;
+  /** Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API response includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`, and `statistics`. */
+  part: StringList;
+  /** Filters results to broadcasts with the specified status. You must specify exactly one filter parameter per request (`broadcastStatus`, `id`, or `mine`). Valid values are `active` (live broadcasts), `all` (all broadcasts), `completed` (ended broadcasts), and `upcoming` (broadcasts that haven't started). */
+  broadcastStatus?: ListLiveBroadcastsBroadcastStatusEnum | (string & {}) | undefined;
 }
 export type LiveBroadcastList = Array<LiveBroadcast>;
 export interface LiveBroadcastListResponse {
-  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#liveBroadcastListResponse"`. */
+  kind?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
   /** A list of broadcasts that match the request criteria. */
   items: LiveBroadcastList;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcastListResponse". */
-  kind?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
 }
 export interface ListLiveChatMessagesRequest {
-  /** The ID of the live chat for which messages should be returned. */
+  /** Required. The ID of the live chat for which messages should be returned. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details) resource's `liveStreamingDetails.activeLiveChatId` property. */
   liveChatId: string;
-  /** The `pageToken` parameter identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` property identifies other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** Specifies the size of the profile image that should be returned for each user. */
-  profileImageSize?: number | undefined;
-  /** Specifies the localization language in which the system messages should be returned. */
-  hl?: string | undefined;
-  /** The `part` parameter specifies the `liveChatMessage` resource parts that the API response includes. Supported values are `id`, `snippet`, and `authorDetails`. */
-  part: StringList;
-  /** The `maxResults` parameter specifies the maximum number of items that should be returned in the result set. Not used in the streaming RPC. */
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `200` to `2000`, inclusive (enforced on `liveChatMessages.list`), and the default value is `500`. On `liveChatMessages.streamList`, this caps each streamed response batch. An initial request made without a `pageToken` returns only the most recent messages (up to 75 messages plus ticker and gift events, which can be fewer than `maxResults`) and doesn't retrieve older messages. */
   maxResults?: number | undefined;
+  /** Specifies the square dimensions, in pixels, of user profile images returned in `authorDetails.profileImageUrl`. Acceptable values are `16` to `720`, inclusive. The default value is `88` (88px by 88px); out-of-range values on `liveChatMessages.streamList` fall back to `88`. */
+  profileImageSize?: number | undefined;
+  /** Specifies the localization language in which system messages, Super Sticker and gift text, and currency display strings are returned. For example, English (`en-US`, the default) formats currency as `$1.50`, whereas French (`fr`) formats it as `1,50 $`. The value must be a language code returned by [i18nLanguages.list](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list). */
+  hl?: string | undefined;
+  /** Identifies a specific page in the result set to retrieve. Pass the `nextPageToken` property from a previous response to fetch subsequent messages, or to reopen `liveChatMessages.streamList` in a loop after the server closes the stream or your client disconnects. */
+  pageToken?: string | undefined;
+  /** Required. Specifies a comma-separated list of `liveChatMessage` resource parts that the API response includes. Supported values are `id`, `snippet`, and `authorDetails`. */
+  part: StringList;
 }
 export type LiveChatMessageList = Array<LiveChatMessage>;
 export interface LiveChatMessageListResponse {
-  /** Identifies the visitor. */
-  visitorId?: string | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatMessageListResponse"`. */
-  kind?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  nextPageToken?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  /** Set when there is an active poll. */
-  activePollItem?: LiveChatMessage | undefined;
   /** The date and time when the underlying stream went offline. */
   offlineAt?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  items: LiveChatMessageList;
-  /** The amount of time the client should wait before polling again. */
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatMessageListResponse"`. */
+  kind?: string | undefined;
+  /** The token to pass as the `pageToken` parameter to retrieve the next page of messages, or to reopen `liveChatMessages.streamList` after the server closes the stream or your client disconnects. */
+  nextPageToken?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** Identifies the visitor. */
+  visitorId?: string | undefined;
+  /** The amount of time, in milliseconds, that the client should wait before polling again. Returned by `liveChatMessages.list` only; omitted by `liveChatMessages.streamList`. */
   pollingIntervalMillis?: number | undefined;
+  /** A list of messages. Each item is a `liveChatMessage` resource. */
+  items: LiveChatMessageList;
+  /** General pagination information. */
+  pageInfo?: PageInfo | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** Output only. Etag of this resource. */
+  etag?: string | undefined;
+  /** The active poll, returned as a `liveChatMessage` resource whose `snippet.type` is `pollEvent`. Set when there is an active poll; at most one active poll can exist per chat. */
+  activePollItem?: LiveChatMessage | undefined;
 }
 export interface ListLiveChatModeratorsRequest {
-  /** The id of the live chat for which moderators should be returned. */
-  liveChatId: string;
-  /** The *part* parameter specifies the liveChatModerator resource parts that the API response will include. Supported values are id and snippet. */
-  part: StringList;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
   /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
   pageToken?: string | undefined;
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
+  maxResults?: number | undefined;
+  /** Required. Specifies the YouTube live chat for which the API returns moderators. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property. */
+  liveChatId: string;
+  /** Required. The *part* parameter specifies the liveChatModerator resource parts that the API response will include. Supported values are id and snippet. */
+  part: StringList;
 }
 export type LiveChatModeratorList = Array<LiveChatModerator>;
 export interface LiveChatModeratorListResponse {
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** A list of moderators that match the request criteria. */
   items: LiveChatModeratorList;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
+  /** General pagination information. */
+  pageInfo?: PageInfo | undefined;
   /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
   prevPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModeratorListResponse". */
   kind?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
 }
 export interface ListLiveStreamsRequest {
-  mine?: boolean | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** Return LiveStreams with the given ids from Stubby or Apiary. */
+  /** Specifies a comma-separated list of YouTube stream IDs that identify the streams to retrieve (up to 50 IDs by default). Specify exactly one filter parameter (`id` or `mine`). Invalid or unauthorized stream IDs are ignored. */
   id?: StringList | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more liveStream resource properties that the API response will include. The part names that you can include in the parameter value are id, snippet, cdn, and status. */
+  /** Required. Specifies a comma-separated list of one or more `liveStream` resource properties that the API response includes. Valid `part` names are `cdn`, `contentDetails`, `id`, `snippet`, and `status`. */
   part: StringList;
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. Pagination applies only when using `mine=true`; when filtering by `id`, `maxResults` doesn't cap or paginate the returned streams (except that `maxResults=0` returns an empty list). */
+  maxResults?: number | undefined;
+  /** Set this parameter's value to `true` to retrieve reusable streams owned by the authenticated user. Specify exactly one filter parameter (`id` or `mine`). Setting this parameter to `false` returns an error. Non-reusable streams (`contentDetails.isReusable` set to `false`) aren't returned when using `mine=true`; retrieve them using the `id` parameter instead. */
+  mine?: boolean | undefined;
+  /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel` (required when using `mine=true`). */
+  onBehalfOfContentOwner?: string | undefined;
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved. */
+  pageToken?: string | undefined;
 }
 export type LiveStreamList = Array<LiveStream>;
 export interface LiveStreamListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveStreamListResponse". */
-  kind?: string | undefined;
-  /** A list of live streams that match the request criteria. */
-  items: LiveStreamList;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
-  pageInfo?: PageInfo | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  /** The visitorId identifies the visitor. */
+  visitorId?: string | undefined;
+  /** A list of live streams that match the request criteria. */
+  items: LiveStreamList;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** Encapsulates paging information for the result set. */
+  pageInfo?: PageInfo | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#liveStreamListResponse". */
+  kind?: string | undefined;
 }
 export type ListMembersModeEnum = "listMembersModeUnknown" | "updates" | "all_current";
 export interface ListMembersRequest {
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** The *part* parameter specifies the member resource parts that the API response will include. Set the parameter value to snippet. */
-  part: StringList;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** Parameter that specifies which channel members to return. */
+  /** Specifies which channel members to return. The default value is `all_current`. * `all_current` (default): Returns current members from newest to oldest. The end of the list is reached when the response doesn't contain a `nextPageToken`. * `updates`: Returns only members that joined, rejoined, or upgraded since the previous API call, ordered from oldest update to newest. The first call without a `pageToken` starts a new update stream and returns no members; poll with the returned `nextPageToken` before it expires to retrieve subsequent updates. Every `updates` response includes a `nextPageToken`. */
   mode?: ListMembersModeEnum | (string & {}) | undefined;
-  /** Comma separated list of channel IDs. Only data about members that are part of this list will be included in the response. */
-  filterByMemberChannelId?: string | undefined;
-  /** Filter members in the results set to the ones that have access to a level. */
+  /** Specifies a membership level ID that sets the minimum level members in the result set must have access to. Corresponds to the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id) property of a `membershipsLevel` resource. */
   hasAccessToLevel?: string | undefined;
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `1000`, inclusive. The default value is `5`. */
+  maxResults?: number | undefined;
+  /** Required. Specifies the `member` resource parts that the API response includes. Set the parameter value to `snippet`. */
+  part: StringList;
+  /** Identifies a specific page in the result set to return. Use the `nextPageToken` value from a previous API response. Each token is specific to the `mode` used in the original request; passing a token with a different `mode` returns HTTP 400 `invalidMode`. Tokens expire after a limited time and return HTTP 400 `invalidPageToken` if reused after expiration. */
+  pageToken?: string | undefined;
+  /** Specifies a comma-separated list of YouTube channel IDs (for example, `UC_1,UC_2,UC_3`) to check the membership status of specific users. Only members in this list are included in the response, and unrecognized channel IDs are ignored. Up to 100 channel IDs can be specified per call. */
+  filterByMemberChannelId?: string | undefined;
 }
 export interface MembershipsDuration {
-  /** The cumulative time the user has been a member across all levels in complete months (the time is rounded down to the nearest integer). */
-  memberTotalDurationMonths?: number | undefined;
-  /** The date and time when the user became a continuous member across all levels. */
+  /** The date and time when the member's continuous active membership started across all levels, formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of that continuous membership might have been spent at different levels. */
   memberSince?: string | undefined;
+  /** The cumulative number of complete months (rounded down to the nearest integer) that the user has been a member across all levels. This total doesn't imply that the membership was continuous for that entire duration. */
+  memberTotalDurationMonths?: number | undefined;
 }
 export interface MembershipsDurationAtLevel {
-  /** Pricing level ID. */
+  /** The membership level ID. Corresponds to the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id) property of a `membershipsLevel` resource. */
   level?: string | undefined;
-  /** The date and time when the user became a continuous member for the given level. */
-  memberSince?: string | undefined;
-  /** The cumulative time the user has been a member for the given level in complete months (the time is rounded down to the nearest integer). */
+  /** The cumulative number of complete months (rounded down to the nearest integer) that the user has had access to the specified level, including time spent at higher levels. This total doesn't imply continuous access for that entire duration. */
   memberTotalDurationMonths?: number | undefined;
+  /** The date and time from which the member has continuously had access to the specified level, formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of access might have been spent at higher levels. */
+  memberSince?: string | undefined;
 }
 export type MembershipsDurationAtLevelList = Array<MembershipsDurationAtLevel>;
 export interface MembershipsDetails {
-  /** Data about memberships duration without taking into consideration pricing levels. */
+  /** Information about the overall duration of the member's membership without regard to pricing levels. The `membershipsDurationAtLevels` array contains duration details for each individual level the member can access. For example, suppose a member joins at level 1 in January through March, has no membership in April and May, restarts at level 1 in June, and upgrades to level 2 in August. An API call in October returns: ```json "membershipsDetails": { "membershipsDuration": { "memberSince": "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, "membershipsDurationAtLevels": [ { "level": "level_1_ID", "memberSince": "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, { "level": "level_2_ID", "memberSince": "2020-08-01T12:00:00.000000Z", "memberTotalDurationMonths": 2 } ] } ``` */
   membershipsDuration?: MembershipsDuration | undefined;
-  /** Display name for the highest level that the user has access to at the moment. */
-  highestAccessibleLevelDisplayName?: string | undefined;
-  /** Data about memberships duration on particular pricing levels. */
-  membershipsDurationAtLevels?: MembershipsDurationAtLevelList | undefined;
-  /** Id of the highest level that the user has access to at the moment. */
+  /** The ID of the highest membership level that the member channel can access. Corresponds to the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id) property of a `membershipsLevel` resource. */
   highestAccessibleLevel?: string | undefined;
-  /** Ids of all levels that the user has access to. This includes the currently active level and all other levels that are included because of a higher purchase. */
+  /** IDs of all membership levels that the member can access, including the active level and all lower levels included through that membership. */
   accessibleLevels?: StringList | undefined;
+  /** Duration details for each membership level that the member can access. Each item covers a level included in `accessibleLevels` for which a duration summary is available. */
+  membershipsDurationAtLevels?: MembershipsDurationAtLevelList | undefined;
+  /** The display name of the highest membership level that the member channel can access. Corresponds to the `snippet.levelDetails.displayName` property of a [`membershipsLevel`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels) resource. Omitted if the level isn't publicly available (for example, if it was rejected or removed). */
+  highestAccessibleLevelDisplayName?: string | undefined;
 }
 export interface MemberSnippet {
-  /** Details about the member. */
-  memberDetails?: ChannelProfileDetails | undefined;
-  /** The id of the channel that's offering memberships. */
-  creatorChannelId?: string | undefined;
-  /** Details about the user's membership. */
+  /** Membership details for the member channel. */
   membershipsDetails?: MembershipsDetails | undefined;
+  /** Profile data about the YouTube channel paying for the membership. A channel can have members whose profile data is unavailable (for example, members who deleted their channels while still paying for memberships). API responses include `member` resources for those members to keep counts accurate, omitting `memberDetails` (so `channelId` isn't available as a unique identifier) while still populating `membershipsDetails`. When populated, `memberDetails.displayName` returns the member channel's `@handle`, and `memberDetails.channelId` uniquely identifies the member. */
+  memberDetails?: ChannelProfileDetails | undefined;
+  /** The YouTube channel ID of the creator that offers memberships. */
+  creatorChannelId?: string | undefined;
 }
-/** A *member* resource represents a member for a YouTube channel. A member provides recurring monetary support to a creator and receives special benefits. */
+/** A `member` resource represents a channel member for a YouTube channel. A member provides recurring monetary support to a creator and receives special benefits. For example, members can chat when the creator turns on members-only mode for a chat. The following access restrictions apply: * Access to the `members` endpoint is limited to YouTube creators who have a dedicated YouTube Partner Manager. * Access requires allowlisting through your YouTube Partner Manager. Because of this allowlisting process, the `youtube.channel-memberships.creator` OAuth scope doesn't go through the standard Google Cloud OAuth verification process. */
 export interface Member {
-  /** The snippet object contains basic details about the member. */
-  snippet?: MemberSnippet | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#member". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#member"`. */
   kind?: string | undefined;
+  /** The `snippet` object contains basic details about the member. */
+  snippet?: MemberSnippet | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
 }
 export type MemberList = Array<Member>;
 export interface MemberListResponse {
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** A list of members that match the request criteria. */
-  items: MemberList;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#memberListResponse". */
-  kind?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
+  /** A list of members that match the request criteria. */
+  items: MemberList;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#memberListResponse"`. */
+  kind?: string | undefined;
+  /** The `pageInfo` object encapsulates paging information for the result set. */
   pageInfo?: PageInfo | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. Tokens expire after a limited time and return HTTP 400 `invalidPageToken` if reused after expiration. If a token expires, discard it and call the API without `pageToken` to start a new request. */
+  nextPageToken?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
 }
 export interface ListMembershipsLevelsRequest {
   /** The *part* parameter specifies the membershipsLevel resource parts that the API response will include. Supported values are id and snippet. */
@@ -3795,156 +3842,143 @@ export interface LevelDetails {
   displayName?: string | undefined;
 }
 export interface MembershipsLevelSnippet {
-  /** Details about the pricing level. */
-  levelDetails?: LevelDetails | undefined;
   /** The id of the channel that's offering channel memberships. */
   creatorChannelId?: string | undefined;
+  /** Details about the pricing level. */
+  levelDetails?: LevelDetails | undefined;
 }
 /** A *membershipsLevel* resource represents an offer made by YouTube creators for their fans. Users can become members of the channel by joining one of the available levels. They will provide recurring monetary support and receives special benefits. */
 export interface MembershipsLevel {
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** The ID that YouTube assigns to uniquely identify the memberships level. */
+  id?: string | undefined;
   /** The snippet object contains basic details about the level. */
   snippet?: MembershipsLevelSnippet | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#membershipsLevelListResponse". */
   kind?: string | undefined;
-  /** The ID that YouTube assigns to uniquely identify the memberships level. */
-  id?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
 }
 export type MembershipsLevelList = Array<MembershipsLevel>;
 export interface MembershipsLevelListResponse {
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
   /** A list of pricing levels offered by a creator to the fans. */
   items?: MembershipsLevelList | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#membershipsLevelListResponse". */
   kind?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
 }
 export interface ListPlaylistImagesRequest {
-  /** The *part* parameter specifies a comma-separated list of one or more playlistImage resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. */
-  part?: StringList | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** Return PlaylistImages for this playlist id. */
-  parent?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of a channel managed by the content owner in `onBehalfOfContentOwner`. This parameter is optional when `onBehalfOfContentOwner` is set, and can only be used together with `onBehalfOfContentOwner`. The authenticating CMS account and the specified channel must both be linked to that content owner. */
   onBehalfOfContentOwnerChannel?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
   maxResults?: number | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** The `pageToken` parameter identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that could be retrieved. */
+  pageToken?: string | undefined;
+  /** Required. Specifies a comma-separated list of one or more `playlistImage` resource properties that the API response includes. The only supported value is `snippet`, which returns `snippet` and its child properties. */
+  part?: StringList | undefined;
+  /** Required. Specifies the unique ID of the playlist whose images to retrieve. Only standard playlists (`PL` prefix) are supported. */
+  parent?: string | undefined;
 }
 export type PlaylistImageList = Array<PlaylistImage>;
 export interface PlaylistImageListResponse {
+  /** A list of playlist images that match the request criteria. */
   items: PlaylistImageList;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistImageListResponse"`. */
+  kind?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImageListResponse". */
-  kind?: string | undefined;
 }
 export interface ListPlaylistItemsRequest {
-  /** Return the playlist items within the given playlist. */
-  playlistId?: string | undefined;
   /** The *part* parameter specifies a comma-separated list of one or more playlistItem resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a playlistItem resource, the snippet property contains numerous fields, including the title, description, position, and resourceId properties. As such, if you set *part=snippet*, the API response will contain all of those properties. */
   part: StringList;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  id?: StringList | undefined;
   /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
   maxResults?: number | undefined;
-  /** Return the playlist items associated with the given video ID. */
-  videoId?: string | undefined;
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
+  pageToken?: string | undefined;
+  /** Return the playlist items within the given playlist. */
+  playlistId?: string | undefined;
+  /** Return the playlist items associated with the given video ID. */
+  videoId?: string | undefined;
+  id?: StringList | undefined;
 }
 export type PlaylistItemList = Array<PlaylistItem>;
 export interface PlaylistItemListResponse {
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItemListResponse". */
-  kind?: string | undefined;
   /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
   prevPageToken?: string | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItemListResponse". */
+  kind?: string | undefined;
   /** A list of playlist items that match the request criteria. */
   items: PlaylistItemList;
+  /** The visitorId identifies the visitor. */
+  visitorId?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
+  /** General pagination information. */
+  pageInfo?: PageInfo | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
   etag?: string | undefined;
 }
 export interface ListPlaylistsRequest {
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** Return the playlists owned by the specified channel ID. */
-  channelId?: string | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
+  /** Identifies a specific page in the result set to return. In an API response, `nextPageToken` and `prevPageToken` identify other pages that can be retrieved. When filtering by `id`, `pageToken` is still validated and used to populate pagination metadata, but does not paginate the returned `items`. */
   pageToken?: string | undefined;
-  /** Return the playlists owned by the authenticated user. */
-  mine?: boolean | undefined;
-  /** Return content in specified language */
+  /** Specifies a YouTube channel ID to return that channel's playlists. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). Unauthenticated requests return public playlists; authenticated requests by the channel owner or an authorized content owner also return private and unlisted playlists. */
+  channelId?: string | undefined;
+  /** Instructs the API to retrieve localized resource metadata for a specific [application language that YouTube supports](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages). The value must be a language code returned by [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list). When localized details are available in that language, `snippet.localized` contains the localized values; otherwise, `snippet.localized` contains details in the playlist's default language. */
   hl?: string | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. Setting `0` returns an empty result set. When filtering by `id`, non-zero values are still validated and populate pagination metadata (`pageInfo.resultsPerPage` and page tokens), but do not limit the returned `items`. */
+  maxResults?: number | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. When combining this parameter with `mine=true`, you must also specify `onBehalfOfContentOwnerChannel`. */
   onBehalfOfContentOwner?: string | undefined;
-  /** Return the playlists with the given IDs for Stubby or Apiary. */
-  id?: StringList | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more playlist resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a playlist resource, the snippet property contains properties like author, title, description, tags, and timeCreated. As such, if you set *part=snippet*, the API response will contain all of those properties. */
+  /** Set this parameter's value to `true` to return only playlists owned by the authenticated user. Requires OAuth 2.0 authorization, and setting `false` returns an error. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). */
+  mine?: boolean | undefined;
+  /** Required. Specifies a comma-separated list of one or more `playlist` resource properties that the API response includes. If the parameter identifies a property that contains child properties, the child properties are included in the response. For example, in a `playlist` resource, `snippet` contains properties such as `title`, `description`, `channelId`, and `publishedAt`, so setting `part=snippet` returns all of those properties. Valid values are `contentDetails`, `id`, `localizations`, `player`, `snippet`, and `status`. */
   part: StringList;
+  /** Specifies a comma-separated list of up to 50 YouTube playlist IDs for the resources to retrieve. Specify exactly one filter parameter (`channelId`, `id`, or `mine`). Unreadable or unsupported playlist IDs are omitted from the response. */
+  id?: StringList | undefined;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the managed channel whose playlists are being retrieved. This parameter can only be used together with `onBehalfOfContentOwner`, and is required when using `onBehalfOfContentOwner` with `mine=true`. Both the authenticating CMS account and the specified channel must be linked to the content owner identified by `onBehalfOfContentOwner`. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
 }
 export type PlaylistList = Array<Playlist>;
 export interface PlaylistListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#playlistListResponse". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistListResponse"`. */
   kind?: string | undefined;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
-  /** A list of playlists that match the request criteria */
+  /** A list of playlists that match the request criteria. */
   items: PlaylistList;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
+  /** Identifies the visitor. */
+  visitorId?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
+  /** Encapsulates paging information for the result set. */
+  pageInfo?: PageInfo | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
-export type ListSearchVideoDimensionEnum = "any" | "2d" | "3d";
-export type ListSearchEventTypeEnum = "none" | "upcoming" | "live" | "completed";
 export type ListSearchVideoDurationEnum =
   | "videoDurationUnspecified"
   | "any"
   | "short"
   | "medium"
   | "long";
-export type ListSearchVideoPaidProductPlacementEnum =
-  | "videoPaidProductPlacementUnspecified"
-  | "any"
-  | "true";
-export type ListSearchVideoEmbeddableEnum = "videoEmbeddableUnspecified" | "any" | "true";
-export type ListSearchVideoDefinitionEnum = "any" | "standard" | "high";
-export type ListSearchVideoCaptionEnum =
-  | "videoCaptionUnspecified"
-  | "any"
-  | "closedCaption"
-  | "none";
-export type ListSearchVideoSyndicatedEnum = "videoSyndicatedUnspecified" | "any" | "true";
-export type ListSearchChannelTypeEnum = "channelTypeUnspecified" | "any" | "show";
+export type ListSearchVideoDimensionEnum = "any" | "2d" | "3d";
 export type ListSearchOrderEnum =
   | "searchSortUnspecified"
   | "date"
@@ -3953,75 +3987,89 @@ export type ListSearchOrderEnum =
   | "relevance"
   | "title"
   | "videoCount";
+export type ListSearchEventTypeEnum = "none" | "upcoming" | "live" | "completed";
+export type ListSearchVideoDefinitionEnum = "any" | "standard" | "high";
+export type ListSearchVideoCaptionEnum =
+  | "videoCaptionUnspecified"
+  | "any"
+  | "closedCaption"
+  | "none";
+export type ListSearchVideoLicenseEnum = "any" | "youtube" | "creativeCommon";
+export type ListSearchVideoPaidProductPlacementEnum =
+  | "videoPaidProductPlacementUnspecified"
+  | "any"
+  | "true";
+export type ListSearchVideoTypeEnum = "videoTypeUnspecified" | "any" | "movie" | "episode";
+export type ListSearchVideoSyndicatedEnum = "videoSyndicatedUnspecified" | "any" | "true";
 export type ListSearchSafeSearchEnum =
   | "safeSearchSettingUnspecified"
   | "none"
   | "moderate"
   | "strict";
-export type ListSearchVideoTypeEnum = "videoTypeUnspecified" | "any" | "movie" | "episode";
-export type ListSearchVideoLicenseEnum = "any" | "youtube" | "creativeCommon";
+export type ListSearchVideoEmbeddableEnum = "videoEmbeddableUnspecified" | "any" | "true";
+export type ListSearchChannelTypeEnum = "channelTypeUnspecified" | "any" | "show";
 export interface ListSearchRequest {
-  /** Filter on 3d videos. */
-  videoDimension?: ListSearchVideoDimensionEnum | (string & {}) | undefined;
-  /** Filter on the livestream status of the videos. */
-  eventType?: ListSearchEventTypeEnum | (string & {}) | undefined;
   /** Filter on the duration of the videos. */
   videoDuration?: ListSearchVideoDurationEnum | (string & {}) | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  videoPaidProductPlacement?: ListSearchVideoPaidProductPlacementEnum | (string & {}) | undefined;
-  /** Filter on embeddable videos. */
-  videoEmbeddable?: ListSearchVideoEmbeddableEnum | (string & {}) | undefined;
-  /** Filter on resources belonging to this channelId. (Force TAP rebuild) */
-  channelId?: string | undefined;
-  /** Filter on location of the video */
-  location?: string | undefined;
-  /** Filter on distance from the location (specified above). */
-  locationRadius?: string | undefined;
   /** The *part* parameter specifies a comma-separated list of one or more search resource properties that the API response will include. Set the parameter value to snippet. */
   part: StringList;
-  /** Filter on the definition of the videos. */
-  videoDefinition?: ListSearchVideoDefinitionEnum | (string & {}) | undefined;
-  /** Filter on videos in a specific category. */
-  videoCategoryId?: string | undefined;
-  /** Restrict results to a particular set of resource types from One Platform. */
-  type?: StringList | undefined;
-  /** Search for the private videos of the authenticated user. */
-  forMine?: boolean | undefined;
-  /** Filter on the presence of captions on the videos. */
-  videoCaption?: ListSearchVideoCaptionEnum | (string & {}) | undefined;
-  /** Filter on syndicated videos. */
-  videoSyndicated?: ListSearchVideoSyndicatedEnum | (string & {}) | undefined;
-  /** Restrict results to a particular topic. */
-  topicId?: string | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** Filter on resources published after this date. */
-  publishedAfter?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
+  /** Filter on 3d videos. */
+  videoDimension?: ListSearchVideoDimensionEnum | (string & {}) | undefined;
+  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
+  pageToken?: string | undefined;
   /** Textual search terms to match. */
   q?: string | undefined;
-  /** Add a filter on the channel search. */
-  channelType?: ListSearchChannelTypeEnum | (string & {}) | undefined;
+  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
+  maxResults?: number | undefined;
+  /** Search owned by a content owner. */
+  forContentOwner?: boolean | undefined;
   /** Display the content as seen by viewers in this country. */
   regionCode?: string | undefined;
   /** Sort order of the results. */
   order?: ListSearchOrderEnum | (string & {}) | undefined;
-  /** Indicates whether the search results should include restricted content as well as standard content. */
-  safeSearch?: ListSearchSafeSearchEnum | (string & {}) | undefined;
-  /** Filter on resources published before this date. */
-  publishedBefore?: string | undefined;
-  /** Filter on videos of a specific type. */
-  videoType?: ListSearchVideoTypeEnum | (string & {}) | undefined;
-  /** Search owned by a content owner. */
-  forContentOwner?: boolean | undefined;
-  /** Restrict the search to only retrieve videos uploaded using the project id of the authenticated user. */
-  forDeveloper?: boolean | undefined;
+  /** Filter on the livestream status of the videos. */
+  eventType?: ListSearchEventTypeEnum | (string & {}) | undefined;
+  /** Filter on resources published after this date. */
+  publishedAfter?: string | undefined;
+  /** Restrict results to a particular set of resource types from One Platform. */
+  type?: StringList | undefined;
+  /** Filter on the definition of the videos. */
+  videoDefinition?: ListSearchVideoDefinitionEnum | (string & {}) | undefined;
+  /** Filter on the presence of captions on the videos. */
+  videoCaption?: ListSearchVideoCaptionEnum | (string & {}) | undefined;
   /** Filter on the license of the videos. */
   videoLicense?: ListSearchVideoLicenseEnum | (string & {}) | undefined;
+  /** Restrict the search to only retrieve videos uploaded using the project id of the authenticated user. */
+  forDeveloper?: boolean | undefined;
+  videoPaidProductPlacement?: ListSearchVideoPaidProductPlacementEnum | (string & {}) | undefined;
+  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** Filter on videos of a specific type. */
+  videoType?: ListSearchVideoTypeEnum | (string & {}) | undefined;
+  /** Filter on syndicated videos. */
+  videoSyndicated?: ListSearchVideoSyndicatedEnum | (string & {}) | undefined;
+  /** Filter on resources published before this date. */
+  publishedBefore?: string | undefined;
+  /** Indicates whether the search results should include restricted content as well as standard content. */
+  safeSearch?: ListSearchSafeSearchEnum | (string & {}) | undefined;
+  /** Search for the private videos of the authenticated user. */
+  forMine?: boolean | undefined;
+  /** Filter on embeddable videos. */
+  videoEmbeddable?: ListSearchVideoEmbeddableEnum | (string & {}) | undefined;
+  /** Filter on location of the video */
+  location?: string | undefined;
+  /** Restrict results to a particular topic. */
+  topicId?: string | undefined;
+  /** Filter on resources belonging to this channelId. (Force TAP rebuild) */
+  channelId?: string | undefined;
   /** Return results relevant to this language. */
   relevanceLanguage?: string | undefined;
+  /** Filter on distance from the location (specified above). */
+  locationRadius?: string | undefined;
+  /** Add a filter on the channel search. */
+  channelType?: ListSearchChannelTypeEnum | (string & {}) | undefined;
+  /** Filter on videos in a specific category. */
+  videoCategoryId?: string | undefined;
 }
 export type SearchResultSnippetLiveBroadcastContentEnum =
   | "none"
@@ -4030,52 +4078,52 @@ export type SearchResultSnippetLiveBroadcastContentEnum =
   | "completed";
 /** Basic details about a search result, including title, description and thumbnails of the item referenced by the search result. */
 export interface SearchResultSnippet {
-  /** The title of the search result. */
-  title?: string | undefined;
-  /** The value that YouTube uses to uniquely identify the channel that published the resource that the search result identifies. */
-  channelId?: string | undefined;
-  /** It indicates if the resource (video or channel) has upcoming/active live broadcast content. Or it's "none" if there is not any upcoming/active live broadcasts. */
-  liveBroadcastContent?: SearchResultSnippetLiveBroadcastContentEnum | undefined;
-  /** A description of the search result. */
-  description?: string | undefined;
-  /** The title of the channel that published the resource that the search result identifies. */
-  channelTitle?: string | undefined;
   /** A map of thumbnail images associated with the search result. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail. */
   thumbnails?: ThumbnailDetails | undefined;
   /** The creation date and time of the resource that the search result identifies. */
   publishedAt?: string | undefined;
+  /** The value that YouTube uses to uniquely identify the channel that published the resource that the search result identifies. */
+  channelId?: string | undefined;
+  /** A description of the search result. */
+  description?: string | undefined;
+  /** It indicates if the resource (video or channel) has upcoming/active live broadcast content. Or it's "none" if there is not any upcoming/active live broadcasts. */
+  liveBroadcastContent?: SearchResultSnippetLiveBroadcastContentEnum | undefined;
+  /** The title of the search result. */
+  title?: string | undefined;
+  /** The title of the channel that published the resource that the search result identifies. */
+  channelTitle?: string | undefined;
 }
 /** A search result contains information about a YouTube video, channel, or playlist that matches the search parameters specified in an API request. While a search result points to a uniquely identifiable resource, like a video, it does not have its own persistent data. */
 export interface SearchResult {
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** The id object contains information that can be used to uniquely identify the resource that matches the search request. */
-  id?: ResourceId | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#searchResult". */
   kind?: string | undefined;
   /** The snippet object contains basic details about a search result, such as its title or description. For example, if the search result is a video, then the title will be the video's title and the description will be the video's description. */
   snippet?: SearchResultSnippet | undefined;
+  /** The id object contains information that can be used to uniquely identify the resource that matches the search request. */
+  id?: ResourceId | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export type SearchResultList = Array<SearchResult>;
 export interface SearchListResponse {
+  /** Etag of this resource. */
+  etag?: string | undefined;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#searchListResponse". */
-  kind?: string | undefined;
-  regionCode?: string | undefined;
   /** Pagination information for token pagination. */
   items: SearchResultList;
   /** The visitor ID identifies the visitor. */
   visitorId?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
+  regionCode?: string | undefined;
   /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
   prevPageToken?: string | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "youtube#searchListResponse". */
+  kind?: string | undefined;
 }
 export type ListSubscriptionsOrderEnum =
   | "subscriptionOrderUnspecified"
@@ -4083,108 +4131,109 @@ export type ListSubscriptionsOrderEnum =
   | "unread"
   | "alphabetical";
 export interface ListSubscriptionsRequest {
-  /** Return the subscriptions of the given channel owner. */
-  channelId?: string | undefined;
-  /** The order of the returned subscriptions */
-  order?: ListSubscriptionsOrderEnum | (string & {}) | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** Return the subscribers of the given channel owner. */
-  mySubscribers?: boolean | undefined;
-  /** Flag for returning the subscriptions of the authenticated user. */
-  mine?: boolean | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
-  maxResults?: number | undefined;
-  /** Return the subscriptions to the subset of these channels that the authenticated user is subscribed to. */
-  forChannelId?: string | undefined;
-  /** Return the subscriptions with the given IDs for Stubby or Apiary. */
-  id?: StringList | undefined;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** Intended exclusively for YouTube content partners and valid only in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies a YouTube channel ID and can only be used together with `onBehalfOfContentOwner`, which is required when specifying this parameter. The authenticating CMS account must be linked to the specified content owner and have reader permissions on the specified channel. Although the API validates these permissions, `subscriptions.list` doesn't delegate subscription queries to the specified channel and evaluates user-scoped filters (`mine`, `id`, `mySubscribers`, and `myRecentSubscribers`) against the authenticated user's account. */
   onBehalfOfContentOwnerChannel?: string | undefined;
-  myRecentSubscribers?: boolean | undefined;
-  /** The *part* parameter specifies a comma-separated list of one or more subscription resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a subscription resource, the snippet property contains other properties, such as a display title for the subscription. If you set *part=snippet*, the API response will also contain all of those nested properties. */
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to `50`, inclusive. The default value is `5`. */
+  maxResults?: number | undefined;
+  /** Set to `true` to retrieve subscribers of the authenticated user who have made their subscriptions public, sorted in reverse chronological order (newest first), up to 1,000 results. Only `true` is supported. Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). */
+  mySubscribers?: boolean | undefined;
+  /** Specifies a comma-separated list of channel IDs. The API response includes only subscriptions matching those channels. */
+  forChannelId?: string | undefined;
+  /** Identifies a specific page in the result set to return (up to 1,000 reachable results). In an API response, the `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved. */
+  pageToken?: string | undefined;
+  /** Required. Specifies a comma-separated list of one or more `subscription` resource properties that the API response includes. If the parameter identifies a property that contains child properties, the child properties are included in the response. For example, in a `subscription` resource, the `snippet` property contains other properties, such as a display title for the subscription. Setting `part=snippet` returns all of those nested properties. Valid values are `contentDetails`, `id`, `snippet`, and `subscriberSnippet`. */
   part: StringList;
+  /** Specifies a YouTube channel ID to return that channel's public subscriptions (or the authenticated user's subscriptions when matching the caller's channel). Requests for public subscriptions don't require OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). */
+  channelId?: string | undefined;
+  /** Set to `true` to retrieve a feed of the authenticated user's subscriptions (setting `false` fails with HTTP 400). Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). */
+  mine?: boolean | undefined;
+  /** Set to `true` to retrieve subscribers of the authenticated user who have made their subscriptions public, sorted in reverse chronological order (newest first), up to 1,000 results. Only `true` is supported. Requires OAuth 2.0 authorization. Specify exactly one filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). */
+  myRecentSubscribers?: boolean | undefined;
+  /** Specifies a comma-separated list of up to 50 YouTube subscription IDs to retrieve. Specify exactly one filter parameter (`channelId`, `id`, `mine`, `myRecentSubscribers`, or `mySubscribers`). Requires OAuth 2.0 authorization and returns only subscriptions belonging to the authenticated user (IDs belonging to other users are skipped). */
+  id?: StringList | undefined;
+  /** Intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the content owner specified in the parameter value. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. Although the API validates content owner authorization (and requires `onBehalfOfContentOwnerChannel` when combined with `mine=true`), `subscriptions.list` doesn't support channel delegation and evaluates user-scoped filters (`mine`, `id`, `mySubscribers`, and `myRecentSubscribers`) against the authenticated user's account. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** Specifies how to sort returned subscriptions when listing the authenticated user's own subscriptions (`mine=true`, or `channelId` matching the caller); ignored for other filters. The default value is `relevance`. Valid values are `alphabetical` (sort alphabetically), `relevance` (sort by relevance), and `unread` (sort by order of activity). */
+  order?: ListSubscriptionsOrderEnum | (string & {}) | undefined;
 }
 export type SubscriptionList = Array<Subscription>;
 export interface SubscriptionListResponse {
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#subscriptionListResponse". */
-  kind?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
+  /** General pagination information for the result set. */
   pageInfo?: PageInfo | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#SubscriptionListResponse"`. */
+  kind?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
   /** A list of subscriptions that match the request criteria. */
   items: SubscriptionList;
   tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
 }
 export interface ListSuperChatEventsRequest {
-  /** The *part* parameter specifies the superChatEvent resource parts that the API response will include. This parameter is currently not supported. */
-  part: StringList;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** Return rendered funding amounts in specified language. */
-  hl?: string | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. */
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `50`, inclusive. The default value is `5`. */
   maxResults?: number | undefined;
+  /** Specifies the language used to format `snippet.displayString` and localize `snippet.superStickerMetadata.altText`. The value must be a language code included in the list returned by the [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) method. The default value is `en-US`, which formats display strings using English conventions (for example, `$1.00` rather than `1,00 $`). */
+  hl?: string | undefined;
+  /** Required. Specifies the `superChatEvent` resource parts that the API response includes. Supported values are `id` and `snippet`. Both `id` and `snippet` are always returned in the response regardless of which supported value is requested. Other values return an `unknownPart` error. */
+  part: StringList;
+  /** Identifies a specific page in the result set to return. In an API response, the `nextPageToken` property identifies the next page of newer events that can be retrieved. */
+  pageToken?: string | undefined;
 }
 export interface SuperChatEventSnippet {
+  /** The YouTube channel ID that identifies the channel that broadcast the live stream associated with the Super Chat event. */
+  channelId?: string | undefined;
   /** The date and time when the event occurred. */
   createdAt?: string | undefined;
-  /** The tier for the paid message, which is based on the amount of money spent to purchase the message. */
-  messageType?: number | undefined;
-  /** True if this event is a Super Sticker event. */
-  isSuperStickerEvent?: boolean | undefined;
-  /** A rendered string that displays the purchase amount and currency (e.g., "$1.00"). The string is rendered for the given language. */
-  displayString?: string | undefined;
-  /** Details about the supporter. */
+  /** Details about the supporter's channel. In `superChatEvent` resources, `channelUrl` is returned as a relative path (for example, `/channel/`). */
   supporterDetails?: ChannelProfileDetails | undefined;
-  /** The purchase amount, in micros of the purchase currency. e.g., 1 is represented as 1000000. */
+  /** The purchase amount, in micros of the purchase currency. For example, if the purchase amount is one dollar, the `snippet.amountMicros` property value is `1000000`. */
   amountMicros?: string | undefined;
-  /** The text contents of the comment left by the user. */
-  commentText?: string | undefined;
-  /** Channel id where the event occurred. */
-  channelId?: string | undefined;
-  /** The currency in which the purchase was made. ISO 4217. */
-  currency?: string | undefined;
-  /** If this event is a Super Sticker event, this field will contain metadata about the Super Sticker. */
+  /** Metadata about the Super Sticker. This object is only returned when `snippet.isSuperStickerEvent` is `true`. */
   superStickerMetadata?: SuperStickerMetadata | undefined;
+  /** The tier for the paid message, based on the purchase amount. In a [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages) resource, this value appears in `snippet.superChatDetails.tier` (for Super Chats) or `snippet.superStickerDetails.tier` (for Super Stickers). The tier determines the highlight color in live chat, the maximum message length, and how long the message stays pinned in the ticker. For tier details, see the [YouTube Help Center](https://support.google.com/youtube/answer/9178268). */
+  messageType?: number | undefined;
+  /** Indicates whether the resource represents a Super Sticker, which is a Super Chat purchase with an associated sticker image. This property is set to `true` for Super Sticker events and omitted for Super Chat events; treat a missing value as `false`. When `true`, `snippet.superStickerMetadata` contains metadata describing the Super Sticker. */
+  isSuperStickerEvent?: boolean | undefined;
+  /** The text content of the supporter's comment. This property is omitted for Super Sticker events. */
+  commentText?: string | undefined;
+  /** A string, such as `$1.00`, that displays the purchase amount and currency. The string is rendered using the conventions for the language specified by the [`hl`](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents/list#body.QUERY_PARAMETERS.hl) request parameter. By default, display strings use English (`en-US`) formatting (for example, `$1.00` rather than `1,00 $`). */
+  displayString?: string | undefined;
+  /** The currency in which the purchase was made. The value is an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code. */
+  currency?: string | undefined;
 }
-/** A `__superChatEvent__` resource represents a Super Chat purchase on a YouTube channel. */
+/** A `superChatEvent` resource represents a Super Chat or Super Sticker purchase during a YouTube live stream. In live chat, Super Chats stand out from other messages in two ways: * Super Chats are highlighted with a color. * Super Chats stay pinned in the ticker for a set period of time. The highlight color, pin duration, and maximum message length depend on the purchase amount. See the [YouTube Help Center](https://support.google.com/youtube/answer/9178268) to learn more about Super Chats and Super Stickers. */
 export interface SuperChatEvent {
-  /** The ID that YouTube assigns to uniquely identify the Super Chat event. */
-  id?: string | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
-  /** The `snippet` object contains basic details about the Super Chat event. */
-  snippet?: SuperChatEventSnippet | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"youtube#superChatEvent"`. */
   kind?: string | undefined;
+  /** The `snippet` object contains basic details about the Super Chat event. */
+  snippet?: SuperChatEventSnippet | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
+  /** The ID that YouTube assigns to uniquely identify the Super Chat event. */
+  id?: string | undefined;
 }
 export type SuperChatEventList = Array<SuperChatEvent>;
 export interface SuperChatEventListResponse {
-  /** A list of Super Chat purchases that match the request criteria. */
-  items: SuperChatEventList;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
-  pageInfo?: PageInfo | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#superChatEventListResponse". */
-  kind?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
+  /** A list of Super Chat and Super Sticker purchases that match the request criteria. */
+  items: SuperChatEventList;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** The `pageInfo` object encapsulates paging information for the result set. `totalResults` counts at most the 50 most recent matching events, and both `totalResults` and `resultsPerPage` include removed events and events from blocked users that are omitted from `items`. */
+  pageInfo?: PageInfo | undefined;
+  eventId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#superChatEventListResponse"`. */
+  kind?: string | undefined;
+  visitorId?: string | undefined;
 }
 export type ListThirdPartyLinksTypeEnum =
   | "linkUnspecified"
@@ -4193,12 +4242,12 @@ export type ListThirdPartyLinksTypeEnum =
 export interface ListThirdPartyLinksRequest {
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
-  /** Get a third party link with the given linking token. */
-  linkingToken?: string | Redacted.Redacted<string> | undefined;
   /** Get a third party link of the given type. */
   type?: ListThirdPartyLinksTypeEnum | (string & {}) | undefined;
   /** The *part* parameter specifies the thirdPartyLink resource parts that the API response will include. Supported values are linkingToken, status, and snippet. */
   part: StringList;
+  /** Get a third party link with the given linking token. */
+  linkingToken?: string | Redacted.Redacted<string> | undefined;
 }
 export type ThirdPartyLinkList = Array<ThirdPartyLink>;
 export interface ThirdPartyLinkListResponse {
@@ -4209,69 +4258,73 @@ export interface ThirdPartyLinkListResponse {
   etag?: string | undefined;
 }
 export interface ListVideoAbuseReportReasonsRequest {
-  hl?: string | undefined;
-  /** The *part* parameter specifies the videoCategory resource parts that the API response will include. Supported values are id and snippet. */
+  /** Required. Specifies the `videoAbuseReportReason` resource parts that the API response includes. Supported values are `id` and `snippet`. Setting `part=snippet` also includes the `id` property in each returned resource. To request multiple parts, pass repeated `part` query parameters (for example, `part=id&part=snippet`) rather than a comma-separated list. */
   part: StringList;
+  /** Specifies the language used for text values in the API response. The default value is `en-US`. Specify a hyphenated language code supported by YouTube, such as `en-US`, `es`, or `fr` (available from the [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) method). Unsupported language codes return an HTTP 400 error; underscore locale identifiers such as `fr_FR` fall back to English (`en-US`). */
+  hl?: string | undefined;
 }
 export interface VideoAbuseReportSecondaryReason {
-  /** The ID of this abuse report secondary reason. */
-  id?: string | undefined;
   /** The localized label for this abuse report secondary reason. */
   label?: string | undefined;
+  /** The ID that YouTube uses to identify the secondary reason. When calling the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method, use this value to set the `secondaryReasonId` property. */
+  id?: string | undefined;
 }
 export type VideoAbuseReportSecondaryReasonList = Array<VideoAbuseReportSecondaryReason>;
-/** Basic details about a video category, such as its localized title. */
+/** Basic details about an abuse report reason. */
 export interface VideoAbuseReportReasonSnippet {
   /** The secondary reasons associated with this reason, if any are available. (There might be 0 or more.) */
   secondaryReasons?: VideoAbuseReportSecondaryReasonList | undefined;
   /** The localized label belonging to this abuse report reason. */
   label?: string | undefined;
 }
-/** A `__videoAbuseReportReason__` resource identifies a reason that a video could be reported as abusive. Video abuse report reasons are used with `video.ReportAbuse`. */
+/** A `videoAbuseReportReason` resource contains information about a reason that a video can be reported for containing abusive content. When your application calls the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method to report an abusive video, the request uses the information from a `videoAbuseReportReason` resource to identify the reason that the video is being reported. */
 export interface VideoAbuseReportReason {
-  /** The ID of this abuse report reason. */
+  /** The ID that YouTube uses to identify the reason. When calling the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method, use this value to set the `reasonId` property. */
   id?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** The `snippet` object contains basic details about the abuse report reason. */
-  snippet?: VideoAbuseReportReasonSnippet | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoAbuseReportReason"`. */
   kind?: string | undefined;
+  /** The `snippet` object contains basic details about the abuse report reason. */
+  snippet?: VideoAbuseReportReasonSnippet | undefined;
 }
 export type VideoAbuseReportReasonList = Array<VideoAbuseReportReason>;
 export interface VideoAbuseReportReasonListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoAbuseReportReasonListResponse"`. */
-  kind?: string | undefined;
-  /** A list of valid abuse reasons that are used with `video.ReportAbuse`. */
-  items?: VideoAbuseReportReasonList | undefined;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoAbuseReportReasonListResponse"`. */
+  kind?: string | undefined;
+  /** A list of `videoAbuseReportReason` resources that identify valid reasons for reporting abusive videos with the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method. */
+  items?: VideoAbuseReportReasonList | undefined;
   /** The `visitorId` identifies the visitor. */
   visitorId?: string | undefined;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export interface ListVideoCategoriesRequest {
-  regionCode?: string | undefined;
-  /** Returns the video categories with the given IDs for Stubby or Apiary. */
-  id?: StringList | undefined;
-  /** The *part* parameter specifies the videoCategory resource properties that the API response will include. Set the parameter value to snippet. */
+  /** Required. Specifies the `videoCategory` resource properties that the API response includes. Valid values are `id` and `snippet` (the response includes `snippet` even when only `id` is specified). */
   part: StringList;
+  /** Specifies the language used for text values in the API response, such as `snippet.title`. Supported values are the language codes returned by [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list). The default value is `en-US`. */
   hl?: string | undefined;
+  /** Specifies a comma-separated list of video category IDs for the resources to retrieve (without spaces around commas), or specify `id` multiple times (up to 50 IDs by default). Specify exactly one filter parameter (`id` or `regionCode`). Unrecognized category IDs are omitted from the response. */
+  id?: StringList | undefined;
+  /** Instructs the API to return the list of video categories available in the specified country. The parameter value is an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code. Specify exactly one filter parameter (`id` or `regionCode`). */
+  regionCode?: string | undefined;
 }
 /** Basic details about a video category, such as its localized title. */
 export interface VideoCategorySnippet {
-  assignable?: boolean | undefined;
   /** The video category's title. */
   title?: string | undefined;
-  /** The YouTube channel that created the video category. */
+  /** Indicates whether videos can be associated with the category. */
+  assignable?: boolean | undefined;
+  /** The YouTube channel that created the video category. Value: the fixed string `"UCBR8-60-B28hp2BmDPdntcQ"`. */
   channelId?: string | undefined;
 }
-/** A *videoCategory* resource identifies a category that has been or could be associated with uploaded videos. */
+/** A `videoCategory` resource identifies a category that has been or could be associated with uploaded videos. */
 export interface VideoCategory {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategory". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategory"`. */
   kind?: string | undefined;
-  /** The snippet object contains basic details about the video category, including its title. */
+  /** The `snippet` object contains basic details about the video category, including its title. */
   snippet?: VideoCategorySnippet | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
@@ -4280,70 +4333,72 @@ export interface VideoCategory {
 }
 export type VideoCategoryList = Array<VideoCategory>;
 export interface VideoCategoryListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategoryListResponse". */
-  kind?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** A list of video categories that can be associated with YouTube videos. In this map, the video category ID is the map key, and its value is the corresponding videoCategory resource. */
-  items?: VideoCategoryList | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
-  nextPageToken?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
   /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
   prevPageToken?: string | undefined;
-  /** General pagination information. */
-  pageInfo?: PageInfo | undefined;
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
+  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  nextPageToken?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategoryListResponse"`. */
+  kind?: string | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** The visitorId identifies the visitor. */
+  visitorId?: string | undefined;
+  /** A list of video categories that can be associated with YouTube videos. */
+  items?: VideoCategoryList | undefined;
+  /** General pagination information. */
+  pageInfo?: PageInfo | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
 }
 export type ListVideosChartEnum = "chartUnspecified" | "mostPopular";
 export type ListVideosMyRatingEnum = "none" | "like" | "dislike";
 export interface ListVideosRequest {
-  /** The *part* parameter specifies a comma-separated list of one or more video resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a video resource, the snippet property contains the channelId, title, description, tags, and categoryId properties. As such, if you set *part=snippet*, the API response will contain all of those properties. */
-  part: StringList;
-  /** Return the videos that are in the specified chart. */
-  chart?: ListVideosChartEnum | (string & {}) | undefined;
-  /** Return videos liked/disliked by the authenticated user. Does not support RateType.RATED_TYPE_NONE. */
-  myRating?: ListVideosMyRatingEnum | (string & {}) | undefined;
-  /** Return the player with maximum height specified in */
-  maxWidth?: number | undefined;
-  /** Return videos with the given ids. */
-  id?: StringList | undefined;
-  /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. *Note:* This parameter is supported for use in conjunction with the [`myRating`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#myRating) and [`chart`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#chart) parameters, but it is not supported for use in conjunction with the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#id) parameter. */
-  pageToken?: string | undefined;
-  /** Stands for "host language". Specifies the localization language of the metadata to be filled into snippet.localized. The field is filled with the default metadata if there is no localization in the specified language. The parameter value must be a language code included in the list returned by the i18nLanguages.list method (e.g. en_US, es_MX). */
-  hl?: string | undefined;
-  locale?: string | undefined;
-  /** Use a chart that is specific to the specified region */
+  /** Instructs the API to return a chart specific to the specified ISO 3166-1 alpha-2 country code. Use only with `chart`; the default value is `"US"`. */
   regionCode?: string | undefined;
-  /** Use chart that is specific to the specified video category */
+  /** Identifies the [video category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories) for which the chart should be retrieved. Use only with `chart`; the default value is `"0"`, which doesn't restrict the chart to a category. */
   videoCategoryId?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  maxHeight?: number | undefined;
-  /** The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. *Note:* This parameter is supported for use in conjunction with the [`myRating`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#myRating) and [`chart`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#chart) parameters, but it is not supported for use in conjunction with the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list#id) parameter. */
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `1` to `50`, inclusive. The default value is `5`. Supported with `myRating` and `chart`; ignored when using `id`. */
   maxResults?: number | undefined;
+  /** Required. Specifies a comma-separated list of one or more `video` resource properties that the API response includes. Valid values are `brandPartner`, `contentDetails`, `fileDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`, `processingDetails`, `recordingDetails`, `snippet`, `statistics`, `status`, `suggestions`, and `topicDetails`. */
+  part: StringList;
+  locale?: string | undefined;
+  /** Specifies a comma-separated list of YouTube video IDs (up to 50 IDs per request). Specify exactly one of `chart`, `id`, or `myRating`. Invalid or inaccessible video IDs are omitted from `items`. */
+  id?: StringList | undefined;
+  /** Specifies the maximum width in pixels of the embedded player returned in the `player.embedHtml` property. Acceptable values are 72 to 8192, inclusive. If both `maxWidth` and `maxHeight` are specified, the embedded player might be narrower than `maxWidth` to preserve the video's aspect ratio. */
+  maxWidth?: number | undefined;
+  /** Specifies the localization language for metadata in `snippet.localized`. The value must be a language code from [`i18nLanguages.list`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list) (for example, `en-GB` or `es-419`; see [`i18nLanguages`](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages)). Falls back to default-language metadata if no localization exists. */
+  hl?: string | undefined;
+  /** Identifies the chart that you want to retrieve. Specify exactly one of `chart`, `id`, or `myRating`. Set to `mostPopular` to return the most popular videos for the specified `regionCode` and `videoCategoryId`. */
+  chart?: ListVideosChartEnum | (string & {}) | undefined;
+  /** Returns videos rated `like` or `dislike` by the authenticated user. Specify exactly one of `chart`, `id`, or `myRating`. Requires OAuth 2.0 authorization. Setting this parameter to `none` skips the rating lookup and returns an empty `items` list. Pagination stops at 1,000 videos even if `pageInfo.totalResults` is higher. */
+  myRating?: ListVideosMyRatingEnum | (string & {}) | undefined;
+  /** Specifies the maximum height in pixels of the embedded player returned in the `player.embedHtml` property. Acceptable values are 72 to 8192, inclusive. If both `maxWidth` and `maxHeight` are specified, the embedded player might be shorter than `maxHeight` to preserve the video's aspect ratio. */
+  maxHeight?: number | undefined;
+  /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** Identifies a specific page in the result set to return. In an API response, `nextPageToken` and `prevPageToken` identify other pages that can be retrieved. Supported with `myRating` and `chart`; not supported with `id`. */
+  pageToken?: string | undefined;
 }
 export type VideoList = Array<Video>;
 export interface VideoListResponse {
   /** Etag of this resource. */
   etag?: string | undefined;
-  /** Serialized EventId of the request which produced this response. */
-  eventId?: string | undefined;
-  items: VideoList;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
+  tokenPagination?: TestItemTestItemSnippet | undefined;
+  /** Serialized EventId of the request which produced this response. */
+  eventId?: string | undefined;
+  /** The token that can be used as the value of `pageToken` to retrieve the previous page in the result set. */
+  prevPageToken?: string | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
-  tokenPagination?: TestItemTestItemSnippet | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
+  /** The token that can be used as the value of `pageToken` to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
-  /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
-  prevPageToken?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#videoListResponse". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#videoListResponse"`. */
   kind?: string | undefined;
+  /** A list of videos that match the request criteria. */
+  items: VideoList;
 }
 export interface MarkAsSpamCommentsRequest {
   /** Flags the comments with the given IDs as spam in the caller's opinion. */
@@ -4352,21 +4407,23 @@ export interface MarkAsSpamCommentsRequest {
 export interface MarkAsSpamCommentsResponse {}
 export type RateVideosRatingEnum = "none" | "like" | "dislike";
 export interface RateVideosRequest {
-  rating: RateVideosRatingEnum | (string & {});
+  /** Required. Specifies the YouTube video ID of the video that is being rated or having its rating removed. */
   id: string;
+  /** Required. Specifies the rating to record: `like` or `dislike` to set a rating, or `none` to remove any rating the authenticated user previously set for the video. */
+  rating: RateVideosRatingEnum | (string & {});
 }
 export interface RateVideosResponse {}
 export interface VideoAbuseReport {
-  /** The specific, or secondary, reason that this content is abusive (if available). The value is an abuse report reason ID that is a valid secondary reason for the primary reason. */
+  /** The specific, or secondary, reason that this content is abusive (if available). The value is a `snippet.secondaryReasons[].id` value returned by [`videoAbuseReportReasons.list`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list) that is a valid secondary reason for the primary reason. */
   secondaryReasonId?: string | undefined;
-  /** The language that the content was viewed in. */
+  /** Identifies a language spoken by the reporter (for example, `en-US`) or the language in which the content was viewed. */
   language?: string | undefined;
-  /** The high-level, or primary, reason that the content is abusive. The value is an abuse report reason ID. */
+  /** Required. The ID that YouTube uses to uniquely identify the video being reported for containing abusive content. */
+  videoId?: string | undefined;
+  /** Required. The high-level, or primary, reason that the content is abusive. The value is an abuse report reason ID from the `id` property of a resource returned by [`videoAbuseReportReasons.list`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list). */
   reasonId?: string | undefined;
   /** Additional comments regarding the abuse report. */
   comments?: string | undefined;
-  /** The ID that YouTube uses to uniquely identify the video. */
-  videoId?: string | undefined;
 }
 export interface ReportAbuseVideosRequest extends VideoAbuseReport {
   /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
@@ -4379,88 +4436,89 @@ export type SetModerationStatusCommentsModerationStatusEnum =
   | "likelySpam"
   | "rejected";
 export interface SetModerationStatusCommentsRequest {
-  /** If set to true the author of the comment gets added to the ban list. This means all future comments of the author will autmomatically be rejected. Only valid in combination with STATUS_REJECTED. */
-  banAuthor?: boolean | undefined;
-  /** Modifies the moderation status of the comments with the given IDs */
+  /** Required. The `id` parameter specifies a comma-separated list of IDs that identify the comments whose moderation status is being updated. Specify at most 50 comment IDs per request. */
   id: StringList;
-  /** Specifies the requested moderation status. Note, comments can be in statuses, which are not available through this call. For example, this call does not allow to mark a comment as 'likely spam'. Valid values: 'heldForReview', 'published' or 'rejected'. */
+  /** Sets whether to add the comment's author to the channel's banned users list. When set to `true`, all future comments from the author are automatically rejected. The default value is `false`. This parameter is valid only when `moderationStatus` is set to `rejected`. */
+  banAuthor?: boolean | undefined;
+  /** Required. Specifies the requested moderation status. Valid values are `heldForReview`, `published`, and `rejected`. Setting a top-level comment's moderation status to `rejected` also hides all of its replies. Comments can have statuses, such as `likelySpam`, that you can't set through this method. After a comment's moderation status is set to `rejected`, it can't be changed to `published`. */
   moderationStatus: SetModerationStatusCommentsModerationStatusEnum | (string & {});
 }
 export interface SetModerationStatusCommentsResponse {}
 export interface SetThumbnailsRequest {
-  /** Returns the Thumbnail with the given video IDs for Stubby or Apiary. */
-  videoId: string;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. The `videoId` parameter specifies a YouTube video ID for which the custom video thumbnail is being provided. */
+  videoId: string;
 }
 export type ThumbnailDetailsList = Array<ThumbnailDetails>;
 export interface ThumbnailSetResponse {
-  /** The visitorId identifies the visitor. */
-  visitorId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
   /** A list of thumbnails. */
   items?: ThumbnailDetailsList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "youtube#thumbnailSetResponse". */
+  /** Identifies what kind of resource this is. Value: the fixed string `"youtube#thumbnailSetResponse"`. */
   kind?: string | undefined;
+  /** The visitorId identifies the visitor. */
+  visitorId?: string | undefined;
 }
-export type InvideoPositionTypeEnum = "corner";
 export type InvideoPositionCornerPositionEnum =
   | "topLeft"
   | "topRight"
   | "bottomLeft"
   | "bottomRight";
+export type InvideoPositionTypeEnum = "corner";
 /** Describes the spatial position of a visual widget inside a video. It is a union of various position types, out of which only will be set one. */
 export interface InvideoPosition {
-  /** Defines the position type. */
-  type?: InvideoPositionTypeEnum | (string & {}) | undefined;
   /** Describes in which corner of the video the visual widget will appear. */
   cornerPosition?: InvideoPositionCornerPositionEnum | (string & {}) | undefined;
+  /** Defines the position type. */
+  type?: InvideoPositionTypeEnum | (string & {}) | undefined;
 }
 export type InvideoTimingTypeEnum = "offsetFromStart" | "offsetFromEnd";
-/** Describes a temporal position of a visual widget inside a video. */
+/** Describes the temporal position of a watermark image during video playback. */
 export interface InvideoTiming {
-  /** Defines the time at which the promotion will appear. Depending on the value of type the value of the offsetMs field will represent a time offset from the start or from the end of the video, expressed in milliseconds. */
-  offsetMs?: string | undefined;
-  /** Describes a timing type. If the value is offsetFromStart, then the offsetMs field represents an offset from the start of the video. If the value is offsetFromEnd, then the offsetMs field represents an offset from the end of the video. */
+  /** Required. The timing method that determines when the watermark image appears during video playback. If the value is `offsetFromStart`, `offsetMs` represents an offset from the start of the video. If the value is `offsetFromEnd`, `offsetMs` represents an offset from the end of the video. */
   type?: InvideoTimingTypeEnum | (string & {}) | undefined;
-  /** Defines the duration in milliseconds for which the promotion should be displayed. If missing, the client should use the default. */
+  /** Required. The time offset, in milliseconds, that determines when the watermark image appears during video playback. Depending on `type`, this value represents an offset from the start (`offsetFromStart`) or end (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs` must be at least `1000` milliseconds. */
+  offsetMs?: string | undefined;
+  /** The length of time, in milliseconds, that the watermark image displays. If specified, the value must be at least `1000` milliseconds, and when `type` is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted, the watermark remains visible until the end of the video. If the video has end screens, the watermark is hidden before they appear, even when `durationMs` is set. */
   durationMs?: string | undefined;
 }
-/** Describes an invideo branding. */
+/** A `watermark` resource (`InvideoBranding`) identifies an image that displays during playbacks of a channel's videos, along with the timing details that control when and how long it appears and an optional target channel that it links to. */
 export interface InvideoBranding {
-  /** The channel to which this branding links. If not present it defaults to the current channel. */
+  /** The YouTube channel ID of the channel that the watermark image links to. If omitted, the watermark links to the channel specified by the `channelId` query parameter. If set to a different channel ID, the authenticated user must also have write permission on that target channel. */
   targetChannelId?: string | undefined;
   /** The spatial position within the video where the branding watermark will be displayed. */
   position?: InvideoPosition | undefined;
-  /** The url of the uploaded image. Only used in apiary to api communication. */
-  imageUrl?: string | undefined;
-  /** The temporal position within the video where watermark will be displayed. */
-  timing?: InvideoTiming | undefined;
-  /** The bytes the uploaded image. Only used in api to youtube communication. */
+  /** Ignored in API requests. To set a watermark image, upload the image as media content with `watermarks.set`. */
   imageBytes?: string | undefined;
+  /** Required. The temporal position within a video where the watermark image displays. */
+  timing?: InvideoTiming | undefined;
+  /** The URL of the uploaded watermark image. Ignored in `watermarks.set` requests; upload the image as media content instead. */
+  imageUrl?: string | undefined;
 }
 export interface SetWatermarksRequest extends InvideoBranding {
-  channelId: string;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage linked channels without authenticating separately for each channel. The authenticating CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Specifies the YouTube channel ID for which the watermark is being provided. The authenticated user must have write permission on the specified channel. */
+  channelId: string;
 }
 export interface SetWatermarksResponse {}
 export interface StreamYoutubeV3LiveChatMessagesRequest {
-  /** The ID of the live chat for which messages should be returned. */
-  liveChatId?: string | undefined;
-  /** The `part` parameter specifies the `liveChatMessage` resource parts that the API response includes. Supported values are `id`, `snippet`, and `authorDetails`. */
-  part?: StringList | undefined;
-  /** The `maxResults` parameter specifies the maximum number of items that should be returned in the result set. Not used in the streaming RPC. */
-  maxResults?: number | undefined;
-  /** The `pageToken` parameter identifies a specific page in the result set that should be returned. In an API response, the `nextPageToken` property identifies other pages that could be retrieved. */
-  pageToken?: string | undefined;
-  /** Specifies the localization language in which the system messages should be returned. */
-  hl?: string | undefined;
-  /** Specifies the size of the profile image that should be returned for each user. */
+  /** Specifies the square dimensions, in pixels, of user profile images returned in `authorDetails.profileImageUrl`. Acceptable values are `16` to `720`, inclusive. The default value is `88` (88px by 88px); out-of-range values on `liveChatMessages.streamList` fall back to `88`. */
   profileImageSize?: number | undefined;
+  /** Identifies a specific page in the result set to retrieve. Pass the `nextPageToken` property from a previous response to fetch subsequent messages, or to reopen `liveChatMessages.streamList` in a loop after the server closes the stream or your client disconnects. */
+  pageToken?: string | undefined;
+  /** Specifies the maximum number of items returned in the result set. Acceptable values are `200` to `2000`, inclusive (enforced on `liveChatMessages.list`), and the default value is `500`. On `liveChatMessages.streamList`, this caps each streamed response batch. An initial request made without a `pageToken` returns only the most recent messages (up to 75 messages plus ticker and gift events, which can be fewer than `maxResults`) and doesn't retrieve older messages. */
+  maxResults?: number | undefined;
+  /** Required. The ID of the live chat for which messages should be returned. The live chat ID associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [video](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_streaming_details) resource's `liveStreamingDetails.activeLiveChatId` property. */
+  liveChatId?: string | undefined;
+  /** Specifies the localization language in which system messages, Super Sticker and gift text, and currency display strings are returned. For example, English (`en-US`, the default) formats currency as `$1.50`, whereas French (`fr`) formats it as `1,50 $`. The value must be a language code returned by [i18nLanguages.list](https://developers.google.com/youtube/data/reference/rest/v3/i18nLanguages/list). */
+  hl?: string | undefined;
+  /** Required. Specifies a comma-separated list of `liveChatMessage` resource parts that the API response includes. Supported values are `id`, `snippet`, and `authorDetails`. */
+  part?: StringList | undefined;
 }
 export type TransitionLiveBroadcastsBroadcastStatusEnum =
   | "statusUnspecified"
@@ -4468,28 +4526,29 @@ export type TransitionLiveBroadcastsBroadcastStatusEnum =
   | "live"
   | "complete";
 export interface TransitionLiveBroadcastsRequest {
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
-  onBehalfOfContentOwnerChannel?: string | undefined;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** Broadcast to transition. */
-  id: string;
-  /** The status to which the broadcast is going to transition. */
+  /** Required. The status to assign to the broadcast. Valid values are `complete` (the broadcast is over and YouTube stops transmitting video), `live` (the broadcast is visible to its audience), and `testing` (start testing the broadcast; YouTube transmits video to the monitor stream, valid only when `contentDetails.monitorStream.enableMonitorStream` is `true`). Before changing status to `testing` or `live`, verify that the bound stream's `status.streamStatus` is `active`. */
   broadcastStatus: TransitionLiveBroadcastsBroadcastStatusEnum | (string & {});
-  /** The *part* parameter specifies a comma-separated list of one or more liveBroadcast resource properties that the API response will include. The part names that you can include in the parameter value are id, snippet, contentDetails, and status. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
+  /** Required. Unique ID of the broadcast whose status you are changing. */
+  id: string;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
+  onBehalfOfContentOwnerChannel?: string | undefined;
+  /** Required. A comma-separated list of one or more `liveBroadcast` resource properties that the API response includes. Valid values are `id`, `snippet`, `contentDetails`, `monetizationDetails`, `status`, and `statistics`. */
   part: StringList;
 }
 export type TransitionLiveChatMessagesStatusEnum = "statusUnspecified" | "closed";
 export interface TransitionLiveChatMessagesRequest {
-  /** The status to which the chat event is going to transition. */
+  /** Required. The target status for the chat message event. You can only transition to `closed` (ending the poll), and the poll's `snippet.pollDetails.status` must be `active`. */
   status?: TransitionLiveChatMessagesStatusEnum | (string & {}) | undefined;
-  /** The ID that uniquely identifies the chat message event to transition. */
+  /** Required. The ID that uniquely identifies the chat message event to transition. */
   id?: string | undefined;
 }
 export interface UnsetWatermarksRequest {
-  channelId: string;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage linked channels without authenticating separately for each channel. The authenticating CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Specifies the YouTube channel ID for which the watermark is being removed. The authenticated user must have write permission on the specified channel. */
+  channelId: string;
 }
 export interface UnsetWatermarksResponse {}
 export interface UpdateCaptionsRequest extends Caption {
@@ -4503,41 +4562,41 @@ export interface UpdateCaptionsRequest extends Caption {
   onBehalfOf?: string | undefined;
 }
 export interface UpdateChannelsRequest extends Channel {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The API currently only allows the parameter value to be set to either brandingSettings or invideoPromotion. (You cannot update both of those parts with a single request.) Note that this method overrides the existing values for all of the mutable properties that are contained in any parts that the parameter value specifies. */
-  part: StringList;
-  /** The *onBehalfOfContentOwner* parameter indicates that the authenticated user is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with needs to be linked to the specified YouTube content owner. This parameter must be provided if the request is authenticated with credentials for a CMS content owner user acting on a managed channel. If omitted, the request executes under the authenticated user's direct context and returns an HTTP 403 Forbidden error. */
+  /** Indicates that the authenticated user is acting on behalf of the content owner specified in the parameter value. This parameter is intended exclusively for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and access all their video and channel data, without having to provide authentication credentials for each individual channel. You must use OAuth 2.0 authorization when setting this parameter, and the actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. If this parameter is omitted, a request authenticated with credentials for a CMS content owner user acting on a managed channel executes under the authenticated user's direct context and returns an HTTP 403 Forbidden error. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. The API allows the parameter value to include `brandingSettings`, `localizations`, `status`, and `id`. You must update `brandingSettings` in a separate request; it can't be combined with other updatable parts in a single request. You can combine `localizations` and `status` in the same request. Each updatable part listed in this parameter must also be included in the request body, and every updatable part present in the request body must be listed in this parameter. This method overrides existing values for all mutable properties contained in the specified parts. */
+  part: StringList;
 }
 export interface UpdateChannelSectionsRequest extends ChannelSection {
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The part names that you can include in the parameter value are snippet and contentDetails. */
+  /** Required. Serves two purposes in this operation: identifies the properties that the write operation sets and the properties that the API response includes. Valid values are `contentDetails`, `id`, and `snippet`. You must include `snippet`, and you must also include `contentDetails` when `snippet.type` is `singlePlaylist`, `multiplePlaylists`, or `multipleChannels`. */
   part: StringList;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdateCommentsRequest extends Comment {
-  /** The *part* parameter identifies the properties that the API response will include. You must at least include the snippet part in the parameter value since that part contains all of the properties that the API request can update. */
+  /** Required. The `part` parameter identifies the properties that the API response includes. You must include at least `snippet` in the parameter value, because that part contains all of the properties that the API request can update. Valid values are `id` and `snippet`. */
   part: StringList;
 }
 export interface UpdateLiveBroadcastsRequest extends LiveBroadcast {
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Specifies the YouTube channel ID of the channel to act on behalf of for this broadcast request. Required whenever `onBehalfOfContentOwner` is set, and usable only in conjunction with that parameter. The CMS account must be linked to the content owner specified by `onBehalfOfContentOwner`, and that content owner must link the channel specified by `onBehalfOfContentOwnerChannel`. */
   onBehalfOfContentOwnerChannel?: string | undefined;
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The part properties that you can include in the parameter value are id, snippet, contentDetails, and status. Note that this method will override the existing values for all of the mutable properties that are contained in any parts that the parameter value specifies. For example, a broadcast's privacy status is defined in the status part. As such, if your request is updating a private or unlisted broadcast, and the request's part parameter value includes the status part, the broadcast's privacy setting will be updated to whatever value the request body specifies. If the request body does not specify a value, the existing privacy setting will be removed and the broadcast will revert to the default privacy setting. */
-  part: StringList;
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. The CMS account must be linked to the specified YouTube content owner. */
   onBehalfOfContentOwner?: string | undefined;
+  /** Required. Identifies the properties that the write operation sets as well as the properties that the API response includes. Settable parts are `contentDetails`, `monetizationDetails`, `snippet`, and `status`. Response parts are `contentDetails`, `id`, `monetizationDetails`, `snippet`, `statistics`, and `status`. Properties omitted from a specified writable part generally keep their existing values, except that omitting `snippet.scheduledStartTime` fails, omitting `contentDetails.monitorStream.enableMonitorStream` (or `broadcastStreamDelayMs` when the monitor stream is enabled) fails, and omitting closed-caption settings disables captions before testing. */
+  part: StringList;
 }
 export interface UpdateLiveStreamsRequest extends LiveStream {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. The part properties that you can include in the parameter value are id, snippet, cdn, and status. Note that this method will override the existing values for all of the mutable properties that are contained in any parts that the parameter value specifies. If the request body does not specify a value for a mutable property, the existing value for that property will be removed. */
+  /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. Valid `part` values are `cdn`, `contentDetails`, `id`, `snippet`, and `status`. This method overrides the existing values for all mutable properties contained in any parts that the parameter value specifies. If the request body omits a value for a mutable property, the existing value for that property is removed. */
   part: StringList;
-  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel to which a video is being added. This parameter is required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with that parameter. In addition, the request must be authorized using a CMS account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and perform actions on behalf of the channel specified in the parameter value, without having to provide authentication credentials for each separate channel. */
+  /** This parameter can only be used in a properly [authorized request](https://developers.google.com/youtube/data/guides/authentication), and is intended exclusively for YouTube content partners. Specifies the YouTube channel ID of the managed channel for the live stream request. Specify this parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner. This parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and the specified channel must be linked to that content owner. This parameter allows content owners to authenticate once and perform actions on behalf of the specified channel without providing authentication credentials for each separate channel. */
   onBehalfOfContentOwnerChannel?: string | undefined;
+  /** This parameter is intended exclusively for YouTube content partners. Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. To target a channel managed by the content owner, also specify `onBehalfOfContentOwnerChannel`; without it, the request targets the authenticated user's own channel. */
+  onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdatePlaylistImagesRequest extends PlaylistImage {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and access data for linked channels. */
   onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter specifies the properties that the API response will include. */
+  /** Unsupported on `playlistImages.update`. Passing `part` fails with `400 unexpectedPart`. */
   part?: StringList | undefined;
 }
 export interface UpdatePlaylistItemsRequest extends PlaylistItem {
@@ -4547,25 +4606,25 @@ export interface UpdatePlaylistItemsRequest extends PlaylistItem {
   onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdatePlaylistsRequest extends Playlist {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. Note that this method will override the existing values for mutable properties that are contained in any parts that the request body specifies. For example, a playlist's description is contained in the snippet part, which must be included in the request body. If the request does not specify a value for the snippet.description property, the playlist's existing description will be deleted. */
+  /** Required. Identifies the `playlist` resource properties that the write operation sets as well as the properties that the API response includes. Valid values are `contentDetails`, `id`, `localizations`, `player`, `snippet`, and `status`. You must include `snippet` and any other writable part (`status` or `localizations`) provided in the request body. Omitted `snippet.description`, `snippet.defaultLanguage`, and `localizations` values are cleared, while omitted `status.privacyStatus` and `status.podcastStatus` values are preserved. */
   part: StringList;
+  /** Intended exclusively for YouTube content partners and valid only in an [authorized request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf of the specified content owner, allowing partners that manage multiple channels to authenticate once and manage playlists for linked channels. */
+  onBehalfOfContentOwner?: string | undefined;
 }
 export interface UpdateThirdPartyLinksRequest extends ThirdPartyLink {
-  /** The *part* parameter specifies the thirdPartyLink resource parts that the API request and response will include. Supported values are linkingToken, status, and snippet. */
-  part: StringList;
   /** Channel ID to which changes should be applied, for delegation. */
   externalChannelId?: string | undefined;
-}
-export interface UpdateVideosRequest extends Video {
-  /** *Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
-  onBehalfOfContentOwner?: string | undefined;
-  /** The *part* parameter serves two purposes in this operation. It identifies the properties that the write operation will set as well as the properties that the API response will include. Note that this method will override the existing values for all of the mutable properties that are contained in any parts that the parameter value specifies. For example, a video's privacy setting is contained in the status part. As such, if your request is updating a private video, and the request's part parameter value includes the status part, the video's privacy setting will be updated to whatever value the request body specifies. If the request body does not specify a value, the existing privacy setting will be removed and the video will revert to the default privacy setting. In addition, not all parts contain properties that can be set when inserting or updating a video. For example, the statistics object encapsulates statistics that YouTube calculates for a video and does not contain values that you can set or modify. If the parameter value specifies a part that does not contain mutable values, that part will still be included in the API response. */
+  /** The *part* parameter specifies the thirdPartyLink resource parts that the API request and response will include. Supported values are linkingToken, status, and snippet. */
   part: StringList;
 }
+export interface UpdateVideosRequest extends Video {
+  /** Required. Serves two purposes in this operation: it identifies the properties that the write operation sets as well as the properties that the API response includes. Valid values are `brandPartner`, `contentDetails`, `fileDetails`, `id`, `liveStreamingDetails`, `localizations`, `paidProductPlacementDetails`, `player`, `processingDetails`, `recordingDetails`, `snippet`, `statistics`, `status`, `suggestions`, and `topicDetails`. When updating a writable part, omitted properties are cleared or reset to their defaults except for the preserved fields listed in the method description (including the `status.privacyStatus` requirement for forced-private and members-only videos). Parts that don't contain writable values (such as `statistics`) are still included in the API response when specified. */
+  part: StringList;
+  /** Indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter can only be used in a properly authorized request and is intended exclusively for YouTube content partners. It allows content owners that own and manage multiple YouTube channels to authenticate once and access their video and channel data without providing separate authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner. */
+  onBehalfOfContentOwner?: string | undefined;
+}
 export type BatchGetStatsVideosError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a batch of VideoStat resources, possibly filtered. BatchGetStats is intentionally not atomic to provide a better user experience. */
+/** Retrieves a batch of video statistics for the specified video IDs. This method isn't atomic; invalid, missing, or inaccessible video IDs are omitted from `items` rather than failing the batch. **Authorization:** Public video queries work with an API key. OAuth 2.0 authorization is required for non-public videos and `onBehalfOfContentOwner`. **Quota impact:** A call to this method uses the dedicated Video Batch Get Stats quota bucket (`1` unit per call, with default limits of `10,000` calls per day and `600` calls per minute per project). For error responses, see [YouTube Data API errors](https://developers.google.com/youtube/data/reference/rest/v3/errors). */
 export const batchGetStatsVideos: API.OperationMethod<
   BatchGetStatsVideosRequest,
   BatchGetStatsResponse,
@@ -4583,7 +4642,7 @@ export const batchGetStatsVideos: API.OperationMethod<
 }));
 
 export type BindLiveBroadcastsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Bind a broadcast to a stream. */
+/** Binds a YouTube broadcast to a stream or removes an existing binding between a broadcast and a stream. A broadcast can bind to only one stream at a time, while a stream can bind to multiple broadcasts. For method-specific error responses, see [liveBroadcasts.bind errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.bind). For code examples, see [liveBroadcasts.bind code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.bind). */
 export const bindLiveBroadcasts: API.OperationMethod<
   BindLiveBroadcastsRequest,
   LiveBroadcast,
@@ -4619,7 +4678,7 @@ export const deleteCaptions: API.OperationMethod<
 }));
 
 export type DeleteChannelSectionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a resource. */
+/** Deletes a channel section. For method-specific error responses, see [channelSections.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.delete). For code examples, see [channelSections.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.delete). */
 export const deleteChannelSections: API.OperationMethod<
   DeleteChannelSectionsRequest,
   DeleteChannelSectionsResponse,
@@ -4637,7 +4696,7 @@ export const deleteChannelSections: API.OperationMethod<
 }));
 
 export type DeleteCommentsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a resource. */
+/** Deletes a comment. Only the comment's author can call this method to delete a comment. Channel owners and moderators can hide unwanted comments by calling `comments.setModerationStatus` with `moderationStatus` set to `rejected`. For error details, see [comments.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.delete). For code examples, see [comments.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.delete). */
 export const deleteComments: API.OperationMethod<
   DeleteCommentsRequest,
   DeleteCommentsResponse,
@@ -4655,7 +4714,7 @@ export const deleteComments: API.OperationMethod<
 }));
 
 export type DeleteLiveBroadcastsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Delete a given broadcast. */
+/** Deletes a broadcast. If successful, this method returns an HTTP `204 No Content` response with an empty body. For method-specific error responses, see [liveBroadcasts.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.delete). For code examples, see [liveBroadcasts.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.delete). */
 export const deleteLiveBroadcasts: API.OperationMethod<
   DeleteLiveBroadcastsRequest,
   DeleteLiveBroadcastsResponse,
@@ -4673,7 +4732,7 @@ export const deleteLiveBroadcasts: API.OperationMethod<
 }));
 
 export type DeleteLiveChatBansError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a chat ban. */
+/** Removes a permanent ban that prevents a specific user from contributing to a live chat, enabling the user to rejoin the chat. The API request must be authorized by the channel owner or a moderator of the live chat associated with the ban. Temporary bans can't be removed with this method. If the specified user isn't banned, the method succeeds with an HTTP `204 No Content` status code. For method-specific error responses, see [liveChatBans.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatBans_youtube.liveChatBans.delete). For code examples, see [liveChatBans.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatBans.delete). */
 export const deleteLiveChatBans: API.OperationMethod<
   DeleteLiveChatBansRequest,
   DeleteLiveChatBansResponse,
@@ -4691,7 +4750,7 @@ export const deleteLiveChatBans: API.OperationMethod<
 }));
 
 export type DeleteLiveChatMessagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a chat message. A call to this method has a quota cost of 20 units. */
+/** Deletes a chat message. The request must be authorized by the channel owner, a moderator of the live chat, or the author of the message. Poll messages can't be deleted with this method; use [liveChatMessages.transition](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/transition) to close an active poll. If successful, this method returns an HTTP `204` (`No Content`) response. For method-specific error responses, see [liveChatMessages.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.delete). For code examples, see [liveChatMessages.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.delete). */
 export const deleteLiveChatMessages: API.OperationMethod<
   DeleteLiveChatMessagesRequest,
   DeleteLiveChatMessagesResponse,
@@ -4714,7 +4773,7 @@ export type DeleteLiveChatModeratorsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Deletes a chat moderator. */
+/** Removes a moderator from a live chat. Removal applies to all live chats on the channel that owns the live chat. Requests must be authorized by the owner of the live chat's channel or a user with channel-level comment management permissions (such as a YouTube Studio Manager or Editor). This method removes either a standard or managing moderator, and succeeds with HTTP 204 if the target user is already not a moderator. For method-specific error responses, see [liveChatModerators.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.delete). For code examples, see [liveChatModerators.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.delete). */
 export const deleteLiveChatModerators: API.OperationMethod<
   DeleteLiveChatModeratorsRequest,
   DeleteLiveChatModeratorsResponse,
@@ -4732,7 +4791,7 @@ export const deleteLiveChatModerators: API.OperationMethod<
 }));
 
 export type DeleteLiveStreamsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes an existing stream for the authenticated user. */
+/** Deletes a video stream. A stream can't be deleted if it is bound to an active, pre-live, or persistent broadcast. For method-specific error responses, see [liveStreams.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.delete). For code examples, see [liveStreams.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.delete). */
 export const deleteLiveStreams: API.OperationMethod<
   DeleteLiveStreamsRequest,
   DeleteLiveStreamsResponse,
@@ -4750,7 +4809,7 @@ export const deleteLiveStreams: API.OperationMethod<
 }));
 
 export type DeletePlaylistImagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a resource. */
+/** Deletes a playlist thumbnail image. Deleting images from podcast playlists isn't supported (`403 forbidden`); undesignate the playlist as a podcast before deleting its image. For method-specific error responses, see [playlistImages.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.delete). */
 export const deletePlaylistImages: API.OperationMethod<
   DeletePlaylistImagesRequest,
   DeletePlaylistImagesResponse,
@@ -4786,7 +4845,7 @@ export const deletePlaylistItems: API.OperationMethod<
 }));
 
 export type DeletePlaylistsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a resource. */
+/** Deletes a playlist. If successful, this method returns an HTTP `204 No Content` response with an empty body. Only standard user playlists (`PL` prefix) can be deleted; other playlist types fail with `400 playlistOperationUnsupported`. For method-specific error responses, see [playlists.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.delete). For code examples, see [playlists.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.delete). */
 export const deletePlaylists: API.OperationMethod<
   DeletePlaylistsRequest,
   DeletePlaylistsResponse,
@@ -4804,7 +4863,7 @@ export const deletePlaylists: API.OperationMethod<
 }));
 
 export type DeleteSubscriptionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a resource. */
+/** Deletes a subscription. If successful, this method returns an HTTP `204 No Content` response with an empty body. For method-specific error responses, see [subscriptions.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.delete). For code examples, see [subscriptions.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.delete). */
 export const deleteSubscriptions: API.OperationMethod<
   DeleteSubscriptionsRequest,
   DeleteSubscriptionsResponse,
@@ -4840,7 +4899,7 @@ export const deleteThirdPartyLinks: API.OperationMethod<
 }));
 
 export type DeleteVideosError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Deletes a resource. */
+/** Deletes a YouTube video. If successful, this method returns an HTTP `204 No Content` response with an empty body. For method-specific error responses, see [videos.delete errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.delete). For code examples, see [videos.delete code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.delete). */
 export const deleteVideos: API.OperationMethod<
   DeleteVideosRequest,
   DeleteVideosResponse,
@@ -4876,7 +4935,7 @@ export const downloadCaptions: API.OperationMethod<
 }));
 
 export type GetRatingVideosError = NotFound | Forbidden | GcpOpError;
-/** Retrieves the ratings that the authorized user gave to a list of specified videos. */
+/** Retrieves the ratings that the authorized user gave to a list of specified videos. For general error responses, see [General errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples, see [videos.getRating code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.getRating). */
 export const getRatingVideos: API.OperationMethod<
   GetRatingVideosRequest,
   VideoGetRatingResponse,
@@ -4966,7 +5025,7 @@ export const insertChannelBanners: API.OperationMethod<
 }));
 
 export type InsertChannelSectionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Adds a channel section to the authenticated user's channel. A channel can create a maximum of 10 channel sections. In the request body, provide a `channelSection` resource. You must specify `snippet.type`. Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for `singlePlaylist` or `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you should specify `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for `snippet.type`, `snippet.title`, `snippet.position`, `contentDetails.playlists`, and `contentDetails.channels`. For method-specific error responses, see [channelSections.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.insert). For code examples, see [channelSections.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.insert). */
 export const insertChannelSections: API.OperationMethod<
   InsertChannelSectionsRequest,
   ChannelSection,
@@ -4984,7 +5043,7 @@ export const insertChannelSections: API.OperationMethod<
 }));
 
 export type InsertCommentsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Creates a reply to an existing comment. To add a top-level comment to a video or a post, use `commentThreads.insert`. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. Provide a `comment` resource in the request body that sets `snippet.parentId` (required) to the ID of the parent comment and `snippet.textOriginal` (required) to the reply text. For error details, see [comments.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.insert). For code examples, see [comments.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.insert). */
 export const insertComments: API.OperationMethod<
   InsertCommentsRequest,
   Comment,
@@ -5002,7 +5061,7 @@ export const insertComments: API.OperationMethod<
 }));
 
 export type InsertCommentThreadsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Creates a new top-level comment. To add a reply to an existing comment, use the [`comments.insert`](https://developers.google.com/youtube/data/reference/rest/v3/comments/insert) method instead. To add a comment to a post, set the `snippet.postId` property. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. In the request body, specify `snippet.topLevelComment.snippet.textOriginal` (1 to 10,000 characters after trimming whitespace) and either `snippet.videoId` (for a video comment) or `snippet.postId` (for a post comment, approved projects only). For method-specific error responses, see [commentThreads.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.insert). For code examples, see [commentThreads.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.insert). */
 export const insertCommentThreads: API.OperationMethod<
   InsertCommentThreadsRequest,
   CommentThread,
@@ -5025,7 +5084,7 @@ export type InsertCuepointLiveBroadcastsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Insert cuepoints in a broadcast */
+/** Inserts an ad cuepoint into a broadcast, replacing the Content-Owner-only [`liveCuepoints.insert`](https://developers.google.com/youtube/partner/reference/rest/v1/liveCuepoints/insert) method without requiring Content Owner authorization. In the `Cuepoint` request body, `cueType` is required (`cueTypeAd`), and `durationSecs`, `insertionOffsetTimeMs`, and `walltimeMs` are optional (`insertionOffsetTimeMs` and `walltimeMs` are mutually exclusive). For method-specific error responses, see [liveBroadcasts.insertCuepoint errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.insertCuepoint). */
 export const insertCuepointLiveBroadcasts: API.OperationMethod<
   InsertCuepointLiveBroadcastsRequest,
   Cuepoint,
@@ -5043,7 +5102,7 @@ export const insertCuepointLiveBroadcasts: API.OperationMethod<
 }));
 
 export type InsertLiveBroadcastsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new stream for the authenticated user. */
+/** Creates a broadcast. In the `LiveBroadcast` request body, specify values for the required properties `snippet.title`, `snippet.scheduledStartTime`, and `status.privacyStatus`. You can also set `snippet.description`, `snippet.categoryId`, `snippet.scheduledEndTime`, `status.selfDeclaredMadeForKids`, and writable `contentDetails` properties. Omitted optional properties are assigned default values (for example, `contentDetails.enableEmbed`, `contentDetails.enableDvr`, and `contentDetails.recordFromStart` default to `true`, while `contentDetails.enableAutoStart` and `contentDetails.enableAutoStop` default to `false`). For method-specific error responses, see [liveBroadcasts.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.insert). For code examples, see [liveBroadcasts.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.insert). */
 export const insertLiveBroadcasts: API.OperationMethod<
   InsertLiveBroadcastsRequest,
   LiveBroadcast,
@@ -5061,7 +5120,7 @@ export const insertLiveBroadcasts: API.OperationMethod<
 }));
 
 export type InsertLiveChatBansError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Bans a specific user from participating in a live chat. The API request must be authorized by the channel owner or a moderator of the live chat associated with the ban. Standard moderators can't ban the channel owner, themselves, or any other moderator. Managing moderators can issue `temporary` (but not `permanent`) bans against standard moderators, and can't ban the channel owner, themselves, or another managing moderator. In the `liveChatBan` request body, specify values for `snippet.liveChatId`, `snippet.type` (`permanent` or `temporary`), and `snippet.bannedUserDetails.channelId`. You can optionally set `snippet.banDurationSeconds` for `temporary` bans (defaults to `300`, maximum `86400`). For method-specific error responses, see [liveChatBans.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatBans_youtube.liveChatBans.insert). For code examples, see [liveChatBans.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatBans.insert). */
 export const insertLiveChatBans: API.OperationMethod<
   InsertLiveChatBansRequest,
   LiveChatBan,
@@ -5079,7 +5138,7 @@ export const insertLiveChatBans: API.OperationMethod<
 }));
 
 export type InsertLiveChatMessagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. A call to this method has a quota cost of 20 units. */
+/** Adds a text message or a poll to a live chat. Provide a `liveChatMessage` resource in the request body with these required properties: * `snippet.liveChatId`: The live chat ID for the target broadcast. * `snippet.type`: Either `textMessageEvent` or `pollEvent`. * For `textMessageEvent`, include `snippet.textMessageDetails.messageText`. * For `pollEvent` (requires channel owner or content manager authorization, with at most one active poll per chat), include `snippet.pollDetails.metadata` with: * `questionText`: Poll question text (up to 100 characters). * `options`: Between 2 and 4 items displayed in the order listed, each setting `optionText` (up to 35 characters). Do not set `tally` or `snippet.pollDetails.status`. For method-specific error responses, see [liveChatMessages.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.insert). For code examples, see [liveChatMessages.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.insert). */
 export const insertLiveChatMessages: API.OperationMethod<
   InsertLiveChatMessagesRequest,
   LiveChatMessage,
@@ -5102,7 +5161,7 @@ export type InsertLiveChatModeratorsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Adds a standard moderator to a live chat. The moderator role applies to all live chats on the channel that owns the live chat. Requests must be authorized by the owner of the live chat's channel or a user with channel-level comment management permissions (such as a YouTube Studio Manager or Editor). In the request body, provide a `liveChatModerator` resource with values for the following required properties: * `snippet.liveChatId` * `snippet.moderatorDetails.channelId` Adding a user who is already a standard or managing moderator succeeds without changing their role and returns the moderator resource. For method-specific error responses, see [liveChatModerators.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.insert). For code examples, see [liveChatModerators.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.insert). */
 export const insertLiveChatModerators: API.OperationMethod<
   InsertLiveChatModeratorsRequest,
   LiveChatModerator,
@@ -5120,7 +5179,7 @@ export const insertLiveChatModerators: API.OperationMethod<
 }));
 
 export type InsertLiveStreamsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new stream for the authenticated user. */
+/** Creates a video stream. The stream enables you to send your video to YouTube, which can then broadcast the video to your audience. Specify the following properties in the `LiveStream` request body: * **Required:** `snippet.title`, `cdn.frameRate`, `cdn.ingestionType`, and `cdn.resolution`. * **Optional writable properties:** `snippet.description` and `contentDetails.isReusable` (defaults to `true`). Every populated part in the request body must be included in the `part` query parameter. For method-specific error responses, see [liveStreams.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.insert). For code examples, see [liveStreams.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.insert). */
 export const insertLiveStreams: API.OperationMethod<
   InsertLiveStreamsRequest,
   LiveStream,
@@ -5138,7 +5197,7 @@ export const insertLiveStreams: API.OperationMethod<
 }));
 
 export type InsertPlaylistImagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Uploads a custom thumbnail image and adds it to a playlist. This method requires a media upload to the upload URI (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform to these constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or PNG) In the `PlaylistImage` request body, specify `snippet.playlistId` and `snippet.type` (must be `hero`). Do not specify `id`, `snippet.width`, or `snippet.height`, which fail with `400 invalidFieldSpecified`. If an image of that type already exists on the playlist, the request fails with `409 imageTypeAlreadyExists`; call `playlistImages.update` instead. The playlist's channel must be eligible for custom thumbnails, or the request fails with `403 forbidden`. For method-specific error responses, see [playlistImages.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.insert). */
 export const insertPlaylistImages: API.OperationMethod<
   InsertPlaylistImagesRequest,
   PlaylistImage,
@@ -5174,7 +5233,7 @@ export const insertPlaylistItems: API.OperationMethod<
 }));
 
 export type InsertPlaylistsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Creates a playlist. In the `Playlist` request body, specify `snippet.title` (required). You can also set `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus` (defaults to `private` when omitted), and `localizations` (requires `snippet.defaultLanguage` and `localizations` in `part`). Every resource part included in the request body must also be listed in the `part` parameter. You can't set `status.podcastStatus` when creating a playlist; use [`playlists.update`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/update) after uploading a square playlist image. For method-specific error responses, see [playlists.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.insert). For code examples, see [playlists.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.insert). */
 export const insertPlaylists: API.OperationMethod<
   InsertPlaylistsRequest,
   Playlist,
@@ -5192,7 +5251,7 @@ export const insertPlaylists: API.OperationMethod<
 }));
 
 export type InsertSubscriptionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Adds a subscription for the authenticated user's channel. In the `Subscription` request body, `snippet.resourceId.channelId` is required to identify the channel to subscribe to (omitting it or passing an invalid channel ID returns `404 publisherNotFound`), and `part` must include `snippet`. If specified, `snippet.channelId` must match the authenticated user's channel ID. The authenticated user must have a verified email address. YouTube doesn't persist `contentDetails.activityType`; new subscriptions always include all public activity. For method-specific error responses, see [subscriptions.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.insert). For code examples, see [subscriptions.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.insert). */
 export const insertSubscriptions: API.OperationMethod<
   InsertSubscriptionsRequest,
   Subscription,
@@ -5246,7 +5305,7 @@ export const insertThirdPartyLinks: API.OperationMethod<
 }));
 
 export type InsertVideosError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Inserts a new resource into this collection. */
+/** Uploads a video to YouTube and optionally sets the video's metadata. This method requires a media upload using the Upload URI; metadata-only requests fail with `400 badRequest`. Uploaded files must conform to these constraints: * **Maximum file size:** `256 GiB` (about 275 GB) * **Accepted media MIME types:** `video/*`, `application/octet-stream` Every part included in the `Video` request body must also appear in the `part` query parameter. No request body properties are required: omitted `snippet.title` defaults to the `Slug` HTTP header or `"unknown"`, omitted `snippet.categoryId` uses the default category, and omitted `status.privacyStatus` defaults to `public`. Writable parts are `brandPartner`, `localizations`, `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those parts, fields marked `Output only.` on the [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set. **Quota impact:** A call to this method uses the dedicated Video Uploads [quota bucket](https://developers.google.com/youtube/data/determine_quota_cost) (`1` unit per call, with default limits of `100` uploads per day and `100` per minute per project). For method-specific error responses, see [videos.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.insert). For code examples, see [videos.insert code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.insert). */
 export const insertVideos: API.OperationMethod<
   InsertVideosRequest,
   Video,
@@ -5264,7 +5323,7 @@ export const insertVideos: API.OperationMethod<
 }));
 
 export type ListActivitiesError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of channel activity events that match the request criteria. For example, you can retrieve events associated with a particular channel or with the authenticated user's channel. Requests that use the `channelId` filter don't require OAuth 2.0 authorization. Requests that use `mine=true` or `home=true` require authorization. For method-specific error responses, see [activities.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#activities_youtube.activities.list). For code examples, see [activities.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=activities.list). */
 export const listActivities: API.PaginatedOperationMethod<
   ListActivitiesRequest,
   ActivityListResponse,
@@ -5302,7 +5361,7 @@ export const listCaptions: API.OperationMethod<
 }));
 
 export type ListChannelsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a collection of zero or more `channel` resources that match the request criteria. **Filters:** Every request must specify exactly one of the following filter parameters: `forHandle`, `forUsername`, `id`, `managedByMe`, or `mine`. Omitting a filter or combining multiple filters returns an HTTP 400 error. **Authorization:** Public channel data retrieved with the `id`, `forHandle`, or `forUsername` filter doesn't require authorization unless you request `part=auditDetails`. Requests that use `mine`, `managedByMe`, or `onBehalfOfContentOwner` require OAuth 2.0 authorization. Requesting `part=auditDetails` requires an OAuth 2.0 token with the `https://www.googleapis.com/auth/youtubepartner-channel-audit` scope. If the request specifies parts other than `id` and `auditDetails`, the token must also include either the `https://www.googleapis.com/auth/youtube.readonly` or `https://www.googleapis.com/auth/youtubepartner` scope. The channel owner grants access during the audit process, and that access is revoked either when an audit decision is made or two weeks after authorization. See the [channels.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.list) reference for error messages this method returns. For code examples, see [channels.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.list). */
 export const listChannels: API.PaginatedOperationMethod<
   ListChannelsRequest,
   ChannelListResponse,
@@ -5322,7 +5381,7 @@ export const listChannels: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListChannelSectionsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of `channelSection` resources that match the API request criteria. Requests that use the `channelId` or `id` filter don't require OAuth 2.0 authorization for public channels. Requests that use `mine=true` or `onBehalfOfContentOwner` require authorization. For method-specific error responses, see [channelSections.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.list). For code examples, see [channelSections.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.list). */
 export const listChannelSections: API.OperationMethod<
   ListChannelSectionsRequest,
   ChannelSectionListResponse,
@@ -5340,7 +5399,7 @@ export const listChannelSections: API.OperationMethod<
 }));
 
 export type ListCommentsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of comments that match the API request parameters. This method returns public comments without user authorization, plus the authenticated author's own held comments when authorized. It doesn't return `heldForReview` or `likelySpam` comments to channel owners or moderators; use [`commentThreads.list`](https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list) with `moderationStatus=heldForReview` instead. For error details, see [comments.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.list). For code examples, see [comments.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.list). */
 export const listComments: API.PaginatedOperationMethod<
   ListCommentsRequest,
   CommentListResponse,
@@ -5360,7 +5419,7 @@ export const listComments: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListCommentThreadsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of comment threads that match the API request parameters. Retrieving comment threads for a post is in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. Requests for public comment threads (`moderationStatus=published` on public videos, posts, or channels) can use an API key without OAuth 2.0 authorization; the listed OAuth scope applies only to authorized requests. Requests that set `moderationStatus=heldForReview`, retrieve comments on members-only videos, or include unlisted video comments in `allThreadsRelatedToChannelId` require OAuth 2.0 authorization. For method-specific error responses, see [commentThreads.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#commentThreads_youtube.commentThreads.list). For code examples, see [commentThreads.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=commentThreads.list). */
 export const listCommentThreads: API.PaginatedOperationMethod<
   ListCommentThreadsRequest,
   CommentThreadListResponse,
@@ -5398,7 +5457,7 @@ export const listI18nLanguages: API.OperationMethod<
 }));
 
 export type ListI18nRegionsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of content regions that the YouTube website supports. This method doesn't require OAuth 2.0 authorization and doesn't define method-specific errors. For general API errors, see [General errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code examples, see [i18nRegions.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=i18nRegions.list). */
 export const listI18nRegions: API.OperationMethod<
   ListI18nRegionsRequest,
   I18nRegionListResponse,
@@ -5416,7 +5475,7 @@ export const listI18nRegions: API.OperationMethod<
 }));
 
 export type ListLiveBroadcastsError = NotFound | Forbidden | GcpOpError;
-/** Retrieve the list of broadcasts associated with the given channel. */
+/** Returns a list of YouTube broadcasts that match the API request parameters. For method-specific error responses, see [liveBroadcasts.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.list). For code examples, see [liveBroadcasts.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.list). */
 export const listLiveBroadcasts: API.PaginatedOperationMethod<
   ListLiveBroadcastsRequest,
   LiveBroadcastListResponse,
@@ -5436,7 +5495,7 @@ export const listLiveBroadcasts: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListLiveChatMessagesError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. A call to this method has a quota cost of 5 units. */
+/** Lists live chat messages for a specific chat. To reduce polling and avoid exceeding your quota, use [liveChatMessages.streamList](https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/streamList) to receive new messages pushed from the server as they become available. On your first request, the API returns recent chat history ordered from oldest to newest. Use `nextPageToken` from the response as the `pageToken` parameter in your next request to retrieve subsequent messages after waiting at least `pollingIntervalMillis` milliseconds. Public live chats can be read with an API key or OAuth 2.0 authorization. Private, members-only, or paygated live chats, and viewing active poll tallies as the channel owner or a voter, require OAuth 2.0 authorization. For method-specific error responses, see [liveChatMessages.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.list). For code examples, see [liveChatMessages.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatMessages.list). */
 export const listLiveChatMessages: API.PaginatedOperationMethod<
   ListLiveChatMessagesRequest,
   LiveChatMessageListResponse,
@@ -5456,7 +5515,7 @@ export const listLiveChatMessages: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListLiveChatModeratorsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Lists standard moderators for a live chat. Requests must be authorized by the owner of the live chat's channel or a user with channel-level comment management permissions (such as a YouTube Studio Manager or Editor). Managing moderators and inactive channels are omitted from results. For method-specific error responses, see [liveChatModerators.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatModerators_youtube.liveChatModerators.list). For code examples, see [liveChatModerators.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveChatModerators.list). */
 export const listLiveChatModerators: API.PaginatedOperationMethod<
   ListLiveChatModeratorsRequest,
   LiveChatModeratorListResponse,
@@ -5476,7 +5535,7 @@ export const listLiveChatModerators: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListLiveStreamsError = NotFound | Forbidden | GcpOpError;
-/** Retrieve the list of streams associated with the given channel. -- */
+/** Returns a list of video streams that match the API request parameters. For method-specific error responses, see [liveStreams.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.list). For code examples, see [liveStreams.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.list). */
 export const listLiveStreams: API.PaginatedOperationMethod<
   ListLiveStreamsRequest,
   LiveStreamListResponse,
@@ -5496,7 +5555,7 @@ export const listLiveStreams: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListMembersError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of members that match the request criteria for a channel. */
+/** Retrieves a list of members that match the request criteria for a channel. The request must be authorized for a channel-memberships-enabled YouTube channel by the channel owner or by a user who selected that channel during OAuth consent and can view its revenue reports or manage its settings. Access is restricted to allowlisted projects; reach out to your YouTube Partner Manager to request access. For method-specific error responses, see [members.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#members_youtube.members.list). */
 export const listMembers: API.PaginatedOperationMethod<
   ListMembersRequest,
   MemberListResponse,
@@ -5534,7 +5593,7 @@ export const listMembershipsLevels: API.OperationMethod<
 }));
 
 export type ListPlaylistImagesError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a collection of playlist images that match the API request parameters. Only standard playlists (`PL` prefix) are supported; other playlist types fail with `400 playlistTypeUnsupported`. Unauthenticated requests (using an API key) can list images for public playlists. Retrieving images for private playlists requires OAuth 2.0 authorization; unauthorized requests for private playlists return `404 notFound`. For method-specific error responses, see [playlistImages.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.list). */
 export const listPlaylistImages: API.PaginatedOperationMethod<
   ListPlaylistImagesRequest,
   PlaylistImageListResponse,
@@ -5574,7 +5633,7 @@ export const listPlaylistItems: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListPlaylistsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a collection of playlists that match the API request parameters. For example, you can retrieve all playlists that the authenticated user owns, or retrieve one or more playlists by their unique IDs. Unauthenticated requests (using an API key) can retrieve public playlists using `channelId`, or public and unlisted playlists using `id`. Retrieving private playlists, listing unlisted playlists using `channelId`, using `mine=true`, or specifying `onBehalfOfContentOwner` requires OAuth 2.0 authorization. For method-specific error responses, see [playlists.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.list). For code examples, see [playlists.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.list). */
 export const listPlaylists: API.PaginatedOperationMethod<
   ListPlaylistsRequest,
   PlaylistListResponse,
@@ -5614,7 +5673,7 @@ export const listSearch: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListSubscriptionsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns subscription resources that match the API request criteria. Requests that use `channelId` to retrieve public subscriptions don't require OAuth 2.0 authorization. Requests that use `id`, `mine`, `mySubscribers`, or `myRecentSubscribers` require OAuth 2.0 authorization. For method-specific error responses, see [subscriptions.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#subscriptions_youtube.subscriptions.list). For code examples, see [subscriptions.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=subscriptions.list). */
 export const listSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsRequest,
   SubscriptionListResponse,
@@ -5634,7 +5693,7 @@ export const listSubscriptions: API.PaginatedOperationMethod<
 })) as any;
 
 export type ListSuperChatEventsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Lists Super Chat and Super Sticker events for a channel's live streams. Initial requests without a `pageToken` return up to `maxResults` (default `5`, maximum `50`) recent events from the previous 30 days, ordered from newest to oldest, and set `nextPageToken` to poll for newer events. Continuation requests with a `pageToken` select the oldest unreturned events newer than the token timestamp from the 50 most recent events so pages advance chronologically, while items within each page are ordered from newest to oldest. If more than 50 events newer than the token exist, older unreturned events are skipped. Removed events and events from blocked users are omitted. For method-specific error responses, see [superChatEvents.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#superChatEvents_youtube.superChatEvents.list). For code examples, see [superChatEvents.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=superChatEvents.list). */
 export const listSuperChatEvents: API.PaginatedOperationMethod<
   ListSuperChatEventsRequest,
   SuperChatEventListResponse,
@@ -5672,7 +5731,7 @@ export const listThirdPartyLinks: API.OperationMethod<
 }));
 
 export type ListVideoAbuseReportReasonsError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Retrieves a list of reasons that can be used to report abusive videos. For error responses, see [videoAbuseReportReasons.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoAbuseReportReasons_youtube.videoAbuseReportReasons.list). For code examples, see [videoAbuseReportReasons.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videoAbuseReportReasons.list). */
 export const listVideoAbuseReportReasons: API.OperationMethod<
   ListVideoAbuseReportReasonsRequest,
   VideoAbuseReportReasonListResponse,
@@ -5690,7 +5749,7 @@ export const listVideoAbuseReportReasons: API.OperationMethod<
 }));
 
 export type ListVideoCategoriesError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of categories that can be associated with YouTube videos. Requests don't require OAuth 2.0 authorization; an API key is sufficient. For error responses, see [videoCategories.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videoCategories_youtube.videoCategories.list). For code examples, see [videoCategories.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videoCategories.list). */
 export const listVideoCategories: API.OperationMethod<
   ListVideoCategoriesRequest,
   VideoCategoryListResponse,
@@ -5708,7 +5767,7 @@ export const listVideoCategories: API.OperationMethod<
 }));
 
 export type ListVideosError = NotFound | Forbidden | GcpOpError;
-/** Retrieves a list of resources, possibly filtered. */
+/** Returns a list of videos that match the API request parameters. **Authorization:** Public video queries using `id` or `chart` work with an API key. OAuth 2.0 authorization is required for `myRating`, private videos, the `brandPartner` part, owner-only parts (`fileDetails`, `processingDetails`, and `suggestions`), and `onBehalfOfContentOwner`. For method-specific error responses, see [videos.list errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.list). For code examples, see [videos.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.list). */
 export const listVideos: API.PaginatedOperationMethod<
   ListVideosRequest,
   VideoListResponse,
@@ -5746,7 +5805,7 @@ export const markAsSpamComments: API.OperationMethod<
 }));
 
 export type RateVideosError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Adds a like or dislike rating to a video or removes a rating from a video. */
+/** Adds a like or dislike rating to a video or removes a rating from a video. Rating a video through the API doesn't affect the video's public like or dislike count; it records the authenticated user's personal rating and updates the user's Likes playlist. If successful, this method returns an HTTP `204 No Content` response with an empty body. For method-specific error responses, see [videos.rate errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.rate). For code examples, see [videos.rate code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.rate). */
 export const rateVideos: API.OperationMethod<
   RateVideosRequest,
   RateVideosResponse,
@@ -5764,7 +5823,7 @@ export const rateVideos: API.OperationMethod<
 }));
 
 export type ReportAbuseVideosError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Report abuse for a video. */
+/** Reports a video for containing abusive content. If successful, this method returns an HTTP `204 No Content` response with an empty body. For method-specific error responses, see [videos.reportAbuse errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.reportAbuse). */
 export const reportAbuseVideos: API.OperationMethod<
   ReportAbuseVideosRequest,
   ReportAbuseVideosResponse,
@@ -5787,7 +5846,7 @@ export type SetModerationStatusCommentsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Sets the moderation status of one or more comments. */
+/** Sets the moderation status of one or more comments. Channel owners and comment managers can set `moderationStatus` to `heldForReview`, `published`, or `rejected`, and can set `banAuthor` to `true`. Channel moderators can set `moderationStatus` only to `heldForReview` or `rejected`, and when setting `banAuthor` to `true`, can't ban channel owners, comment managers, or other moderators. For error details, see [comments.setModerationStatus errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.setModerationStatus). For code examples, see [comments.setModerationStatus code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.setModerationStatus). */
 export const setModerationStatusComments: API.OperationMethod<
   SetModerationStatusCommentsRequest,
   SetModerationStatusCommentsResponse,
@@ -5805,7 +5864,7 @@ export const setModerationStatusComments: API.OperationMethod<
 }));
 
 export type SetThumbnailsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple videos, which doesn't result in creation of a single resource), I use a custom verb here. */
+/** Uploads a custom video thumbnail to YouTube and sets it for a video, including YouTube Shorts. When uploading a custom thumbnail for a YouTube Short, call this method only after the video finishes processing (when [`processingDetails.processingStatus`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.processing_details) is `succeeded`). If called before video processing is complete, the custom thumbnail might not be applied to the Short. This method requires a media upload: send the raw binary image data as the media payload to the `/upload` URI. No JSON metadata body (`ThumbnailDetails`) is accepted; the empty **Request body** section applies only to JSON metadata, not the binary media upload. Uploaded files must meet the following requirements: * **Maximum file size:** 50 MiB (2 MiB for `Movies` category videos; minimum 4 bytes). Uploads larger than 50 MiB return HTTP 413 `uploadTooLarge`; uploads smaller than 4 bytes or larger than 2 MiB for `Movies` videos return HTTP 400 `invalidImage`. * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` For method-specific error responses, see [thumbnails.set errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#thumbnails_youtube.thumbnails.set). For code examples, see [thumbnails.set code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=thumbnails.set). */
 export const setThumbnails: API.OperationMethod<
   SetThumbnailsRequest,
   ThumbnailSetResponse,
@@ -5823,7 +5882,7 @@ export const setThumbnails: API.OperationMethod<
 }));
 
 export type SetWatermarksError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Allows upload of watermark image and setting it for a channel. */
+/** Uploads a watermark image to YouTube and sets it for a channel. Every request must include both an uploaded image and an `InvideoBranding` JSON request body (`timing` is required), sent to the upload URI (`/upload/youtube/v3/watermarks/set`). Requests sent to the metadata-only URI without image media fail. Uploaded images must meet the following requirements: * **Aspect ratio:** Square (1:1) * **Dimensions:** 150x150 pixels to 1920x1920 pixels * **Maximum file size:** 1 MiB (uploads between 1 MiB and 10 MiB are rejected with HTTP 400 `badRequest`; uploads over 10 MiB fail with HTTP 413 `uploadTooLarge`) * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` If successful, this method returns an HTTP `204 No Content` response with an empty body. For method-specific error responses, see [watermarks.set errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.set). */
 export const setWatermarks: API.OperationMethod<
   SetWatermarksRequest,
   SetWatermarksResponse,
@@ -5841,7 +5900,7 @@ export const setWatermarks: API.OperationMethod<
 }));
 
 export type StreamYoutubeV3LiveChatMessagesError = NotFound | Forbidden | GcpOpError;
-/** Allows a user to load live chat through a server-streamed RPC. A call to this method has a quota cost of 5 units. */
+/** Establishes a server-streaming connection to receive live chat messages for a specific chat with low latency. When you connect, the API sends recent chat history and continues pushing new messages over the open connection, ordered from oldest to newest within each response. Each stream is short-lived and closes from the server side after about 10 seconds (with a 30-second RPC deadline). Each response includes a `nextPageToken`; call `liveChatMessages.streamList` in a loop, passing the latest `nextPageToken` as `pageToken` whenever the server ends the stream or your client disconnects. For a Python gRPC streaming example, see the [Streaming Live Chat](https://developers.google.com/youtube/data/live/streaming-live-chat) guide. Public live chats can be read with an API key or OAuth 2.0 authorization. Private, members-only, or paygated live chats, and viewing active poll tallies as the channel owner or a voter, require OAuth 2.0 authorization. For method-specific HTTP REST and gRPC error responses, see [liveChatMessages.streamList errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.streamList). */
 export const streamYoutubeV3LiveChatMessages: API.PaginatedOperationMethod<
   StreamYoutubeV3LiveChatMessagesRequest,
   LiveChatMessageListResponse,
@@ -5866,7 +5925,7 @@ export type TransitionLiveBroadcastsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Transition a broadcast to a given status. */
+/** Changes the status of a YouTube live broadcast and initiates any processes associated with the new status. Verify that the bound stream's [`status.streamStatus`](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#LiveStream.FIELDS.status) property is `active` before moving a broadcast to the `testing` or `live` state. For method-specific error responses, see [liveBroadcasts.transition errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.transition). For code examples, see [liveBroadcasts.transition code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.transition). */
 export const transitionLiveBroadcasts: API.OperationMethod<
   TransitionLiveBroadcastsRequest,
   LiveBroadcast,
@@ -5889,7 +5948,7 @@ export type TransitionLiveChatMessagesError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Transitions a durable chat event. A call to this method has a quota cost of 20 units. */
+/** Transitions the status of a live chat poll message to close an active poll. Setting `status` to `closed` ends an active poll and returns the final results when `part` includes `snippet`. Before calling this method, confirm that `snippet.pollDetails.status` is `active`. The request must be authorized by the channel owner or content manager. For method-specific error responses, see [liveChatMessages.transition errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveChatMessages_youtube.liveChatMessages.transition). */
 export const transitionLiveChatMessages: API.OperationMethod<
   TransitionLiveChatMessagesRequest,
   LiveChatMessage,
@@ -5907,7 +5966,7 @@ export const transitionLiveChatMessages: API.OperationMethod<
 }));
 
 export type UnsetWatermarksError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Allows removal of channel watermark. */
+/** Deletes a channel's API-configured watermark image. This method only removes a watermark configured through the YouTube Data API; it does not remove a watermark set in YouTube Studio. If successful, this method returns an HTTP `204 No Content` response with an empty body. Calling this method for a channel without an API-configured watermark returns HTTP 404 `notFound`. For method-specific error responses, see [watermarks.unset errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#watermarks_youtube.watermarks.unset). */
 export const unsetWatermarks: API.OperationMethod<
   UnsetWatermarksRequest,
   UnsetWatermarksResponse,
@@ -5943,7 +6002,7 @@ export const updateCaptions: API.OperationMethod<
 }));
 
 export type UpdateChannelsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing resource. */
+/** Modifies a channel's metadata, including `brandingSettings`, `localizations`, and `status`. Requires OAuth 2.0 authorization. **Request body properties:** Include `id` in the request body to identify the channel being updated, along with any writable properties for the parts listed in the `part` parameter: * `id` (required) * `brandingSettings.channel.country` * `brandingSettings.channel.defaultLanguage` * `brandingSettings.channel.description` * `brandingSettings.channel.keywords` * `brandingSettings.channel.trackingAnalyticsAccountId` * `brandingSettings.channel.unsubscribedTrailer` * `localizations.(key).title` * `localizations.(key).description` * `status.selfDeclaredMadeForKids` When `part` includes `brandingSettings`, the API overwrites all existing values for writable `brandingSettings.channel` properties. Omitting a writable property clears its existing value, except omitting `brandingSettings.channel.defaultLanguage` sets the default language to `"en"`. The API ignores values supplied for `brandingSettings.channel.title`. It ignores `brandingSettings.image` only when accompanied by `brandingSettings.channel` properties; a `part=brandingSettings` request with only `brandingSettings.image` returns an HTTP 400 error. Use [`channelBanners.insert`](https://developers.google.com/youtube/data/reference/rest/v3/channelBanners/insert) to update the channel banner directly. See the [channels.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channels_youtube.channels.update) reference for error messages this method returns. For code examples, see [channels.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channels.update). */
 export const updateChannels: API.OperationMethod<
   UpdateChannelsRequest,
   Channel,
@@ -5961,7 +6020,7 @@ export const updateChannels: API.OperationMethod<
 }));
 
 export type UpdateChannelSectionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing resource. */
+/** Updates a channel section. In the request body, provide a `channelSection` resource. You must specify `id` and `snippet.type`. Depending on `snippet.type`, you must also specify `contentDetails.playlists` (for `singlePlaylist` or `multiplePlaylists`) or `contentDetails.channels` (for `multipleChannels`), and you should specify `snippet.title` (for `multiplePlaylists` or `multipleChannels`). You can set values for `snippet.type`, `snippet.title`, `snippet.position`, `contentDetails.playlists`, and `contentDetails.channels`. Omitting `snippet.title` clears the section's existing title. Omitting `contentDetails.playlists` or `contentDetails.channels` doesn't preserve existing values, so you must still provide them when required by `snippet.type`. Omitting `snippet.position` preserves the section's existing position. For method-specific error responses, see [channelSections.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#channelSections_youtube.channelSections.update). For code examples, see [channelSections.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=channelSections.update). */
 export const updateChannelSections: API.OperationMethod<
   UpdateChannelSectionsRequest,
   ChannelSection,
@@ -5979,7 +6038,7 @@ export const updateChannelSections: API.OperationMethod<
 }));
 
 export type UpdateCommentsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing resource. */
+/** Modifies a comment. Comments on posts are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027. Provide a `comment` resource in the request body with `id` (required), and set `snippet.textOriginal`, `snippet.viewerRating` (`like` or `dislike`), or both. Setting only `snippet.viewerRating` to `none` isn't supported. Editing the text of a GIF comment isn't allowed. For error details, see [comments.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#comments_youtube.comments.update). For code examples, see [comments.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=comments.update). */
 export const updateComments: API.OperationMethod<
   UpdateCommentsRequest,
   Comment,
@@ -5997,7 +6056,7 @@ export const updateComments: API.OperationMethod<
 }));
 
 export type UpdateLiveBroadcastsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing broadcast for the authenticated user. */
+/** Updates a broadcast. In the `LiveBroadcast` request body, specify `id` to identify the broadcast. Other property behavior depends on the `part` parameter: * `snippet`: Requires `snippet.scheduledStartTime`; omitted `title`, `description`, `categoryId`, and `scheduledEndTime` values preserve their existing values. * `status`: Omitting `status.privacyStatus` preserves its existing value. You can't modify `status.selfDeclaredMadeForKids` in an update. * `contentDetails`: Requires `monitorStream.enableMonitorStream` (and `monitorStream.broadcastStreamDelayMs` when `enableMonitorStream` is `true`). Omitting `enableClosedCaptions` and `closedCaptionsType` disables captions before testing; once `testing` or `live` starts, omitting them fails if captions are enabled on the broadcast and succeeds if captions are already disabled. `360` broadcasts must resend `projection: "360"` after testing starts. Omitted `enableEmbed`, `enableDvr`, `recordFromStart`, `enableAutoStart`, `enableAutoStop`, `latencyPreference`, and `availabilityConfig` values preserve their existing values. * `monetizationDetails`: Available for YouTube Partner Program (YPP) channels; requires `adsMonetizationStatus` (and `cuepointSchedule` with `enabled` when `adsMonetizationStatus` is `on`), except for pause-only updates specifying only `cuepointSchedule.pauseAdsUntil`. For method-specific error responses, see [liveBroadcasts.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveBroadcasts_youtube.liveBroadcasts.update). For code examples, see [liveBroadcasts.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveBroadcasts.update). */
 export const updateLiveBroadcasts: API.OperationMethod<
   UpdateLiveBroadcastsRequest,
   LiveBroadcast,
@@ -6015,7 +6074,7 @@ export const updateLiveBroadcasts: API.OperationMethod<
 }));
 
 export type UpdateLiveStreamsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing stream for the authenticated user. */
+/** Updates a video stream. If the properties that you want to change can't be updated, create a new stream with the desired settings. Specify the following properties in the `LiveStream` request body: * **Required:** `id` and `snippet.title` (`snippet` must be included in the `part` query parameter). * **Writable properties:** `snippet.title` and `snippet.description`. Omitting `snippet.description` clears its existing value. Both `cdn` and `contentDetails` are optional in the request body. If you include either object (with its corresponding part in `part`), its properties must match the existing stream because `cdn.frameRate`, `cdn.ingestionType`, `cdn.resolution`, and `contentDetails.isReusable` can't be changed after creation. If you include `contentDetails` for a non-reusable stream, explicitly set `contentDetails.isReusable` to `false` because it defaults to `true`. For method-specific error responses, see [liveStreams.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#liveStreams_youtube.liveStreams.update). For code examples, see [liveStreams.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=liveStreams.update). */
 export const updateLiveStreams: API.OperationMethod<
   UpdateLiveStreamsRequest,
   LiveStream,
@@ -6033,7 +6092,7 @@ export const updateLiveStreams: API.OperationMethod<
 }));
 
 export type UpdatePlaylistImagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing resource. */
+/** Updates the thumbnail image for an existing playlist. This method requires a media upload to the upload URI (`/upload/youtube/v3/playlistImages`); metadata-only requests fail. Uploaded images must conform to these constraints: * **Maximum file size:** 50 MiB * **Accepted aspect ratio:** 1:1 (square), within 5% tolerance * **Accepted media MIME types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or PNG) In the `PlaylistImage` request body, specify `id` (the playlist image ID returned by `playlistImages.list` or `playlistImages.insert`). Do not specify `snippet` (fails with `400 snippetNotAllowed`) and do not pass a `part` query parameter (fails with `400 unexpectedPart`). The image must already exist on the playlist, or the request fails with `404 playlistImageNotFound`; call `playlistImages.insert` to add a new image. The playlist's channel must be eligible for custom thumbnails, or the request fails with `403 forbidden`. For method-specific error responses, see [playlistImages.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlistImages_youtube.playlistImages.update). */
 export const updatePlaylistImages: API.OperationMethod<
   UpdatePlaylistImagesRequest,
   PlaylistImage,
@@ -6069,7 +6128,7 @@ export const updatePlaylistItems: API.OperationMethod<
 }));
 
 export type UpdatePlaylistsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing resource. */
+/** Modifies a playlist. For example, you can change a playlist's title, description, or privacy status. In the `Playlist` request body, specify `id` and `snippet.title` (required). You can also set `snippet.description`, `snippet.defaultLanguage`, `status.privacyStatus`, `status.podcastStatus` (enabling requires a square playlist image), and `localizations` (requires `snippet.defaultLanguage` and `localizations` in `part`). Every resource part included in the request body must also be listed in the `part` parameter. Omitting `snippet.description`, `snippet.defaultLanguage`, or `localizations` clears their existing values (including when `localizations` is omitted from `part`). Omitting `status.privacyStatus` or `status.podcastStatus` preserves their existing values. Only standard user playlists (`PL` prefix) and legacy favorites playlists (`FL` prefix) can be updated; other playlist types fail with `400 playlistOperationUnsupported`. For method-specific error responses, see [playlists.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#playlists_youtube.playlists.update). For code examples, see [playlists.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlists.update). */
 export const updatePlaylists: API.OperationMethod<
   UpdatePlaylistsRequest,
   Playlist,
@@ -6105,7 +6164,7 @@ export const updateThirdPartyLinks: API.OperationMethod<
 }));
 
 export type UpdateVideosError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Updates an existing resource. */
+/** Updates a video's metadata. In the `Video` request body, `id` is required, and every part included in the body must also appear in the `part` query parameter. When `part` includes `snippet` and `snippet` is updated, both `snippet.title` and `snippet.categoryId` are required. Updating `snippet.title` is blocked while a Title Test & Compare experiment is active. Writable parts are `brandPartner`, `localizations`, `paidProductPlacementDetails`, `recordingDetails`, `snippet`, and `status`. Within those parts, fields marked `Output only.` on the [`Video`](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video) resource can't be set. When updating a part, omitted properties such as `snippet.description` and `snippet.tags` are cleared, `snippet.defaultAudioLanguage` resets to `"en-US"`, `status.embeddable` and `status.publicStatsViewable` reset to `false`, `status.license` resets to `youtube`, and including `brandPartner` in `part` with an empty or omitted `brandPartner` object removes an existing brand partner link. Omitting `status.privacyStatus`, `status.selfDeclaredMadeForKids`, `status.containsSyntheticMedia`, `snippet.defaultLanguage`, or `recordingDetails.recordingDate` preserves the existing value, except that updating `status` on forced-private or members-only videos requires sending the current `status.privacyStatus` value to avoid a `403 forbiddenPrivacySetting` error. For method-specific error responses, see [videos.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#videos_youtube.videos.update). For code examples, see [videos.update code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=videos.update). */
 export const updateVideos: API.OperationMethod<
   UpdateVideosRequest,
   Video,
@@ -6176,9 +6235,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
+          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6228,8 +6287,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6280,8 +6339,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -6297,11 +6356,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          tlang: S.optional(S.String.pipe(T.Query())),
+          onBehalfOf: S.optional(S.String.pipe(T.Query())),
           tfmt: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          onBehalfOf: S.optional(S.String.pipe(T.Query())),
-          tlang: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6330,8 +6389,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rating: S.optional(S.String),
           videoId: S.optional(S.String),
+          rating: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoRating" });
     case 2:
@@ -6340,10 +6399,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(354, __c11, 2)),
-          etag: S.optional(S.String),
           kind: S.optional(S.String),
-          visitorId: S.optional(S.String),
           eventId: S.optional(S.String),
+          etag: S.optional(S.String),
+          visitorId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoGetRatingResponse" });
   }
@@ -6365,10 +6424,10 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           permitted: S.optional(__S(1536, __c48, 0)),
-          videoId: S.optional(S.String),
           etag: S.optional(S.String),
+          kind: S.optional(S.String),
+          videoId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoTrainability" });
   }
@@ -6386,8 +6445,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           url: S.optional(S.String),
+          id: S.optional(S.String),
           typeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Entity" });
@@ -6404,8 +6463,8 @@ function __c13(j: number): any {
         S.Struct({
           description: S.optional(S.String),
           abuseTypes: S.optional(__S(417, __c13, 1)),
-          subject: S.optional(__S(418, __c13, 2)),
           relatedEntities: S.optional(__S(420, __c13, 4)),
+          subject: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "AbuseReport" });
     case 6:
@@ -6433,9 +6492,9 @@ function __c14(j: number): any {
           __S(481, __c15, 1),
           S.Struct({
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-            onBehalfOf: S.optional(S.String.pipe(T.Query())),
             sync: S.optional(S.Boolean.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
+            onBehalfOf: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6452,27 +6511,27 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          language: S.optional(S.String),
-          isAutoSynced: S.optional(S.Boolean),
-          videoId: S.optional(S.String),
           isCC: S.optional(S.Boolean),
-          audioTrackType: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          lastUpdated: S.optional(S.String),
-          status: S.optional(S.String),
-          isDraft: S.optional(S.Boolean),
-          trackKind: S.optional(S.String),
-          isEasyReader: S.optional(S.Boolean),
           isLarge: S.optional(S.Boolean),
+          language: S.optional(S.String),
+          isEasyReader: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          isAutoSynced: S.optional(S.Boolean),
+          trackKind: S.optional(S.String),
+          failureReason: S.optional(S.String),
+          status: S.optional(S.String),
+          lastUpdated: S.optional(S.String),
+          videoId: S.optional(S.String),
+          audioTrackType: S.optional(S.String),
+          isDraft: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CaptionSnippet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           etag: S.optional(S.String),
           snippet: S.optional(__S(480, __c15, 0)),
+          id: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Caption" });
@@ -6494,8 +6553,8 @@ function __c16(j: number): any {
           __S(512, __c16, 0),
           S.Struct({
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             channelId: S.optional(S.String.pipe(T.Query())),
+            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6514,9 +6573,9 @@ function __c17(j: number): any {
         S.Extend(
           __S(581, __c18, 5),
           S.Struct({
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -6533,48 +6592,48 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
+          languages: S.optional(__S(1536, __c48, 0)),
+          countries: S.optional(__S(1536, __c48, 0)),
+          regions: S.optional(__S(1536, __c48, 0)),
         }),
-      ).annotate({ identifier: "ChannelSectionLocalization" });
+      ).annotate({ identifier: "ChannelSectionTargeting" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultLanguage: S.optional(S.String),
-          channelId: S.optional(S.String),
           title: S.optional(S.String),
-          style: S.optional(S.String),
-          localized: S.optional(__S(576, __c18, 0)),
-          position: S.optional(S.Number),
-          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelSectionSnippet" });
+      ).annotate({ identifier: "ChannelSectionLocalization" });
     case 2:
+      return S.Record(S.String, __S(577, __c18, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           playlists: S.optional(__S(1536, __c48, 0)),
           channels: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "ChannelSectionContentDetails" });
-    case 3:
-      return S.Record(S.String, __S(576, __c18, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          countries: S.optional(__S(1536, __c48, 0)),
-          regions: S.optional(__S(1536, __c48, 0)),
-          languages: S.optional(__S(1536, __c48, 0)),
+          title: S.optional(S.String),
+          channelId: S.optional(S.String),
+          position: S.optional(S.Number),
+          localized: S.optional(__S(577, __c18, 1)),
+          defaultLanguage: S.optional(S.String),
+          type: S.optional(S.String),
+          style: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelSectionTargeting" });
+      ).annotate({ identifier: "ChannelSectionSnippet" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          snippet: S.optional(__S(577, __c18, 1)),
-          contentDetails: S.optional(__S(578, __c18, 2)),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          localizations: S.optional(__S(579, __c18, 3)),
-          targeting: S.optional(__S(580, __c18, 4)),
           etag: S.optional(S.String),
+          id: S.optional(S.String),
+          targeting: S.optional(__S(576, __c18, 0)),
+          localizations: S.optional(__S(578, __c18, 2)),
+          kind: S.optional(S.String),
+          contentDetails: S.optional(__S(579, __c18, 3)),
+          snippet: S.optional(__S(580, __c18, 4)),
         }),
       ).annotate({ identifier: "ChannelSection" });
   }
@@ -6613,31 +6672,31 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          textDisplay: S.optional(S.String),
+          viewerRating: S.optional(S.String),
+          moderationStatus: S.optional(S.String),
+          publishedAt: S.optional(S.String),
+          likeCount: S.optional(S.Number),
+          updatedAt: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+          parentId: S.optional(S.String),
           channelId: S.optional(S.String),
           videoId: S.optional(S.String),
-          canRate: S.optional(S.Boolean),
-          authorDisplayName: S.optional(S.String),
-          parentId: S.optional(S.String),
-          textOriginal: S.optional(S.String),
-          moderationStatus: S.optional(S.String),
-          imageUrl: S.optional(S.String),
           authorChannelId: S.optional(__S(640, __c20, 0)),
-          textDisplay: S.optional(S.String),
-          likeCount: S.optional(S.Number),
-          authorChannelUrl: S.optional(S.String),
-          viewerRating: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-          publishedAt: S.optional(S.String),
+          authorDisplayName: S.optional(S.String),
           authorProfileImageUrl: S.optional(S.String),
+          authorChannelUrl: S.optional(S.String),
+          textOriginal: S.optional(S.String),
+          canRate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommentSnippet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          id: S.optional(S.String),
           snippet: S.optional(__S(672, __c21, 0)),
           kind: S.optional(S.String),
-          id: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Comment" });
   }
@@ -6672,27 +6731,27 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          comments: S.optional(__S(736, __c23, 0)),
-        }),
-      ).annotate({ identifier: "CommentThreadReplies" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          canReply: S.optional(S.Boolean),
-          channelId: S.optional(S.String),
           topLevelComment: S.optional(__S(673, __c21, 1)),
+          channelId: S.optional(S.String),
           totalReplyCount: S.optional(S.Number),
+          canReply: S.optional(S.Boolean),
           videoId: S.optional(S.String),
           isPublic: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommentThreadSnippet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          comments: S.optional(__S(736, __c23, 0)),
+        }),
+      ).annotate({ identifier: "CommentThreadReplies" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          replies: S.optional(__S(768, __c24, 0)),
-          snippet: S.optional(__S(769, __c24, 1)),
           etag: S.optional(S.String),
+          snippet: S.optional(__S(768, __c24, 0)),
+          replies: S.optional(__S(769, __c24, 1)),
+          id: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentThread" });
@@ -6703,12 +6762,12 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          durationSecs: S.optional(S.Number),
-          walltimeMs: S.optional(S.String),
           id: S.optional(S.String),
-          insertionOffsetTimeMs: S.optional(S.String),
-          cueType: S.optional(S.String),
           etag: S.optional(S.String),
+          cueType: S.optional(S.String),
+          walltimeMs: S.optional(S.String),
+          insertionOffsetTimeMs: S.optional(S.String),
+          durationSecs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Cuepoint" });
     case 1:
@@ -6716,9 +6775,9 @@ function __c25(j: number): any {
         S.Extend(
           __S(800, __c25, 0),
           S.Struct({
-            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             id: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           }),
         ).pipe(
@@ -6739,8 +6798,8 @@ function __c26(j: number): any {
           __S(2093, __c65, 13),
           S.Struct({
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -6758,18 +6817,18 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bannedUserDetails: S.optional(__S(896, __c28, 0)),
-          banDurationSeconds: S.optional(S.String),
           type: S.optional(S.String),
           liveChatId: S.optional(S.String),
+          banDurationSeconds: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatBanSnippet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          id: S.optional(S.String),
           snippet: S.optional(__S(864, __c27, 0)),
           kind: S.optional(S.String),
+          etag: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatBan" });
     case 2:
@@ -6795,9 +6854,9 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String),
+          displayName: S.optional(S.String),
           profileImageUrl: S.optional(S.String),
           channelUrl: S.optional(S.String),
-          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChannelProfileDetails" });
   }
@@ -6826,9 +6885,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          altTextLanguage: S.optional(S.String),
           stickerId: S.optional(S.String),
           altText: S.optional(S.String),
-          altTextLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "SuperStickerMetadata" });
   }
@@ -6838,169 +6897,169 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileImageUrl: S.optional(S.String),
-          channelUrl: S.optional(S.String),
-          displayName: S.optional(S.String),
-          isChatModerator: S.optional(S.Boolean),
           isChatOwner: S.optional(S.Boolean),
           channelId: S.optional(S.String),
           isVerified: S.optional(S.Boolean),
+          channelUrl: S.optional(S.String),
+          displayName: S.optional(S.String),
+          isChatModerator: S.optional(S.Boolean),
           isChatSponsor: S.optional(S.Boolean),
+          profileImageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatMessageAuthorDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userComment: S.optional(S.String),
-          amountDisplayString: S.optional(S.String),
-          currency: S.optional(S.String),
-          amountMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatFanFundingEventDetails" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          memberLevelName: S.optional(S.String),
-          memberMonth: S.optional(S.Number),
-          userComment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatMemberMilestoneChatDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          giftMembershipsCount: S.optional(S.Number),
-          giftMembershipsLevelName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatMembershipGiftingDetails" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          memberLevelName: S.optional(S.String),
-          gifterChannelId: S.optional(S.String),
-          associatedMembershipGiftingMessageId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatGiftMembershipReceivedDetails" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          hasVisualEffect: S.optional(S.Boolean),
-          giftUrl: S.optional(S.String),
-          jewelsAmount: S.optional(S.Number),
-          comboCount: S.optional(S.Number),
-          altText: S.optional(S.String),
-          language: S.optional(S.String),
-          giftDuration: S.optional(S.String),
-          giftName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatGiftDetails" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           deletedMessageId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatMessageDeletedDetails" });
-    case 7:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          memberLevelName: S.optional(S.String),
           isUpgrade: S.optional(S.Boolean),
+          memberLevelName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatNewSponsorDetails" });
-    case 8:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          amountDisplayString: S.optional(S.String),
-          currency: S.optional(S.String),
-          userComment: S.optional(S.String),
-          amountMicros: S.optional(S.String),
-          tier: S.optional(S.Number),
+          gifterChannelId: S.optional(S.String),
+          associatedMembershipGiftingMessageId: S.optional(S.String),
+          memberLevelName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LiveChatSuperChatDetails" });
-    case 9:
+      ).annotate({ identifier: "LiveChatGiftMembershipReceivedDetails" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          messageText: S.optional(S.String),
+          language: S.optional(S.String),
+          giftName: S.optional(S.String),
+          hasVisualEffect: S.optional(S.Boolean),
+          giftUrl: S.optional(S.String),
+          giftDuration: S.optional(S.String),
+          comboCount: S.optional(S.Number),
+          altText: S.optional(S.String),
+          jewelsAmount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "LiveChatTextMessageDetails" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          superStickerMetadata: S.optional(__S(960, __c30, 0)),
-          amountDisplayString: S.optional(S.String),
-          tier: S.optional(S.Number),
-          currency: S.optional(S.String),
-          amountMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatSuperStickerDetails" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          bannedUserDetails: S.optional(__S(896, __c28, 0)),
-          banType: S.optional(S.String),
-          banDurationSeconds: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveChatUserBannedMessageDetails" });
-    case 12:
+      ).annotate({ identifier: "LiveChatGiftDetails" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           retractedMessageId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatMessageRetractedDetails" });
-    case 13:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           optionText: S.optional(S.String),
           tally: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatPollDetailsPollMetadataPollOption" });
-    case 14:
-      return S.Array(__S(1005, __c31, 13));
-    case 15:
+    case 7:
+      return S.Array(__S(998, __c31, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           questionText: S.optional(S.String),
-          options: S.optional(__S(1006, __c31, 14)),
+          options: S.optional(__S(999, __c31, 7)),
         }),
       ).annotate({ identifier: "LiveChatPollDetailsPollMetadata" });
-    case 16:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          metadata: S.optional(__S(1007, __c31, 15)),
+          metadata: S.optional(__S(1000, __c31, 8)),
         }),
       ).annotate({ identifier: "LiveChatPollDetails" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          tier: S.optional(S.Number),
+          userComment: S.optional(S.String),
+          amountDisplayString: S.optional(S.String),
+          amountMicros: S.optional(S.String),
+          currency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveChatSuperChatDetails" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          giftMembershipsLevelName: S.optional(S.String),
+          giftMembershipsCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LiveChatMembershipGiftingDetails" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          banType: S.optional(S.String),
+          bannedUserDetails: S.optional(__S(896, __c28, 0)),
+          banDurationSeconds: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveChatUserBannedMessageDetails" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          amountMicros: S.optional(S.String),
+          currency: S.optional(S.String),
+          userComment: S.optional(S.String),
+          amountDisplayString: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveChatFanFundingEventDetails" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          messageText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveChatTextMessageDetails" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          memberMonth: S.optional(S.Number),
+          memberLevelName: S.optional(S.String),
+          userComment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveChatMemberMilestoneChatDetails" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.String),
+          tier: S.optional(S.Number),
+          amountDisplayString: S.optional(S.String),
+          superStickerMetadata: S.optional(__S(960, __c30, 0)),
+          amountMicros: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveChatSuperStickerDetails" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          fanFundingEventDetails: S.optional(__S(993, __c31, 1)),
-          hasDisplayContent: S.optional(S.Boolean),
-          memberMilestoneChatDetails: S.optional(__S(994, __c31, 2)),
           type: S.optional(S.String),
-          membershipGiftingDetails: S.optional(__S(995, __c31, 3)),
-          giftMembershipReceivedDetails: S.optional(__S(996, __c31, 4)),
-          giftDetails: S.optional(__S(997, __c31, 5)),
-          messageDeletedDetails: S.optional(__S(998, __c31, 6)),
-          newSponsorDetails: S.optional(__S(999, __c31, 7)),
-          superChatDetails: S.optional(__S(1000, __c31, 8)),
-          textMessageDetails: S.optional(__S(1001, __c31, 9)),
+          messageDeletedDetails: S.optional(__S(993, __c31, 1)),
           authorChannelId: S.optional(S.String),
-          superStickerDetails: S.optional(__S(1002, __c31, 10)),
-          userBannedDetails: S.optional(__S(1003, __c31, 11)),
-          publishedAt: S.optional(S.String),
-          messageRetractedDetails: S.optional(__S(1004, __c31, 12)),
-          displayMessage: S.optional(S.String),
-          pollDetails: S.optional(__S(1008, __c31, 16)),
+          hasDisplayContent: S.optional(S.Boolean),
           liveChatId: S.optional(S.String),
+          newSponsorDetails: S.optional(__S(994, __c31, 2)),
+          giftMembershipReceivedDetails: S.optional(__S(995, __c31, 3)),
+          giftDetails: S.optional(__S(996, __c31, 4)),
+          messageRetractedDetails: S.optional(__S(997, __c31, 5)),
+          pollDetails: S.optional(__S(1001, __c31, 9)),
+          superChatDetails: S.optional(__S(1002, __c31, 10)),
+          membershipGiftingDetails: S.optional(__S(1003, __c31, 11)),
+          userBannedDetails: S.optional(__S(1004, __c31, 12)),
+          publishedAt: S.optional(S.String),
+          displayMessage: S.optional(S.String),
+          fanFundingEventDetails: S.optional(__S(1005, __c31, 13)),
+          textMessageDetails: S.optional(__S(1006, __c31, 14)),
+          memberMilestoneChatDetails: S.optional(__S(1007, __c31, 15)),
+          superStickerDetails: S.optional(__S(1008, __c31, 16)),
         }),
       ).annotate({ identifier: "LiveChatMessageSnippet" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
           authorDetails: S.optional(__S(992, __c31, 0)),
-          snippet: S.optional(__S(1009, __c31, 17)),
+          kind: S.optional(S.String),
           etag: S.optional(S.String),
+          snippet: S.optional(__S(1009, __c31, 17)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatMessage" });
   }
@@ -7036,10 +7095,10 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          snippet: S.optional(__S(1056, __c33, 0)),
-          id: S.optional(S.String),
           etag: S.optional(S.String),
+          snippet: S.optional(__S(1056, __c33, 0)),
+          kind: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveChatModerator" });
   }
@@ -7051,9 +7110,9 @@ function __c34(j: number): any {
         S.Extend(
           __S(1128, __c35, 8),
           S.Struct({
+            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7070,76 +7129,76 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          channelId: S.optional(S.String),
+          publishedAt: S.optional(S.String),
+          description: S.optional(S.String),
+          isDefaultStream: S.optional(S.Boolean),
+          title: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveStreamSnippet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           closedCaptionsIngestionUrl: S.optional(S.String),
           isReusable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LiveStreamContentDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          isDefaultStream: S.optional(S.Boolean),
-          title: S.optional(S.String),
-          publishedAt: S.optional(S.String),
-          channelId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveStreamSnippet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          reason: S.optional(S.String),
-          severity: S.optional(S.String),
-          description: S.optional(S.String),
+          streamName: S.optional(S.String),
+          rtmpsBackupIngestionAddress: S.optional(S.String),
+          ingestionAddress: S.optional(S.String),
+          rtmpsIngestionAddress: S.optional(S.String),
+          backupIngestionAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LiveStreamConfigurationIssue" });
+      ).annotate({ identifier: "IngestionInfo" });
     case 3:
-      return S.Array(__S(1122, __c35, 2));
+      return S.suspend(() =>
+        S.Struct({
+          frameRate: S.optional(S.String),
+          resolution: S.optional(S.String),
+          ingestionType: S.optional(S.String),
+          format: S.optional(S.String),
+          ingestionInfo: S.optional(__S(1122, __c35, 2)),
+        }),
+      ).annotate({ identifier: "CdnSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          lastUpdateTimeSeconds: S.optional(S.String),
-          configurationIssues: S.optional(__S(1123, __c35, 3)),
-          status: S.optional(S.String),
+          description: S.optional(S.String),
+          reason: S.optional(S.String),
+          severity: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LiveStreamHealthStatus" });
+      ).annotate({ identifier: "LiveStreamConfigurationIssue" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          healthStatus: S.optional(__S(1124, __c35, 4)),
-          streamStatus: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LiveStreamStatus" });
+      return S.Array(__S(1124, __c35, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rtmpsBackupIngestionAddress: S.optional(S.String),
-          streamName: S.optional(S.String),
-          backupIngestionAddress: S.optional(S.String),
-          ingestionAddress: S.optional(S.String),
-          rtmpsIngestionAddress: S.optional(S.String),
+          status: S.optional(S.String),
+          configurationIssues: S.optional(__S(1125, __c35, 5)),
+          lastUpdateTimeSeconds: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestionInfo" });
+      ).annotate({ identifier: "LiveStreamHealthStatus" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(S.String),
-          frameRate: S.optional(S.String),
-          resolution: S.optional(S.String),
-          ingestionInfo: S.optional(__S(1126, __c35, 6)),
-          ingestionType: S.optional(S.String),
+          streamStatus: S.optional(S.String),
+          healthStatus: S.optional(__S(1126, __c35, 6)),
         }),
-      ).annotate({ identifier: "CdnSettings" });
+      ).annotate({ identifier: "LiveStreamStatus" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          contentDetails: S.optional(__S(1120, __c35, 0)),
-          snippet: S.optional(__S(1121, __c35, 1)),
           kind: S.optional(S.String),
-          status: S.optional(__S(1125, __c35, 5)),
-          cdn: S.optional(__S(1127, __c35, 7)),
-          id: S.optional(S.String),
           etag: S.optional(S.String),
+          id: S.optional(S.String),
+          snippet: S.optional(__S(1120, __c35, 0)),
+          contentDetails: S.optional(__S(1121, __c35, 1)),
+          cdn: S.optional(__S(1123, __c35, 3)),
+          status: S.optional(__S(1127, __c35, 7)),
         }),
       ).annotate({ identifier: "LiveStream" });
   }
@@ -7151,9 +7210,9 @@ function __c36(j: number): any {
         S.Extend(
           __S(1185, __c37, 1),
           S.Struct({
+            part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-            part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7170,18 +7229,18 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          height: S.optional(S.Number),
-          width: S.optional(S.Number),
           playlistId: S.optional(S.String),
+          height: S.optional(S.Number),
           type: S.optional(S.String),
+          width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PlaylistImageSnippet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           id: S.optional(S.String),
           snippet: S.optional(__S(1184, __c37, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlaylistImage" });
   }
@@ -7193,8 +7252,8 @@ function __c38(j: number): any {
         S.Extend(
           __S(1283, __c40, 3),
           S.Struct({
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -7213,8 +7272,8 @@ function __c39(j: number): any {
         S.Struct({
           channelId: S.optional(S.String),
           playlistId: S.optional(S.String),
-          kind: S.optional(S.String),
           videoId: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceId" });
   }
@@ -7224,44 +7283,44 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          videoId: S.optional(S.String),
-          endAt: S.optional(S.String),
-          note: S.optional(S.String),
-          startAt: S.optional(S.String),
-          videoPublishedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlaylistItemContentDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          videoOwnerChannelId: S.optional(S.String),
-          videoOwnerChannelTitle: S.optional(S.String),
-          title: S.optional(S.String),
-          publishedAt: S.optional(S.String),
-          thumbnails: S.optional(__S(2049, __c64, 1)),
-          playlistId: S.optional(S.String),
-          position: S.optional(S.Number),
-          channelId: S.optional(S.String),
-          resourceId: S.optional(__S(1248, __c39, 0)),
-          channelTitle: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlaylistItemSnippet" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           privacyStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlaylistItemStatus" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          startAt: S.optional(S.String),
+          endAt: S.optional(S.String),
+          videoPublishedAt: S.optional(S.String),
+          videoId: S.optional(S.String),
+          note: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlaylistItemContentDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.optional(__S(1248, __c39, 0)),
+          thumbnails: S.optional(__S(2049, __c64, 1)),
+          title: S.optional(S.String),
+          publishedAt: S.optional(S.String),
+          channelTitle: S.optional(S.String),
+          videoOwnerChannelId: S.optional(S.String),
+          position: S.optional(S.Number),
+          videoOwnerChannelTitle: S.optional(S.String),
+          channelId: S.optional(S.String),
+          playlistId: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlaylistItemSnippet" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           etag: S.optional(S.String),
-          contentDetails: S.optional(__S(1280, __c40, 0)),
-          snippet: S.optional(__S(1281, __c40, 1)),
-          status: S.optional(__S(1282, __c40, 2)),
+          status: S.optional(__S(1280, __c40, 0)),
+          id: S.optional(S.String),
+          contentDetails: S.optional(__S(1281, __c40, 1)),
           kind: S.optional(S.String),
+          snippet: S.optional(__S(1282, __c40, 2)),
         }),
       ).annotate({ identifier: "PlaylistItem" });
   }
@@ -7273,9 +7332,9 @@ function __c41(j: number): any {
         S.Extend(
           __S(1380, __c43, 4),
           S.Struct({
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -7292,8 +7351,8 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           description: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlaylistLocalization" });
     case 1:
@@ -7305,31 +7364,31 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          embedHtml: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlaylistPlayer" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          channelTitle: S.optional(S.String),
           title: S.optional(S.String),
-          description: S.optional(S.String),
           tags: S.optional(__S(1536, __c48, 0)),
+          publishedAt: S.optional(S.String),
+          thumbnailVideoId: S.optional(S.String),
           defaultLanguage: S.optional(S.String),
           channelId: S.optional(S.String),
-          thumbnailVideoId: S.optional(S.String),
           localized: S.optional(__S(1344, __c42, 0)),
+          description: S.optional(S.String),
+          channelTitle: S.optional(S.String),
           thumbnails: S.optional(__S(2049, __c64, 1)),
-          publishedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlaylistSnippet" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           privacyStatus: S.optional(S.String),
           podcastStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlaylistStatus" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          embedHtml: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlaylistPlayer" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7339,14 +7398,14 @@ function __c43(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          player: S.optional(__S(1376, __c43, 0)),
-          snippet: S.optional(__S(1377, __c43, 1)),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          etag: S.optional(S.String),
-          status: S.optional(__S(1378, __c43, 2)),
           localizations: S.optional(__S(1345, __c42, 1)),
+          snippet: S.optional(__S(1376, __c43, 0)),
+          status: S.optional(__S(1377, __c43, 1)),
+          etag: S.optional(S.String),
+          kind: S.optional(S.String),
+          player: S.optional(__S(1378, __c43, 2)),
           contentDetails: S.optional(__S(1379, __c43, 3)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Playlist" });
   }
@@ -7375,40 +7434,40 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publishedAt: S.optional(S.String),
-          thumbnails: S.optional(__S(2049, __c64, 1)),
-          description: S.optional(S.String),
-          channelId: S.optional(S.String),
-          title: S.optional(S.String),
-          resourceId: S.optional(__S(1248, __c39, 0)),
+          newItemCount: S.optional(S.Number),
+          activityType: S.optional(S.String),
+          totalItemCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SubscriptionSnippet" });
+      ).annotate({ identifier: "SubscriptionContentDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          newItemCount: S.optional(S.Number),
-          totalItemCount: S.optional(S.Number),
-          activityType: S.optional(S.String),
+          thumbnails: S.optional(__S(2049, __c64, 1)),
+          channelId: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SubscriptionContentDetails" });
+      ).annotate({ identifier: "SubscriptionSubscriberSnippet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          publishedAt: S.optional(S.String),
           thumbnails: S.optional(__S(2049, __c64, 1)),
+          description: S.optional(S.String),
+          resourceId: S.optional(__S(1248, __c39, 0)),
         }),
-      ).annotate({ identifier: "SubscriptionSubscriberSnippet" });
+      ).annotate({ identifier: "SubscriptionSnippet" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          snippet: S.optional(__S(1440, __c45, 0)),
-          contentDetails: S.optional(__S(1441, __c45, 1)),
+          contentDetails: S.optional(__S(1440, __c45, 0)),
+          subscriberSnippet: S.optional(__S(1441, __c45, 1)),
           etag: S.optional(S.String),
           kind: S.optional(S.String),
-          subscriberSnippet: S.optional(__S(1442, __c45, 2)),
+          snippet: S.optional(__S(1442, __c45, 2)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -7418,10 +7477,10 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gaia: S.optional(S.String),
+          id: S.optional(S.String),
           featuredPart: S.optional(S.Boolean),
           snippet: S.optional(__S(2496, __c78, 0)),
-          id: S.optional(S.String),
+          gaia: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestItem" });
@@ -7463,17 +7522,17 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          viewCount: S.optional(S.String),
-          likeCount: S.optional(S.String),
-          commentCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoStatsStatistics" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoStatsContentDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          commentCount: S.optional(S.String),
+          viewCount: S.optional(S.String),
+          likeCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoStatsStatistics" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7484,11 +7543,11 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          statistics: S.optional(__S(1505, __c47, 1)),
-          etag: S.optional(S.String),
-          contentDetails: S.optional(__S(1506, __c47, 2)),
-          snippet: S.optional(__S(1507, __c47, 3)),
+          contentDetails: S.optional(__S(1505, __c47, 1)),
+          statistics: S.optional(__S(1506, __c47, 2)),
           id: S.optional(S.String),
+          etag: S.optional(S.String),
+          snippet: S.optional(__S(1507, __c47, 3)),
         }),
       ).annotate({ identifier: "VideoStat" });
     case 5:
@@ -7496,8 +7555,8 @@ function __c47(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1509, __c47, 5)),
           kind: S.optional(S.String),
+          items: S.optional(__S(1509, __c47, 5)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetStatsResponse" });
@@ -7516,8 +7575,8 @@ function __c49(j: number): any {
         S.Extend(
           __S(1606, __c50, 6),
           S.Struct({
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             externalChannelId: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -7534,18 +7593,18 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          statusUpdateReason: S.optional(S.String),
-          programStatus: S.optional(S.String),
-          statusUpdateTime: S.optional(S.String),
-          merchantId: S.optional(S.String),
+          linkStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelToAffiliateProgramLinkDetails" });
+      ).annotate({ identifier: "ThirdPartyLinkStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
+          merchantId: S.optional(S.String),
+          statusUpdateTime: S.optional(S.String),
+          statusUpdateReason: S.optional(S.String),
+          programStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails" });
+      ).annotate({ identifier: "ChannelToAffiliateProgramLinkDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7555,35 +7614,35 @@ function __c50(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          merchantId: S.optional(S.String),
-          merchantAffiliateProgramDetails: S.optional(__S(1601, __c50, 1)),
-          storeUrl: S.optional(S.String),
-          storeName: S.optional(S.String),
-          billingDetails: S.optional(__S(1602, __c50, 2)),
+          status: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelToStoreLinkDetails" });
+      ).annotate({ identifier: "ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          channelToAffiliateProgramLink: S.optional(__S(1600, __c50, 0)),
-          channelToStoreLink: S.optional(__S(1603, __c50, 3)),
-          type: S.optional(S.String),
+          storeName: S.optional(S.String),
+          billingDetails: S.optional(__S(1602, __c50, 2)),
+          merchantId: S.optional(S.String),
+          merchantAffiliateProgramDetails: S.optional(__S(1603, __c50, 3)),
+          storeUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ThirdPartyLinkSnippet" });
+      ).annotate({ identifier: "ChannelToStoreLinkDetails" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          linkStatus: S.optional(S.String),
+          channelToAffiliateProgramLink: S.optional(__S(1601, __c50, 1)),
+          type: S.optional(S.String),
+          channelToStoreLink: S.optional(__S(1604, __c50, 4)),
         }),
-      ).annotate({ identifier: "ThirdPartyLinkStatus" });
+      ).annotate({ identifier: "ThirdPartyLinkSnippet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          snippet: S.optional(__S(1604, __c50, 4)),
-          status: S.optional(__S(1605, __c50, 5)),
+          status: S.optional(__S(1600, __c50, 0)),
           etag: S.optional(S.String),
           linkingToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          snippet: S.optional(__S(1605, __c50, 5)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ThirdPartyLink" });
   }
@@ -7595,12 +7654,12 @@ function __c51(j: number): any {
         S.Extend(
           __S(1693, __c52, 29),
           S.Struct({
+            stabilize: S.optional(S.Boolean.pipe(T.Query())),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+            notifySubscribers: S.optional(S.Boolean.pipe(T.Query())),
+            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
             autoLevels: S.optional(S.Boolean.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
-            onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
-            notifySubscribers: S.optional(S.Boolean.pipe(T.Query())),
-            stabilize: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7624,273 +7683,115 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          access: S.optional(__S(1664, __c52, 0)),
+          blocked: S.optional(__S(1536, __c48, 0)),
+          allowed: S.optional(__S(1536, __c48, 0)),
         }),
-      ).annotate({ identifier: "VideoMonetizationDetails" });
+      ).annotate({ identifier: "VideoContentDetailsRegionRestriction" });
     case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          vendor: S.optional(S.String),
-          bitrateBps: S.optional(S.String),
-          codec: S.optional(S.String),
-          channelCount: S.optional(S.Number),
+          fmocRating: S.optional(S.String),
+          egfilmRating: S.optional(S.String),
+          medietilsynetRating: S.optional(S.String),
+          csaRating: S.optional(S.String),
+          cicfRating: S.optional(S.String),
+          nfrcRating: S.optional(S.String),
+          catvRating: S.optional(S.String),
+          mccaaRating: S.optional(S.String),
+          lsfRating: S.optional(S.String),
+          cbfcRating: S.optional(S.String),
+          agcomRating: S.optional(S.String),
+          anatelRating: S.optional(S.String),
+          ifcoRating: S.optional(S.String),
+          nmcRating: S.optional(S.String),
+          cccRating: S.optional(S.String),
+          cceRating: S.optional(S.String),
+          fpbRatingReasons: S.optional(__S(1666, __c52, 2)),
+          icaaRating: S.optional(S.String),
+          fpbRating: S.optional(S.String),
+          skfilmRating: S.optional(S.String),
+          bmukkRating: S.optional(S.String),
+          bbfcRating: S.optional(S.String),
+          pefilmRating: S.optional(S.String),
+          mtrcbRating: S.optional(S.String),
+          fskRating: S.optional(S.String),
+          rcnofRating: S.optional(S.String),
+          mocRating: S.optional(S.String),
+          catvfrRating: S.optional(S.String),
+          mccypRating: S.optional(S.String),
+          oflcRating: S.optional(S.String),
+          mibacRating: S.optional(S.String),
+          grfilmRating: S.optional(S.String),
+          fcbmRating: S.optional(S.String),
+          menaMpaaRating: S.optional(S.String),
+          mpaatRating: S.optional(S.String),
+          tvpgRating: S.optional(S.String),
+          acbRating: S.optional(S.String),
+          kfcbRating: S.optional(S.String),
+          chvrsRating: S.optional(S.String),
+          incaaRating: S.optional(S.String),
+          moctwRating: S.optional(S.String),
+          nbcRating: S.optional(S.String),
+          ytRating: S.optional(S.String),
+          kijkwijzerRating: S.optional(S.String),
+          mdaRating: S.optional(S.String),
+          mcstRating: S.optional(S.String),
+          cncRating: S.optional(S.String),
+          mpaaRating: S.optional(S.String),
+          cscfRating: S.optional(S.String),
+          nkclvRating: S.optional(S.String),
+          nfvcbRating: S.optional(S.String),
+          cnaRating: S.optional(S.String),
+          eefilmRating: S.optional(S.String),
+          bfvcRating: S.optional(S.String),
+          chfilmRating: S.optional(S.String),
+          djctqRatingReasons: S.optional(__S(1666, __c52, 2)),
+          mekuRating: S.optional(S.String),
+          fcoRating: S.optional(S.String),
+          nbcplRating: S.optional(S.String),
+          smsaRating: S.optional(S.String),
+          eirinRating: S.optional(S.String),
+          ecbmctRating: S.optional(S.String),
+          smaisRating: S.optional(S.String),
+          russiaRating: S.optional(S.String),
+          czfilmRating: S.optional(S.String),
+          resorteviolenciaRating: S.optional(S.String),
+          kmrbRating: S.optional(S.String),
+          ilfilmRating: S.optional(S.String),
+          djctqRating: S.optional(S.String),
+          rtcRating: S.optional(S.String),
+          rteRating: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VideoFileDetailsAudioStream" });
-    case 3:
-      return S.Array(__S(1666, __c52, 2));
+      ).annotate({ identifier: "ContentRating" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rotation: S.optional(S.String),
-          frameRateFps: S.optional(S.Number),
-          vendor: S.optional(S.String),
-          heightPixels: S.optional(S.Number),
-          aspectRatio: S.optional(S.Number),
-          bitrateBps: S.optional(S.String),
-          widthPixels: S.optional(S.Number),
-          codec: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoFileDetailsVideoStream" });
-    case 5:
-      return S.Array(__S(1668, __c52, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          bitrateBps: S.optional(S.String),
-          audioStreams: S.optional(__S(1667, __c52, 3)),
-          videoStreams: S.optional(__S(1669, __c52, 5)),
-          fileName: S.optional(S.String),
-          fileType: S.optional(S.String),
-          creationTime: S.optional(S.String),
-          fileSize: S.optional(S.String),
-          durationMs: S.optional(S.String),
-          container: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoFileDetails" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          viewCount: S.optional(S.String),
-          likeCount: S.optional(S.String),
-          dislikeCount: S.optional(S.String),
-          favoriteCount: S.optional(S.String),
-          commentCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoStatistics" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          channelId: S.optional(S.String),
-          channelHandle: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BrandPartner" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          latitude: S.optional(S.Number),
-          longitude: S.optional(S.Number),
-          altitude: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GeoPoint" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          locationDescription: S.optional(S.String),
-          recordingDate: S.optional(S.String),
-          location: S.optional(__S(1673, __c52, 9)),
-        }),
-      ).annotate({ identifier: "VideoRecordingDetails" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          concurrentViewers: S.optional(S.String),
-          actualEndTime: S.optional(S.String),
-          actualStartTime: S.optional(S.String),
-          scheduledStartTime: S.optional(S.String),
-          activeLiveChatId: S.optional(S.String),
-          scheduledEndTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoLiveStreamingDetails" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          partsTotal: S.optional(S.String),
-          partsProcessed: S.optional(S.String),
-          timeLeftMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoProcessingDetailsProcessingProgress" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          processingStatus: S.optional(S.String),
-          tagSuggestionsAvailability: S.optional(S.String),
-          processingFailureReason: S.optional(S.String),
-          processingIssuesAvailability: S.optional(S.String),
-          fileDetailsAvailability: S.optional(S.String),
-          editorSuggestionsAvailability: S.optional(S.String),
-          processingProgress: S.optional(__S(1676, __c52, 12)),
-          thumbnailsAvailability: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoProcessingDetails" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          videoGameRating: S.optional(S.String),
-          restricted: S.optional(S.Boolean),
-          alcoholContent: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VideoAgeGating" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          selfDeclaredMadeForKids: S.optional(S.Boolean),
-          uploadStatus: S.optional(S.String),
-          containsSyntheticMedia: S.optional(S.Boolean),
-          publicStatsViewable: S.optional(S.Boolean),
-          publishAt: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          privacyStatus: S.optional(S.String),
-          embeddable: S.optional(S.Boolean),
-          license: S.optional(S.String),
-          rejectionReason: S.optional(S.String),
-          madeForKids: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VideoStatus" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          hasPaidProductPlacement: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VideoPaidProductPlacementDetails" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VideoLocalization" });
-    case 18:
-      return S.Record(S.String, __S(1681, __c52, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          allowed: S.optional(__S(1536, __c48, 0)),
-          blocked: S.optional(__S(1536, __c48, 0)),
-        }),
-      ).annotate({ identifier: "VideoContentDetailsRegionRestriction" });
-    case 20:
-      return S.Array(S.String);
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          kijkwijzerRating: S.optional(S.String),
-          fpbRatingReasons: S.optional(__S(1684, __c52, 20)),
-          kmrbRating: S.optional(S.String),
-          resorteviolenciaRating: S.optional(S.String),
-          menaMpaaRating: S.optional(S.String),
-          eirinRating: S.optional(S.String),
-          agcomRating: S.optional(S.String),
-          chfilmRating: S.optional(S.String),
-          rteRating: S.optional(S.String),
-          russiaRating: S.optional(S.String),
-          mpaatRating: S.optional(S.String),
-          mdaRating: S.optional(S.String),
-          nfrcRating: S.optional(S.String),
-          mccypRating: S.optional(S.String),
-          skfilmRating: S.optional(S.String),
-          kfcbRating: S.optional(S.String),
-          mtrcbRating: S.optional(S.String),
-          csaRating: S.optional(S.String),
-          fcoRating: S.optional(S.String),
-          anatelRating: S.optional(S.String),
-          medietilsynetRating: S.optional(S.String),
-          chvrsRating: S.optional(S.String),
-          fskRating: S.optional(S.String),
-          fmocRating: S.optional(S.String),
-          catvRating: S.optional(S.String),
-          cccRating: S.optional(S.String),
-          cceRating: S.optional(S.String),
-          icaaRating: S.optional(S.String),
-          bmukkRating: S.optional(S.String),
-          ytRating: S.optional(S.String),
-          czfilmRating: S.optional(S.String),
-          mibacRating: S.optional(S.String),
-          smaisRating: S.optional(S.String),
-          rtcRating: S.optional(S.String),
-          mcstRating: S.optional(S.String),
-          pefilmRating: S.optional(S.String),
-          lsfRating: S.optional(S.String),
-          cicfRating: S.optional(S.String),
-          ecbmctRating: S.optional(S.String),
-          mocRating: S.optional(S.String),
-          tvpgRating: S.optional(S.String),
-          cscfRating: S.optional(S.String),
-          nmcRating: S.optional(S.String),
-          djctqRatingReasons: S.optional(__S(1684, __c52, 20)),
-          oflcRating: S.optional(S.String),
-          mekuRating: S.optional(S.String),
-          smsaRating: S.optional(S.String),
-          djctqRating: S.optional(S.String),
-          egfilmRating: S.optional(S.String),
-          rcnofRating: S.optional(S.String),
-          mccaaRating: S.optional(S.String),
-          nfvcbRating: S.optional(S.String),
-          catvfrRating: S.optional(S.String),
-          cncRating: S.optional(S.String),
-          grfilmRating: S.optional(S.String),
-          ifcoRating: S.optional(S.String),
-          acbRating: S.optional(S.String),
-          fcbmRating: S.optional(S.String),
-          bbfcRating: S.optional(S.String),
-          nbcRating: S.optional(S.String),
-          ilfilmRating: S.optional(S.String),
-          bfvcRating: S.optional(S.String),
-          moctwRating: S.optional(S.String),
-          eefilmRating: S.optional(S.String),
-          mpaaRating: S.optional(S.String),
-          fpbRating: S.optional(S.String),
-          nbcplRating: S.optional(S.String),
-          cnaRating: S.optional(S.String),
-          cbfcRating: S.optional(S.String),
-          incaaRating: S.optional(S.String),
-          nkclvRating: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentRating" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          caption: S.optional(S.String),
-          duration: S.optional(S.String),
-          hasCustomThumbnail: S.optional(S.Boolean),
-          definition: S.optional(S.String),
-          projection: S.optional(S.String),
-          regionRestriction: S.optional(__S(1683, __c52, 19)),
-          licensedContent: S.optional(S.Boolean),
           countryRestriction: S.optional(__S(1664, __c52, 0)),
-          contentRating: S.optional(__S(1685, __c52, 21)),
+          duration: S.optional(S.String),
+          regionRestriction: S.optional(__S(1665, __c52, 1)),
+          definition: S.optional(S.String),
           dimension: S.optional(S.String),
+          projection: S.optional(S.String),
+          hasCustomThumbnail: S.optional(S.Boolean),
+          caption: S.optional(S.String),
+          licensedContent: S.optional(S.Boolean),
+          contentRating: S.optional(__S(1667, __c52, 3)),
         }),
       ).annotate({ identifier: "VideoContentDetails" });
-    case 23:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
-          categoryRestricts: S.optional(__S(1536, __c48, 0)),
+          activeLiveChatId: S.optional(S.String),
+          concurrentViewers: S.optional(S.String),
+          actualEndTime: S.optional(S.String),
+          scheduledEndTime: S.optional(S.String),
+          scheduledStartTime: S.optional(S.String),
+          actualStartTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VideoSuggestionsTagSuggestion" });
-    case 24:
-      return S.Array(__S(1687, __c52, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          processingErrors: S.optional(__S(1684, __c52, 20)),
-          processingWarnings: S.optional(__S(1684, __c52, 20)),
-          editorSuggestions: S.optional(__S(1684, __c52, 20)),
-          processingHints: S.optional(__S(1684, __c52, 20)),
-          tagSuggestions: S.optional(__S(1688, __c52, 24)),
-        }),
-      ).annotate({ identifier: "VideoSuggestions" });
-    case 26:
+      ).annotate({ identifier: "VideoLiveStreamingDetails" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           embedWidth: S.optional(S.String),
@@ -7898,54 +7799,212 @@ function __c52(j: number): any {
           embedHeight: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoPlayer" });
-    case 27:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          defaultLanguage: S.optional(S.String),
-          publishedAt: S.optional(S.String),
-          tags: S.optional(__S(1536, __c48, 0)),
-          categoryId: S.optional(S.String),
-          thumbnails: S.optional(__S(2049, __c64, 1)),
-          title: S.optional(S.String),
-          defaultAudioLanguage: S.optional(S.String),
-          localized: S.optional(__S(1681, __c52, 17)),
-          channelId: S.optional(S.String),
-          liveBroadcastContent: S.optional(S.String),
-          channelTitle: S.optional(S.String),
-          description: S.optional(S.String),
+          tag: S.optional(S.String),
+          categoryRestricts: S.optional(__S(1536, __c48, 0)),
         }),
-      ).annotate({ identifier: "VideoSnippet" });
-    case 28:
+      ).annotate({ identifier: "VideoSuggestionsTagSuggestion" });
+    case 8:
+      return S.Array(__S(1671, __c52, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          relevantTopicIds: S.optional(__S(1536, __c48, 0)),
+          editorSuggestions: S.optional(__S(1666, __c52, 2)),
+          processingWarnings: S.optional(__S(1666, __c52, 2)),
+          tagSuggestions: S.optional(__S(1672, __c52, 8)),
+          processingHints: S.optional(__S(1666, __c52, 2)),
+          processingErrors: S.optional(__S(1666, __c52, 2)),
+        }),
+      ).annotate({ identifier: "VideoSuggestions" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+          altitude: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GeoPoint" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          locationDescription: S.optional(S.String),
+          location: S.optional(__S(1674, __c52, 10)),
+          recordingDate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoRecordingDetails" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           topicIds: S.optional(__S(1536, __c48, 0)),
+          relevantTopicIds: S.optional(__S(1536, __c48, 0)),
           topicCategories: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "VideoTopicDetails" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          selfDeclaredMadeForKids: S.optional(S.Boolean),
+          uploadStatus: S.optional(S.String),
+          publishAt: S.optional(S.String),
+          license: S.optional(S.String),
+          embeddable: S.optional(S.Boolean),
+          privacyStatus: S.optional(S.String),
+          rejectionReason: S.optional(S.String),
+          madeForKids: S.optional(S.Boolean),
+          failureReason: S.optional(S.String),
+          containsSyntheticMedia: S.optional(S.Boolean),
+          publicStatsViewable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "VideoStatus" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          dislikeCount: S.optional(S.String),
+          viewCount: S.optional(S.String),
+          commentCount: S.optional(S.String),
+          favoriteCount: S.optional(S.String),
+          likeCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoStatistics" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          restricted: S.optional(S.Boolean),
+          alcoholContent: S.optional(S.Boolean),
+          videoGameRating: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoAgeGating" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoLocalization" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          channelId: S.optional(S.String),
+          description: S.optional(S.String),
+          channelTitle: S.optional(S.String),
+          liveBroadcastContent: S.optional(S.String),
+          localized: S.optional(__S(1680, __c52, 16)),
+          categoryId: S.optional(S.String),
+          title: S.optional(S.String),
+          thumbnails: S.optional(__S(2049, __c64, 1)),
+          publishedAt: S.optional(S.String),
+          tags: S.optional(__S(1536, __c48, 0)),
+          defaultAudioLanguage: S.optional(S.String),
+          defaultLanguage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoSnippet" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          rotation: S.optional(S.String),
+          widthPixels: S.optional(S.Number),
+          frameRateFps: S.optional(S.Number),
+          aspectRatio: S.optional(S.Number),
+          codec: S.optional(S.String),
+          bitrateBps: S.optional(S.String),
+          heightPixels: S.optional(S.Number),
+          vendor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoFileDetailsVideoStream" });
+    case 19:
+      return S.Array(__S(1682, __c52, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          bitrateBps: S.optional(S.String),
+          codec: S.optional(S.String),
+          channelCount: S.optional(S.Number),
+          vendor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoFileDetailsAudioStream" });
+    case 21:
+      return S.Array(__S(1684, __c52, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          videoStreams: S.optional(__S(1683, __c52, 19)),
+          fileSize: S.optional(S.String),
+          bitrateBps: S.optional(S.String),
+          container: S.optional(S.String),
+          durationMs: S.optional(S.String),
+          fileName: S.optional(S.String),
+          audioStreams: S.optional(__S(1685, __c52, 21)),
+          creationTime: S.optional(S.String),
+          fileType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoFileDetails" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          hasPaidProductPlacement: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "VideoPaidProductPlacementDetails" });
+    case 24:
+      return S.Record(S.String, __S(1680, __c52, 16));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          channelHandle: S.optional(S.String),
+          channelId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BrandPartner" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(__S(1664, __c52, 0)),
+        }),
+      ).annotate({ identifier: "VideoMonetizationDetails" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          timeLeftMs: S.optional(S.String),
+          partsProcessed: S.optional(S.String),
+          partsTotal: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoProcessingDetailsProcessingProgress" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          processingStatus: S.optional(S.String),
+          editorSuggestionsAvailability: S.optional(S.String),
+          tagSuggestionsAvailability: S.optional(S.String),
+          processingProgress: S.optional(__S(1691, __c52, 27)),
+          processingIssuesAvailability: S.optional(S.String),
+          thumbnailsAvailability: S.optional(S.String),
+          processingFailureReason: S.optional(S.String),
+          fileDetailsAvailability: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoProcessingDetails" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          monetizationDetails: S.optional(__S(1665, __c52, 1)),
-          fileDetails: S.optional(__S(1670, __c52, 6)),
-          statistics: S.optional(__S(1671, __c52, 7)),
-          brandPartner: S.optional(__S(1672, __c52, 8)),
-          projectDetails: S.optional(__S(2496, __c78, 0)),
-          id: S.optional(S.String),
-          recordingDetails: S.optional(__S(1674, __c52, 10)),
-          liveStreamingDetails: S.optional(__S(1675, __c52, 11)),
           kind: S.optional(S.String),
-          processingDetails: S.optional(__S(1677, __c52, 13)),
-          ageGating: S.optional(__S(1678, __c52, 14)),
-          status: S.optional(__S(1679, __c52, 15)),
-          paidProductPlacementDetails: S.optional(__S(1680, __c52, 16)),
-          localizations: S.optional(__S(1682, __c52, 18)),
-          contentDetails: S.optional(__S(1686, __c52, 22)),
-          suggestions: S.optional(__S(1689, __c52, 25)),
-          player: S.optional(__S(1690, __c52, 26)),
+          projectDetails: S.optional(__S(2496, __c78, 0)),
+          contentDetails: S.optional(__S(1668, __c52, 4)),
+          liveStreamingDetails: S.optional(__S(1669, __c52, 5)),
+          player: S.optional(__S(1670, __c52, 6)),
+          suggestions: S.optional(__S(1673, __c52, 9)),
+          recordingDetails: S.optional(__S(1675, __c52, 11)),
+          topicDetails: S.optional(__S(1676, __c52, 12)),
+          status: S.optional(__S(1677, __c52, 13)),
+          statistics: S.optional(__S(1678, __c52, 14)),
+          ageGating: S.optional(__S(1679, __c52, 15)),
+          snippet: S.optional(__S(1681, __c52, 17)),
+          fileDetails: S.optional(__S(1686, __c52, 22)),
+          paidProductPlacementDetails: S.optional(__S(1687, __c52, 23)),
+          localizations: S.optional(__S(1688, __c52, 24)),
+          brandPartner: S.optional(__S(1689, __c52, 25)),
+          monetizationDetails: S.optional(__S(1690, __c52, 26)),
+          processingDetails: S.optional(__S(1692, __c52, 28)),
           etag: S.optional(S.String),
-          snippet: S.optional(__S(1691, __c52, 27)),
-          topicDetails: S.optional(__S(1692, __c52, 28)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Video" });
   }
@@ -7955,15 +8014,15 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publishedAfter: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
+          publishedBefore: S.optional(S.String.pipe(T.Query())),
+          publishedAfter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           channelId: S.optional(S.String.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
           mine: S.optional(S.Boolean.pipe(T.Query())),
           home: S.optional(S.Boolean.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          publishedBefore: S.optional(S.String.pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7975,29 +8034,30 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          channelId: S.optional(S.String),
+          publishedAt: S.optional(S.String),
+          description: S.optional(S.String),
+          channelTitle: S.optional(S.String),
+          title: S.optional(S.String),
+          type: S.optional(S.String),
+          thumbnails: S.optional(__S(2049, __c64, 1)),
+          groupId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActivitySnippet" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.optional(__S(1248, __c39, 0)),
+        }),
+      ).annotate({ identifier: "ActivityContentDetailsChannelItem" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           playlistId: S.optional(S.String),
           playlistItemId: S.optional(S.String),
           resourceId: S.optional(__S(1248, __c39, 0)),
         }),
       ).annotate({ identifier: "ActivityContentDetailsPlaylistItem" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resourceId: S.optional(__S(1248, __c39, 0)),
-          imageUrl: S.optional(S.String),
-          referenceUrl: S.optional(S.String),
-          type: S.optional(S.String),
-          author: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActivityContentDetailsSocial" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          resourceId: S.optional(__S(1248, __c39, 0)),
-          seedResourceId: S.optional(__S(1248, __c39, 0)),
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActivityContentDetailsRecommendation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -8007,59 +8067,58 @@ function __c53(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.optional(__S(1248, __c39, 0)),
+          destinationUrl: S.optional(S.String),
+          customCtaButtonText: S.optional(S.String),
+          clickTrackingUrl: S.optional(S.String),
+          descriptionText: S.optional(S.String),
+          impressionUrl: S.optional(__S(1536, __c48, 0)),
+          ctaType: S.optional(S.String),
+          adTag: S.optional(S.String),
+          videoId: S.optional(S.String),
+          creativeViewUrl: S.optional(S.String),
+          forecastingUrl: S.optional(__S(1536, __c48, 0)),
         }),
-      ).annotate({ identifier: "ActivityContentDetailsComment" });
+      ).annotate({ identifier: "ActivityContentDetailsPromotedItem" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          videoId: S.optional(S.String),
-          forecastingUrl: S.optional(__S(1536, __c48, 0)),
-          creativeViewUrl: S.optional(S.String),
-          destinationUrl: S.optional(S.String),
-          impressionUrl: S.optional(__S(1536, __c48, 0)),
-          customCtaButtonText: S.optional(S.String),
-          descriptionText: S.optional(S.String),
-          clickTrackingUrl: S.optional(S.String),
-          adTag: S.optional(S.String),
-          ctaType: S.optional(S.String),
+          referenceUrl: S.optional(S.String),
+          type: S.optional(S.String),
+          author: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+          resourceId: S.optional(__S(1248, __c39, 0)),
         }),
-      ).annotate({ identifier: "ActivityContentDetailsPromotedItem" });
+      ).annotate({ identifier: "ActivityContentDetailsSocial" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          playlistItem: S.optional(__S(1697, __c53, 1)),
-          social: S.optional(__S(1698, __c53, 2)),
-          recommendation: S.optional(__S(1699, __c53, 3)),
-          upload: S.optional(__S(1700, __c53, 4)),
-          comment: S.optional(__S(1701, __c53, 5)),
-          subscription: S.optional(__S(1701, __c53, 5)),
-          bulletin: S.optional(__S(1701, __c53, 5)),
-          promotedItem: S.optional(__S(1702, __c53, 6)),
-          channelItem: S.optional(__S(1701, __c53, 5)),
+          seedResourceId: S.optional(__S(1248, __c39, 0)),
+          reason: S.optional(S.String),
+          resourceId: S.optional(__S(1248, __c39, 0)),
         }),
-      ).annotate({ identifier: "ActivityContentDetails" });
+      ).annotate({ identifier: "ActivityContentDetailsRecommendation" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          publishedAt: S.optional(S.String),
-          channelId: S.optional(S.String),
-          thumbnails: S.optional(__S(2049, __c64, 1)),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          groupId: S.optional(S.String),
-          channelTitle: S.optional(S.String),
+          channelItem: S.optional(__S(1698, __c53, 2)),
+          playlistItem: S.optional(__S(1699, __c53, 3)),
+          upload: S.optional(__S(1700, __c53, 4)),
+          promotedItem: S.optional(__S(1701, __c53, 5)),
+          comment: S.optional(__S(1698, __c53, 2)),
+          social: S.optional(__S(1702, __c53, 6)),
+          bulletin: S.optional(__S(1698, __c53, 2)),
+          subscription: S.optional(__S(1698, __c53, 2)),
+          recommendation: S.optional(__S(1703, __c53, 7)),
         }),
-      ).annotate({ identifier: "ActivitySnippet" });
+      ).annotate({ identifier: "ActivityContentDetails" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          contentDetails: S.optional(__S(1703, __c53, 7)),
-          kind: S.optional(S.String),
-          snippet: S.optional(__S(1704, __c53, 8)),
-          id: S.optional(S.String),
           etag: S.optional(S.String),
+          snippet: S.optional(__S(1697, __c53, 1)),
+          id: S.optional(S.String),
+          contentDetails: S.optional(__S(1704, __c53, 8)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Activity" });
     case 10:
@@ -8067,15 +8126,15 @@ function __c53(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          prevPageToken: S.optional(S.String),
-          eventId: S.optional(S.String),
-          etag: S.optional(S.String),
           kind: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          visitorId: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           items: __S(1706, __c53, 10),
+          eventId: S.optional(S.String),
+          prevPageToken: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivityListResponse" });
   }
@@ -8085,8 +8144,8 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalResults: S.optional(S.Number),
           resultsPerPage: S.optional(S.Number),
+          totalResults: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PageInfo" });
   }
@@ -8096,11 +8155,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           onBehalfOf: S.optional(S.String.pipe(T.Query())),
           videoId: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8114,11 +8173,11 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
+          etag: S.optional(S.String),
           items: S.optional(__S(1761, __c55, 1)),
           visitorId: S.optional(S.String),
           eventId: S.optional(S.String),
-          etag: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CaptionListResponse" });
   }
@@ -8128,18 +8187,18 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          categoryId: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           managedByMe: S.optional(S.Boolean.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
+          forHandle: S.optional(S.String.pipe(T.Query())),
           forUsername: S.optional(S.String.pipe(T.Query())),
           mySubscribers: S.optional(S.Boolean.pipe(T.Query())),
-          categoryId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
-          hl: S.optional(S.String.pipe(T.Query())),
           mine: S.optional(S.Boolean.pipe(T.Query())),
-          forHandle: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          hl: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8153,15 +8212,15 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           visitorId: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          prevPageToken: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
-          items: __S(1793, __c56, 1),
-          eventId: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          prevPageToken: S.optional(S.String),
+          items: __S(1793, __c56, 1),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          eventId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChannelListResponse" });
   }
@@ -8178,188 +8237,188 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          thumbnails: S.optional(__S(2049, __c64, 1)),
+          title: S.optional(S.String),
           description: S.optional(S.String),
           customUrl: S.optional(S.String),
-          localized: S.optional(__S(1344, __c42, 0)),
-          title: S.optional(S.String),
           publishedAt: S.optional(S.String),
           defaultLanguage: S.optional(S.String),
           country: S.optional(S.String),
+          thumbnails: S.optional(__S(2049, __c64, 1)),
+          localized: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "ChannelSnippet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contentOwner: S.optional(S.String),
-          timeLinked: S.optional(S.String),
+          likes: S.optional(S.String),
+          uploads: S.optional(S.String),
+          watchLater: S.optional(S.String),
+          favorites: S.optional(S.String),
+          watchHistory: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelContentOwnerDetails" });
+      ).annotate({ identifier: "ChannelContentDetailsRelatedPlaylists" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          communityGuidelinesGoodStanding: S.optional(S.Boolean),
-          copyrightStrikesGoodStanding: S.optional(S.Boolean),
-          contentIdClaimsGoodStanding: S.optional(S.Boolean),
+          relatedPlaylists: S.optional(__S(1826, __c57, 2)),
         }),
-      ).annotate({ identifier: "ChannelAuditDetails" });
+      ).annotate({ identifier: "ChannelContentDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          conversionUrl: S.optional(S.String),
-          context: S.optional(S.String),
+          subscriberCount: S.optional(S.String),
+          hiddenSubscriberCount: S.optional(S.Boolean),
+          videoCount: S.optional(S.String),
+          viewCount: S.optional(S.String),
+          commentCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelConversionPing" });
+      ).annotate({ identifier: "ChannelStatistics" });
     case 5:
-      return S.Array(__S(1828, __c57, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          pings: S.optional(__S(1829, __c57, 5)),
+          context: S.optional(S.String),
+          conversionUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelConversionPings" });
+      ).annotate({ identifier: "ChannelConversionPing" });
+    case 6:
+      return S.Array(__S(1829, __c57, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          trackingAnalyticsAccountId: S.optional(S.String),
-          country: S.optional(S.String),
-          unsubscribedTrailer: S.optional(S.String),
-          moderateComments: S.optional(S.Boolean),
-          title: S.optional(S.String),
-          showRelatedChannels: S.optional(S.Boolean),
-          featuredChannelsUrls: S.optional(__S(1536, __c48, 0)),
-          featuredChannelsTitle: S.optional(S.String),
-          defaultTab: S.optional(S.String),
-          defaultLanguage: S.optional(S.String),
-          keywords: S.optional(S.String),
-          showBrowseView: S.optional(S.Boolean),
-          profileColor: S.optional(S.String),
-          description: S.optional(S.String),
+          pings: S.optional(__S(1830, __c57, 6)),
         }),
-      ).annotate({ identifier: "ChannelSettings" });
+      ).annotate({ identifier: "ChannelConversionPings" });
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          language: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocalizedString" });
-    case 9:
-      return S.Array(__S(1832, __c57, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          defaultLanguage: S.optional(__S(640, __c20, 0)),
-          localized: S.optional(__S(1833, __c57, 9)),
-          default: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocalizedProperty" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          watchIconImageUrl: S.optional(S.String),
-          bannerMobileImageUrl: S.optional(S.String),
-          smallBrandedBannerImageUrl: S.optional(__S(1834, __c57, 10)),
-          bannerTabletLowImageUrl: S.optional(S.String),
-          bannerExternalUrl: S.optional(S.String),
-          bannerMobileExtraHdImageUrl: S.optional(S.String),
-          bannerTvMediumImageUrl: S.optional(S.String),
-          bannerImageUrl: S.optional(S.String),
-          largeBrandedBannerImageImapScript: S.optional(__S(1834, __c57, 10)),
-          smallBrandedBannerImageImapScript: S.optional(__S(1834, __c57, 10)),
-          bannerTvImageUrl: S.optional(S.String),
-          bannerTabletExtraHdImageUrl: S.optional(S.String),
-          largeBrandedBannerImageUrl: S.optional(__S(1834, __c57, 10)),
-          bannerMobileHdImageUrl: S.optional(S.String),
-          bannerTvHighImageUrl: S.optional(S.String),
-          bannerTvLowImageUrl: S.optional(S.String),
-          trackingImageUrl: S.optional(S.String),
-          bannerTabletHdImageUrl: S.optional(S.String),
-          bannerMobileMediumHdImageUrl: S.optional(S.String),
-          bannerTabletImageUrl: S.optional(S.String),
-          bannerMobileLowImageUrl: S.optional(S.String),
-          backgroundImageUrl: S.optional(__S(1834, __c57, 10)),
-        }),
-      ).annotate({ identifier: "ImageSettings" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          featuredPlaylistId: S.optional(S.String),
-          textColor: S.optional(S.String),
-          backgroundColor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WatchSettings" });
-    case 13:
       return S.suspend(() =>
         S.Struct({
           property: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "PropertyValue" });
+    case 9:
+      return S.Array(__S(1832, __c57, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          moderateComments: S.optional(S.Boolean),
+          unsubscribedTrailer: S.optional(S.String),
+          featuredChannelsUrls: S.optional(__S(1536, __c48, 0)),
+          profileColor: S.optional(S.String),
+          showRelatedChannels: S.optional(S.Boolean),
+          defaultTab: S.optional(S.String),
+          showBrowseView: S.optional(S.Boolean),
+          defaultLanguage: S.optional(S.String),
+          description: S.optional(S.String),
+          keywords: S.optional(S.String),
+          country: S.optional(S.String),
+          featuredChannelsTitle: S.optional(S.String),
+          trackingAnalyticsAccountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChannelSettings" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          language: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LocalizedString" });
+    case 12:
+      return S.Array(__S(1835, __c57, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.String),
+          localized: S.optional(__S(1836, __c57, 12)),
+          defaultLanguage: S.optional(__S(640, __c20, 0)),
+        }),
+      ).annotate({ identifier: "LocalizedProperty" });
     case 14:
-      return S.Array(__S(1837, __c57, 13));
+      return S.suspend(() =>
+        S.Struct({
+          bannerTvLowImageUrl: S.optional(S.String),
+          largeBrandedBannerImageImapScript: S.optional(__S(1837, __c57, 13)),
+          watchIconImageUrl: S.optional(S.String),
+          bannerExternalUrl: S.optional(S.String),
+          largeBrandedBannerImageUrl: S.optional(__S(1837, __c57, 13)),
+          bannerMobileExtraHdImageUrl: S.optional(S.String),
+          bannerMobileLowImageUrl: S.optional(S.String),
+          bannerTabletExtraHdImageUrl: S.optional(S.String),
+          bannerTvHighImageUrl: S.optional(S.String),
+          smallBrandedBannerImageUrl: S.optional(__S(1837, __c57, 13)),
+          bannerTabletHdImageUrl: S.optional(S.String),
+          smallBrandedBannerImageImapScript: S.optional(__S(1837, __c57, 13)),
+          trackingImageUrl: S.optional(S.String),
+          bannerTvMediumImageUrl: S.optional(S.String),
+          bannerTvImageUrl: S.optional(S.String),
+          bannerMobileMediumHdImageUrl: S.optional(S.String),
+          bannerImageUrl: S.optional(S.String),
+          bannerMobileHdImageUrl: S.optional(S.String),
+          backgroundImageUrl: S.optional(__S(1837, __c57, 13)),
+          bannerTabletLowImageUrl: S.optional(S.String),
+          bannerMobileImageUrl: S.optional(S.String),
+          bannerTabletImageUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImageSettings" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          channel: S.optional(__S(1831, __c57, 7)),
-          image: S.optional(__S(1835, __c57, 11)),
-          watch: S.optional(__S(1836, __c57, 12)),
-          hints: S.optional(__S(1838, __c57, 14)),
+          textColor: S.optional(S.String),
+          backgroundColor: S.optional(S.String),
+          featuredPlaylistId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelBrandingSettings" });
+      ).annotate({ identifier: "WatchSettings" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          madeForKids: S.optional(S.Boolean),
-          privacyStatus: S.optional(S.String),
-          isLinked: S.optional(S.Boolean),
-          longUploadsStatus: S.optional(S.String),
-          selfDeclaredMadeForKids: S.optional(S.Boolean),
-          isChannelMonetizationEnabled: S.optional(S.Boolean),
+          hints: S.optional(__S(1833, __c57, 9)),
+          channel: S.optional(__S(1834, __c57, 10)),
+          image: S.optional(__S(1838, __c57, 14)),
+          watch: S.optional(__S(1839, __c57, 15)),
         }),
-      ).annotate({ identifier: "ChannelStatus" });
+      ).annotate({ identifier: "ChannelBrandingSettings" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          watchHistory: S.optional(S.String),
-          favorites: S.optional(S.String),
-          uploads: S.optional(S.String),
-          likes: S.optional(S.String),
-          watchLater: S.optional(S.String),
+          timeLinked: S.optional(S.String),
+          contentOwner: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChannelContentDetailsRelatedPlaylists" });
+      ).annotate({ identifier: "ChannelContentOwnerDetails" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          relatedPlaylists: S.optional(__S(1841, __c57, 17)),
+          isChannelMonetizationEnabled: S.optional(S.Boolean),
+          privacyStatus: S.optional(S.String),
+          selfDeclaredMadeForKids: S.optional(S.Boolean),
+          longUploadsStatus: S.optional(S.String),
+          isLinked: S.optional(S.Boolean),
+          madeForKids: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ChannelContentDetails" });
+      ).annotate({ identifier: "ChannelStatus" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          viewCount: S.optional(S.String),
-          subscriberCount: S.optional(S.String),
-          videoCount: S.optional(S.String),
-          hiddenSubscriberCount: S.optional(S.Boolean),
-          commentCount: S.optional(S.String),
+          contentIdClaimsGoodStanding: S.optional(S.Boolean),
+          copyrightStrikesGoodStanding: S.optional(S.Boolean),
+          communityGuidelinesGoodStanding: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ChannelStatistics" });
+      ).annotate({ identifier: "ChannelAuditDetails" });
     case 20:
       return S.suspend(() =>
         S.Struct({
           topicDetails: S.optional(__S(1824, __c57, 0)),
-          kind: S.optional(S.String),
           snippet: S.optional(__S(1825, __c57, 1)),
-          contentOwnerDetails: S.optional(__S(1826, __c57, 2)),
-          auditDetails: S.optional(__S(1827, __c57, 3)),
-          conversionPings: S.optional(__S(1830, __c57, 6)),
-          id: S.optional(S.String),
-          brandingSettings: S.optional(__S(1839, __c57, 15)),
-          status: S.optional(__S(1840, __c57, 16)),
-          contentDetails: S.optional(__S(1842, __c57, 18)),
-          etag: S.optional(S.String),
+          kind: S.optional(S.String),
+          contentDetails: S.optional(__S(1827, __c57, 3)),
+          statistics: S.optional(__S(1828, __c57, 4)),
+          conversionPings: S.optional(__S(1831, __c57, 7)),
+          brandingSettings: S.optional(__S(1840, __c57, 16)),
           localizations: S.optional(__S(1345, __c42, 1)),
-          statistics: S.optional(__S(1843, __c57, 19)),
+          contentOwnerDetails: S.optional(__S(1841, __c57, 17)),
+          status: S.optional(__S(1842, __c57, 18)),
+          etag: S.optional(S.String),
+          id: S.optional(S.String),
+          auditDetails: S.optional(__S(1843, __c57, 19)),
         }),
       ).annotate({ identifier: "Channel" });
   }
@@ -8370,11 +8429,11 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          mine: S.optional(S.Boolean.pipe(T.Query())),
-          channelId: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
+          channelId: S.optional(S.String.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
+          mine: S.optional(S.Boolean.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8389,10 +8448,10 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           visitorId: S.optional(S.String),
-          kind: S.optional(S.String),
-          items: S.optional(__S(1857, __c58, 1)),
-          etag: S.optional(S.String),
           eventId: S.optional(S.String),
+          etag: S.optional(S.String),
+          items: S.optional(__S(1857, __c58, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChannelSectionListResponse" });
   }
@@ -8402,12 +8461,12 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           textFormat: S.optional(S.String.pipe(T.Query())),
-          parentId: S.optional(S.String.pipe(T.Query())),
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
+          parentId: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8420,13 +8479,13 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           visitorId: S.optional(S.String),
-          kind: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          etag: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           nextPageToken: S.optional(S.String),
-          eventId: S.optional(S.String),
+          kind: S.optional(S.String),
           items: __S(736, __c23, 0),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          etag: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          eventId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentListResponse" });
   }
@@ -8436,17 +8495,17 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          textFormat: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          allThreadsRelatedToChannelId: S.optional(S.String.pipe(T.Query())),
-          videoId: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           moderationStatus: S.optional(S.String.pipe(T.Query())),
-          searchTerms: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           channelId: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          videoId: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          textFormat: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          searchTerms: S.optional(S.String.pipe(T.Query())),
+          allThreadsRelatedToChannelId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8460,14 +8519,14 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          items: __S(1921, __c60, 1),
           visitorId: S.optional(S.String),
           eventId: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
-          nextPageToken: S.optional(S.String),
-          items: __S(1921, __c60, 1),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
+          etag: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentThreadListResponse" });
   }
@@ -8490,8 +8549,8 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hl: S.optional(S.String),
           name: S.optional(S.String),
+          hl: S.optional(S.String),
         }),
       ).annotate({ identifier: "I18nLanguageSnippet" });
     case 2:
@@ -8508,11 +8567,11 @@ function __c61(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          eventId: S.optional(S.String),
-          visitorId: S.optional(S.String),
           etag: S.optional(S.String),
+          eventId: S.optional(S.String),
           items: S.optional(__S(1955, __c61, 3)),
+          visitorId: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "I18nLanguageListResponse" });
   }
@@ -8542,10 +8601,10 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          snippet: S.optional(__S(1985, __c62, 1)),
-          etag: S.optional(S.String),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
+          etag: S.optional(S.String),
+          snippet: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "I18nRegion" });
     case 3:
@@ -8556,8 +8615,8 @@ function __c62(j: number): any {
           visitorId: S.optional(S.String),
           kind: S.optional(S.String),
           items: S.optional(__S(1987, __c62, 3)),
-          eventId: S.optional(S.String),
           etag: S.optional(S.String),
+          eventId: S.optional(S.String),
         }),
       ).annotate({ identifier: "I18nRegionListResponse" });
   }
@@ -8567,11 +8626,11 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
-          streamId: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
           part: __S(1536, __c48, 0).pipe(T.Query()),
+          streamId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8587,23 +8646,23 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          width: S.optional(S.Number),
-          url: S.optional(S.String),
           height: S.optional(S.Number),
+          url: S.optional(S.String),
+          width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Thumbnail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          medium: S.optional(__S(2048, __c64, 0)),
+          standard: S.optional(__S(2048, __c64, 0)),
           fhd: S.optional(__S(2048, __c64, 0)),
           qhd: S.optional(__S(2048, __c64, 0)),
-          high: S.optional(__S(2048, __c64, 0)),
-          default: S.optional(__S(2048, __c64, 0)),
-          standard: S.optional(__S(2048, __c64, 0)),
-          shortsAspectRatio: S.optional(__S(2048, __c64, 0)),
           maxres: S.optional(__S(2048, __c64, 0)),
           uhd: S.optional(__S(2048, __c64, 0)),
-          medium: S.optional(__S(2048, __c64, 0)),
+          high: S.optional(__S(2048, __c64, 0)),
+          default: S.optional(__S(2048, __c64, 0)),
+          shortsAspectRatio: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "ThumbnailDetails" });
   }
@@ -8613,130 +8672,130 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          actualStartTime: S.optional(S.String),
-          title: S.optional(S.String),
-          isDefaultBroadcast: S.optional(S.Boolean),
-          scheduledEndTime: S.optional(S.String),
-          actualEndTime: S.optional(S.String),
-          scheduledStartTime: S.optional(S.String),
-          thumbnails: S.optional(__S(2049, __c64, 1)),
-          liveChatId: S.optional(S.String),
-          publishedAt: S.optional(S.String),
-          categoryId: S.optional(S.String),
-          channelId: S.optional(S.String),
+          repeatIntervalSecs: S.optional(S.Number),
+          scheduleStrategy: S.optional(S.String),
+          pauseAdsUntil: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "LiveBroadcastSnippet" });
+      ).annotate({ identifier: "CuepointSchedule" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cuepointSchedule: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "LiveBroadcastMonetizationDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          lifeCycleStatus: S.optional(S.String),
+          madeForKids: S.optional(S.Boolean),
+          selfDeclaredMadeForKids: S.optional(S.Boolean),
+          privacyStatus: S.optional(S.String),
+          recordingStatus: S.optional(S.String),
+          liveBroadcastPriority: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LiveBroadcastStatus" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           concurrentViewers: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveBroadcastStatistics" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          embedHtml: S.optional(S.String),
-          enableMonitorStream: S.optional(S.Boolean),
-          broadcastStreamDelayMs: S.optional(S.Number),
+          actualEndTime: S.optional(S.String),
+          thumbnails: S.optional(__S(2049, __c64, 1)),
+          isDefaultBroadcast: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          categoryId: S.optional(S.String),
+          actualStartTime: S.optional(S.String),
+          liveChatId: S.optional(S.String),
+          scheduledEndTime: S.optional(S.String),
+          title: S.optional(S.String),
+          publishedAt: S.optional(S.String),
+          scheduledStartTime: S.optional(S.String),
+          channelId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MonitorStreamInfo" });
-    case 3:
+      ).annotate({ identifier: "LiveBroadcastSnippet" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          regionCode: S.optional(S.String),
-          interval: S.optional(__S(2083, __c65, 3)),
-        }),
-      ).annotate({ identifier: "AvailabilityConfigRegionsConfigRegionInterval" });
-    case 5:
-      return S.Array(__S(2084, __c65, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          regionIntervals: S.optional(__S(2085, __c65, 5)),
+          interval: S.optional(__S(2085, __c65, 5)),
+          regionCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AvailabilityConfigRegionsConfig" });
+      ).annotate({ identifier: "AvailabilityConfigRegionsConfigRegionInterval" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          interval: S.optional(__S(2083, __c65, 3)),
-          excludedRegionCodes: S.optional(__S(1536, __c48, 0)),
-        }),
-      ).annotate({ identifier: "AvailabilityConfigGlobalConfig" });
+      return S.Array(__S(2086, __c65, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          regionsConfig: S.optional(__S(2086, __c65, 6)),
-          globalConfig: S.optional(__S(2087, __c65, 7)),
+          regionIntervals: S.optional(__S(2087, __c65, 7)),
         }),
-      ).annotate({ identifier: "AvailabilityConfig" });
+      ).annotate({ identifier: "AvailabilityConfigRegionsConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          boundStreamId: S.optional(S.String),
-          stereoLayout: S.optional(S.String),
-          latencyPreference: S.optional(S.String),
-          enableClosedCaptions: S.optional(S.Boolean),
-          boundStreamLastUpdateTimeMs: S.optional(S.String),
-          projection: S.optional(S.String),
-          enableEmbed: S.optional(S.Boolean),
-          enableContentEncryption: S.optional(S.Boolean),
-          recordFromStart: S.optional(S.Boolean),
-          enableAutoStop: S.optional(S.Boolean),
-          enableAutoStart: S.optional(S.Boolean),
-          monitorStream: S.optional(__S(2082, __c65, 2)),
-          closedCaptionsType: S.optional(S.String),
-          availabilityConfig: S.optional(__S(2088, __c65, 8)),
-          startWithSlate: S.optional(S.Boolean),
-          enableDvr: S.optional(S.Boolean),
-          enableLowLatency: S.optional(S.Boolean),
-          mesh: S.optional(S.String),
+          excludedRegionCodes: S.optional(__S(1536, __c48, 0)),
+          interval: S.optional(__S(2085, __c65, 5)),
         }),
-      ).annotate({ identifier: "LiveBroadcastContentDetails" });
+      ).annotate({ identifier: "AvailabilityConfigGlobalConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          madeForKids: S.optional(S.Boolean),
-          lifeCycleStatus: S.optional(S.String),
-          privacyStatus: S.optional(S.String),
-          recordingStatus: S.optional(S.String),
-          liveBroadcastPriority: S.optional(S.String),
-          selfDeclaredMadeForKids: S.optional(S.Boolean),
+          regionsConfig: S.optional(__S(2088, __c65, 8)),
+          globalConfig: S.optional(__S(2089, __c65, 9)),
         }),
-      ).annotate({ identifier: "LiveBroadcastStatus" });
+      ).annotate({ identifier: "AvailabilityConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          pauseAdsUntil: S.optional(S.String),
-          scheduleStrategy: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          repeatIntervalSecs: S.optional(S.Number),
+          broadcastStreamDelayMs: S.optional(S.Number),
+          embedHtml: S.optional(S.String),
+          enableMonitorStream: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "CuepointSchedule" });
+      ).annotate({ identifier: "MonitorStreamInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          cuepointSchedule: S.optional(__S(2091, __c65, 11)),
+          projection: S.optional(S.String),
+          mesh: S.optional(S.String),
+          enableClosedCaptions: S.optional(S.Boolean),
+          enableLowLatency: S.optional(S.Boolean),
+          boundStreamLastUpdateTimeMs: S.optional(S.String),
+          startWithSlate: S.optional(S.Boolean),
+          enableAutoStop: S.optional(S.Boolean),
+          boundStreamId: S.optional(S.String),
+          availabilityConfig: S.optional(__S(2090, __c65, 10)),
+          latencyPreference: S.optional(S.String),
+          enableContentEncryption: S.optional(S.Boolean),
+          enableEmbed: S.optional(S.Boolean),
+          enableAutoStart: S.optional(S.Boolean),
+          closedCaptionsType: S.optional(S.String),
+          stereoLayout: S.optional(S.String),
+          recordFromStart: S.optional(S.Boolean),
+          monitorStream: S.optional(__S(2091, __c65, 11)),
+          enableDvr: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "LiveBroadcastMonetizationDetails" });
+      ).annotate({ identifier: "LiveBroadcastContentDetails" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          snippet: S.optional(__S(2080, __c65, 0)),
-          statistics: S.optional(__S(2081, __c65, 1)),
-          etag: S.optional(S.String),
-          id: S.optional(S.String),
-          contentDetails: S.optional(__S(2089, __c65, 9)),
-          status: S.optional(__S(2090, __c65, 10)),
-          monetizationDetails: S.optional(__S(2092, __c65, 12)),
           kind: S.optional(S.String),
+          monetizationDetails: S.optional(__S(2081, __c65, 1)),
+          id: S.optional(S.String),
+          status: S.optional(__S(2082, __c65, 2)),
+          statistics: S.optional(__S(2083, __c65, 3)),
+          snippet: S.optional(__S(2084, __c65, 4)),
+          contentDetails: S.optional(__S(2092, __c65, 12)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveBroadcast" });
   }
@@ -8746,15 +8805,15 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mine: S.optional(S.Boolean.pipe(T.Query())),
-          broadcastStatus: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           broadcastType: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+          mine: S.optional(S.Boolean.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
+          broadcastStatus: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8768,14 +8827,14 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          items: __S(2113, __c66, 1),
-          kind: S.optional(S.String),
-          etag: S.optional(S.String),
-          eventId: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
           prevPageToken: S.optional(S.String),
+          items: __S(2113, __c66, 1),
           visitorId: S.optional(S.String),
+          eventId: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          etag: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "LiveBroadcastListResponse" });
@@ -8787,11 +8846,11 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           liveChatId: S.String.pipe(T.Query()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           profileImageSize: S.optional(S.Number.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8809,17 +8868,17 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          visitorId: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
-          kind: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          nextPageToken: S.optional(S.String),
-          eventId: S.optional(S.String),
-          activePollItem: S.optional(__S(1010, __c31, 18)),
           offlineAt: S.optional(S.String),
-          etag: S.optional(S.String),
-          items: __S(2176, __c68, 0),
+          kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          visitorId: S.optional(S.String),
           pollingIntervalMillis: S.optional(S.Number),
+          items: __S(2176, __c68, 0),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          eventId: S.optional(S.String),
+          etag: S.optional(S.String),
+          activePollItem: S.optional(__S(1010, __c31, 18)),
         }),
       ).annotate({ identifier: "LiveChatMessageListResponse" });
   }
@@ -8829,10 +8888,10 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           liveChatId: S.String.pipe(T.Query()),
           part: __S(1536, __c48, 0).pipe(T.Query()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8846,15 +8905,15 @@ function __c69(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pageInfo: S.optional(__S(1728, __c54, 0)),
-          etag: S.optional(S.String),
           items: __S(2209, __c69, 1),
-          eventId: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          etag: S.optional(S.String),
           visitorId: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
           prevPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          eventId: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "LiveChatModeratorListResponse" });
   }
@@ -8864,13 +8923,13 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           mine: S.optional(S.Boolean.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8884,15 +8943,15 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          items: __S(2241, __c70, 1),
-          visitorId: S.optional(S.String),
-          eventId: S.optional(S.String),
-          prevPageToken: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           etag: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          items: __S(2241, __c70, 1),
+          prevPageToken: S.optional(S.String),
+          eventId: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveStreamListResponse" });
   }
@@ -8902,12 +8961,12 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          part: __S(1536, __c48, 0).pipe(T.Query()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
-          filterByMemberChannelId: S.optional(S.String.pipe(T.Query())),
           hasAccessToLevel: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filterByMemberChannelId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8919,16 +8978,16 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          memberTotalDurationMonths: S.optional(S.Number),
           memberSince: S.optional(S.String),
+          memberTotalDurationMonths: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MembershipsDuration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           level: S.optional(S.String),
-          memberSince: S.optional(S.String),
           memberTotalDurationMonths: S.optional(S.Number),
+          memberSince: S.optional(S.String),
         }),
       ).annotate({ identifier: "MembershipsDurationAtLevel" });
     case 3:
@@ -8937,25 +8996,25 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           membershipsDuration: S.optional(__S(2273, __c71, 1)),
-          highestAccessibleLevelDisplayName: S.optional(S.String),
-          membershipsDurationAtLevels: S.optional(__S(2275, __c71, 3)),
           highestAccessibleLevel: S.optional(S.String),
           accessibleLevels: S.optional(__S(1536, __c48, 0)),
+          membershipsDurationAtLevels: S.optional(__S(2275, __c71, 3)),
+          highestAccessibleLevelDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MembershipsDetails" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          membershipsDetails: S.optional(__S(2276, __c71, 4)),
           memberDetails: S.optional(__S(896, __c28, 0)),
           creatorChannelId: S.optional(S.String),
-          membershipsDetails: S.optional(__S(2276, __c71, 4)),
         }),
       ).annotate({ identifier: "MemberSnippet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          snippet: S.optional(__S(2277, __c71, 5)),
           kind: S.optional(S.String),
+          snippet: S.optional(__S(2277, __c71, 5)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Member" });
@@ -8964,14 +9023,14 @@ function __c71(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          eventId: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(2279, __c71, 7),
-          nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
           visitorId: S.optional(S.String),
+          items: __S(2279, __c71, 7),
+          kind: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
+          eventId: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "MemberListResponse" });
   }
@@ -8999,17 +9058,17 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          levelDetails: S.optional(__S(2305, __c72, 1)),
           creatorChannelId: S.optional(S.String),
+          levelDetails: S.optional(__S(2305, __c72, 1)),
         }),
       ).annotate({ identifier: "MembershipsLevelSnippet" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          etag: S.optional(S.String),
+          id: S.optional(S.String),
           snippet: S.optional(__S(2306, __c72, 2)),
           kind: S.optional(S.String),
-          id: S.optional(S.String),
-          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "MembershipsLevel" });
     case 4:
@@ -9017,11 +9076,11 @@ function __c72(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          eventId: S.optional(S.String),
+          etag: S.optional(S.String),
           items: S.optional(__S(2308, __c72, 4)),
           visitorId: S.optional(S.String),
-          etag: S.optional(S.String),
           kind: S.optional(S.String),
-          eventId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MembershipsLevelListResponse" });
   }
@@ -9031,12 +9090,12 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9051,10 +9110,10 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(2337, __c73, 1),
-          prevPageToken: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          prevPageToken: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "PlaylistImageListResponse" });
   }
@@ -9064,13 +9123,13 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          playlistId: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          videoId: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          playlistId: S.optional(S.String.pipe(T.Query())),
+          videoId: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9084,13 +9143,13 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
           prevPageToken: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
-          visitorId: S.optional(S.String),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
+          kind: S.optional(S.String),
           items: __S(2369, __c74, 1),
+          visitorId: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
           eventId: S.optional(S.String),
           etag: S.optional(S.String),
         }),
@@ -9102,15 +9161,15 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          channelId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          mine: S.optional(S.Boolean.pipe(T.Query())),
+          channelId: S.optional(S.String.pipe(T.Query())),
           hl: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          mine: S.optional(S.Boolean.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9125,14 +9184,14 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          visitorId: S.optional(S.String),
           items: __S(2401, __c75, 1),
-          prevPageToken: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           nextPageToken: S.optional(S.String),
-          etag: S.optional(S.String),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          prevPageToken: S.optional(S.String),
+          visitorId: S.optional(S.String),
           eventId: S.optional(S.String),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlaylistListResponse" });
   }
@@ -9142,37 +9201,37 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          videoDimension: S.optional(S.String.pipe(T.Query())),
-          eventType: S.optional(S.String.pipe(T.Query())),
           videoDuration: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          videoPaidProductPlacement: S.optional(S.String.pipe(T.Query())),
-          videoEmbeddable: S.optional(S.String.pipe(T.Query())),
-          channelId: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          locationRadius: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
-          videoDefinition: S.optional(S.String.pipe(T.Query())),
-          videoCategoryId: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          forMine: S.optional(S.Boolean.pipe(T.Query())),
-          videoCaption: S.optional(S.String.pipe(T.Query())),
-          videoSyndicated: S.optional(S.String.pipe(T.Query())),
-          topicId: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          publishedAfter: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          videoDimension: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          channelType: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          forContentOwner: S.optional(S.Boolean.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          safeSearch: S.optional(S.String.pipe(T.Query())),
-          publishedBefore: S.optional(S.String.pipe(T.Query())),
-          videoType: S.optional(S.String.pipe(T.Query())),
-          forContentOwner: S.optional(S.Boolean.pipe(T.Query())),
-          forDeveloper: S.optional(S.Boolean.pipe(T.Query())),
+          eventType: S.optional(S.String.pipe(T.Query())),
+          publishedAfter: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          videoDefinition: S.optional(S.String.pipe(T.Query())),
+          videoCaption: S.optional(S.String.pipe(T.Query())),
           videoLicense: S.optional(S.String.pipe(T.Query())),
+          forDeveloper: S.optional(S.Boolean.pipe(T.Query())),
+          videoPaidProductPlacement: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          videoType: S.optional(S.String.pipe(T.Query())),
+          videoSyndicated: S.optional(S.String.pipe(T.Query())),
+          publishedBefore: S.optional(S.String.pipe(T.Query())),
+          safeSearch: S.optional(S.String.pipe(T.Query())),
+          forMine: S.optional(S.Boolean.pipe(T.Query())),
+          videoEmbeddable: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(S.String.pipe(T.Query())),
+          topicId: S.optional(S.String.pipe(T.Query())),
+          channelId: S.optional(S.String.pipe(T.Query())),
           relevanceLanguage: S.optional(S.String.pipe(T.Query())),
+          locationRadius: S.optional(S.String.pipe(T.Query())),
+          channelType: S.optional(S.String.pipe(T.Query())),
+          videoCategoryId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9184,22 +9243,22 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          channelId: S.optional(S.String),
-          liveBroadcastContent: S.optional(S.String),
-          description: S.optional(S.String),
-          channelTitle: S.optional(S.String),
           thumbnails: S.optional(__S(2049, __c64, 1)),
           publishedAt: S.optional(S.String),
+          channelId: S.optional(S.String),
+          description: S.optional(S.String),
+          liveBroadcastContent: S.optional(S.String),
+          title: S.optional(S.String),
+          channelTitle: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchResultSnippet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          id: S.optional(__S(1248, __c39, 0)),
           kind: S.optional(S.String),
           snippet: S.optional(__S(2433, __c76, 1)),
+          id: S.optional(__S(1248, __c39, 0)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchResult" });
     case 3:
@@ -9207,16 +9266,16 @@ function __c76(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          etag: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
-          kind: S.optional(S.String),
-          regionCode: S.optional(S.String),
           items: __S(2435, __c76, 3),
           visitorId: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
+          regionCode: S.optional(S.String),
           prevPageToken: S.optional(S.String),
-          eventId: S.optional(S.String),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
-          etag: S.optional(S.String),
+          eventId: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchListResponse" });
   }
@@ -9226,8 +9285,8 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           onBehalfOf: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -9250,18 +9309,18 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          channelId: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          mySubscribers: S.optional(S.Boolean.pipe(T.Query())),
-          mine: S.optional(S.Boolean.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          forChannelId: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
-          myRecentSubscribers: S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          mySubscribers: S.optional(S.Boolean.pipe(T.Query())),
+          forChannelId: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
+          channelId: S.optional(S.String.pipe(T.Query())),
+          mine: S.optional(S.Boolean.pipe(T.Query())),
+          myRecentSubscribers: S.optional(S.Boolean.pipe(T.Query())),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9275,15 +9334,15 @@ function __c79(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
-          prevPageToken: S.optional(S.String),
           eventId: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
+          kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           visitorId: S.optional(S.String),
+          prevPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
           items: __S(2529, __c79, 1),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
-          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubscriptionListResponse" });
   }
@@ -9293,10 +9352,10 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          hl: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          hl: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9308,25 +9367,25 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          channelId: S.optional(S.String),
           createdAt: S.optional(S.String),
-          messageType: S.optional(S.Number),
-          isSuperStickerEvent: S.optional(S.Boolean),
-          displayString: S.optional(S.String),
           supporterDetails: S.optional(__S(896, __c28, 0)),
           amountMicros: S.optional(S.String),
-          commentText: S.optional(S.String),
-          channelId: S.optional(S.String),
-          currency: S.optional(S.String),
           superStickerMetadata: S.optional(__S(960, __c30, 0)),
+          messageType: S.optional(S.Number),
+          isSuperStickerEvent: S.optional(S.Boolean),
+          commentText: S.optional(S.String),
+          displayString: S.optional(S.String),
+          currency: S.optional(S.String),
         }),
       ).annotate({ identifier: "SuperChatEventSnippet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          etag: S.optional(S.String),
-          snippet: S.optional(__S(2561, __c80, 1)),
           kind: S.optional(S.String),
+          snippet: S.optional(__S(2561, __c80, 1)),
+          etag: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SuperChatEvent" });
     case 3:
@@ -9334,14 +9393,14 @@ function __c80(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2563, __c80, 3),
-          eventId: S.optional(S.String),
-          visitorId: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
           etag: S.optional(S.String),
-          kind: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
           nextPageToken: S.optional(S.String),
+          items: __S(2563, __c80, 3),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          eventId: S.optional(S.String),
+          kind: S.optional(S.String),
+          visitorId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SuperChatEventListResponse" });
   }
@@ -9352,9 +9411,9 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           externalChannelId: S.optional(S.String.pipe(T.Query())),
-          linkingToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           type: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
+          linkingToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9380,8 +9439,8 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hl: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
+          hl: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9393,8 +9452,8 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           label: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoAbuseReportSecondaryReason" });
     case 2:
@@ -9411,8 +9470,8 @@ function __c82(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           etag: S.optional(S.String),
-          snippet: S.optional(__S(2627, __c82, 3)),
           kind: S.optional(S.String),
+          snippet: S.optional(__S(2627, __c82, 3)),
         }),
       ).annotate({ identifier: "VideoAbuseReportReason" });
     case 5:
@@ -9420,11 +9479,11 @@ function __c82(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          eventId: S.optional(S.String),
           kind: S.optional(S.String),
           items: S.optional(__S(2629, __c82, 5)),
-          etag: S.optional(S.String),
-          eventId: S.optional(S.String),
           visitorId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoAbuseReportReasonListResponse" });
   }
@@ -9434,10 +9493,10 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
           hl: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          regionCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9449,8 +9508,8 @@ function __c83(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assignable: S.optional(S.Boolean),
           title: S.optional(S.String),
+          assignable: S.optional(S.Boolean),
           channelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoCategorySnippet" });
@@ -9468,15 +9527,15 @@ function __c83(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          tokenPagination: S.optional(__S(2496, __c78, 0)),
-          items: S.optional(__S(2659, __c83, 3)),
-          nextPageToken: S.optional(S.String),
-          eventId: S.optional(S.String),
           prevPageToken: S.optional(S.String),
-          pageInfo: S.optional(__S(1728, __c54, 0)),
-          visitorId: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
+          kind: S.optional(S.String),
+          eventId: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          items: S.optional(__S(2659, __c83, 3)),
+          pageInfo: S.optional(__S(1728, __c54, 0)),
+          tokenPagination: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "VideoCategoryListResponse" });
   }
@@ -9486,19 +9545,19 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          part: __S(1536, __c48, 0).pipe(T.Query()),
-          chart: S.optional(S.String.pipe(T.Query())),
-          myRating: S.optional(S.String.pipe(T.Query())),
-          maxWidth: S.optional(S.Number.pipe(T.Query())),
-          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          hl: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
           videoCategoryId: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          maxHeight: S.optional(S.Number.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          part: __S(1536, __c48, 0).pipe(T.Query()),
+          locale: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
+          maxWidth: S.optional(S.Number.pipe(T.Query())),
+          hl: S.optional(S.String.pipe(T.Query())),
+          chart: S.optional(S.String.pipe(T.Query())),
+          myRating: S.optional(S.String.pipe(T.Query())),
+          maxHeight: S.optional(S.Number.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9513,14 +9572,14 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String),
-          eventId: S.optional(S.String),
-          items: __S(2689, __c84, 1),
           pageInfo: S.optional(__S(1728, __c54, 0)),
-          visitorId: S.optional(S.String),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
-          nextPageToken: S.optional(S.String),
+          eventId: S.optional(S.String),
           prevPageToken: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          items: __S(2689, __c84, 1),
         }),
       ).annotate({ identifier: "VideoListResponse" });
   }
@@ -9546,8 +9605,8 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rating: S.String.pipe(T.Query()),
           id: S.String.pipe(T.Query()),
+          rating: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9565,9 +9624,9 @@ function __c87(j: number): any {
         S.Struct({
           secondaryReasonId: S.optional(S.String),
           language: S.optional(S.String),
+          videoId: S.optional(S.String),
           reasonId: S.optional(S.String),
           comments: S.optional(S.String),
-          videoId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoAbuseReport" });
     case 1:
@@ -9592,8 +9651,8 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          banAuthor: S.optional(S.Boolean.pipe(T.Query())),
           id: __S(1536, __c48, 0).pipe(T.Query()),
+          banAuthor: S.optional(S.Boolean.pipe(T.Query())),
           moderationStatus: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -9627,8 +9686,8 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          videoId: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          videoId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9642,11 +9701,11 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          visitorId: S.optional(S.String),
           etag: S.optional(S.String),
           eventId: S.optional(S.String),
           items: S.optional(__S(2881, __c90, 1)),
           kind: S.optional(S.String),
+          visitorId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ThumbnailSetResponse" });
   }
@@ -9656,15 +9715,15 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           cornerPosition: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "InvideoPosition" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          offsetMs: S.optional(S.String),
           type: S.optional(S.String),
+          offsetMs: S.optional(S.String),
           durationMs: S.optional(S.String),
         }),
       ).annotate({ identifier: "InvideoTiming" });
@@ -9673,9 +9732,9 @@ function __c91(j: number): any {
         S.Struct({
           targetChannelId: S.optional(S.String),
           position: S.optional(__S(2912, __c91, 0)),
-          imageUrl: S.optional(S.String),
-          timing: S.optional(__S(2913, __c91, 1)),
           imageBytes: S.optional(S.String),
+          timing: S.optional(__S(2913, __c91, 1)),
+          imageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "InvideoBranding" });
     case 3:
@@ -9683,8 +9742,8 @@ function __c91(j: number): any {
         S.Extend(
           __S(2914, __c91, 2),
           S.Struct({
-            channelId: S.String.pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+            channelId: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -9701,12 +9760,12 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liveChatId: S.optional(S.String.pipe(T.Query())),
-          part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          hl: S.optional(S.String.pipe(T.Query())),
           profileImageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          liveChatId: S.optional(S.String.pipe(T.Query())),
+          hl: S.optional(S.String.pipe(T.Query())),
+          part: S.optional(__S(1536, __c48, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9722,10 +9781,10 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+          broadcastStatus: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
-          broadcastStatus: S.String.pipe(T.Query()),
+          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           part: __S(1536, __c48, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -9759,8 +9818,8 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          channelId: S.String.pipe(T.Query()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          channelId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -9800,8 +9859,8 @@ function __c97(j: number): any {
         S.Extend(
           __S(1844, __c57, 20),
           S.Struct({
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -9876,8 +9935,8 @@ function __c101(j: number): any {
           __S(2093, __c65, 13),
           S.Struct({
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -9896,9 +9955,9 @@ function __c102(j: number): any {
         S.Extend(
           __S(1128, __c35, 8),
           S.Struct({
-            onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
             onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+            onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9957,8 +10016,8 @@ function __c105(j: number): any {
         S.Extend(
           __S(1380, __c43, 4),
           S.Struct({
-            onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
+            onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -9977,8 +10036,8 @@ function __c106(j: number): any {
         S.Extend(
           __S(1606, __c50, 6),
           S.Struct({
-            part: __S(1536, __c48, 0).pipe(T.Query()),
             externalChannelId: S.optional(S.String.pipe(T.Query())),
+            part: __S(1536, __c48, 0).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -9997,8 +10056,8 @@ function __c107(j: number): any {
         S.Extend(
           __S(1693, __c52, 29),
           S.Struct({
-            onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
             part: __S(1536, __c48, 0).pipe(T.Query()),
+            onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -10015,9 +10074,9 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Query()),
+          onBehalfOfContentOwnerChannel: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

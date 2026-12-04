@@ -21,7 +21,9 @@ const APIS = [
   { name: "innerspace", version: "1.3.23" },
   { name: "mobility", version: "1.0.0" },
   { name: "site-manager", version: "1.0.0" },
-  { name: "carrier-fabric", version: "1.0.0" },
+  // carrier-fabric: developer.ui.com dropped it on 2026-12-02 (404, gone from
+  // https://developer.ui.com/llms.txt). The mirror keeps the last
+  // specs/carrier-fabric.json; add it back here when Ubiquiti republishes it.
 ] as const;
 const SPECS_DIR = "../specs";
 

@@ -1106,9 +1106,31 @@ export interface CreateThreatSignalsFeedRequest {
   /** HTTPS RSS feed URL. Provide exactly one of url or curated_feed_id. The account must have feed creation entitlement and not exceed feed allowance. */
   url?: string | undefined;
 }
+export interface CreateThreatSignalsFeedResponseArticles {
+  /** When the feed's newest stored article was fetched. Null when it has none. */
+  lastFetchedAt: string;
+  /** Number of the feed's stored articles. */
+  total: number;
+}
+export interface CreateThreatSignalsFeedResponseIssuesItem {
+  /** Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue. */
+  code: string;
+  /** A general, human-readable description of the issue. */
+  message: string;
+}
+export type CreateThreatSignalsFeedResponseIssuesList =
+  Array<CreateThreatSignalsFeedResponseIssuesItem>;
+export interface CreateThreatSignalsFeedResponsePoll {
+  /** Failed polls since the last success. 0 after a successful poll. */
+  consecutiveFailures: number;
+  /** When a poll of the feed last succeeded. Null when none has. */
+  lastSuccessAt: string;
+}
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateThreatSignalsFeedResponse {
   id: string;
+  /** Beta. Article stats of the feed, counted when the feed is read. */
+  articles: CreateThreatSignalsFeedResponseArticles;
   /** Feed category identifier. Null when unset. */
   categoryId: string;
   /** Display name of the feed category. Null when unset or unresolvable. */
@@ -1118,7 +1140,11 @@ export interface CreateThreatSignalsFeedResponse {
   curatedFeedId: string;
   displayName: string;
   enabled: boolean;
+  /** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. */
+  issues: CreateThreatSignalsFeedResponseIssuesList;
   lastPolledAt: string;
+  /** Beta. Polling health of the feed. */
+  poll: CreateThreatSignalsFeedResponsePoll;
   pollIntervalS: number;
   /** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
   sourceType: string;
@@ -2016,9 +2042,16 @@ export interface EditThreatSignalsFeedRequest {
   /** Override the feed's title. Null clears it; omit to keep existing or derived value. */
   title?: string | undefined;
 }
+export type EditThreatSignalsFeedResponseArticles = CreateThreatSignalsFeedResponseArticles;
+export type EditThreatSignalsFeedResponseIssuesItem = CreateThreatSignalsFeedResponseIssuesItem;
+export type EditThreatSignalsFeedResponseIssuesList =
+  Array<CreateThreatSignalsFeedResponseIssuesItem>;
+export type EditThreatSignalsFeedResponsePoll = CreateThreatSignalsFeedResponsePoll;
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EditThreatSignalsFeedResponse {
   id: string;
+  /** Beta. Article stats of the feed, counted when the feed is read. */
+  articles: CreateThreatSignalsFeedResponseArticles;
   /** Feed category identifier. Null when unset. */
   categoryId: string;
   /** Display name of the feed category. Null when unset or unresolvable. */
@@ -2028,7 +2061,11 @@ export interface EditThreatSignalsFeedResponse {
   curatedFeedId: string;
   displayName: string;
   enabled: boolean;
+  /** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. */
+  issues: EditThreatSignalsFeedResponseIssuesList;
   lastPolledAt: string;
+  /** Beta. Polling health of the feed. */
+  poll: CreateThreatSignalsFeedResponsePoll;
   pollIntervalS: number;
   /** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
   sourceType: string;
@@ -2475,6 +2512,83 @@ export type GetThreatSignalsArticleResponseIndicatorExtractionStatus =
   | "failed"
   | "unknown";
 export type GetThreatSignalsArticleResponseMetadataMap = { [key: string]: unknown | undefined };
+export interface GetThreatSignalsArticleResponseProcessingCounts {
+  failed: number;
+  notRecorded: number;
+  pending: number;
+  running: number;
+  skipped: number;
+  succeeded: number;
+  total: number;
+}
+export type GetThreatSignalsArticleResponseProcessingStagesContentCounts =
+  GetThreatSignalsArticleResponseProcessingCounts;
+export type GetThreatSignalsArticleResponseProcessingStagesContentStatus =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "skipped";
+export interface GetThreatSignalsArticleResponseProcessingStagesContent {
+  /** Step counts by status. Custom skills count once they start; the other steps always count. */
+  counts: GetThreatSignalsArticleResponseProcessingCounts;
+  /** When the stage's last step finished. Null until the stage is done. */
+  finishedAt: string;
+  /** When the stage's first step started. */
+  startedAt: string;
+  /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
+  status: GetThreatSignalsArticleResponseProcessingStagesContentStatus;
+}
+export type GetThreatSignalsArticleResponseProcessingStagesEnrichmentCounts =
+  GetThreatSignalsArticleResponseProcessingCounts;
+export type GetThreatSignalsArticleResponseProcessingStagesEnrichmentStatus =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "skipped";
+export interface GetThreatSignalsArticleResponseProcessingStagesEnrichment {
+  /** Step counts by status. Custom skills count once they start; the other steps always count. */
+  counts: GetThreatSignalsArticleResponseProcessingCounts;
+  /** When the stage's last step finished. Null until the stage is done. */
+  finishedAt: string;
+  /** When the stage's first step started. */
+  startedAt: string;
+  /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
+  status: GetThreatSignalsArticleResponseProcessingStagesEnrichmentStatus;
+}
+export type GetThreatSignalsArticleResponseProcessingStagesIndicatorsCounts =
+  GetThreatSignalsArticleResponseProcessingCounts;
+export type GetThreatSignalsArticleResponseProcessingStagesIndicatorsStatus =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "skipped";
+export interface GetThreatSignalsArticleResponseProcessingStagesIndicators {
+  /** Step counts by status. Custom skills count once they start; the other steps always count. */
+  counts: GetThreatSignalsArticleResponseProcessingCounts;
+  /** When the stage's last step finished. Null until the stage is done. */
+  finishedAt: string;
+  /** When the stage's first step started. */
+  startedAt: string;
+  /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
+  status: GetThreatSignalsArticleResponseProcessingStagesIndicatorsStatus;
+}
+export interface GetThreatSignalsArticleResponseProcessingStages {
+  content: GetThreatSignalsArticleResponseProcessingStagesContent;
+  enrichment: GetThreatSignalsArticleResponseProcessingStagesEnrichment;
+  indicators: GetThreatSignalsArticleResponseProcessingStagesIndicators;
+}
+export interface GetThreatSignalsArticleResponseProcessing {
+  /** Step counts by status. Custom skills count once they start; the other steps always count. */
+  counts: GetThreatSignalsArticleResponseProcessingCounts;
+  /** True when every stage succeeded, failed or was skipped. Clients can stop polling then. */
+  done: boolean;
+  stages: GetThreatSignalsArticleResponseProcessingStages;
+  /** When the article's processing last changed. */
+  updatedAt: string;
+}
 export type GetThreatSignalsArticleResponseRelevanceBand = "low" | "medium" | "high";
 export type GetThreatSignalsArticleResponseRelevancePirsItemBand = "low" | "medium" | "high";
 export type GetThreatSignalsArticleResponseRelevancePirsItemRequirementBasis = "current" | "saved";
@@ -2527,6 +2641,8 @@ export interface GetThreatSignalsArticleResponse {
   indicatorExtractionStatus: GetThreatSignalsArticleResponseIndicatorExtractionStatus;
   link: string;
   metadata: GetThreatSignalsArticleResponseMetadataMap;
+  /** Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read. */
+  processing: GetThreatSignalsArticleResponseProcessing;
   publishedAt: string;
   read: boolean;
   readAt: string;
@@ -3944,7 +4060,7 @@ export interface ListThreatSignalsArticlesRequest {
   articleId?: ListThreatSignalsArticlesRequestArticleIdList | undefined;
   /** Opaque cursor from a previous response's `next_cursor`. When provided, pagination, ordering, totals, and article filters come from the cursor. Sending `per_page`, `sort`, `include_total`, or any article filter alongside it returns a 400 `CursorFilterConflictError`. */
   cursor?: string | undefined;
-  /** Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id. */
+  /** Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id. */
   feedCategory?: string | undefined;
   /** Repeatable feed category UUID filter, using the ids from the feed categories list. An article matches when its feed has any selected category; feeds without a category never match. */
   feedCategoryId?: ListThreatSignalsArticlesRequestFeedCategoryIdList | undefined;
@@ -3986,6 +4102,34 @@ export interface ListThreatSignalsArticlesRequest {
   tagCategoryId?: ListThreatSignalsArticlesRequestTagCategoryIdList | undefined;
   /** Repeatable tag UUID filter. An article matches any selected tag. */
   tagId?: ListThreatSignalsArticlesRequestTagIdList | undefined;
+}
+export type ListThreatSignalsArticlesResponseArticlesItemProcessingContent =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "skipped";
+export type ListThreatSignalsArticlesResponseArticlesItemProcessingEnrichment =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "skipped";
+export type ListThreatSignalsArticlesResponseArticlesItemProcessingIndicators =
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "skipped";
+export interface ListThreatSignalsArticlesResponseArticlesItemProcessing {
+  /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
+  content: ListThreatSignalsArticlesResponseArticlesItemProcessingContent;
+  /** True when every stage succeeded, failed or was skipped. Clients can stop polling then. */
+  done: boolean;
+  /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
+  enrichment: ListThreatSignalsArticlesResponseArticlesItemProcessingEnrichment;
+  /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
+  indicators: ListThreatSignalsArticlesResponseArticlesItemProcessingIndicators;
 }
 export type ListThreatSignalsArticlesResponseArticlesItemRelevanceBand = "low" | "medium" | "high";
 export type ListThreatSignalsArticlesResponseArticlesItemRelevancePirsItemBand =
@@ -4045,6 +4189,8 @@ export interface ListThreatSignalsArticlesResponseArticlesItem {
   feedId: string;
   fetchedAt: string;
   link: string;
+  /** Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read. */
+  processing: ListThreatSignalsArticlesResponseArticlesItemProcessing;
   publishedAt: string;
   read: boolean;
   readAt: string;
@@ -4089,7 +4235,7 @@ export interface ListThreatSignalsCategoriesResponse {
 export type ListThreatSignalsFeedsRequestSourceType = "curated" | "custom";
 export interface ListThreatSignalsFeedsRequest {
   accountId: string;
-  /** Exact feed-category filter, up to 100 characters. Omit to include all categories. */
+  /** Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories. */
   category?: string | undefined;
   /** Filter by enabled state. Accepts true, false, 1, or 0; omit to include enabled and disabled feeds. */
   enabled?: boolean | undefined;
@@ -4099,15 +4245,24 @@ export interface ListThreatSignalsFeedsRequest {
   page?: number | undefined;
   /** Number of feeds per page, from 1 to 100. Defaults to 20. */
   perPage?: number | undefined;
-  /** Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at. */
+  /** Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at. */
   sort?: string | undefined;
   /** Filter by curated or custom feed source. Omit to include both source types. */
   sourceType?: ListThreatSignalsFeedsRequestSourceType | (string & {}) | undefined;
   /** Exact stored polling-status filter, such as active or error. Omit to include every status. */
   status?: string | undefined;
 }
+export type ListThreatSignalsFeedsResponseFeedsItemArticles =
+  CreateThreatSignalsFeedResponseArticles;
+export type ListThreatSignalsFeedsResponseFeedsItemIssuesItem =
+  CreateThreatSignalsFeedResponseIssuesItem;
+export type ListThreatSignalsFeedsResponseFeedsItemIssuesList =
+  Array<CreateThreatSignalsFeedResponseIssuesItem>;
+export type ListThreatSignalsFeedsResponseFeedsItemPoll = CreateThreatSignalsFeedResponsePoll;
 export interface ListThreatSignalsFeedsResponseFeedsItem {
   id: string;
+  /** Beta. Article stats of the feed, counted when the feed is read. */
+  articles: CreateThreatSignalsFeedResponseArticles;
   /** Feed category identifier. Null when unset. */
   categoryId: string;
   /** Display name of the feed category. Null when unset or unresolvable. */
@@ -4117,7 +4272,11 @@ export interface ListThreatSignalsFeedsResponseFeedsItem {
   curatedFeedId: string;
   displayName: string;
   enabled: boolean;
+  /** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. */
+  issues: ListThreatSignalsFeedsResponseFeedsItemIssuesList;
   lastPolledAt: string;
+  /** Beta. Polling health of the feed. */
+  poll: CreateThreatSignalsFeedResponsePoll;
   pollIntervalS: number;
   /** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
   sourceType: string;
@@ -4796,8 +4955,8 @@ export const createBinaryStorage: API.OperationMethod<
   CreateBinaryStorageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<CreateBinaryStorageRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<CreateBinaryStorageResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<CreateBinaryStorageRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<CreateBinaryStorageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4814,8 +4973,8 @@ export const createRequest: API.OperationMethod<
   CreateRequestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<CreateRequestRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CreateRequestResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<CreateRequestRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<CreateRequestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4834,8 +4993,8 @@ export const createRequestAsset: API.PaginatedOperationMethod<
   RequestsAssetsCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1056, __c66, 0) as any as S.Schema<CreateRequestAssetRequest>,
-    output: __S(1057, __c66, 1) as any as S.Schema<CreateRequestAssetResponse>,
+    input: __S(1072, __c67, 0) as any as S.Schema<CreateRequestAssetRequest>,
+    output: __S(1073, __c67, 1) as any as S.Schema<CreateRequestAssetResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4855,8 +5014,8 @@ export const createRequestMessage: API.OperationMethod<
   CreateRequestMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<CreateRequestMessageRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<CreateRequestMessageResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<CreateRequestMessageRequest>,
+  output: __S(1280, __c80, 0) as any as S.Schema<CreateRequestMessageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4873,8 +5032,8 @@ export const createRequestPriority: API.OperationMethod<
   CreateRequestPriorityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<CreateRequestPriorityRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<CreateRequestPriorityResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<CreateRequestPriorityRequest>,
+  output: __S(1505, __c94, 1) as any as S.Schema<CreateRequestPriorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4891,8 +5050,8 @@ export const createScanConfig: API.OperationMethod<
   CreateScanConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<CreateScanConfigRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<CreateScanConfigResponse>,
+  input: __S(1728, __c108, 0) as any as S.Schema<CreateScanConfigRequest>,
+  output: __S(1744, __c109, 0) as any as S.Schema<CreateScanConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4909,8 +5068,8 @@ export const createThreatEvent: API.OperationMethod<
   CreateThreatEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1937, __c121, 1) as any as S.Schema<CreateThreatEventRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<CreateThreatEventResponse>,
+  input: __S(1953, __c122, 1) as any as S.Schema<CreateThreatEventRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<CreateThreatEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4927,8 +5086,8 @@ export const createThreatEventCategory: API.OperationMethod<
   CreateThreatEventCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<CreateThreatEventCategoryRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<CreateThreatEventCategoryResponse>,
+  input: __S(2176, __c136, 0) as any as S.Schema<CreateThreatEventCategoryRequest>,
+  output: __S(2192, __c137, 0) as any as S.Schema<CreateThreatEventCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5089,8 +5248,8 @@ export const createThreatSignalsSkill: API.OperationMethod<
   CreateThreatSignalsSkillError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CreateThreatSignalsSkillRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<CreateThreatSignalsSkillResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<CreateThreatSignalsSkillRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<CreateThreatSignalsSkillResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5107,8 +5266,8 @@ export const deleteRequest: API.OperationMethod<
   DeleteRequestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<DeleteRequestRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteRequestResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DeleteRequestRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<DeleteRequestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5125,8 +5284,8 @@ export const deleteRequestAsset: API.OperationMethod<
   DeleteRequestAssetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DeleteRequestAssetRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteRequestAssetResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<DeleteRequestAssetRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<DeleteRequestAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5143,8 +5302,8 @@ export const deleteRequestMessage: API.OperationMethod<
   DeleteRequestMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<DeleteRequestMessageRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteRequestMessageResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<DeleteRequestMessageRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<DeleteRequestMessageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5161,8 +5320,8 @@ export const deleteRequestPriority: API.OperationMethod<
   DeleteRequestPriorityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<DeleteRequestPriorityRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteRequestPriorityResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<DeleteRequestPriorityRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<DeleteRequestPriorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5179,8 +5338,8 @@ export const deleteScanConfig: API.OperationMethod<
   DeleteScanConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<DeleteScanConfigRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<DeleteScanConfigResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<DeleteScanConfigRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<DeleteScanConfigResponse>,
   errors: [ScanConfigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5197,8 +5356,8 @@ export const deleteThreatEventCategory: API.OperationMethod<
   DeleteThreatEventCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<DeleteThreatEventCategoryRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<DeleteThreatEventCategoryResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<DeleteThreatEventCategoryRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<DeleteThreatEventCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5215,7 +5374,7 @@ export const deleteThreatEventEventTag: API.OperationMethod<
   DeleteThreatEventEventTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DeleteThreatEventEventTagRequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<DeleteThreatEventEventTagRequest>,
   output: __S(304, __c19, 0) as any as S.Schema<DeleteThreatEventEventTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5233,7 +5392,7 @@ export const deleteThreatEventRelate: API.OperationMethod<
   DeleteThreatEventRelateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<DeleteThreatEventRelateRequest>,
+  input: __S(784, __c49, 0) as any as S.Schema<DeleteThreatEventRelateRequest>,
   output: __S(304, __c19, 0) as any as S.Schema<DeleteThreatEventRelateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5251,8 +5410,8 @@ export const deleteThreatEventsDataset: API.OperationMethod<
   DeleteThreatEventsDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<DeleteThreatEventsDatasetRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<DeleteThreatEventsDatasetResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<DeleteThreatEventsDatasetRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<DeleteThreatEventsDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5269,8 +5428,8 @@ export const deleteThreatEventsQuery: API.OperationMethod<
   DeleteThreatEventsQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<DeleteThreatEventsQueryRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteThreatEventsQueryResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<DeleteThreatEventsQueryRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<DeleteThreatEventsQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5287,8 +5446,8 @@ export const deleteThreatEventsTag: API.OperationMethod<
   DeleteThreatEventsTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DeleteThreatEventsTagRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<DeleteThreatEventsTagResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<DeleteThreatEventsTagRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<DeleteThreatEventsTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5305,8 +5464,8 @@ export const deleteThreatEventsTagsCategory: API.OperationMethod<
   DeleteThreatEventsTagsCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<DeleteThreatEventsTagsCategoryRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<DeleteThreatEventsTagsCategoryResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<DeleteThreatEventsTagsCategoryRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<DeleteThreatEventsTagsCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5323,7 +5482,7 @@ export const deleteThreatSignalsArticlesTag: API.OperationMethod<
   DeleteThreatSignalsArticlesTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DeleteThreatSignalsArticlesTagRequest>,
+  input: __S(896, __c56, 0) as any as S.Schema<DeleteThreatSignalsArticlesTagRequest>,
   output: __S(528, __c33, 0) as any as S.Schema<DeleteThreatSignalsArticlesTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5341,8 +5500,8 @@ export const deleteThreatSignalsFeed: API.OperationMethod<
   DeleteThreatSignalsFeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DeleteThreatSignalsFeedRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DeleteThreatSignalsFeedResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<DeleteThreatSignalsFeedRequest>,
+  output: __S(913, __c57, 1) as any as S.Schema<DeleteThreatSignalsFeedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5359,8 +5518,8 @@ export const deleteThreatSignalsSkill: API.OperationMethod<
   DeleteThreatSignalsSkillError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<DeleteThreatSignalsSkillRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteThreatSignalsSkillResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<DeleteThreatSignalsSkillRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<DeleteThreatSignalsSkillResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5377,7 +5536,7 @@ export const editThreatEventsQuery: API.OperationMethod<
   EditThreatEventsQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<EditThreatEventsQueryRequest>,
+  input: __S(944, __c59, 0) as any as S.Schema<EditThreatEventsQueryRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<EditThreatEventsQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5395,7 +5554,7 @@ export const editThreatEventsTag: API.OperationMethod<
   EditThreatEventsTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c59, 8) as any as S.Schema<EditThreatEventsTagRequest>,
+  input: __S(968, __c60, 8) as any as S.Schema<EditThreatEventsTagRequest>,
   output: __S(484, __c30, 4) as any as S.Schema<EditThreatEventsTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5406,14 +5565,14 @@ export const editThreatEventsTag: API.OperationMethod<
 }));
 
 export type EditThreatEventsTagsCategoryError = CloudflareOpError;
-/** Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28. */
+/** Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28. */
 export const editThreatEventsTagsCategory: API.OperationMethod<
   EditThreatEventsTagsCategoryRequest,
   EditThreatEventsTagsCategoryResponse,
   EditThreatEventsTagsCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<EditThreatEventsTagsCategoryRequest>,
+  input: __S(976, __c61, 0) as any as S.Schema<EditThreatEventsTagsCategoryRequest>,
   output: __S(436, __c27, 4) as any as S.Schema<EditThreatEventsTagsCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5431,8 +5590,8 @@ export const editThreatSignalsArticle: API.OperationMethod<
   EditThreatSignalsArticleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<EditThreatSignalsArticleRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<EditThreatSignalsArticleResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<EditThreatSignalsArticleRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<EditThreatSignalsArticleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5449,7 +5608,7 @@ export const editThreatSignalsFeed: API.OperationMethod<
   EditThreatSignalsFeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<EditThreatSignalsFeedRequest>,
+  input: __S(1040, __c65, 0) as any as S.Schema<EditThreatSignalsFeedRequest>,
   output: __S(560, __c35, 0) as any as S.Schema<EditThreatSignalsFeedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5467,8 +5626,8 @@ export const editThreatSignalsSkill: API.OperationMethod<
   EditThreatSignalsSkillError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<EditThreatSignalsSkillRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<EditThreatSignalsSkillResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<EditThreatSignalsSkillRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<EditThreatSignalsSkillResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5485,8 +5644,8 @@ export const generateThreatSignalsArticlesTag: API.OperationMethod<
   GenerateThreatSignalsArticlesTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<GenerateThreatSignalsArticlesTagRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<GenerateThreatSignalsArticlesTagResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<GenerateThreatSignalsArticlesTagRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<GenerateThreatSignalsArticlesTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5503,8 +5662,8 @@ export const getBinaryStorage: API.OperationMethod<
   GetBinaryStorageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<GetBinaryStorageRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<GetBinaryStorageResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<GetBinaryStorageRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<GetBinaryStorageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5521,8 +5680,8 @@ export const getRequest: API.OperationMethod<
   GetRequestError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<GetRequestRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<GetRequestResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<GetRequestRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<GetRequestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5541,8 +5700,8 @@ export const getRequestMessage: API.PaginatedOperationMethod<
   RequestsMessageGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1136, __c71, 0) as any as S.Schema<GetRequestMessageRequest>,
-    output: __S(1139, __c71, 3) as any as S.Schema<GetRequestMessageResponse>,
+    input: __S(1152, __c72, 0) as any as S.Schema<GetRequestMessageRequest>,
+    output: __S(1155, __c72, 3) as any as S.Schema<GetRequestMessageResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5562,8 +5721,8 @@ export const getRequestPriority: API.OperationMethod<
   GetRequestPriorityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<GetRequestPriorityRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<GetRequestPriorityResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<GetRequestPriorityRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<GetRequestPriorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5580,8 +5739,8 @@ export const getRequestsAsset: API.OperationMethod<
   GetRequestsAssetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<GetRequestsAssetRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<GetRequestsAssetResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<GetRequestsAssetRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<GetRequestsAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5598,8 +5757,8 @@ export const getScanResult: API.OperationMethod<
   GetScanResultError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<GetScanResultRequest>,
-  output: __S(1187, __c74, 3) as any as S.Schema<GetScanResultResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<GetScanResultRequest>,
+  output: __S(1203, __c75, 3) as any as S.Schema<GetScanResultResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5616,8 +5775,8 @@ export const getThreatEvent: API.OperationMethod<
   GetThreatEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<GetThreatEventRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<GetThreatEventResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<GetThreatEventRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<GetThreatEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5634,8 +5793,8 @@ export const getThreatEventCategory: API.OperationMethod<
   GetThreatEventCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<GetThreatEventCategoryRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<GetThreatEventCategoryResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<GetThreatEventCategoryRequest>,
+  output: __S(2192, __c137, 0) as any as S.Schema<GetThreatEventCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5652,7 +5811,7 @@ export const getThreatEventDataset: API.OperationMethod<
   GetThreatEventDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<GetThreatEventDatasetRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<GetThreatEventDatasetRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<GetThreatEventDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5670,8 +5829,8 @@ export const getThreatEventRaw: API.OperationMethod<
   GetThreatEventRawError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<GetThreatEventRawRequest>,
-  output: __S(1281, __c80, 1) as any as S.Schema<GetThreatEventRawResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<GetThreatEventRawRequest>,
+  output: __S(1297, __c81, 1) as any as S.Schema<GetThreatEventRawResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5688,8 +5847,8 @@ export const getThreatEventsDatasetsEvent: API.OperationMethod<
   GetThreatEventsDatasetsEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<GetThreatEventsDatasetsEventRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<GetThreatEventsDatasetsEventResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<GetThreatEventsDatasetsEventRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<GetThreatEventsDatasetsEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5706,8 +5865,8 @@ export const getThreatEventsIndicatorsByDataset: API.OperationMethod<
   GetThreatEventsIndicatorsByDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<GetThreatEventsIndicatorsByDatasetRequest>,
-  output: __S(1313, __c82, 1) as any as S.Schema<GetThreatEventsIndicatorsByDatasetResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<GetThreatEventsIndicatorsByDatasetRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<GetThreatEventsIndicatorsByDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5724,7 +5883,7 @@ export const getThreatEventsQuery: API.OperationMethod<
   GetThreatEventsQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<GetThreatEventsQueryRequest>,
+  input: __S(1360, __c85, 0) as any as S.Schema<GetThreatEventsQueryRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<GetThreatEventsQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -5735,15 +5894,15 @@ export const getThreatEventsQuery: API.OperationMethod<
 }));
 
 export type GetThreatSignalsArticleError = CloudflareOpError;
-/** Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements. */
+/** Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements. */
 export const getThreatSignalsArticle: API.OperationMethod<
   GetThreatSignalsArticleRequest,
   GetThreatSignalsArticleResponse,
   GetThreatSignalsArticleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<GetThreatSignalsArticleRequest>,
-  output: __S(1361, __c85, 1) as any as S.Schema<GetThreatSignalsArticleResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<GetThreatSignalsArticleRequest>,
+  output: __S(1381, __c86, 5) as any as S.Schema<GetThreatSignalsArticleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5760,8 +5919,8 @@ export const getThreatSignalsArticlesContent: API.OperationMethod<
   GetThreatSignalsArticlesContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<GetThreatSignalsArticlesContentRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<GetThreatSignalsArticlesContentResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<GetThreatSignalsArticlesContentRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<GetThreatSignalsArticlesContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5778,8 +5937,8 @@ export const getThreatSignalsArticlesSkillOutput: API.OperationMethod<
   GetThreatSignalsArticlesSkillOutputError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<GetThreatSignalsArticlesSkillOutputRequest>,
-  output: __S(1410, __c88, 2) as any as S.Schema<GetThreatSignalsArticlesSkillOutputResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<GetThreatSignalsArticlesSkillOutputRequest>,
+  output: __S(1426, __c89, 2) as any as S.Schema<GetThreatSignalsArticlesSkillOutputResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5796,8 +5955,8 @@ export const getThreatSignalsFeedsRaw: API.OperationMethod<
   GetThreatSignalsFeedsRawError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<GetThreatSignalsFeedsRawRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<GetThreatSignalsFeedsRawResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<GetThreatSignalsFeedsRawRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<GetThreatSignalsFeedsRawResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5814,8 +5973,8 @@ export const getThreatSignalsFeedsSkill: API.OperationMethod<
   GetThreatSignalsFeedsSkillError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<GetThreatSignalsFeedsSkillRequest>,
-  output: __S(1441, __c90, 1) as any as S.Schema<GetThreatSignalsFeedsSkillResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<GetThreatSignalsFeedsSkillRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<GetThreatSignalsFeedsSkillResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5832,8 +5991,8 @@ export const getThreatSignalsSkill: API.OperationMethod<
   GetThreatSignalsSkillError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<GetThreatSignalsSkillRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<GetThreatSignalsSkillResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<GetThreatSignalsSkillRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<GetThreatSignalsSkillResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5850,8 +6009,8 @@ export const getThreatSignalsSkillsTagCategory: API.OperationMethod<
   GetThreatSignalsSkillsTagCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<GetThreatSignalsSkillsTagCategoryRequest>,
-  output: __S(1520, __c95, 0) as any as S.Schema<GetThreatSignalsSkillsTagCategoryResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<GetThreatSignalsSkillsTagCategoryRequest>,
+  output: __S(1536, __c96, 0) as any as S.Schema<GetThreatSignalsSkillsTagCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5868,8 +6027,8 @@ export const listRequests: API.OperationMethod<
   ListRequestsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<ListRequestsRequest>,
-  output: __S(1539, __c96, 3) as any as S.Schema<ListRequestsResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<ListRequestsRequest>,
+  output: __S(1555, __c97, 3) as any as S.Schema<ListRequestsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5888,8 +6047,8 @@ export const listScanConfigs: API.PaginatedOperationMethod<
   ScansConfigListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1552, __c97, 0) as any as S.Schema<ListScanConfigsRequest>,
-    output: __S(1555, __c97, 3) as any as S.Schema<ListScanConfigsResponse>,
+    input: __S(1568, __c98, 0) as any as S.Schema<ListScanConfigsRequest>,
+    output: __S(1571, __c98, 3) as any as S.Schema<ListScanConfigsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5909,8 +6068,8 @@ export const listThreatEventAttackers: API.OperationMethod<
   ListThreatEventAttackersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<ListThreatEventAttackersRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<ListThreatEventAttackersResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<ListThreatEventAttackersRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ListThreatEventAttackersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5927,8 +6086,8 @@ export const listThreatEventCategories: API.OperationMethod<
   ListThreatEventCategoriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<ListThreatEventCategoriesRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<ListThreatEventCategoriesResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<ListThreatEventCategoriesRequest>,
+  output: __S(2192, __c137, 0) as any as S.Schema<ListThreatEventCategoriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5945,8 +6104,8 @@ export const listThreatEventCountries: API.OperationMethod<
   ListThreatEventCountriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<ListThreatEventCountriesRequest>,
-  output: __S(1635, __c102, 3) as any as S.Schema<ListThreatEventCountriesResponse>,
+  input: __S(1648, __c103, 0) as any as S.Schema<ListThreatEventCountriesRequest>,
+  output: __S(1651, __c103, 3) as any as S.Schema<ListThreatEventCountriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5963,8 +6122,8 @@ export const listThreatEventDatasets: API.OperationMethod<
   ListThreatEventDatasetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<ListThreatEventDatasetsRequest>,
-  output: __S(1649, __c103, 1) as any as S.Schema<ListThreatEventDatasetsResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<ListThreatEventDatasetsRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<ListThreatEventDatasetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5981,8 +6140,8 @@ export const listThreatEventIndicatorTypes: API.OperationMethod<
   ListThreatEventIndicatorTypesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<ListThreatEventIndicatorTypesRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<ListThreatEventIndicatorTypesResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<ListThreatEventIndicatorTypesRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ListThreatEventIndicatorTypesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5999,8 +6158,8 @@ export const listThreatEvents: API.OperationMethod<
   ListThreatEventsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<ListThreatEventsRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<ListThreatEventsResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<ListThreatEventsRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<ListThreatEventsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6017,8 +6176,8 @@ export const listThreatEventsAggregate: API.OperationMethod<
   ListThreatEventsAggregateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<ListThreatEventsAggregateRequest>,
-  output: __S(1700, __c106, 4) as any as S.Schema<ListThreatEventsAggregateResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<ListThreatEventsAggregateRequest>,
+  output: __S(1716, __c107, 4) as any as S.Schema<ListThreatEventsAggregateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6035,8 +6194,8 @@ export const listThreatEventsCategoriesCatalog: API.OperationMethod<
   ListThreatEventsCategoriesCatalogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<ListThreatEventsCategoriesCatalogRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<ListThreatEventsCategoriesCatalogResponse>,
+  input: __S(1760, __c110, 0) as any as S.Schema<ListThreatEventsCategoriesCatalogRequest>,
+  output: __S(2192, __c137, 0) as any as S.Schema<ListThreatEventsCategoriesCatalogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6053,8 +6212,8 @@ export const listThreatEventsGraph: API.OperationMethod<
   ListThreatEventsGraphError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<ListThreatEventsGraphRequest>,
-  output: __S(1764, __c110, 4) as any as S.Schema<ListThreatEventsGraphResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<ListThreatEventsGraphRequest>,
+  output: __S(1780, __c111, 4) as any as S.Schema<ListThreatEventsGraphResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6071,8 +6230,8 @@ export const listThreatEventsIndicators: API.OperationMethod<
   ListThreatEventsIndicatorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<ListThreatEventsIndicatorsRequest>,
-  output: __S(1789, __c111, 13) as any as S.Schema<ListThreatEventsIndicatorsResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<ListThreatEventsIndicatorsRequest>,
+  output: __S(1805, __c112, 13) as any as S.Schema<ListThreatEventsIndicatorsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6089,8 +6248,8 @@ export const listThreatEventsIndicatorsAggregate: API.OperationMethod<
   ListThreatEventsIndicatorsAggregateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<ListThreatEventsIndicatorsAggregateRequest>,
-  output: __S(1811, __c113, 3) as any as S.Schema<ListThreatEventsIndicatorsAggregateResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<ListThreatEventsIndicatorsAggregateRequest>,
+  output: __S(1827, __c114, 3) as any as S.Schema<ListThreatEventsIndicatorsAggregateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6107,8 +6266,8 @@ export const listThreatEventsIndicatorsByDataset: API.OperationMethod<
   ListThreatEventsIndicatorsByDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<ListThreatEventsIndicatorsByDatasetRequest>,
-  output: __S(1826, __c114, 2) as any as S.Schema<ListThreatEventsIndicatorsByDatasetResponse>,
+  input: __S(1840, __c115, 0) as any as S.Schema<ListThreatEventsIndicatorsByDatasetRequest>,
+  output: __S(1842, __c115, 2) as any as S.Schema<ListThreatEventsIndicatorsByDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6125,8 +6284,8 @@ export const listThreatEventsIndicatorsByDatasetTags: API.OperationMethod<
   ListThreatEventsIndicatorsByDatasetTagsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<ListThreatEventsIndicatorsByDatasetTagsRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<ListThreatEventsIndicatorsByDatasetTagsResponse>,
+  input: __S(1872, __c117, 0) as any as S.Schema<ListThreatEventsIndicatorsByDatasetTagsRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<ListThreatEventsIndicatorsByDatasetTagsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6143,8 +6302,8 @@ export const listThreatEventsIndicatorsTypes: API.OperationMethod<
   ListThreatEventsIndicatorsTypesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<ListThreatEventsIndicatorsTypesRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<ListThreatEventsIndicatorsTypesResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<ListThreatEventsIndicatorsTypesRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ListThreatEventsIndicatorsTypesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6161,7 +6320,7 @@ export const listThreatEventsQueries: API.OperationMethod<
   ListThreatEventsQueriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<ListThreatEventsQueriesRequest>,
+  input: __S(1904, __c119, 0) as any as S.Schema<ListThreatEventsQueriesRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<ListThreatEventsQueriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -6179,8 +6338,8 @@ export const listThreatEventsRelationships: API.OperationMethod<
   ListThreatEventsRelationshipsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<ListThreatEventsRelationshipsRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<ListThreatEventsRelationshipsResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<ListThreatEventsRelationshipsRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<ListThreatEventsRelationshipsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6197,8 +6356,8 @@ export const listThreatEventsTags: API.OperationMethod<
   ListThreatEventsTagsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<ListThreatEventsTagsRequest>,
-  output: __S(1923, __c120, 3) as any as S.Schema<ListThreatEventsTagsResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<ListThreatEventsTagsRequest>,
+  output: __S(1939, __c121, 3) as any as S.Schema<ListThreatEventsTagsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6215,8 +6374,8 @@ export const listThreatEventsTagsCategories: API.OperationMethod<
   ListThreatEventsTagsCategoriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<ListThreatEventsTagsCategoriesRequest>,
-  output: __S(1971, __c123, 3) as any as S.Schema<ListThreatEventsTagsCategoriesResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<ListThreatEventsTagsCategoriesRequest>,
+  output: __S(1987, __c124, 3) as any as S.Schema<ListThreatEventsTagsCategoriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6233,8 +6392,8 @@ export const listThreatEventsTagsIndicators: API.OperationMethod<
   ListThreatEventsTagsIndicatorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<ListThreatEventsTagsIndicatorsRequest>,
-  output: __S(2002, __c125, 2) as any as S.Schema<ListThreatEventsTagsIndicatorsResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<ListThreatEventsTagsIndicatorsRequest>,
+  output: __S(2018, __c126, 2) as any as S.Schema<ListThreatEventsTagsIndicatorsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6251,8 +6410,8 @@ export const listThreatEventsTagsIndicatorsByDataset: API.OperationMethod<
   ListThreatEventsTagsIndicatorsByDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<ListThreatEventsTagsIndicatorsByDatasetRequest>,
-  output: __S(2002, __c125, 2) as any as S.Schema<ListThreatEventsTagsIndicatorsByDatasetResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<ListThreatEventsTagsIndicatorsByDatasetRequest>,
+  output: __S(2018, __c126, 2) as any as S.Schema<ListThreatEventsTagsIndicatorsByDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6269,10 +6428,10 @@ export const listThreatEventsTargetIndustriesByDataset: API.OperationMethod<
   ListThreatEventsTargetIndustriesByDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<ListThreatEventsTargetIndustriesByDatasetRequest>,
+  input: __S(2048, __c128, 0) as any as S.Schema<ListThreatEventsTargetIndustriesByDatasetRequest>,
   output: __S(
-    1600,
-    __c100,
+    1616,
+    __c101,
     0,
   ) as any as S.Schema<ListThreatEventsTargetIndustriesByDatasetResponse>,
   errors: [],
@@ -6291,8 +6450,8 @@ export const listThreatEventsTargetIndustriesCatalog: API.OperationMethod<
   ListThreatEventsTargetIndustriesCatalogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<ListThreatEventsTargetIndustriesCatalogRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<ListThreatEventsTargetIndustriesCatalogResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<ListThreatEventsTargetIndustriesCatalogRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ListThreatEventsTargetIndustriesCatalogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6309,8 +6468,8 @@ export const listThreatEventTargetIndustries: API.OperationMethod<
   ListThreatEventTargetIndustriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<ListThreatEventTargetIndustriesRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<ListThreatEventTargetIndustriesResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<ListThreatEventTargetIndustriesRequest>,
+  output: __S(1616, __c101, 0) as any as S.Schema<ListThreatEventTargetIndustriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6327,8 +6486,8 @@ export const listThreatSignalsArticles: API.OperationMethod<
   ListThreatSignalsArticlesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<ListThreatSignalsArticlesRequest>,
-  output: __S(2083, __c130, 3) as any as S.Schema<ListThreatSignalsArticlesResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<ListThreatSignalsArticlesRequest>,
+  output: __S(2100, __c131, 4) as any as S.Schema<ListThreatSignalsArticlesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6345,8 +6504,8 @@ export const listThreatSignalsCategories: API.OperationMethod<
   ListThreatSignalsCategoriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<ListThreatSignalsCategoriesRequest>,
-  output: __S(2115, __c132, 3) as any as S.Schema<ListThreatSignalsCategoriesResponse>,
+  input: __S(2128, __c133, 0) as any as S.Schema<ListThreatSignalsCategoriesRequest>,
+  output: __S(2131, __c133, 3) as any as S.Schema<ListThreatSignalsCategoriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6363,8 +6522,8 @@ export const listThreatSignalsFeeds: API.OperationMethod<
   ListThreatSignalsFeedsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<ListThreatSignalsFeedsRequest>,
-  output: __S(2131, __c133, 3) as any as S.Schema<ListThreatSignalsFeedsResponse>,
+  input: __S(2144, __c134, 0) as any as S.Schema<ListThreatSignalsFeedsRequest>,
+  output: __S(2147, __c134, 3) as any as S.Schema<ListThreatSignalsFeedsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6381,8 +6540,8 @@ export const listThreatSignalsIndicators: API.OperationMethod<
   ListThreatSignalsIndicatorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<ListThreatSignalsIndicatorsRequest>,
-  output: __S(2148, __c134, 4) as any as S.Schema<ListThreatSignalsIndicatorsResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<ListThreatSignalsIndicatorsRequest>,
+  output: __S(2164, __c135, 4) as any as S.Schema<ListThreatSignalsIndicatorsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6399,8 +6558,8 @@ export const listThreatSignalsSkills: API.OperationMethod<
   ListThreatSignalsSkillsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<ListThreatSignalsSkillsRequest>,
-  output: __S(2193, __c137, 1) as any as S.Schema<ListThreatSignalsSkillsResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<ListThreatSignalsSkillsRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<ListThreatSignalsSkillsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6417,8 +6576,8 @@ export const patchScanConfig: API.OperationMethod<
   PatchScanConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<PatchScanConfigRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<PatchScanConfigResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<PatchScanConfigRequest>,
+  output: __S(1744, __c109, 0) as any as S.Schema<PatchScanConfigResponse>,
   errors: [ScanConfigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6435,8 +6594,8 @@ export const patchThreatEvent: API.OperationMethod<
   PatchThreatEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2225, __c139, 1) as any as S.Schema<PatchThreatEventRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<PatchThreatEventResponse>,
+  input: __S(2241, __c140, 1) as any as S.Schema<PatchThreatEventRequest>,
+  output: __S(1969, __c123, 1) as any as S.Schema<PatchThreatEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6446,15 +6605,15 @@ export const patchThreatEvent: API.OperationMethod<
 }));
 
 export type PatchThreatEventCategoryError = CloudflareOpError;
-/** Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28. */
+/** Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28. */
 export const patchThreatEventCategory: API.OperationMethod<
   PatchThreatEventCategoryRequest,
   PatchThreatEventCategoryResponse,
   PatchThreatEventCategoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<PatchThreatEventCategoryRequest>,
-  output: __S(2176, __c136, 0) as any as S.Schema<PatchThreatEventCategoryResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<PatchThreatEventCategoryRequest>,
+  output: __S(2192, __c137, 0) as any as S.Schema<PatchThreatEventCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6471,7 +6630,7 @@ export const patchThreatEventDataset: API.OperationMethod<
   PatchThreatEventDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<PatchThreatEventDatasetRequest>,
+  input: __S(2272, __c142, 0) as any as S.Schema<PatchThreatEventDatasetRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<PatchThreatEventDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -6489,8 +6648,8 @@ export const patchThreatEventRaw: API.OperationMethod<
   PatchThreatEventRawError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<PatchThreatEventRawRequest>,
-  output: __S(2273, __c142, 1) as any as S.Schema<PatchThreatEventRawResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<PatchThreatEventRawRequest>,
+  output: __S(2289, __c143, 1) as any as S.Schema<PatchThreatEventRawResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6507,8 +6666,8 @@ export const pollThreatSignalsFeed: API.OperationMethod<
   PollThreatSignalsFeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<PollThreatSignalsFeedRequest>,
-  output: __S(2291, __c143, 3) as any as S.Schema<PollThreatSignalsFeedResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<PollThreatSignalsFeedRequest>,
+  output: __S(2307, __c144, 3) as any as S.Schema<PollThreatSignalsFeedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6525,8 +6684,8 @@ export const quotaRequestPriority: API.OperationMethod<
   QuotaRequestPriorityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<QuotaRequestPriorityRequest>,
-  output: __S(2320, __c145, 0) as any as S.Schema<QuotaRequestPriorityResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<QuotaRequestPriorityRequest>,
+  output: __S(2336, __c146, 0) as any as S.Schema<QuotaRequestPriorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6543,8 +6702,8 @@ export const rawThreatEventDataset: API.OperationMethod<
   RawThreatEventDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<RawThreatEventDatasetRequest>,
-  output: __S(2337, __c146, 1) as any as S.Schema<RawThreatEventDatasetResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<RawThreatEventDatasetRequest>,
+  output: __S(2353, __c147, 1) as any as S.Schema<RawThreatEventDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6561,8 +6720,8 @@ export const requestsConstants: API.OperationMethod<
   RequestsConstantsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<RequestsConstantsRequest>,
-  output: __S(2353, __c147, 1) as any as S.Schema<RequestsConstantsResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<RequestsConstantsRequest>,
+  output: __S(2369, __c148, 1) as any as S.Schema<RequestsConstantsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6580,7 +6739,7 @@ export const requestsQuota: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<RequestsQuotaRequest>,
-  output: __S(2320, __c145, 0) as any as S.Schema<RequestsQuotaResponse>,
+  output: __S(2336, __c146, 0) as any as S.Schema<RequestsQuotaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6706,7 +6865,7 @@ export const updateRequest: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<UpdateRequestRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<UpdateRequestResponse>,
+  output: __S(864, __c54, 0) as any as S.Schema<UpdateRequestResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6742,7 +6901,7 @@ export const updateRequestMessage: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<UpdateRequestMessageRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<UpdateRequestMessageResponse>,
+  output: __S(1280, __c80, 0) as any as S.Schema<UpdateRequestMessageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6760,7 +6919,7 @@ export const updateRequestPriority: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<UpdateRequestPriorityRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<UpdateRequestPriorityResponse>,
+  output: __S(864, __c54, 0) as any as S.Schema<UpdateRequestPriorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6796,7 +6955,7 @@ export const updateThreatSignalsSkillsTagCategory: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<UpdateThreatSignalsSkillsTagCategoryRequest>,
-  output: __S(1520, __c95, 0) as any as S.Schema<UpdateThreatSignalsSkillsTagCategoryResponse>,
+  output: __S(1536, __c96, 0) as any as S.Schema<UpdateThreatSignalsSkillsTagCategoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7739,13 +7898,16 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          articles: __S(576, __c36, 0),
           categoryId: S.String.pipe(T.Body("category_id")),
           categoryName: S.String.pipe(T.Body("category_name")),
           createdAt: S.String.pipe(T.Body("created_at")),
           curatedFeedId: S.String.pipe(T.Body("curated_feed_id")),
           displayName: S.String.pipe(T.Body("display_name")),
           enabled: S.Boolean,
+          issues: __S(578, __c36, 2),
           lastPolledAt: S.String.pipe(T.Body("last_polled_at")),
+          poll: __S(579, __c36, 3),
           pollIntervalS: S.Number.pipe(T.Body("poll_interval_s")),
           sourceType: S.String.pipe(T.Body("source_type")),
           status: S.String,
@@ -7759,6 +7921,33 @@ function __c35(j: number): any {
   }
 }
 function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lastFetchedAt: S.String.pipe(T.Body("last_fetched_at")),
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "CreateThreatSignalsFeedResponseArticles" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "CreateThreatSignalsFeedResponseIssuesItem" });
+    case 2:
+      return S.Array(__S(577, __c36, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          consecutiveFailures: S.Number.pipe(T.Body("consecutive_failures")),
+          lastSuccessAt: S.String.pipe(T.Body("last_success_at")),
+        }),
+      ).annotate({ identifier: "CreateThreatSignalsFeedResponsePoll" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7780,7 +7969,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateThreatSignalsSkillRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7799,7 +7988,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateThreatSignalsSkillResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7818,7 +8007,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteRequestRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -7826,7 +8015,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7854,7 +8043,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateBinaryStorageResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7874,7 +8063,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteRequestAssetRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7894,7 +8083,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteRequestMessageRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7913,7 +8102,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteRequestPriorityRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7936,7 +8125,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteScanConfigResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7955,7 +8144,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventCategoryRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7965,7 +8154,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventCategoryResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7984,7 +8173,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventEventTagRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8003,7 +8192,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventRelateRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8029,7 +8218,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventsDatasetResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8048,7 +8237,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventsQueryRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8067,7 +8256,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventsTagRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8090,7 +8279,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CreateRequestRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8112,7 +8301,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateRequestResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8131,7 +8320,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DeleteThreatEventsTagsCategoryRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8151,7 +8340,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DeleteThreatSignalsArticlesTagRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8168,9 +8357,30 @@ function __c56(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteThreatSignalsFeedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          categoryId: S.String.pipe(T.Body("category_id")),
+          categoryName: S.String.pipe(T.Body("category_name")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          curatedFeedId: S.String.pipe(T.Body("curated_feed_id")),
+          displayName: S.String.pipe(T.Body("display_name")),
+          enabled: S.Boolean,
+          lastPolledAt: S.String.pipe(T.Body("last_polled_at")),
+          pollIntervalS: S.Number.pipe(T.Body("poll_interval_s")),
+          sourceType: S.String.pipe(T.Body("source_type")),
+          status: S.String,
+          subscribedAt: S.String.pipe(T.Body("subscribed_at")),
+          taggingEnabled: S.Boolean.pipe(T.Body("tagging_enabled")),
+          title: S.String,
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+          url: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteThreatSignalsFeedResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8189,7 +8399,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DeleteThreatSignalsSkillRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8214,7 +8424,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "EditThreatEventsQueryRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["value", "confidence", "tlp"]]));
@@ -8237,12 +8447,12 @@ function __c59(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           tagUuid: S.String.pipe(T.Label("tag_uuid")),
-          activeDuration: S.optional(__S(944, __c59, 0)),
-          actorCategory: S.optional(__S(945, __c59, 1)),
+          activeDuration: S.optional(__S(960, __c60, 0)),
+          actorCategory: S.optional(__S(961, __c60, 1)),
           aliases: S.optional(__S(481, __c30, 1)),
           aliasGroupNames: S.optional(__S(32, __c2, 0)),
           aliasGroupNamesInternal: S.optional(__S(32, __c2, 0)),
-          attributionOrganization: S.optional(__S(946, __c59, 2)),
+          attributionOrganization: S.optional(__S(962, __c60, 2)),
           categoryUuid: S.optional(S.String),
           confidence: S.optional(S.Number),
           dateOfDiscovery: S.optional(S.String),
@@ -8252,12 +8462,12 @@ function __c59(j: number): any {
           internalAliases: S.optional(__S(481, __c30, 1)),
           internalDescription: S.optional(S.String),
           lastSeen: S.optional(S.String),
-          motive: S.optional(__S(947, __c59, 3)),
-          opsecLevel: S.optional(__S(948, __c59, 4)),
-          originCountryISO: S.optional(__S(949, __c59, 5)),
-          priority: S.optional(__S(950, __c59, 6)),
+          motive: S.optional(__S(963, __c60, 3)),
+          opsecLevel: S.optional(__S(964, __c60, 4)),
+          originCountryISO: S.optional(__S(965, __c60, 5)),
+          priority: S.optional(__S(966, __c60, 6)),
           properties: S.optional(__S(64, __c4, 0)),
-          sophisticationLevel: S.optional(__S(951, __c59, 7)),
+          sophisticationLevel: S.optional(__S(967, __c60, 7)),
           tlp: S.optional(S.String),
           value: S.optional(S.String),
         })
@@ -8272,7 +8482,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "EditThreatEventsTagRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8294,7 +8504,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "EditThreatEventsTagsCategoryRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8316,7 +8526,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          bulletPoints: __S(1008, __c63, 0).pipe(T.Body("bullet_points")),
+          bulletPoints: __S(1024, __c64, 0).pipe(T.Body("bullet_points")),
           contentR2Key: S.String.pipe(T.Body("content_r2_key")),
           feedDisplayName: S.String.pipe(T.Body("feed_display_name")),
           feedId: S.String.pipe(T.Body("feed_id")),
@@ -8331,7 +8541,7 @@ function __c61(j: number): any {
           sourceCount: S.Number.pipe(T.Body("source_count")),
           summary: S.String,
           summaryR2Key: S.String.pipe(T.Body("summary_r2_key")),
-          tags: __S(993, __c62, 1),
+          tags: __S(1009, __c63, 1),
           title: S.String,
           skillVersion: S.optional(S.NullOr(S.String).pipe(T.Body("skill_version"))),
           tagSkillVersion: S.optional(S.NullOr(S.String).pipe(T.Body("tag_skill_version"))),
@@ -8339,7 +8549,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "EditThreatSignalsArticleResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8351,10 +8561,10 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "EditThreatSignalsArticleResponseTagsItem" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
+      return S.Array(__S(1008, __c63, 0));
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8366,7 +8576,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "EditThreatSignalsArticleResponseBulletPoints" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8391,7 +8601,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "EditThreatSignalsFeedRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8415,7 +8625,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "EditThreatSignalsSkillRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8437,13 +8647,13 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1073, __c67, 1).pipe(T.EnvelopePayload()),
+          result: __S(1089, __c68, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRequestAssetResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8456,10 +8666,10 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "RequestsAssetsCreateResultItem" });
     case 1:
-      return S.Array(__S(1072, __c67, 0));
+      return S.Array(__S(1088, __c68, 0));
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8480,12 +8690,12 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tagSkillVersion: S.String.pipe(T.Body("tag_skill_version")),
-          tags: __S(993, __c62, 1),
+          tags: __S(1009, __c63, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GenerateThreatSignalsArticlesTagResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8504,7 +8714,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GetBinaryStorageRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8523,7 +8733,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetRequestRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8558,17 +8768,17 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "RequestsMessageGetResultItem" });
     case 2:
-      return S.Array(__S(1137, __c71, 1));
+      return S.Array(__S(1153, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1138, __c71, 2).pipe(T.EnvelopePayload()),
+          result: __S(1154, __c72, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRequestMessageResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8587,7 +8797,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetRequestPriorityRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8607,11 +8817,11 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetRequestsAssetRequest" });
     case 1:
       return S.suspend(() =>
-        __S(1073, __c67, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1089, __c68, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRequestsAssetResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8637,16 +8847,16 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "ScansResultsGetResponse1111Item" });
     case 2:
-      return S.Array(__S(1185, __c74, 1));
+      return S.Array(__S(1201, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          "1_1_1_1": __S(1186, __c74, 2).pipe(T.Body("1.1.1.1")),
+          "1_1_1_1": __S(1202, __c75, 2).pipe(T.Body("1.1.1.1")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetScanResultResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8665,7 +8875,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetThreatEventRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8684,7 +8894,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetThreatEventCategoryRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8703,7 +8913,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetThreatEventDatasetRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8723,7 +8933,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "CreateRequestMessageRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8738,7 +8948,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "CreateRequestMessageResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8769,7 +8979,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetThreatEventRawResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8789,7 +8999,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetThreatEventsDatasetsEventRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8816,15 +9026,15 @@ function __c82(j: number): any {
           uuid: S.String,
           value: S.String,
           datasetId: S.optional(S.NullOr(S.String)),
-          relatedEvents: S.optional(S.NullOr(__S(1329, __c83, 1))),
+          relatedEvents: S.optional(S.NullOr(__S(1345, __c84, 1))),
           relatedEventsHasMore: S.optional(S.NullOr(S.Boolean)),
-          tags: S.optional(S.NullOr(__S(1331, __c83, 3))),
+          tags: S.optional(S.NullOr(__S(1347, __c84, 3))),
           tlp: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetThreatEventsIndicatorsByDatasetResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8835,7 +9045,7 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "GetThreatEventsIndicatorsByDatasetResponseRelatedEventsItem" });
     case 1:
-      return S.Array(__S(1328, __c83, 0));
+      return S.Array(__S(1344, __c84, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8846,10 +9056,10 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "GetThreatEventsIndicatorsByDatasetResponseTagsItem" });
     case 3:
-      return S.Array(__S(1330, __c83, 2));
+      return S.Array(__S(1346, __c84, 2));
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8868,7 +9078,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetThreatEventsQueryRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8888,8 +9098,46 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          failed: S.Number,
+          notRecorded: S.Number.pipe(T.Body("not_recorded")),
+          pending: S.Number,
+          running: S.Number,
+          skipped: S.Number,
+          succeeded: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "GetThreatSignalsArticleResponseProcessingCounts" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          counts: __S(1377, __c86, 1),
+          finishedAt: S.String.pipe(T.Body("finished_at")),
+          startedAt: S.String.pipe(T.Body("started_at")),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "GetThreatSignalsArticleResponseProcessingStagesContent" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(1378, __c86, 2),
+          enrichment: __S(1378, __c86, 2),
+          indicators: __S(1378, __c86, 2),
+        }),
+      ).annotate({ identifier: "GetThreatSignalsArticleResponseProcessingStages" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          counts: __S(1377, __c86, 1),
+          done: S.Boolean,
+          stages: __S(1379, __c86, 3),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }),
+      ).annotate({ identifier: "GetThreatSignalsArticleResponseProcessing" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
-          bulletPoints: __S(1008, __c63, 0).pipe(T.Body("bullet_points")),
+          bulletPoints: __S(1024, __c64, 0).pipe(T.Body("bullet_points")),
           contentR2Key: S.String.pipe(T.Body("content_r2_key")),
           feedDisplayName: S.String.pipe(T.Body("feed_display_name")),
           feedId: S.String.pipe(T.Body("feed_id")),
@@ -8897,16 +9145,17 @@ function __c85(j: number): any {
           indicatorExtractionStatus: S.String.pipe(T.Body("indicator_extraction_status")),
           link: S.String,
           metadata: __S(64, __c4, 0),
+          processing: __S(1380, __c86, 4),
           publishedAt: S.String.pipe(T.Body("published_at")),
           read: S.Boolean,
           readAt: S.String.pipe(T.Body("read_at")),
-          relevance: __S(1378, __c86, 2),
+          relevance: __S(1394, __c87, 2),
           relevanceCoverage: S.String.pipe(T.Body("relevance_coverage")),
           severity: S.String,
           sourceCount: S.Number.pipe(T.Body("source_count")),
           summary: S.String,
           summaryR2Key: S.String.pipe(T.Body("summary_r2_key")),
-          tags: __S(993, __c62, 1),
+          tags: __S(1009, __c63, 1),
           title: S.String,
           skillVersion: S.optional(S.NullOr(S.String).pipe(T.Body("skill_version"))),
           tagSkillVersion: S.optional(S.NullOr(S.String).pipe(T.Body("tag_skill_version"))),
@@ -8914,7 +9163,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsArticleResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8925,18 +9174,18 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "GetThreatSignalsArticleResponseRelevancePirsItem" });
     case 1:
-      return S.Array(__S(1376, __c86, 0));
+      return S.Array(__S(1392, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           band: S.String,
           pirId: S.String.pipe(T.Body("pir_id")),
-          pirs: __S(1377, __c86, 1),
+          pirs: __S(1393, __c87, 1),
         }),
       ).annotate({ identifier: "GetThreatSignalsArticleResponseRelevance" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8956,7 +9205,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsArticlesContentRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8980,7 +9229,7 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           articleId: S.String.pipe(T.Body("article_id")),
-          customOutput: __S(1409, __c88, 1).pipe(T.Body("custom_output")),
+          customOutput: __S(1425, __c89, 1).pipe(T.Body("custom_output")),
           customOutputParseStatus: S.String.pipe(T.Body("custom_output_parse_status")),
           customOutputValidationStatus: S.String.pipe(T.Body("custom_output_validation_status")),
           customSkillVersion: S.String.pipe(T.Body("custom_skill_version")),
@@ -8990,7 +9239,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsArticlesSkillOutputResponse" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9010,7 +9259,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsFeedsRawRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9031,12 +9280,12 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           feedId: S.String.pipe(T.Body("feed_id")),
-          skills: __S(1457, __c91, 1),
+          skills: __S(1473, __c92, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetThreatSignalsFeedsSkillResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9054,10 +9303,10 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "GetThreatSignalsFeedsSkillResponseSkillsItem" });
     case 1:
-      return S.Array(__S(1456, __c91, 0));
+      return S.Array(__S(1472, __c92, 0));
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9076,7 +9325,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsSkillRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9110,7 +9359,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "CreateRequestPriorityResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9129,7 +9378,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsSkillsTagCategoryRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9140,7 +9389,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetThreatSignalsSkillsTagCategoryResponse" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9184,14 +9433,14 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "ListRequestsResultItem" });
     case 2:
-      return S.Array(__S(1537, __c96, 1));
+      return S.Array(__S(1553, __c97, 1));
     case 3:
       return S.suspend(() =>
-        __S(1538, __c96, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1554, __c97, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRequestsResponse" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9218,17 +9467,17 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "ScansConfigListResultItem" });
     case 2:
-      return S.Array(__S(1553, __c97, 1));
+      return S.Array(__S(1569, __c98, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1554, __c97, 2).pipe(T.EnvelopePayload()),
+          result: __S(1570, __c98, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListScanConfigsResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9247,7 +9496,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "ListThreatEventAttackersRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9257,18 +9506,18 @@ function __c99(j: number): any {
       ).annotate({ identifier: "ThreatEventsAttackersListResponseItems" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1584, __c99, 0),
+          items: __S(1600, __c100, 0),
           type: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventAttackersResponse" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9287,7 +9536,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "ListThreatEventCategoriesRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9312,14 +9561,14 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "ThreatEventsCountriesListResultItem" });
     case 2:
-      return S.Array(__S(1633, __c102, 1));
+      return S.Array(__S(1649, __c103, 1));
     case 3:
       return S.suspend(() =>
-        __S(1634, __c102, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1650, __c103, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventCountriesResponse" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9349,7 +9598,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "ListThreatEventDatasetsResponse" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9367,7 +9616,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "ListThreatEventIndicatorTypesRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9396,7 +9645,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "ListThreatEventsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9426,7 +9675,7 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatEventsAggregateResponseAggregationsItem" });
     case 2:
-      return S.Array(__S(1697, __c106, 1));
+      return S.Array(__S(1713, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9438,14 +9687,14 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggregateBy: S.String,
-          aggregations: __S(1698, __c106, 2),
+          aggregations: __S(1714, __c107, 2),
           total: S.Number,
-          dateRange: S.optional(S.NullOr(__S(1699, __c106, 3))),
+          dateRange: S.optional(S.NullOr(__S(1715, __c107, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsAggregateResponse" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9466,7 +9715,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateScanConfigRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9480,7 +9729,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "CreateScanConfigResponse" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9498,7 +9747,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "ListThreatEventsCategoriesCatalogRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9537,20 +9786,20 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatEventsGraphResponseEdgesItem" });
     case 2:
-      return S.Array(__S(1761, __c110, 1));
+      return S.Array(__S(1777, __c111, 1));
     case 3:
       return S.Array(__S(64, __c4, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          edges: __S(1762, __c110, 2),
+          edges: __S(1778, __c111, 2),
           node: __S(64, __c4, 0),
-          nodes: __S(1763, __c110, 3),
+          nodes: __S(1779, __c111, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsGraphResponse" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9586,7 +9835,7 @@ function __c111(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1584, __c99, 0),
+          items: __S(1600, __c100, 0),
           type: S.String,
         }),
       ).annotate({
@@ -9596,8 +9845,8 @@ function __c111(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          datasetId: __S(1584, __c99, 0),
-          shardId: __S(1584, __c99, 0),
+          datasetId: __S(1600, __c100, 0),
+          shardId: __S(1600, __c100, 0),
         }),
       ).annotate({
         identifier:
@@ -9606,7 +9855,7 @@ function __c111(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(1778, __c111, 2),
+          properties: __S(1794, __c112, 2),
           type: S.String,
         }),
       ).annotate({
@@ -9616,7 +9865,7 @@ function __c111(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1779, __c111, 3),
+          items: __S(1795, __c112, 3),
           type: S.String,
         }),
       ).annotate({
@@ -9626,10 +9875,10 @@ function __c111(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          complete: __S(1584, __c99, 0),
-          failedDatasets: __S(1777, __c111, 1),
-          failedShards: __S(1780, __c111, 4),
-          warnings: __S(1777, __c111, 1),
+          complete: __S(1600, __c100, 0),
+          failedDatasets: __S(1793, __c112, 1),
+          failedShards: __S(1796, __c112, 4),
+          warnings: __S(1793, __c112, 1),
         }),
       ).annotate({
         identifier: "ListThreatEventsIndicatorsResponsePropertiesCompletenessProperties",
@@ -9637,14 +9886,14 @@ function __c111(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(1781, __c111, 5),
+          properties: __S(1797, __c112, 5),
           type: S.String,
         }),
       ).annotate({ identifier: "ListThreatEventsIndicatorsResponsePropertiesCompleteness" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1794, __c112, 2),
+          items: __S(1810, __c113, 2),
           type: S.String,
         }),
       ).annotate({ identifier: "ListThreatEventsIndicatorsResponsePropertiesIndicators" });
@@ -9670,13 +9919,13 @@ function __c111(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          count: __S(1584, __c99, 0),
-          cursor: __S(1784, __c111, 8),
-          hasMore: __S(1785, __c111, 9).pipe(T.Body("has_more")),
-          page: __S(1584, __c99, 0),
-          perPage: __S(1584, __c99, 0).pipe(T.Body("per_page")),
-          totalCount: __S(1784, __c111, 8).pipe(T.Body("total_count")),
-          totalCountIsExact: __S(1785, __c111, 9).pipe(T.Body("total_count_is_exact")),
+          count: __S(1600, __c100, 0),
+          cursor: __S(1800, __c112, 8),
+          hasMore: __S(1801, __c112, 9).pipe(T.Body("has_more")),
+          page: __S(1600, __c100, 0),
+          perPage: __S(1600, __c100, 0).pipe(T.Body("per_page")),
+          totalCount: __S(1800, __c112, 8).pipe(T.Body("total_count")),
+          totalCountIsExact: __S(1801, __c112, 9).pipe(T.Body("total_count_is_exact")),
         }),
       ).annotate({
         identifier: "ListThreatEventsIndicatorsResponsePropertiesPaginationProperties",
@@ -9684,28 +9933,28 @@ function __c111(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(1786, __c111, 10),
+          properties: __S(1802, __c112, 10),
           type: S.String,
         }),
       ).annotate({ identifier: "ListThreatEventsIndicatorsResponsePropertiesPagination" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          completeness: __S(1782, __c111, 6),
-          indicators: __S(1783, __c111, 7),
-          pagination: __S(1787, __c111, 11),
+          completeness: __S(1798, __c112, 6),
+          indicators: __S(1799, __c112, 7),
+          pagination: __S(1803, __c112, 11),
         }),
       ).annotate({ identifier: "ListThreatEventsIndicatorsResponseProperties" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(1788, __c111, 12),
+          properties: __S(1804, __c112, 12),
           type: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsIndicatorsResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9719,26 +9968,26 @@ function __c112(j: number): any {
         identifier: "ListThreatEventsIndicatorsResponsePropertiesIndicatorsItemsSourcesItem",
       });
     case 1:
-      return S.Array(__S(1792, __c112, 0));
+      return S.Array(__S(1808, __c113, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
           indicatorType: S.String,
-          sources: __S(1793, __c112, 1),
+          sources: __S(1809, __c113, 1),
           updatedAt: S.String,
           uuid: S.String,
           value: S.String,
           datasetId: S.optional(S.NullOr(S.String)),
-          relatedEvents: S.optional(S.NullOr(__S(1329, __c83, 1))),
+          relatedEvents: S.optional(S.NullOr(__S(1345, __c84, 1))),
           relatedEventsHasMore: S.optional(S.NullOr(S.Boolean)),
-          tags: S.optional(S.NullOr(__S(1331, __c83, 3))),
+          tags: S.optional(S.NullOr(__S(1347, __c84, 3))),
           tlp: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListThreatEventsIndicatorsResponsePropertiesIndicatorsItems" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9770,19 +10019,19 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatEventsIndicatorsAggregateResponseAggregationsItem" });
     case 2:
-      return S.Array(__S(1809, __c113, 1));
+      return S.Array(__S(1825, __c114, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           aggregateBy: S.String,
-          aggregations: __S(1810, __c113, 2),
+          aggregations: __S(1826, __c114, 2),
           failedDatasets: S.Number,
           total: S.Number,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsIndicatorsAggregateResponse" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9805,17 +10054,17 @@ function __c114(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsIndicatorsByDatasetRequest" });
     case 1:
-      return S.Array(__S(1794, __c112, 2));
+      return S.Array(__S(1810, __c113, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          indicators: __S(1825, __c114, 1),
-          pagination: __S(1840, __c115, 0),
+          indicators: __S(1841, __c115, 1),
+          pagination: __S(1856, __c116, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsIndicatorsByDatasetResponse" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9828,7 +10077,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "ListThreatEventsIndicatorsByDatasetResponsePagination" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9847,7 +10096,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "ListThreatEventsIndicatorsByDatasetTagsRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9866,7 +10115,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "ListThreatEventsIndicatorsTypesRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9884,7 +10133,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ListThreatEventsQueriesRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9911,7 +10160,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "ListThreatEventsRelationshipsRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9994,17 +10243,17 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatEventsTagsResponseTagsItem" });
     case 2:
-      return S.Array(__S(1921, __c120, 1));
+      return S.Array(__S(1937, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(1840, __c115, 0),
-          tags: __S(1922, __c120, 2),
+          pagination: __S(1856, __c116, 0),
+          tags: __S(1938, __c121, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsTagsResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10031,7 +10280,7 @@ function __c121(j: number): any {
           indicators: S.optional(__S(50, __c3, 2)),
           indicatorType: S.optional(S.String),
           insight: S.optional(S.String),
-          source: S.optional(__S(1936, __c121, 0)),
+          source: S.optional(__S(1952, __c122, 0)),
           tags: S.optional(__S(32, __c2, 0)),
           targetCountry: S.optional(S.String),
           targetIndustry: S.optional(S.String),
@@ -10047,7 +10296,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CreateThreatEventRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -10072,9 +10321,9 @@ function __c122(j: number): any {
           numReferences: S.Number,
           rawId: S.String,
           referenced: __S(32, __c2, 0),
-          referencedIds: __S(1952, __c122, 0),
+          referencedIds: __S(1968, __c123, 0),
           references: __S(32, __c2, 0),
-          referencesIds: __S(1952, __c122, 0),
+          referencesIds: __S(1968, __c123, 0),
           tags: __S(32, __c2, 0),
           targetCountry: S.String,
           targetCountryAlpha3: S.String,
@@ -10087,7 +10336,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "CreateThreatEventResponse" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10116,16 +10365,16 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatEventsTagsCategoriesResponseCategoriesItem" });
     case 2:
-      return S.Array(__S(1969, __c123, 1));
+      return S.Array(__S(1985, __c124, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(1970, __c123, 2),
+          categories: __S(1986, __c124, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsTagsCategoriesResponse" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10150,7 +10399,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ListThreatEventsTagsIndicatorsRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10161,26 +10410,26 @@ function __c125(j: number): any {
           uuid: S.String,
           value: S.String,
           datasetId: S.optional(S.NullOr(S.String)),
-          relatedEvents: S.optional(S.NullOr(__S(1329, __c83, 1))),
+          relatedEvents: S.optional(S.NullOr(__S(1345, __c84, 1))),
           relatedEventsHasMore: S.optional(S.NullOr(S.Boolean)),
-          tags: S.optional(S.NullOr(__S(1331, __c83, 3))),
+          tags: S.optional(S.NullOr(__S(1347, __c84, 3))),
           tlp: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListThreatEventsTagsIndicatorsResponseIndicatorsItem" });
     case 1:
-      return S.Array(__S(2000, __c125, 0));
+      return S.Array(__S(2016, __c126, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          indicators: __S(2001, __c125, 1),
-          pagination: __S(1840, __c115, 0),
+          indicators: __S(2017, __c126, 1),
+          pagination: __S(1856, __c116, 0),
           failedShardCount: S.optional(S.NullOr(S.Number)),
           partialResults: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatEventsTagsIndicatorsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10205,7 +10454,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ListThreatEventsTagsIndicatorsByDatasetRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10224,7 +10473,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "ListThreatEventsTargetIndustriesByDatasetRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10242,7 +10491,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ListThreatEventsTargetIndustriesCatalogRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10261,7 +10510,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "ListThreatEventTargetIndustriesRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10270,7 +10519,7 @@ function __c130(j: number): any {
           articleId: S.optional(__S(32, __c2, 0).pipe(T.Query("article_id"))),
           cursor: S.optional(S.String.pipe(T.Query())),
           feedCategory: S.optional(S.String.pipe(T.Query("feed_category"))),
-          feedCategoryId: S.optional(__S(2096, __c131, 0).pipe(T.Query("feed_category_id"))),
+          feedCategoryId: S.optional(__S(2112, __c132, 0).pipe(T.Query("feed_category_id"))),
           feedId: S.optional(__S(32, __c2, 0).pipe(T.Query("feed_id"))),
           fetchedAfter: S.optional(S.String.pipe(T.Query("fetched_after"))),
           fetchedBefore: S.optional(S.String.pipe(T.Query("fetched_before"))),
@@ -10282,7 +10531,7 @@ function __c130(j: number): any {
           publishedBefore: S.optional(S.String.pipe(T.Query("published_before"))),
           read: S.optional(S.Boolean.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          severity: S.optional(__S(2096, __c131, 0).pipe(T.Query())),
+          severity: S.optional(__S(2112, __c132, 0).pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           sourceType: S.optional(S.String.pipe(T.Query("source_type"))),
           tag: S.optional(S.String.pipe(T.Query())),
@@ -10303,6 +10552,15 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          content: S.String,
+          done: S.Boolean,
+          enrichment: S.String,
+          indicators: S.String,
+        }),
+      ).annotate({ identifier: "ListThreatSignalsArticlesResponseArticlesItemProcessing" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           datasetId: S.String.pipe(T.Body("dataset_id")),
           eventId: S.String.pipe(T.Body("event_id")),
@@ -10310,23 +10568,24 @@ function __c130(j: number): any {
           feedId: S.String.pipe(T.Body("feed_id")),
           fetchedAt: S.String.pipe(T.Body("fetched_at")),
           link: S.String,
+          processing: __S(2097, __c131, 1),
           publishedAt: S.String.pipe(T.Body("published_at")),
           read: S.Boolean,
           readAt: S.String.pipe(T.Body("read_at")),
-          relevance: __S(1378, __c86, 2),
+          relevance: __S(1394, __c87, 2),
           relevanceCoverage: S.String.pipe(T.Body("relevance_coverage")),
           severity: S.String,
           summary: S.String,
-          tags: __S(993, __c62, 1),
+          tags: __S(1009, __c63, 1),
           title: S.String,
         }),
       ).annotate({ identifier: "ListThreatSignalsArticlesResponseArticlesItem" });
-    case 2:
-      return S.Array(__S(2081, __c130, 1));
     case 3:
+      return S.Array(__S(2098, __c131, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          articles: __S(2082, __c130, 2),
+          articles: __S(2099, __c131, 3),
           hasMore: S.Boolean.pipe(T.Body("has_more")),
           nextCursor: S.String.pipe(T.Body("next_cursor")),
           totalCount: S.Number.pipe(T.Body("total_count")),
@@ -10335,13 +10594,13 @@ function __c130(j: number): any {
       ).annotate({ identifier: "ListThreatSignalsArticlesResponse" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10366,16 +10625,16 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatSignalsCategoriesResponseCategoriesItem" });
     case 2:
-      return S.Array(__S(2113, __c132, 1));
+      return S.Array(__S(2129, __c133, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(2114, __c132, 2),
+          categories: __S(2130, __c133, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatSignalsCategoriesResponse" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10403,13 +10662,16 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          articles: __S(576, __c36, 0),
           categoryId: S.String.pipe(T.Body("category_id")),
           categoryName: S.String.pipe(T.Body("category_name")),
           createdAt: S.String.pipe(T.Body("created_at")),
           curatedFeedId: S.String.pipe(T.Body("curated_feed_id")),
           displayName: S.String.pipe(T.Body("display_name")),
           enabled: S.Boolean,
+          issues: __S(578, __c36, 2),
           lastPolledAt: S.String.pipe(T.Body("last_polled_at")),
+          poll: __S(579, __c36, 3),
           pollIntervalS: S.Number.pipe(T.Body("poll_interval_s")),
           sourceType: S.String.pipe(T.Body("source_type")),
           status: S.String,
@@ -10421,14 +10683,14 @@ function __c133(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatSignalsFeedsResponseFeedsItem" });
     case 2:
-      return S.Array(__S(2129, __c133, 1));
+      return S.Array(__S(2145, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           customFeedCount: S.Number.pipe(T.Body("custom_feed_count")),
           customFeedLimit: S.Number.pipe(T.Body("custom_feed_limit")),
-          feeds: __S(2130, __c133, 2),
+          feeds: __S(2146, __c134, 2),
           page: S.Number,
           perPage: S.Number.pipe(T.Body("per_page")),
           totalCount: S.Number.pipe(T.Body("total_count")),
@@ -10436,7 +10698,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ListThreatSignalsFeedsResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10473,7 +10735,7 @@ function __c134(j: number): any {
         }),
       ).annotate({ identifier: "ListThreatSignalsIndicatorsResponseIndicatorsItem" });
     case 2:
-      return S.Array(__S(2145, __c134, 1));
+      return S.Array(__S(2161, __c135, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10489,13 +10751,13 @@ function __c134(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          indicators: __S(2146, __c134, 2),
-          pagination: __S(2147, __c134, 3),
+          indicators: __S(2162, __c135, 2),
+          pagination: __S(2163, __c135, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatSignalsIndicatorsResponse" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10518,7 +10780,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "CreateThreatEventCategoryRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10533,7 +10795,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CreateThreatEventCategoryResponse" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10558,13 +10820,13 @@ function __c137(j: number): any {
           customSkillsAvailable: S.Boolean.pipe(T.Body("custom_skills_available")),
           page: S.Number,
           perPage: S.Number.pipe(T.Body("per_page")),
-          skills: __S(1457, __c91, 1),
+          skills: __S(1473, __c92, 1),
           totalCount: S.Number.pipe(T.Body("total_count")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatSignalsSkillsResponse" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10586,7 +10848,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "PatchScanConfigRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10611,7 +10873,7 @@ function __c139(j: number): any {
           indicator: S.optional(S.String),
           indicatorType: S.optional(S.String),
           insight: S.optional(S.String),
-          raw: S.optional(__S(2224, __c139, 0)),
+          raw: S.optional(__S(2240, __c140, 0)),
           targetCountry: S.optional(S.String),
           targetIndustry: S.optional(S.String),
           tlp: S.optional(S.String),
@@ -10627,7 +10889,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "PatchThreatEventRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10651,7 +10913,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "PatchThreatEventCategoryRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10672,7 +10934,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "PatchThreatEventDatasetRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10702,7 +10964,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "PatchThreatEventRawResponse" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10729,18 +10991,18 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "PollThreatSignalsFeedResponseFeedsItem" });
     case 2:
-      return S.Array(__S(2289, __c143, 1));
+      return S.Array(__S(2305, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           errors: S.Number,
-          feeds: __S(2290, __c143, 2),
+          feeds: __S(2306, __c144, 2),
           triggered: S.Number,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PollThreatSignalsFeedResponse" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10758,7 +11020,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "QuotaRequestPriorityRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10773,7 +11035,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "QuotaRequestPriorityResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10804,7 +11066,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "RawThreatEventDatasetResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10823,9 +11085,9 @@ function __c147(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.NullOr(__S(2096, __c131, 0))),
-          status: S.optional(S.NullOr(__S(2096, __c131, 0))),
-          tlp: S.optional(S.NullOr(__S(2096, __c131, 0))),
+          priority: S.optional(S.NullOr(__S(2112, __c132, 0))),
+          status: S.optional(S.NullOr(__S(2112, __c132, 0))),
+          tlp: S.optional(S.NullOr(__S(2112, __c132, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "RequestsConstantsResponse" });
   }

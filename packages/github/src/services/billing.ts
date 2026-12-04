@@ -317,6 +317,18 @@ export interface BillingAiCreditUsageReportOrgUsageItemsItem {
   netQuantity: number;
   /** Net amount of the usage line item. */
   netAmount: number;
+  /** Raw input tokens, without pricing or discount adjustments. */
+  tokenInput?: number | undefined;
+  /** Raw output tokens, without pricing or discount adjustments. */
+  tokenOutput?: number | undefined;
+  /** Raw image input tokens, without pricing or discount adjustments. */
+  tokenImageInput?: number | undefined;
+  /** Raw image output tokens, without pricing or discount adjustments. */
+  tokenImageOutput?: number | undefined;
+  /** Raw cache read tokens, without pricing or discount adjustments. */
+  tokenCacheRead?: number | undefined;
+  /** Raw cache creation tokens, excluding extended cache creation. */
+  tokenCacheWrite?: number | undefined;
 }
 export type BillingAiCreditUsageReportOrgUsageItemsList =
   Array<BillingAiCreditUsageReportOrgUsageItemsItem>;
@@ -378,10 +390,32 @@ export interface GetGithubBillingPremiumRequestUsageReportOrgRequest {
   product?: string | undefined;
 }
 export type BillingPremiumRequestUsageReportOrgTimePeriod = BillingAiCreditUsageReportOrgTimePeriod;
-export type BillingPremiumRequestUsageReportOrgUsageItemsItem =
-  BillingAiCreditUsageReportOrgUsageItemsItem;
+export interface BillingPremiumRequestUsageReportOrgUsageItemsItem {
+  /** Product name. */
+  product: string;
+  /** SKU name. */
+  sku: string;
+  /** Model name. */
+  model: string;
+  /** Unit type of the usage line item. */
+  unitType: string;
+  /** Price per unit of the usage line item. */
+  pricePerUnit: number;
+  /** Gross quantity of the usage line item. */
+  grossQuantity: number;
+  /** Gross amount of the usage line item. */
+  grossAmount: number;
+  /** Discount quantity of the usage line item. */
+  discountQuantity: number;
+  /** Discount amount of the usage line item. */
+  discountAmount: number;
+  /** Net quantity of the usage line item. */
+  netQuantity: number;
+  /** Net amount of the usage line item. */
+  netAmount: number;
+}
 export type BillingPremiumRequestUsageReportOrgUsageItemsList =
-  Array<BillingAiCreditUsageReportOrgUsageItemsItem>;
+  Array<BillingPremiumRequestUsageReportOrgUsageItemsItem>;
 export interface BillingPremiumRequestUsageReportOrg {
   timePeriod: BillingAiCreditUsageReportOrgTimePeriod;
   /** The unique identifier of the organization. */
@@ -411,9 +445,9 @@ export interface GetGithubBillingPremiumRequestUsageReportUserRequest {
 export type BillingPremiumRequestUsageReportUserTimePeriod =
   BillingAiCreditUsageReportOrgTimePeriod;
 export type BillingPremiumRequestUsageReportUserUsageItemsItem =
-  BillingAiCreditUsageReportOrgUsageItemsItem;
+  BillingPremiumRequestUsageReportOrgUsageItemsItem;
 export type BillingPremiumRequestUsageReportUserUsageItemsList =
-  Array<BillingAiCreditUsageReportOrgUsageItemsItem>;
+  Array<BillingPremiumRequestUsageReportOrgUsageItemsItem>;
 export interface BillingPremiumRequestUsageReportUser {
   timePeriod: BillingAiCreditUsageReportOrgTimePeriod;
   /** The unique identifier of the user. */
@@ -750,7 +784,7 @@ export const getGithubBillingAiCreditUsageReportOrg: API.OperationMethod<
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<GetGithubBillingAiCreditUsageReportOrgRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<BillingAiCreditUsageReportOrg>,
+  output: __S(81, __c10, 1) as any as S.Schema<BillingAiCreditUsageReportOrg>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -767,8 +801,8 @@ export const getGithubBillingAiCreditUsageReportUser: API.OperationMethod<
   GetGithubBillingAiCreditUsageReportUserError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetGithubBillingAiCreditUsageReportUserRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<BillingAiCreditUsageReportUser>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetGithubBillingAiCreditUsageReportUserRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<BillingAiCreditUsageReportUser>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -785,8 +819,8 @@ export const getGithubBillingPremiumRequestUsageReportOrg: API.OperationMethod<
   GetGithubBillingPremiumRequestUsageReportOrgError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetGithubBillingPremiumRequestUsageReportOrgRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<BillingPremiumRequestUsageReportOrg>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetGithubBillingPremiumRequestUsageReportOrgRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<BillingPremiumRequestUsageReportOrg>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -804,11 +838,11 @@ export const getGithubBillingPremiumRequestUsageReportUser: API.OperationMethod<
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    136,
-    __c17,
+    128,
+    __c16,
     0,
   ) as any as S.Schema<GetGithubBillingPremiumRequestUsageReportUserRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<BillingPremiumRequestUsageReportUser>,
+  output: __S(129, __c16, 1) as any as S.Schema<BillingPremiumRequestUsageReportUser>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -825,8 +859,8 @@ export const getGithubBillingUsageReportOrg: API.OperationMethod<
   GetGithubBillingUsageReportOrgError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetGithubBillingUsageReportOrgRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<BillingUsageReport>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetGithubBillingUsageReportOrgRequest>,
+  output: __S(139, __c17, 3) as any as S.Schema<BillingUsageReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -843,8 +877,8 @@ export const getGithubBillingUsageReportUser: API.OperationMethod<
   GetGithubBillingUsageReportUserError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetGithubBillingUsageReportUserRequest>,
-  output: __S(155, __c19, 3) as any as S.Schema<BillingUsageReportUser>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetGithubBillingUsageReportUserRequest>,
+  output: __S(147, __c18, 3) as any as S.Schema<BillingUsageReportUser>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1243,6 +1277,17 @@ function __c10(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetGithubBillingAiCreditUsageReportOrgRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timePeriod: __S(96, __c12, 0),
+          organization: S.String,
+          user: S.optional(S.String),
+          product: S.optional(S.String),
+          model: S.optional(S.String),
+          usageItems: __S(89, __c11, 1),
+        }),
+      ).annotate({ identifier: "BillingAiCreditUsageReportOrg" });
   }
 }
 function __c11(j: number): any {
@@ -1261,6 +1306,12 @@ function __c11(j: number): any {
           discountAmount: S.Number,
           netQuantity: S.Number,
           netAmount: S.Number,
+          tokenInput: S.optional(S.Number),
+          tokenOutput: S.optional(S.Number),
+          tokenImageInput: S.optional(S.Number),
+          tokenImageOutput: S.optional(S.Number),
+          tokenCacheRead: S.optional(S.Number),
+          tokenCacheWrite: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BillingAiCreditUsageReportOrgUsageItemsItem" });
     case 1:
@@ -1284,21 +1335,6 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timePeriod: __S(96, __c12, 0),
-          organization: S.String,
-          user: S.optional(S.String),
-          product: S.optional(S.String),
-          model: S.optional(S.String),
-          usageItems: __S(89, __c11, 1),
-        }),
-      ).annotate({ identifier: "BillingAiCreditUsageReportOrg" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           username: S.String.pipe(T.Label()),
           year: S.optional(S.Number.pipe(T.Query())),
           month: S.optional(S.Number.pipe(T.Query())),
@@ -1313,11 +1349,7 @@ function __c14(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetGithubBillingAiCreditUsageReportUserRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           timePeriod: __S(96, __c12, 0),
@@ -1329,7 +1361,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "BillingAiCreditUsageReportUser" });
   }
 }
-function __c16(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1349,9 +1381,42 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetGithubBillingPremiumRequestUsageReportOrgRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timePeriod: __S(96, __c12, 0),
+          organization: S.String,
+          user: S.optional(S.String),
+          product: S.optional(S.String),
+          model: S.optional(S.String),
+          usageItems: __S(121, __c15, 1),
+        }),
+      ).annotate({ identifier: "BillingPremiumRequestUsageReportOrg" });
   }
 }
-function __c17(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          product: S.String,
+          sku: S.String,
+          model: S.String,
+          unitType: S.String,
+          pricePerUnit: S.Number,
+          grossQuantity: S.Number,
+          grossAmount: S.Number,
+          discountQuantity: S.Number,
+          discountAmount: S.Number,
+          netQuantity: S.Number,
+          netAmount: S.Number,
+        }),
+      ).annotate({ identifier: "BillingPremiumRequestUsageReportOrgUsageItemsItem" });
+    case 1:
+      return S.Array(__S(120, __c15, 0));
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1370,9 +1435,19 @@ function __c17(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetGithubBillingPremiumRequestUsageReportUserRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timePeriod: __S(96, __c12, 0),
+          user: S.String,
+          product: S.optional(S.String),
+          model: S.optional(S.String),
+          usageItems: __S(121, __c15, 1),
+        }),
+      ).annotate({ identifier: "BillingPremiumRequestUsageReportUser" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1402,16 +1477,16 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "BillingUsageReportUsageItemsItem" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(137, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          usageItems: S.optional(__S(146, __c18, 2)),
+          usageItems: S.optional(__S(138, __c17, 2)),
         }),
       ).annotate({ identifier: "BillingUsageReport" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1440,11 +1515,11 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "BillingUsageReportUserUsageItemsItem" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(145, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          usageItems: S.optional(__S(154, __c19, 2)),
+          usageItems: S.optional(__S(146, __c18, 2)),
         }),
       ).annotate({ identifier: "BillingUsageReportUser" });
   }

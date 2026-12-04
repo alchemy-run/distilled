@@ -124,6 +124,7 @@ export interface FunctionHandleMetadata {
   appId?: string | undefined;
   /** The base Function ID for a variant, or the Function's own ID otherwise. */
   baseFunctionId?: string | undefined;
+  regionalBlobsEnabled?: boolean | undefined;
 }
 export interface ClassMethod {
   functionName?: string | undefined;
@@ -301,6 +302,7 @@ function __c1(j: number): any {
           supportedOutputFormats: S.optional(__S(24, __c1, 8)),
           appId: S.optional(S.String),
           baseFunctionId: S.optional(S.String),
+          regionalBlobsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FunctionHandleMetadata" });
     case 10:

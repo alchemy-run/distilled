@@ -1045,6 +1045,8 @@ export interface CollectFinVoiceCallByExternalIdRequest {
 export type AiCallResponseCallTranscriptList = Array<unknown>;
 /** Array of intent classifications for the call */
 export type AiCallResponseIntentList = Array<unknown>;
+/** The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied. */
+export type AiCallResponseData = unknown | string;
 /** Response containing information about a Fin Voice call */
 export interface AiCallResponse {
   /** The unique identifier for the external reference */
@@ -1060,15 +1062,15 @@ export interface AiCallResponse {
   /** The external call identifier from the call provider */
   external_call_id?: string | undefined;
   /** The Intercom conversation identifier, if a conversation has been created */
-  intercom_conversation_id?: string | null | undefined;
+  intercom_conversation_id?: number | null | undefined;
   /** Array of transcript entries for the call */
   call_transcript?: AiCallResponseCallTranscriptList | undefined;
   /** Summary of the call conversation, truncated to 256 characters. Empty string if no summary available. */
   call_summary?: string | undefined;
   /** Array of intent classifications for the call */
   intent?: AiCallResponseIntentList | undefined;
-  /** The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied. */
-  data?: unknown | undefined;
+  /** The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied. */
+  data?: AiCallResponseData | undefined;
 }
 export interface CollectFinVoiceCallByIdRequest {
   /** The external reference ID */
@@ -2950,9 +2952,9 @@ export interface CreateDataConnectorRequest {
   headers?: CreateDataConnectorRequestHeadersList | undefined;
   /** Input parameters accepted by the connector. */
   data_inputs?: CreateDataConnectorRequestDataInputsList | undefined;
-  /** Whether the connector requires customer authentication before executing. Defaults to false. */
+  /** Whether the connector requires OTP verification before executing. Defaults to false. */
   customer_authentication?: boolean | undefined;
-  /** Whether authentication is bypassed entirely (public endpoint). Defaults to false. */
+  /** Whether authentication is bypassed entirely (public endpoint). Defaults to false. Setting it to `true` without `customer_authentication: true` turns customer authentication off, which needs an access token from an app owned by this workspace with the `write_data_connector_security_settings` scope. */
   bypass_authentication?: boolean | undefined;
   /** Whether to validate that all required data inputs have values before executing. */
   validate_missing_attributes?: boolean | undefined;
@@ -3721,7 +3723,7 @@ export interface CreateTicketRequest {
   ticket_type_id: string;
   /** The list of contacts (users or leads) affected by this ticket. Currently only one is allowed */
   contacts: CreateTicketRequestContactsList;
-  /** The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets: - conversation | back-office ticket - customer tickets | non-shared back-office ticket - conversation | tracker ticket - customer ticket | tracker ticket */
+  /** The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets: - conversation | back-office ticket - customer tickets | non-shared back-office ticket - conversation | tracker ticket - customer ticket | tracker ticket This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present. */
   conversation_to_link_id?: string | undefined;
   /** The ID of the company that the ticket is associated with. The unique identifier for the company which is given by Intercom */
   company_id?: string | undefined;
@@ -4131,7 +4133,7 @@ export interface EnqueueCreateTicketRequest {
   ticket_type_id: string;
   /** The list of contacts (users or leads) affected by this ticket. Currently only one is allowed */
   contacts: EnqueueCreateTicketRequestContactsList;
-  /** The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets: - conversation | back-office ticket - customer tickets | non-shared back-office ticket - conversation | tracker ticket - customer ticket | tracker ticket */
+  /** The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets: - conversation | back-office ticket - customer tickets | non-shared back-office ticket - conversation | tracker ticket - customer ticket | tracker ticket This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present. */
   conversation_to_link_id?: string | undefined;
   /** The ID of the company that the ticket is associated with. The unique identifier for the company which is given by Intercom */
   company_id?: string | undefined;
@@ -7952,6 +7954,8 @@ export interface RedactConversationRequest2 {
 }
 /** Source of the call. Can be "five9", "zoom_phone", or defaults to "aws_connect" */
 export type RegisterFinVoiceCallRequestSource = "five9" | "zoom_phone" | "aws_connect";
+/** Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses. */
+export type RegisterFinVoiceCallRequestData = unknown | string;
 export interface RegisterFinVoiceCallRequest {
   /** Phone number in E.164 format for the call */
   phone_number: string;
@@ -7959,8 +7963,8 @@ export interface RegisterFinVoiceCallRequest {
   call_id: string;
   /** Source of the call. Can be "five9", "zoom_phone", or defaults to "aws_connect" */
   source?: RegisterFinVoiceCallRequestSource | (string & {}) | undefined;
-  /** Additional metadata about the call */
-  data?: unknown | null | undefined;
+  /** Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses. */
+  data?: RegisterFinVoiceCallRequestData | undefined;
 }
 export type ContactReplyIntercomUserIdRequestMessageType = "comment";
 export type ContactReplyIntercomUserIdRequestType = "user";
@@ -9286,7 +9290,7 @@ export interface UpdateDataConnectorRequest {
   data_inputs?: UpdateDataConnectorRequestDataInputsList | undefined;
   /** Whether OTP authentication is enabled for this connector. */
   customer_authentication?: boolean | undefined;
-  /** Whether authentication is bypassed for this connector. */
+  /** Whether authentication is bypassed for this connector. Setting it to `true` without `customer_authentication: true` on a connector that has customer authentication on needs an access token from an app owned by this workspace with the `write_data_connector_security_settings` scope. */
   bypass_authentication?: boolean | undefined;
   /** Whether to validate missing attributes before execution. */
   validate_missing_attributes?: boolean | undefined;
@@ -10170,7 +10174,7 @@ export const createDataAttribute: API.OperationMethod<
 }));
 
 export type CreateDataConnectorError = UnprocessableEntity | IntercomOpError;
-/** Create a data connector Create a new data connector. The connector is created in `draft` state. Configure its URL, headers, data inputs, and other settings, then set it to `live` when ready. */
+/** Create a data connector Create a new data connector. The connector is created in `draft` state. Configure its URL, headers, data inputs, and other settings, then set it to `live` when ready. To create a connector with customer authentication turned off, the access token must also have the `write_data_connector_security_settings` scope. Customer authentication is turned off by `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. */
 export const createDataConnector: API.OperationMethod<
   CreateDataConnectorRequest,
   DataConnectorDetail,
@@ -13090,7 +13094,11 @@ export const redactConversation: API.OperationMethod<
   span: "RedactConversation",
 }));
 
-export type RegisterFinVoiceCallError = BadRequest | Conflict | IntercomOpError;
+export type RegisterFinVoiceCallError =
+  | BadRequest
+  | Conflict
+  | UnprocessableEntity
+  | IntercomOpError;
 /** Register a Fin Voice call Register a Fin Voice call with Intercom. This endpoint creates an external reference that links an external call identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default) - Five9 - Zoom Phone */
 export const registerFinVoiceCall: API.OperationMethod<
   RegisterFinVoiceCallRequest,
@@ -13100,7 +13108,7 @@ export const registerFinVoiceCall: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4992, __c156, 0) as any as S.Schema<RegisterFinVoiceCallRequest>,
   output: __S(4896, __c153, 0) as any as S.Schema<AiCallResponse>,
-  errors: [BadRequest, Conflict],
+  errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
   retry: Retry.Retry,
@@ -13660,7 +13668,7 @@ export const updateDataAttribute: API.OperationMethod<
 }));
 
 export type UpdateDataConnectorError = NotFound | Conflict | UnprocessableEntity | IntercomOpError;
-/** Update a data connector Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change the connector's state. */
+/** Update a data connector Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change the connector's state. Turning customer authentication off on a connector that currently has it on needs an access token that also has the `write_data_connector_security_settings` scope. Customer authentication is turned off by `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. Updates to a connector that already has customer authentication off are not affected. */
 export const updateDataConnector: API.OperationMethod<
   UpdateDataConnectorRequest,
   DataConnectorDetail,
@@ -17129,7 +17137,7 @@ function __c153(j: number): any {
           status: S.optional(S.String),
           intercom_call_id: S.optional(S.NullOr(S.String)),
           external_call_id: S.optional(S.String),
-          intercom_conversation_id: S.optional(S.NullOr(S.String)),
+          intercom_conversation_id: S.optional(S.NullOr(S.Number)),
           call_transcript: S.optional(__S(4928, __c154, 0)),
           call_summary: S.optional(S.String),
           intent: S.optional(__S(4928, __c154, 0)),
@@ -17162,7 +17170,7 @@ function __c156(j: number): any {
           phone_number: S.String,
           call_id: S.String,
           source: S.optional(S.String),
-          data: S.optional(S.NullOr(S.Unknown)),
+          data: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/fin_voice/register", code: 200 })),
       ).annotate({ identifier: "RegisterFinVoiceCallRequest" });
   }

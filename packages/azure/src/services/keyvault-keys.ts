@@ -255,7 +255,7 @@ export interface DecryptRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** algorithm identifier */
   alg: JsonWebKeyEncryptionAlgorithm | (string & {});
   /** The value to operate on. */
@@ -311,7 +311,7 @@ export interface EncryptRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** algorithm identifier */
   alg: JsonWebKeyEncryptionAlgorithm | (string & {});
   /** The value to operate on. */
@@ -509,7 +509,7 @@ export interface ReleaseRequest {
   /** The name of the key to get. */
   keyName: string;
   /** Adding the version parameter retrieves a specific version of a key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** The attestation assertion for the target of the key release. */
   target: string;
   /** A client provided nonce for freshness. */
@@ -548,7 +548,7 @@ export interface SecureunwrapkeyRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** algorithm identifier */
   alg: JsonWebKeyWrapAlgorithm | (string & {});
   /** The value to operate on. */
@@ -570,7 +570,7 @@ export interface SecurewrapkeyRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** algorithm identifier */
   alg: JsonWebKeyWrapAlgorithm | (string & {});
 }
@@ -595,7 +595,7 @@ export interface SignRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** The signing/verification algorithm identifier. For more information on possible algorithm types, see JsonWebKeySignatureAlgorithm. */
   alg: JsonWebKeySignatureAlgorithm | (string & {});
   /** The value to operate on. */
@@ -606,7 +606,7 @@ export interface UnwrapKeyRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** algorithm identifier */
   alg: JsonWebKeyEncryptionAlgorithm | (string & {});
   /** The value to operate on. */
@@ -627,7 +627,7 @@ export interface UpdateKeyRequest {
   /** The name of key to update. */
   keyName: string;
   /** The version of the key to update. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** Json web key operations. For more information on possible key operations, see JsonWebKeyOperation. */
   key_ops?: UpdateKeyRequestKeyOpsList | undefined;
   /** The attributes of a key managed by the key vault service. */
@@ -658,7 +658,7 @@ export interface VerifyRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** The signing/verification algorithm. For more information on possible algorithm types, see JsonWebKeySignatureAlgorithm. */
   alg: JsonWebKeySignatureAlgorithm | (string & {});
   /** The digest used for signing. */
@@ -676,7 +676,7 @@ export interface WrapKeyRequest {
   /** The name of the key. */
   keyName: string;
   /** The version of the key. */
-  keyVersion: string;
+  keyVersion?: string | undefined;
   /** algorithm identifier */
   alg: JsonWebKeyEncryptionAlgorithm | (string & {});
   /** The value to operate on. */
@@ -1446,7 +1446,7 @@ function __c10(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           target: S.String,
           nonce: S.optional(S.String),
           enc: S.optional(S.String),
@@ -1544,7 +1544,7 @@ function __c15(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           value: S.String,
           target: S.String,
@@ -1581,7 +1581,7 @@ function __c17(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
         }).pipe(
           T.Http({
@@ -1604,7 +1604,7 @@ function __c18(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           value: S.String,
         }).pipe(
@@ -1628,7 +1628,7 @@ function __c19(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           value: S.String,
           iv: S.optional(S.String),
@@ -1655,7 +1655,7 @@ function __c20(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           key_ops: S.optional(__S(208, __c26, 0)),
           attributes: S.optional(__S(200, __c25, 0)),
           tags: S.optional(__S(217, __c27, 1)),
@@ -1710,7 +1710,7 @@ function __c22(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           digest: S.String,
           value: S.String,
@@ -1741,7 +1741,7 @@ function __c23(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           value: S.String,
           iv: S.optional(S.String),
@@ -1904,7 +1904,7 @@ function __c30(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           value: S.String,
           iv: S.optional(S.String),
@@ -1983,7 +1983,7 @@ function __c34(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           keyName: S.String.pipe(T.Label()),
-          keyVersion: S.String.pipe(T.Label()),
+          keyVersion: S.optional(S.String.pipe(T.Label())),
           alg: S.String,
           value: S.String,
           iv: S.optional(S.String),

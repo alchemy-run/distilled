@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/yandex-cloud",
-  "version": "1.0.0-rc.21",
+  "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -98,7 +98,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-01",
+    "generatedAt": "2026-12-04",
     "specUpdatedAt": "2026-11-30"
   }
 }

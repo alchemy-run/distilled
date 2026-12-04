@@ -3248,6 +3248,7 @@ export interface BruteAttackInfo {
   AttackStatusDesc?: string | undefined;
   BanExpiredTime?: string | undefined;
   IPAnalyse?: IPAnalyse | undefined;
+  MachineType?: string | undefined;
 }
 export type BruteAttackInfoList = Array<BruteAttackInfo>;
 export interface DescribeBruteAttackListResponse {
@@ -3761,6 +3762,7 @@ export interface HostLoginList {
   HarmDescribe?: string | undefined;
   SuggestScheme?: string | undefined;
   RecentLoginList?: RecentLoginItemList | undefined;
+  MachineType?: string | undefined;
 }
 export type HostLoginListList = Array<HostLoginList>;
 export interface DescribeHostLoginListResponse {
@@ -21957,6 +21959,7 @@ function __c94(j: number): any {
           AttackStatusDesc: S.optional(S.String),
           BanExpiredTime: S.optional(S.String),
           IPAnalyse: S.optional(__S(496, __c31, 0)),
+          MachineType: S.optional(S.String),
         }),
       ).annotate({ identifier: "BruteAttackInfo" });
     case 2:
@@ -22829,6 +22832,7 @@ function __c121(j: number): any {
           HarmDescribe: S.optional(S.String),
           SuggestScheme: S.optional(S.String),
           RecentLoginList: S.optional(__S(1938, __c121, 2)),
+          MachineType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HostLoginList" });
     case 4:

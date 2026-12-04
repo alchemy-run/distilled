@@ -530,6 +530,7 @@ export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" 
 export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface ExternalMerchantResponseSettlementAddressesRecipientAddressesItems {
   createdAt: string;
+  name?: string | undefined;
   recipient: string;
 }
 export type ExternalMerchantResponseSettlementAddressesRecipientAddressesList =
@@ -622,6 +623,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"
@@ -1856,6 +1858,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
+          name: S.optional(S.String),
           recipient: S.String,
         }),
       ).annotate({

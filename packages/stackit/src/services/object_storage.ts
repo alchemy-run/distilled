@@ -168,6 +168,8 @@ export interface CreateCredentialsGroupRequest {
   region: string;
   /** Name of the group holding credentials */
   displayName: string;
+  /** Trust policy for cross-account access */
+  trustPolicy?: unknown | undefined;
 }
 export interface CredentialsGroup {
   /** The ID of the credentials group */
@@ -1364,6 +1366,7 @@ function __c26(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           displayName: S.String,
+          trustPolicy: S.optional(S.Unknown),
         }).pipe(
           T.Http({
             method: "POST",

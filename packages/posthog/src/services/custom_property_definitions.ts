@@ -189,6 +189,8 @@ export interface CustomPropertyDefinition {
   id: string;
   /** Human-readable name of the custom property. Unique within the team. */
   name: string;
+  /** Snake-cased name, set once on create and kept on rename. SQL queries reference the property by it. Null only for properties created before keys existed and not yet backfilled. */
+  key: string | null;
   /** Optional description of what the property represents. */
   description?: string | null | undefined;
   /** How the property is interpreted and rendered: 'text', 'link', 'number', 'currency', 'percent', 'date', 'datetime', 'boolean', or 'select'. Links require an HTTP or HTTPS URL. * `text` - text * `link` - link * `number` - number * `currency` - currency * `percent` - percent * `date` - date * `datetime` - datetime * `boolean` - boolean * `select` - select */
@@ -530,6 +532,7 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
+          key: S.NullOr(S.String),
           description: S.optional(S.NullOr(S.String)),
           display_type: S.String,
           target_type: S.optional(S.String),

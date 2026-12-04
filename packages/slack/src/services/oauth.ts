@@ -163,7 +163,7 @@ export interface V2AccessRequest {
   assertion?: string | undefined;
 }
 /** The type of access token. Only present if a bot token was requested at the start of the auth flow. */
-export type V2AccessResponseTokenType = "granular_bot";
+export type V2AccessResponseTokenType = "bot";
 /** Details about the installing user, and the user token if one was requested at the start of the auth flow. */
 export interface V2AccessResponseTeam {
   /** ID of the team into which the app is being installed or re-installed. */

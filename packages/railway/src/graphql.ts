@@ -329,27 +329,21 @@ export type AccessGroupSource = "MANUAL";
 export type ActiveFeatureFlag =
   | "AGENT_BYOK"
   | "AGENT_BYOK_FIREWORKS"
-  | "AGENT_FORK_TASKS"
-  | "CHAT_SANDBOX"
   | "CLEARANCE"
-  | "CLOUD_AGENTS"
   | "CLOUD_AGENT_BUILDER"
-  | "CLOUD_AGENT_CHAT"
   | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
-  | "DATABASE_AGENT_TOOLS"
-  | "HA_FOR_MONGO"
+  | "LOCAL_AGENT_EXPRESS"
   | "MAGIC_CONFIG"
-  | "MANAGED_DATABASE_EDIT_WARNING"
-  | "MANAGED_DATABASE_SETUP"
   | "PRIORITY_BOARDING"
   | "RAILQL"
   | "RAILWAY_AGENT_DASHBOARD"
   | "RAILWAY_AUTOMATIONS"
   | "TRACING"
   | "VERIFIERS"
-  | "VM_STORAGE_TRACES";
+  | "VM_STORAGE_TRACES"
+  | "WEBSITES";
 
 export type ActivePlatformFlag =
   | "ACTIVITY_FEED_FILTERS_KILLSWITCH"
@@ -365,7 +359,6 @@ export type ActivePlatformFlag =
   | "BUILD_DEPLOY_QUEUE_V2"
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
-  | "CHAT_SANDBOX"
   | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
@@ -424,7 +417,6 @@ export type ActivePlatformFlag =
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
-  | "USAGE_CH_READS"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
   | "VM_ROLLOUT_EVACUATE"
@@ -437,23 +429,30 @@ export type ActiveProjectFeatureFlag =
   | "LEGACY_CONFIG_AS_CODE"
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
+  | "RESTORE_BACKUP_INTO_NEW_SERVICE"
   | "TRACING_AUTO_INSTRUMENTATION"
-  | "VM_CRON"
-  | "VM_NEW_SERVICES"
-  | "VM_VOLUMES"
-  | "VOLUME_AUTO_GROW"
-  | "WEBSITES";
+  | "VERIFIERS"
+  | "VM_CONFORMANCE_PROJECT"
+  | "VULN_PATCH_VOLUME_GROW";
 
 export type ActiveServiceFeatureFlag =
   | "COPY_VOLUME_TO_ENVIRONMENT"
   | "LIVENESS_CHECKS"
   | "PLACEHOLDER"
   | "SKIPPED_BUILDS"
-  | "USE_DEPLOYMENT_VMS";
+  | "USE_DEPLOYMENT_VMS"
+  | "VM_CONFORMANCE_SERVICE";
 
-export type AgentDashboardFeedbackKind = "feedback" | "problem";
+export type AgentDashboardFeedbackKind = "feedback" | "leaving" | "problem";
 
 export type AgentDashboardFeedbackSentiment = "negative" | "neutral" | "positive";
+
+export type AgentDashboardLeaveReason =
+  | "hardToFind"
+  | "justLooking"
+  | "missingFeature"
+  | "prefersClassic"
+  | "slowOrBuggy";
 
 export type Builder = "HEROKU" | "NIXPACKS" | "PAKETO" | "RAILPACK";
 
@@ -756,7 +755,6 @@ export type PlatformFeatureFlag =
   | "BUILD_DEPLOY_QUEUE_V2"
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
-  | "CHAT_SANDBOX"
   | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
@@ -815,7 +813,6 @@ export type PlatformFeatureFlag =
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
-  | "USAGE_CH_READS"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
   | "VM_ROLLOUT_EVACUATE"
@@ -856,6 +853,20 @@ export type PublicRuntime = "LEGACY" | "UNSPECIFIED" | "V2";
 export type PurgeCacheScope = "ALL" | "HTML";
 
 export type PurgeOnDeploy = "ALL" | "HTML" | "OFF";
+
+/** What `@path` reads on an event source: a JSON object (a log line's members), flat key-value maps (a span's attributes), or nothing */
+export type RailqlAttributes = "MAP" | "NONE" | "OBJECT";
+
+/** How a value reads: a number, text, or JSON (a rows column holding an open-set attribute map or a span's events) */
+export type RailqlFieldType = "JSON" | "NUMBER" | "TEXT";
+
+/** The OpenTelemetry instrument kind of a series */
+export type RailqlKind = "Counter" | "Gauge" | "Histogram" | "UpDownCounter";
+
+export type RailqlResultType = "ROWS" | "SCALAR" | "SERIES";
+
+/** The case a name's values are stored in; a filter value is normalised to it */
+export type RailqlValueCase = "LOWER" | "UPPER";
 
 export type RailwayDomainDnsRecordType =
   | "A"
@@ -962,6 +973,9 @@ export type TwoFactorMethodProjectWorkspace = "AUTHENTICATOR" | "PASSKEY";
 
 export type UserFlag = "BETA";
 
+/** Where a backup is restored. IN_PLACE: a staged change swaps the restored volume onto the service the backup came from. NEW_SERVICE: a copy of that service is staged in the same environment with the restored volume, and the source service is not changed. */
+export type VolumeInstanceBackupRestoreDestination = "IN_PLACE" | "NEW_SERVICE";
+
 export type VolumeInstanceBackupScheduleKind = "DAILY" | "MONTHLY" | "WEEKLY";
 
 export type VolumeState =
@@ -1019,9 +1033,15 @@ export interface AgentDashboardFeedbackInput {
   readonly cloudAgentId?: string | null | undefined;
   readonly error?: string | null | undefined;
   readonly failure?: string | null | undefined;
-  readonly kind?: "feedback" | "problem" | null | undefined;
+  readonly kind?: "feedback" | "leaving" | "problem" | null | undefined;
   readonly message?: string | null | undefined;
   readonly path?: string | null | undefined;
+  readonly reasons?:
+    | ReadonlyArray<
+        "hardToFind" | "justLooking" | "missingFeature" | "prefersClassic" | "slowOrBuggy"
+      >
+    | null
+    | undefined;
   readonly replayUrl?: string | null | undefined;
   readonly runId?: string | null | undefined;
   readonly sentiment?: "negative" | "neutral" | "positive" | null | undefined;
@@ -1127,6 +1147,18 @@ export interface CloudAgentCreateInput {
   readonly variables?: unknown | null | undefined;
 }
 
+/** A chat client's timings for one flow (opening, resuming or starting a chat). Backboard emits only the flows, phases and tag values it defines. */
+export interface CloudAgentExperienceReportInput {
+  readonly attempts: number;
+  readonly client: string;
+  readonly cloudAgentId: string;
+  readonly flow: string;
+  readonly flowId: string;
+  readonly outcome: string;
+  readonly phases: unknown;
+  readonly woke: boolean;
+}
+
 export interface CloudAgentFeedbackInput {
   readonly activeTools: ReadonlyArray<string>;
   readonly agentVersion: string;
@@ -1146,6 +1178,15 @@ export interface CloudAgentFeedbackInput {
   readonly tuiVersion: string;
 }
 
+export interface CloudAgentScratchpadCreateInput {
+  readonly agentDefinition?: string | null | undefined;
+  readonly contextKeys?: ReadonlyArray<string> | null | undefined;
+  readonly name?: string | null | undefined;
+  readonly namePrompt?: string | null | undefined;
+  readonly source?: CloudAgentSourceInput | null | undefined;
+  readonly workspaceId: string;
+}
+
 export interface CloudAgentSnapshotInput {
   readonly harness: string;
   readonly lastEventKind: string;
@@ -1153,6 +1194,7 @@ export interface CloudAgentSnapshotInput {
   readonly prompt?: string | null | undefined;
   readonly sessionId: string;
   readonly sessionName?: string | null | undefined;
+  readonly source?: string | null | undefined;
   readonly state: string;
   readonly taskId?: string | null | undefined;
   readonly terminal: boolean;
@@ -1420,27 +1462,21 @@ export interface FeatureFlagToggleInput {
   readonly flag:
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
-    | "CHAT_SANDBOX"
     | "CLEARANCE"
-    | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
-    | "CLOUD_AGENT_CHAT"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
+    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
-    | "MANAGED_DATABASE_EDIT_WARNING"
-    | "MANAGED_DATABASE_SETUP"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
     | "VERIFIERS"
-    | "VM_STORAGE_TRACES";
+    | "VM_STORAGE_TRACES"
+    | "WEBSITES";
 }
 
 export interface GitHubRepoDeployInput {
@@ -1615,12 +1651,11 @@ export interface ProjectFeatureFlagToggleInput {
     | "LEGACY_CONFIG_AS_CODE"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
+    | "RESTORE_BACKUP_INTO_NEW_SERVICE"
     | "TRACING_AUTO_INSTRUMENTATION"
-    | "VM_CRON"
-    | "VM_NEW_SERVICES"
-    | "VM_VOLUMES"
-    | "VOLUME_AUTO_GROW"
-    | "WEBSITES";
+    | "VERIFIERS"
+    | "VM_CONFORMANCE_PROJECT"
+    | "VULN_PATCH_VOLUME_GROW";
   readonly projectId: string;
 }
 
@@ -1685,6 +1720,20 @@ export interface PurgeServiceCacheInput {
   readonly environmentId: string;
   readonly scope: "ALL" | "HTML";
   readonly serviceId: string;
+}
+
+/** The histogram companion of a Rows-typed query: counts per bucket over the range for the same filter. An error on any other query */
+export interface RailqlHistogramInput {
+  readonly by?: ReadonlyArray<string> | null | undefined;
+  readonly maxBuckets?: number | null | undefined;
+}
+
+/** Paging for a Rows-typed query */
+export interface RailqlRowsInput {
+  readonly columns?: ReadonlyArray<string> | null | undefined;
+  readonly cursor?: string | null | undefined;
+  readonly newer?: number | null | undefined;
+  readonly older?: number | null | undefined;
 }
 
 export interface RailwayDomainDnsRecordCreateInput {
@@ -1841,7 +1890,8 @@ export interface ServiceFeatureFlagToggleInput {
     | "LIVENESS_CHECKS"
     | "PLACEHOLDER"
     | "SKIPPED_BUILDS"
-    | "USE_DEPLOYMENT_VMS";
+    | "USE_DEPLOYMENT_VMS"
+    | "VM_CONFORMANCE_SERVICE";
   readonly serviceId: string;
 }
 
@@ -2274,6 +2324,8 @@ export type ObservabilityDashboardMonitorConfig = MonitorThresholdConfig;
 
 export type PublicProjectInvitation = InviteCode | ProjectInvitation;
 
+export type RailqlResult = RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult;
+
 export interface AccessGroup {
   readonly createdAt: string;
   readonly id: string;
@@ -2603,6 +2655,18 @@ export interface CloudAgentDomain {
   readonly prefix: string;
 }
 
+/** Whether the agent's owner can make a GitHub write from the chat, and when not, what to fix on GitHub. */
+export interface CloudAgentGithubAccess {
+  readonly action: string;
+  readonly ask: string | null;
+  readonly fixUrl: string | null;
+  readonly kind: string | null;
+  readonly login: string | null;
+  readonly ok: boolean;
+  readonly owner: string | null;
+  readonly repo: string | null;
+}
+
 export interface CloudAgentRepository {
   readonly path: string;
   readonly repo: string;
@@ -2616,6 +2680,7 @@ export interface CloudAgentSnapshot {
   readonly prompt: string | null;
   readonly sessionId: string;
   readonly sessionName: string | null;
+  readonly source: string | null;
   readonly state: string;
   readonly taskId: string | null;
   readonly terminal: boolean;
@@ -2628,6 +2693,9 @@ export interface CloudAgentSnapshot {
 export interface CloudAgentSource {
   readonly branch: string | null;
   readonly dir: string | null;
+  readonly failure: string | null;
+  readonly failureKind: string | null;
+  readonly githubAccess: CloudAgentGithubAccess | null;
   readonly repo: string;
   readonly repos: ReadonlyArray<CloudAgentRepository> | null;
   readonly serviceId: string | null;
@@ -2725,6 +2793,7 @@ export interface CloudAgentTaskProgress {
 /** The agent's offer to publish its workspace as a GitHub repository and a Railway service, and how its publish went. */
 export interface CloudAgentTaskPublish {
   readonly error: string | null;
+  readonly fixUrl: string | null;
   readonly name: string | null;
   readonly private: boolean;
   readonly repo: string | null;
@@ -4073,7 +4142,6 @@ export interface PlatformFeatureFlagStatus {
     | "BUILD_DEPLOY_QUEUE_V2"
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
-    | "CHAT_SANDBOX"
     | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
@@ -4132,7 +4200,6 @@ export interface PlatformFeatureFlagStatus {
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
-    | "USAGE_CH_READS"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
     | "VM_ROLLOUT_EVACUATE"
@@ -4307,17 +4374,17 @@ export interface Project {
     | "LEGACY_CONFIG_AS_CODE"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
+    | "RESTORE_BACKUP_INTO_NEW_SERVICE"
     | "TRACING_AUTO_INSTRUMENTATION"
-    | "VM_CRON"
-    | "VM_NEW_SERVICES"
-    | "VM_VOLUMES"
-    | "VOLUME_AUTO_GROW"
-    | "WEBSITES"
+    | "VERIFIERS"
+    | "VM_CONFORMANCE_PROJECT"
+    | "VULN_PATCH_VOLUME_GROW"
   >;
   readonly focusedPrEnvironments: boolean;
   readonly groups: ReadonlyArray<Group>;
   readonly id: string;
   readonly isPublic: boolean;
+  readonly isScratchpad: boolean;
   readonly isTempProject: boolean;
   readonly members: ReadonlyArray<ProjectMember>;
   readonly name: string;
@@ -4881,6 +4948,182 @@ export interface QueryWorkspaceTemplatesConnectionEdge {
   readonly node: Template;
 }
 
+/** Opaque cursors for the next page; null when the page is empty */
+export interface RailqlCursors {
+  readonly newest: string | null;
+  readonly oldest: string | null;
+}
+
+/** A problem with a query, positioned in its text. `code` names it, e.g. `E_UNKNOWN_LABEL`; the RailQL errors and limits docs list every code */
+export interface RailqlDiagnostic {
+  readonly code: string;
+  readonly details: unknown | null;
+  readonly end: number;
+  readonly fix: RailqlFix | null;
+  readonly message: string;
+  readonly severity: string;
+  readonly start: number;
+}
+
+/** An event source a query may read */
+export interface RailqlEventSource {
+  readonly attributes: "MAP" | "NONE" | "OBJECT";
+  readonly countUnit: string;
+  readonly description: string;
+  readonly fields: ReadonlyArray<RailqlFieldDefinition>;
+  readonly filterOnly: ReadonlyArray<RailqlFilterOnlyDefinition>;
+  readonly filterSource: string | null;
+  readonly foldLabels: ReadonlyArray<string>;
+  readonly hasMessage: boolean;
+  readonly labels: ReadonlyArray<RailqlLabelDefinition>;
+  readonly retentionDays: number;
+  readonly retired: ReadonlyArray<RailqlRetiredName>;
+  readonly source: string;
+}
+
+/** A name an event rollup function may take */
+export interface RailqlFieldDefinition {
+  readonly aliases: ReadonlyArray<string>;
+  readonly description: string;
+  readonly name: string;
+  readonly type: "JSON" | "NUMBER" | "TEXT";
+  readonly unit: string;
+}
+
+/** A name a filter may use that has no column to group on or aggregate */
+export interface RailqlFilterOnlyDefinition {
+  readonly aliases: ReadonlyArray<string>;
+  readonly case: "LOWER" | "UPPER" | null;
+  readonly name: string;
+  readonly reason: string | null;
+  readonly topLevelOnly: boolean;
+  readonly values: ReadonlyArray<string> | null;
+}
+
+/** A rewrite of the whole query the client may apply with one click */
+export interface RailqlFix {
+  readonly query: string;
+  readonly title: string;
+}
+
+/** Whether more rows exist past this page on either side */
+export interface RailqlHasMore {
+  readonly newer: boolean;
+  readonly older: boolean;
+}
+
+export interface RailqlLabel {
+  readonly display: string | null;
+  readonly key: string;
+  readonly value: string;
+}
+
+/** A name a query may group by and filter on */
+export interface RailqlLabelDefinition {
+  readonly aliases: ReadonlyArray<string>;
+  readonly case: "LOWER" | "UPPER" | null;
+  readonly description: string;
+  readonly identifier: boolean;
+  readonly isId: boolean;
+  readonly name: string;
+  readonly topLevelOnly: boolean;
+  readonly values: ReadonlyArray<string> | null;
+}
+
+/** A metric a query may read */
+export interface RailqlMetricDefinition {
+  readonly description: string;
+  readonly kind: "Counter" | "Gauge" | "Histogram" | "UpDownCounter";
+  readonly name: string;
+  readonly pointLabels: ReadonlyArray<string>;
+  readonly resourceLabels: ReadonlyArray<string>;
+  readonly unit: string;
+}
+
+/** A name an event source no longer has, with the spellings that replaced it */
+export interface RailqlRetiredName {
+  readonly name: string;
+  readonly replacedBy: ReadonlyArray<string>;
+}
+
+/** One row, its values aligned to the result's columns */
+export interface RailqlRow {
+  readonly display: ReadonlyArray<string | null>;
+  readonly values: ReadonlyArray<unknown | null>;
+}
+
+/** A column of a rows result: its name and how it reads */
+export interface RailqlRowColumn {
+  readonly name: string;
+  readonly type: "JSON" | "NUMBER" | "TEXT";
+}
+
+/** The rows a Rows-typed query produced, newest first, with paging cursors */
+export interface RailqlRowsResult {
+  readonly columns: ReadonlyArray<RailqlRowColumn>;
+  readonly cursors: RailqlCursors;
+  readonly hasMore: RailqlHasMore;
+  readonly histogram: RailqlSeriesResult | null;
+  readonly rangeEnd: string;
+  readonly rangeStart: string;
+  readonly rows: ReadonlyArray<RailqlRow>;
+  readonly warnings: ReadonlyArray<RailqlWarning>;
+}
+
+/** A query with no source, e.g. `8 GiB` */
+export interface RailqlScalarResult {
+  readonly unit: string;
+  readonly value: number;
+}
+
+/** Everything a RailQL query against an environment may reference. Label values and attribute keys are not part of it; they come from their own queries. */
+export interface RailqlSchema {
+  readonly events: ReadonlyArray<RailqlEventSource>;
+  readonly metricLabels: ReadonlyArray<RailqlLabelDefinition>;
+  readonly metrics: ReadonlyArray<RailqlMetricDefinition>;
+  readonly version: string;
+}
+
+/** One series of a RailQL result */
+export interface RailqlSeries {
+  readonly labels: ReadonlyArray<RailqlLabel>;
+  readonly values: ReadonlyArray<unknown | null>;
+}
+
+/** The series a RailQL query produced over a shared time grid */
+export interface RailqlSeriesResult {
+  readonly kind: "Counter" | "Gauge" | "Histogram" | "UpDownCounter";
+  readonly liveTail: boolean;
+  readonly rangeEnd: string;
+  readonly rangeStart: string;
+  readonly series: ReadonlyArray<RailqlSeries>;
+  readonly stepSeconds: number;
+  readonly timestamps: ReadonlyArray<number>;
+  readonly unit: string;
+  readonly warnings: ReadonlyArray<RailqlWarning>;
+  readonly windowSeconds: number | null;
+}
+
+/** What a query would produce, without running it */
+export interface RailqlValidation {
+  readonly canonical: string | null;
+  readonly columns: ReadonlyArray<RailqlRowColumn> | null;
+  readonly diagnostics: ReadonlyArray<RailqlDiagnostic>;
+  readonly keys: ReadonlyArray<string> | null;
+  readonly kind: "Counter" | "Gauge" | "Histogram" | "UpDownCounter" | null;
+  readonly resultType: "ROWS" | "SCALAR" | "SERIES" | null;
+  readonly source: string | null;
+  readonly unit: string | null;
+  readonly valid: boolean;
+  readonly windowSeconds: number | null;
+}
+
+export interface RailqlWarning {
+  readonly code: string;
+  readonly details: unknown | null;
+  readonly message: string;
+}
+
 export interface RailwayDomain {
   readonly autoRenewEnabled: boolean;
   readonly connectedServiceInstances: ReadonlyArray<ConnectedServiceInstance>;
@@ -5083,6 +5326,7 @@ export interface Service {
     | "PLACEHOLDER"
     | "SKIPPED_BUILDS"
     | "USE_DEPLOYMENT_VMS"
+    | "VM_CONFORMANCE_SERVICE"
   >;
   readonly groupId: string | null;
   readonly hasHiddenRegistryCredentialsFromTemplate: boolean;
@@ -5377,20 +5621,13 @@ export interface TeamMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
-    | "CHAT_SANDBOX"
     | "CLEARANCE"
-    | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
-    | "CLOUD_AGENT_CHAT"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
+    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
-    | "MANAGED_DATABASE_EDIT_WARNING"
-    | "MANAGED_DATABASE_SETUP"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -5398,6 +5635,7 @@ export interface TeamMember {
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
+    | "WEBSITES"
   > | null;
   readonly id: string;
   readonly name: string | null;
@@ -5634,20 +5872,13 @@ export interface User {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
-    | "CHAT_SANDBOX"
     | "CLEARANCE"
-    | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
-    | "CLOUD_AGENT_CHAT"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
+    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
-    | "MANAGED_DATABASE_EDIT_WARNING"
-    | "MANAGED_DATABASE_SETUP"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -5655,6 +5886,7 @@ export interface User {
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
+    | "WEBSITES"
   >;
   readonly flags: ReadonlyArray<"BETA">;
   readonly githubProviderId: string | null;
@@ -5681,7 +5913,6 @@ export interface User {
     | "BUILD_DEPLOY_QUEUE_V2"
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
-    | "CHAT_SANDBOX"
     | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
@@ -5740,7 +5971,6 @@ export interface User {
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
-    | "USAGE_CH_READS"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
     | "VM_ROLLOUT_EVACUATE"
@@ -6047,20 +6277,13 @@ export interface WorkspaceMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
-    | "AGENT_FORK_TASKS"
-    | "CHAT_SANDBOX"
     | "CLEARANCE"
-    | "CLOUD_AGENTS"
     | "CLOUD_AGENT_BUILDER"
-    | "CLOUD_AGENT_CHAT"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "DATABASE_AGENT_TOOLS"
-    | "HA_FOR_MONGO"
+    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
-    | "MANAGED_DATABASE_EDIT_WARNING"
-    | "MANAGED_DATABASE_SETUP"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
@@ -6068,6 +6291,7 @@ export interface WorkspaceMember {
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
+    | "WEBSITES"
   > | null;
   readonly id: string;
   readonly name: string | null;
@@ -6358,6 +6582,12 @@ export const CloudAgentDomain: TypeMeta = {
   name: "CloudAgentDomain",
   get fields() {
     return CloudAgentDomainFields;
+  },
+};
+export const CloudAgentGithubAccess: TypeMeta = {
+  name: "CloudAgentGithubAccess",
+  get fields() {
+    return CloudAgentGithubAccessFields;
   },
 };
 export const CloudAgentRepository: TypeMeta = {
@@ -7806,6 +8036,126 @@ export const QueryWorkspaceTemplatesConnectionEdge: TypeMeta = {
     return QueryWorkspaceTemplatesConnectionEdgeFields;
   },
 };
+export const RailqlCursors: TypeMeta = {
+  name: "RailqlCursors",
+  get fields() {
+    return RailqlCursorsFields;
+  },
+};
+export const RailqlDiagnostic: TypeMeta = {
+  name: "RailqlDiagnostic",
+  get fields() {
+    return RailqlDiagnosticFields;
+  },
+};
+export const RailqlEventSource: TypeMeta = {
+  name: "RailqlEventSource",
+  get fields() {
+    return RailqlEventSourceFields;
+  },
+};
+export const RailqlFieldDefinition: TypeMeta = {
+  name: "RailqlFieldDefinition",
+  get fields() {
+    return RailqlFieldDefinitionFields;
+  },
+};
+export const RailqlFilterOnlyDefinition: TypeMeta = {
+  name: "RailqlFilterOnlyDefinition",
+  get fields() {
+    return RailqlFilterOnlyDefinitionFields;
+  },
+};
+export const RailqlFix: TypeMeta = {
+  name: "RailqlFix",
+  get fields() {
+    return RailqlFixFields;
+  },
+};
+export const RailqlHasMore: TypeMeta = {
+  name: "RailqlHasMore",
+  get fields() {
+    return RailqlHasMoreFields;
+  },
+};
+export const RailqlLabel: TypeMeta = {
+  name: "RailqlLabel",
+  get fields() {
+    return RailqlLabelFields;
+  },
+};
+export const RailqlLabelDefinition: TypeMeta = {
+  name: "RailqlLabelDefinition",
+  get fields() {
+    return RailqlLabelDefinitionFields;
+  },
+};
+export const RailqlMetricDefinition: TypeMeta = {
+  name: "RailqlMetricDefinition",
+  get fields() {
+    return RailqlMetricDefinitionFields;
+  },
+};
+export const RailqlRetiredName: TypeMeta = {
+  name: "RailqlRetiredName",
+  get fields() {
+    return RailqlRetiredNameFields;
+  },
+};
+export const RailqlRow: TypeMeta = {
+  name: "RailqlRow",
+  get fields() {
+    return RailqlRowFields;
+  },
+};
+export const RailqlRowColumn: TypeMeta = {
+  name: "RailqlRowColumn",
+  get fields() {
+    return RailqlRowColumnFields;
+  },
+};
+export const RailqlRowsResult: TypeMeta = {
+  name: "RailqlRowsResult",
+  get fields() {
+    return RailqlRowsResultFields;
+  },
+};
+export const RailqlScalarResult: TypeMeta = {
+  name: "RailqlScalarResult",
+  get fields() {
+    return RailqlScalarResultFields;
+  },
+};
+export const RailqlSchema: TypeMeta = {
+  name: "RailqlSchema",
+  get fields() {
+    return RailqlSchemaFields;
+  },
+};
+export const RailqlSeries: TypeMeta = {
+  name: "RailqlSeries",
+  get fields() {
+    return RailqlSeriesFields;
+  },
+};
+export const RailqlSeriesResult: TypeMeta = {
+  name: "RailqlSeriesResult",
+  get fields() {
+    return RailqlSeriesResultFields;
+  },
+};
+export const RailqlValidation: TypeMeta = {
+  name: "RailqlValidation",
+  get fields() {
+    return RailqlValidationFields;
+  },
+};
+export const RailqlWarning: TypeMeta = {
+  name: "RailqlWarning",
+  get fields() {
+    return RailqlWarningFields;
+  },
+};
 export const RailwayDomain: TypeMeta = {
   name: "RailwayDomain",
   get fields() {
@@ -8520,6 +8870,10 @@ export const PublicProjectInvitation: TypeMeta = {
   name: "PublicProjectInvitation",
   fields: { __typename: scalarField("__typename") },
 };
+export const RailqlResult: TypeMeta = {
+  name: "RailqlResult",
+  fields: { __typename: scalarField("__typename") },
+};
 
 const AccessGroupFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
@@ -8831,6 +9185,17 @@ const CloudAgentDomainFields: TypeMeta["fields"] = {
   prefix: scalarField("prefix"),
 };
 
+const CloudAgentGithubAccessFields: TypeMeta["fields"] = {
+  action: scalarField("action"),
+  ask: scalarField("ask"),
+  fixUrl: scalarField("fixUrl"),
+  kind: scalarField("kind"),
+  login: scalarField("login"),
+  ok: scalarField("ok"),
+  owner: scalarField("owner"),
+  repo: scalarField("repo"),
+};
+
 const CloudAgentRepositoryFields: TypeMeta["fields"] = {
   path: scalarField("path"),
   repo: scalarField("repo"),
@@ -8843,6 +9208,7 @@ const CloudAgentSnapshotFields: TypeMeta["fields"] = {
   prompt: scalarField("prompt"),
   sessionId: scalarField("sessionId"),
   sessionName: scalarField("sessionName"),
+  source: scalarField("source"),
   state: scalarField("state"),
   taskId: scalarField("taskId"),
   terminal: scalarField("terminal"),
@@ -8854,6 +9220,9 @@ const CloudAgentSnapshotFields: TypeMeta["fields"] = {
 const CloudAgentSourceFields: TypeMeta["fields"] = {
   branch: scalarField("branch"),
   dir: scalarField("dir"),
+  failure: scalarField("failure"),
+  failureKind: scalarField("failureKind"),
+  githubAccess: objectField("githubAccess", CloudAgentGithubAccess),
   repo: scalarField("repo"),
   repos: listField("repos", CloudAgentRepository),
   serviceId: scalarField("serviceId"),
@@ -8947,6 +9316,7 @@ const CloudAgentTaskProgressFields: TypeMeta["fields"] = {
 
 const CloudAgentTaskPublishFields: TypeMeta["fields"] = {
   error: scalarField("error"),
+  fixUrl: scalarField("fixUrl"),
   name: scalarField("name"),
   private: scalarField("private"),
   repo: scalarField("repo"),
@@ -10255,6 +10625,7 @@ const ProjectFields: TypeMeta["fields"] = {
   }),
   id: scalarField("id"),
   isPublic: scalarField("isPublic"),
+  isScratchpad: scalarField("isScratchpad"),
   isTempProject: scalarField("isTempProject"),
   members: listField("members", ProjectMember),
   name: scalarField("name"),
@@ -10835,6 +11206,164 @@ const QueryWorkspaceTemplatesConnectionFields: TypeMeta["fields"] = {
 const QueryWorkspaceTemplatesConnectionEdgeFields: TypeMeta["fields"] = {
   cursor: scalarField("cursor"),
   node: objectField("node", Template),
+};
+
+const RailqlCursorsFields: TypeMeta["fields"] = {
+  newest: scalarField("newest"),
+  oldest: scalarField("oldest"),
+};
+
+const RailqlDiagnosticFields: TypeMeta["fields"] = {
+  code: scalarField("code"),
+  details: scalarField("details"),
+  end: scalarField("end"),
+  fix: objectField("fix", RailqlFix),
+  message: scalarField("message"),
+  severity: scalarField("severity"),
+  start: scalarField("start"),
+};
+
+const RailqlEventSourceFields: TypeMeta["fields"] = {
+  attributes: scalarField("attributes"),
+  countUnit: scalarField("countUnit"),
+  description: scalarField("description"),
+  fields: listField("fields", RailqlFieldDefinition),
+  filterOnly: listField("filterOnly", RailqlFilterOnlyDefinition),
+  filterSource: scalarField("filterSource"),
+  foldLabels: scalarField("foldLabels"),
+  hasMessage: scalarField("hasMessage"),
+  labels: listField("labels", RailqlLabelDefinition),
+  retentionDays: scalarField("retentionDays"),
+  retired: listField("retired", RailqlRetiredName),
+  source: scalarField("source"),
+};
+
+const RailqlFieldDefinitionFields: TypeMeta["fields"] = {
+  aliases: scalarField("aliases"),
+  description: scalarField("description"),
+  name: scalarField("name"),
+  type: scalarField("type"),
+  unit: scalarField("unit"),
+};
+
+const RailqlFilterOnlyDefinitionFields: TypeMeta["fields"] = {
+  aliases: scalarField("aliases"),
+  case: scalarField("case"),
+  name: scalarField("name"),
+  reason: scalarField("reason"),
+  topLevelOnly: scalarField("topLevelOnly"),
+  values: scalarField("values"),
+};
+
+const RailqlFixFields: TypeMeta["fields"] = {
+  query: scalarField("query"),
+  title: scalarField("title"),
+};
+
+const RailqlHasMoreFields: TypeMeta["fields"] = {
+  newer: scalarField("newer"),
+  older: scalarField("older"),
+};
+
+const RailqlLabelFields: TypeMeta["fields"] = {
+  display: scalarField("display"),
+  key: scalarField("key"),
+  value: scalarField("value"),
+};
+
+const RailqlLabelDefinitionFields: TypeMeta["fields"] = {
+  aliases: scalarField("aliases"),
+  case: scalarField("case"),
+  description: scalarField("description"),
+  identifier: scalarField("identifier"),
+  isId: scalarField("isId"),
+  name: scalarField("name"),
+  topLevelOnly: scalarField("topLevelOnly"),
+  values: scalarField("values"),
+};
+
+const RailqlMetricDefinitionFields: TypeMeta["fields"] = {
+  description: scalarField("description"),
+  kind: scalarField("kind"),
+  name: scalarField("name"),
+  pointLabels: scalarField("pointLabels"),
+  resourceLabels: scalarField("resourceLabels"),
+  unit: scalarField("unit"),
+};
+
+const RailqlRetiredNameFields: TypeMeta["fields"] = {
+  name: scalarField("name"),
+  replacedBy: scalarField("replacedBy"),
+};
+
+const RailqlRowFields: TypeMeta["fields"] = {
+  display: scalarField("display"),
+  values: scalarField("values"),
+};
+
+const RailqlRowColumnFields: TypeMeta["fields"] = {
+  name: scalarField("name"),
+  type: scalarField("type"),
+};
+
+const RailqlRowsResultFields: TypeMeta["fields"] = {
+  columns: listField("columns", RailqlRowColumn),
+  cursors: objectField("cursors", RailqlCursors),
+  hasMore: objectField("hasMore", RailqlHasMore),
+  histogram: objectField("histogram", RailqlSeriesResult),
+  rangeEnd: scalarField("rangeEnd"),
+  rangeStart: scalarField("rangeStart"),
+  rows: listField("rows", RailqlRow),
+  warnings: listField("warnings", RailqlWarning),
+};
+
+const RailqlScalarResultFields: TypeMeta["fields"] = {
+  unit: scalarField("unit"),
+  value: scalarField("value"),
+};
+
+const RailqlSchemaFields: TypeMeta["fields"] = {
+  events: listField("events", RailqlEventSource),
+  metricLabels: listField("metricLabels", RailqlLabelDefinition),
+  metrics: listField("metrics", RailqlMetricDefinition),
+  version: scalarField("version"),
+};
+
+const RailqlSeriesFields: TypeMeta["fields"] = {
+  labels: listField("labels", RailqlLabel),
+  values: scalarField("values"),
+};
+
+const RailqlSeriesResultFields: TypeMeta["fields"] = {
+  kind: scalarField("kind"),
+  liveTail: scalarField("liveTail"),
+  rangeEnd: scalarField("rangeEnd"),
+  rangeStart: scalarField("rangeStart"),
+  series: listField("series", RailqlSeries),
+  stepSeconds: scalarField("stepSeconds"),
+  timestamps: scalarField("timestamps"),
+  unit: scalarField("unit"),
+  warnings: listField("warnings", RailqlWarning),
+  windowSeconds: scalarField("windowSeconds"),
+};
+
+const RailqlValidationFields: TypeMeta["fields"] = {
+  canonical: scalarField("canonical"),
+  columns: listField("columns", RailqlRowColumn),
+  diagnostics: listField("diagnostics", RailqlDiagnostic),
+  keys: scalarField("keys"),
+  kind: scalarField("kind"),
+  resultType: scalarField("resultType"),
+  source: scalarField("source"),
+  unit: scalarField("unit"),
+  valid: scalarField("valid"),
+  windowSeconds: scalarField("windowSeconds"),
+};
+
+const RailqlWarningFields: TypeMeta["fields"] = {
+  code: scalarField("code"),
+  details: scalarField("details"),
+  message: scalarField("message"),
 };
 
 const RailwayDomainFields: TypeMeta["fields"] = {
@@ -13377,6 +13906,47 @@ export const Railway = {
     ),
   publicStats: (): Query<PublicStats, RailwayGlobalError> =>
     root("query", "publicStats", PublicStats, undefined, undefined, globalErrors),
+  railqlQuery: (args: {
+    readonly environmentId: string;
+    readonly query: string;
+    readonly startDate: string;
+    readonly endDate?: string | null | undefined;
+    readonly histogram?: RailqlHistogramInput | null | undefined;
+    readonly rows?: RailqlRowsInput | null | undefined;
+    readonly stepSeconds?: number | null | undefined;
+  }): Query<RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult, RailwayGlobalError> =>
+    rootLeaf(
+      "query",
+      "railqlQuery",
+      false,
+      args,
+      {
+        endDate: "DateTime",
+        environmentId: "String!",
+        histogram: "RailqlHistogramInput",
+        query: "String!",
+        rows: "RailqlRowsInput",
+        startDate: "DateTime!",
+        stepSeconds: "Int",
+      },
+      globalErrors,
+    ),
+  railqlSchema: (args: {
+    readonly environmentId: string;
+  }): Query<RailqlSchema, RailwayGlobalError> =>
+    root("query", "railqlSchema", RailqlSchema, args, { environmentId: "String!" }, globalErrors),
+  railqlValidate: (args: {
+    readonly environmentId: string;
+    readonly query: string;
+  }): Query<RailqlValidation, RailwayGlobalError> =>
+    root(
+      "query",
+      "railqlValidate",
+      RailqlValidation,
+      args,
+      { environmentId: "String!", query: "String!" },
+      globalErrors,
+    ),
   railwayDomain: (args: { readonly id: string }): Query<RailwayDomain, RailwayGlobalError> =>
     root("query", "railwayDomain", RailwayDomain, args, { id: "String!" }, globalErrors),
   railwayDomainByName: (args: {
@@ -14432,6 +15002,17 @@ export const Railway = {
       { id: "ID!", path: "String", regions: "JSON", serviceName: "String" },
       globalErrors,
     ),
+  cloudAgentExperienceReport: (args: {
+    readonly input: CloudAgentExperienceReportInput;
+  }): Query<boolean, RailwayGlobalError> =>
+    rootLeaf(
+      "mutation",
+      "cloudAgentExperienceReport",
+      false,
+      args,
+      { input: "CloudAgentExperienceReportInput!" },
+      globalErrors,
+    ),
   cloudAgentFeedbackCreate: (args: {
     readonly input: CloudAgentFeedbackInput;
   }): Query<string, RailwayGlobalError> =>
@@ -14481,6 +15062,29 @@ export const Railway = {
       false,
       args,
       { cloudAgentId: "ID!", sessionId: "String" },
+      globalErrors,
+    ),
+  cloudAgentScratchpadCreate: (args: {
+    readonly input: CloudAgentScratchpadCreateInput;
+  }): Query<CloudAgent, RailwayGlobalError> =>
+    root(
+      "mutation",
+      "cloudAgentScratchpadCreate",
+      CloudAgent,
+      args,
+      { input: "CloudAgentScratchpadCreateInput!" },
+      globalErrors,
+    ),
+  cloudAgentScratchpadPromote: (args: {
+    readonly id: string;
+    readonly name?: string | null | undefined;
+  }): Query<CloudAgent, RailwayGlobalError> =>
+    root(
+      "mutation",
+      "cloudAgentScratchpadPromote",
+      CloudAgent,
+      args,
+      { id: "String!", name: "String" },
       globalErrors,
     ),
   cloudAgentSessionRename: (args: {
@@ -16576,6 +17180,7 @@ export const Railway = {
   volumeInstanceBackupRestore: (args: {
     readonly volumeInstanceBackupId: string;
     readonly volumeInstanceId: string;
+    readonly destination?: "IN_PLACE" | "NEW_SERVICE" | null | undefined;
     readonly replicaServiceIds?: ReadonlyArray<string> | null | undefined;
     readonly wipeServiceIds?: ReadonlyArray<string> | null | undefined;
   }): Query<WorkflowId, RailwayNotFound | RailwayGlobalError> =>
@@ -16585,6 +17190,7 @@ export const Railway = {
       WorkflowId,
       args,
       {
+        destination: "VolumeInstanceBackupRestoreDestination",
         replicaServiceIds: "[String!]",
         volumeInstanceBackupId: "String!",
         volumeInstanceId: "String!",

@@ -282,11 +282,19 @@ export interface CreateDatabaseRequestSourceCase2 {
   /** ID of the database to clone from */
   databaseId: string;
 }
+export interface CreateDatabaseRequestSourceCase3 {
+  type: string;
+  /** ID of the database to restore from */
+  databaseId: string;
+  /** The time to restore the data to with point in time recovery (PITR), in the range that `GET /v1/databases/{databaseId}/backups/pitr` returns */
+  targetTime: string;
+}
 /** Source to create the database from. Omit to create an empty database. */
 export type CreateDatabaseRequestSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseRequestSourceCase1
-  | CreateDatabaseRequestSourceCase2;
+  | CreateDatabaseRequestSourceCase2
+  | CreateDatabaseRequestSourceCase3;
 export interface CreateDatabaseRequest {
   /** ID of the project to create the database in */
   projectId: string;
@@ -621,10 +629,12 @@ export interface CreateProjectDatabaseRequestFromDatabase {
 export type CreateProjectDatabaseRequestSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type CreateProjectDatabaseRequestSourceCase1 = CreateDatabaseRequestSourceCase1;
 export type CreateProjectDatabaseRequestSourceCase2 = CreateDatabaseRequestSourceCase2;
+export type CreateProjectDatabaseRequestSourceCase3 = CreateDatabaseRequestSourceCase3;
 export type CreateProjectDatabaseRequestSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseRequestSourceCase1
-  | CreateDatabaseRequestSourceCase2;
+  | CreateDatabaseRequestSourceCase2
+  | CreateDatabaseRequestSourceCase3;
 export interface CreateProjectDatabaseRequest {
   projectId: string;
   /** Use "inherit" to use the project's default region (falls back to the default database's region for projects without one). */
@@ -1023,6 +1033,29 @@ export interface GetDatabaseBackupsResponse {
   data: GetDatabaseBackupsResponseDataList;
   meta: GetDatabaseBackupsResponseMeta;
   pagination: GetDatabaseBackupsResponsePagination;
+}
+export interface GetDatabaseBackupsPitrRequest {
+  databaseId: string;
+}
+/** Null when the database has no time that can be restored, or the plan does not include point in time recovery */
+export interface GetDatabaseBackupsPitrResponseDataWindow {
+  /** The oldest time to restore to */
+  oldest: string;
+  /** The newest time to restore to */
+  newest: string;
+}
+export interface GetDatabaseBackupsPitrResponseData {
+  /** Null when the database has no time that can be restored, or the plan does not include point in time recovery */
+  window: GetDatabaseBackupsPitrResponseDataWindow | null;
+}
+export interface GetDatabaseBackupsPitrResponseMeta {
+  backupRetentionDays: number;
+  /** Whether the workspace's plan includes point in time recovery. It needs the Pro plan or higher. */
+  availableOnPlan: boolean;
+}
+export interface GetDatabaseBackupsPitrResponse {
+  data: GetDatabaseBackupsPitrResponseData;
+  meta: GetDatabaseBackupsPitrResponseMeta;
 }
 export interface GetDatabaseConnectionsRequest {
   databaseId: string;
@@ -1625,8 +1658,8 @@ export const createBucketKey: API.OperationMethod<
   CreateBucketKeyError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<CreateBucketKeyRequest>,
-  output: __S(490, __c61, 2) as any as S.Schema<CreateBucketKeyResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<CreateBucketKeyRequest>,
+  output: __S(498, __c62, 2) as any as S.Schema<CreateBucketKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -1648,8 +1681,8 @@ export const createConnection: API.OperationMethod<
   CreateConnectionError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<CreateConnectionRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<CreateConnectionResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<CreateConnectionRequest>,
+  output: __S(515, __c64, 3) as any as S.Schema<CreateConnectionResponse>,
   errors: [BadRequest, Conflict, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -1666,8 +1699,8 @@ export const createConnectionRotate: API.OperationMethod<
   CreateConnectionRotateError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<CreateConnectionRotateRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<CreateConnectionRotateResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<CreateConnectionRotateRequest>,
+  output: __S(515, __c64, 3) as any as S.Schema<CreateConnectionRotateResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -1690,8 +1723,8 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(529, __c66, 1) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(532, __c66, 4) as any as S.Schema<CreateDatabaseResponse>,
+  input: __S(537, __c67, 1) as any as S.Schema<CreateDatabaseRequest>,
+  output: __S(540, __c67, 4) as any as S.Schema<CreateDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -1713,7 +1746,7 @@ export const createDatabaseConnection: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<CreateDatabaseConnectionRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<CreateDatabaseConnectionResponse>,
+  output: __S(515, __c64, 3) as any as S.Schema<CreateDatabaseConnectionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2139,6 +2172,28 @@ export const getDatabaseBackups: API.OperationMethod<
   span: "GetDatabaseBackups",
 }));
 
+export type GetDatabaseBackupsPitrError =
+  | BadRequest
+  | NotFound
+  | UnprocessableEntity
+  | PrismaOpError;
+/** Get point in time recovery (PITR) window Returns the oldest and newest time the database can be restored to. To restore, create a database with a `pitr` source. */
+export const getDatabaseBackupsPitr: API.OperationMethod<
+  GetDatabaseBackupsPitrRequest,
+  GetDatabaseBackupsPitrResponse,
+  GetDatabaseBackupsPitrError,
+  PrismaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c32, 0) as any as S.Schema<GetDatabaseBackupsPitrRequest>,
+  output: __S(260, __c32, 4) as any as S.Schema<GetDatabaseBackupsPitrResponse>,
+  errors: [BadRequest, NotFound, UnprocessableEntity],
+  serviceErrors: PrismaServiceErrors,
+  protocol: PrismaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDatabaseBackupsPitr",
+}));
+
 export type GetDatabaseConnectionsError = UnprocessableEntity | PrismaOpError;
 /** Get list of database connections Returns all connections for the given database. */
 export const getDatabaseConnections: API.OperationMethod<
@@ -2147,7 +2202,7 @@ export const getDatabaseConnections: API.OperationMethod<
   GetDatabaseConnectionsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetDatabaseConnectionsRequest>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetDatabaseConnectionsRequest>,
   output: __S(232, __c29, 0) as any as S.Schema<GetDatabaseConnectionsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
@@ -2165,8 +2220,8 @@ export const getDatabases: API.OperationMethod<
   GetDatabasesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetDatabasesRequest>,
-  output: __S(268, __c33, 4) as any as S.Schema<GetDatabasesResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetDatabasesRequest>,
+  output: __S(276, __c34, 4) as any as S.Schema<GetDatabasesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2183,8 +2238,8 @@ export const getDatabaseUsage: API.OperationMethod<
   GetDatabaseUsageError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetDatabaseUsageRequest>,
-  output: __S(276, __c34, 4) as any as S.Schema<GetDatabaseUsageResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetDatabaseUsageRequest>,
+  output: __S(284, __c35, 4) as any as S.Schema<GetDatabaseUsageResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2201,8 +2256,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetIntegrationRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<GetIntegrationResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<GetIntegrationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2219,8 +2274,8 @@ export const getIntegrations: API.OperationMethod<
   GetIntegrationsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetIntegrationsRequest>,
-  output: __S(305, __c38, 1) as any as S.Schema<GetIntegrationsResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetIntegrationsRequest>,
+  output: __S(313, __c39, 1) as any as S.Schema<GetIntegrationsResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2233,8 +2288,8 @@ export type GetMeError = PrismaOpError;
 /** Get current authenticated principal Returns the user, workspace, and credential represented by the current token. */
 export const getMe: API.OperationMethod<GetMeRequest, GetMeResponse, GetMeError, PrismaOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(312, __c39, 0) as any as S.Schema<GetMeRequest>,
-    output: __S(316, __c39, 4) as any as S.Schema<GetMeResponse>,
+    input: __S(320, __c40, 0) as any as S.Schema<GetMeRequest>,
+    output: __S(324, __c40, 4) as any as S.Schema<GetMeResponse>,
     errors: [],
     serviceErrors: PrismaServiceErrors,
     protocol: PrismaProtocol,
@@ -2251,8 +2306,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<GetProjectResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<GetProjectResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2269,8 +2324,8 @@ export const getProjectDatabases: API.OperationMethod<
   GetProjectDatabasesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<GetProjectDatabasesRequest>,
-  output: __S(348, __c43, 4) as any as S.Schema<GetProjectDatabasesResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetProjectDatabasesRequest>,
+  output: __S(356, __c44, 4) as any as S.Schema<GetProjectDatabasesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2287,8 +2342,8 @@ export const getProjects: API.OperationMethod<
   GetProjectsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<GetProjectsRequest>,
-  output: __S(354, __c44, 2) as any as S.Schema<GetProjectsResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetProjectsRequest>,
+  output: __S(362, __c45, 2) as any as S.Schema<GetProjectsResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2305,8 +2360,8 @@ export const getRegions: API.OperationMethod<
   GetRegionsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<GetRegionsRequest>,
-  output: __S(363, __c45, 3) as any as S.Schema<GetRegionsResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<GetRegionsRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<GetRegionsResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2323,8 +2378,8 @@ export const getRegionsAccelerate: API.OperationMethod<
   GetRegionsAccelerateError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<GetRegionsAccelerateRequest>,
-  output: __S(371, __c46, 3) as any as S.Schema<GetRegionsAccelerateResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetRegionsAccelerateRequest>,
+  output: __S(379, __c47, 3) as any as S.Schema<GetRegionsAccelerateResponse>,
   errors: [],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2341,8 +2396,8 @@ export const getRegionsPostgres: API.OperationMethod<
   GetRegionsPostgresError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetRegionsPostgresRequest>,
-  output: __S(379, __c47, 3) as any as S.Schema<GetRegionsPostgresResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<GetRegionsPostgresRequest>,
+  output: __S(387, __c48, 3) as any as S.Schema<GetRegionsPostgresResponse>,
   errors: [],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2359,8 +2414,8 @@ export const getWorkspace: API.OperationMethod<
   GetWorkspaceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetWorkspaceRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<GetWorkspaceResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<GetWorkspaceRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<GetWorkspaceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2381,8 +2436,8 @@ export const getWorkspaceIntegrations: API.OperationMethod<
   GetWorkspaceIntegrationsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetWorkspaceIntegrationsRequest>,
-  output: __S(305, __c38, 1) as any as S.Schema<GetWorkspaceIntegrationsResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetWorkspaceIntegrationsRequest>,
+  output: __S(313, __c39, 1) as any as S.Schema<GetWorkspaceIntegrationsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2399,8 +2454,8 @@ export const getWorkspaces: API.OperationMethod<
   GetWorkspacesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetWorkspacesRequest>,
-  output: __S(410, __c51, 2) as any as S.Schema<GetWorkspacesResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetWorkspacesRequest>,
+  output: __S(418, __c52, 2) as any as S.Schema<GetWorkspacesResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2417,8 +2472,8 @@ export const getWorkspaceServiceTokens: API.OperationMethod<
   GetWorkspaceServiceTokensError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetWorkspaceServiceTokensRequest>,
-  output: __S(419, __c52, 3) as any as S.Schema<GetWorkspaceServiceTokensResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetWorkspaceServiceTokensRequest>,
+  output: __S(427, __c53, 3) as any as S.Schema<GetWorkspaceServiceTokensResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2435,8 +2490,8 @@ export const getWorkspaceSubscription: API.OperationMethod<
   GetWorkspaceSubscriptionError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetWorkspaceSubscriptionRequest>,
-  output: __S(426, __c53, 2) as any as S.Schema<GetWorkspaceSubscriptionResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<GetWorkspaceSubscriptionRequest>,
+  output: __S(434, __c54, 2) as any as S.Schema<GetWorkspaceSubscriptionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2458,7 +2513,7 @@ export const updateBucket: API.OperationMethod<
   UpdateBucketError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<UpdateBucketRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<UpdateBucketRequest>,
   output: __S(456, __c57, 0) as any as S.Schema<UpdateBucketResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
@@ -2482,8 +2537,8 @@ export const updateDatabase: API.OperationMethod<
   UpdateDatabaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<UpdateDatabaseRequest>,
-  output: __S(475, __c59, 3) as any as S.Schema<UpdateDatabaseResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<UpdateDatabaseRequest>,
+  output: __S(483, __c60, 3) as any as S.Schema<UpdateDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2505,8 +2560,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c60, 1) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(489, __c61, 1) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2596,7 +2651,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           targetDatabaseId: S.String.pipe(T.Label()),
-          source: __S(544, __c68, 0),
+          source: __S(552, __c69, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/databases/{targetDatabaseId}/restore", code: 200 }),
         ),
@@ -2614,8 +2669,8 @@ function __c4(j: number): any {
           defaultConnectionId: S.NullOr(S.String),
           connections: __S(56, __c7, 0),
           project: __S(464, __c58, 0),
-          region: S.NullOr(__S(536, __c67, 0)),
-          source: __S(544, __c68, 0),
+          region: S.NullOr(__S(544, __c68, 0)),
+          source: __S(552, __c69, 0),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
@@ -2659,7 +2714,7 @@ function __c6(j: number): any {
           createdAt: S.String,
           kind: S.String,
           endpoints: __S(41, __c5, 1),
-          directConnection: S.optional(S.NullOr(__S(512, __c64, 0))),
+          directConnection: S.optional(S.NullOr(__S(520, __c65, 0))),
           database: __S(464, __c58, 0),
         }),
       ).annotate({ identifier: "CreateDatabaseRestoreResponseDataConnectionsItem" });
@@ -2684,7 +2739,7 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2696,14 +2751,14 @@ function __c8(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(555, __c69, 3),
-          region: __S(536, __c67, 0),
+          connections: __S(563, __c70, 3),
+          region: __S(544, __c68, 0),
           source: S.NullOr(__S(65, __c8, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
           apiKeys: __S(73, __c9, 1),
           connectionString: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          directConnection: S.NullOr(__S(512, __c64, 0)),
+          directConnection: S.NullOr(__S(520, __c65, 0)),
         }),
       ).annotate({ identifier: "CreateProjectResponseDataDatabase" });
     case 3:
@@ -2741,7 +2796,7 @@ function __c9(j: number): any {
           kind: S.String,
           endpoints: __S(41, __c5, 1),
           connectionString: S.String.pipe(T.SensitiveValue({})),
-          directConnection: S.optional(S.NullOr(__S(512, __c64, 0))),
+          directConnection: S.optional(S.NullOr(__S(520, __c65, 0))),
         }),
       ).annotate({ identifier: "CreateProjectResponseDataDatabaseApiKeysItem" });
     case 1:
@@ -2758,7 +2813,9 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "CreateProjectDatabaseRequestFromDatabase" });
     case 1:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(576, __c72, 0)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2771,7 +2828,7 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "CreateProjectDatabaseRequest" });
     case 3:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2783,15 +2840,15 @@ function __c10(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(555, __c69, 3),
+          connections: __S(563, __c70, 3),
           project: __S(464, __c58, 0),
-          region: __S(536, __c67, 0),
+          region: __S(544, __c68, 0),
           source: S.NullOr(__S(83, __c10, 3)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
           apiKeys: __S(73, __c9, 1),
           connectionString: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          directConnection: S.NullOr(__S(512, __c64, 0)),
+          directConnection: S.NullOr(__S(520, __c65, 0)),
         }),
       ).annotate({ identifier: "CreateProjectDatabaseResponseData" });
     case 5:
@@ -3099,7 +3156,7 @@ function __c30(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/databases/{databaseId}", code: 200 })),
       ).annotate({ identifier: "GetDatabaseRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3113,7 +3170,7 @@ function __c30(j: number): any {
           defaultConnectionId: S.NullOr(S.String),
           connections: __S(56, __c7, 0),
           project: __S(464, __c58, 0),
-          region: S.NullOr(__S(536, __c67, 0)),
+          region: S.NullOr(__S(544, __c68, 0)),
           source: S.NullOr(__S(241, __c30, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
@@ -3178,6 +3235,45 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           databaseId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/databases/{databaseId}/backups/pitr", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDatabaseBackupsPitrRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          oldest: S.String,
+          newest: S.String,
+        }),
+      ).annotate({ identifier: "GetDatabaseBackupsPitrResponseDataWindow" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          window: S.NullOr(__S(257, __c32, 1)),
+        }),
+      ).annotate({ identifier: "GetDatabaseBackupsPitrResponseData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          backupRetentionDays: S.Number,
+          availableOnPlan: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetDatabaseBackupsPitrResponseMeta" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(258, __c32, 2),
+          meta: __S(259, __c32, 3),
+        }),
+      ).annotate({ identifier: "GetDatabaseBackupsPitrResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          databaseId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -3186,7 +3282,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetDatabaseConnectionsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3200,7 +3296,7 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/databases", code: 200 })),
       ).annotate({ identifier: "GetDatabasesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3214,24 +3310,24 @@ function __c33(j: number): any {
           defaultConnectionId: S.NullOr(S.String),
           connections: __S(56, __c7, 0),
           project: __S(464, __c58, 0),
-          region: S.NullOr(__S(536, __c67, 0)),
-          source: S.NullOr(__S(265, __c33, 1)),
+          region: S.NullOr(__S(544, __c68, 0)),
+          source: S.NullOr(__S(273, __c34, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetDatabasesResponseDataItem" });
     case 3:
-      return S.Array(__S(266, __c33, 2));
+      return S.Array(__S(274, __c34, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(267, __c33, 3),
+          data: __S(275, __c34, 3),
           pagination: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "GetDatabasesResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3258,21 +3354,21 @@ function __c34(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(274, __c34, 2),
-          storage: __S(274, __c34, 2),
+          operations: __S(282, __c35, 2),
+          storage: __S(282, __c35, 2),
         }),
       ).annotate({ identifier: "GetDatabaseUsageResponseMetrics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          period: __S(273, __c34, 1),
-          metrics: __S(275, __c34, 3),
+          period: __S(281, __c35, 1),
+          metrics: __S(283, __c35, 3),
           generatedAt: S.String,
         }),
       ).annotate({ identifier: "GetDatabaseUsageResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3283,12 +3379,12 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(291, __c36, 3),
+          data: __S(299, __c37, 3),
         }),
       ).annotate({ identifier: "GetIntegrationResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -3314,14 +3410,14 @@ function __c36(j: number): any {
           id: S.String,
           url: S.String,
           createdAt: S.String,
-          scopes: __S(288, __c36, 0),
-          client: __S(289, __c36, 1),
-          createdByUser: __S(290, __c36, 2),
+          scopes: __S(296, __c37, 0),
+          client: __S(297, __c37, 1),
+          createdByUser: __S(298, __c37, 2),
         }),
       ).annotate({ identifier: "GetIntegrationResponseData" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3333,20 +3429,20 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetIntegrationsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(291, __c36, 3));
+      return S.Array(__S(299, __c37, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(304, __c38, 0),
+          data: __S(312, __c39, 0),
           pagination: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "GetIntegrationsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3371,20 +3467,20 @@ function __c39(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          user: S.NullOr(__S(313, __c39, 1)),
-          workspace: S.NullOr(__S(536, __c67, 0)),
-          credential: __S(314, __c39, 2),
+          user: S.NullOr(__S(321, __c40, 1)),
+          workspace: S.NullOr(__S(544, __c68, 0)),
+          credential: __S(322, __c40, 2),
         }),
       ).annotate({ identifier: "GetMeResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(315, __c39, 3),
+          data: __S(323, __c40, 3),
         }),
       ).annotate({ identifier: "GetMeResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3394,7 +3490,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3411,17 +3507,17 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetProjectResponseData" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(328, __c41, 0),
+          data: __S(336, __c42, 0),
         }),
       ).annotate({ identifier: "GetProjectResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3432,7 +3528,7 @@ function __c43(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "GetProjectDatabasesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3446,24 +3542,24 @@ function __c43(j: number): any {
           defaultConnectionId: S.NullOr(S.String),
           connections: __S(56, __c7, 0),
           project: __S(464, __c58, 0),
-          region: S.NullOr(__S(536, __c67, 0)),
-          source: S.NullOr(__S(345, __c43, 1)),
+          region: S.NullOr(__S(544, __c68, 0)),
+          source: S.NullOr(__S(353, __c44, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetProjectDatabasesResponseDataItem" });
     case 3:
-      return S.Array(__S(346, __c43, 2));
+      return S.Array(__S(354, __c44, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(347, __c43, 3),
+          data: __S(355, __c44, 3),
           pagination: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "GetProjectDatabasesResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3474,17 +3570,17 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "GetProjectsRequest" });
     case 1:
-      return S.Array(__S(328, __c41, 0));
+      return S.Array(__S(336, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(353, __c44, 1),
+          data: __S(361, __c45, 1),
           pagination: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "GetProjectsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3503,16 +3599,16 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "GetRegionsResponseDataItem" });
     case 2:
-      return S.Array(__S(361, __c45, 1));
+      return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(362, __c45, 2),
+          data: __S(370, __c46, 2),
         }),
       ).annotate({ identifier: "GetRegionsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3527,16 +3623,16 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "GetRegionsAccelerateResponseDataItem" });
     case 2:
-      return S.Array(__S(369, __c46, 1));
+      return S.Array(__S(377, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(370, __c46, 2),
+          data: __S(378, __c47, 2),
         }),
       ).annotate({ identifier: "GetRegionsAccelerateResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3552,16 +3648,16 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "GetRegionsPostgresResponseDataItem" });
     case 2:
-      return S.Array(__S(377, __c47, 1));
+      return S.Array(__S(385, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(378, __c47, 2),
+          data: __S(386, __c48, 2),
         }),
       ).annotate({ identifier: "GetRegionsPostgresResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3572,12 +3668,12 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(392, __c49, 0),
+          data: __S(400, __c50, 0),
         }),
       ).annotate({ identifier: "GetWorkspaceResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3591,7 +3687,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetWorkspaceResponseData" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3605,7 +3701,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetWorkspaceIntegrationsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3615,17 +3711,17 @@ function __c51(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/workspaces", code: 200 })),
       ).annotate({ identifier: "GetWorkspacesRequest" });
     case 1:
-      return S.Array(__S(392, __c49, 0));
+      return S.Array(__S(400, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(409, __c51, 1),
+          data: __S(417, __c52, 1),
           pagination: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "GetWorkspacesResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3651,17 +3747,17 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "GetWorkspaceServiceTokensResponseDataItem" });
     case 2:
-      return S.Array(__S(417, __c52, 1));
+      return S.Array(__S(425, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(418, __c52, 2),
+          data: __S(426, __c53, 2),
           pagination: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "GetWorkspaceServiceTokensResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3680,23 +3776,9 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(425, __c53, 1),
+          data: __S(433, __c54, 1),
         }),
       ).annotate({ identifier: "GetWorkspaceSubscriptionResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bucketId: S.String.pipe(T.Label()),
-          displayName: S.optional(S.String),
-          branchId: S.optional(S.String),
-          branchGitName: S.optional(S.String),
-          logicalId: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/buckets/{bucketId}", code: 200 })),
-      ).annotate({ identifier: "UpdateBucketRequest" });
   }
 }
 function __c55(j: number): any {
@@ -3759,6 +3841,20 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          bucketId: S.String.pipe(T.Label()),
+          displayName: S.optional(S.String),
+          branchId: S.optional(S.String),
+          branchGitName: S.optional(S.String),
+          logicalId: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/buckets/{bucketId}", code: 200 })),
+      ).annotate({ identifier: "UpdateBucketRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           databaseId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           branchId: S.optional(S.NullOr(S.String)),
@@ -3767,7 +3863,7 @@ function __c59(j: number): any {
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/databases/{databaseId}", code: 200 })),
       ).annotate({ identifier: "UpdateDatabaseRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3781,8 +3877,8 @@ function __c59(j: number): any {
           defaultConnectionId: S.NullOr(S.String),
           connections: __S(56, __c7, 0),
           project: __S(464, __c58, 0),
-          region: S.NullOr(__S(536, __c67, 0)),
-          source: S.NullOr(__S(473, __c59, 1)),
+          region: S.NullOr(__S(544, __c68, 0)),
+          source: S.NullOr(__S(481, __c60, 1)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
@@ -3790,12 +3886,12 @@ function __c59(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(474, __c59, 2),
+          data: __S(482, __c60, 2),
         }),
       ).annotate({ identifier: "UpdateDatabaseResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -3804,12 +3900,12 @@ function __c60(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          settings: S.optional(__S(480, __c60, 0)),
+          settings: S.optional(__S(488, __c61, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/projects/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3837,12 +3933,12 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(489, __c61, 1),
+          data: __S(497, __c62, 1),
         }),
       ).annotate({ identifier: "CreateBucketKeyResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3853,7 +3949,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CreateConnectionRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3866,9 +3962,9 @@ function __c63(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          direct: S.optional(__S(504, __c63, 0)),
-          pooled: S.optional(__S(504, __c63, 0)),
-          accelerate: S.optional(__S(504, __c63, 0)),
+          direct: S.optional(__S(512, __c64, 0)),
+          pooled: S.optional(__S(512, __c64, 0)),
+          accelerate: S.optional(__S(512, __c64, 0)),
         }),
       ).annotate({ identifier: "CreateConnectionResponseDataEndpoints" });
     case 2:
@@ -3880,9 +3976,9 @@ function __c63(j: number): any {
           name: S.String,
           createdAt: S.String,
           kind: S.String,
-          endpoints: __S(505, __c63, 1),
+          endpoints: __S(513, __c64, 1),
           connectionString: S.String.pipe(T.SensitiveValue({})),
-          directConnection: S.optional(S.NullOr(__S(512, __c64, 0))),
+          directConnection: S.optional(S.NullOr(__S(520, __c65, 0))),
           database: __S(464, __c58, 0),
           host: S.NullOr(S.String),
           pass: S.NullOr(S.String),
@@ -3892,12 +3988,12 @@ function __c63(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(506, __c63, 2),
+          data: __S(514, __c64, 2),
         }),
       ).annotate({ identifier: "CreateConnectionResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3909,7 +4005,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateConnectionResponseDataDirectConnection" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3919,10 +4015,12 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateConnectionRotateRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(576, __c72, 0)]),
+      );
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3930,14 +4028,14 @@ function __c66(j: number): any {
           region: S.optional(S.String),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          source: S.optional(__S(528, __c66, 0)),
+          source: S.optional(__S(536, __c67, 0)),
           branchId: S.optional(S.NullOr(S.String)),
           branchGitName: S.optional(S.NullOr(S.String)),
           logicalId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/databases", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseRequest" });
     case 2:
-      return S.suspend(() => S.Union([__S(560, __c70, 0), __S(544, __c68, 0), __S(561, __c70, 1)]));
+      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3949,10 +4047,10 @@ function __c66(j: number): any {
           createdAt: S.String,
           isDefault: S.Boolean,
           defaultConnectionId: S.NullOr(S.String),
-          connections: __S(555, __c69, 3),
+          connections: __S(563, __c70, 3),
           project: __S(464, __c58, 0),
-          region: S.NullOr(__S(536, __c67, 0)),
-          source: S.NullOr(__S(530, __c66, 2)),
+          region: S.NullOr(__S(544, __c68, 0)),
+          source: S.NullOr(__S(538, __c67, 2)),
           branchId: S.NullOr(S.String),
           logicalId: S.NullOr(S.String),
         }),
@@ -3960,12 +4058,12 @@ function __c66(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(531, __c66, 3),
+          data: __S(539, __c67, 3),
         }),
       ).annotate({ identifier: "CreateDatabaseResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3976,7 +4074,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateDatabaseResponseDataRegion" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3988,7 +4086,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateDatabaseRequestSourceCase1" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4001,9 +4099,9 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          direct: S.optional(__S(552, __c69, 0)),
-          pooled: S.optional(__S(552, __c69, 0)),
-          accelerate: S.optional(__S(552, __c69, 0)),
+          direct: S.optional(__S(560, __c70, 0)),
+          pooled: S.optional(__S(560, __c70, 0)),
+          accelerate: S.optional(__S(560, __c70, 0)),
         }),
       ).annotate({ identifier: "CreateDatabaseResponseDataConnectionsItemEndpoints" });
     case 2:
@@ -4015,16 +4113,16 @@ function __c69(j: number): any {
           name: S.String,
           createdAt: S.String,
           kind: S.String,
-          endpoints: __S(553, __c69, 1),
-          directConnection: S.optional(S.NullOr(__S(512, __c64, 0))),
+          endpoints: __S(561, __c70, 1),
+          directConnection: S.optional(S.NullOr(__S(520, __c65, 0))),
           database: __S(464, __c58, 0),
         }),
       ).annotate({ identifier: "CreateDatabaseResponseDataConnectionsItem" });
     case 3:
-      return S.Array(__S(554, __c69, 2));
+      return S.Array(__S(562, __c70, 2));
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4039,6 +4137,18 @@ function __c70(j: number): any {
           databaseId: S.String,
         }),
       ).annotate({ identifier: "CreateDatabaseRequestSourceCase2" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          databaseId: S.String,
+          targetTime: S.String,
+        }),
+      ).annotate({ identifier: "CreateDatabaseRequestSourceCase3" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

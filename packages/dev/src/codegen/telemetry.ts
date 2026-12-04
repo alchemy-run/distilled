@@ -270,7 +270,6 @@ const PROVIDERS: Readonly<
     },
   },
   github: { prefix: "GitHub", headers: ["x-github-request-id"] },
-  "google-workspace": { prefix: "service" },
   growthbook: { prefix: "GrowthBook" },
   huggingface: { prefix: "HuggingFace" },
   launchdarkly: { prefix: "LaunchDarkly" },

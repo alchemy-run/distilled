@@ -216,7 +216,7 @@ export interface CreateDNSStageRequest {
   cache_stage_id?: string | null | undefined;
   /** Backend stage ID the DNS stage will be linked to. (UUID format) Precisely one of tls_stage_id, cache_stage_id, backend_stage_id can be set. */
   backend_stage_id?: string | null | undefined;
-  /** Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). */
+  /** Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above. */
   wildcard_domain?: boolean | null | undefined;
 }
 /** Custom Fully Qualified Domain Names configured (only the first one is valid). */
@@ -245,7 +245,7 @@ export interface DNSStage {
   cache_stage_id?: string | null | undefined;
   /** Backend stage ID the DNS stage is linked to. (UUID format) Precisely one of tls_stage_id, cache_stage_id, backend_stage_id can be set. */
   backend_stage_id?: string | null | undefined;
-  /** Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). */
+  /** Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above. */
   wildcard_domain?: boolean | undefined;
 }
 export interface CreatePipelineRequest {
@@ -1005,7 +1005,7 @@ export interface UpdateDNSStageRequest {
   cache_stage_id?: string | null | undefined;
   /** Backend stage ID the DNS stage will be linked to. (UUID format) Precisely one of tls_stage_id, cache_stage_id, backend_stage_id can be set. */
   backend_stage_id?: string | null | undefined;
-  /** Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). */
+  /** Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above. */
   wildcard_domain?: boolean | null | undefined;
 }
 export interface UpdatePipelineRequest {

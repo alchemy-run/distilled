@@ -83,16 +83,142 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-/** A contiguous set of days: `startDate`, `startDate + 1`, ..., `endDate`. Requests are allowed up to 4 date ranges. */
-export interface DateRange {
-  /** The inclusive start date for the query in the format `YYYY-MM-DD`. Cannot be after `end_date`. The format `NdaysAgo`, `yesterday`, or `today` is also accepted, and in that case, the date is inferred based on the property's reporting time zone. */
-  startDate?: string | undefined;
-  /** Assigns a name to this date range. The dimension `dateRange` is valued to this name in a report response. If set, cannot begin with `date_range_` or `RESERVED_`. If not set, date ranges are named by their zero based index in the request: `date_range_0`, `date_range_1`, etc. */
-  name?: string | undefined;
-  /** The inclusive end date for the query in the format `YYYY-MM-DD`. Cannot be before `start_date`. The format `NdaysAgo`, `yesterday`, or `today` is also accepted, and in that case, the date is inferred based on the property's reporting time zone. */
-  endDate?: string | undefined;
+export type FilterExpressionList_ = Array<FilterExpression>;
+/** A list of filter expressions. */
+export interface FilterExpressionList {
+  /** A list of filter expressions. */
+  expressions?: FilterExpressionList_ | undefined;
 }
-export type DateRangeList = Array<DateRange>;
+export type NumericFilterOperationEnum =
+  | "OPERATION_UNSPECIFIED"
+  | "EQUAL"
+  | "LESS_THAN"
+  | "LESS_THAN_OR_EQUAL"
+  | "GREATER_THAN"
+  | "GREATER_THAN_OR_EQUAL";
+/** To represent a number. */
+export interface NumericValue {
+  /** Double value */
+  doubleValue?: number | undefined;
+  /** Integer value */
+  int64Value?: string | undefined;
+}
+/** Filters for numeric or date values. */
+export interface NumericFilter {
+  /** The operation type for this filter. */
+  operation?: NumericFilterOperationEnum | (string & {}) | undefined;
+  /** A numeric value or a date value. */
+  value?: NumericValue | undefined;
+}
+/** To express that the result needs to be between two numbers (inclusive). */
+export interface BetweenFilter {
+  /** Begins with this number. */
+  fromValue?: NumericValue | undefined;
+  /** Ends with this number. */
+  toValue?: NumericValue | undefined;
+}
+export type StringList = Array<string>;
+/** The result needs to be in a list of string values. */
+export interface InListFilter {
+  /** The list of string values. Must be non-empty. */
+  values?: StringList | undefined;
+  /** If true, the string value is case sensitive. */
+  caseSensitive?: boolean | undefined;
+}
+export type StringFilterMatchTypeEnum =
+  | "MATCH_TYPE_UNSPECIFIED"
+  | "EXACT"
+  | "BEGINS_WITH"
+  | "ENDS_WITH"
+  | "CONTAINS"
+  | "FULL_REGEXP"
+  | "PARTIAL_REGEXP";
+/** The filter for string */
+export interface StringFilter {
+  /** If true, the string value is case sensitive. */
+  caseSensitive?: boolean | undefined;
+  /** The string value used for the matching. */
+  value?: string | undefined;
+  /** The match type for this filter. */
+  matchType?: StringFilterMatchTypeEnum | (string & {}) | undefined;
+}
+/** Filter for empty values. Matches dimension values that are `""` or `(not set)` values. Use this filter to match rows with missing or unpopulated dimension values, or combine it with `not_expression` to exclude them from a report without filtering for both `""` and `(not set)` separately. */
+export interface EmptyFilter {}
+/** An expression to filter dimension or metric values. */
+export interface Filter {
+  /** A filter for numeric or date values. */
+  numericFilter?: NumericFilter | undefined;
+  /** A filter for two values. */
+  betweenFilter?: BetweenFilter | undefined;
+  /** A filter for in list values. */
+  inListFilter?: InListFilter | undefined;
+  /** Strings related filter. */
+  stringFilter?: StringFilter | undefined;
+  /** A filter for empty values such as `(not set)` and `""` values. */
+  emptyFilter?: EmptyFilter | undefined;
+  /** The dimension name or metric name. In most methods, dimensions & metrics can be used for the first time in this field. However in a RunPivotReportRequest, this field must be additionally specified by name in the RunPivotReportRequest's dimensions or metrics. */
+  fieldName?: string | undefined;
+}
+/** To express dimension or metric filters. The fields in the same FilterExpression need to be either all dimensions or all metrics. */
+export interface FilterExpression {
+  /** The FilterExpressions in and_group have an AND relationship. */
+  andGroup?: FilterExpressionList | undefined;
+  /** The FilterExpressions in or_group have an OR relationship. */
+  orGroup?: FilterExpressionList | undefined;
+  /** The FilterExpression is NOT of not_expression. */
+  notExpression?: FilterExpression | undefined;
+  /** A primitive filter. In the same FilterExpression, all of the filter's field names need to be either all dimensions or all metrics. */
+  filter?: Filter | undefined;
+}
+/** Defines an individual comparison. Most requests will include multiple comparisons so that the report compares between the comparisons. */
+export interface Comparison {
+  /** A basic comparison. */
+  dimensionFilter?: FilterExpression | undefined;
+  /** Each comparison produces separate rows in the response. In the response, this comparison is identified by this name. If name is unspecified, we will use the saved comparisons display name. */
+  name?: string | undefined;
+  /** A saved comparison identified by the comparison's resource name. For example, 'comparisons/1234'. */
+  comparison?: string | undefined;
+}
+export type ComparisonList = Array<Comparison>;
+/** Used to combine dimension values to a single dimension. */
+export interface ConcatenateExpression {
+  /** The delimiter placed between dimension names. Delimiters are often single characters such as "|" or "," but can be longer strings. If a dimension value contains the delimiter, both will be present in response with no distinction. For example if dimension 1 value = "US,FR", dimension 2 value = "JP", and delimiter = ",", then the response will contain "US,FR,JP". */
+  delimiter?: string | undefined;
+  /** Names of dimensions. The names must refer back to names in the dimensions field of the request. */
+  dimensionNames?: StringList | undefined;
+}
+/** Used to convert a dimension value to a single case. */
+export interface CaseExpression {
+  /** Name of a dimension. The name must refer back to a name in dimensions field of the request. */
+  dimensionName?: string | undefined;
+}
+/** Used to express a dimension which is the result of a formula of multiple dimensions. Example usages: 1) lower_case(dimension) 2) concatenate(dimension1, symbol, dimension2). */
+export interface DimensionExpression {
+  /** Used to combine dimension values to a single dimension. For example, dimension "country, city": concatenate(country, ", ", city). */
+  concatenate?: ConcatenateExpression | undefined;
+  /** Used to convert a dimension value to lower case. */
+  lowerCase?: CaseExpression | undefined;
+  /** Used to convert a dimension value to upper case. */
+  upperCase?: CaseExpression | undefined;
+}
+/** Dimensions are attributes of your data. For example, the dimension city indicates the city from which an event originates. Dimension values in report responses are strings; for example, the city could be "Paris" or "New York". Requests are allowed up to 9 dimensions. */
+export interface Dimension {
+  /** The name of the dimension. See the [API Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#dimensions) for the list of dimension names supported by core reporting methods such as `runReport` and `batchRunReports`. See [Realtime Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/realtime-api-schema#dimensions) for the list of dimension names supported by the `runRealtimeReport` method. See [Funnel Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/exploration-api-schema#dimensions) for the list of dimension names supported by the `runFunnelReport` method. If `dimensionExpression` is specified, `name` can be any string that you would like within the allowed character set. For example if a `dimensionExpression` concatenates `country` and `city`, you could call that dimension `countryAndCity`. Dimension names that you choose must match the regular expression `^[a-zA-Z0-9_]$`. Dimensions are referenced by `name` in `dimensionFilter`, `orderBys`, `dimensionExpression`, and `pivots`. */
+  name?: string | undefined;
+  /** One dimension can be the result of an expression of multiple dimensions. For example, dimension "country, city": concatenate(country, ", ", city). */
+  dimensionExpression?: DimensionExpression | undefined;
+}
+export type DimensionList = Array<Dimension>;
+/** The quantitative measurements of a report. For example, the metric `eventCount` is the total number of events. Requests are allowed up to 10 metrics. */
+export interface Metric {
+  /** A mathematical expression for derived metrics. For example, the metric Event count per user is `eventCount/totalUsers`. */
+  expression?: string | undefined;
+  /** Indicates if a metric is invisible in the report response. If a metric is invisible, the metric will not produce a column in the response, but can be used in `metricFilter`, `orderBys`, or a metric `expression`. */
+  invisible?: boolean | undefined;
+  /** The name of the metric. See the [API Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#metrics) for the list of metric names supported by core reporting methods such as `runReport` and `batchRunReports`. See [Realtime Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/realtime-api-schema#metrics) for the list of metric names supported by the `runRealtimeReport` method. See [Funnel Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/exploration-api-schema#metrics) for the list of metric names supported by the `runFunnelReport` method. If `expression` is specified, `name` can be any string that you would like within the allowed character set. For example if `expression` is `screenPageViews/sessions`, you could call that metric's name = `viewsPerSession`. Metric names that you choose must match the regular expression `^[a-zA-Z0-9_]$`. Metrics are referenced by `name` in `metricFilter`, `orderBys`, and metric `expression`. */
+  name?: string | undefined;
+}
+export type MetricList = Array<Metric>;
 export type PivotMetricAggregationsItemEnum =
   | "METRIC_AGGREGATION_UNSPECIFIED"
   | "TOTAL"
@@ -102,21 +228,6 @@ export type PivotMetricAggregationsItemEnum =
 export type PivotMetricAggregationsItemEnumList = Array<
   PivotMetricAggregationsItemEnum | (string & {})
 >;
-/** A pair of dimension names and values. Rows with this dimension pivot pair are ordered by the metric's value. For example if pivots = {{"browser", "Chrome"}} and metric_name = "Sessions", then the rows will be sorted based on Sessions in Chrome. ---------|----------|----------------|----------|---------------- | Chrome | Chrome | Safari | Safari ---------|----------|----------------|----------|---------------- Country | Sessions | Pages/Sessions | Sessions | Pages/Sessions ---------|----------|----------------|----------|---------------- US | 2 | 2 | 3 | 1 ---------|----------|----------------|----------|---------------- Canada | 3 | 1 | 4 | 1 ---------|----------|----------------|----------|---------------- */
-export interface PivotSelection {
-  /** Must be a dimension name from the request. */
-  dimensionName?: string | undefined;
-  /** Order by only when the named dimension is this value. */
-  dimensionValue?: string | undefined;
-}
-export type PivotSelectionList = Array<PivotSelection>;
-/** Sorts by a pivot column group. */
-export interface PivotOrderBy {
-  /** Used to select a dimension name and value pivot. If multiple pivot selections are given, the sort occurs on rows where all pivot selection dimension name and value pairs match the row's dimension name and value pair. */
-  pivotSelections?: PivotSelectionList | undefined;
-  /** In the response to order by, order rows by this column. Must be a metric name from the request. */
-  metricName?: string | undefined;
-}
 export type DimensionOrderByOrderTypeEnum =
   | "ORDER_TYPE_UNSPECIFIED"
   | "ALPHANUMERIC"
@@ -134,183 +245,72 @@ export interface MetricOrderBy {
   /** A metric name in the request to order by. */
   metricName?: string | undefined;
 }
+/** A pair of dimension names and values. Rows with this dimension pivot pair are ordered by the metric's value. For example if pivots = {{"browser", "Chrome"}} and metric_name = "Sessions", then the rows will be sorted based on Sessions in Chrome. ---------|----------|----------------|----------|---------------- | Chrome | Chrome | Safari | Safari ---------|----------|----------------|----------|---------------- Country | Sessions | Pages/Sessions | Sessions | Pages/Sessions ---------|----------|----------------|----------|---------------- US | 2 | 2 | 3 | 1 ---------|----------|----------------|----------|---------------- Canada | 3 | 1 | 4 | 1 ---------|----------|----------------|----------|---------------- */
+export interface PivotSelection {
+  /** Order by only when the named dimension is this value. */
+  dimensionValue?: string | undefined;
+  /** Must be a dimension name from the request. */
+  dimensionName?: string | undefined;
+}
+export type PivotSelectionList = Array<PivotSelection>;
+/** Sorts by a pivot column group. */
+export interface PivotOrderBy {
+  /** Used to select a dimension name and value pivot. If multiple pivot selections are given, the sort occurs on rows where all pivot selection dimension name and value pairs match the row's dimension name and value pair. */
+  pivotSelections?: PivotSelectionList | undefined;
+  /** In the response to order by, order rows by this column. Must be a metric name from the request. */
+  metricName?: string | undefined;
+}
 /** Order bys define how rows will be sorted in the response. For example, ordering rows by descending event count is one ordering, and ordering rows by the event name string is a different ordering. */
 export interface OrderBy {
-  /** If true, sorts by descending order. */
-  desc?: boolean | undefined;
-  /** Sorts results by a metric's values within a pivot column group. */
-  pivot?: PivotOrderBy | undefined;
   /** Sorts results by a dimension's values. */
   dimension?: DimensionOrderBy | undefined;
   /** Sorts results by a metric's values. */
   metric?: MetricOrderBy | undefined;
+  /** Sorts results by a metric's values within a pivot column group. */
+  pivot?: PivotOrderBy | undefined;
+  /** If true, sorts by descending order. */
+  desc?: boolean | undefined;
 }
 export type OrderByList = Array<OrderBy>;
-export type StringList = Array<string>;
 /** Describes the visible dimension columns and rows in the report response. */
 export interface Pivot {
   /** Aggregate the metrics by dimensions in this pivot using the specified metric_aggregations. */
   metricAggregations?: PivotMetricAggregationsItemEnumList | undefined;
-  /** Specifies how dimensions are ordered in the pivot. In the first Pivot, the OrderBys determine Row and PivotDimensionHeader ordering; in subsequent Pivots, the OrderBys determine only PivotDimensionHeader ordering. Dimensions specified in these OrderBys must be a subset of Pivot.field_names. */
-  orderBys?: OrderByList | undefined;
-  /** The number of unique combinations of dimension values to return in this pivot. The `limit` parameter is required. A `limit` of 10,000 is common for single pivot requests. The product of the `limit` for each `pivot` in a `RunPivotReportRequest` must not exceed 250,000. For example, a two pivot request with `limit: 1000` in each pivot will fail because the product is `1,000,000`. */
-  limit?: string | undefined;
   /** Dimension names for visible columns in the report response. Including "dateRange" produces a date range column; for each row in the response, dimension values in the date range column will indicate the corresponding date range from the request. */
   fieldNames?: StringList | undefined;
+  /** The number of unique combinations of dimension values to return in this pivot. The `limit` parameter is required. A `limit` of 10,000 is common for single pivot requests. The product of the `limit` for each `pivot` in a `RunPivotReportRequest` must not exceed 250,000. For example, a two pivot request with `limit: 1000` in each pivot will fail because the product is `1,000,000`. */
+  limit?: string | undefined;
+  /** Specifies how dimensions are ordered in the pivot. In the first Pivot, the OrderBys determine Row and PivotDimensionHeader ordering; in subsequent Pivots, the OrderBys determine only PivotDimensionHeader ordering. Dimensions specified in these OrderBys must be a subset of Pivot.field_names. */
+  orderBys?: OrderByList | undefined;
   /** The row count of the start row. The first row is counted as row 0. */
   offset?: string | undefined;
 }
 export type PivotList = Array<Pivot>;
-/** Used to convert a dimension value to a single case. */
-export interface CaseExpression {
-  /** Name of a dimension. The name must refer back to a name in dimensions field of the request. */
-  dimensionName?: string | undefined;
-}
-/** Used to combine dimension values to a single dimension. */
-export interface ConcatenateExpression {
-  /** The delimiter placed between dimension names. Delimiters are often single characters such as "|" or "," but can be longer strings. If a dimension value contains the delimiter, both will be present in response with no distinction. For example if dimension 1 value = "US,FR", dimension 2 value = "JP", and delimiter = ",", then the response will contain "US,FR,JP". */
-  delimiter?: string | undefined;
-  /** Names of dimensions. The names must refer back to names in the dimensions field of the request. */
-  dimensionNames?: StringList | undefined;
-}
-/** Used to express a dimension which is the result of a formula of multiple dimensions. Example usages: 1) lower_case(dimension) 2) concatenate(dimension1, symbol, dimension2). */
-export interface DimensionExpression {
-  /** Used to convert a dimension value to lower case. */
-  lowerCase?: CaseExpression | undefined;
-  /** Used to combine dimension values to a single dimension. For example, dimension "country, city": concatenate(country, ", ", city). */
-  concatenate?: ConcatenateExpression | undefined;
-  /** Used to convert a dimension value to upper case. */
-  upperCase?: CaseExpression | undefined;
-}
-/** Dimensions are attributes of your data. For example, the dimension city indicates the city from which an event originates. Dimension values in report responses are strings; for example, the city could be "Paris" or "New York". Requests are allowed up to 9 dimensions. */
-export interface Dimension {
-  /** One dimension can be the result of an expression of multiple dimensions. For example, dimension "country, city": concatenate(country, ", ", city). */
-  dimensionExpression?: DimensionExpression | undefined;
-  /** The name of the dimension. See the [API Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#dimensions) for the list of dimension names supported by core reporting methods such as `runReport` and `batchRunReports`. See [Realtime Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/realtime-api-schema#dimensions) for the list of dimension names supported by the `runRealtimeReport` method. See [Funnel Dimensions](https://developers.google.com/analytics/devguides/reporting/data/v1/exploration-api-schema#dimensions) for the list of dimension names supported by the `runFunnelReport` method. If `dimensionExpression` is specified, `name` can be any string that you would like within the allowed character set. For example if a `dimensionExpression` concatenates `country` and `city`, you could call that dimension `countryAndCity`. Dimension names that you choose must match the regular expression `^[a-zA-Z0-9_]$`. Dimensions are referenced by `name` in `dimensionFilter`, `orderBys`, `dimensionExpression`, and `pivots`. */
+/** A contiguous set of days: `startDate`, `startDate + 1`, ..., `endDate`. Requests are allowed up to 4 date ranges. */
+export interface DateRange {
+  /** The inclusive end date for the query in the format `YYYY-MM-DD`. Cannot be before `start_date`. The format `NdaysAgo`, `yesterday`, or `today` is also accepted, and in that case, the date is inferred based on the property's reporting time zone. */
+  endDate?: string | undefined;
+  /** The inclusive start date for the query in the format `YYYY-MM-DD`. Cannot be after `end_date`. The format `NdaysAgo`, `yesterday`, or `today` is also accepted, and in that case, the date is inferred based on the property's reporting time zone. */
+  startDate?: string | undefined;
+  /** Assigns a name to this date range. The dimension `dateRange` is valued to this name in a report response. If set, cannot begin with `date_range_` or `RESERVED_`. If not set, date ranges are named by their zero based index in the request: `date_range_0`, `date_range_1`, etc. */
   name?: string | undefined;
 }
-export type DimensionList = Array<Dimension>;
-export type FilterExpressionList_ = Array<FilterExpression>;
-/** A list of filter expressions. */
-export interface FilterExpressionList {
-  /** A list of filter expressions. */
-  expressions?: FilterExpressionList_ | undefined;
-}
-/** The result needs to be in a list of string values. */
-export interface InListFilter {
-  /** The list of string values. Must be non-empty. */
-  values?: StringList | undefined;
-  /** If true, the string value is case sensitive. */
-  caseSensitive?: boolean | undefined;
-}
-/** To represent a number. */
-export interface NumericValue {
-  /** Integer value */
-  int64Value?: string | undefined;
-  /** Double value */
-  doubleValue?: number | undefined;
-}
-/** To express that the result needs to be between two numbers (inclusive). */
-export interface BetweenFilter {
-  /** Ends with this number. */
-  toValue?: NumericValue | undefined;
-  /** Begins with this number. */
-  fromValue?: NumericValue | undefined;
-}
-export type NumericFilterOperationEnum =
-  | "OPERATION_UNSPECIFIED"
-  | "EQUAL"
-  | "LESS_THAN"
-  | "LESS_THAN_OR_EQUAL"
-  | "GREATER_THAN"
-  | "GREATER_THAN_OR_EQUAL";
-/** Filters for numeric or date values. */
-export interface NumericFilter {
-  /** The operation type for this filter. */
-  operation?: NumericFilterOperationEnum | (string & {}) | undefined;
-  /** A numeric value or a date value. */
-  value?: NumericValue | undefined;
-}
-export type StringFilterMatchTypeEnum =
-  | "MATCH_TYPE_UNSPECIFIED"
-  | "EXACT"
-  | "BEGINS_WITH"
-  | "ENDS_WITH"
-  | "CONTAINS"
-  | "FULL_REGEXP"
-  | "PARTIAL_REGEXP";
-/** The filter for string */
-export interface StringFilter {
-  /** The string value used for the matching. */
-  value?: string | undefined;
-  /** If true, the string value is case sensitive. */
-  caseSensitive?: boolean | undefined;
-  /** The match type for this filter. */
-  matchType?: StringFilterMatchTypeEnum | (string & {}) | undefined;
-}
-/** Filter for empty values. Matches dimension values that are `""` or `(not set)` values. Use this filter to match rows with missing or unpopulated dimension values, or combine it with `not_expression` to exclude them from a report without filtering for both `""` and `(not set)` separately. */
-export interface EmptyFilter {}
-/** An expression to filter dimension or metric values. */
-export interface Filter {
-  /** A filter for in list values. */
-  inListFilter?: InListFilter | undefined;
-  /** A filter for two values. */
-  betweenFilter?: BetweenFilter | undefined;
-  /** A filter for numeric or date values. */
-  numericFilter?: NumericFilter | undefined;
-  /** The dimension name or metric name. In most methods, dimensions & metrics can be used for the first time in this field. However in a RunPivotReportRequest, this field must be additionally specified by name in the RunPivotReportRequest's dimensions or metrics. */
-  fieldName?: string | undefined;
-  /** Strings related filter. */
-  stringFilter?: StringFilter | undefined;
-  /** A filter for empty values such as `(not set)` and `""` values. */
-  emptyFilter?: EmptyFilter | undefined;
-}
-/** To express dimension or metric filters. The fields in the same FilterExpression need to be either all dimensions or all metrics. */
-export interface FilterExpression {
-  /** The FilterExpressions in or_group have an OR relationship. */
-  orGroup?: FilterExpressionList | undefined;
-  /** A primitive filter. In the same FilterExpression, all of the filter's field names need to be either all dimensions or all metrics. */
-  filter?: Filter | undefined;
-  /** The FilterExpression is NOT of not_expression. */
-  notExpression?: FilterExpression | undefined;
-  /** The FilterExpressions in and_group have an AND relationship. */
-  andGroup?: FilterExpressionList | undefined;
-}
-/** Defines an individual comparison. Most requests will include multiple comparisons so that the report compares between the comparisons. */
-export interface Comparison {
-  /** A basic comparison. */
-  dimensionFilter?: FilterExpression | undefined;
-  /** Each comparison produces separate rows in the response. In the response, this comparison is identified by this name. If name is unspecified, we will use the saved comparisons display name. */
+export type DateRangeList = Array<DateRange>;
+/** Defines a cohort selection criteria. A cohort is a group of users who share a common characteristic. For example, users with the same `firstSessionDate` belong to the same cohort. */
+export interface Cohort {
+  /** Dimension used by the cohort. Required and only supports `firstSessionDate`. */
+  dimension?: string | undefined;
+  /** The cohort selects users whose first touch date is between start date and end date defined in the `dateRange`. This `dateRange` does not specify the full date range of event data that is present in a cohort report. In a cohort report, this `dateRange` is extended by the granularity and offset present in the `cohortsRange`; event data for the extended reporting date range is present in a cohort report. In a cohort request, this `dateRange` is required and the `dateRanges` in the `RunReportRequest` or `RunPivotReportRequest` must be unspecified. This `dateRange` should generally be aligned with the cohort's granularity. If `CohortsRange` uses daily granularity, this `dateRange` can be a single day. If `CohortsRange` uses weekly granularity, this `dateRange` can be aligned to a week boundary, starting at Sunday and ending Saturday. If `CohortsRange` uses monthly granularity, this `dateRange` can be aligned to a month, starting at the first and ending on the last day of the month. */
+  dateRange?: DateRange | undefined;
+  /** Assigns a name to this cohort. The dimension `cohort` is valued to this name in a report response. If set, cannot begin with `cohort_` or `RESERVED_`. If not set, cohorts are named by their zero based index `cohort_0`, `cohort_1`, etc. */
   name?: string | undefined;
-  /** A saved comparison identified by the comparison's resource name. For example, 'comparisons/1234'. */
-  comparison?: string | undefined;
 }
-export type ComparisonList = Array<Comparison>;
-/** The quantitative measurements of a report. For example, the metric `eventCount` is the total number of events. Requests are allowed up to 10 metrics. */
-export interface Metric {
-  /** Indicates if a metric is invisible in the report response. If a metric is invisible, the metric will not produce a column in the response, but can be used in `metricFilter`, `orderBys`, or a metric `expression`. */
-  invisible?: boolean | undefined;
-  /** The name of the metric. See the [API Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#metrics) for the list of metric names supported by core reporting methods such as `runReport` and `batchRunReports`. See [Realtime Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/realtime-api-schema#metrics) for the list of metric names supported by the `runRealtimeReport` method. See [Funnel Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/exploration-api-schema#metrics) for the list of metric names supported by the `runFunnelReport` method. If `expression` is specified, `name` can be any string that you would like within the allowed character set. For example if `expression` is `screenPageViews/sessions`, you could call that metric's name = `viewsPerSession`. Metric names that you choose must match the regular expression `^[a-zA-Z0-9_]$`. Metrics are referenced by `name` in `metricFilter`, `orderBys`, and metric `expression`. */
-  name?: string | undefined;
-  /** A mathematical expression for derived metrics. For example, the metric Event count per user is `eventCount/totalUsers`. */
-  expression?: string | undefined;
-}
-export type MetricList = Array<Metric>;
+export type CohortList = Array<Cohort>;
 /** Optional settings of a cohort report. */
 export interface CohortReportSettings {
   /** If true, accumulates the result from first touch day to the end day. Not supported in `RunReportRequest`. */
   accumulate?: boolean | undefined;
 }
-/** Defines a cohort selection criteria. A cohort is a group of users who share a common characteristic. For example, users with the same `firstSessionDate` belong to the same cohort. */
-export interface Cohort {
-  /** Assigns a name to this cohort. The dimension `cohort` is valued to this name in a report response. If set, cannot begin with `cohort_` or `RESERVED_`. If not set, cohorts are named by their zero based index `cohort_0`, `cohort_1`, etc. */
-  name?: string | undefined;
-  /** Dimension used by the cohort. Required and only supports `firstSessionDate`. */
-  dimension?: string | undefined;
-  /** The cohort selects users whose first touch date is between start date and end date defined in the `dateRange`. This `dateRange` does not specify the full date range of event data that is present in a cohort report. In a cohort report, this `dateRange` is extended by the granularity and offset present in the `cohortsRange`; event data for the extended reporting date range is present in a cohort report. In a cohort request, this `dateRange` is required and the `dateRanges` in the `RunReportRequest` or `RunPivotReportRequest` must be unspecified. This `dateRange` should generally be aligned with the cohort's granularity. If `CohortsRange` uses daily granularity, this `dateRange` can be a single day. If `CohortsRange` uses weekly granularity, this `dateRange` can be aligned to a week boundary, starting at Sunday and ending Saturday. If `CohortsRange` uses monthly granularity, this `dateRange` can be aligned to a month, starting at the first and ending on the last day of the month. */
-  dateRange?: DateRange | undefined;
-}
-export type CohortList = Array<Cohort>;
 export type CohortsRangeGranularityEnum =
   | "GRANULARITY_UNSPECIFIED"
   | "DAILY"
@@ -318,48 +318,48 @@ export type CohortsRangeGranularityEnum =
   | "MONTHLY";
 /** Configures the extended reporting date range for a cohort report. Specifies an offset duration to follow the cohorts over. */
 export interface CohortsRange {
-  /** Required. The granularity used to interpret the `startOffset` and `endOffset` for the extended reporting date range for a cohort report. */
-  granularity?: CohortsRangeGranularityEnum | (string & {}) | undefined;
   /** `startOffset` specifies the start date of the extended reporting date range for a cohort report. `startOffset` is commonly set to 0 so that reports contain data from the acquisition of the cohort forward. If `granularity` is `DAILY`, the `startDate` of the extended reporting date range is `startDate` of the cohort plus `startOffset` days. If `granularity` is `WEEKLY`, the `startDate` of the extended reporting date range is `startDate` of the cohort plus `startOffset * 7` days. If `granularity` is `MONTHLY`, the `startDate` of the extended reporting date range is `startDate` of the cohort plus `startOffset * 30` days. */
   startOffset?: number | undefined;
+  /** Required. The granularity used to interpret the `startOffset` and `endOffset` for the extended reporting date range for a cohort report. */
+  granularity?: CohortsRangeGranularityEnum | (string & {}) | undefined;
   /** Required. `endOffset` specifies the end date of the extended reporting date range for a cohort report. `endOffset` can be any positive integer but is commonly set to 5 to 10 so that reports contain data on the cohort for the next several granularity time periods. If `granularity` is `DAILY`, the `endDate` of the extended reporting date range is `endDate` of the cohort plus `endOffset` days. If `granularity` is `WEEKLY`, the `endDate` of the extended reporting date range is `endDate` of the cohort plus `endOffset * 7` days. If `granularity` is `MONTHLY`, the `endDate` of the extended reporting date range is `endDate` of the cohort plus `endOffset * 30` days. */
   endOffset?: number | undefined;
 }
 /** The specification of cohorts for a cohort report. Cohort reports create a time series of user retention for the cohort. For example, you could select the cohort of users that were acquired in the first week of September and follow that cohort for the next six weeks. Selecting the users acquired in the first week of September cohort is specified in the `cohort` object. Following that cohort for the next six weeks is specified in the `cohortsRange` object. For examples, see [Cohort Report Examples](https://developers.google.com/analytics/devguides/reporting/data/v1/advanced#cohort_report_examples). The report response could show a weekly time series where say your app has retained 60% of this cohort after three weeks and 25% of this cohort after six weeks. These two percentages can be calculated by the metric `cohortActiveUsers/cohortTotalUsers` and will be separate rows in the report. */
 export interface CohortSpec {
-  /** Optional settings for a cohort report. */
-  cohortReportSettings?: CohortReportSettings | undefined;
   /** Defines the selection criteria to group users into cohorts. Most cohort reports define only a single cohort. If multiple cohorts are specified, each cohort can be recognized in the report by their name. */
   cohorts?: CohortList | undefined;
+  /** Optional settings for a cohort report. */
+  cohortReportSettings?: CohortReportSettings | undefined;
   /** Cohort reports follow cohorts over an extended reporting date range. This range specifies an offset duration to follow the cohorts over. */
   cohortsRange?: CohortsRange | undefined;
 }
 /** The request to generate a pivot report. */
 export interface RunPivotReportRequest {
-  /** A currency code in ISO4217 format, such as "AED", "USD", "JPY". If the field is empty, the report uses the property's default currency. */
-  currencyCode?: string | undefined;
-  /** The date range to retrieve event data for the report. If multiple date ranges are specified, event data from each date range is used in the report. A special dimension with field name "dateRange" can be included in a Pivot's field names; if included, the report compares between date ranges. In a cohort request, this `dateRanges` must be unspecified. */
-  dateRanges?: DateRangeList | undefined;
-  /** Describes the visual format of the report's dimensions in columns or rows. The union of the fieldNames (dimension names) in all pivots must be a subset of dimension names defined in Dimensions. No two pivots can share a dimension. A dimension is only visible if it appears in a pivot. */
-  pivots?: PivotList | undefined;
-  /** The dimensions requested. All defined dimensions must be used by one of the following: dimension_expression, dimension_filter, pivots, order_bys. */
-  dimensions?: DimensionList | undefined;
-  /** Toggles whether to return the current state of this Google Analytics property's quota. Quota is returned in [PropertyQuota](#PropertyQuota). */
-  returnPropertyQuota?: boolean | undefined;
-  /** Optional. The configuration of comparisons requested and displayed. The request requires both a comparisons field and a comparisons dimension to receive a comparison column in the response. */
-  comparisons?: ComparisonList | undefined;
-  /** The filter clause of dimensions. Dimensions must be requested to be used in this filter. Metrics cannot be used in this filter. */
-  dimensionFilter?: FilterExpression | undefined;
-  /** The metrics requested, at least one metric needs to be specified. All defined metrics must be used by one of the following: metric_expression, metric_filter, order_bys. */
-  metrics?: MetricList | undefined;
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
   property?: string | undefined;
+  /** A currency code in ISO4217 format, such as "AED", "USD", "JPY". If the field is empty, the report uses the property's default currency. */
+  currencyCode?: string | undefined;
+  /** Toggles whether to return the current state of this Google Analytics property's quota. Quota is returned in [PropertyQuota](#PropertyQuota). */
+  returnPropertyQuota?: boolean | undefined;
   /** If false or unspecified, each row with all metrics equal to 0 will not be returned. If true, these rows will be returned if they are not separately removed by a filter. Regardless of this `keep_empty_rows` setting, only data recorded by the Google Analytics property can be displayed in a report. For example if a property never logs a `purchase` event, then a query for the `eventName` dimension and `eventCount` metric will not have a row eventName: "purchase" and eventCount: 0. */
   keepEmptyRows?: boolean | undefined;
-  /** Cohort group associated with this request. If there is a cohort group in the request the 'cohort' dimension must be present. */
-  cohortSpec?: CohortSpec | undefined;
+  /** Optional. The configuration of comparisons requested and displayed. The request requires both a comparisons field and a comparisons dimension to receive a comparison column in the response. */
+  comparisons?: ComparisonList | undefined;
+  /** The dimensions requested. All defined dimensions must be used by one of the following: dimension_expression, dimension_filter, pivots, order_bys. */
+  dimensions?: DimensionList | undefined;
+  /** The metrics requested, at least one metric needs to be specified. All defined metrics must be used by one of the following: metric_expression, metric_filter, order_bys. */
+  metrics?: MetricList | undefined;
+  /** Describes the visual format of the report's dimensions in columns or rows. The union of the fieldNames (dimension names) in all pivots must be a subset of dimension names defined in Dimensions. No two pivots can share a dimension. A dimension is only visible if it appears in a pivot. */
+  pivots?: PivotList | undefined;
   /** The filter clause of metrics. Applied at post aggregation phase, similar to SQL having-clause. Metrics must be requested to be used in this filter. Dimensions cannot be used in this filter. */
   metricFilter?: FilterExpression | undefined;
+  /** The filter clause of dimensions. Dimensions must be requested to be used in this filter. Metrics cannot be used in this filter. */
+  dimensionFilter?: FilterExpression | undefined;
+  /** The date range to retrieve event data for the report. If multiple date ranges are specified, event data from each date range is used in the report. A special dimension with field name "dateRange" can be included in a Pivot's field names; if included, the report compares between date ranges. In a cohort request, this `dateRanges` must be unspecified. */
+  dateRanges?: DateRangeList | undefined;
+  /** Cohort group associated with this request. If there is a cohort group in the request the 'cohort' dimension must be present. */
+  cohortSpec?: CohortSpec | undefined;
 }
 export type RunPivotReportRequestList = Array<RunPivotReportRequest>;
 /** The batch request containing multiple pivot report requests. */
@@ -370,34 +370,6 @@ export interface BatchRunPivotReportsRequest {
 export interface BatchRunPivotReportsPropertiesRequest extends BatchRunPivotReportsRequest {
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). This property must be specified for the batch. The property within RunPivotReportRequest may either be unspecified or consistent with this property. Example: properties/1234 */
   property: string;
-}
-/** Describes a dimension column in the report. Dimensions requested in a report produce column entries within rows and DimensionHeaders. However, dimensions used exclusively within filters or expressions do not produce columns in a report; correspondingly, those dimensions do not produce headers. */
-export interface DimensionHeader {
-  /** The dimension's name. */
-  name?: string | undefined;
-}
-export type DimensionHeaderList = Array<DimensionHeader>;
-/** Current state for a particular quota group. */
-export interface QuotaStatus {
-  /** Quota consumed by this request. */
-  consumed?: number | undefined;
-  /** Quota remaining after this request. */
-  remaining?: number | undefined;
-}
-/** Current state of all quotas for this Analytics Property. If any quota for a property is exhausted, all requests to that property will return Resource Exhausted errors. */
-export interface PropertyQuota {
-  /** Analytics Properties can use up to 35% of their tokens per project per hour. This amounts to standard Analytics Properties can use up to 14,000 tokens per project per hour, and Analytics 360 Properties can use 140,000 tokens per project per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
-  tokensPerProjectPerHour?: QuotaStatus | undefined;
-  /** Analytics Properties can send up to 120 requests with potentially thresholded dimensions per hour. In a batch request, each report request is individually counted for this quota if the request contains potentially thresholded dimensions. */
-  potentiallyThresholdedRequestsPerHour?: QuotaStatus | undefined;
-  /** Standard Analytics Properties can send up to 10 concurrent requests; Analytics 360 Properties can use up to 50 concurrent requests. */
-  concurrentRequests?: QuotaStatus | undefined;
-  /** Standard Analytics Properties can use up to 200,000 tokens per day; Analytics 360 Properties can use 2,000,000 tokens per day. Most requests consume fewer than 10 tokens. */
-  tokensPerDay?: QuotaStatus | undefined;
-  /** Standard Analytics Properties can use up to 40,000 tokens per hour; Analytics 360 Properties can use 400,000 tokens per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
-  tokensPerHour?: QuotaStatus | undefined;
-  /** Standard Analytics Properties and cloud project pairs can have up to 10 server errors per hour; Analytics 360 Properties and cloud project pairs can have up to 50 server errors per hour. */
-  serverErrorsPerProjectPerHour?: QuotaStatus | undefined;
 }
 /** The value of a dimension. */
 export interface DimensionValue {
@@ -419,84 +391,6 @@ export interface Row {
   metricValues?: MetricValueList | undefined;
 }
 export type RowList = Array<Row>;
-export type DataTruncationReasonDataTruncationTypeEnum =
-  | "DATA_TRUNCATION_TYPE_UNSPECIFIED"
-  | "DATA_TRUNCATION_TYPE_RULES_BASED_MODELS"
-  | "DATA_TRUNCATION_TYPE_DATA_DRIVEN_ATTRIBUTION"
-  | "DATA_TRUNCATION_TYPE_DV360"
-  | "DATA_TRUNCATION_TYPE_CM360"
-  | "DATA_TRUNCATION_TYPE_ITEM_SCOPED_ECOMMERCE_METRICS"
-  | "DATA_TRUNCATION_TYPE_EVENT_SCOPED_ECOMMERCE_METRICS"
-  | "DATA_TRUNCATION_TYPE_DATE_RANGE"
-  | "DATA_TRUNCATION_TYPE_PROPERTY"
-  | "DATA_TRUNCATION_TYPE_CONVERSIONS"
-  | "DATA_TRUNCATION_TYPE_GOOGLE_ADS";
-/** Define the truncated date range from start_date to end_date. */
-export interface DataTruncationDateRange {
-  /** The end date in the format YYYY-MM-DD (inclusive). */
-  endDate?: string | undefined;
-  /** The start date in the format YYYY-MM-DD (inclusive). */
-  startDate?: string | undefined;
-}
-export type DataTruncationDateRangeList = Array<DataTruncationDateRange>;
-/** Describes a reason for data truncation in the report. */
-export interface DataTruncationReason {
-  /** The type of data truncation. */
-  dataTruncationType?: DataTruncationReasonDataTruncationTypeEnum | undefined;
-  /** A descriptive message explaining the data truncation. */
-  dataTruncationMessage?: string | undefined;
-  /** The truncated date ranges. */
-  dataTruncationDateRanges?: DataTruncationDateRangeList | undefined;
-  /** The data truncation date in the format YYYY-MM-DD. Indicates data before this date is truncated. */
-  dataTruncationDate?: string | undefined;
-}
-export type DataTruncationReasonList = Array<DataTruncationReason>;
-/** If this report results is [sampled](https://support.google.com/analytics/answer/13331292), this describes the percentage of events used in this report. Sampling is the practice of analyzing a subset of all data in order to uncover the meaningful information in the larger data set. */
-export interface SamplingMetadata {
-  /** The total number of events read in this sampled report for a date range. This is the size of the subset this property's data that was analyzed in this report. */
-  samplesReadCount?: string | undefined;
-  /** The total number of events present in this property's data that could have been analyzed in this report for a date range. Sampling uncovers the meaningful information about the larger data set, and this is the size of the larger data set. To calculate the percentage of available data that was used in this report, compute `samplesReadCount/samplingSpaceSize`. */
-  samplingSpaceSize?: string | undefined;
-}
-export type SamplingMetadataList = Array<SamplingMetadata>;
-export type ActiveMetricRestrictionRestrictedMetricTypesItemEnum =
-  | "RESTRICTED_METRIC_TYPE_UNSPECIFIED"
-  | "COST_DATA"
-  | "REVENUE_DATA";
-export type ActiveMetricRestrictionRestrictedMetricTypesItemEnumList =
-  Array<ActiveMetricRestrictionRestrictedMetricTypesItemEnum>;
-/** A metric actively restricted in creating the report. */
-export interface ActiveMetricRestriction {
-  /** The reason for this metric's restriction. */
-  restrictedMetricTypes?: ActiveMetricRestrictionRestrictedMetricTypesItemEnumList | undefined;
-  /** The name of the restricted metric. */
-  metricName?: string | undefined;
-}
-export type ActiveMetricRestrictionList = Array<ActiveMetricRestriction>;
-/** The schema restrictions actively enforced in creating this report. To learn more, see [Access and data-restriction management](https://support.google.com/analytics/answer/10851388). */
-export interface SchemaRestrictionResponse {
-  /** All restrictions actively enforced in creating the report. For example, `purchaseRevenue` always has the restriction type `REVENUE_DATA`. However, this active response restriction is only populated if the user's custom role disallows access to `REVENUE_DATA`. */
-  activeMetricRestrictions?: ActiveMetricRestrictionList | undefined;
-}
-/** Response's metadata carrying additional information about the report content. */
-export interface ResponseMetaData {
-  /** If set, indicate there is data truncation in the report. */
-  dataTruncationReasons?: DataTruncationReasonList | undefined;
-  /** If this report results is [sampled](https://support.google.com/analytics/answer/13331292), this describes the percentage of events used in this report. One `samplingMetadatas` is populated for each date range. Each `samplingMetadatas` corresponds to a date range in order that date ranges were specified in the request. However if the results are not sampled, this field will not be defined. */
-  samplingMetadatas?: SamplingMetadataList | undefined;
-  /** If true, indicates some buckets of dimension combinations are rolled into "(other)" row. This can happen for high cardinality reports. The metadata parameter dataLossFromOtherRow is populated based on the aggregated data table used in the report. The parameter will be accurately populated regardless of the filters and limits in the report. For example, the (other) row could be dropped from the report because the request contains a filter on sessionSource = google. This parameter will still be populated if data loss from other row was present in the input aggregate data used to generate this report. To learn more, see [About the (other) row and data sampling](https://support.google.com/analytics/answer/13208658#reports). */
-  dataLossFromOtherRow?: boolean | undefined;
-  /** The property's current timezone. Intended to be used to interpret time-based dimensions like `hour` and `minute`. Formatted as strings from the IANA Time Zone database (https://www.iana.org/time-zones); for example "America/New_York" or "Asia/Tokyo". */
-  timeZone?: string | undefined;
-  /** The currency code used in this report. Intended to be used in formatting currency metrics like `purchaseRevenue` for visualization. If currency_code was specified in the request, this response parameter will echo the request parameter; otherwise, this response parameter is the property's current currency_code. Currency codes are string encodings of currency types from the ISO 4217 standard (https://en.wikipedia.org/wiki/ISO_4217); for example "USD", "EUR", "JPY". To learn more, see https://support.google.com/analytics/answer/9796179. */
-  currencyCode?: string | undefined;
-  /** If `subjectToThresholding` is true, this report is subject to thresholding and only returns data that meets the minimum aggregation thresholds. It is possible for a request to be subject to thresholding thresholding and no data is absent from the report, and this happens when all data is above the thresholds. To learn more, see [Data thresholds](https://support.google.com/analytics/answer/9383630). */
-  subjectToThresholding?: boolean | undefined;
-  /** Describes the schema restrictions actively enforced in creating this report. To learn more, see [Access and data-restriction management](https://support.google.com/analytics/answer/10851388). */
-  schemaRestrictionResponse?: SchemaRestrictionResponse | undefined;
-  /** If empty reason is specified, the report is empty for this reason. */
-  emptyReason?: string | undefined;
-}
 export type MetricHeaderTypeEnum =
   | "METRIC_TYPE_UNSPECIFIED"
   | "TYPE_INTEGER"
@@ -519,6 +413,112 @@ export interface MetricHeader {
   type?: MetricHeaderTypeEnum | undefined;
 }
 export type MetricHeaderList = Array<MetricHeader>;
+/** Describes a dimension column in the report. Dimensions requested in a report produce column entries within rows and DimensionHeaders. However, dimensions used exclusively within filters or expressions do not produce columns in a report; correspondingly, those dimensions do not produce headers. */
+export interface DimensionHeader {
+  /** The dimension's name. */
+  name?: string | undefined;
+}
+export type DimensionHeaderList = Array<DimensionHeader>;
+/** Current state for a particular quota group. */
+export interface QuotaStatus {
+  /** Quota consumed by this request. */
+  consumed?: number | undefined;
+  /** Quota remaining after this request. */
+  remaining?: number | undefined;
+}
+/** Current state of all quotas for this Analytics Property. If any quota for a property is exhausted, all requests to that property will return Resource Exhausted errors. */
+export interface PropertyQuota {
+  /** Analytics Properties can send up to 120 requests with potentially thresholded dimensions per hour. In a batch request, each report request is individually counted for this quota if the request contains potentially thresholded dimensions. */
+  potentiallyThresholdedRequestsPerHour?: QuotaStatus | undefined;
+  /** Standard Analytics Properties and cloud project pairs can have up to 10 server errors per hour; Analytics 360 Properties and cloud project pairs can have up to 50 server errors per hour. */
+  serverErrorsPerProjectPerHour?: QuotaStatus | undefined;
+  /** Standard Analytics Properties can use up to 40,000 tokens per hour; Analytics 360 Properties can use 400,000 tokens per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
+  tokensPerHour?: QuotaStatus | undefined;
+  /** Standard Analytics Properties can send up to 10 concurrent requests; Analytics 360 Properties can use up to 50 concurrent requests. */
+  concurrentRequests?: QuotaStatus | undefined;
+  /** Analytics Properties can use up to 35% of their tokens per project per hour. This amounts to standard Analytics Properties can use up to 14,000 tokens per project per hour, and Analytics 360 Properties can use 140,000 tokens per project per hour. An API request consumes a single number of tokens, and that number is deducted from all of the hourly, daily, and per project hourly quotas. */
+  tokensPerProjectPerHour?: QuotaStatus | undefined;
+  /** Standard Analytics Properties can use up to 200,000 tokens per day; Analytics 360 Properties can use 2,000,000 tokens per day. Most requests consume fewer than 10 tokens. */
+  tokensPerDay?: QuotaStatus | undefined;
+}
+/** Define the truncated date range from start_date to end_date. */
+export interface DataTruncationDateRange {
+  /** The start date in the format YYYY-MM-DD (inclusive). */
+  startDate?: string | undefined;
+  /** The end date in the format YYYY-MM-DD (inclusive). */
+  endDate?: string | undefined;
+}
+export type DataTruncationDateRangeList = Array<DataTruncationDateRange>;
+export type DataTruncationReasonDataTruncationTypeEnum =
+  | "DATA_TRUNCATION_TYPE_UNSPECIFIED"
+  | "DATA_TRUNCATION_TYPE_RULES_BASED_MODELS"
+  | "DATA_TRUNCATION_TYPE_DATA_DRIVEN_ATTRIBUTION"
+  | "DATA_TRUNCATION_TYPE_DV360"
+  | "DATA_TRUNCATION_TYPE_CM360"
+  | "DATA_TRUNCATION_TYPE_ITEM_SCOPED_ECOMMERCE_METRICS"
+  | "DATA_TRUNCATION_TYPE_EVENT_SCOPED_ECOMMERCE_METRICS"
+  | "DATA_TRUNCATION_TYPE_DATE_RANGE"
+  | "DATA_TRUNCATION_TYPE_PROPERTY"
+  | "DATA_TRUNCATION_TYPE_CONVERSIONS"
+  | "DATA_TRUNCATION_TYPE_GOOGLE_ADS";
+/** Describes a reason for data truncation in the report. */
+export interface DataTruncationReason {
+  /** A descriptive message explaining the data truncation. */
+  dataTruncationMessage?: string | undefined;
+  /** The truncated date ranges. */
+  dataTruncationDateRanges?: DataTruncationDateRangeList | undefined;
+  /** The type of data truncation. */
+  dataTruncationType?: DataTruncationReasonDataTruncationTypeEnum | undefined;
+  /** The data truncation date in the format YYYY-MM-DD. Indicates data before this date is truncated. */
+  dataTruncationDate?: string | undefined;
+}
+export type DataTruncationReasonList = Array<DataTruncationReason>;
+/** If this report results is [sampled](https://support.google.com/analytics/answer/13331292), this describes the percentage of events used in this report. Sampling is the practice of analyzing a subset of all data in order to uncover the meaningful information in the larger data set. */
+export interface SamplingMetadata {
+  /** The total number of events present in this property's data that could have been analyzed in this report for a date range. Sampling uncovers the meaningful information about the larger data set, and this is the size of the larger data set. To calculate the percentage of available data that was used in this report, compute `samplesReadCount/samplingSpaceSize`. */
+  samplingSpaceSize?: string | undefined;
+  /** The total number of events read in this sampled report for a date range. This is the size of the subset this property's data that was analyzed in this report. */
+  samplesReadCount?: string | undefined;
+}
+export type SamplingMetadataList = Array<SamplingMetadata>;
+export type ActiveMetricRestrictionRestrictedMetricTypesItemEnum =
+  | "RESTRICTED_METRIC_TYPE_UNSPECIFIED"
+  | "COST_DATA"
+  | "REVENUE_DATA";
+export type ActiveMetricRestrictionRestrictedMetricTypesItemEnumList =
+  Array<ActiveMetricRestrictionRestrictedMetricTypesItemEnum>;
+/** A metric actively restricted in creating the report. */
+export interface ActiveMetricRestriction {
+  /** The name of the restricted metric. */
+  metricName?: string | undefined;
+  /** The reason for this metric's restriction. */
+  restrictedMetricTypes?: ActiveMetricRestrictionRestrictedMetricTypesItemEnumList | undefined;
+}
+export type ActiveMetricRestrictionList = Array<ActiveMetricRestriction>;
+/** The schema restrictions actively enforced in creating this report. To learn more, see [Access and data-restriction management](https://support.google.com/analytics/answer/10851388). */
+export interface SchemaRestrictionResponse {
+  /** All restrictions actively enforced in creating the report. For example, `purchaseRevenue` always has the restriction type `REVENUE_DATA`. However, this active response restriction is only populated if the user's custom role disallows access to `REVENUE_DATA`. */
+  activeMetricRestrictions?: ActiveMetricRestrictionList | undefined;
+}
+/** Response's metadata carrying additional information about the report content. */
+export interface ResponseMetaData {
+  /** If `subjectToThresholding` is true, this report is subject to thresholding and only returns data that meets the minimum aggregation thresholds. It is possible for a request to be subject to thresholding thresholding and no data is absent from the report, and this happens when all data is above the thresholds. To learn more, see [Data thresholds](https://support.google.com/analytics/answer/9383630). */
+  subjectToThresholding?: boolean | undefined;
+  /** If set, indicate there is data truncation in the report. */
+  dataTruncationReasons?: DataTruncationReasonList | undefined;
+  /** If empty reason is specified, the report is empty for this reason. */
+  emptyReason?: string | undefined;
+  /** The property's current timezone. Intended to be used to interpret time-based dimensions like `hour` and `minute`. Formatted as strings from the IANA Time Zone database (https://www.iana.org/time-zones); for example "America/New_York" or "Asia/Tokyo". */
+  timeZone?: string | undefined;
+  /** If true, indicates some buckets of dimension combinations are rolled into "(other)" row. This can happen for high cardinality reports. The metadata parameter dataLossFromOtherRow is populated based on the aggregated data table used in the report. The parameter will be accurately populated regardless of the filters and limits in the report. For example, the (other) row could be dropped from the report because the request contains a filter on sessionSource = google. This parameter will still be populated if data loss from other row was present in the input aggregate data used to generate this report. To learn more, see [About the (other) row and data sampling](https://support.google.com/analytics/answer/13208658#reports). */
+  dataLossFromOtherRow?: boolean | undefined;
+  /** The currency code used in this report. Intended to be used in formatting currency metrics like `purchaseRevenue` for visualization. If currency_code was specified in the request, this response parameter will echo the request parameter; otherwise, this response parameter is the property's current currency_code. Currency codes are string encodings of currency types from the ISO 4217 standard (https://en.wikipedia.org/wiki/ISO_4217); for example "USD", "EUR", "JPY". To learn more, see https://support.google.com/analytics/answer/9796179. */
+  currencyCode?: string | undefined;
+  /** If this report results is [sampled](https://support.google.com/analytics/answer/13331292), this describes the percentage of events used in this report. One `samplingMetadatas` is populated for each date range. Each `samplingMetadatas` corresponds to a date range in order that date ranges were specified in the request. However if the results are not sampled, this field will not be defined. */
+  samplingMetadatas?: SamplingMetadataList | undefined;
+  /** Describes the schema restrictions actively enforced in creating this report. To learn more, see [Access and data-restriction management](https://support.google.com/analytics/answer/10851388). */
+  schemaRestrictionResponse?: SchemaRestrictionResponse | undefined;
+}
 /** Summarizes dimension values from a row for this pivot. */
 export interface PivotDimensionHeader {
   /** Values of multiple dimensions in a pivot. */
@@ -527,38 +527,38 @@ export interface PivotDimensionHeader {
 export type PivotDimensionHeaderList = Array<PivotDimensionHeader>;
 /** Dimensions' values in a single pivot. */
 export interface PivotHeader {
-  /** The size is the same as the cardinality of the corresponding dimension combinations. */
-  pivotDimensionHeaders?: PivotDimensionHeaderList | undefined;
   /** The cardinality of the pivot. The total number of rows for this pivot's fields regardless of how the parameters `offset` and `limit` are specified in the request. */
   rowCount?: number | undefined;
+  /** The size is the same as the cardinality of the corresponding dimension combinations. */
+  pivotDimensionHeaders?: PivotDimensionHeaderList | undefined;
 }
 export type PivotHeaderList = Array<PivotHeader>;
 /** The response pivot report table corresponding to a pivot request. */
 export interface RunPivotReportResponse {
-  /** Describes dimension columns. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
-  dimensionHeaders?: DimensionHeaderList | undefined;
-  /** This Google Analytics property's quota state including this request. */
-  propertyQuota?: PropertyQuota | undefined;
-  /** Aggregation of metric values. Can be totals, minimums, or maximums. The returned aggregations are controlled by the metric_aggregations in the pivot. The type of aggregation returned in each row is shown by the dimension_values which are set to "RESERVED_". */
-  aggregates?: RowList | undefined;
   /** Rows of dimension value combinations and metric values in the report. */
   rows?: RowList | undefined;
-  /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#runPivotReport". Useful to distinguish between response types in JSON. */
-  kind?: string | undefined;
-  /** Metadata for the report. */
-  metadata?: ResponseMetaData | undefined;
   /** Describes metric columns. The number of MetricHeaders and ordering of MetricHeaders matches the metrics present in rows. */
   metricHeaders?: MetricHeaderList | undefined;
+  /** Describes dimension columns. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
+  dimensionHeaders?: DimensionHeaderList | undefined;
+  /** Aggregation of metric values. Can be totals, minimums, or maximums. The returned aggregations are controlled by the metric_aggregations in the pivot. The type of aggregation returned in each row is shown by the dimension_values which are set to "RESERVED_". */
+  aggregates?: RowList | undefined;
+  /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#runPivotReport". Useful to distinguish between response types in JSON. */
+  kind?: string | undefined;
+  /** This Google Analytics property's quota state including this request. */
+  propertyQuota?: PropertyQuota | undefined;
+  /** Metadata for the report. */
+  metadata?: ResponseMetaData | undefined;
   /** Summarizes the columns and rows created by a pivot. Each pivot in the request produces one header in the response. If we have a request like this: "pivots": [{ "fieldNames": ["country", "city"] }, { "fieldNames": "eventName" }] We will have the following `pivotHeaders` in the response: "pivotHeaders" : [{ "dimensionHeaders": [{ "dimensionValues": [ { "value": "United Kingdom" }, { "value": "London" } ] }, { "dimensionValues": [ { "value": "Japan" }, { "value": "Osaka" } ] }] }, { "dimensionHeaders": [{ "dimensionValues": [{ "value": "session_start" }] }, { "dimensionValues": [{ "value": "scroll" }] }] }] */
   pivotHeaders?: PivotHeaderList | undefined;
 }
 export type RunPivotReportResponseList = Array<RunPivotReportResponse>;
 /** The batch response containing multiple pivot reports. */
 export interface BatchRunPivotReportsResponse {
-  /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#batchRunPivotReports". Useful to distinguish between response types in JSON. */
-  kind?: string | undefined;
   /** Individual responses. Each response has a separate pivot report request. */
   pivotReports?: RunPivotReportResponseList | undefined;
+  /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#batchRunPivotReports". Useful to distinguish between response types in JSON. */
+  kind?: string | undefined;
 }
 export type RunReportRequestMetricAggregationsItemEnum =
   | "METRIC_AGGREGATION_UNSPECIFIED"
@@ -571,36 +571,36 @@ export type RunReportRequestMetricAggregationsItemEnumList = Array<
 >;
 /** The request to generate a report. */
 export interface RunReportRequest {
-  /** The row count of the start row. The first row is counted as row 0. When paging, the first request does not specify offset; or equivalently, sets offset to 0; the first request returns the first `limit` of rows. The second request sets offset to the `limit` of the first request; the second request returns the second `limit` of rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  offset?: string | undefined;
-  /** A currency code in ISO4217 format, such as "AED", "USD", "JPY". If the field is empty, the report uses the property's default currency. */
-  currencyCode?: string | undefined;
-  /** Toggles whether to return the current state of this Google Analytics property's quota. Quota is returned in [PropertyQuota](#PropertyQuota). */
-  returnPropertyQuota?: boolean | undefined;
-  /** Cohort group associated with this request. If there is a cohort group in the request the 'cohort' dimension must be present. */
-  cohortSpec?: CohortSpec | undefined;
-  /** Dimension filters let you ask for only specific dimension values in the report. To learn more, see [Fundamentals of Dimension Filters](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#dimension_filters) for examples. Metrics cannot be used in this filter. */
-  dimensionFilter?: FilterExpression | undefined;
-  /** The filter clause of metrics. Applied after aggregating the report's rows, similar to SQL having-clause. Dimensions cannot be used in this filter. */
-  metricFilter?: FilterExpression | undefined;
-  /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
-  property?: string | undefined;
   /** Aggregation of metrics. Aggregated metric values will be shown in rows where the dimension_values are set to "RESERVED_(MetricAggregation)". Aggregates including both comparisons and multiple date ranges will be aggregated based on the date ranges. */
   metricAggregations?: RunReportRequestMetricAggregationsItemEnumList | undefined;
-  /** Optional. The configuration of comparisons requested and displayed. The request only requires a comparisons field in order to receive a comparison column in the response. */
-  comparisons?: ComparisonList | undefined;
-  /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
-  /** The dimensions requested and displayed. */
-  dimensions?: DimensionList | undefined;
   /** If false or unspecified, each row with all metrics equal to 0 will not be returned. If true, these rows will be returned if they are not separately removed by a filter. Regardless of this `keep_empty_rows` setting, only data recorded by the Google Analytics property can be displayed in a report. For example if a property never logs a `purchase` event, then a query for the `eventName` dimension and `eventCount` metric will not have a row eventName: "purchase" and eventCount: 0. */
   keepEmptyRows?: boolean | undefined;
-  /** The metrics requested and displayed. */
-  metrics?: MetricList | undefined;
+  /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
+  limit?: string | undefined;
   /** Date ranges of data to read. If multiple date ranges are requested, each response row will contain a zero based date range index. If two date ranges overlap, the event data for the overlapping days is included in the response rows for both date ranges. In a cohort request, this `dateRanges` must be unspecified. */
   dateRanges?: DateRangeList | undefined;
+  /** Cohort group associated with this request. If there is a cohort group in the request the 'cohort' dimension must be present. */
+  cohortSpec?: CohortSpec | undefined;
   /** Specifies how rows are ordered in the response. Requests including both comparisons and multiple date ranges will have order bys applied on the comparisons. */
   orderBys?: OrderByList | undefined;
+  /** Dimension filters let you ask for only specific dimension values in the report. To learn more, see [Fundamentals of Dimension Filters](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#dimension_filters) for examples. Metrics cannot be used in this filter. */
+  dimensionFilter?: FilterExpression | undefined;
+  /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
+  property?: string | undefined;
+  /** The dimensions requested and displayed. */
+  dimensions?: DimensionList | undefined;
+  /** Optional. The configuration of comparisons requested and displayed. The request only requires a comparisons field in order to receive a comparison column in the response. */
+  comparisons?: ComparisonList | undefined;
+  /** A currency code in ISO4217 format, such as "AED", "USD", "JPY". If the field is empty, the report uses the property's default currency. */
+  currencyCode?: string | undefined;
+  /** The metrics requested and displayed. */
+  metrics?: MetricList | undefined;
+  /** Toggles whether to return the current state of this Google Analytics property's quota. Quota is returned in [PropertyQuota](#PropertyQuota). */
+  returnPropertyQuota?: boolean | undefined;
+  /** The row count of the start row. The first row is counted as row 0. When paging, the first request does not specify offset; or equivalently, sets offset to 0; the first request returns the first `limit` of rows. The second request sets offset to the `limit` of the first request; the second request returns the second `limit` of rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
+  offset?: string | undefined;
+  /** The filter clause of metrics. Applied after aggregating the report's rows, similar to SQL having-clause. Dimensions cannot be used in this filter. */
+  metricFilter?: FilterExpression | undefined;
 }
 export type RunReportRequestList = Array<RunReportRequest>;
 /** The batch request containing multiple report requests. */
@@ -614,26 +614,26 @@ export interface BatchRunReportsPropertiesRequest extends BatchRunReportsRequest
 }
 /** The response report table corresponding to a request. */
 export interface RunReportResponse {
-  /** Rows of dimension value combinations and metric values in the report. */
-  rows?: RowList | undefined;
-  /** Describes metric columns. The number of MetricHeaders and ordering of MetricHeaders matches the metrics present in rows. */
-  metricHeaders?: MetricHeaderList | undefined;
-  /** The total number of rows in the query result. `rowCount` is independent of the number of rows returned in the response, the `limit` request parameter, and the `offset` request parameter. For example if a query returns 175 rows and includes `limit` of 50 in the API request, the response will contain `rowCount` of 175 but only 50 rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  rowCount?: number | undefined;
-  /** This Google Analytics property's quota state including this request. */
-  propertyQuota?: PropertyQuota | undefined;
-  /** Metadata for the report. */
-  metadata?: ResponseMetaData | undefined;
-  /** If requested, the maximum values of metrics. */
-  maximums?: RowList | undefined;
-  /** If requested, the minimum values of metrics. */
-  minimums?: RowList | undefined;
   /** If requested, the totaled values of metrics. */
   totals?: RowList | undefined;
-  /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#runReport". Useful to distinguish between response types in JSON. */
-  kind?: string | undefined;
+  /** Metadata for the report. */
+  metadata?: ResponseMetaData | undefined;
   /** Describes dimension columns. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
   dimensionHeaders?: DimensionHeaderList | undefined;
+  /** If requested, the maximum values of metrics. */
+  maximums?: RowList | undefined;
+  /** Rows of dimension value combinations and metric values in the report. */
+  rows?: RowList | undefined;
+  /** This Google Analytics property's quota state including this request. */
+  propertyQuota?: PropertyQuota | undefined;
+  /** Describes metric columns. The number of MetricHeaders and ordering of MetricHeaders matches the metrics present in rows. */
+  metricHeaders?: MetricHeaderList | undefined;
+  /** If requested, the minimum values of metrics. */
+  minimums?: RowList | undefined;
+  /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#runReport". Useful to distinguish between response types in JSON. */
+  kind?: string | undefined;
+  /** The total number of rows in the query result. `rowCount` is independent of the number of rows returned in the response, the `limit` request parameter, and the `offset` request parameter. For example if a query returns 175 rows and includes `limit` of 50 in the API request, the response will contain `rowCount` of 175 but only 50 rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
+  rowCount?: number | undefined;
 }
 export type RunReportResponseList = Array<RunReportResponse>;
 /** The batch response containing multiple reports. */
@@ -651,26 +651,22 @@ export type CheckCompatibilityRequestCompatibilityFilterEnum =
 export interface CheckCompatibilityRequest {
   /** The metrics in this report. `metrics` should be the same value as in your `runReport` request. */
   metrics?: MetricList | undefined;
-  /** The filter clause of metrics. `metricFilter` should be the same value as in your `runReport` request */
-  metricFilter?: FilterExpression | undefined;
   /** Filters the dimensions and metrics in the response to just this compatibility. Commonly used as `"compatibilityFilter": "COMPATIBLE"` to only return compatible dimensions & metrics. */
   compatibilityFilter?:
     | CheckCompatibilityRequestCompatibilityFilterEnum
     | (string & {})
     | undefined;
-  /** The dimensions in this report. `dimensions` should be the same value as in your `runReport` request. */
-  dimensions?: DimensionList | undefined;
+  /** The filter clause of metrics. `metricFilter` should be the same value as in your `runReport` request */
+  metricFilter?: FilterExpression | undefined;
   /** The filter clause of dimensions. `dimensionFilter` should be the same value as in your `runReport` request. */
   dimensionFilter?: FilterExpression | undefined;
+  /** The dimensions in this report. `dimensions` should be the same value as in your `runReport` request. */
+  dimensions?: DimensionList | undefined;
 }
 export interface CheckCompatibilityPropertiesRequest extends CheckCompatibilityRequest {
   /** A Google Analytics property identifier whose events are tracked. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). `property` should be the same value as in your `runReport` request. Example: properties/1234 */
   property: string;
 }
-export type MetricCompatibilityCompatibilityEnum =
-  | "COMPATIBILITY_UNSPECIFIED"
-  | "COMPATIBLE"
-  | "INCOMPATIBLE";
 export type MetricMetadataBlockedReasonsItemEnum =
   | "BLOCKED_REASON_UNSPECIFIED"
   | "NO_REVENUE_METRICS"
@@ -694,56 +690,60 @@ export type MetricMetadataTypeEnum =
 export interface MetricMetadata {
   /** If reasons are specified, your access is blocked to this metric for this property. API requests from you to this property for this metric will succeed; however, the report will contain only zeros for this metric. API requests with metric filters on blocked metrics will fail. If reasons are empty, you have access to this metric. To learn more, see [Access and data-restriction management](https://support.google.com/analytics/answer/10851388). */
   blockedReasons?: MetricMetadataBlockedReasonsItemEnumList | undefined;
-  /** The display name of the category that this metrics belongs to. Similar dimensions and metrics are categorized together. */
-  category?: string | undefined;
-  /** True if the metric is a custom metric for this property. */
-  customDefinition?: boolean | undefined;
-  /** Still usable but deprecated names for this metric. If populated, this metric is available by either `apiName` or one of `deprecatedApiNames` for a period of time. After the deprecation period, the metric will be available only by `apiName`. */
-  deprecatedApiNames?: StringList | undefined;
-  /** This metric's name within the Google Analytics user interface. For example, `Event count`. */
-  uiName?: string | undefined;
-  /** The type of this metric. */
-  type?: MetricMetadataTypeEnum | undefined;
-  /** A metric name. Useable in [Metric](#Metric)'s `name`. For example, `eventCount`. */
-  apiName?: string | undefined;
   /** Description of how this metric is used and calculated. */
   description?: string | undefined;
+  /** The type of this metric. */
+  type?: MetricMetadataTypeEnum | undefined;
+  /** True if the metric is a custom metric for this property. */
+  customDefinition?: boolean | undefined;
+  /** The display name of the category that this metrics belongs to. Similar dimensions and metrics are categorized together. */
+  category?: string | undefined;
+  /** This metric's name within the Google Analytics user interface. For example, `Event count`. */
+  uiName?: string | undefined;
+  /** A metric name. Useable in [Metric](#Metric)'s `name`. For example, `eventCount`. */
+  apiName?: string | undefined;
   /** The mathematical expression for this derived metric. Can be used in [Metric](#Metric)'s `expression` field for equivalent reports. Most metrics are not expressions, and for non-expressions, this field is empty. */
   expression?: string | undefined;
+  /** Still usable but deprecated names for this metric. If populated, this metric is available by either `apiName` or one of `deprecatedApiNames` for a period of time. After the deprecation period, the metric will be available only by `apiName`. */
+  deprecatedApiNames?: StringList | undefined;
 }
-/** The compatibility for a single metric. */
-export interface MetricCompatibility {
-  /** The compatibility of this metric. If the compatibility is COMPATIBLE, this metric can be successfully added to the report. */
-  compatibility?: MetricCompatibilityCompatibilityEnum | undefined;
-  /** The metric metadata contains the API name for this compatibility information. The metric metadata also contains other helpful information like the UI name and description. */
-  metricMetadata?: MetricMetadata | undefined;
-}
-export type MetricCompatibilityList = Array<MetricCompatibility>;
-export type DimensionCompatibilityCompatibilityEnum =
+export type MetricCompatibilityCompatibilityEnum =
   | "COMPATIBILITY_UNSPECIFIED"
   | "COMPATIBLE"
   | "INCOMPATIBLE";
+/** The compatibility for a single metric. */
+export interface MetricCompatibility {
+  /** The metric metadata contains the API name for this compatibility information. The metric metadata also contains other helpful information like the UI name and description. */
+  metricMetadata?: MetricMetadata | undefined;
+  /** The compatibility of this metric. If the compatibility is COMPATIBLE, this metric can be successfully added to the report. */
+  compatibility?: MetricCompatibilityCompatibilityEnum | undefined;
+}
+export type MetricCompatibilityList = Array<MetricCompatibility>;
 /** Explains a dimension. */
 export interface DimensionMetadata {
-  /** True if the dimension is custom to this property. This includes user, event, & item scoped custom dimensions; to learn more about custom dimensions, see https://support.google.com/analytics/answer/14240153. This also include custom channel groups; to learn more about custom channel groups, see https://support.google.com/analytics/answer/13051316. */
-  customDefinition?: boolean | undefined;
-  /** Description of how this dimension is used and calculated. */
-  description?: string | undefined;
-  /** Still usable but deprecated names for this dimension. If populated, this dimension is available by either `apiName` or one of `deprecatedApiNames` for a period of time. After the deprecation period, the dimension will be available only by `apiName`. */
-  deprecatedApiNames?: StringList | undefined;
   /** This dimension's name within the Google Analytics user interface. For example, `Event name`. */
   uiName?: string | undefined;
+  /** True if the dimension is custom to this property. This includes user, event, & item scoped custom dimensions; to learn more about custom dimensions, see https://support.google.com/analytics/answer/14240153. This also include custom channel groups; to learn more about custom channel groups, see https://support.google.com/analytics/answer/13051316. */
+  customDefinition?: boolean | undefined;
+  /** Still usable but deprecated names for this dimension. If populated, this dimension is available by either `apiName` or one of `deprecatedApiNames` for a period of time. After the deprecation period, the dimension will be available only by `apiName`. */
+  deprecatedApiNames?: StringList | undefined;
+  /** Description of how this dimension is used and calculated. */
+  description?: string | undefined;
   /** This dimension's name. Useable in [Dimension](#Dimension)'s `name`. For example, `eventName`. */
   apiName?: string | undefined;
   /** The display name of the category that this dimension belongs to. Similar dimensions and metrics are categorized together. */
   category?: string | undefined;
 }
+export type DimensionCompatibilityCompatibilityEnum =
+  | "COMPATIBILITY_UNSPECIFIED"
+  | "COMPATIBLE"
+  | "INCOMPATIBLE";
 /** The compatibility for a single dimension. */
 export interface DimensionCompatibility {
-  /** The compatibility of this dimension. If the compatibility is COMPATIBLE, this dimension can be successfully added to the report. */
-  compatibility?: DimensionCompatibilityCompatibilityEnum | undefined;
   /** The dimension metadata contains the API name for this compatibility information. The dimension metadata also contains other helpful information like the UI name and description. */
   dimensionMetadata?: DimensionMetadata | undefined;
+  /** The compatibility of this dimension. If the compatibility is COMPATIBLE, this dimension can be successfully added to the report. */
+  compatibility?: DimensionCompatibilityCompatibilityEnum | undefined;
 }
 export type DimensionCompatibilityList = Array<DimensionCompatibility>;
 /** The compatibility response with the compatibility of each dimension & metric. */
@@ -762,26 +762,26 @@ export interface V1betaAudienceDimension {
 export type V1betaAudienceDimensionList = Array<V1betaAudienceDimension>;
 /** An audience export is a list of users in an audience at the time of the list's creation. One audience may have multiple audience exports created for different days. */
 export interface AudienceExport {
+  /** Output only. The total quota tokens charged during creation of the AudienceExport. Because this token count is based on activity from the `CREATING` state, this tokens charged will be fixed once an AudienceExport enters the `ACTIVE` or `FAILED` states. */
+  creationQuotaTokensCharged?: number | undefined;
   /** Output only. The total number of rows in the AudienceExport result. */
   rowCount?: number | undefined;
   /** Output only. The descriptive display name for this audience. For example, "Purchasers". */
   audienceDisplayName?: string | undefined;
   /** Output only. The current state for this AudienceExport. */
   state?: AudienceExportStateEnum | (string & {}) | undefined;
-  /** Required. The audience resource name. This resource name identifies the audience being listed and is shared between the Analytics Data & Admin APIs. Format: `properties/{property}/audiences/{audience}` */
-  audience?: string | undefined;
-  /** Output only. The percentage completed for this audience export ranging between 0 to 100. */
-  percentageCompleted?: number | undefined;
   /** Output only. The time when CreateAudienceExport was called and the AudienceExport began the `CREATING` state. */
   beginCreatingTime?: string | undefined;
-  /** Output only. Identifier. The audience export resource name assigned during creation. This resource name identifies this `AudienceExport`. Format: `properties/{property}/audienceExports/{audience_export}` */
-  name?: string | undefined;
-  /** Required. The dimensions requested and displayed in the query response. */
-  dimensions?: V1betaAudienceDimensionList | undefined;
+  /** Output only. The percentage completed for this audience export ranging between 0 to 100. */
+  percentageCompleted?: number | undefined;
   /** Output only. Error message is populated when an audience export fails during creation. A common reason for such a failure is quota exhaustion. */
   errorMessage?: string | undefined;
-  /** Output only. The total quota tokens charged during creation of the AudienceExport. Because this token count is based on activity from the `CREATING` state, this tokens charged will be fixed once an AudienceExport enters the `ACTIVE` or `FAILED` states. */
-  creationQuotaTokensCharged?: number | undefined;
+  /** Required. The audience resource name. This resource name identifies the audience being listed and is shared between the Analytics Data & Admin APIs. Format: `properties/{property}/audiences/{audience}` */
+  audience?: string | undefined;
+  /** Required. The dimensions requested and displayed in the query response. */
+  dimensions?: V1betaAudienceDimensionList | undefined;
+  /** Output only. Identifier. The audience export resource name assigned during creation. This resource name identifies this `AudienceExport`. Format: `properties/{property}/audienceExports/{audience_export}` */
+  name?: string | undefined;
 }
 export interface CreatePropertiesAudienceExportsRequest extends AudienceExport {
   /** Required. The parent resource where this audience export will be created. Format: `properties/{property}` */
@@ -800,29 +800,29 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export interface GetMetadataPropertiesRequest {
   /** Required. The resource name of the metadata to retrieve. This name field is specified in the URL path and not URL parameters. Property is a numeric Google Analytics property identifier. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Example: properties/1234/metadata Set the Property ID to 0 for dimensions and metrics common to all properties. In this special mode, this method will not return custom dimensions and metrics. */
   name: string;
 }
-export type DimensionMetadataList = Array<DimensionMetadata>;
 export type MetricMetadataList = Array<MetricMetadata>;
+export type DimensionMetadataList = Array<DimensionMetadata>;
 /** The metadata for a single comparison. */
 export interface ComparisonMetadata {
-  /** This comparison's resource name. Useable in [Comparison](#Comparison)'s `comparison` field. For example, 'comparisons/1234'. */
-  apiName?: string | undefined;
   /** This comparison's name within the Google Analytics user interface. */
   uiName?: string | undefined;
+  /** This comparison's resource name. Useable in [Comparison](#Comparison)'s `comparison` field. For example, 'comparisons/1234'. */
+  apiName?: string | undefined;
   /** This comparison's description. */
   description?: string | undefined;
 }
@@ -831,10 +831,10 @@ export type ComparisonMetadataList = Array<ComparisonMetadata>;
 export interface Metadata {
   /** Resource name of this metadata. */
   name?: string | undefined;
-  /** The dimension descriptions. */
-  dimensions?: DimensionMetadataList | undefined;
   /** The metric descriptions. */
   metrics?: MetricMetadataList | undefined;
+  /** The dimension descriptions. */
+  dimensions?: DimensionMetadataList | undefined;
   /** The comparison descriptions. */
   comparisons?: ComparisonMetadataList | undefined;
 }
@@ -843,12 +843,12 @@ export interface GetPropertiesAudienceExportsRequest {
   name: string;
 }
 export interface ListPropertiesAudienceExportsRequest {
-  /** Optional. The maximum number of audience exports to return. The service may return fewer than this value. If unspecified, at most 200 audience exports will be returned. The maximum value is 1000 (higher values will be coerced to the maximum). */
-  pageSize?: number | undefined;
-  /** Required. All audience exports for this property will be listed in the response. Format: `properties/{property}` */
-  parent: string;
   /** Optional. A page token, received from a previous `ListAudienceExports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAudienceExports` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. All audience exports for this property will be listed in the response. Format: `properties/{property}` */
+  parent: string;
+  /** Optional. The maximum number of audience exports to return. The service may return fewer than this value. If unspecified, at most 200 audience exports will be returned. The maximum value is 1000 (higher values will be coerced to the maximum). */
+  pageSize?: number | undefined;
 }
 export type AudienceExportList = Array<AudienceExport>;
 /** A list of all audience exports for a property. */
@@ -860,10 +860,10 @@ export interface ListAudienceExportsResponse {
 }
 /** A request to list users in an audience export. */
 export interface QueryAudienceExportRequest {
-  /** Optional. The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
   /** Optional. The row count of the start row. The first row is counted as row 0. When paging, the first request does not specify offset; or equivalently, sets offset to 0; the first request returns the first `limit` of rows. The second request sets offset to the `limit` of the first request; the second request returns the second `limit` of rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
   offset?: string | undefined;
+  /** Optional. The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
+  limit?: string | undefined;
 }
 export interface QueryPropertiesAudienceExportsRequest extends QueryAudienceExportRequest {
   /** Required. The name of the audience export to retrieve users from. Format: `properties/{property}/audienceExports/{audience_export}` */
@@ -880,12 +880,12 @@ export interface V1betaAudienceRow {
 export type V1betaAudienceRowList = Array<V1betaAudienceRow>;
 /** A list of users in an audience export. */
 export interface QueryAudienceExportResponse {
-  /** Rows for each user in an audience export. The number of rows in this response will be less than or equal to request's page size. */
-  audienceRows?: V1betaAudienceRowList | undefined;
   /** Configuration data about AudienceExport being queried. Returned to help interpret the audience rows in this response. For example, the dimensions in this AudienceExport correspond to the columns in the AudienceRows. */
   audienceExport?: AudienceExport | undefined;
   /** The total number of rows in the AudienceExport result. `rowCount` is independent of the number of rows returned in the response, the `limit` request parameter, and the `offset` request parameter. For example if a query returns 175 rows and includes `limit` of 50 in the API request, the response will contain `rowCount` of 175 but only 50 rows. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
   rowCount?: number | undefined;
+  /** Rows for each user in an audience export. The number of rows in this response will be less than or equal to request's page size. */
+  audienceRows?: V1betaAudienceRowList | undefined;
 }
 export interface RunPivotReportPropertiesRequest extends Omit<RunPivotReportRequest, "property"> {
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
@@ -912,24 +912,24 @@ export interface MinuteRange {
 export type MinuteRangeList = Array<MinuteRange>;
 /** The request to generate a realtime report. */
 export interface RunRealtimeReportRequest {
-  /** The filter clause of dimensions. Metrics cannot be used in this filter. */
-  dimensionFilter?: FilterExpression | undefined;
-  /** Toggles whether to return the current state of this Google Analytics property's Realtime quota. Quota is returned in [PropertyQuota](#PropertyQuota). */
-  returnPropertyQuota?: boolean | undefined;
-  /** Specifies how rows are ordered in the response. */
-  orderBys?: OrderByList | undefined;
-  /** The dimensions requested and displayed. */
-  dimensions?: DimensionList | undefined;
-  /** The filter clause of metrics. Applied at post aggregation phase, similar to SQL having-clause. Dimensions cannot be used in this filter. */
-  metricFilter?: FilterExpression | undefined;
-  /** Aggregation of metrics. Aggregated metric values will be shown in rows where the dimension_values are set to "RESERVED_(MetricAggregation)". */
-  metricAggregations?: RunRealtimeReportRequestMetricAggregationsItemEnumList | undefined;
   /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 250,000 rows per request, no matter how many you ask for. `limit` must be positive. The API can also return fewer rows than the requested `limit`, if there aren't as many dimension values as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. */
   limit?: string | undefined;
+  /** Specifies how rows are ordered in the response. */
+  orderBys?: OrderByList | undefined;
   /** The metrics requested and displayed. */
   metrics?: MetricList | undefined;
+  /** The dimensions requested and displayed. */
+  dimensions?: DimensionList | undefined;
+  /** Aggregation of metrics. Aggregated metric values will be shown in rows where the dimension_values are set to "RESERVED_(MetricAggregation)". */
+  metricAggregations?: RunRealtimeReportRequestMetricAggregationsItemEnumList | undefined;
   /** The minute ranges of event data to read. If unspecified, one minute range for the last 30 minutes will be used. If multiple minute ranges are requested, each response row will contain a zero based minute range index. If two minute ranges overlap, the event data for the overlapping minutes is included in the response rows for both minute ranges. */
   minuteRanges?: MinuteRangeList | undefined;
+  /** The filter clause of metrics. Applied at post aggregation phase, similar to SQL having-clause. Dimensions cannot be used in this filter. */
+  metricFilter?: FilterExpression | undefined;
+  /** Toggles whether to return the current state of this Google Analytics property's Realtime quota. Quota is returned in [PropertyQuota](#PropertyQuota). */
+  returnPropertyQuota?: boolean | undefined;
+  /** The filter clause of dimensions. Metrics cannot be used in this filter. */
+  dimensionFilter?: FilterExpression | undefined;
 }
 export interface RunRealtimeReportPropertiesRequest extends RunRealtimeReportRequest {
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Example: properties/1234 */
@@ -937,24 +937,24 @@ export interface RunRealtimeReportPropertiesRequest extends RunRealtimeReportReq
 }
 /** The response realtime report table corresponding to a request. */
 export interface RunRealtimeReportResponse {
+  /** This Google Analytics property's Realtime quota state including this request. */
+  propertyQuota?: PropertyQuota | undefined;
+  /** If requested, the totaled values of metrics. */
+  totals?: RowList | undefined;
+  /** Rows of dimension value combinations and metric values in the report. */
+  rows?: RowList | undefined;
+  /** If requested, the minimum values of metrics. */
+  minimums?: RowList | undefined;
+  /** Describes dimension columns. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
+  dimensionHeaders?: DimensionHeaderList | undefined;
+  /** The total number of rows in the query result. `rowCount` is independent of the number of rows returned in the response and the `limit` request parameter. For example if a query returns 175 rows and includes `limit` of 50 in the API request, the response will contain `rowCount` of 175 but only 50 rows. */
+  rowCount?: number | undefined;
   /** Identifies what kind of resource this message is. This `kind` is always the fixed string "analyticsData#runRealtimeReport". Useful to distinguish between response types in JSON. */
   kind?: string | undefined;
   /** If requested, the maximum values of metrics. */
   maximums?: RowList | undefined;
-  /** If requested, the minimum values of metrics. */
-  minimums?: RowList | undefined;
-  /** If requested, the totaled values of metrics. */
-  totals?: RowList | undefined;
-  /** Describes dimension columns. The number of DimensionHeaders and ordering of DimensionHeaders matches the dimensions present in rows. */
-  dimensionHeaders?: DimensionHeaderList | undefined;
   /** Describes metric columns. The number of MetricHeaders and ordering of MetricHeaders matches the metrics present in rows. */
   metricHeaders?: MetricHeaderList | undefined;
-  /** The total number of rows in the query result. `rowCount` is independent of the number of rows returned in the response and the `limit` request parameter. For example if a query returns 175 rows and includes `limit` of 50 in the API request, the response will contain `rowCount` of 175 but only 50 rows. */
-  rowCount?: number | undefined;
-  /** This Google Analytics property's Realtime quota state including this request. */
-  propertyQuota?: PropertyQuota | undefined;
-  /** Rows of dimension value combinations and metric values in the report. */
-  rows?: RowList | undefined;
 }
 export interface RunReportPropertiesRequest extends Omit<RunReportRequest, "property"> {
   /** A Google Analytics property identifier whose events are tracked. Specified in the URL path and not the body. To learn more, see [where to find your Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id). Within a batch request, this property should either be unspecified or consistent with the batch-level property. Example: properties/1234 */
@@ -1207,9 +1207,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1234,8 +1234,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.String),
           offset: S.optional(S.String),
+          limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryAudienceExportRequest" });
     case 1:
@@ -1256,9 +1256,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          audienceRows: S.optional(__S(193, __c6, 1)),
           audienceExport: S.optional(__S(609, __c19, 1)),
           rowCount: S.optional(S.Number),
+          audienceRows: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "QueryAudienceExportResponse" });
   }
@@ -1297,15 +1297,15 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimensionFilter: S.optional(__S(365, __c11, 13)),
-          returnPropertyQuota: S.optional(S.Boolean),
-          orderBys: S.optional(__S(294, __c9, 6)),
-          dimensions: S.optional(__S(355, __c11, 3)),
-          metricFilter: S.optional(__S(365, __c11, 13)),
-          metricAggregations: S.optional(__S(416, __c13, 0)),
           limit: S.optional(S.String),
+          orderBys: S.optional(__S(294, __c9, 6)),
           metrics: S.optional(__S(367, __c11, 15)),
+          dimensions: S.optional(__S(365, __c11, 13)),
+          metricAggregations: S.optional(__S(417, __c13, 1)),
           minuteRanges: S.optional(__S(97, __c3, 1)),
+          metricFilter: S.optional(__S(361, __c11, 9)),
+          returnPropertyQuota: S.optional(S.Boolean),
+          dimensionFilter: S.optional(__S(361, __c11, 9)),
         }),
       ).annotate({ identifier: "RunRealtimeReportRequest" });
     case 3:
@@ -1326,15 +1326,15 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          maximums: S.optional(__S(300, __c9, 12)),
-          minimums: S.optional(__S(300, __c9, 12)),
-          totals: S.optional(__S(300, __c9, 12)),
-          dimensionHeaders: S.optional(__S(296, __c9, 8)),
-          metricHeaders: S.optional(__S(302, __c9, 14)),
+          propertyQuota: S.optional(__S(302, __c9, 14)),
+          totals: S.optional(__S(296, __c9, 8)),
+          rows: S.optional(__S(296, __c9, 8)),
+          minimums: S.optional(__S(296, __c9, 8)),
+          dimensionHeaders: S.optional(__S(300, __c9, 12)),
           rowCount: S.optional(S.Number),
-          propertyQuota: S.optional(__S(298, __c9, 10)),
-          rows: S.optional(__S(300, __c9, 12)),
+          kind: S.optional(S.String),
+          maximums: S.optional(__S(296, __c9, 8)),
+          metricHeaders: S.optional(__S(298, __c9, 10)),
         }),
       ).annotate({ identifier: "RunRealtimeReportResponse" });
   }
@@ -1388,8 +1388,8 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           pivotReports: S.optional(__S(163, __c5, 3)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchRunPivotReportsResponse" });
   }
@@ -1411,10 +1411,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metricAggregations: S.optional(__S(416, __c13, 0)),
-          orderBys: S.optional(__S(294, __c9, 6)),
+          metricAggregations: S.optional(__S(417, __c13, 1)),
+          fieldNames: S.optional(__S(416, __c13, 0)),
           limit: S.optional(S.String),
-          fieldNames: S.optional(__S(417, __c13, 1)),
+          orderBys: S.optional(__S(294, __c9, 6)),
           offset: S.optional(S.String),
         }),
       ).annotate({ identifier: "Pivot" });
@@ -1423,25 +1423,25 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
-          dateRanges: S.optional(__S(321, __c10, 1)),
-          pivots: S.optional(__S(225, __c7, 1)),
-          dimensions: S.optional(__S(355, __c11, 3)),
-          returnPropertyQuota: S.optional(S.Boolean),
-          comparisons: S.optional(__S(323, __c10, 3)),
-          dimensionFilter: S.optional(__S(365, __c11, 13)),
-          metrics: S.optional(__S(367, __c11, 15)),
           property: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          returnPropertyQuota: S.optional(S.Boolean),
           keepEmptyRows: S.optional(S.Boolean),
+          comparisons: S.optional(__S(321, __c10, 1)),
+          dimensions: S.optional(__S(365, __c11, 13)),
+          metrics: S.optional(__S(367, __c11, 15)),
+          pivots: S.optional(__S(225, __c7, 1)),
+          metricFilter: S.optional(__S(361, __c11, 9)),
+          dimensionFilter: S.optional(__S(361, __c11, 9)),
+          dateRanges: S.optional(__S(323, __c10, 3)),
           cohortSpec: S.optional(__S(328, __c10, 8)),
-          metricFilter: S.optional(__S(365, __c11, 13)),
         }),
       ).annotate({ identifier: "RunPivotReportRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pivotDimensionHeaders: S.optional(__S(193, __c6, 1)),
           rowCount: S.optional(S.Number),
+          pivotDimensionHeaders: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "PivotHeader" });
     case 4:
@@ -1449,13 +1449,13 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dimensionHeaders: S.optional(__S(296, __c9, 8)),
-          propertyQuota: S.optional(__S(298, __c9, 10)),
-          aggregates: S.optional(__S(300, __c9, 12)),
-          rows: S.optional(__S(300, __c9, 12)),
+          rows: S.optional(__S(296, __c9, 8)),
+          metricHeaders: S.optional(__S(298, __c9, 10)),
+          dimensionHeaders: S.optional(__S(300, __c9, 12)),
+          aggregates: S.optional(__S(296, __c9, 8)),
           kind: S.optional(S.String),
+          propertyQuota: S.optional(__S(302, __c9, 14)),
           metadata: S.optional(__S(338, __c10, 18)),
-          metricHeaders: S.optional(__S(302, __c9, 14)),
           pivotHeaders: S.optional(__S(228, __c7, 4)),
         }),
       ).annotate({ identifier: "RunPivotReportResponse" });
@@ -1478,39 +1478,39 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimensionName: S.optional(S.String),
-          dimensionValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PivotSelection" });
-    case 1:
-      return S.Array(__S(288, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          pivotSelections: S.optional(__S(289, __c9, 1)),
-          metricName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PivotOrderBy" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           orderType: S.optional(S.String),
           dimensionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionOrderBy" });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           metricName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricOrderBy" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          dimensionValue: S.optional(S.String),
+          dimensionName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PivotSelection" });
+    case 3:
+      return S.Array(__S(290, __c9, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          pivotSelections: S.optional(__S(291, __c9, 3)),
+          metricName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PivotOrderBy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          dimension: S.optional(__S(288, __c9, 0)),
+          metric: S.optional(__S(289, __c9, 1)),
+          pivot: S.optional(__S(292, __c9, 4)),
           desc: S.optional(S.Boolean),
-          pivot: S.optional(__S(290, __c9, 2)),
-          dimension: S.optional(__S(291, __c9, 3)),
-          metric: S.optional(__S(292, __c9, 4)),
         }),
       ).annotate({ identifier: "OrderBy" });
     case 6:
@@ -1518,47 +1518,47 @@ function __c9(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DimensionHeader" });
-    case 8:
-      return S.Array(__S(295, __c9, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          consumed: S.optional(S.Number),
-          remaining: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "QuotaStatus" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          tokensPerProjectPerHour: S.optional(__S(297, __c9, 9)),
-          potentiallyThresholdedRequestsPerHour: S.optional(__S(297, __c9, 9)),
-          concurrentRequests: S.optional(__S(297, __c9, 9)),
-          tokensPerDay: S.optional(__S(297, __c9, 9)),
-          tokensPerHour: S.optional(__S(297, __c9, 9)),
-          serverErrorsPerProjectPerHour: S.optional(__S(297, __c9, 9)),
-        }),
-      ).annotate({ identifier: "PropertyQuota" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
           dimensionValues: S.optional(__S(257, __c8, 1)),
           metricValues: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "Row" });
-    case 12:
-      return S.Array(__S(299, __c9, 11));
-    case 13:
+    case 8:
+      return S.Array(__S(295, __c9, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricHeader" });
+    case 10:
+      return S.Array(__S(297, __c9, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DimensionHeader" });
+    case 12:
+      return S.Array(__S(299, __c9, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          consumed: S.optional(S.Number),
+          remaining: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QuotaStatus" });
     case 14:
-      return S.Array(__S(301, __c9, 13));
+      return S.suspend(() =>
+        S.Struct({
+          potentiallyThresholdedRequestsPerHour: S.optional(__S(301, __c9, 13)),
+          serverErrorsPerProjectPerHour: S.optional(__S(301, __c9, 13)),
+          tokensPerHour: S.optional(__S(301, __c9, 13)),
+          concurrentRequests: S.optional(__S(301, __c9, 13)),
+          tokensPerProjectPerHour: S.optional(__S(301, __c9, 13)),
+          tokensPerDay: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "PropertyQuota" });
   }
 }
 function __c10(j: number): any {
@@ -1566,60 +1566,60 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(S.String),
+          dimensionFilter: S.optional(__S(361, __c11, 9)),
           name: S.optional(S.String),
-          endDate: S.optional(S.String),
+          comparison: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DateRange" });
+      ).annotate({ identifier: "Comparison" });
     case 1:
       return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimensionFilter: S.optional(__S(365, __c11, 13)),
+          endDate: S.optional(S.String),
+          startDate: S.optional(S.String),
           name: S.optional(S.String),
-          comparison: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Comparison" });
+      ).annotate({ identifier: "DateRange" });
     case 3:
       return S.Array(__S(322, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          dimension: S.optional(S.String),
+          dateRange: S.optional(__S(322, __c10, 2)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Cohort" });
+    case 5:
+      return S.Array(__S(324, __c10, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           accumulate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CohortReportSettings" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          dimension: S.optional(S.String),
-          dateRange: S.optional(__S(320, __c10, 0)),
-        }),
-      ).annotate({ identifier: "Cohort" });
-    case 6:
-      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          granularity: S.optional(S.String),
           startOffset: S.optional(S.Number),
+          granularity: S.optional(S.String),
           endOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CohortsRange" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cohortReportSettings: S.optional(__S(324, __c10, 4)),
-          cohorts: S.optional(__S(326, __c10, 6)),
+          cohorts: S.optional(__S(325, __c10, 5)),
+          cohortReportSettings: S.optional(__S(326, __c10, 6)),
           cohortsRange: S.optional(__S(327, __c10, 7)),
         }),
       ).annotate({ identifier: "CohortSpec" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          endDate: S.optional(S.String),
           startDate: S.optional(S.String),
+          endDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataTruncationDateRange" });
     case 10:
@@ -1627,9 +1627,9 @@ function __c10(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          dataTruncationType: S.optional(S.String),
           dataTruncationMessage: S.optional(S.String),
           dataTruncationDateRanges: S.optional(__S(330, __c10, 10)),
+          dataTruncationType: S.optional(S.String),
           dataTruncationDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataTruncationReason" });
@@ -1638,8 +1638,8 @@ function __c10(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          samplesReadCount: S.optional(S.String),
           samplingSpaceSize: S.optional(S.String),
+          samplesReadCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "SamplingMetadata" });
     case 14:
@@ -1647,8 +1647,8 @@ function __c10(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          restrictedMetricTypes: S.optional(__S(416, __c13, 0)),
           metricName: S.optional(S.String),
+          restrictedMetricTypes: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "ActiveMetricRestriction" });
     case 16:
@@ -1662,14 +1662,14 @@ function __c10(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          dataTruncationReasons: S.optional(__S(332, __c10, 12)),
-          samplingMetadatas: S.optional(__S(334, __c10, 14)),
-          dataLossFromOtherRow: S.optional(S.Boolean),
-          timeZone: S.optional(S.String),
-          currencyCode: S.optional(S.String),
           subjectToThresholding: S.optional(S.Boolean),
-          schemaRestrictionResponse: S.optional(__S(337, __c10, 17)),
+          dataTruncationReasons: S.optional(__S(332, __c10, 12)),
           emptyReason: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          dataLossFromOtherRow: S.optional(S.Boolean),
+          currencyCode: S.optional(S.String),
+          samplingMetadatas: S.optional(__S(334, __c10, 14)),
+          schemaRestrictionResponse: S.optional(__S(337, __c10, 17)),
         }),
       ).annotate({ identifier: "ResponseMetaData" });
   }
@@ -1677,101 +1677,101 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          delimiter: S.optional(S.String),
-          dimensionNames: S.optional(__S(417, __c13, 1)),
-        }),
-      ).annotate({ identifier: "ConcatenateExpression" });
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(361, __c11, 9)));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lowerCase: S.optional(__S(384, __c12, 0)),
-          concatenate: S.optional(__S(352, __c11, 0)),
-          upperCase: S.optional(__S(384, __c12, 0)),
+          expressions: S.optional(__S(352, __c11, 0)),
         }),
-      ).annotate({ identifier: "DimensionExpression" });
+      ).annotate({ identifier: "FilterExpressionList" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimensionExpression: S.optional(__S(353, __c11, 1)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Dimension" });
-    case 3:
-      return S.Array(__S(354, __c11, 2));
-    case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(365, __c11, 13)));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          expressions: S.optional(__S(356, __c11, 4)),
-        }),
-      ).annotate({ identifier: "FilterExpressionList" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(417, __c13, 1)),
-          caseSensitive: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "InListFilter" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          int64Value: S.optional(S.String),
           doubleValue: S.optional(S.Number),
+          int64Value: S.optional(S.String),
         }),
       ).annotate({ identifier: "NumericValue" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          toValue: S.optional(__S(359, __c11, 7)),
-          fromValue: S.optional(__S(359, __c11, 7)),
-        }),
-      ).annotate({ identifier: "BetweenFilter" });
-    case 9:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           operation: S.optional(S.String),
-          value: S.optional(__S(359, __c11, 7)),
+          value: S.optional(__S(354, __c11, 2)),
         }),
       ).annotate({ identifier: "NumericFilter" });
-    case 10:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          fromValue: S.optional(__S(354, __c11, 2)),
+          toValue: S.optional(__S(354, __c11, 2)),
+        }),
+      ).annotate({ identifier: "BetweenFilter" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(416, __c13, 0)),
           caseSensitive: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "InListFilter" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          caseSensitive: S.optional(S.Boolean),
+          value: S.optional(S.String),
           matchType: S.optional(S.String),
         }),
       ).annotate({ identifier: "StringFilter" });
-    case 11:
+    case 7:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "EmptyFilter" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          numericFilter: S.optional(__S(355, __c11, 3)),
+          betweenFilter: S.optional(__S(356, __c11, 4)),
+          inListFilter: S.optional(__S(357, __c11, 5)),
+          stringFilter: S.optional(__S(358, __c11, 6)),
+          emptyFilter: S.optional(__S(359, __c11, 7)),
+          fieldName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Filter" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          andGroup: S.optional(__S(353, __c11, 1)),
+          orGroup: S.optional(__S(353, __c11, 1)),
+          notExpression: S.optional(__S(361, __c11, 9)),
+          filter: S.optional(__S(360, __c11, 8)),
+        }),
+      ).annotate({ identifier: "FilterExpression" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          delimiter: S.optional(S.String),
+          dimensionNames: S.optional(__S(416, __c13, 0)),
+        }),
+      ).annotate({ identifier: "ConcatenateExpression" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          concatenate: S.optional(__S(362, __c11, 10)),
+          lowerCase: S.optional(__S(384, __c12, 0)),
+          upperCase: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "DimensionExpression" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          inListFilter: S.optional(__S(358, __c11, 6)),
-          betweenFilter: S.optional(__S(360, __c11, 8)),
-          numericFilter: S.optional(__S(361, __c11, 9)),
-          fieldName: S.optional(S.String),
-          stringFilter: S.optional(__S(362, __c11, 10)),
-          emptyFilter: S.optional(__S(363, __c11, 11)),
+          name: S.optional(S.String),
+          dimensionExpression: S.optional(__S(363, __c11, 11)),
         }),
-      ).annotate({ identifier: "Filter" });
+      ).annotate({ identifier: "Dimension" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          orGroup: S.optional(__S(357, __c11, 5)),
-          filter: S.optional(__S(364, __c11, 12)),
-          notExpression: S.optional(__S(365, __c11, 13)),
-          andGroup: S.optional(__S(357, __c11, 5)),
-        }),
-      ).annotate({ identifier: "FilterExpression" });
+      return S.Array(__S(364, __c11, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
+          expression: S.optional(S.String),
           invisible: S.optional(S.Boolean),
           name: S.optional(S.String),
-          expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Metric" });
     case 15:
@@ -1837,36 +1837,36 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          offset: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-          returnPropertyQuota: S.optional(S.Boolean),
-          cohortSpec: S.optional(__S(328, __c10, 8)),
-          dimensionFilter: S.optional(__S(365, __c11, 13)),
-          metricFilter: S.optional(__S(365, __c11, 13)),
-          property: S.optional(S.String),
-          metricAggregations: S.optional(__S(416, __c13, 0)),
-          comparisons: S.optional(__S(323, __c10, 3)),
-          limit: S.optional(S.String),
-          dimensions: S.optional(__S(355, __c11, 3)),
+          metricAggregations: S.optional(__S(417, __c13, 1)),
           keepEmptyRows: S.optional(S.Boolean),
-          metrics: S.optional(__S(367, __c11, 15)),
-          dateRanges: S.optional(__S(321, __c10, 1)),
+          limit: S.optional(S.String),
+          dateRanges: S.optional(__S(323, __c10, 3)),
+          cohortSpec: S.optional(__S(328, __c10, 8)),
           orderBys: S.optional(__S(294, __c9, 6)),
+          dimensionFilter: S.optional(__S(361, __c11, 9)),
+          property: S.optional(S.String),
+          dimensions: S.optional(__S(365, __c11, 13)),
+          comparisons: S.optional(__S(321, __c10, 1)),
+          currencyCode: S.optional(S.String),
+          metrics: S.optional(__S(367, __c11, 15)),
+          returnPropertyQuota: S.optional(S.Boolean),
+          offset: S.optional(S.String),
+          metricFilter: S.optional(__S(361, __c11, 9)),
         }),
       ).annotate({ identifier: "RunReportRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(__S(300, __c9, 12)),
-          metricHeaders: S.optional(__S(302, __c9, 14)),
-          rowCount: S.optional(S.Number),
-          propertyQuota: S.optional(__S(298, __c9, 10)),
+          totals: S.optional(__S(296, __c9, 8)),
           metadata: S.optional(__S(338, __c10, 18)),
-          maximums: S.optional(__S(300, __c9, 12)),
-          minimums: S.optional(__S(300, __c9, 12)),
-          totals: S.optional(__S(300, __c9, 12)),
+          dimensionHeaders: S.optional(__S(300, __c9, 12)),
+          maximums: S.optional(__S(296, __c9, 8)),
+          rows: S.optional(__S(296, __c9, 8)),
+          propertyQuota: S.optional(__S(302, __c9, 14)),
+          metricHeaders: S.optional(__S(298, __c9, 10)),
+          minimums: S.optional(__S(296, __c9, 8)),
           kind: S.optional(S.String),
-          dimensionHeaders: S.optional(__S(296, __c9, 8)),
+          rowCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RunReportResponse" });
   }
@@ -1877,10 +1877,10 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metrics: S.optional(__S(367, __c11, 15)),
-          metricFilter: S.optional(__S(365, __c11, 13)),
           compatibilityFilter: S.optional(S.String),
-          dimensions: S.optional(__S(355, __c11, 3)),
-          dimensionFilter: S.optional(__S(365, __c11, 13)),
+          metricFilter: S.optional(__S(361, __c11, 9)),
+          dimensionFilter: S.optional(__S(361, __c11, 9)),
+          dimensions: S.optional(__S(365, __c11, 13)),
         }),
       ).annotate({ identifier: "CheckCompatibilityRequest" });
     case 1:
@@ -1901,8 +1901,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          compatibility: S.optional(S.String),
           metricMetadata: S.optional(__S(544, __c17, 0)),
+          compatibility: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricCompatibility" });
     case 3:
@@ -1910,8 +1910,8 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          compatibility: S.optional(S.String),
           dimensionMetadata: S.optional(__S(545, __c17, 1)),
+          compatibility: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionCompatibility" });
     case 5:
@@ -1930,24 +1930,24 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blockedReasons: S.optional(__S(416, __c13, 0)),
-          category: S.optional(S.String),
-          customDefinition: S.optional(S.Boolean),
-          deprecatedApiNames: S.optional(__S(417, __c13, 1)),
-          uiName: S.optional(S.String),
-          type: S.optional(S.String),
-          apiName: S.optional(S.String),
+          blockedReasons: S.optional(__S(417, __c13, 1)),
           description: S.optional(S.String),
+          type: S.optional(S.String),
+          customDefinition: S.optional(S.Boolean),
+          category: S.optional(S.String),
+          uiName: S.optional(S.String),
+          apiName: S.optional(S.String),
           expression: S.optional(S.String),
+          deprecatedApiNames: S.optional(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "MetricMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customDefinition: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          deprecatedApiNames: S.optional(__S(417, __c13, 1)),
           uiName: S.optional(S.String),
+          customDefinition: S.optional(S.Boolean),
+          deprecatedApiNames: S.optional(__S(416, __c13, 0)),
+          description: S.optional(S.String),
           apiName: S.optional(S.String),
           category: S.optional(S.String),
         }),
@@ -1986,11 +1986,11 @@ function __c18(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(577, __c18, 1)),
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          error: S.optional(__S(579, __c18, 3)),
           response: S.optional(__S(577, __c18, 1)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(577, __c18, 1)),
+          error: S.optional(__S(579, __c18, 3)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2002,16 +2002,16 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          creationQuotaTokensCharged: S.optional(S.Number),
           rowCount: S.optional(S.Number),
           audienceDisplayName: S.optional(S.String),
           state: S.optional(S.String),
-          audience: S.optional(S.String),
-          percentageCompleted: S.optional(S.Number),
           beginCreatingTime: S.optional(S.String),
-          name: S.optional(S.String),
-          dimensions: S.optional(__S(608, __c19, 0)),
+          percentageCompleted: S.optional(S.Number),
           errorMessage: S.optional(S.String),
-          creationQuotaTokensCharged: S.optional(S.Number),
+          audience: S.optional(S.String),
+          dimensions: S.optional(__S(608, __c19, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AudienceExport" });
   }
@@ -2031,14 +2031,14 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "GetMetadataPropertiesRequest" });
     case 1:
-      return S.Array(__S(545, __c17, 1));
-    case 2:
       return S.Array(__S(544, __c17, 0));
+    case 2:
+      return S.Array(__S(545, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apiName: S.optional(S.String),
           uiName: S.optional(S.String),
+          apiName: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComparisonMetadata" });
@@ -2048,8 +2048,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          dimensions: S.optional(__S(641, __c20, 1)),
-          metrics: S.optional(__S(642, __c20, 2)),
+          metrics: S.optional(__S(641, __c20, 1)),
+          dimensions: S.optional(__S(642, __c20, 2)),
           comparisons: S.optional(__S(644, __c20, 4)),
         }),
       ).annotate({ identifier: "Metadata" });

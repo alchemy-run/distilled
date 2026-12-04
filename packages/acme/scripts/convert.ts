@@ -601,4 +601,4 @@ console.log(
   `✅ acme: ${OPERATIONS.length} operations, ${errorTypes.length} error types from RFC 8555`,
 );
 
-await finalizeConvert({ root, operationNaming: "as-is", patchesFor: () => "" });
+await finalizeConvert({ root, operationNaming: "as-is" });

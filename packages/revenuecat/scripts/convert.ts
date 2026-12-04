@@ -72,7 +72,6 @@ await runOpenApiConvert({
       specPath: "specs/spec-mirror-revenuecat/specs/openapi.yaml",
     },
   ],
-  patchesDir: false,
   parse: (text) => rekeyOperationNamedSchemas(parseYaml(text)),
   options: {
     namespace: "com.revenuecat.api",

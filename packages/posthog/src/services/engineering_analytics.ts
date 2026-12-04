@@ -87,9 +87,9 @@ export interface CIStatusRollup {
   passing: number;
   /** Latest runs that ended in failure, timeout, startup failure, or staleness. */
   failing: number;
-  /** Latest runs not yet completed (queued or in progress). */
+  /** Latest runs not yet completed (queued or in progress), except runs that stopped reporting. */
   pending: number;
-  /** Latest runs that completed without a pass-or-fail verdict: cancelled, skipped, neutral, or action required. Together with the three counts above this covers every run, so a PR whose CI was entirely cancelled is not readable as passing. */
+  /** Latest runs without a pass-or-fail verdict: cancelled, skipped, neutral, action required, or stopped reporting. A run stops reporting when it has not completed and has had no update for a day. Together with the three counts above this covers every run, so a PR whose CI was entirely cancelled is not readable as passing. */
   inconclusive: number;
   /** The workflow names behind `failing`, sorted - names what is failing instead of leaving a bare count. */
   failing_workflows?: CIStatusRollupFailingWorkflowsList | undefined;
@@ -99,11 +99,11 @@ export interface PushCISample {
   head_sha: string;
   /** Earliest workflow-run start on this push. */
   started_at: string;
-  /** Wall-clock CI seconds for this push: earliest run start to latest completed run end. Null while nothing has completed. */
+  /** Wall-clock CI seconds for this push, from the earliest start to the latest completed end among runs that did CI work. A skipped run, or one that finishes in seconds without failing, sets neither end. Null until a run that did CI work completes. */
   wall_seconds: number | null;
   /** True when any latest-per-workflow run on this push ended in a decisive failure. */
   failed: boolean;
-  /** True when any latest-per-workflow run on this push hasn't completed yet. */
+  /** True when any latest-per-workflow run on this push hasn't completed yet and hasn't stopped reporting. A run stops reporting after a day with no update. */
   pending: boolean;
 }
 /** This PR's CI rounds oldest-first, capped to the most recent pushes - one sample per push for the push-history sparkline. `pushes` stays the uncapped count. */
@@ -281,9 +281,9 @@ export interface EngineeringAnalyticsAuthorLlmSpendRequest {
   project_id: string;
   /** GitHub handle whose pull requests to list. */
   author: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Maximum pull requests to return, 1 to 200. Defaults to 100. */
   limit?: number | undefined;
@@ -337,9 +337,9 @@ export interface EngineeringAnalyticsAuthorWorkflowCostsRequest {
   project_id: string;
   /** GitHub handle whose CI spend to break down. */
   author: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -631,9 +631,9 @@ export interface EngineeringAnalyticsDeliveryComparisonRequest {
   project_id: string;
   /** GitHub login of the author to compare with their team and the repository. */
   author: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** A pull request by the author. Needs repo. A team of the author's that this pull request asked to review is the team to compare with, and the pull request stays out of the medians. */
   pr_number?: number | undefined;
@@ -708,9 +708,9 @@ export interface EngineeringAnalyticsDeliverySummaryRequest {
   project_id: string;
   /** GitHub login: scope the read to this author's pull requests. Pass exactly one scope. */
   author?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** GitHub team slug: scope the read to pull requests authored by the team's members, through the team membership table. Pass exactly one scope. */
   github_team?: string | undefined;
@@ -788,7 +788,7 @@ export interface DeliverySummary {
   before_first_approval_share: ScopeRepoFigure;
   /** Mean pushes after the first approval per merged PR, over PRs with an approval. */
   pushes_after_approval_per_merged_pr: ScopeRepoFigure;
-  /** Mean merge-queue gate attempts per merged PR that went through the queue. A bisection probe folds into its attempt. */
+  /** Mean merge-queue gate attempts per merged PR that went through the queue. A bisection probe counts as its own attempt. */
   merge_queue_attempts_per_merged_pr: ScopeRepoFigure;
   /** Share (0 to 1) of queue-landed merged PRs with at least one failed gate attempt. A failure caused by another PR ahead in the queue also counts, because the queue history is not in the warehouse. */
   failed_merge_queue_share: ScopeRepoFigure;
@@ -824,9 +824,9 @@ export interface DeliverySummary {
 export interface EngineeringAnalyticsDepotCiUsageRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
 }
 export interface DepotCIRepoUsage {
@@ -845,9 +845,9 @@ export type EngineeringAnalyticsDoraRequestGranularity = "day" | "hour" | "week"
 export interface EngineeringAnalyticsDoraRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Deploy environment(s) to scope to, repeatable (from the response's `environments` list). Omit to include all persistent environments marked production or named prod/production (including regional suffixes), falling back to the busiest persistent environment when none match. Explicit names are trimmed, deduplicated, and validated against the source, including transient environments. Blank or unknown names are rejected with a 400 response. */
   environment?: EngineeringAnalyticsDoraRequestEnvironmentList | undefined;
@@ -861,7 +861,7 @@ export interface EngineeringAnalyticsDoraRequest {
   source_id?: string | undefined;
 }
 export interface DeploymentFrequencyBucket {
-  /** Bucket start, aligned to series_granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to series_granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
   /** Deployments whose first success status landed in this bucket, within the environment scope. Zero-filled: 0 means nothing shipped. */
   deployment_count: number;
@@ -869,7 +869,7 @@ export interface DeploymentFrequencyBucket {
 /** Successful deployments per bucket across the window, oldest first, zero-filled, bucketed by series_granularity. Empty when the deploy tables aren't synced. */
 export type DoraOverviewDeploymentFrequencySeriesList = Array<DeploymentFrequencyBucket>;
 export interface LeadTimeBucket {
-  /** Bucket start, aligned to series_granularity (top of hour, midnight, or Monday). Keyed on deploy time: a PR lands in the bucket its first post-merge deploy succeeded in. */
+  /** Bucket start as a UTC timestamp, aligned to series_granularity in the project's timezone (top of hour, midnight, or Monday). Keyed on deploy time: a PR lands in the bucket its first post-merge deploy succeeded in. */
   bucket_start: string;
   /** PRs whose first post-merge successful deployment landed in this bucket (bots and drafts excluded; narrowed by github_team when given). The same population backs every lead-time series, so the stages compare bucket by bucket. */
   deployed_pr_count: number;
@@ -972,7 +972,7 @@ export interface EngineeringAnalyticsFlakyTestsRequest {
   branch?: string | undefined;
   /** Window start: relative ('-7d', '-30d') or ISO8601. Defaults to -7d; the window may span at most 30 days. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Maximum number of tests to return (1-200). Defaults to 50. */
   limit?: number | undefined;
@@ -1038,9 +1038,9 @@ export interface EngineeringAnalyticsJobAggregatesRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to scope results to, e.g. 'main'. Omit or leave blank to aggregate across all branches. */
   branch?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -1138,9 +1138,9 @@ export interface JobLogInsights {
 export interface EngineeringAnalyticsLlmSpendCoverageRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -1162,9 +1162,9 @@ export interface EngineeringAnalyticsMasterFailuresRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to scope results to, e.g. 'main'. Omit or leave blank to aggregate across all branches. */
   branch?: string | undefined;
-  /** Window start: relative ('-24h', '-7d') or ISO8601. Defaults to -24h. */
+  /** Window start: relative ('-24h', '-7d') or ISO8601. Defaults to -24h. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -1229,7 +1229,7 @@ export interface PRCostSummary {
   jobs_available: boolean;
   /** Billable CI minutes: each costed (self-hosted) job's elapsed time, summed. Parallel jobs add up, so this is compute time spent, not wall-clock run duration. */
   billable_minutes: number;
-  /** Estimated dollar cost (sum of per-job estimates: elapsed x tier multiplier x reference rate). Null when no job was costable. */
+  /** Estimated dollar cost, summed over jobs. A GitHub Actions job is priced per runner minute and tier, and a Depot CI job per vCPU-second. Null when no job was costable. */
   estimated_cost_usd: number | null;
   /** Jobs counted in the estimate (billable Linux runner, finished). */
   costed_jobs: number;
@@ -1394,7 +1394,7 @@ export interface PullRequestFrictionBreakdown {
   pushes_after_approval: number | null;
   /** Time in the merge queue. Null when the pull request never entered it. */
   queue_seconds: number | null;
-  /** Merge queue attempts where at least one workflow run failed. A failed check the queue does not require leaves the pull request in the queue, so this is an upper bound on the times the queue removed it. Null when the pull request never entered the merge queue. */
+  /** Merge queue attempts where a workflow run failed, or where a job failed in a run that did not succeed. A failed check the queue does not require leaves the pull request in the queue, so this is an upper bound on the times the queue removed it. Null when the pull request never entered the merge queue. */
   kickout_count: number | null;
 }
 export interface PullRequestFrictionDetail {
@@ -1411,7 +1411,7 @@ export interface EngineeringAnalyticsPullRequestsRequest {
   project_id: string;
   /** Optional GitHub login to scope the list to one author's pull requests. */
   author?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
   /** Optional exclusive upper bound for merged_at / closed_at: relative or ISO8601. Defaults to now. Set a fixed value when you page, so new merges do not move rows between pages. */
   date_to?: string | undefined;
@@ -1441,9 +1441,9 @@ export interface EngineeringAnalyticsPullRequestTimelinesRequest {
   project_id: string;
   /** GitHub login: scope the read to this author's pull requests. Pass exactly one scope. */
   author?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** GitHub team slug: scope the read to pull requests authored by the team's members, through the team membership table. Pass exactly one scope. */
   github_team?: string | undefined;
@@ -1647,9 +1647,9 @@ export interface QuarantineRequestResult {
 export interface EngineeringAnalyticsRepoOverviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Set false to skip the chart series (cost_series, time_to_green_series, success_rate_series, open_to_merge_series return empty) and their query cost: for headline-only consumers like the weekly digest. Defaults to true. */
   include_series?: boolean | undefined;
@@ -1659,7 +1659,7 @@ export interface EngineeringAnalyticsRepoOverviewRequest {
   source_id?: string | undefined;
 }
 export interface CostPerMergeBucket {
-  /** Bucket start, aligned to cost_series_granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to cost_series_granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
   /** Estimated Depot CI cost (USD) of all runs started in this bucket. Null when nothing was costable (no billable self-hosted Linux jobs) or the job source isn't synced. */
   estimated_cost_usd: number | null;
@@ -1671,15 +1671,15 @@ export interface CostPerMergeBucket {
 /** CI cost per merged PR across the window, oldest first, zero-filled, bucketed by cost_series_granularity. Empty when the job-level source isn't synced or include_series=false. */
 export type RepoOverviewCostSeriesList = Array<CostPerMergeBucket>;
 export interface TimeToGreenBucket {
-  /** Bucket start, aligned to time_to_green_series_granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to time_to_green_series_granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
-  /** Median wall-clock seconds from a PR push round's first run start until every workflow on that head SHA first completed benign, over rounds started in this bucket (merge-queue gates and partially-attributed fork rounds excluded). Null when the bucket had no fully green round (a gap, not instant CI). */
+  /** Median wall-clock seconds from a PR push round's first run start until every workflow on that head SHA first completed as success or neutral, over rounds started in this bucket (merge-queue gates and partially-attributed fork rounds excluded). A workflow whose runs on the push all skipped, or finished in seconds without failing, is left out. Null when the bucket had no fully green round (a gap, not instant CI). */
   p50_seconds: number | null;
 }
 /** Median time-to-green (p50 wall clock for a PR push round to settle fully green) per bucket across the window, oldest first, bucketed by time_to_green_series_granularity. Empty buckets carry null; the whole series is empty when include_series=false. */
 export type RepoOverviewTimeToGreenSeriesList = Array<TimeToGreenBucket>;
 export interface PassRateBucket {
-  /** Bucket start, aligned to success_rate_series_granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to success_rate_series_granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
   /** Fraction (0-1) of conclusive runs started in this bucket that succeeded. Skipped, cancelled, neutral, and action_required runs are excluded. Null when the bucket had no conclusive run (a gap, not a 0% pass rate). */
   success_rate: number | null;
@@ -1687,7 +1687,7 @@ export interface PassRateBucket {
 /** CI pass rate (conclusive runs that succeeded, all branches) per bucket across the window, oldest first, bucketed by success_rate_series_granularity. Skipped, cancelled, neutral, and action_required runs are excluded. Empty buckets carry null; the whole series is empty when include_series=false. */
 export type RepoOverviewSuccessRateSeriesList = Array<PassRateBucket>;
 export interface OpenToMergeBucket {
-  /** Bucket start, aligned to open_to_merge_series_granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to open_to_merge_series_granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
   /** Median merged_at - created_at seconds over PRs merged in this bucket, bots and drafts excluded. Null when nothing merged in the bucket (a gap, not instant merges). */
   p50_seconds: number | null;
@@ -1715,7 +1715,7 @@ export interface DeliveryPipeline {
   merged_pr_count: number;
 }
 export interface ReadyToMergeBucket {
-  /** Bucket start, aligned to ready_to_merge_series_granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to ready_to_merge_series_granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
   /** Median per-PR ready_to_merge_seconds (merged_at minus the last observed ready-for-review transition) over PRs merged in this bucket, bots and drafts excluded. Null when nothing merged with an observed value (a gap, never zero). */
   p50_seconds: number | null;
@@ -1723,11 +1723,11 @@ export interface ReadyToMergeBucket {
 /** Median cycle time (p50 per-PR ready_to_merge_seconds, bots/drafts excluded) per bucket across the window, oldest first, bucketed by ready_to_merge_series_granularity. Empty buckets carry null; the whole series is empty when the issue-events table isn't synced or include_series=false, so fall back to open_to_merge_series. */
 export type RepoOverviewReadyToMergeSeriesList = Array<ReadyToMergeBucket>;
 export interface RevertShareBucket {
-  /** Bucket start, aligned to revert_share_series_granularity (top of hour, midnight, or Monday). Keyed on the revert's own merge time. */
+  /** Bucket start as a UTC timestamp, aligned to revert_share_series_granularity in the project's timezone (top of hour, midnight, or Monday). Keyed on the revert's own merge time. */
   bucket_start: string;
   /** PRs merged in this bucket, all authors and bots included. */
   merged_pr_count: number;
-  /** Of those, PRs whose title names a revert: GitHub's 'Revert "..."' or a conventional-commit 'revert: ...' / 'revert(scope): ...' title. */
+  /** Of those, PRs whose title names a revert: GitHub's 'Revert "..."', the same wording after a conventional-commit type such as 'fix(scope): revert "..."', or a conventional-commit 'revert: ...' / 'revert(scope): ...' title. */
   reverting_pr_count: number;
   /** reverting_pr_count divided by merged_pr_count. Null when nothing merged in the bucket. */
   revert_share: number | null;
@@ -1765,7 +1765,7 @@ export interface RepoOverview {
   merged_pr_count: number;
   /** Merged-PR count over the previous window. */
   merged_pr_count_prev: number;
-  /** PRs merged in the window whose title names a revert: GitHub's 'Revert "..."' or a conventional-commit 'revert: ...' / 'revert(scope): ...' title. Counts the revert when it merges, not the change it undid, which may have merged in an earlier window. Same population as merged_pr_count. */
+  /** PRs merged in the window whose title names a revert: GitHub's 'Revert "..."', the same wording after a conventional-commit type such as 'fix(scope): revert "..."', or a conventional-commit 'revert: ...' / 'revert(scope): ...' title. Counts the revert when it merges, not the change it undid, which may have merged in an earlier window. Same population as merged_pr_count. */
   reverting_pr_count: number;
   /** Reverting-PR count over the previous window. */
   reverting_pr_count_prev: number;
@@ -1821,7 +1821,7 @@ export interface RepoOverview {
   merge_queue_p99_first_gate_to_merge_seconds: number | null;
   /** The same p99 over the previous window. Null when no queue-landed merges. */
   merge_queue_p99_first_gate_to_merge_seconds_prev: number | null;
-  /** Mean distinct gate attempts (distinct gate branches, flake-bisection branches collapsed) per queue-landed merge. Null when no queue-landed merges. */
+  /** Mean gate attempts (distinct gate branches, each bisection probe included) per queue-landed merge. Null when no queue-landed merges. */
   merge_queue_avg_attempts_per_merge: number | null;
   /** The same mean over the previous window. Null when no queue-landed merges. */
   merge_queue_avg_attempts_per_merge_prev: number | null;
@@ -1829,7 +1829,7 @@ export interface RepoOverview {
   merge_queue_multi_attempt_merge_share: number | null;
   /** The same fraction over the previous window. Null when no queue-landed merges. */
   merge_queue_multi_attempt_merge_share_prev: number | null;
-  /** Fraction (0-1) of queue-landed merges with at least one failed gate run before merging. Derived from CI run conclusions, not the queue's own eviction records. Null when no queue-landed merges. */
+  /** Fraction (0-1) of queue-landed merges with at least one failed gate run before merging. Derived from CI run and job conclusions, not the queue's own eviction records. Null when no queue-landed merges. */
   merge_queue_failed_gate_merge_share: number | null;
   /** The same fraction over the previous window. Null when no queue-landed merges. */
   merge_queue_failed_gate_merge_share_prev: number | null;
@@ -1892,9 +1892,9 @@ export type EngineeringAnalyticsResolveBranchResponse =
 export interface EngineeringAnalyticsRevertOutcomesRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -1992,7 +1992,7 @@ export interface EngineeringAnalyticsTeamCiActivityRequest {
   project_id: string;
   /** Window start: relative ('-14d', '-7d') or ISO8601. Defaults to -14d; the window may span at most 30 days. An equal-length prior window feeds the *_prior twins; near the 30-day ceiling that prior window can reach past Traces retention, deflating *_prior counts. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Owning team slug to scope to (as returned by team_ci_health), e.g. 'team-replay', or the literal 'unowned' for tests with no ownership stamp. */
   owner_team: string;
@@ -2032,7 +2032,7 @@ export interface EngineeringAnalyticsTeamCiHealthRequest {
   project_id: string;
   /** Window start: relative ('-14d', '-7d') or ISO8601. Defaults to -14d; the window may span at most 30 days. An equal-length prior window is scanned for the *_prior twins; near the 30-day ceiling that prior window can reach past Traces retention, deflating *_prior counts and overstating deltas. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Maximum number of teams to return (1-200). Defaults to 100. */
   limit?: number | undefined;
@@ -2161,9 +2161,9 @@ export interface EngineeringAnalyticsWorkflowHealthRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to scope results to, e.g. 'main'. Omit or leave blank to aggregate across all branches. */
   branch?: string | undefined;
-  /** Window start: relative ('-24h', '-7d') or ISO8601. Defaults to -24h. */
+  /** Window start: relative ('-24h', '-7d') or ISO8601. Defaults to -24h. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -2171,11 +2171,11 @@ export interface EngineeringAnalyticsWorkflowHealthRequest {
   run_scope?: EngineeringAnalyticsWorkflowHealthRequestRunScope | (string & {}) | undefined;
   /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
   source_id?: string | undefined;
-  /** Optional exact workflow name to scope results to, e.g. 'Backend CI'. Omit to rank every workflow. Pass it when you want one workflow's figures over the whole window rather than the top slice. */
+  /** Optional exact workflow name to scope results to, e.g. 'Backend CI'. Omit to rank every workflow. */
   workflow_name?: string | undefined;
 }
 export interface WorkflowHealthBucket {
-  /** Bucket start, aligned to the item's granularity (top of hour, midnight, or Monday). */
+  /** Bucket start as a UTC timestamp, aligned to the item's granularity in the project's timezone (top of hour, midnight, or Monday). */
   bucket_start: string;
   /** Runs started in this bucket. */
   run_count: number;
@@ -2317,9 +2317,9 @@ export interface EngineeringAnalyticsWorkflowRunnerCostsRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to scope results to, e.g. 'main'. Omit or leave blank to aggregate across all branches. */
   branch?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository the workflow belongs to. */
   repo: string;
@@ -2355,9 +2355,9 @@ export interface EngineeringAnalyticsWorkflowRunsRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to scope results to, e.g. 'main'. Omit or leave blank to aggregate across all branches. */
   branch?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository the workflow belongs to. */
   repo: string;
@@ -2390,7 +2390,7 @@ export interface MergeEngineeringAnalyticsTeamTrendRequest {
   project_id: string;
   /** Window start: relative ('-14d', '-7d') or ISO8601. Defaults to -14d; the window may span at most 30 days. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** Team slug to scope to (as returned by team_ci_health), matched against the GitHub org team slug of the source's team_members snapshot. The literal 'unowned' names an ownership gap, not an org team, and has no merge trend. */
   owner_team: string;
@@ -2451,9 +2451,9 @@ export interface RunEngineeringAnalyticsRepoActivityRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to chart, e.g. 'main'. Omit or leave blank to use the repo's detected default branch. */
   branch?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
@@ -2511,9 +2511,9 @@ export interface RunEngineeringAnalyticsWorkflowActivityRequest {
   project_id: string;
   /** Optional exact git branch (head_branch) to scope results to, e.g. 'main'. Omit or leave blank to aggregate across all branches. */
   branch?: string | undefined;
-  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. */
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
   date_from?: string | undefined;
-  /** Window end: relative or ISO8601. Defaults to now. */
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
   date_to?: string | undefined;
   /** 'owner/name' repository the workflow belongs to. */
   repo: string;
@@ -2710,7 +2710,7 @@ export const engineeringAnalyticsCiFailureLogs: API.OperationMethod<
   span: "EngineeringAnalyticsCiFailureLogs",
 }));
 
-export type EngineeringAnalyticsCiTimingContextError = BadRequest | PosthogOpError;
+export type EngineeringAnalyticsCiTimingContextError = BadRequest | NotFound | PosthogOpError;
 /** How long a selected workflow, matrix, job or step usually takes: compares it with runs of the same workflow on the repository's default branch over the last 7 days, from stored data only. A run counts only when it ran the same jobs on the same runner tiers, so the answer never mixes in a different workflow, job or runner. Pull request runs and merge queue runs are left out. At most the newest 40 default-branch runs are checked, and `sampled` is true when more existed. `average_seconds` and `sample_count` cover successful samples only, and `recent` lists the newest three matches of any status. `average_seconds` is null when no comparable run exists. `unavailable_reason` says why no comparison was made. Answers are cached for 5 minutes. */
 export const engineeringAnalyticsCiTimingContext: API.OperationMethod<
   EngineeringAnalyticsCiTimingContextRequest,
@@ -2720,7 +2720,7 @@ export const engineeringAnalyticsCiTimingContext: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<EngineeringAnalyticsCiTimingContextRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<CITimingContext>,
-  errors: [BadRequest],
+  errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -2908,7 +2908,7 @@ export const engineeringAnalyticsMasterFailures: API.OperationMethod<
   span: "EngineeringAnalyticsMasterFailures",
 }));
 
-export type EngineeringAnalyticsPrCostError = BadRequest | PosthogOpError;
+export type EngineeringAnalyticsPrCostError = BadRequest | NotFound | PosthogOpError;
 /** Estimated CI cost for a pull request, summed over the jobs of all its workflow runs. Billable self-hosted Linux runners only: provider-hosted (free GitHub-hosted) and non-Linux jobs are excluded. Every figure is zero/null with `jobs_available` false when the job-level source isn't synced yet. `llm_spend` carries the agent LLM token spend attributed to the PR by git branch, or null when no `$ai_generation` event matched. */
 export const engineeringAnalyticsPrCost: API.OperationMethod<
   EngineeringAnalyticsPrCostRequest,
@@ -2918,7 +2918,7 @@ export const engineeringAnalyticsPrCost: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<EngineeringAnalyticsPrCostRequest>,
   output: __S(243, __c15, 3) as any as S.Schema<PRCostSummary>,
-  errors: [BadRequest],
+  errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -3196,8 +3196,8 @@ export const engineeringAnalyticsWorkflowHealth: API.OperationMethod<
   span: "EngineeringAnalyticsWorkflowHealth",
 }));
 
-export type EngineeringAnalyticsWorkflowJobsError = BadRequest | PosthogOpError;
-/** Jobs of a single workflow run attempt, with per-job duration, runner tier, and estimated cost. Scoped to one run_attempt (the latest unless specified) so a re-run's attempts don't merge. Returns an empty list when the job-level source isn't synced yet. */
+export type EngineeringAnalyticsWorkflowJobsError = BadRequest | NotFound | PosthogOpError;
+/** Jobs of a single workflow run attempt, with per-job duration, runner tier, and estimated cost. Scoped to one run_attempt (the latest unless specified) so a re-run's attempts don't merge. Returns an empty list when the job-level source isn't synced yet. An unknown run returns 404, unless the request passes both run_attempt and ci_engine, which skips the run lookup. */
 export const engineeringAnalyticsWorkflowJobs: API.OperationMethod<
   EngineeringAnalyticsWorkflowJobsRequest,
   EngineeringAnalyticsWorkflowJobsResponse,
@@ -3206,7 +3206,7 @@ export const engineeringAnalyticsWorkflowJobs: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<EngineeringAnalyticsWorkflowJobsRequest>,
   output: __S(613, __c38, 5) as any as S.Schema<EngineeringAnalyticsWorkflowJobsResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -3286,7 +3286,7 @@ export const mergeEngineeringAnalyticsTeamTrend: API.OperationMethod<
   span: "MergeEngineeringAnalyticsTeamTrend",
 }));
 
-export type RunEngineeringAnalyticsFailureLogsError = BadRequest | PosthogOpError;
+export type RunEngineeringAnalyticsFailureLogsError = BadRequest | NotFound | PosthogOpError;
 /** The thinned CI failure logs of one workflow run, grouped by failed job: the run-scoped twin of ci_failure_logs for surfaces that aren't PR-scoped (default-branch failures, the run page). logs_available is false when the run didn't fail or its logs aged out of the short Logs retention. */
 export const runEngineeringAnalyticsFailureLogs: API.OperationMethod<
   RunEngineeringAnalyticsFailureLogsRequest,
@@ -3296,7 +3296,7 @@ export const runEngineeringAnalyticsFailureLogs: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(752, __c47, 0) as any as S.Schema<RunEngineeringAnalyticsFailureLogsRequest>,
   output: __S(753, __c47, 1) as any as S.Schema<RunFailureLogs>,
-  errors: [BadRequest],
+  errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,

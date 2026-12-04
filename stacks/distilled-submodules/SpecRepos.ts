@@ -86,7 +86,6 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "forgejo" },
   { package: "gcp" },
   { package: "github" },
-  { package: "google-workspace" },
   { package: "grafana" },
   { package: "growthbook" },
   { package: "gusto" },
@@ -101,7 +100,10 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "jira" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
+  { package: "line" },
   { package: "linear" },
+  // Markdown of the learn.microsoft.com/linkedin pages.
+  { package: "linkedin" },
   { package: "mailchimp" },
   { package: "meilisearch" },
   { package: "mercury" },
@@ -115,6 +117,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "modrinth" },
   { package: "mollie" },
   { package: "mux" },
+  { package: "n8n" },
   { package: "namespacelabs" },
   { package: "neon" },
   { package: "netbird" },
@@ -152,6 +155,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.
   { package: "slack" },
+  // Snap publishes an OpenAPI document only for the Conversions API (in its
+  // Java business SDK); the Marketing and Public Profile APIs have none.
+  { package: "snapchat" },
   { package: "spacetimedb" },
   { package: "sproutboat" },
   { package: "stackit" },
@@ -179,6 +185,14 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "unkey" },
   { package: "vanta" },
   { package: "vercel" },
+  { package: "verified" },
+  // Viber publishes no API description: the mirror transcribes the REST Bot
+  // API and Channels Post API reference pages.
+  { package: "viber" },
+  // WeChat publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the Official Account API reference pages, in Chinese
+  // and in English.
+  { package: "wechat", mirror: "wechat-official-account" },
   { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },

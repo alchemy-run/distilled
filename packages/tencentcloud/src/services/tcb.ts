@@ -2825,7 +2825,6 @@ export interface UpdateFunctionCodeResponse {
   SCFErrorMsg?: string | undefined;
   RequestId?: string | undefined;
 }
-export type FunctionEipConfigFixedList = Array<FunctionEipConfigFixed>;
 export interface UpdateFunctionConfigurationRequest {
   EnvId: string;
   FunctionName?: string | undefined;
@@ -2846,7 +2845,6 @@ export interface UpdateFunctionConfigurationRequest {
   InitTimeout?: number | undefined;
   DnsCache?: string | undefined;
   IgnoreSysLog?: string | undefined;
-  EipConfig?: FunctionEipConfigFixedList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3186,7 +3184,7 @@ export const createFunction: API.OperationMethod<
   CreateFunctionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1473, __c46, 1) as any as S.Schema<CreateFunctionRequest>,
+  input: __S(1474, __c46, 2) as any as S.Schema<CreateFunctionRequest>,
   output: __S(1505, __c47, 1) as any as S.Schema<CreateFunctionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5073,7 +5071,7 @@ export const updateFunctionConfiguration: API.OperationMethod<
   UpdateFunctionConfigurationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1249, __c39, 1) as any as S.Schema<UpdateFunctionConfigurationRequest>,
+  input: __S(1248, __c39, 0) as any as S.Schema<UpdateFunctionConfigurationRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateFunctionConfigurationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6091,8 +6089,6 @@ function __c38(j: number): any {
 function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1541, __c48, 5));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           EnvId: S.String,
@@ -6114,7 +6110,6 @@ function __c39(j: number): any {
           InitTimeout: S.optional(S.Number),
           DnsCache: S.optional(S.String),
           IgnoreSysLog: S.optional(S.String),
-          EipConfig: S.optional(__S(1248, __c39, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -6274,6 +6269,12 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          EipFixed: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FunctionEipConfigFixed" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           FunctionName: S.String,
           EnvId: S.String,
           Handler: S.optional(S.String),
@@ -6302,7 +6303,7 @@ function __c46(j: number): any {
           AutoCreateClsTopic: S.optional(S.String),
           AutoDeployClsTopicIndex: S.optional(S.String),
           DnsCache: S.optional(S.String),
-          EipConfig: S.optional(__S(1541, __c48, 5)),
+          EipConfig: S.optional(__S(1473, __c46, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tcb", version: "2018-06-08", action: "CreateFunction" })),
       ).annotate({ identifier: "CreateFunctionRequest" });
@@ -6362,12 +6363,6 @@ function __c48(j: number): any {
           EipConfig: S.optional(S.NullOr(__S(1539, __c48, 3))),
         }),
       ).annotate({ identifier: "FunctionPublicNetConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          EipFixed: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FunctionEipConfigFixed" });
   }
 }
 function __c49(j: number): any {

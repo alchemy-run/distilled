@@ -10,6 +10,7 @@
  * one part goes out as one `PutObject`.
  */
 import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { type Chunk, chunksOf, sizeOf, streamOf, type UploadBody } from "@distilled.cloud/upload";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Stream from "effect/Stream";
@@ -37,13 +38,7 @@ const MIN_PART_SIZE = 5 * 1024 * 1024;
 const MAX_PARTS = 10_000;
 
 /** The body of an {@link upload}. A stream is read once, part by part. */
-export type UploadBody =
-  | string
-  | Uint8Array<ArrayBufferLike>
-  | ArrayBuffer
-  | globalThis.Blob
-  | ReadableStream<Uint8Array<ArrayBufferLike>>
-  | Stream.Stream<Uint8Array<ArrayBufferLike>, unknown>;
+export type { UploadBody };
 
 /**
  * The input of an {@link upload}: a `PutObject` request without the members
@@ -93,109 +88,11 @@ export type UploadError =
   | CompleteMultipartUploadError
   | InvalidInput;
 
-/** The body's size in bytes, when it is known before it is read. */
-const sizeOf = (body: UploadBody): number | undefined => {
-  if (typeof body === "string") return new TextEncoder().encode(body).byteLength;
-  if (body instanceof Uint8Array || body instanceof ArrayBuffer) return body.byteLength;
-  if (typeof globalThis.Blob !== "undefined" && body instanceof globalThis.Blob) return body.size;
-  return undefined;
-};
-
 const unreadable = (cause: unknown) =>
   new InvalidInput({
     member: "Body",
     message: `the upload body could not be read: ${cause instanceof Error ? cause.message : String(cause)}`,
   });
-
-/** The body as a stream of bytes, read once. */
-const streamOf = (body: UploadBody): Stream.Stream<Uint8Array, InvalidInput> => {
-  if (typeof body === "string") return Stream.make(new TextEncoder().encode(body));
-  if (body instanceof Uint8Array) return Stream.make(body);
-  if (body instanceof ArrayBuffer) return Stream.make(new Uint8Array(body));
-  if (body instanceof ReadableStream) {
-    return Stream.fromReadableStream({ evaluate: () => body, onError: unreadable });
-  }
-  if (Stream.isStream(body)) return Stream.mapError(body, unreadable);
-  return Stream.fromReadableStream({ evaluate: () => body.stream(), onError: unreadable });
-};
-
-interface Part {
-  readonly number: number;
-  readonly bytes: Uint8Array;
-  readonly last: boolean;
-}
-
-const concat = (chunks: ReadonlyArray<Uint8Array>, size: number): Uint8Array => {
-  if (chunks.length === 1 && chunks[0]!.byteLength === size) return chunks[0]!;
-  const out = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) {
-    out.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return out;
-};
-
-/**
- * `stream` cut into parts of exactly `partSize` bytes (the last can be
- * smaller), numbered from 1. A part is held back until the next one starts,
- * so the last part is known to be last.
- */
-const partsOf = (
-  stream: Stream.Stream<Uint8Array, InvalidInput>,
-  partSize: number,
-): Stream.Stream<Part, InvalidInput> => {
-  interface State {
-    chunks: Uint8Array[];
-    size: number;
-    held: Uint8Array | undefined;
-    count: number;
-  }
-  const emitHeld = (state: State, out: Part[]) => {
-    if (state.held !== undefined)
-      out.push({ number: ++state.count, bytes: state.held, last: false });
-  };
-  return Stream.mapAccum(
-    stream,
-    (): State => ({ chunks: [], size: 0, held: undefined, count: 0 }),
-    (state, chunk) => {
-      const out: Part[] = [];
-      let rest = chunk;
-      while (rest.byteLength > 0) {
-        const take = Math.min(partSize - state.size, rest.byteLength);
-        state.chunks.push(rest.subarray(0, take));
-        state.size += take;
-        rest = rest.subarray(take);
-        if (state.size === partSize) {
-          emitHeld(state, out);
-          state.held = concat(state.chunks, partSize);
-          state.chunks = [];
-          state.size = 0;
-        }
-      }
-      return [state, out];
-    },
-    {
-      onHalt: (state) => {
-        const out: Part[] = [];
-        if (state.size > 0) {
-          emitHeld(state, out);
-          out.push({
-            number: ++state.count,
-            bytes: concat(state.chunks, state.size),
-            last: true,
-          });
-        } else if (state.held !== undefined) {
-          out.push({ number: ++state.count, bytes: state.held, last: true });
-        } else {
-          // An empty body is one empty part.
-          out.push({ number: 1, bytes: new Uint8Array(0), last: true });
-        }
-        return out;
-      },
-    },
-  );
-};
 
 /**
  * Upload `input.Body` to `input.Bucket` / `input.Key` in parts, without
@@ -266,12 +163,13 @@ export const upload = (
       ),
       (startUpload) => {
         const send = (
-          part: Part,
+          chunk: Chunk,
         ): Effect.Effect<
           CompletedPart | UploadOutput,
           UploadError,
           Credentials | HttpClient.HttpClient
         > => {
+          const part = { number: chunk.index + 1, bytes: chunk.bytes, last: chunk.last };
           if (part.number > MAX_PARTS) {
             return Effect.fail(
               new InvalidInput({
@@ -312,7 +210,9 @@ export const upload = (
 
         const run = Effect.flatMap(
           Stream.runCollect(
-            Stream.mapEffect(partsOf(streamOf(Body), partSize), send, { concurrency: queueSize }),
+            Stream.mapEffect(chunksOf(streamOf(Body, unreadable), partSize), send, {
+              concurrency: queueSize,
+            }),
           ),
           (results) => {
             if (uploadId === undefined) return Effect.succeed(results[0] as UploadOutput);
