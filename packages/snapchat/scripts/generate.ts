@@ -6,8 +6,9 @@
  * Input:  .generated-specs/<service>.json  (written by scripts/convert.ts)
  * Output: src/services/<service>.ts  +  src/services/index.ts
  *
- * Today the one service is the Conversions API v3 (`conversions`): REST
- * JSON with the access token in the query string (see src/protocol.ts).
+ * Each service has its own protocol (src/protocol.ts): `ads` and
+ * `public-profile` send a bearer token to their hosts, `conversions` sends
+ * its token in the query string.
  * The RFC-6902 patches in patches/<service>/*.json apply to the Smithy
  * model via finalizeConvert in scripts/convert.ts — never here.
  */
@@ -18,12 +19,24 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 const spec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+
+  // Upload parts (`format: binary`) take the byte forms the REST protocol's
+  // multipart encoder appends as files.
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {
@@ -74,10 +87,33 @@ const spec: SdkSpec = {
       : code,
 };
 
+/** Each service's protocol, by its Smithy service shape. */
+const PROTOCOLS: Record<string, string> = {
+  "com.snapchat.ads#SnapchatAds": "SnapchatAdsProtocol",
+  "com.snapchat.publicprofile#SnapchatPublicProfile": "SnapchatPublicProfileProtocol",
+  "com.snapchat.conversions#SnapchatConversions": "SnapchatConversionsProtocol",
+};
+
+const specFor = (model: { shapes?: Record<string, { type?: string }> }): SdkSpec => {
+  const service = Object.keys(model.shapes ?? {}).find((k) => model.shapes![k]?.type === "service");
+  const protocol = service === undefined ? undefined : PROTOCOLS[service];
+  if (protocol === undefined) throw new Error(`no protocol for the service ${service}`);
+  return { ...spec, operationDecl: { ...spec.operationDecl!, protocol } };
+};
+
+/** `public-profile` → `publicProfile` (the barrel's export name). */
+const camel = (name: string): string =>
+  name
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((s, i) => (i === 0 ? s : s.charAt(0).toUpperCase() + s.slice(1)))
+    .join("");
+
 runGeneratorCli({
   description: "Generate the Snapchat Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
-  spec: () => spec,
+  barrelExportName: camel,
+  spec: specFor,
 });
