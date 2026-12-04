@@ -10618,7 +10618,7 @@ function __c44(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments/{storageTaskAssignmentName}/stopAssignment",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
           }),
         ),
       ).annotate({ identifier: "StopStorageTaskAssignmentAssignmentRequest" });
@@ -11292,7 +11292,7 @@ function __c63(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments/{storageTaskAssignmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
           }),
         ),
       ).annotate({ identifier: "UpdateStorageTaskAssignmentRequest" });
@@ -12192,7 +12192,7 @@ function __c83(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments/{storageTaskAssignmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
           }),
         ),
       ).annotate({ identifier: "CreateStorageTaskAssignmentRequest" });
@@ -12787,7 +12787,7 @@ function __c111(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments/{storageTaskAssignmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
           }),
         ),
       ).annotate({ identifier: "DeleteStorageTaskAssignmentRequest" });
@@ -14227,7 +14227,7 @@ function __c162(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments/{storageTaskAssignmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
           }),
         ),
       ).annotate({ identifier: "GetStorageTaskAssignmentRequest" });
@@ -15475,7 +15475,7 @@ function __c205(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments/{storageTaskAssignmentName}/reports",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
             nextLink: "nextLink",
           }),
         ),
@@ -15520,7 +15520,7 @@ function __c207(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/storageTaskAssignments",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-06-01",
             nextLink: "nextLink",
           }),
         ),

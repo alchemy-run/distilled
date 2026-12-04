@@ -956,6 +956,19 @@ export interface StorageOption {
   Capacity?: number | undefined;
 }
 export type StorageOptionList = Array<StorageOption>;
+export interface ZooKeeperConfigInfo {
+  ConfigName?: string | undefined;
+  CurrentValue?: string | undefined;
+  ConfigType?: string | null | undefined;
+  ConfigTypeLimit?: string | null | undefined;
+  DefaultValue?: string | null | undefined;
+  Desc?: string | null | undefined;
+  ReadOnly?: boolean | null | undefined;
+  GroupName?: string | null | undefined;
+  DependencyConfigs?: string | null | undefined;
+  GroupNameDesc?: string | null | undefined;
+}
+export type ZooKeeperConfigInfoList = Array<ZooKeeperConfigInfo>;
 export interface CreateEngineRequest {
   EngineType: string;
   EngineVersion: string;
@@ -979,6 +992,7 @@ export interface CreateEngineRequest {
   AffinityConstraint?: string | undefined;
   ZoneIds?: LongList | undefined;
   EngineRegionTag?: string | undefined;
+  ZooKeeperConfigInfoList?: ZooKeeperConfigInfoList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3528,6 +3542,7 @@ export interface SREInstance {
   MutationEnabled?: boolean | undefined;
   MaxCapacityLimitEnabled?: boolean | undefined;
   MaintenanceWindow?: MaintenanceWindowList | undefined;
+  TagInfos?: InstanceTagInfoList | undefined;
 }
 export type SREInstanceList = Array<SREInstance>;
 export interface DescribeSREInstancesResponse {
@@ -4583,8 +4598,8 @@ export const createEngine: API.OperationMethod<
   CreateEngineError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3333, __c104, 5) as any as S.Schema<CreateEngineRequest>,
-  output: __S(3334, __c104, 6) as any as S.Schema<CreateEngineResponse>,
+  input: __S(3335, __c104, 7) as any as S.Schema<CreateEngineRequest>,
+  output: __S(3336, __c104, 8) as any as S.Schema<CreateEngineResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8910,6 +8925,7 @@ function __c40(j: number): any {
           MutationEnabled: S.optional(S.Boolean),
           MaxCapacityLimitEnabled: S.optional(S.Boolean),
           MaintenanceWindow: S.optional(__S(1295, __c40, 15)),
+          TagInfos: S.optional(__S(5217, __c163, 1)),
         }),
       ).annotate({ identifier: "SREInstance" });
     case 17:
@@ -10553,6 +10569,23 @@ function __c104(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          ConfigName: S.optional(S.String),
+          CurrentValue: S.optional(S.String),
+          ConfigType: S.optional(S.NullOr(S.String)),
+          ConfigTypeLimit: S.optional(S.NullOr(S.String)),
+          DefaultValue: S.optional(S.NullOr(S.String)),
+          Desc: S.optional(S.NullOr(S.String)),
+          ReadOnly: S.optional(S.NullOr(S.Boolean)),
+          GroupName: S.optional(S.NullOr(S.String)),
+          DependencyConfigs: S.optional(S.NullOr(S.String)),
+          GroupNameDesc: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ZooKeeperConfigInfo" });
+    case 6:
+      return S.Array(__S(3333, __c104, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           EngineType: S.String,
           EngineVersion: S.String,
           EngineProductVersion: S.String,
@@ -10575,10 +10608,11 @@ function __c104(j: number): any {
           AffinityConstraint: S.optional(S.String),
           ZoneIds: S.optional(__S(1888, __c59, 0)),
           EngineRegionTag: S.optional(S.String),
+          ZooKeeperConfigInfoList: S.optional(__S(3334, __c104, 6)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tse", version: "2020-12-07", action: "CreateEngine" })),
       ).annotate({ identifier: "CreateEngineRequest" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),

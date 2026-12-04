@@ -253,6 +253,10 @@ export type CreateServiceAccountTrustedPublisherResponsePermissionsItem =
   | "repo.content.write";
 export type CreateServiceAccountTrustedPublisherResponsePermissionsList =
   Array<CreateServiceAccountTrustedPublisherResponsePermissionsItem>;
+export type CreateServiceAccountTrustedPublisherResponseDisabledReason = "lockout";
+export interface CreateServiceAccountTrustedPublisherResponseDisabled {
+  reason: CreateServiceAccountTrustedPublisherResponseDisabledReason;
+}
 export interface CreateServiceAccountTrustedPublisherResponse {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -263,6 +267,7 @@ export interface CreateServiceAccountTrustedPublisherResponse {
   lastUsedAt?: string | undefined;
   capabilities?: CreateServiceAccountTrustedPublisherResponseCapabilitiesList | undefined;
   permissions?: CreateServiceAccountTrustedPublisherResponsePermissionsList | undefined;
+  disabled?: CreateServiceAccountTrustedPublisherResponseDisabled | undefined;
 }
 export interface DeleteServiceAccountRequest {
   name: string;
@@ -458,6 +463,10 @@ export type ListServiceAccountTrustedPublishersResponseBodyItemPermissionsItem =
   | "repo.content.write";
 export type ListServiceAccountTrustedPublishersResponseBodyItemPermissionsList =
   Array<ListServiceAccountTrustedPublishersResponseBodyItemPermissionsItem>;
+export type ListServiceAccountTrustedPublishersResponseBodyItemDisabledReason = "lockout";
+export interface ListServiceAccountTrustedPublishersResponseBodyItemDisabled {
+  reason: ListServiceAccountTrustedPublishersResponseBodyItemDisabledReason;
+}
 /** Trusted publisher */
 export interface ListServiceAccountTrustedPublishersResponseBodyItem {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -469,6 +478,7 @@ export interface ListServiceAccountTrustedPublishersResponseBodyItem {
   lastUsedAt?: string | undefined;
   capabilities?: ListServiceAccountTrustedPublishersResponseBodyItemCapabilitiesList | undefined;
   permissions?: ListServiceAccountTrustedPublishersResponseBodyItemPermissionsList | undefined;
+  disabled?: ListServiceAccountTrustedPublishersResponseBodyItemDisabled | undefined;
 }
 export type ListServiceAccountTrustedPublishersResponseBodyList =
   Array<ListServiceAccountTrustedPublishersResponseBodyItem>;
@@ -644,8 +654,8 @@ export const deleteServiceAccount: API.OperationMethod<
   DeleteServiceAccountError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteServiceAccountRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteServiceAccountResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteServiceAccountRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteServiceAccountResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -662,8 +672,8 @@ export const deleteServiceAccountToken: API.OperationMethod<
   DeleteServiceAccountTokenError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteServiceAccountTokenRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteServiceAccountTokenResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteServiceAccountTokenRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteServiceAccountTokenResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -680,8 +690,8 @@ export const deleteServiceAccountTrustedPublisher: API.OperationMethod<
   DeleteServiceAccountTrustedPublisherError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteServiceAccountTrustedPublisherRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DeleteServiceAccountTrustedPublisherResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeleteServiceAccountTrustedPublisherRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<DeleteServiceAccountTrustedPublisherResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -698,8 +708,8 @@ export const getServiceAccount: API.OperationMethod<
   GetServiceAccountError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetServiceAccountRequest>,
-  output: __S(83, __c10, 3) as any as S.Schema<GetServiceAccountResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetServiceAccountRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<GetServiceAccountResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -716,8 +726,8 @@ export const listServiceAccounts: API.OperationMethod<
   ListServiceAccountsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListServiceAccountsRequest>,
-  output: __S(91, __c11, 3) as any as S.Schema<ListServiceAccountsResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<ListServiceAccountsRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<ListServiceAccountsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -734,8 +744,8 @@ export const listServiceAccountTrustedPublishers: API.OperationMethod<
   ListServiceAccountTrustedPublishersError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListServiceAccountTrustedPublishersRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<ListServiceAccountTrustedPublishersResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListServiceAccountTrustedPublishersRequest>,
+  output: __S(108, __c13, 4) as any as S.Schema<ListServiceAccountTrustedPublishersResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -752,8 +762,8 @@ export const rotateServiceAccountToken: API.OperationMethod<
   RotateServiceAccountTokenError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<RotateServiceAccountTokenRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<RotateServiceAccountTokenResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<RotateServiceAccountTokenRequest>,
+  output: __S(114, __c14, 2) as any as S.Schema<RotateServiceAccountTokenResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -944,11 +954,22 @@ function __c5(j: number): any {
           lastUsedAt: S.optional(S.String),
           capabilities: S.optional(__S(16, __c2, 0)),
           permissions: S.optional(__S(16, __c2, 0)),
+          disabled: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "CreateServiceAccountTrustedPublisherResponse" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "CreateServiceAccountTrustedPublisherResponseDisabled" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -965,7 +986,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -973,7 +994,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -991,7 +1012,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountTokenRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1013,7 +1034,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1051,7 +1072,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "GetServiceAccountResponseAccessTokensItem" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1061,12 +1082,12 @@ function __c10(j: number): any {
           email: S.String,
           description: S.optional(S.String),
           createdAt: S.String,
-          accessTokens: S.optional(__S(82, __c10, 2)),
+          accessTokens: S.optional(__S(90, __c11, 2)),
         }),
       ).annotate({ identifier: "GetServiceAccountResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1088,14 +1109,14 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ListServiceAccountsResponseBodyItem" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
-      return S.suspend(() => __S(90, __c11, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(98, __c12, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServiceAccountsResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1117,23 +1138,24 @@ function __c12(j: number): any {
         S.Struct({
           _id: S.String,
           issuerUrl: S.String,
-          claims: __S(97, __c12, 1),
+          claims: __S(105, __c13, 1),
           configuredBy: S.optional(S.Unknown),
           createdAt: S.String,
           lastUsedAt: S.optional(S.String),
           capabilities: S.optional(__S(16, __c2, 0)),
           permissions: S.optional(__S(16, __c2, 0)),
+          disabled: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "ListServiceAccountTrustedPublishersResponseBodyItem" });
     case 3:
-      return S.Array(__S(98, __c12, 2));
+      return S.Array(__S(106, __c13, 2));
     case 4:
-      return S.suspend(() => __S(99, __c12, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(107, __c13, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServiceAccountTrustedPublishersResponse",
       });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1162,7 +1184,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
-          tokenInfo: __S(105, __c13, 1),
+          tokenInfo: __S(113, __c14, 1),
         }),
       ).annotate({ identifier: "RotateServiceAccountTokenResponse" });
   }

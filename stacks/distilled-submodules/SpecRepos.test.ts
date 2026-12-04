@@ -24,9 +24,17 @@ describe("mirror identity", () => {
     expect(SPEC_REPOS.some((r) => r.package === "prisma-postgres")).toBe(false);
   });
 
+  test("WeChat keeps its existing mirror and logical IDs", () => {
+    const wechat = SPEC_REPOS.find((r) => r.package === "wechat")!;
+    expect(wechat).toEqual({ package: "wechat", mirror: "wechat-official-account" });
+    expect(repositoryName(wechat)).toBe("spec-mirror-wechat-official-account");
+    expect(SPEC_REPOS.some((r) => r.package === "wechat-official-account")).toBe(false);
+  });
+
   test("all other providers retain their package-based identity", () => {
+    const renamed = new Set(["prisma", "wechat"]);
     for (const specRepo of SPEC_REPOS) {
-      if (specRepo.package === "prisma") continue;
+      if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();
       expect(mirrorId(specRepo)).toBe(specRepo.package);
       expect(repositoryName(specRepo)).toBe(`spec-mirror-${specRepo.package}`);

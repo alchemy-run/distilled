@@ -556,6 +556,8 @@ export interface ReceiptLineItem {
   /** The variant's current title, or `null` when the variant has been deleted or has no title. */
   variant_title: string | null;
 }
+/** On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees. */
+export type ListEventsResponseDataItemRelatedLineItemsList = Array<ReceiptLineItem>;
 /** Everything this payment charged for, in purchase order, including quantities. Older payments fall back to their original variant. */
 export type ListEventsResponseDataItemRelatedPaymentLineItemsList = Array<ReceiptLineItem>;
 export interface ListEventsResponseDataItemRelatedPayment {
@@ -597,6 +599,8 @@ export interface ListEventsResponseDataItemRelated {
   app?: ListEventsResponseDataItemRelatedApp | null | undefined;
   /** The saved audience this event came from. Present on the identify events an audience ingest writes for each of its members. */
   audience?: ListEventsResponseDataItemRelatedAudience | null | undefined;
+  /** On a `checkout_started` event, the cart: one entry per item, shaped like a payment's line items. Amounts are before tax and fees. */
+  line_items?: ListEventsResponseDataItemRelatedLineItemsList | undefined;
   payment?: ListEventsResponseDataItemRelatedPayment | null | undefined;
   product?: ListEventsResponseDataItemRelatedProduct | null | undefined;
   user?: ListEventsResponseDataItemRelatedUser | null | undefined;
@@ -1122,6 +1126,7 @@ function __c4(j: number): any {
           ad_group: S.optional(S.NullOr(__S(135, __c4, 7))),
           app: S.optional(S.NullOr(__S(136, __c4, 8))),
           audience: S.optional(S.NullOr(__S(137, __c4, 9))),
+          line_items: S.optional(__S(140, __c4, 12)),
           payment: S.optional(S.NullOr(__S(141, __c4, 13))),
           product: S.optional(S.NullOr(__S(142, __c4, 14))),
           user: S.optional(S.NullOr(__S(143, __c4, 15))),

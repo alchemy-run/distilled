@@ -44,10 +44,6 @@
  *     answers only `status` and `status_message`). A method no page shows
  *     a response of (the Channels `post`) answers the envelope every
  *     documented response shares: the members all of them have.
- *   • `auth_token`. The Channels Post API's samples carry the token in the
- *     body; the REST Bot API says every request sends it in the
- *     `X-Viber-Auth-Token` header, which the credentials do. The member is
- *     left out of every request.
  *   • Callbacks. Each `event` value is a callback type,
  *     `<Event>Callback` (`subscribed` → `SubscribedCallback`), with every
  *     sample and table that names it, `event` its one required member, typed
@@ -106,9 +102,6 @@ export interface DocsToOpenApiResult {
 
 const RESOURCE_URL = /^https:\/\/chatapi\.viber\.com\/pa\/([a-z_]+)$/;
 const SERVER = "https://chatapi.viber.com/pa";
-
-/** The member the credentials send as the `X-Viber-Auth-Token` header. */
-const TOKEN_MEMBER = "auth_token";
 
 // ---------------------------------------------------------------------------
 // Schemas from samples
@@ -464,17 +457,13 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
   const paths: Record<string, Schema> = {};
   const responses = new Map<string, Schema>();
   for (const method of methods.values()) {
-    const samples = method.requestSamples.map((sample) => {
-      const { [TOKEN_MEMBER]: _token, ...rest } = sample as Record<string, unknown>;
-      return rest;
-    });
+    const samples = method.requestSamples;
     let request: Schema = { type: "object", properties: {} };
     for (const sample of samples)
       request = merge(request, fromSample(sample), warnings, method.name);
     const required: string[] = [];
     for (const rows of method.requestTables) {
-      const kept = rows.filter((row) => row[0] !== TOKEN_MEMBER);
-      required.push(...applyTable(request, kept, warnings, `${method.name} request`).required);
+      required.push(...applyTable(request, rows, warnings, `${method.name} request`).required);
     }
     markRequired(request, required, samples);
 

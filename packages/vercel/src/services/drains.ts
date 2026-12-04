@@ -225,6 +225,8 @@ export interface CreateDrainRequest {
   sampling?: CreateDrainRequestSamplingList | undefined;
   transforms?: CreateDrainRequestTransformsList | undefined;
   source?: CreateDrainRequestSource | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way. */
+  enableAutoPause?: boolean | undefined;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase0DeliveryCase0Encoding = "json" | "ndjson";
@@ -445,6 +447,8 @@ export interface CreateDrainResponseBodyCase0 {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase0DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: CreateDrainResponseBodyCase0FilterV2 | undefined;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase0Compression = "gzip" | "none";
@@ -675,6 +679,8 @@ export interface CreateDrainResponseBodyCase1 {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase1DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: CreateDrainResponseBodyCase1FilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -693,6 +699,7 @@ export interface DeleteDrainRequest {
 export interface DeleteDrainResponse {}
 export interface GetDrainRequest {
   id: string;
+  includeMetadata?: boolean | undefined;
   /** Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
   includeDeliveryStats?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
@@ -897,6 +904,8 @@ export interface GetDrainResponse {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainResponseDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainResponseFilterV2 | undefined;
 }
 export interface GetDrainsRequest {
@@ -1124,6 +1133,8 @@ export interface GetDrainsResponseDrainsCase0Item {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase0ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainsResponseDrainsCase0ItemFilterV2 | undefined;
 }
 export type GetDrainsResponseDrainsCase0List = Array<GetDrainsResponseDrainsCase0Item>;
@@ -1359,6 +1370,8 @@ export interface GetDrainsResponseDrainsCase1Item {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase1ItemDeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: GetDrainsResponseDrainsCase1ItemFilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -1583,6 +1596,8 @@ export interface UpdateDrainRequest {
   transforms?: UpdateDrainRequestTransformsList | null | undefined;
   status?: UpdateDrainRequestStatus | (string & {}) | undefined;
   source?: UpdateDrainRequestSource | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way. */
+  enableAutoPause?: boolean | undefined;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase0DeliveryCase0Encoding = "json" | "ndjson";
@@ -1795,6 +1810,8 @@ export interface UpdateDrainResponseBodyCase0 {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase0DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyCase0FilterV2 | undefined;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase0Compression = "gzip" | "none";
@@ -2025,6 +2042,8 @@ export interface UpdateDrainResponseBodyCase1 {
   updatedAt: number;
   /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase1DeliveryStats | undefined;
+  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
+  enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyCase1FilterV2 | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
@@ -2165,6 +2184,7 @@ function __c0(j: number): any {
           sampling: S.optional(__S(25, __c3, 1)),
           transforms: S.optional(__S(27, __c3, 3)),
           source: S.optional(S.Unknown),
+          enableAutoPause: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/drains", code: 200 })),
       ).annotate({ identifier: "CreateDrainRequest" });
     case 2:
@@ -2269,6 +2289,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
           includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -2301,6 +2322,7 @@ function __c5(j: number): any {
           teamId: S.optional(S.NullOr(S.String)),
           updatedAt: S.Number,
           deliveryStats: S.optional(__S(43, __c5, 3)),
+          enableAutoPause: S.optional(S.Boolean),
           filterV2: S.optional(__S(45, __c5, 5)),
         }),
       ).annotate({ identifier: "GetDrainResponse" });
@@ -2361,6 +2383,7 @@ function __c8(j: number): any {
           transforms: S.optional(S.NullOr(__S(27, __c3, 3))),
           status: S.optional(S.String),
           source: S.optional(S.Unknown),
+          enableAutoPause: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/drains/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateDrainRequest" });
     case 1:

@@ -140,10 +140,65 @@ export interface RecommendedActionWebsiteAbTestPreview {
   /** Always `website_ab_test`. Running the action tests the drafted build against the live build. */
   type: RecommendedActionWebsiteAbTestPreviewType;
 }
-/** The website change a recommended action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. */
+/** The corner style the seller chose. */
+export type CheckoutSessionBrandingBorderStyle = "rounded" | "pill" | "rectangular";
+/** The font the seller chose. */
+export type CheckoutSessionBrandingFontFamily = "system" | "roboto" | "open_sans";
+export interface CheckoutSessionBranding {
+  /** Page background, as a `#rrggbb` hex color. */
+  background_color: string | null;
+  /** `black` or `white`, whichever reads against the background. */
+  background_text_color: string | null;
+  /** The corner style the seller chose. */
+  border_style: CheckoutSessionBrandingBorderStyle | null;
+  /** Pay button fill, as a `#rrggbb` hex color. */
+  button_color: string | null;
+  /** The CSS `border-radius` for buttons at that border style. */
+  button_radius: string | null;
+  /** `black` or `white`, whichever reads against the button. */
+  button_text_color: string | null;
+  /** The CSS `border-radius` for containers at that border style. */
+  container_radius: string | null;
+  /** The font the seller chose. */
+  font_family: CheckoutSessionBrandingFontFamily | null;
+  /** The stylesheet to load for that font, or `null` for the system font. */
+  font_url: string | null;
+  /** The CSS `border-radius` for inputs at that border style. */
+  input_radius: string | null;
+  /** The CSS `font-family` value for that font, or `null` for the system font. */
+  resolved_font_family: string | null;
+}
+export type CheckoutSessionPaymentMethodConfigurationDisabledList = Array<string>;
+export type CheckoutSessionPaymentMethodConfigurationEnabledList = Array<string>;
+export interface CheckoutSessionPaymentMethodConfiguration {
+  disabled: CheckoutSessionPaymentMethodConfigurationDisabledList;
+  enabled: CheckoutSessionPaymentMethodConfigurationEnabledList;
+  /** Whether Whop's default set is the starting point. When `false`, only `enabled` is offered. */
+  include_platform_defaults: boolean;
+}
+export interface RecommendedActionCheckoutPreviewSide {
+  /** The checkout's appearance, resolved plan first, then account. `null` when nobody set any. */
+  branding: CheckoutSessionBranding | null;
+  /** The configuration governing the checkout's payment methods, resolved plan first, then account. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults apply. */
+  payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
+}
+/** Always `checkout_change`. Running the action tests the checkout with the change against the checkout as it stands. */
+export type RecommendedActionCheckoutChangePreviewType = "checkout_change";
+export interface RecommendedActionCheckoutChangePreview {
+  /** The checkout as it stands. */
+  control: RecommendedActionCheckoutPreviewSide;
+  /** Plan the two checkouts are previewed on, prefixed `plan_`. */
+  plan_id: string;
+  /** The checkout with the change. */
+  treatment: RecommendedActionCheckoutPreviewSide;
+  /** Always `checkout_change`. Running the action tests the checkout with the change against the checkout as it stands. */
+  type: RecommendedActionCheckoutChangePreviewType;
+}
+/** The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. */
 export type RecommendedActionPreview =
   | RecommendedActionWebsiteChangePreview
-  | RecommendedActionWebsiteAbTestPreview;
+  | RecommendedActionWebsiteAbTestPreview
+  | RecommendedActionCheckoutChangePreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
 export type RecommendedActionStatus =
   | "preparing"
@@ -172,7 +227,8 @@ export type RecommendedActionType =
   | "create_message_automation"
   | "improve_landing_page"
   | "fix_broken_website"
-  | "clone_and_ab_test_site";
+  | "clone_and_ab_test_site"
+  | "optimize_checkout";
 /** Where the step is in the run. `pending` until the run sends it. `skipped` means an earlier step failed, so this step was not sent. */
 export type RecommendedActionWorkflowStepStatus =
   | "pending"
@@ -207,7 +263,7 @@ export interface RecommendedAction {
   experiment_id: string | null;
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
-  /** The website change the action makes when it runs. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action does not change a website. */
+  /** The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show. */
   preview: RecommendedActionPreview | null;
   /** Why Whop recommends the action, written for the account owner. */
   reasoning: string;

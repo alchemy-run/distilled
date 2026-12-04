@@ -138,6 +138,86 @@
       "op": "add",
       "path": "/shapes/com.amazonaws.rds#DBSubnetGroupQuotaExceededFault/traits/distilled.errors#categories",
       "value": ["QuotaError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchSourceHasNoWriter",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "aws.codegen#synthetic": {
+            "from": "InvalidBranchSource",
+            "message": {
+              "includes": "has no writer DB instance"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchSourceDataApiEnabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "aws.codegen#synthetic": {
+            "from": "InvalidBranchSource",
+            "message": {
+              "includes": "has the RDS Data API enabled"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchNotFoundFault/traits/distilled.errors#categories",
+      "value": ["NotFoundError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchAlreadyExistsFault/traits/distilled.errors#categories",
+      "value": ["ConflictError", "AlreadyExistsError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchQuotaExceededFault/traits/distilled.errors#categories",
+      "value": ["QuotaError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#InsufficientCapacityFault/traits/distilled.errors#categories",
+      "value": ["QuotaError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#InvalidBranchStateFault/traits/distilled.errors#categories",
+      "value": ["ConflictError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#InvalidBranchSourceFault/traits/distilled.errors#categories",
+      "value": ["BadRequestError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchSourceHasNoWriter/traits/distilled.errors#categories",
+      "value": ["ConflictError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#BranchSourceDataApiEnabled/traits/distilled.errors#categories",
+      "value": ["BadRequestError"]
     }
   ]
 }

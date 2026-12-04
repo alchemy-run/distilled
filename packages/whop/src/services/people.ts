@@ -351,6 +351,8 @@ export interface ListPeopleRequest {
   after?: string | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
+  /** Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results. */
+  include_total_count?: boolean | undefined;
   /** Column to sort by. Defaults to last_seen_at. */
   order?: ListPeopleRequestOrder | (string & {}) | undefined;
   /** Sort direction. Defaults to desc. */
@@ -438,6 +440,10 @@ export interface ListPeopleResponsePageInfo {
   has_next_page: boolean;
   has_previous_page: boolean;
   start_cursor?: string | null | undefined;
+  /** Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time. */
+  total_count: number | null;
+  /** Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more. */
+  total_count_capped: boolean;
 }
 export interface ListPeopleResponse {
   data: ListPeopleResponseDataList;
@@ -713,6 +719,7 @@ function __c3(j: number): any {
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
+          include_total_count: S.optional(S.Boolean.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/people", code: 200 })),
@@ -752,6 +759,8 @@ function __c3(j: number): any {
           has_next_page: S.Boolean,
           has_previous_page: S.Boolean,
           start_cursor: S.optional(S.NullOr(S.String)),
+          total_count: S.NullOr(S.Number),
+          total_count_capped: S.Boolean,
         }),
       ).annotate({ identifier: "ListPeopleResponsePageInfo" });
     case 4:

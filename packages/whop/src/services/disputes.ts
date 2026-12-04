@@ -285,6 +285,8 @@ export interface PaymentInstrumentCard {
   exp_year: number | null;
   /** The issuer identification number, also called the BIN: the card's leading six or eight digits, which identify the issuing bank. Null when the processor did not report it. */
   issuer_identification_number: string | null;
+  /** The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code, such as `US`. Null for Apple Pay and Google Pay, for a removed payment method, and when the issuing country is not known. */
+  issuing_country: string | null;
   /** The card's last four digits, when captured. */
   last4: string | null;
   /** The network transaction id this account uses for the card. It's this account's own id, from its first customer-present charge or verification on the card, when Whop has one. Otherwise it's an earlier network transaction id for this card, which can come from another account's transaction or be one brought with the card. Cite it as the prior transaction on a later merchant-initiated charge of this card at this account. Null until there is one. A webhook sent as a payment is first recorded can carry `null`, so retrieve the payment to read it. */
@@ -327,7 +329,7 @@ export interface PaymentMethodIcons {
   square: PaymentMethodIconVariants;
 }
 export interface PaymentInstrument {
-  /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id. */
+  /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id. */
   card: PaymentInstrumentCard | null;
   /** Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`. */
   crypto: PaymentInstrumentCrypto | null;
@@ -1007,6 +1009,7 @@ function __c3(j: number): any {
           exp_month: S.NullOr(S.Number),
           exp_year: S.NullOr(S.Number),
           issuer_identification_number: S.NullOr(S.String),
+          issuing_country: S.NullOr(S.String),
           last4: S.NullOr(S.String),
           network_transaction_id: S.NullOr(S.String),
         }),
