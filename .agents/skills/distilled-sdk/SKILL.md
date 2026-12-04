@@ -366,6 +366,14 @@ A new OpenAPI convert passes `deferNaming: true` to
 the patches. finalizeConvert rejects an op on the spec. generate does not
 patch — it only compiles the models convert hands it.
 
+Every new package reads its patches from day one, so its first patch needs
+no converter change. Both `runOpenApiConvert` and `finalizeConvert` read
+`patches/` by default: `patches/<model>/*.json` when that directory exists,
+else flat `patches/*.json` for a single-model package. Do not pass
+`patchesDir: false` to convert, and pass `patchesFor` only for a layout the
+default can't express. The `patches/` directory itself can wait for the
+first patch.
+
 `finalizeConvert` is **not idempotent** — `move` patches and model transforms
 only make sense on freshly converted models — so it stamps
 `metadata["distilled.finalized"]` and refuses to run over a model that

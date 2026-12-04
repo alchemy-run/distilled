@@ -15,7 +15,15 @@ export const REPO = path.resolve(here, "../../..");
 const FIXTURES = path.resolve(here, "../fixtures");
 
 /** The packages the fixtures import, with what they depend on. */
-export const PACKAGES = ["core", "aws4signer", "s3", "aws", "cloudflare", "prisma"] as const;
+export const PACKAGES = [
+  "core",
+  "aws4signer",
+  "upload",
+  "s3",
+  "aws",
+  "cloudflare",
+  "prisma",
+] as const;
 
 const run = (cmd: string, args: string[], cwd: string) => {
   const r = spawnSync(cmd, args, { cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });

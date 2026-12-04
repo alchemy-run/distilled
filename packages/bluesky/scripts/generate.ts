@@ -59,6 +59,13 @@ const specFor = (protocol: string): SdkSpec => ({
     `export const ${name} = /*@__PURE__*/ S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
+  // An XRPC error is `{ error: "<Name>", message? }`: the name is the
+  // class's tag, and the generator's default would also declare a numeric
+  // `code` the API never sends.
+  errors: {
+    defaultFields: () => [`  message: S.String,`],
+  },
+
   paginationProfiles: {
     cursor: {
       strategy: "paginateCursor",

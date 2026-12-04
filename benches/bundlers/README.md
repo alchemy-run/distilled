@@ -25,7 +25,7 @@ its bundles in the temp directory.
 
 ## How
 
-`src/consumer.ts` builds core, aws4signer, s3, aws, cloudflare and prisma the
+`src/consumer.ts` builds core, aws4signer, upload, s3, aws, cloudflare and prisma the
 way `pnpm build` does, packs each one with `pnpm pack`, and unpacks the
 tarballs into `node_modules` of a new temp project, with the workspace's
 `effect` linked in. The bundlers see exactly what npm users install, and

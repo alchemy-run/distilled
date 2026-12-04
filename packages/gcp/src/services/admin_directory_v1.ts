@@ -84,6 +84,20 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
+/** The user was created moments ago and the Directory API has not finished creating it (HTTP 412 'User creation is not complete.'). Retryable after a short wait. */
+export class UserCreationNotComplete
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UserCreationNotComplete>()("UserCreationNotComplete", {
+      code: /*@__PURE__*/ S.optional(S.Number),
+      message: S.String,
+      status: /*@__PURE__*/ S.optional(S.String),
+      details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 412, message: { includes: "User creation is not complete" } }],
+  ) {}
+
 /** Data about an update to the status of a Chrome OS device. */
 export interface ChromeOsDeviceAction {
   /** Action to be taken on the Chrome OS device. */
@@ -2541,8 +2555,8 @@ export const actionChromeosdevices: API.OperationMethod<
   ActionChromeosdevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2177, __c68, 1) as any as S.Schema<ActionChromeosdevicesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<ActionChromeosdevicesResponse>,
+  input: __S(2785, __c87, 1) as any as S.Schema<ActionChromeosdevicesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<ActionChromeosdevicesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2559,8 +2573,8 @@ export const actionMobiledevices: API.OperationMethod<
   ActionMobiledevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2849, __c89, 1) as any as S.Schema<ActionMobiledevicesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<ActionMobiledevicesResponse>,
+  input: __S(3393, __c106, 1) as any as S.Schema<ActionMobiledevicesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<ActionMobiledevicesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2582,8 +2596,8 @@ export const batchChangeStatusCustomerDevicesChromeos: API.OperationMethod<
   BatchChangeStatusCustomerDevicesChromeosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3393, __c106, 1) as any as S.Schema<BatchChangeStatusCustomerDevicesChromeosRequest>,
-  output: __S(3398, __c106, 6) as any as S.Schema<BatchChangeChromeOsDeviceStatusResponse>,
+  input: __S(3777, __c118, 1) as any as S.Schema<BatchChangeStatusCustomerDevicesChromeosRequest>,
+  output: __S(3782, __c118, 6) as any as S.Schema<BatchChangeChromeOsDeviceStatusResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2605,8 +2619,8 @@ export const batchCreatePrintersCustomersChromePrinters: API.OperationMethod<
   BatchCreatePrintersCustomersChromePrintersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3843, __c120, 3) as any as S.Schema<BatchCreatePrintersCustomersChromePrintersRequest>,
-  output: __S(3844, __c120, 4) as any as S.Schema<BatchCreatePrintersResponse>,
+  input: __S(4195, __c131, 3) as any as S.Schema<BatchCreatePrintersCustomersChromePrintersRequest>,
+  output: __S(4196, __c131, 4) as any as S.Schema<BatchCreatePrintersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2629,11 +2643,11 @@ export const batchCreatePrintServersCustomersChromePrintServers: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4291,
-    __c134,
+    4675,
+    __c146,
     3,
   ) as any as S.Schema<BatchCreatePrintServersCustomersChromePrintServersRequest>,
-  output: __S(4292, __c134, 4) as any as S.Schema<BatchCreatePrintServersResponse>,
+  output: __S(4676, __c146, 4) as any as S.Schema<BatchCreatePrintServersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2655,8 +2669,8 @@ export const batchDeletePrintersCustomersChromePrinters: API.OperationMethod<
   BatchDeletePrintersCustomersChromePrintersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4769, __c149, 1) as any as S.Schema<BatchDeletePrintersCustomersChromePrintersRequest>,
-  output: __S(4770, __c149, 2) as any as S.Schema<BatchDeletePrintersResponse>,
+  input: __S(1, __c0, 1) as any as S.Schema<BatchDeletePrintersCustomersChromePrintersRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<BatchDeletePrintersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2679,11 +2693,11 @@ export const batchDeletePrintServersCustomersChromePrintServers: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1,
-    __c0,
+    353,
+    __c11,
     1,
   ) as any as S.Schema<BatchDeletePrintServersCustomersChromePrintServersRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<BatchDeletePrintServersResponse>,
+  output: __S(354, __c11, 2) as any as S.Schema<BatchDeletePrintServersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2700,8 +2714,8 @@ export const countChromeOsDevicesCustomerDevicesChromeos: API.OperationMethod<
   CountChromeOsDevicesCustomerDevicesChromeosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CountChromeOsDevicesCustomerDevicesChromeosRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<CountChromeOsDevicesResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<CountChromeOsDevicesCustomerDevicesChromeosRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<CountChromeOsDevicesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2723,8 +2737,8 @@ export const createCustomersChromePrinters: API.OperationMethod<
   CreateCustomersChromePrintersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<CreateCustomersChromePrintersRequest>,
-  output: __S(3938, __c123, 2) as any as S.Schema<Printer>,
+  input: __S(1088, __c34, 0) as any as S.Schema<CreateCustomersChromePrintersRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Printer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2746,8 +2760,8 @@ export const createCustomersChromePrintServers: API.OperationMethod<
   CreateCustomersChromePrintServersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<CreateCustomersChromePrintServersRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<PrintServer>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateCustomersChromePrintServersRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<PrintServer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2764,8 +2778,8 @@ export const createGuestUsers: API.OperationMethod<
   CreateGuestUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1185, __c37, 1) as any as S.Schema<CreateGuestUsersRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<User>,
+  input: __S(1249, __c39, 1) as any as S.Schema<CreateGuestUsersRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2782,8 +2796,8 @@ export const deleteAsps: API.OperationMethod<
   DeleteAspsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteAspsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteAspsResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteAspsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteAspsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2805,8 +2819,8 @@ export const deleteCustomersChromePrinters: API.OperationMethod<
   DeleteCustomersChromePrintersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteCustomersChromePrintersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<Empty>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteCustomersChromePrintersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2828,8 +2842,8 @@ export const deleteCustomersChromePrintServers: API.OperationMethod<
   DeleteCustomersChromePrintServersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteCustomersChromePrintServersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<Empty>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteCustomersChromePrintServersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2846,8 +2860,8 @@ export const deleteDomainAliases: API.OperationMethod<
   DeleteDomainAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DeleteDomainAliasesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteDomainAliasesResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DeleteDomainAliasesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteDomainAliasesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2864,8 +2878,8 @@ export const deleteDomains: API.OperationMethod<
   DeleteDomainsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DeleteDomainsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteDomainsResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteDomainsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteDomainsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2882,8 +2896,8 @@ export const deleteGroups: API.OperationMethod<
   DeleteGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DeleteGroupsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteGroupsResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteGroupsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteGroupsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2900,8 +2914,8 @@ export const deleteGroupsAliases: API.OperationMethod<
   DeleteGroupsAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<DeleteGroupsAliasesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteGroupsAliasesResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteGroupsAliasesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteGroupsAliasesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2918,8 +2932,8 @@ export const deleteMembers: API.OperationMethod<
   DeleteMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<DeleteMembersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteMembersResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<DeleteMembersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteMembersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2936,8 +2950,8 @@ export const deleteMobiledevices: API.OperationMethod<
   DeleteMobiledevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<DeleteMobiledevicesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteMobiledevicesResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DeleteMobiledevicesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteMobiledevicesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2954,8 +2968,8 @@ export const deleteOrgunits: API.OperationMethod<
   DeleteOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<DeleteOrgunitsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteOrgunitsResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DeleteOrgunitsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteOrgunitsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2977,8 +2991,8 @@ export const deleteResourcesBuildings: API.OperationMethod<
   DeleteResourcesBuildingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DeleteResourcesBuildingsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteResourcesBuildingsResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteResourcesBuildingsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteResourcesBuildingsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3000,8 +3014,8 @@ export const deleteResourcesCalendars: API.OperationMethod<
   DeleteResourcesCalendarsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<DeleteResourcesCalendarsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteResourcesCalendarsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DeleteResourcesCalendarsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteResourcesCalendarsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3023,8 +3037,8 @@ export const deleteResourcesFeatures: API.OperationMethod<
   DeleteResourcesFeaturesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DeleteResourcesFeaturesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteResourcesFeaturesResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<DeleteResourcesFeaturesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteResourcesFeaturesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3041,8 +3055,8 @@ export const deleteRoleAssignments: API.OperationMethod<
   DeleteRoleAssignmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<DeleteRoleAssignmentsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteRoleAssignmentsResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DeleteRoleAssignmentsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteRoleAssignmentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3059,8 +3073,8 @@ export const deleteRoles: API.OperationMethod<
   DeleteRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<DeleteRolesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteRolesResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DeleteRolesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteRolesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3077,8 +3091,8 @@ export const deleteSchemas: API.OperationMethod<
   DeleteSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<DeleteSchemasRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteSchemasResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DeleteSchemasRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteSchemasResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3095,8 +3109,8 @@ export const deleteTokens: API.OperationMethod<
   DeleteTokensError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<DeleteTokensRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteTokensResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DeleteTokensRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteTokensResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3105,7 +3119,13 @@ export const deleteTokens: API.OperationMethod<
   span: "DeleteTokens",
 }));
 
-export type DeleteUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
+export type DeleteUsersError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | UserCreationNotComplete
+  | GcpOpError;
 /** Deletes a user. */
 export const deleteUsers: API.OperationMethod<
   DeleteUsersRequest,
@@ -3113,9 +3133,9 @@ export const deleteUsers: API.OperationMethod<
   DeleteUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<DeleteUsersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteUsersResponse>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  input: __S(1856, __c58, 0) as any as S.Schema<DeleteUsersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteUsersResponse>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict, UserCreationNotComplete],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
@@ -3131,8 +3151,8 @@ export const deleteUsersAliases: API.OperationMethod<
   DeleteUsersAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<DeleteUsersAliasesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteUsersAliasesResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<DeleteUsersAliasesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteUsersAliasesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3149,8 +3169,8 @@ export const deleteUsersPhotos: API.OperationMethod<
   DeleteUsersPhotosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<DeleteUsersPhotosRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<DeleteUsersPhotosResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<DeleteUsersPhotosRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<DeleteUsersPhotosResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3172,8 +3192,8 @@ export const generateVerificationCodes: API.OperationMethod<
   GenerateVerificationCodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GenerateVerificationCodesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<GenerateVerificationCodesResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GenerateVerificationCodesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<GenerateVerificationCodesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3186,8 +3206,8 @@ export type GetAspsError = NotFound | Forbidden | GcpOpError;
 /** Gets information about an ASP issued by a user. */
 export const getAsps: API.OperationMethod<GetAspsRequest, Asp, GetAspsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1920, __c60, 0) as any as S.Schema<GetAspsRequest>,
-    output: __S(1952, __c61, 0) as any as S.Schema<Asp>,
+    input: __S(1984, __c62, 0) as any as S.Schema<GetAspsRequest>,
+    output: __S(2016, __c63, 0) as any as S.Schema<Asp>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3204,8 +3224,8 @@ export const getChromeosdevices: API.OperationMethod<
   GetChromeosdevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetChromeosdevicesRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<ChromeOsDevice>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetChromeosdevicesRequest>,
+  output: __S(2116, __c66, 4) as any as S.Schema<ChromeOsDevice>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3222,8 +3242,8 @@ export const getCustomerDevicesChromeosCommands: API.OperationMethod<
   GetCustomerDevicesChromeosCommandsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetCustomerDevicesChromeosCommandsRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<DirectoryChromeosdevicesCommand>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetCustomerDevicesChromeosCommandsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<DirectoryChromeosdevicesCommand>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3240,8 +3260,8 @@ export const getCustomers: API.OperationMethod<
   GetCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetCustomersRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<Customer>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetCustomersRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<Customer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3259,7 +3279,7 @@ export const getCustomersChromePrinters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<GetCustomersChromePrintersRequest>,
-  output: __S(3938, __c123, 2) as any as S.Schema<Printer>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Printer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3277,7 +3297,7 @@ export const getCustomersChromePrintServers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<GetCustomersChromePrintServersRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<PrintServer>,
+  output: __S(4736, __c148, 0) as any as S.Schema<PrintServer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3416,8 +3436,8 @@ export const getResourcesCalendars: API.OperationMethod<
   GetResourcesCalendarsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetResourcesCalendarsRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CalendarResource>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetResourcesCalendarsRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CalendarResource>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3434,8 +3454,8 @@ export const getResourcesFeatures: API.OperationMethod<
   GetResourcesFeaturesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetResourcesFeaturesRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<Feature>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetResourcesFeaturesRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<Feature>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3452,8 +3472,8 @@ export const getRoleAssignments: API.OperationMethod<
   GetRoleAssignmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetRoleAssignmentsRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<RoleAssignment>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetRoleAssignmentsRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<RoleAssignment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3466,8 +3486,8 @@ export type GetRolesError = NotFound | Forbidden | GcpOpError;
 /** Retrieves a role. */
 export const getRoles: API.OperationMethod<GetRolesRequest, Role, GetRolesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(3008, __c94, 0) as any as S.Schema<GetRolesRequest>,
-    output: __S(3042, __c95, 2) as any as S.Schema<Role>,
+    input: __S(3040, __c95, 0) as any as S.Schema<GetRolesRequest>,
+    output: __S(3074, __c96, 2) as any as S.Schema<Role>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3484,8 +3504,8 @@ export const getSchemas: API.OperationMethod<
   GetSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetSchemasRequest>,
-  output: __S(3107, __c97, 3) as any as S.Schema<Admin_Schema>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetSchemasRequest>,
+  output: __S(3139, __c98, 3) as any as S.Schema<Admin_Schema>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3498,8 +3518,8 @@ export type GetTokensError = NotFound | Forbidden | GcpOpError;
 /** Gets information about an access token issued by a user. */
 export const getTokens: API.OperationMethod<GetTokensRequest, Token, GetTokensError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(3136, __c98, 0) as any as S.Schema<GetTokensRequest>,
-    output: __S(3168, __c99, 0) as any as S.Schema<Token>,
+    input: __S(3168, __c99, 0) as any as S.Schema<GetTokensRequest>,
+    output: __S(3200, __c100, 0) as any as S.Schema<Token>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3512,8 +3532,8 @@ export type GetUsersError = NotFound | Forbidden | GcpOpError;
 /** Retrieves a user. */
 export const getUsers: API.OperationMethod<GetUsersRequest, User, GetUsersError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(3200, __c100, 0) as any as S.Schema<GetUsersRequest>,
-    output: __S(1219, __c38, 3) as any as S.Schema<User>,
+    input: __S(3232, __c101, 0) as any as S.Schema<GetUsersRequest>,
+    output: __S(1283, __c40, 3) as any as S.Schema<User>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3530,8 +3550,8 @@ export const getUsersPhotos: API.OperationMethod<
   GetUsersPhotosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetUsersPhotosRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<UserPhoto>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetUsersPhotosRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<UserPhoto>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3548,8 +3568,8 @@ export const hasMemberMembers: API.OperationMethod<
   HasMemberMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<HasMemberMembersRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<MembersHasMember>,
+  input: __S(3328, __c104, 0) as any as S.Schema<HasMemberMembersRequest>,
+  output: __S(3329, __c104, 1) as any as S.Schema<MembersHasMember>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3566,7 +3586,7 @@ export const insertDomainAliases: API.OperationMethod<
   InsertDomainAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<InsertDomainAliasesRequest>,
+  input: __S(3360, __c105, 0) as any as S.Schema<InsertDomainAliasesRequest>,
   output: __S(2336, __c73, 0) as any as S.Schema<DomainAlias>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3584,7 +3604,7 @@ export const insertDomains: API.OperationMethod<
   InsertDomainsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<InsertDomainsRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<InsertDomainsRequest>,
   output: __S(2432, __c76, 0) as any as S.Schema<Domains>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3602,7 +3622,7 @@ export const insertGroups: API.OperationMethod<
   InsertGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<InsertGroupsRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<InsertGroupsRequest>,
   output: __S(2498, __c78, 2) as any as S.Schema<Group>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3620,8 +3640,8 @@ export const insertGroupsAliases: API.OperationMethod<
   InsertGroupsAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<InsertGroupsAliasesRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<Alias>,
+  input: __S(3488, __c109, 0) as any as S.Schema<InsertGroupsAliasesRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<Alias>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3638,7 +3658,7 @@ export const insertMembers: API.OperationMethod<
   InsertMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<InsertMembersRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<InsertMembersRequest>,
   output: __S(2560, __c80, 0) as any as S.Schema<Member>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3656,7 +3676,7 @@ export const insertOrgunits: API.OperationMethod<
   InsertOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<InsertOrgunitsRequest>,
+  input: __S(3584, __c112, 0) as any as S.Schema<InsertOrgunitsRequest>,
   output: __S(2688, __c84, 0) as any as S.Schema<OrgUnit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3679,7 +3699,7 @@ export const insertResourcesBuildings: API.OperationMethod<
   InsertResourcesBuildingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<InsertResourcesBuildingsRequest>,
+  input: __S(3616, __c113, 0) as any as S.Schema<InsertResourcesBuildingsRequest>,
   output: __S(2754, __c86, 2) as any as S.Schema<Building>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3702,8 +3722,8 @@ export const insertResourcesCalendars: API.OperationMethod<
   InsertResourcesCalendarsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<InsertResourcesCalendarsRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CalendarResource>,
+  input: __S(3648, __c114, 0) as any as S.Schema<InsertResourcesCalendarsRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CalendarResource>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3725,8 +3745,8 @@ export const insertResourcesFeatures: API.OperationMethod<
   InsertResourcesFeaturesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<InsertResourcesFeaturesRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<Feature>,
+  input: __S(3680, __c115, 0) as any as S.Schema<InsertResourcesFeaturesRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<Feature>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3743,8 +3763,8 @@ export const insertRoleAssignments: API.OperationMethod<
   InsertRoleAssignmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<InsertRoleAssignmentsRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<RoleAssignment>,
+  input: __S(3712, __c116, 0) as any as S.Schema<InsertRoleAssignmentsRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<RoleAssignment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3761,8 +3781,8 @@ export const insertRoles: API.OperationMethod<
   InsertRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<InsertRolesRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<Role>,
+  input: __S(3744, __c117, 0) as any as S.Schema<InsertRolesRequest>,
+  output: __S(3074, __c96, 2) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3779,8 +3799,8 @@ export const insertSchemas: API.OperationMethod<
   InsertSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<InsertSchemasRequest>,
-  output: __S(3107, __c97, 3) as any as S.Schema<Admin_Schema>,
+  input: __S(3872, __c121, 0) as any as S.Schema<InsertSchemasRequest>,
+  output: __S(3139, __c98, 3) as any as S.Schema<Admin_Schema>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3797,8 +3817,8 @@ export const insertUsers: API.OperationMethod<
   InsertUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<InsertUsersRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<User>,
+  input: __S(3904, __c122, 0) as any as S.Schema<InsertUsersRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3815,8 +3835,8 @@ export const insertUsersAliases: API.OperationMethod<
   InsertUsersAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<InsertUsersAliasesRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<Alias>,
+  input: __S(3936, __c123, 0) as any as S.Schema<InsertUsersAliasesRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<Alias>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3838,8 +3858,8 @@ export const invalidateVerificationCodes: API.OperationMethod<
   InvalidateVerificationCodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<InvalidateVerificationCodesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<InvalidateVerificationCodesResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<InvalidateVerificationCodesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<InvalidateVerificationCodesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3861,8 +3881,8 @@ export const issueCommandCustomerDevicesChromeos: API.OperationMethod<
   IssueCommandCustomerDevicesChromeosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4065, __c127, 1) as any as S.Schema<IssueCommandCustomerDevicesChromeosRequest>,
-  output: __S(4066, __c127, 2) as any as S.Schema<DirectoryChromeosdevicesIssueCommandResponse>,
+  input: __S(4001, __c125, 1) as any as S.Schema<IssueCommandCustomerDevicesChromeosRequest>,
+  output: __S(4002, __c125, 2) as any as S.Schema<DirectoryChromeosdevicesIssueCommandResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3875,8 +3895,8 @@ export type ListAspsError = NotFound | Forbidden | GcpOpError;
 /** Lists the ASPs issued by a user. */
 export const listAsps: API.OperationMethod<ListAspsRequest, Asps, ListAspsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(4096, __c128, 0) as any as S.Schema<ListAspsRequest>,
-    output: __S(4098, __c128, 2) as any as S.Schema<Asps>,
+    input: __S(4032, __c126, 0) as any as S.Schema<ListAspsRequest>,
+    output: __S(4034, __c126, 2) as any as S.Schema<Asps>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3894,8 +3914,8 @@ export const listChromeosdevices: API.PaginatedOperationMethod<
   GcpOpContext,
   ChromeOsDevices
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<ListChromeosdevicesRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<ChromeOsDevices>,
+  input: __S(4064, __c127, 0) as any as S.Schema<ListChromeosdevicesRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<ChromeOsDevices>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3914,8 +3934,8 @@ export const listCustomersChromePrinters: API.PaginatedOperationMethod<
   GcpOpContext,
   ListPrintersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<ListCustomersChromePrintersRequest>,
-  output: __S(4161, __c130, 1) as any as S.Schema<ListPrintersResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ListCustomersChromePrintersRequest>,
+  output: __S(4097, __c128, 1) as any as S.Schema<ListPrintersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3934,8 +3954,8 @@ export const listCustomersChromePrintServers: API.PaginatedOperationMethod<
   GcpOpContext,
   ListPrintServersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<ListCustomersChromePrintServersRequest>,
-  output: __S(4193, __c131, 1) as any as S.Schema<ListPrintServersResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<ListCustomersChromePrintServersRequest>,
+  output: __S(4129, __c129, 1) as any as S.Schema<ListPrintServersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3953,8 +3973,8 @@ export const listDomainAliases: API.OperationMethod<
   ListDomainAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<ListDomainAliasesRequest>,
-  output: __S(4225, __c132, 1) as any as S.Schema<DomainAliases>,
+  input: __S(4160, __c130, 0) as any as S.Schema<ListDomainAliasesRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<DomainAliases>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3971,8 +3991,8 @@ export const listDomains: API.OperationMethod<
   ListDomainsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<ListDomainsRequest>,
-  output: __S(4258, __c133, 2) as any as S.Schema<Domains2>,
+  input: __S(4320, __c135, 0) as any as S.Schema<ListDomainsRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<Domains2>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3990,8 +4010,8 @@ export const listGroups: API.PaginatedOperationMethod<
   GcpOpContext,
   Groups
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(4418, __c138, 2) as any as S.Schema<Groups>,
+  input: __S(4352, __c136, 0) as any as S.Schema<ListGroupsRequest>,
+  output: __S(4354, __c136, 2) as any as S.Schema<Groups>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4009,8 +4029,8 @@ export const listGroupsAliases: API.OperationMethod<
   ListGroupsAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<ListGroupsAliasesRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<Aliases>,
+  input: __S(4384, __c137, 0) as any as S.Schema<ListGroupsAliasesRequest>,
+  output: __S(4417, __c138, 1) as any as S.Schema<Aliases>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4028,8 +4048,8 @@ export const listMembers: API.PaginatedOperationMethod<
   GcpOpContext,
   Members
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<ListMembersRequest>,
-  output: __S(4514, __c141, 2) as any as S.Schema<Members>,
+  input: __S(4448, __c139, 0) as any as S.Schema<ListMembersRequest>,
+  output: __S(4450, __c139, 2) as any as S.Schema<Members>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4048,8 +4068,8 @@ export const listMobiledevices: API.PaginatedOperationMethod<
   GcpOpContext,
   MobileDevices
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<ListMobiledevicesRequest>,
-  output: __S(4546, __c142, 2) as any as S.Schema<MobileDevices>,
+  input: __S(4480, __c140, 0) as any as S.Schema<ListMobiledevicesRequest>,
+  output: __S(4482, __c140, 2) as any as S.Schema<MobileDevices>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4067,8 +4087,8 @@ export const listOrgunits: API.OperationMethod<
   ListOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<ListOrgunitsRequest>,
-  output: __S(4578, __c143, 2) as any as S.Schema<OrgUnits>,
+  input: __S(4512, __c141, 0) as any as S.Schema<ListOrgunitsRequest>,
+  output: __S(4514, __c141, 2) as any as S.Schema<OrgUnits>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4086,8 +4106,8 @@ export const listPrinterModelsCustomersChromePrinters: API.PaginatedOperationMet
   GcpOpContext,
   ListPrinterModelsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ListPrinterModelsCustomersChromePrintersRequest>,
-  output: __S(4611, __c144, 3) as any as S.Schema<ListPrinterModelsResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<ListPrinterModelsCustomersChromePrintersRequest>,
+  output: __S(4547, __c142, 3) as any as S.Schema<ListPrinterModelsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4105,8 +4125,8 @@ export const listPrivileges: API.OperationMethod<
   ListPrivilegesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ListPrivilegesRequest>,
-  output: __S(4643, __c145, 3) as any as S.Schema<Privileges>,
+  input: __S(4576, __c143, 0) as any as S.Schema<ListPrivilegesRequest>,
+  output: __S(4579, __c143, 3) as any as S.Schema<Privileges>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4124,8 +4144,8 @@ export const listResourcesBuildings: API.PaginatedOperationMethod<
   GcpOpContext,
   Buildings
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<ListResourcesBuildingsRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<Buildings>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ListResourcesBuildingsRequest>,
+  output: __S(4610, __c144, 2) as any as S.Schema<Buildings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4144,8 +4164,8 @@ export const listResourcesCalendars: API.PaginatedOperationMethod<
   GcpOpContext,
   CalendarResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<ListResourcesCalendarsRequest>,
-  output: __S(4706, __c147, 2) as any as S.Schema<CalendarResources>,
+  input: __S(4640, __c145, 0) as any as S.Schema<ListResourcesCalendarsRequest>,
+  output: __S(4642, __c145, 2) as any as S.Schema<CalendarResources>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4164,8 +4184,8 @@ export const listResourcesFeatures: API.PaginatedOperationMethod<
   GcpOpContext,
   Features
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ListResourcesFeaturesRequest>,
-  output: __S(4738, __c148, 2) as any as S.Schema<Features>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ListResourcesFeaturesRequest>,
+  output: __S(4802, __c150, 2) as any as S.Schema<Features>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4184,8 +4204,8 @@ export const listRoleAssignments: API.PaginatedOperationMethod<
   GcpOpContext,
   RoleAssignment
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListRoleAssignmentsRequest>,
-  output: __S(4802, __c150, 2) as any as S.Schema<RoleAssignments>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListRoleAssignmentsRequest>,
+  output: __S(4834, __c151, 2) as any as S.Schema<RoleAssignments>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4204,8 +4224,8 @@ export const listRoles: API.PaginatedOperationMethod<
   GcpOpContext,
   Role
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListRolesRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<Roles>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ListRolesRequest>,
+  output: __S(4866, __c152, 2) as any as S.Schema<Roles>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4223,8 +4243,8 @@ export const listSchemas: API.OperationMethod<
   ListSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<ListSchemasRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<Schemas>,
+  input: __S(4896, __c153, 0) as any as S.Schema<ListSchemasRequest>,
+  output: __S(4898, __c153, 2) as any as S.Schema<Schemas>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4241,8 +4261,8 @@ export const listTokens: API.OperationMethod<
   ListTokensError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListTokensRequest>,
-  output: __S(4898, __c153, 2) as any as S.Schema<Tokens>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListTokensRequest>,
+  output: __S(4930, __c154, 2) as any as S.Schema<Tokens>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4260,8 +4280,8 @@ export const listUsers: API.PaginatedOperationMethod<
   GcpOpContext,
   Users
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(4930, __c154, 2) as any as S.Schema<Users>,
+  input: __S(4960, __c155, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(4962, __c155, 2) as any as S.Schema<Users>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4279,8 +4299,8 @@ export const listUsersAliases: API.OperationMethod<
   ListUsersAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<ListUsersAliasesRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<Aliases>,
+  input: __S(4992, __c156, 0) as any as S.Schema<ListUsersAliasesRequest>,
+  output: __S(4417, __c138, 1) as any as S.Schema<Aliases>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4297,8 +4317,8 @@ export const listVerificationCodes: API.OperationMethod<
   ListVerificationCodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<ListVerificationCodesRequest>,
-  output: __S(4995, __c156, 3) as any as S.Schema<VerificationCodes>,
+  input: __S(5024, __c157, 0) as any as S.Schema<ListVerificationCodesRequest>,
+  output: __S(5027, __c157, 3) as any as S.Schema<VerificationCodes>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4307,7 +4327,13 @@ export const listVerificationCodes: API.OperationMethod<
   span: "ListVerificationCodes",
 }));
 
-export type MakeAdminUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
+export type MakeAdminUsersError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | UserCreationNotComplete
+  | GcpOpError;
 /** Makes a user a super administrator. */
 export const makeAdminUsers: API.OperationMethod<
   MakeAdminUsersRequest,
@@ -4315,9 +4341,9 @@ export const makeAdminUsers: API.OperationMethod<
   MakeAdminUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5025, __c157, 1) as any as S.Schema<MakeAdminUsersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<MakeAdminUsersResponse>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  input: __S(5057, __c158, 1) as any as S.Schema<MakeAdminUsersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<MakeAdminUsersResponse>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict, UserCreationNotComplete],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
@@ -4338,8 +4364,8 @@ export const moveDevicesToOuChromeosdevices: API.OperationMethod<
   MoveDevicesToOuChromeosdevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5057, __c158, 1) as any as S.Schema<MoveDevicesToOuChromeosdevicesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<MoveDevicesToOuChromeosdevicesResponse>,
+  input: __S(5089, __c159, 1) as any as S.Schema<MoveDevicesToOuChromeosdevicesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<MoveDevicesToOuChromeosdevicesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4356,8 +4382,8 @@ export const patchChromeosdevices: API.OperationMethod<
   PatchChromeosdevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<PatchChromeosdevicesRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<ChromeOsDevice>,
+  input: __S(32, __c1, 0) as any as S.Schema<PatchChromeosdevicesRequest>,
+  output: __S(2116, __c66, 4) as any as S.Schema<ChromeOsDevice>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4374,8 +4400,8 @@ export const patchCustomers: API.OperationMethod<
   PatchCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<PatchCustomersRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<Customer>,
+  input: __S(64, __c2, 0) as any as S.Schema<PatchCustomersRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<Customer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4397,8 +4423,8 @@ export const patchCustomersChromePrinters: API.OperationMethod<
   PatchCustomersChromePrintersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<PatchCustomersChromePrintersRequest>,
-  output: __S(3938, __c123, 2) as any as S.Schema<Printer>,
+  input: __S(96, __c3, 0) as any as S.Schema<PatchCustomersChromePrintersRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<Printer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4420,8 +4446,8 @@ export const patchCustomersChromePrintServers: API.OperationMethod<
   PatchCustomersChromePrintServersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<PatchCustomersChromePrintServersRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<PrintServer>,
+  input: __S(128, __c4, 0) as any as S.Schema<PatchCustomersChromePrintServersRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<PrintServer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4438,7 +4464,7 @@ export const patchGroups: API.OperationMethod<
   PatchGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<PatchGroupsRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<PatchGroupsRequest>,
   output: __S(2498, __c78, 2) as any as S.Schema<Group>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4456,7 +4482,7 @@ export const patchMembers: API.OperationMethod<
   PatchMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<PatchMembersRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<PatchMembersRequest>,
   output: __S(2560, __c80, 0) as any as S.Schema<Member>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4474,7 +4500,7 @@ export const patchOrgunits: API.OperationMethod<
   PatchOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PatchOrgunitsRequest>,
+  input: __S(224, __c7, 0) as any as S.Schema<PatchOrgunitsRequest>,
   output: __S(2688, __c84, 0) as any as S.Schema<OrgUnit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4497,7 +4523,7 @@ export const patchResourcesBuildings: API.OperationMethod<
   PatchResourcesBuildingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<PatchResourcesBuildingsRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<PatchResourcesBuildingsRequest>,
   output: __S(2754, __c86, 2) as any as S.Schema<Building>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4520,8 +4546,8 @@ export const patchResourcesCalendars: API.OperationMethod<
   PatchResourcesCalendarsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<PatchResourcesCalendarsRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CalendarResource>,
+  input: __S(288, __c9, 0) as any as S.Schema<PatchResourcesCalendarsRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CalendarResource>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4538,8 +4564,8 @@ export const patchResourcesFeatures: API.OperationMethod<
   PatchResourcesFeaturesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<PatchResourcesFeaturesRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<Feature>,
+  input: __S(320, __c10, 0) as any as S.Schema<PatchResourcesFeaturesRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<Feature>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4556,8 +4582,8 @@ export const patchRoles: API.OperationMethod<
   PatchRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<PatchRolesRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<Role>,
+  input: __S(384, __c12, 0) as any as S.Schema<PatchRolesRequest>,
+  output: __S(3074, __c96, 2) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4574,8 +4600,8 @@ export const patchSchemas: API.OperationMethod<
   PatchSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<PatchSchemasRequest>,
-  output: __S(3107, __c97, 3) as any as S.Schema<Admin_Schema>,
+  input: __S(416, __c13, 0) as any as S.Schema<PatchSchemasRequest>,
+  output: __S(3139, __c98, 3) as any as S.Schema<Admin_Schema>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4584,7 +4610,13 @@ export const patchSchemas: API.OperationMethod<
   span: "PatchSchemas",
 }));
 
-export type PatchUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
+export type PatchUsersError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | UserCreationNotComplete
+  | GcpOpError;
 /** Updates a user using patch semantics. The update method should be used instead, because it also supports patch semantics and has better performance. If you're mapping an external identity to a Google identity, use the [`update`](https://developers.google.com/workspace/admin/directory/v1/reference/users/update) method instead of the `patch` method. This method is unable to clear fields that contain repeated objects (`addresses`, `phones`, etc). Use the update method instead. */
 export const patchUsers: API.OperationMethod<
   PatchUsersRequest,
@@ -4592,9 +4624,9 @@ export const patchUsers: API.OperationMethod<
   PatchUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<PatchUsersRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<User>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  input: __S(448, __c14, 0) as any as S.Schema<PatchUsersRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<User>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict, UserCreationNotComplete],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
@@ -4610,8 +4642,8 @@ export const patchUsersPhotos: API.OperationMethod<
   PatchUsersPhotosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<PatchUsersPhotosRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<UserPhoto>,
+  input: __S(480, __c15, 0) as any as S.Schema<PatchUsersPhotosRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<UserPhoto>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4633,8 +4665,8 @@ export const renameResourcesFeatures: API.OperationMethod<
   RenameResourcesFeaturesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c15, 1) as any as S.Schema<RenameResourcesFeaturesRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<RenameResourcesFeaturesResponse>,
+  input: __S(513, __c16, 1) as any as S.Schema<RenameResourcesFeaturesRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<RenameResourcesFeaturesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4651,8 +4683,8 @@ export const signOutUsers: API.OperationMethod<
   SignOutUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<SignOutUsersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<SignOutUsersResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<SignOutUsersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<SignOutUsersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4669,8 +4701,8 @@ export const stopChannels: API.OperationMethod<
   StopChannelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<StopChannelsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<StopChannelsResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<StopChannelsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<StopChannelsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4692,8 +4724,8 @@ export const turnOffTwoStepVerification: API.OperationMethod<
   TurnOffTwoStepVerificationError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<TurnOffTwoStepVerificationRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<TurnOffTwoStepVerificationResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<TurnOffTwoStepVerificationRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<TurnOffTwoStepVerificationResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4710,8 +4742,8 @@ export const undeleteUsers: API.OperationMethod<
   UndeleteUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(641, __c20, 1) as any as S.Schema<UndeleteUsersRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<UndeleteUsersResponse>,
+  input: __S(673, __c21, 1) as any as S.Schema<UndeleteUsersRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<UndeleteUsersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4728,8 +4760,8 @@ export const updateChromeosdevices: API.OperationMethod<
   UpdateChromeosdevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<UpdateChromeosdevicesRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<ChromeOsDevice>,
+  input: __S(704, __c22, 0) as any as S.Schema<UpdateChromeosdevicesRequest>,
+  output: __S(2116, __c66, 4) as any as S.Schema<ChromeOsDevice>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4746,8 +4778,8 @@ export const updateCustomers: API.OperationMethod<
   UpdateCustomersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<UpdateCustomersRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<Customer>,
+  input: __S(768, __c24, 0) as any as S.Schema<UpdateCustomersRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<Customer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4764,7 +4796,7 @@ export const updateGroups: API.OperationMethod<
   UpdateGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<UpdateGroupsRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<UpdateGroupsRequest>,
   output: __S(2498, __c78, 2) as any as S.Schema<Group>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4782,7 +4814,7 @@ export const updateMembers: API.OperationMethod<
   UpdateMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UpdateMembersRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<UpdateMembersRequest>,
   output: __S(2560, __c80, 0) as any as S.Schema<Member>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4800,7 +4832,7 @@ export const updateOrgunits: API.OperationMethod<
   UpdateOrgunitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateOrgunitsRequest>,
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateOrgunitsRequest>,
   output: __S(2688, __c84, 0) as any as S.Schema<OrgUnit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4823,7 +4855,7 @@ export const updateResourcesBuildings: API.OperationMethod<
   UpdateResourcesBuildingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<UpdateResourcesBuildingsRequest>,
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateResourcesBuildingsRequest>,
   output: __S(2754, __c86, 2) as any as S.Schema<Building>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4846,8 +4878,8 @@ export const updateResourcesCalendars: API.OperationMethod<
   UpdateResourcesCalendarsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<UpdateResourcesCalendarsRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CalendarResource>,
+  input: __S(928, __c29, 0) as any as S.Schema<UpdateResourcesCalendarsRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CalendarResource>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4869,8 +4901,8 @@ export const updateResourcesFeatures: API.OperationMethod<
   UpdateResourcesFeaturesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<UpdateResourcesFeaturesRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<Feature>,
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateResourcesFeaturesRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<Feature>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4887,8 +4919,8 @@ export const updateRoles: API.OperationMethod<
   UpdateRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<UpdateRolesRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<Role>,
+  input: __S(992, __c31, 0) as any as S.Schema<UpdateRolesRequest>,
+  output: __S(3074, __c96, 2) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4905,8 +4937,8 @@ export const updateSchemas: API.OperationMethod<
   UpdateSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<UpdateSchemasRequest>,
-  output: __S(3107, __c97, 3) as any as S.Schema<Admin_Schema>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateSchemasRequest>,
+  output: __S(3139, __c98, 3) as any as S.Schema<Admin_Schema>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4915,7 +4947,13 @@ export const updateSchemas: API.OperationMethod<
   span: "UpdateSchemas",
 }));
 
-export type UpdateUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
+export type UpdateUsersError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | UserCreationNotComplete
+  | GcpOpError;
 /** Updates a user. This method supports patch semantics, meaning that you only need to include the fields you wish to update. Fields that are not present in the request will be preserved, and fields set to `null` will be cleared. For repeating fields that contain arrays, individual items in the array can't be patched piecemeal; they must be supplied in the request body with the desired values for all items. See the [user accounts guide](https://developers.google.com/workspace/admin/directory/v1/guides/manage-users#update_user) for more information. */
 export const updateUsers: API.OperationMethod<
   UpdateUsersRequest,
@@ -4923,9 +4961,9 @@ export const updateUsers: API.OperationMethod<
   UpdateUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<UpdateUsersRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<User>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateUsersRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<User>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict, UserCreationNotComplete],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
@@ -4941,8 +4979,8 @@ export const updateUsersPhotos: API.OperationMethod<
   UpdateUsersPhotosError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<UpdateUsersPhotosRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<UserPhoto>,
+  input: __S(1120, __c35, 0) as any as S.Schema<UpdateUsersPhotosRequest>,
+  output: __S(3296, __c103, 0) as any as S.Schema<UserPhoto>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4959,8 +4997,8 @@ export const watchUsers: API.OperationMethod<
   WatchUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<WatchUsersRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<Channel>,
+  input: __S(1152, __c36, 0) as any as S.Schema<WatchUsersRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<Channel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4977,8 +5015,8 @@ export const watchUsersAliases: API.OperationMethod<
   WatchUsersAliasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<WatchUsersAliasesRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<Channel>,
+  input: __S(1184, __c37, 0) as any as S.Schema<WatchUsersAliasesRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<Channel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4993,9 +5031,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          printServerIds: S.optional(__S(3456, __c108, 0)),
+          printerIds: S.optional(__S(3808, __c119, 0)),
         }),
-      ).annotate({ identifier: "BatchDeletePrintServersRequest" });
+      ).annotate({ identifier: "BatchDeletePrintersRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
@@ -5006,18 +5044,18 @@ function __c0(j: number): any {
         ).pipe(
           T.Http({
             method: "POST",
-            uri: "admin/directory/v1/{+parent}/chrome/printServers:batchDeletePrintServers",
+            uri: "admin/directory/v1/{+parent}/chrome/printers:batchDeletePrinters",
             baseUrl: "https://admin.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "BatchDeletePrintServersCustomersChromePrintServersRequest" });
+      ).annotate({ identifier: "BatchDeletePrintersCustomersChromePrintersRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failedPrintServers: S.optional(__S(4321, __c135, 1)),
-          printServerIds: S.optional(__S(3456, __c108, 0)),
+          printerIds: S.optional(__S(3808, __c119, 0)),
+          failedPrinters: S.optional(__S(4225, __c132, 1)),
         }),
-      ).annotate({ identifier: "BatchDeletePrintServersResponse" });
+      ).annotate({ identifier: "BatchDeletePrintersResponse" });
   }
 }
 function __c1(j: number): any {
@@ -5025,7 +5063,28 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2145, __c67, 1),
+          __S(2116, __c66, 4),
+          S.Struct({
+            projection: S.optional(S.String.pipe(T.Query())),
+            deviceId: S.String.pipe(T.Label()),
+            customerId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchChromeosdevicesRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2209, __c69, 1),
           S.Struct({
             customerKey: S.String.pipe(T.Label()),
           }),
@@ -5039,12 +5098,12 @@ function __c1(j: number): any {
       ).annotate({ identifier: "PatchCustomersRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3938, __c123, 2),
+          __S(4258, __c133, 2),
           S.Struct({
             clearMask: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5060,12 +5119,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PatchCustomersChromePrintersRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4352, __c136, 0),
+          __S(4736, __c148, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5080,7 +5139,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PatchCustomersChromePrintServersRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5099,7 +5158,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PatchGroupsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5119,7 +5178,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PatchMembersRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5139,7 +5198,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PatchOrgunitsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5160,12 +5219,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PatchResourcesBuildingsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2816, __c88, 0),
+          __S(2880, __c90, 0),
           S.Struct({
             customer: S.String.pipe(T.Label()),
             calendarResourceId: S.String.pipe(T.Label()),
@@ -5180,12 +5239,12 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PatchResourcesCalendarsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2912, __c91, 0),
+          __S(2944, __c92, 0),
           S.Struct({
             featureKey: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
@@ -5200,12 +5259,44 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PatchResourcesFeaturesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServerIds: S.optional(__S(3808, __c119, 0)),
+        }),
+      ).annotate({ identifier: "BatchDeletePrintServersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(352, __c11, 0),
+          S.Struct({
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/{+parent}/chrome/printServers:batchDeletePrintServers",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "BatchDeletePrintServersCustomersChromePrintServersRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failedPrintServers: S.optional(__S(4705, __c147, 1)),
+          printServerIds: S.optional(__S(3808, __c119, 0)),
+        }),
+      ).annotate({ identifier: "BatchDeletePrintServersResponse" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3042, __c95, 2),
+          __S(3074, __c96, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
             roleId: S.String.pipe(T.Label()),
@@ -5220,7 +5311,204 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PatchRolesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3139, __c98, 3),
+          S.Struct({
+            schemaKey: S.String.pipe(T.Label()),
+            customerId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "admin/directory/v1/customer/{customerId}/schemas/{schemaKey}",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchSchemasRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1283, __c40, 3),
+          S.Struct({
+            userKey: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "admin/directory/v1/users/{userKey}",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchUsersRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3296, __c103, 0),
+          S.Struct({
+            userKey: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "admin/directory/v1/users/{userKey}/photos/thumbnail",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchUsersPhotosRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          newName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FeatureRename" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(512, __c16, 0),
+          S.Struct({
+            oldName: S.String.pipe(T.Label()),
+            customer: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/customer/{customer}/resources/features/{oldName}/rename",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "RenameResourcesFeaturesRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userKey: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/users/{userKey}/signOut",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "SignOutUsersRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(__S(609, __c19, 1), S.Struct({})).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory_v1/channels/stop",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "StopChannelsRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          address: S.optional(S.String),
+          params: S.optional(__S(608, __c19, 0)),
+          type: S.optional(S.String),
+          payload: S.optional(S.Boolean),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          resourceUri: S.optional(S.String),
+          expiration: S.optional(S.String),
+          kind: S.optional(S.String),
+          resourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Channel" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userKey: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/users/{userKey}/twoStepVerification/turnOff",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "TurnOffTwoStepVerificationRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgUnitPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserUndelete" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(672, __c21, 0),
+          S.Struct({
+            userKey: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/users/{userKey}/undelete",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "UndeleteUsersRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2116, __c66, 4),
+          S.Struct({
+            projection: S.optional(S.String.pipe(T.Query())),
+            customerId: S.String.pipe(T.Label()),
+            deviceId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateChromeosdevicesRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5245,209 +5533,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CountChromeOsDevicesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3107, __c97, 3),
-          S.Struct({
-            schemaKey: S.String.pipe(T.Label()),
-            customerId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "admin/directory/v1/customer/{customerId}/schemas/{schemaKey}",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchSchemasRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1219, __c38, 3),
-          S.Struct({
-            userKey: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "admin/directory/v1/users/{userKey}",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchUsersRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(3264, __c102, 0),
-          S.Struct({
-            userKey: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "admin/directory/v1/users/{userKey}/photos/thumbnail",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchUsersPhotosRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          newName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FeatureRename" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(480, __c15, 0),
-          S.Struct({
-            oldName: S.String.pipe(T.Label()),
-            customer: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/customer/{customer}/resources/features/{oldName}/rename",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "RenameResourcesFeaturesRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userKey: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/users/{userKey}/signOut",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SignOutUsersRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(__S(577, __c18, 1), S.Struct({})).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory_v1/channels/stop",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "StopChannelsRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          address: S.optional(S.String),
-          params: S.optional(__S(576, __c18, 0)),
-          type: S.optional(S.String),
-          payload: S.optional(S.Boolean),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          resourceUri: S.optional(S.String),
-          expiration: S.optional(S.String),
-          kind: S.optional(S.String),
-          resourceId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Channel" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userKey: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/users/{userKey}/twoStepVerification/turnOff",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "TurnOffTwoStepVerificationRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          orgUnitPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserUndelete" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(640, __c20, 0),
-          S.Struct({
-            userKey: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/users/{userKey}/undelete",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "UndeleteUsersRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2052, __c64, 4),
-          S.Struct({
-            projection: S.optional(S.String.pipe(T.Query())),
-            customerId: S.String.pipe(T.Label()),
-            deviceId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateChromeosdevicesRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2145, __c67, 1),
+          __S(2209, __c69, 1),
           S.Struct({
             customerKey: S.String.pipe(T.Label()),
           }),
@@ -5461,26 +5552,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "UpdateCustomersRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(3938, __c123, 2),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/{+parent}/chrome/printers",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateCustomersChromePrintersRequest" });
-  }
-}
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5499,7 +5571,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateGroupsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5519,7 +5591,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateMembersRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5539,7 +5611,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateOrgunitsRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5560,12 +5632,12 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateResourcesBuildingsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2816, __c88, 0),
+          __S(2880, __c90, 0),
           S.Struct({
             customer: S.String.pipe(T.Label()),
             calendarResourceId: S.String.pipe(T.Label()),
@@ -5580,12 +5652,12 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateResourcesCalendarsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2912, __c91, 0),
+          __S(2944, __c92, 0),
           S.Struct({
             featureKey: S.String.pipe(T.Label()),
             customer: S.String.pipe(T.Label()),
@@ -5600,12 +5672,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateResourcesFeaturesRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3042, __c95, 2),
+          __S(3074, __c96, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
             roleId: S.String.pipe(T.Label()),
@@ -5620,12 +5692,12 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateRolesRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3107, __c97, 3),
+          __S(3139, __c98, 3),
           S.Struct({
             schemaKey: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
@@ -5640,12 +5712,12 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateSchemasRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1219, __c38, 3),
+          __S(1283, __c40, 3),
           S.Struct({
             userKey: S.String.pipe(T.Label()),
           }),
@@ -5659,12 +5731,31 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UpdateUsersRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(4258, __c133, 2),
+          S.Struct({
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/{+parent}/chrome/printers",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateCustomersChromePrintersRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3296, __c103, 0),
           S.Struct({
             userKey: S.String.pipe(T.Label()),
           }),
@@ -5678,31 +5769,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "UpdateUsersPhotosRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4352, __c136, 0),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/{+parent}/chrome/printServers",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateCustomersChromePrintServersRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(577, __c18, 1),
+          __S(609, __c19, 1),
           S.Struct({
             orderBy: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -5727,12 +5799,12 @@ function __c35(j: number): any {
       ).annotate({ identifier: "WatchUsersRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(577, __c18, 1),
+          __S(609, __c19, 1),
           S.Struct({
             userKey: S.String.pipe(T.Label()),
             event: S.optional(S.String.pipe(T.Query())),
@@ -5747,7 +5819,26 @@ function __c36(j: number): any {
       ).annotate({ identifier: "WatchUsersAliasesRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4736, __c148, 0),
+          S.Struct({
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/{+parent}/chrome/printServers",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateCustomersChromePrintServersRequest" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5758,7 +5849,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DirectoryUsersCreateGuestRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1184, __c37, 0), S.Struct({})).pipe(
+        S.Extend(__S(1248, __c39, 0), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "admin/directory/v1/users:createGuest",
@@ -5768,7 +5859,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateGuestUsersRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5777,7 +5868,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "GuestAccountInfo" });
     case 1:
-      return S.Record(S.String, __S(3424, __c107, 0));
+      return S.Record(S.String, __S(3840, __c120, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5796,15 +5887,15 @@ function __c38(j: number): any {
           changePasswordAtNextLogin: S.optional(S.Boolean),
           creationTime: S.optional(S.String),
           archivalTime: S.optional(S.String),
-          nonEditableAliases: S.optional(__S(3456, __c108, 0)),
+          nonEditableAliases: S.optional(__S(3808, __c119, 0)),
           gender: S.optional(S.Unknown),
           orgUnitPath: S.optional(S.String),
           isEnforcedIn2Sv: S.optional(S.Boolean),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ipWhitelisted: S.optional(S.Boolean),
-          guestAccountInfo: S.optional(__S(1216, __c38, 0)),
-          aliases: S.optional(__S(3456, __c108, 0)),
-          customSchemas: S.optional(__S(1217, __c38, 1)),
+          guestAccountInfo: S.optional(__S(1280, __c40, 0)),
+          aliases: S.optional(__S(3808, __c119, 0)),
+          customSchemas: S.optional(__S(1281, __c40, 1)),
           externalIds: S.optional(S.Unknown),
           phones: S.optional(S.Unknown),
           relations: S.optional(S.Unknown),
@@ -5836,7 +5927,7 @@ function __c38(j: number): any {
           isGuestUser: S.optional(S.Boolean),
           primaryEmail: S.optional(S.String),
           suspended: S.optional(S.Boolean),
-          name: S.optional(__S(1218, __c38, 2)),
+          name: S.optional(__S(1282, __c40, 2)),
           deletionTime: S.optional(S.String),
           agreedToTerms: S.optional(S.Boolean),
           posixAccounts: S.optional(S.Unknown),
@@ -5844,7 +5935,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5861,7 +5952,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteAspsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5877,7 +5968,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteCustomersChromePrintersRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5893,7 +5984,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteCustomersChromePrintServersRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5910,7 +6001,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DeleteDomainAliasesRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5927,7 +6018,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DeleteDomainsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5943,7 +6034,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteGroupsRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5960,7 +6051,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DeleteGroupsAliasesRequest" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5977,7 +6068,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteMembersRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5994,7 +6085,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DeleteMobiledevicesRequest" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6011,7 +6102,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DeleteOrgunitsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6028,7 +6119,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DeleteResourcesBuildingsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6045,7 +6136,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteResourcesCalendarsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6062,7 +6153,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteResourcesFeaturesRequest" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6079,7 +6170,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DeleteRoleAssignmentsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6096,7 +6187,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DeleteRolesRequest" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6113,7 +6204,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DeleteSchemasRequest" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6130,7 +6221,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DeleteTokensRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6146,7 +6237,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeleteUsersRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6163,7 +6254,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DeleteUsersAliasesRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6179,7 +6270,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeleteUsersPhotosRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6195,7 +6286,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GenerateVerificationCodesRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6212,7 +6303,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetAspsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6228,7 +6319,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "Asp" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6246,7 +6337,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetChromeosdevicesRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6257,7 +6348,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "BacklightInfo" });
     case 1:
-      return S.Array(__S(2016, __c63, 0));
+      return S.Array(__S(2080, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6277,7 +6368,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceLastKnownNetworkItem" });
     case 4:
-      return S.Array(__S(2019, __c63, 3));
+      return S.Array(__S(2083, __c65, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6288,16 +6379,16 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceScreenshotFilesItem" });
     case 6:
-      return S.Array(__S(2021, __c63, 5));
+      return S.Array(__S(2085, __c65, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          systemRamFreeInfo: S.optional(__S(3456, __c108, 0)),
+          systemRamFreeInfo: S.optional(__S(3808, __c119, 0)),
           reportTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceSystemRamFreeReportsItem" });
     case 8:
-      return S.Array(__S(2023, __c63, 7));
+      return S.Array(__S(2087, __c65, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -6317,7 +6408,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceActiveTimeRangesItem" });
     case 11:
-      return S.Array(__S(2026, __c63, 10));
+      return S.Array(__S(2090, __c65, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -6326,7 +6417,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "BluetoothAdapterInfo" });
     case 13:
-      return S.Array(__S(2028, __c63, 12));
+      return S.Array(__S(2092, __c65, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -6335,7 +6426,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceRecentUsersItem" });
     case 15:
-      return S.Array(__S(2030, __c63, 14));
+      return S.Array(__S(2094, __c65, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -6344,29 +6435,29 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuInfoItemLogicalCpusItemCStatesItem" });
     case 17:
-      return S.Array(__S(2032, __c63, 16));
+      return S.Array(__S(2096, __c65, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           currentScalingFrequencyKhz: S.optional(S.Number),
           maxScalingFrequencyKhz: S.optional(S.Number),
-          cStates: S.optional(__S(2033, __c63, 17)),
+          cStates: S.optional(__S(2097, __c65, 17)),
           idleDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuInfoItemLogicalCpusItem" });
     case 19:
-      return S.Array(__S(2034, __c63, 18));
+      return S.Array(__S(2098, __c65, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
           maxClockSpeedKhz: S.optional(S.Number),
           model: S.optional(S.String),
           architecture: S.optional(S.String),
-          logicalCpus: S.optional(__S(2035, __c63, 19)),
+          logicalCpus: S.optional(__S(2099, __c65, 19)),
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuInfoItem" });
     case 21:
-      return S.Array(__S(2036, __c63, 20));
+      return S.Array(__S(2100, __c65, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -6376,15 +6467,15 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItemVolumeInfoItem" });
     case 23:
-      return S.Array(__S(2038, __c63, 22));
+      return S.Array(__S(2102, __c65, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          volumeInfo: S.optional(__S(2039, __c63, 23)),
+          volumeInfo: S.optional(__S(2103, __c65, 23)),
         }),
       ).annotate({ identifier: "ChromeOsDeviceDiskVolumeReportsItem" });
     case 25:
-      return S.Array(__S(2040, __c63, 24));
+      return S.Array(__S(2104, __c65, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
@@ -6392,7 +6483,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "FanInfo" });
     case 27:
-      return S.Array(__S(2042, __c63, 26));
+      return S.Array(__S(2106, __c65, 26));
     case 28:
       return S.Array(S.Number);
     case 29:
@@ -6403,21 +6494,21 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItemCpuTemperatureInfoItem" });
     case 30:
-      return S.Array(__S(2045, __c63, 29));
+      return S.Array(__S(2109, __c65, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          cpuUtilizationPercentageInfo: S.optional(__S(2044, __c63, 28)),
-          cpuTemperatureInfo: S.optional(__S(2046, __c63, 30)),
+          cpuUtilizationPercentageInfo: S.optional(__S(2108, __c65, 28)),
+          cpuTemperatureInfo: S.optional(__S(2110, __c65, 30)),
           reportTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChromeOsDeviceCpuStatusReportsItem" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2047, __c63, 31));
+      return S.Array(__S(2111, __c65, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6435,47 +6526,47 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ChromeOsDeviceDeviceFilesItem" });
     case 3:
-      return S.Array(__S(2050, __c64, 2));
+      return S.Array(__S(2114, __c66, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ethernetMacAddress: S.optional(S.String),
           dockMacAddress: S.optional(S.String),
           willAutoRenew: S.optional(S.Boolean),
-          backlightInfo: S.optional(__S(2017, __c63, 1)),
-          osUpdateStatus: S.optional(__S(2018, __c63, 2)),
+          backlightInfo: S.optional(__S(2081, __c65, 1)),
+          osUpdateStatus: S.optional(__S(2082, __c65, 2)),
           platformVersion: S.optional(S.String),
           manufactureDate: S.optional(S.String),
           lastSync: S.optional(S.String),
           notes: S.optional(S.String),
           osVersionCompliance: S.optional(S.String),
           ethernetMacAddress0: S.optional(S.String),
-          lastKnownNetwork: S.optional(__S(2020, __c63, 4)),
+          lastKnownNetwork: S.optional(__S(2084, __c65, 4)),
           orderNumber: S.optional(S.String),
           kind: S.optional(S.String),
           orgUnitPath: S.optional(S.String),
           deviceId: S.optional(S.String),
-          screenshotFiles: S.optional(__S(2022, __c63, 6)),
+          screenshotFiles: S.optional(__S(2086, __c65, 6)),
           macAddress: S.optional(S.String),
           autoUpdateThrough: S.optional(S.String),
-          systemRamFreeReports: S.optional(__S(2024, __c63, 8)),
-          tpmVersionInfo: S.optional(__S(2025, __c63, 9)),
+          systemRamFreeReports: S.optional(__S(2088, __c65, 8)),
+          tpmVersionInfo: S.optional(__S(2089, __c65, 9)),
           firmwareVersion: S.optional(S.String),
           chromeOsType: S.optional(S.String),
           autoUpdateExpiration: S.optional(S.String),
-          activeTimeRanges: S.optional(__S(2027, __c63, 11)),
-          bluetoothAdapterInfo: S.optional(__S(2029, __c63, 13)),
-          recentUsers: S.optional(__S(2031, __c63, 15)),
+          activeTimeRanges: S.optional(__S(2091, __c65, 11)),
+          bluetoothAdapterInfo: S.optional(__S(2093, __c65, 13)),
+          recentUsers: S.optional(__S(2095, __c65, 15)),
           serialNumber: S.optional(S.String),
           bootMode: S.optional(S.String),
           systemRamTotal: S.optional(S.String),
           etag: S.optional(S.String),
           osVersion: S.optional(S.String),
-          cpuInfo: S.optional(__S(2037, __c63, 21)),
+          cpuInfo: S.optional(__S(2101, __c65, 21)),
           extendedSupportEnabled: S.optional(S.Boolean),
           supportEndDate: S.optional(S.String),
-          diskVolumeReports: S.optional(__S(2041, __c63, 25)),
-          fanInfo: S.optional(__S(2043, __c63, 27)),
+          diskVolumeReports: S.optional(__S(2105, __c65, 25)),
+          fanInfo: S.optional(__S(2107, __c65, 27)),
           extendedSupportStart: S.optional(S.String),
           model: S.optional(S.String),
           orgUnitId: S.optional(S.String),
@@ -6485,11 +6576,11 @@ function __c64(j: number): any {
           annotatedUser: S.optional(S.String),
           extendedSupportEligible: S.optional(S.Boolean),
           lastDeprovisionTimestamp: S.optional(S.String),
-          cpuStatusReports: S.optional(__S(2048, __c64, 0)),
-          diskSpaceUsage: S.optional(__S(2049, __c64, 1)),
+          cpuStatusReports: S.optional(__S(2112, __c66, 0)),
+          diskSpaceUsage: S.optional(__S(2113, __c66, 1)),
           deprovisionReason: S.optional(S.String),
           annotatedAssetId: S.optional(S.String),
-          deviceFiles: S.optional(__S(2051, __c64, 3)),
+          deviceFiles: S.optional(__S(2115, __c66, 3)),
           firstEnrollmentTime: S.optional(S.String),
           status: S.optional(S.String),
           deviceLicenseType: S.optional(S.String),
@@ -6497,7 +6588,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ChromeOsDevice" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6530,13 +6621,13 @@ function __c65(j: number): any {
           issueTime: S.optional(S.String),
           type: S.optional(S.String),
           commandId: S.optional(S.String),
-          commandResult: S.optional(__S(2081, __c65, 1)),
+          commandResult: S.optional(__S(2145, __c67, 1)),
           commandExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectoryChromeosdevicesCommand" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6552,7 +6643,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetCustomersRequest" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6577,46 +6668,11 @@ function __c67(j: number): any {
           id: S.optional(S.String),
           phoneNumber: S.optional(S.String),
           language: S.optional(S.String),
-          postalAddress: S.optional(__S(2144, __c67, 0)),
+          postalAddress: S.optional(__S(2208, __c69, 0)),
           etag: S.optional(S.String),
           customerDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "Customer" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          deprovisionReason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChromeOsDeviceAction" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2176, __c68, 0),
-          S.Struct({
-            resourceId: S.String.pipe(T.Label()),
-            customerId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos/{resourceId}/action",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ActionChromeosdevicesRequest" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "ActionChromeosdevicesResponse",
-      });
   }
 }
 function __c70(j: number): any {
@@ -6758,8 +6814,8 @@ function __c78(j: number): any {
           id: S.optional(S.String),
           adminCreated: S.optional(S.Boolean),
           email: S.optional(S.String),
-          aliases: S.optional(__S(3456, __c108, 0)),
-          nonEditableAliases: S.optional(__S(3456, __c108, 0)),
+          aliases: S.optional(__S(3808, __c119, 0)),
+          nonEditableAliases: S.optional(__S(3808, __c119, 0)),
           directMembersCount: S.optional(S.String),
           name: S.optional(S.String),
           etag: S.optional(S.String),
@@ -6827,7 +6883,7 @@ function __c82(j: number): any {
           packageName: S.optional(S.String),
           versionName: S.optional(S.String),
           versionCode: S.optional(S.Number),
-          permission: S.optional(__S(3456, __c108, 0)),
+          permission: S.optional(__S(3808, __c119, 0)),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MobileDeviceApplicationsItem" });
@@ -6839,7 +6895,7 @@ function __c82(j: number): any {
           devicePasswordStatus: S.optional(S.String),
           applications: S.optional(__S(2625, __c82, 1)),
           lastSync: S.optional(S.String),
-          name: S.optional(__S(3456, __c108, 0)),
+          name: S.optional(__S(3808, __c119, 0)),
           brand: S.optional(S.String),
           basebandVersion: S.optional(S.String),
           os: S.optional(S.String),
@@ -6873,9 +6929,9 @@ function __c82(j: number): any {
           deviceCompromisedStatus: S.optional(S.String),
           etag: S.optional(S.String),
           resourceId: S.optional(S.String),
-          email: S.optional(__S(3456, __c108, 0)),
+          email: S.optional(__S(3808, __c119, 0)),
           hardware: S.optional(S.String),
-          otherAccountsInfo: S.optional(__S(3456, __c108, 0)),
+          otherAccountsInfo: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "MobileDevice" });
   }
@@ -6950,7 +7006,7 @@ function __c86(j: number): any {
           postalCode: S.optional(S.String),
           locality: S.optional(S.String),
           languageCode: S.optional(S.String),
-          addressLines: S.optional(__S(3456, __c108, 0)),
+          addressLines: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "BuildingAddress" });
     case 2:
@@ -6962,13 +7018,48 @@ function __c86(j: number): any {
           address: S.optional(__S(2753, __c86, 1)),
           buildingId: S.optional(S.String),
           description: S.optional(S.String),
-          floorNames: S.optional(__S(3456, __c108, 0)),
+          floorNames: S.optional(__S(3808, __c119, 0)),
           buildingName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Building" });
   }
 }
 function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          deprovisionReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChromeOsDeviceAction" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2784, __c87, 0),
+          S.Struct({
+            resourceId: S.String.pipe(T.Label()),
+            customerId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos/{resourceId}/action",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ActionChromeosdevicesRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "ActionChromeosdevicesResponse",
+      });
+  }
+}
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6985,7 +7076,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GetResourcesCalendarsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7009,33 +7100,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CalendarResource" });
   }
 }
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MobileDeviceAction" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2848, __c89, 0),
-          S.Struct({
-            customerId: S.String.pipe(T.Label()),
-            resourceId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/customer/{customerId}/devices/mobile/{resourceId}/action",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ActionMobiledevicesRequest" });
-  }
-}
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7052,7 +7117,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GetResourcesFeaturesRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7064,7 +7129,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "Feature" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7081,7 +7146,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetRoleAssignmentsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7099,14 +7164,14 @@ function __c93(j: number): any {
           assigneeType: S.optional(S.String),
           etag: S.optional(S.String),
           roleAssignmentId: S.optional(S.String),
-          expirationDetails: S.optional(__S(2976, __c93, 0)),
+          expirationDetails: S.optional(__S(3008, __c94, 0)),
           scopeType: S.optional(S.String),
           orgUnitId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoleAssignment" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7123,7 +7188,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetRolesRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7133,7 +7198,7 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "RoleRolePrivilegesItem" });
     case 1:
-      return S.Array(__S(3040, __c95, 0));
+      return S.Array(__S(3072, __c96, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7143,13 +7208,13 @@ function __c95(j: number): any {
           etag: S.optional(S.String),
           roleDescription: S.optional(S.String),
           roleName: S.optional(S.String),
-          rolePrivileges: S.optional(__S(3041, __c95, 1)),
+          rolePrivileges: S.optional(__S(3073, __c96, 1)),
           roleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Role" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7166,7 +7231,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetSchemasRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7181,7 +7246,7 @@ function __c97(j: number): any {
           fieldType: S.optional(S.String),
           indexed: S.optional(S.Boolean),
           displayName: S.optional(S.String),
-          numericIndexingSpec: S.optional(__S(3104, __c97, 0)),
+          numericIndexingSpec: S.optional(__S(3136, __c98, 0)),
           fieldName: S.optional(S.String),
           kind: S.optional(S.String),
           fieldId: S.optional(S.String),
@@ -7191,11 +7256,11 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "SchemaFieldSpec" });
     case 2:
-      return S.Array(__S(3105, __c97, 1));
+      return S.Array(__S(3137, __c98, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(3106, __c97, 2)),
+          fields: S.optional(__S(3138, __c98, 2)),
           displayName: S.optional(S.String),
           schemaName: S.optional(S.String),
           kind: S.optional(S.String),
@@ -7205,7 +7270,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "Admin_Schema" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7222,7 +7287,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GetTokensRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7231,7 +7296,7 @@ function __c99(j: number): any {
           clientId: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          scopes: S.optional(__S(3456, __c108, 0)),
+          scopes: S.optional(__S(3808, __c119, 0)),
           anonymous: S.optional(S.Boolean),
           userKey: S.optional(S.String),
           nativeApp: S.optional(S.Boolean),
@@ -7239,7 +7304,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "Token" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7258,7 +7323,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetUsersRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7274,7 +7339,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "GetUsersPhotosRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7291,7 +7356,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UserPhoto" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7314,7 +7379,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "MembersHasMember" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7333,7 +7398,33 @@ function __c104(j: number): any {
       ).annotate({ identifier: "InsertDomainAliasesRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MobileDeviceAction" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3392, __c106, 0),
+          S.Struct({
+            customerId: S.String.pipe(T.Label()),
+            resourceId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/customer/{customerId}/devices/mobile/{resourceId}/action",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ActionMobiledevicesRequest" });
+  }
+}
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7352,72 +7443,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "InsertDomainsRequest" });
   }
 }
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          changeChromeOsDeviceStatusAction: S.optional(S.String),
-          deprovisionReason: S.optional(S.String),
-          deviceIds: S.optional(__S(3456, __c108, 0)),
-        }),
-      ).annotate({ identifier: "BatchChangeChromeOsDeviceStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(3392, __c106, 0),
-          S.Struct({
-            customerId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos:batchChangeStatus",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "BatchChangeStatusCustomerDevicesChromeosRequest" });
-    case 2:
-      return S.Array(__S(3424, __c107, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.Number),
-          message: S.optional(S.String),
-          details: S.optional(__S(3394, __c106, 2)),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          deviceId: S.optional(S.String),
-          response: S.optional(__S(2208, __c69, 0)),
-          error: S.optional(__S(3395, __c106, 3)),
-        }),
-      ).annotate({ identifier: "ChangeChromeOsDeviceStatusResult" });
-    case 5:
-      return S.Array(__S(3396, __c106, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          changeChromeOsDeviceStatusResults: S.optional(__S(3397, __c106, 5)),
-        }),
-      ).annotate({ identifier: "BatchChangeChromeOsDeviceStatusResponse" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
 function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7431,12 +7457,12 @@ function __c109(j: number): any {
       ).annotate({ identifier: "InsertGroupsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             groupKey: S.String.pipe(T.Label()),
           }),
@@ -7450,7 +7476,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "InsertGroupsAliasesRequest" });
   }
 }
-function __c111(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7464,7 +7490,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "Alias" });
   }
 }
-function __c112(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7483,7 +7509,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "InsertMembersRequest" });
   }
 }
-function __c113(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7502,7 +7528,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "InsertOrgunitsRequest" });
   }
 }
-function __c114(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7522,12 +7548,12 @@ function __c114(j: number): any {
       ).annotate({ identifier: "InsertResourcesBuildingsRequest" });
   }
 }
-function __c115(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2816, __c88, 0),
+          __S(2880, __c90, 0),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -7541,12 +7567,12 @@ function __c115(j: number): any {
       ).annotate({ identifier: "InsertResourcesCalendarsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2912, __c91, 0),
+          __S(2944, __c92, 0),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -7560,12 +7586,12 @@ function __c116(j: number): any {
       ).annotate({ identifier: "InsertResourcesFeaturesRequest" });
   }
 }
-function __c117(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2977, __c93, 1),
+          __S(3009, __c94, 1),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -7579,12 +7605,12 @@ function __c117(j: number): any {
       ).annotate({ identifier: "InsertRoleAssignmentsRequest" });
   }
 }
-function __c118(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3042, __c95, 2),
+          __S(3074, __c96, 2),
           S.Struct({
             customer: S.String.pipe(T.Label()),
           }),
@@ -7598,12 +7624,77 @@ function __c118(j: number): any {
       ).annotate({ identifier: "InsertRolesRequest" });
   }
 }
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          changeChromeOsDeviceStatusAction: S.optional(S.String),
+          deprovisionReason: S.optional(S.String),
+          deviceIds: S.optional(__S(3808, __c119, 0)),
+        }),
+      ).annotate({ identifier: "BatchChangeChromeOsDeviceStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3776, __c118, 0),
+          S.Struct({
+            customerId: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos:batchChangeStatus",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "BatchChangeStatusCustomerDevicesChromeosRequest" });
+    case 2:
+      return S.Array(__S(3840, __c120, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(3778, __c118, 2)),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          deviceId: S.optional(S.String),
+          response: S.optional(__S(2816, __c88, 0)),
+          error: S.optional(__S(3779, __c118, 3)),
+        }),
+      ).annotate({ identifier: "ChangeChromeOsDeviceStatusResult" });
+    case 5:
+      return S.Array(__S(3780, __c118, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          changeChromeOsDeviceStatusResults: S.optional(__S(3781, __c118, 5)),
+        }),
+      ).annotate({ identifier: "BatchChangeChromeOsDeviceStatusResponse" });
+  }
+}
 function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3107, __c97, 3),
+          __S(3139, __c98, 3),
           S.Struct({
             customerId: S.String.pipe(T.Label()),
           }),
@@ -7617,103 +7708,12 @@ function __c119(j: number): any {
       ).annotate({ identifier: "InsertSchemasRequest" });
   }
 }
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.optional(S.String),
-          printer: S.optional(__S(3938, __c123, 2)),
-        }),
-      ).annotate({ identifier: "CreatePrinterRequest" });
-    case 1:
-      return S.Array(__S(3840, __c120, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(3841, __c120, 1)),
-        }),
-      ).annotate({ identifier: "BatchCreatePrintersRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Extend(
-          __S(3842, __c120, 2),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/{+parent}/chrome/printers:batchCreatePrinters",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "BatchCreatePrintersCustomersChromePrintersRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          printers: S.optional(__S(3872, __c121, 0)),
-          failures: S.optional(__S(3905, __c122, 1)),
-        }),
-      ).annotate({ identifier: "BatchCreatePrintersResponse" });
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(3938, __c123, 2));
-  }
-}
 function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          printerId: S.optional(S.String),
-          errorCode: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          printer: S.optional(__S(3938, __c123, 2)),
-        }),
-      ).annotate({ identifier: "FailureInfo" });
-    case 1:
-      return S.Array(__S(3904, __c122, 0));
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          severity: S.optional(S.String),
-          auxiliaryMessage: S.optional(S.String),
-          fieldMask: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuxiliaryMessage" });
-    case 1:
-      return S.Array(__S(3936, __c123, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          useDriverlessConfig: S.optional(S.Boolean),
-          auxiliaryMessages: S.optional(__S(3937, __c123, 1)),
-          uri: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          makeAndModel: S.optional(S.String),
-          description: S.optional(S.String),
-          orgUnitId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Printer" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(1219, __c38, 3),
+          __S(1283, __c40, 3),
           S.Struct({
             resolveConflictAccount: S.optional(S.Boolean.pipe(T.Query())),
           }),
@@ -7727,12 +7727,12 @@ function __c124(j: number): any {
       ).annotate({ identifier: "InsertUsersRequest" });
   }
 }
-function __c125(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3552, __c111, 0),
+          __S(3520, __c110, 0),
           S.Struct({
             userKey: S.String.pipe(T.Label()),
           }),
@@ -7746,7 +7746,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "InsertUsersAliasesRequest" });
   }
 }
-function __c126(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7762,7 +7762,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "InvalidateVerificationCodesRequest" });
   }
 }
-function __c127(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7774,7 +7774,7 @@ function __c127(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4064, __c127, 0),
+          __S(4000, __c125, 0),
           S.Struct({
             deviceId: S.String.pipe(T.Label()),
             customerId: S.String.pipe(T.Label()),
@@ -7795,7 +7795,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DirectoryChromeosdevicesIssueCommandResponse" });
   }
 }
-function __c128(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7810,18 +7810,18 @@ function __c128(j: number): any {
         ),
       ).annotate({ identifier: "ListAspsRequest" });
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(2016, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(4097, __c128, 1)),
+          items: S.optional(__S(4033, __c126, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Asps" });
   }
 }
-function __c129(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7844,19 +7844,19 @@ function __c129(j: number): any {
         ),
       ).annotate({ identifier: "ListChromeosdevicesRequest" });
     case 1:
-      return S.Array(__S(2052, __c64, 4));
+      return S.Array(__S(2116, __c66, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          chromeosdevices: S.optional(__S(4129, __c129, 1)),
+          chromeosdevices: S.optional(__S(4065, __c127, 1)),
         }),
       ).annotate({ identifier: "ChromeOsDevices" });
   }
 }
-function __c130(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7878,13 +7878,13 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          printers: S.optional(__S(3872, __c121, 0)),
+          printers: S.optional(__S(4288, __c134, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPrintersResponse" });
   }
 }
-function __c131(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7906,13 +7906,13 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          printServers: S.optional(__S(4384, __c137, 0)),
+          printServers: S.optional(__S(4768, __c149, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPrintServersResponse" });
   }
 }
-function __c132(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7937,7 +7937,98 @@ function __c132(j: number): any {
       ).annotate({ identifier: "DomainAliases" });
   }
 }
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.optional(S.String),
+          printer: S.optional(__S(4258, __c133, 2)),
+        }),
+      ).annotate({ identifier: "CreatePrinterRequest" });
+    case 1:
+      return S.Array(__S(4192, __c131, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(4193, __c131, 1)),
+        }),
+      ).annotate({ identifier: "BatchCreatePrintersRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4194, __c131, 2),
+          S.Struct({
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/{+parent}/chrome/printers:batchCreatePrinters",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "BatchCreatePrintersCustomersChromePrintersRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          printers: S.optional(__S(4288, __c134, 0)),
+          failures: S.optional(__S(4225, __c132, 1)),
+        }),
+      ).annotate({ identifier: "BatchCreatePrintersResponse" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.optional(S.String),
+          errorCode: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          printer: S.optional(__S(4258, __c133, 2)),
+        }),
+      ).annotate({ identifier: "FailureInfo" });
+    case 1:
+      return S.Array(__S(4224, __c132, 0));
+  }
+}
 function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          severity: S.optional(S.String),
+          auxiliaryMessage: S.optional(S.String),
+          fieldMask: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuxiliaryMessage" });
+    case 1:
+      return S.Array(__S(4256, __c133, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          useDriverlessConfig: S.optional(S.Boolean),
+          auxiliaryMessages: S.optional(__S(4257, __c133, 1)),
+          uri: S.optional(S.String),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          makeAndModel: S.optional(S.String),
+          description: S.optional(S.String),
+          orgUnitId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Printer" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4258, __c133, 2));
+  }
+}
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7958,90 +8049,12 @@ function __c133(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          domains: S.optional(__S(4257, __c133, 1)),
+          domains: S.optional(__S(4321, __c135, 1)),
         }),
       ).annotate({ identifier: "Domains2" });
   }
 }
-function __c134(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.optional(S.String),
-          printServer: S.optional(__S(4352, __c136, 0)),
-        }),
-      ).annotate({ identifier: "CreatePrintServerRequest" });
-    case 1:
-      return S.Array(__S(4288, __c134, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(4289, __c134, 1)),
-        }),
-      ).annotate({ identifier: "BatchCreatePrintServersRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Extend(
-          __S(4290, __c134, 2),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/{+parent}/chrome/printServers:batchCreatePrintServers",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "BatchCreatePrintServersCustomersChromePrintServersRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          failures: S.optional(__S(4321, __c135, 1)),
-          printServers: S.optional(__S(4384, __c137, 0)),
-        }),
-      ).annotate({ identifier: "BatchCreatePrintServersResponse" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServer: S.optional(__S(4352, __c136, 0)),
-          errorMessage: S.optional(S.String),
-          errorCode: S.optional(S.String),
-          printServerId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrintServerFailureInfo" });
-    case 1:
-      return S.Array(__S(4320, __c135, 0));
-  }
-}
 function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          uri: S.optional(S.String),
-          createTime: S.optional(S.String),
-          orgUnitId: S.optional(S.String),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrintServer" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4352, __c136, 0));
-  }
-}
-function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8070,12 +8083,12 @@ function __c138(j: number): any {
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          groups: S.optional(__S(4417, __c138, 1)),
+          groups: S.optional(__S(4353, __c136, 1)),
         }),
       ).annotate({ identifier: "Groups" });
   }
 }
-function __c139(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8091,21 +8104,21 @@ function __c139(j: number): any {
       ).annotate({ identifier: "ListGroupsAliasesRequest" });
   }
 }
-function __c140(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          aliases: S.optional(__S(4480, __c140, 0)),
+          aliases: S.optional(__S(4416, __c138, 0)),
           etag: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Aliases" });
   }
 }
-function __c141(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8131,12 +8144,12 @@ function __c141(j: number): any {
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          members: S.optional(__S(4513, __c141, 1)),
+          members: S.optional(__S(4449, __c139, 1)),
         }),
       ).annotate({ identifier: "Members" });
   }
 }
-function __c142(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8161,7 +8174,7 @@ function __c142(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mobiledevices: S.optional(__S(4545, __c142, 1)),
+          mobiledevices: S.optional(__S(4481, __c140, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -8169,7 +8182,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "MobileDevices" });
   }
 }
-function __c143(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8192,12 +8205,12 @@ function __c143(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          organizationUnits: S.optional(__S(4577, __c143, 1)),
+          organizationUnits: S.optional(__S(4513, __c141, 1)),
         }),
       ).annotate({ identifier: "OrgUnits" });
   }
 }
-function __c144(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8223,17 +8236,17 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "PrinterModel" });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          printerModels: S.optional(__S(4610, __c144, 2)),
+          printerModels: S.optional(__S(4546, __c142, 2)),
         }),
       ).annotate({ identifier: "ListPrinterModelsResponse" });
   }
 }
-function __c145(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8251,7 +8264,7 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceName: S.optional(S.String),
-          childPrivileges: S.optional(S.suspend(() => __S(4642, __c145, 2))),
+          childPrivileges: S.optional(S.suspend(() => __S(4578, __c143, 2))),
           privilegeName: S.optional(S.String),
           serviceId: S.optional(S.String),
           isOuScopable: S.optional(S.Boolean),
@@ -8260,18 +8273,18 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "Privilege" });
     case 2:
-      return S.Array(__S(4641, __c145, 1));
+      return S.Array(__S(4577, __c143, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: S.optional(__S(4642, __c145, 2)),
+          items: S.optional(__S(4578, __c143, 2)),
         }),
       ).annotate({ identifier: "Privileges" });
   }
 }
-function __c146(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8292,7 +8305,7 @@ function __c146(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buildings: S.optional(__S(4673, __c146, 1)),
+          buildings: S.optional(__S(4609, __c144, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -8300,7 +8313,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "Buildings" });
   }
 }
-function __c147(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8319,19 +8332,97 @@ function __c147(j: number): any {
         ),
       ).annotate({ identifier: "ListResourcesCalendarsRequest" });
     case 1:
-      return S.Array(__S(2816, __c88, 0));
+      return S.Array(__S(2880, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(4705, __c147, 1),
+          items: __S(4641, __c145, 1),
         }),
       ).annotate({ identifier: "CalendarResources" });
   }
 }
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.optional(S.String),
+          printServer: S.optional(__S(4736, __c148, 0)),
+        }),
+      ).annotate({ identifier: "CreatePrintServerRequest" });
+    case 1:
+      return S.Array(__S(4672, __c146, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(4673, __c146, 1)),
+        }),
+      ).annotate({ identifier: "BatchCreatePrintServersRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4674, __c146, 2),
+          S.Struct({
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "admin/directory/v1/{+parent}/chrome/printServers:batchCreatePrintServers",
+            baseUrl: "https://admin.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "BatchCreatePrintServersCustomersChromePrintServersRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          failures: S.optional(__S(4705, __c147, 1)),
+          printServers: S.optional(__S(4768, __c149, 0)),
+        }),
+      ).annotate({ identifier: "BatchCreatePrintServersResponse" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServer: S.optional(__S(4736, __c148, 0)),
+          errorMessage: S.optional(S.String),
+          errorCode: S.optional(S.String),
+          printServerId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrintServerFailureInfo" });
+    case 1:
+      return S.Array(__S(4704, __c147, 0));
+  }
+}
 function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          uri: S.optional(S.String),
+          createTime: S.optional(S.String),
+          orgUnitId: S.optional(S.String),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrintServer" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4736, __c148, 0));
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8348,51 +8439,19 @@ function __c148(j: number): any {
         ),
       ).annotate({ identifier: "ListResourcesFeaturesRequest" });
     case 1:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(2944, __c92, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          features: S.optional(__S(4737, __c148, 1)),
+          features: S.optional(__S(4801, __c150, 1)),
         }),
       ).annotate({ identifier: "Features" });
   }
 }
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerIds: S.optional(__S(3456, __c108, 0)),
-        }),
-      ).annotate({ identifier: "BatchDeletePrintersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(4768, __c149, 0),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "admin/directory/v1/{+parent}/chrome/printers:batchDeletePrinters",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "BatchDeletePrintersCustomersChromePrintersRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          printerIds: S.optional(__S(3456, __c108, 0)),
-          failedPrinters: S.optional(__S(3905, __c122, 1)),
-        }),
-      ).annotate({ identifier: "BatchDeletePrintersResponse" });
-  }
-}
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8412,11 +8471,11 @@ function __c150(j: number): any {
         ),
       ).annotate({ identifier: "ListRoleAssignmentsRequest" });
     case 1:
-      return S.Array(__S(2977, __c93, 1));
+      return S.Array(__S(3009, __c94, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(4801, __c150, 1),
+          items: __S(4833, __c151, 1),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -8424,7 +8483,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "RoleAssignments" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8441,11 +8500,11 @@ function __c151(j: number): any {
         ),
       ).annotate({ identifier: "ListRolesRequest" });
     case 1:
-      return S.Array(__S(3042, __c95, 2));
+      return S.Array(__S(3074, __c96, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(4833, __c151, 1),
+          items: __S(4865, __c152, 1),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -8453,7 +8512,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "Roles" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8468,18 +8527,18 @@ function __c152(j: number): any {
         ),
       ).annotate({ identifier: "ListSchemasRequest" });
     case 1:
-      return S.Array(__S(3107, __c97, 3));
+      return S.Array(__S(3139, __c98, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          schemas: S.optional(__S(4865, __c152, 1)),
+          schemas: S.optional(__S(4897, __c153, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Schemas" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8494,18 +8553,18 @@ function __c153(j: number): any {
         ),
       ).annotate({ identifier: "ListTokensRequest" });
     case 1:
-      return S.Array(__S(3168, __c99, 0));
+      return S.Array(__S(3200, __c100, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(4897, __c153, 1)),
+          items: S.optional(__S(4929, __c154, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tokens" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8531,20 +8590,20 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(1219, __c38, 3));
+      return S.Array(__S(1283, __c40, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           trigger_event: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          users: S.optional(__S(4929, __c154, 1)),
+          users: S.optional(__S(4961, __c155, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "Users" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8561,7 +8620,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ListUsersAliasesRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8585,18 +8644,18 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "VerificationCode" });
     case 2:
-      return S.Array(__S(4993, __c156, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: S.optional(__S(4994, __c156, 2)),
+          items: S.optional(__S(5026, __c157, 2)),
         }),
       ).annotate({ identifier: "VerificationCodes" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8607,7 +8666,7 @@ function __c157(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5024, __c157, 0),
+          __S(5056, __c158, 0),
           S.Struct({
             userKey: S.String.pipe(T.Label()),
           }),
@@ -8621,18 +8680,18 @@ function __c157(j: number): any {
       ).annotate({ identifier: "MakeAdminUsersRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceIds: S.optional(__S(3456, __c108, 0)),
+          deviceIds: S.optional(__S(3808, __c119, 0)),
         }),
       ).annotate({ identifier: "ChromeOsMoveDevicesToOu" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5056, __c158, 0),
+          __S(5088, __c159, 0),
           S.Struct({
             customerId: S.String.pipe(T.Label()),
             orgUnitPath: S.String.pipe(T.Query()),
@@ -8645,27 +8704,6 @@ function __c158(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MoveDevicesToOuChromeosdevicesRequest" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2052, __c64, 4),
-          S.Struct({
-            projection: S.optional(S.String.pipe(T.Query())),
-            deviceId: S.String.pipe(T.Label()),
-            customerId: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}",
-            baseUrl: "https://admin.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchChromeosdevicesRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
