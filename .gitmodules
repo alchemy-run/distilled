@@ -713,6 +713,11 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-mastodon.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/limrun/specs/spec-mirror-limrun"]
+	path = packages/limrun/specs/spec-mirror-limrun
+	url = https://github.com/distilled-mirror/spec-mirror-limrun.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/executor/specs/spec-mirror-executor"]
 	path = packages/executor/specs/spec-mirror-executor
 	url = https://github.com/distilled-mirror/spec-mirror-executor.git

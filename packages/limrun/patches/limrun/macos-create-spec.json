@@ -1,0 +1,125 @@
+{
+  "description": "macOS instance creation takes `spec.size`, `spec.tunnel`, `spec.tunnelHeaders` and `spec.egressHeaders`, which the spec leaves out. Limrun's docs list `spec.size` as \"REST only\", one of `4c11g`, `4c15g` (the default), `6c23g`, `6c31g` (docs.limrun.com/macos/create-and-embed); the official TypeScript SDK declares the other three (limrun-inc/typescript-sdk@1b7fd5d src/resources/macos-instances.ts, `MacosInstanceCreateParams.Spec`). Observed on 2026-12-04, `POST /v1/macos_instances`: an unknown spec field (`bogusField: 1`) is ignored, while each of these is read and checked: `size: \"nope\"` answered 400 `{\"message\":\"unknown size: nope. supported sizes are 4c11g, 4c15g, 6c23g, 6c31g\"}`, `size: 3` and `tunnelHeaders: \"x\"` answered 400, `size: \"4c15g\"` created a ready instance, `size: \"4c11g\"` answered 503 `No capacity available in any region`; `egressHeaders` with no domain answered 400 `{\"message\":\"spec.egressHeaders: at least one domain is required\"}` and with no header `... at least one header is required`; `tunnel: \"distilled-no-such-tunnel\"` answered 422 `{\"message\":\"tunnel distilled-no-such-tunnel does not exist; create it in the console (Network) first\"}`. A get echoes none of them.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSInstanceSize",
+      "value": {
+        "type": "enum",
+        "members": {
+          "SIZE_4C11G": {
+            "target": "smithy.api#Unit",
+            "traits": { "smithy.api#enumValue": "4c11g" }
+          },
+          "SIZE_4C15G": {
+            "target": "smithy.api#Unit",
+            "traits": { "smithy.api#enumValue": "4c15g" }
+          },
+          "SIZE_6C23G": {
+            "target": "smithy.api#Unit",
+            "traits": { "smithy.api#enumValue": "6c23g" }
+          },
+          "SIZE_6C31G": {
+            "target": "smithy.api#Unit",
+            "traits": { "smithy.api#enumValue": "6c31g" }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSEgressHeadersDomainsList",
+      "value": {
+        "type": "list",
+        "member": { "target": "smithy.api#String" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSEgressHeadersHeadersMap",
+      "value": {
+        "type": "map",
+        "key": { "target": "smithy.api#String" },
+        "value": { "target": "smithy.api#String" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSEgressHeaders",
+      "value": {
+        "type": "structure",
+        "members": {
+          "domains": {
+            "target": "com.limrun#MacOSEgressHeadersDomainsList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "One to 64 exact names such as `api.example.com`, or wildcards such as `*.example.com` that cover every subdomain but not the name itself."
+            }
+          },
+          "headers": {
+            "target": "com.limrun#MacOSEgressHeadersHeadersMap",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "One to 16 HTTP headers, by name, to add to those requests."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSTunnelHeadersMap",
+      "value": {
+        "type": "map",
+        "key": { "target": "smithy.api#String" },
+        "value": { "target": "smithy.api#String" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1MacosInstancesRequestSpec/members/size",
+      "before": "inactivityTimeout",
+      "value": {
+        "target": "com.limrun#MacOSInstanceSize",
+        "traits": {
+          "smithy.api#documentation": "The virtual machine's size, named for its vCPUs and GiB of memory. Defaults to `4c15g`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1MacosInstancesRequestSpec/members/tunnel",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "A private tunnel that serves this instance. Creation fails while no connector holds it, and the instance becomes ready only after the tunnel attaches."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1MacosInstancesRequestSpec/members/tunnelHeaders",
+      "value": {
+        "target": "com.limrun#MacOSTunnelHeadersMap",
+        "traits": {
+          "smithy.api#documentation": "HTTP headers the instance adds to every inspected request it sends through a tunnel. The network capture shows them."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#PostV1MacosInstancesRequestSpec/members/egressHeaders",
+      "value": {
+        "target": "com.limrun#MacOSEgressHeaders",
+        "traits": {
+          "smithy.api#documentation": "HTTP headers the instance adds to its own requests to the named domains, without a tunnel."
+        }
+      }
+    }
+  ]
+}
