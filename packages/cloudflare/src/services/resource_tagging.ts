@@ -27,6 +27,14 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   zoneId: "zone_id",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  namespaceId: "namespace_id",
+  namespaceName: "namespace_name",
+  scriptName: "script_name",
+  tagsUpdatedAt: "tags_updated_at",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -4732,10 +4740,11 @@ function __c1(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(9, __c1, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(9, __c1, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "PutAccountTagResponse" });
   }
 }
@@ -4874,10 +4883,11 @@ function __c3(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(25, __c3, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(25, __c3, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "PutZoneTagResponse" });
   }
 }
@@ -5048,10 +5058,11 @@ function __c7(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(57, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(57, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "GetAccountTagResponse" });
   }
 }
@@ -5214,10 +5225,11 @@ function __c10(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(81, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(81, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "GetZoneTagResponse" });
   }
 }
@@ -5378,6 +5390,7 @@ function __c13(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 3:
       return S.Array(__S(106, __c13, 2));

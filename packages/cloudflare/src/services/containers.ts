@@ -82,6 +82,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   wranglerSsh: "wrangler_ssh",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  sizeMb: "size_mb",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -1545,6 +1550,7 @@ function __c4(j: number): any {
             "affinities",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
   }
 }
@@ -1552,7 +1558,7 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(64, __c4, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(64, __c4, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "CreateContainerApplicationResponse" });
   }
 }

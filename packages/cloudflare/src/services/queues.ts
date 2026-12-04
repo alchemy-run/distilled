@@ -61,6 +61,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   zoneId: "zone_id",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  scriptTag: "script_tag",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -2756,6 +2761,7 @@ function __c8(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 1:
       return S.suspend(() =>
@@ -2811,6 +2817,7 @@ function __c8(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 3:
       return S.suspend(() =>
@@ -2939,6 +2946,7 @@ function __c13(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -3138,6 +3146,7 @@ function __c17(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -3326,6 +3335,7 @@ function __c20(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
@@ -3523,6 +3533,7 @@ function __c24(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>

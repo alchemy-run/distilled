@@ -47,6 +47,13 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   workflowId: "workflow_id",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  allowFailure: "allow_failure",
+  instanceSize: "instance_size",
+  isolationKey: "isolation_key",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -1709,6 +1716,7 @@ function __c8(j: number): any {
             ],
           },
         ),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 5:
       return S.Array(__S(132, __c8, 4));
