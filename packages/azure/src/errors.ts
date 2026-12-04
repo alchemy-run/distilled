@@ -1797,6 +1797,7 @@ export class SynapseClientIpNotAllowed
  * Returned by Microsoft.Web while another operation holds the App Service
  * plan or webspace: `409` "Cannot modify this web hosting plan because
  * another operation is in progress" / "Cannot modify this webspace because
+ * another operation is in progress" / "Cannot modify this site because
  * another operation is in progress". Seen when several apps or certificates
  * in one resource group change at once.
  */
@@ -1840,6 +1841,18 @@ export class CosmosDBOperationInProgress
 export class IotOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<IotOperationInProgress>()(
     "IotOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.Web answers a plan or app create while its scale unit is full
+ * with 409 "No available instances to satisfy this request. App Service is
+ * attempting to increase capacity. Please retry your request later".
+ * Categorized as throttling so deploy retries wait for the capacity.
+ */
+export class WebCapacityUnavailable
+  extends /*@__PURE__*/ Schema.TaggedError<WebCapacityUnavailable>()(
+    "WebCapacityUnavailable",
     AzureErrorFields,
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
@@ -2845,6 +2858,14 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: WebOperationInProgress,
   },
   {
+    includes: "Cannot modify this site because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "No available instances to satisfy this request",
+    error: WebCapacityUnavailable,
+  },
+  {
     includes: "errorcode: IH409304",
     error: IotOperationInProgress,
   },
@@ -3474,6 +3495,7 @@ export type AzureApiError =
   | BatchPoolQuotaReached
   | DataShareAccountCreationRetired
   | WebOperationInProgress
+  | WebCapacityUnavailable
   | ContainerAppsOperationInProgress
   | CosmosDBOperationInProgress
   | IotOperationInProgress
