@@ -708,3 +708,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-viber.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/snapchat/specs/spec-mirror-snapchat"]
+	path = packages/snapchat/specs/spec-mirror-snapchat
+	url = https://github.com/distilled-mirror/spec-mirror-snapchat.git
+	ignore = dirty
+	shallow = true

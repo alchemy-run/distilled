@@ -156,6 +156,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.
   { package: "slack" },
+  // Snap publishes an OpenAPI document only for the Conversions API (in its
+  // Java business SDK); the Marketing and Public Profile APIs have none.
+  { package: "snapchat" },
   { package: "spacetimedb" },
   { package: "sproutboat" },
   { package: "stackit" },
