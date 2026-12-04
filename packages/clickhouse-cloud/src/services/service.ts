@@ -73,7 +73,7 @@ export class ServiceNotIdle
     /*@__PURE__*/ S.TaggedError<ServiceNotIdle>()("ServiceNotIdle", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(136, __c17, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(160, __c20, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -122,7 +122,7 @@ export type CreateServiceRequestRegion =
   | "westus3"
   | "germanywestcentral"
   | "centralus";
-/** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier */
+/** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier */
 export type CreateServiceRequestTier = "development" | "production";
 export interface IpAccessListEntry {
   /** IP or CIDR */
@@ -169,13 +169,13 @@ export interface CreateServiceRequest {
   provider: CreateServiceRequestProvider | (string & {});
   /** Service region. */
   region: CreateServiceRequestRegion | (string & {});
-  /** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier */
+  /** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production'. Production services scale, Development are fixed size. Azure services don't support Development tier */
   tier?: CreateServiceRequestTier | (string & {}) | undefined;
   /** List of IP addresses allowed to access the service */
   ipAccessList: CreateServiceRequestIpAccessListList;
-  /** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). */
+  /** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). */
   minTotalMemoryGb?: number | undefined;
-  /** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). */
+  /** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). */
   maxTotalMemoryGb?: number | undefined;
   /** Autoscaling mode. "vertical" (the default when omitted) runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Horizontal requires the feature to be enabled for the organization. */
   autoscalingMode?: CreateServiceRequestAutoscalingMode | (string & {}) | undefined;
@@ -197,6 +197,8 @@ export interface CreateServiceRequest {
   isReadonly?: boolean | undefined;
   /** Data warehouse containing this service */
   dataWarehouseId?: string | undefined;
+  /** Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId. */
+  dataWarehouseName?: string | undefined;
   /** Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, `backupEncryptionConfig` is required; it must be omitted otherwise. */
   backupId?: string | undefined;
   backupEncryptionConfig?: BackupEncryptionConfig | undefined;
@@ -281,7 +283,7 @@ export interface ServiceEndpoint {
 }
 /** List of all service endpoints. */
 export type ServiceEndpointsList = Array<ServiceEndpoint>;
-/** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
+/** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
 export type ServiceTier =
   | "development"
   | "production"
@@ -402,11 +404,11 @@ export interface Service {
   clickhouseVersion?: string | undefined;
   /** List of all service endpoints. */
   endpoints?: ServiceEndpointsList | undefined;
-  /** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
+  /** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
   tier?: ServiceTier | undefined;
-  /** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). */
+  /** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). */
   minTotalMemoryGb?: number | undefined;
-  /** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). */
+  /** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). */
   maxTotalMemoryGb?: number | undefined;
   /** Minimum total memory of each replica during auto-scaling in Gb. A range in vertical autoscaling; equal to maxReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). Must be a multiple of 4 and greater than or equal to 8. */
   minReplicaMemoryGb?: number | undefined;
@@ -570,6 +572,18 @@ export interface DeleteUpgradeWindowResponse {
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
 }
+export interface GetReplicaAwareRoutingRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the service. */
+  serviceId: string;
+}
+export interface ReplicaAwareRouting {
+  /** Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header. Enabling this changes HTTP connection behavior for the service. */
+  httpEnabled: boolean;
+  /** Whether replica aware routing is enabled for native protocol connections. */
+  nativeEnabled: boolean;
+}
 export interface GetScalingScheduleRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -649,6 +663,7 @@ export interface ServiceProfile {
   /** Memory per replica in GiB. A BYOC service pinned to this profile must send minReplicaMemoryGb and maxReplicaMemoryGb equal to this value. A BYOC service that scales vertically (no profile, minReplicaMemoryGb lower than maxReplicaMemoryGb) takes both bounds from the memoryGi values in this list. For v2-default, ignore this value: a Gen 2 service's size is set by the minReplicaMemoryGb and maxReplicaMemoryGb you send when creating or scaling it, not by the profile. */
   memoryGi?: number | undefined;
 }
+/** List of results. */
 export type ListServiceProfilesResponseBodyList = Array<ServiceProfile>;
 export type ListServiceProfilesResponse = ListServiceProfilesResponseBodyList;
 export type ListServicesRequestFilterList = Array<string>;
@@ -658,8 +673,19 @@ export interface ListServicesRequest {
   /** Filter criteria to apply when retrieving the resource. Currently, only filtering by resource tags is supported. */
   filter?: ListServicesRequestFilterList | undefined;
 }
+/** List of results. */
 export type ListServicesResponseBodyList = Array<Service>;
 export type ListServicesResponse = ListServicesResponseBodyList;
+export interface UpdateReplicaAwareRoutingRequest {
+  /** ID of the organization that owns the service. */
+  organizationId: string;
+  /** ID of the service. */
+  serviceId: string;
+  /** Whether replica aware routing is enabled for HTTP connections. Omit to leave unchanged. */
+  httpEnabled?: boolean | undefined;
+  /** Whether replica aware routing is enabled for native protocol connections. Omit to leave unchanged. */
+  nativeEnabled?: boolean | undefined;
+}
 /** Elements to add. Executed after "remove" part is processed. */
 export type IpAccessListPatchAddList = Array<IpAccessListEntry>;
 /** Elements to remove. Executed before "add" part is processed. */
@@ -801,7 +827,7 @@ export type ServiceScalingPatchResponseState =
   | "idle";
 /** List of all service endpoints. */
 export type ServiceScalingPatchResponseEndpointsList = Array<ServiceEndpoint>;
-/** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
+/** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
 export type ServiceScalingPatchResponseTier =
   | "development"
   | "production"
@@ -843,11 +869,11 @@ export interface ServiceScalingPatchResponse {
   clickhouseVersion?: string | undefined;
   /** List of all service endpoints. */
   endpoints?: ServiceScalingPatchResponseEndpointsList | undefined;
-  /** DEPRECATED for BASIC, SCALE and ENTERPRISE organization tiers. Use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
+  /** DEPRECATED. For BASIC, SCALE and ENTERPRISE organization tiers, use `minReplicaMemoryGb`, `maxReplicaMemoryGb`, and `numReplicas` instead. Tier of the service: 'development', 'production', 'dedicated_high_mem', 'dedicated_high_cpu', 'dedicated_standard', 'dedicated_standard_n2d_standard_4', 'dedicated_standard_n2d_standard_8', 'dedicated_standard_n2d_standard_32', 'dedicated_standard_n2d_standard_128', 'dedicated_standard_n2d_standard_32_16SSD', 'dedicated_standard_n2d_standard_64_24SSD'. Production services scale, Development are fixed size. Azure services don't support Development tier */
   tier?: ServiceScalingPatchResponseTier | undefined;
-  /** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). */
+  /** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `minReplicaMemoryGb` instead. Minimum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and greater than or equal to 24. Always absent for horizontal-autoscaling services (replica count is variable). */
   minTotalMemoryGb?: number | undefined;
-  /** DEPRECATED - inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). */
+  /** DEPRECATED. Inaccurate for services with non-default numbers of replicas. Use `maxReplicaMemoryGb` instead. Maximum memory of three workers during auto-scaling in Gb. Available only for 'production' services. Must be a multiple of 12 and lower than or equal to 360 for non paid services or 1068 for paid services. Always absent for horizontal-autoscaling services (replica count is variable). */
   maxTotalMemoryGb?: number | undefined;
   /** Minimum auto-scaling memory in Gb for a single replica. Available only for 'production' services. Must be a multiple of 4 and greater than or equal to 8. A range in vertical autoscaling; equal to maxReplicaMemoryGb in horizontal (memory is fixed while the replica count scales). */
   minReplicaMemoryGb?: number | undefined;
@@ -1011,8 +1037,8 @@ export const createService: API.OperationMethod<
   CreateServiceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c18, 1) as any as S.Schema<CreateServiceRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<ServicePostResponse>,
+  input: __S(169, __c21, 1) as any as S.Schema<CreateServiceRequest>,
+  output: __S(170, __c21, 2) as any as S.Schema<ServicePostResponse>,
   errors: [InstanceLimitReached],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1029,8 +1055,8 @@ export const createServicePrivateEndpoint: API.OperationMethod<
   CreateServicePrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateServicePrivateEndpointRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<InstancePrivateEndpoint>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateServicePrivateEndpointRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<InstancePrivateEndpoint>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1040,15 +1066,15 @@ export const createServicePrivateEndpoint: API.OperationMethod<
 }));
 
 export type DeleteScalingScheduleError = ClickHouseCloudOpError;
-/** Delete service scheduled scaling Deletes the autoscaling schedule for a service. If a schedule entry is currently active, the base scaling config is restored to the instance before the schedule is removed. Returns 404 if no schedule exists. Requires the scheduled autoscaling feature to be enabled for the organization. */
+/** Delete service scheduled scaling Deletes the autoscaling schedule for a service. If a schedule entry is currently active, the base scaling config is restored to the instance before the schedule is removed. Returns 404 if no schedule exists. Available on the Scale and Enterprise plans; Basic organizations get a 403. */
 export const deleteScalingSchedule: API.OperationMethod<
   DeleteScalingScheduleRequest,
   DeleteScalingScheduleResponse,
   DeleteScalingScheduleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeleteScalingScheduleRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<DeleteScalingScheduleResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteScalingScheduleRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteScalingScheduleResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1068,8 +1094,8 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeleteServiceRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<DeleteServiceResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DeleteServiceRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteServiceResponse>,
   errors: [DeletionProtectionEnabled, ServiceNotTerminable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1086,8 +1112,8 @@ export const deleteServiceQueryEndpoint: API.OperationMethod<
   DeleteServiceQueryEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeleteServiceQueryEndpointRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<DeleteServiceQueryEndpointResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteServiceQueryEndpointRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteServiceQueryEndpointResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1105,7 +1131,7 @@ export const deleteUpgradeWindow: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteUpgradeWindowRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<DeleteUpgradeWindowResponse>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteUpgradeWindowResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1114,16 +1140,34 @@ export const deleteUpgradeWindow: API.OperationMethod<
   span: "DeleteUpgradeWindow",
 }));
 
+export type GetReplicaAwareRoutingError = FeatureUnavailable | ClickHouseCloudOpError;
+/** Get replica aware routing Returns whether replica aware routing (sticky routing) is enabled for HTTP and native connections on the service. */
+export const getReplicaAwareRouting: API.OperationMethod<
+  GetReplicaAwareRoutingRequest,
+  ReplicaAwareRouting,
+  GetReplicaAwareRoutingError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<GetReplicaAwareRoutingRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<ReplicaAwareRouting>,
+  errors: [FeatureUnavailable],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetReplicaAwareRouting",
+}));
+
 export type GetScalingScheduleError = ClickHouseCloudOpError;
-/** Get service autoscaling schedule Returns the autoscaling schedule for a service. Returns 404 if no schedule has been configured or if the schedule was cleared. Requires the scheduled autoscaling feature to be enabled for the organization. On a Gen 2 (v2-default) service, no entry has a memory range, a replica range or idling on; fields an entry leaves to the base config are omitted. */
+/** Get service autoscaling schedule Returns the autoscaling schedule for a service. Returns 404 if no schedule has been configured or if the schedule was cleared. On a Gen 2 (v2-default) service, no entry has a memory range, a replica range or idling on; fields an entry leaves to the base config are omitted. Available on the Scale and Enterprise plans; Basic organizations get a 403. */
 export const getScalingSchedule: API.OperationMethod<
   GetScalingScheduleRequest,
   ScalingSchedule,
   GetScalingScheduleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetScalingScheduleRequest>,
-  output: __S(156, __c19, 4) as any as S.Schema<ScalingSchedule>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetScalingScheduleRequest>,
+  output: __S(180, __c22, 4) as any as S.Schema<ScalingSchedule>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1140,8 +1184,8 @@ export const getService: API.OperationMethod<
   GetServiceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetServiceRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Service>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetServiceRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<Service>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1158,8 +1202,8 @@ export const getServicePrivateEndpointConfig: API.OperationMethod<
   GetServicePrivateEndpointConfigError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetServicePrivateEndpointConfigRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<PrivateEndpointConfig>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetServicePrivateEndpointConfigRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<PrivateEndpointConfig>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1176,8 +1220,8 @@ export const getServiceQueryEndpoint: API.OperationMethod<
   GetServiceQueryEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetServiceQueryEndpointRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<ServiceQueryAPIEndpoint>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetServiceQueryEndpointRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<ServiceQueryAPIEndpoint>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1194,8 +1238,8 @@ export const getUpgradeWindow: API.OperationMethod<
   GetUpgradeWindowError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetUpgradeWindowRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<UpgradeWindow>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetUpgradeWindowRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<UpgradeWindow>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1212,8 +1256,8 @@ export const listServiceProfiles: API.OperationMethod<
   ListServiceProfilesError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ListServiceProfilesRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<ListServiceProfilesResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListServiceProfilesRequest>,
+  output: __S(83, __c10, 3) as any as S.Schema<ListServiceProfilesResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1230,14 +1274,32 @@ export const listServices: API.OperationMethod<
   ListServicesError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<ListServicesResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(90, __c11, 2) as any as S.Schema<ListServicesResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServices",
+}));
+
+export type UpdateReplicaAwareRoutingError = FeatureUnavailable | ClickHouseCloudOpError;
+/** Update replica aware routing Updates replica aware routing (sticky routing) for the service. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged. */
+export const updateReplicaAwareRouting: API.OperationMethod<
+  UpdateReplicaAwareRoutingRequest,
+  ReplicaAwareRouting,
+  UpdateReplicaAwareRoutingError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<UpdateReplicaAwareRoutingRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<ReplicaAwareRouting>,
+  errors: [FeatureUnavailable],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateReplicaAwareRouting",
 }));
 
 export type UpdateServiceError = ClickHouseCloudOpError;
@@ -1248,8 +1310,8 @@ export const updateService: API.OperationMethod<
   UpdateServiceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(83, __c10, 3) as any as S.Schema<UpdateServiceRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Service>,
+  input: __S(107, __c13, 3) as any as S.Schema<UpdateServiceRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<Service>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1266,8 +1328,8 @@ export const updateServicePassword: API.OperationMethod<
   UpdateServicePasswordError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<UpdateServicePasswordRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<ServicePasswordPatchResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateServicePasswordRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<ServicePasswordPatchResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1284,8 +1346,8 @@ export const updateServiceReplicaScaling: API.OperationMethod<
   UpdateServiceReplicaScalingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateServiceReplicaScalingRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<ServiceScalingPatchResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateServiceReplicaScalingRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<ServiceScalingPatchResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1302,8 +1364,8 @@ export const updateServiceState: API.OperationMethod<
   UpdateServiceStateError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateServiceStateRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Service>,
+  input: __S(128, __c16, 0) as any as S.Schema<UpdateServiceStateRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<Service>,
   errors: [ServiceNotIdle],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1320,8 +1382,8 @@ export const updateUpgradeWindow: API.OperationMethod<
   UpdateUpgradeWindowError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateUpgradeWindowRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<UpgradeWindow>,
+  input: __S(136, __c17, 0) as any as S.Schema<UpdateUpgradeWindowRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<UpgradeWindow>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1331,15 +1393,15 @@ export const updateUpgradeWindow: API.OperationMethod<
 }));
 
 export type UpsertScalingScheduleError = ClickHouseCloudOpError;
-/** Create or replace service autoscaling schedule Creates or fully replaces the autoscaling schedule for a service. Pass an empty `entries` array to clear the schedule -- a subsequent GET will return 404, and the response will contain an empty `baseConfig` (all fields absent). The base scaling config (applied when no entry is active) is managed separately via the `replicaScaling` endpoint. Requires the scheduled autoscaling feature to be enabled for the organization. Gen 2 (v2-default) services use a fixed size and cannot idle. An entry may leave out fields it takes from the base config, but each entry combined with those fields must have equal minReplicaMemoryGb and maxReplicaMemoryGb, a fixed replica count (numReplicas, or equal minReplicas and maxReplicas), and idling off; otherwise the request is rejected. */
+/** Create or replace service autoscaling schedule Creates or fully replaces the autoscaling schedule for a service. Pass an empty `entries` array to clear the schedule -- a subsequent GET will return 404, and the response will contain an empty `baseConfig` (all fields absent). The base scaling config (applied when no entry is active) is managed separately via the `replicaScaling` endpoint. Gen 2 (v2-default) services use a fixed size and cannot idle. An entry may leave out fields it takes from the base config, but each entry combined with those fields must have equal minReplicaMemoryGb and maxReplicaMemoryGb, a fixed replica count (numReplicas, or equal minReplicas and maxReplicas), and idling off; otherwise the request is rejected. Available on the Scale and Enterprise plans; Basic organizations get a 403. */
 export const upsertScalingSchedule: API.OperationMethod<
   UpsertScalingScheduleRequest,
   ScalingSchedule,
   UpsertScalingScheduleError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(122, __c15, 2) as any as S.Schema<UpsertScalingScheduleRequest>,
-  output: __S(156, __c19, 4) as any as S.Schema<ScalingSchedule>,
+  input: __S(146, __c18, 2) as any as S.Schema<UpsertScalingScheduleRequest>,
+  output: __S(180, __c22, 4) as any as S.Schema<ScalingSchedule>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1356,8 +1418,8 @@ export const upsertServiceQueryEndpoint: API.OperationMethod<
   UpsertServiceQueryEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<UpsertServiceQueryEndpointRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<ServiceQueryAPIEndpoint>,
+  input: __S(152, __c19, 0) as any as S.Schema<UpsertServiceQueryEndpointRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<ServiceQueryAPIEndpoint>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -1394,6 +1456,34 @@ function __c1(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetReplicaAwareRoutingRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          httpEnabled: S.Boolean,
+          nativeEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "ReplicaAwareRouting" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
             uri: "/v1/organizations/{organizationId}/services/{serviceId}/scalingSchedule",
             code: 200,
           }),
@@ -1401,7 +1491,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetScalingScheduleRequest" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1418,7 +1508,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1442,7 +1532,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PrivateEndpointConfig" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1459,7 +1549,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetServiceQueryEndpointRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1467,14 +1557,14 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          openApiKeys: S.optional(__S(160, __c20, 0)),
-          roles: S.optional(__S(40, __c5, 0)),
+          openApiKeys: S.optional(__S(184, __c23, 0)),
+          roles: S.optional(__S(56, __c7, 0)),
           allowedOrigins: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceQueryAPIEndpoint" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1491,7 +1581,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetUpgradeWindowRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1503,7 +1593,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpgradeWindow" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1528,53 +1618,72 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "ServiceProfile" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
-      return S.suspend(() => __S(66, __c8, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(82, __c10, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServiceProfilesResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
-          filter: S.optional(__S(160, __c20, 0).pipe(T.Query())),
+          filter: S.optional(__S(184, __c23, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/organizations/{organizationId}/services", code: 200 }),
         ),
       ).annotate({ identifier: "ListServicesRequest" });
     case 1:
-      return S.Array(__S(176, __c22, 0));
+      return S.Array(__S(200, __c25, 0));
     case 2:
-      return S.suspend(() => __S(73, __c9, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(89, __c11, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServicesResponse",
       });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          add: S.optional(__S(169, __c21, 1)),
-          remove: S.optional(__S(169, __c21, 1)),
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          httpEnabled: S.optional(S.Boolean),
+          nativeEnabled: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateReplicaAwareRoutingRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          add: S.optional(__S(193, __c24, 1)),
+          remove: S.optional(__S(193, __c24, 1)),
         }),
       ).annotate({ identifier: "IpAccessListPatch" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          add: S.optional(__S(160, __c20, 0)),
-          remove: S.optional(__S(160, __c20, 0)),
+          add: S.optional(__S(184, __c23, 0)),
+          remove: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "InstancePrivateEndpointsPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          add: S.optional(__S(171, __c21, 3)),
-          remove: S.optional(__S(171, __c21, 3)),
+          add: S.optional(__S(195, __c24, 3)),
+          remove: S.optional(__S(195, __c24, 3)),
         }),
       ).annotate({ identifier: "InstanceTagsPatch" });
     case 3:
@@ -1583,12 +1692,12 @@ function __c10(j: number): any {
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          ipAccessList: S.optional(__S(80, __c10, 0)),
-          privateEndpointIds: S.optional(__S(81, __c10, 1)),
+          ipAccessList: S.optional(__S(104, __c13, 0)),
+          privateEndpointIds: S.optional(__S(105, __c13, 1)),
           releaseChannel: S.optional(S.String),
-          endpoints: S.optional(__S(185, __c23, 1)),
+          endpoints: S.optional(__S(209, __c26, 1)),
           transparentDataEncryptionKeyId: S.optional(S.String),
-          tags: S.optional(__S(82, __c10, 2)),
+          tags: S.optional(__S(106, __c13, 2)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
         }).pipe(
@@ -1601,7 +1710,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1626,7 +1735,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ServicePasswordPatchResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1659,7 +1768,7 @@ function __c12(j: number): any {
           region: S.optional(S.String),
           state: S.optional(S.String),
           clickhouseVersion: S.optional(S.String),
-          endpoints: S.optional(__S(173, __c21, 5)),
+          endpoints: S.optional(__S(197, __c24, 5)),
           tier: S.optional(S.String),
           minTotalMemoryGb: S.optional(S.Number),
           maxTotalMemoryGb: S.optional(S.Number),
@@ -1672,13 +1781,13 @@ function __c12(j: number): any {
           replicaMemoryGb: S.optional(S.Number),
           idleScaling: S.optional(S.Boolean),
           idleTimeoutMinutes: S.optional(S.Number),
-          ipAccessList: S.optional(__S(169, __c21, 1)),
+          ipAccessList: S.optional(__S(193, __c24, 1)),
           createdAt: S.optional(S.String),
           encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           encryptionAssumedRoleIdentifier: S.optional(S.String),
           iamRole: S.optional(S.String),
-          privateEndpointIds: S.optional(__S(160, __c20, 0)),
-          availablePrivateEndpointIds: S.optional(__S(160, __c20, 0)),
+          privateEndpointIds: S.optional(__S(184, __c23, 0)),
+          availablePrivateEndpointIds: S.optional(__S(184, __c23, 0)),
           dataWarehouseId: S.optional(S.String),
           isPrimary: S.optional(S.Boolean),
           isReadonly: S.optional(S.Boolean),
@@ -1689,16 +1798,16 @@ function __c12(j: number): any {
           transparentDataEncryptionKeyId: S.optional(S.String),
           encryptionRoleId: S.optional(S.String),
           complianceType: S.optional(S.String),
-          tags: S.optional(__S(171, __c21, 3)),
+          tags: S.optional(__S(195, __c24, 3)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
-          scalingSchedule: S.optional(__S(156, __c19, 4)),
-          currentScaling: __S(174, __c21, 6),
+          scalingSchedule: S.optional(__S(180, __c22, 4)),
+          currentScaling: __S(198, __c24, 6),
         }),
       ).annotate({ identifier: "ServiceScalingPatchResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1716,7 +1825,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateServiceStateRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1735,13 +1844,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateUpgradeWindowRequest" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          weekdays: __S(152, __c19, 0),
+          weekdays: __S(176, __c22, 0),
           startHourUtc: S.Number,
           endHourUtc: S.Number,
           autoscalingMode: S.optional(S.String),
@@ -1755,13 +1864,13 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "ScalingScheduleEntryRequest" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(144, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          entries: __S(121, __c15, 1),
+          entries: __S(145, __c18, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1772,15 +1881,15 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpsertScalingScheduleRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          roles: __S(40, __c5, 0),
-          openApiKeys: __S(160, __c20, 0),
+          roles: __S(56, __c7, 0),
+          openApiKeys: __S(184, __c23, 0),
           allowedOrigins: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1792,7 +1901,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpsertServiceQueryEndpointRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1804,7 +1913,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "Error400Body" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -1816,7 +1925,7 @@ function __c18(j: number): any {
           provider: S.String,
           region: S.String,
           tier: S.optional(S.String),
-          ipAccessList: __S(169, __c21, 1),
+          ipAccessList: __S(193, __c24, 1),
           minTotalMemoryGb: S.optional(S.Number),
           maxTotalMemoryGb: S.optional(S.Number),
           autoscalingMode: S.optional(S.String),
@@ -1829,17 +1938,18 @@ function __c18(j: number): any {
           idleTimeoutMinutes: S.optional(S.Number),
           isReadonly: S.optional(S.Boolean),
           dataWarehouseId: S.optional(S.String),
+          dataWarehouseName: S.optional(S.String),
           backupId: S.optional(S.String),
-          backupEncryptionConfig: S.optional(__S(144, __c18, 0)),
-          privateEndpointIds: S.optional(__S(160, __c20, 0)),
+          backupEncryptionConfig: S.optional(__S(168, __c21, 0)),
+          privateEndpointIds: S.optional(__S(184, __c23, 0)),
           privatePreviewTermsChecked: S.optional(S.Boolean),
           releaseChannel: S.optional(S.String),
           byocId: S.optional(S.String),
           hasTransparentDataEncryption: S.optional(S.Boolean),
-          endpoints: S.optional(__S(185, __c23, 1)),
+          endpoints: S.optional(__S(209, __c26, 1)),
           profile: S.optional(S.String),
           complianceType: S.optional(S.String),
-          tags: S.optional(__S(171, __c21, 3)),
+          tags: S.optional(__S(195, __c24, 3)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
         }).pipe(
@@ -1849,13 +1959,13 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          service: __S(176, __c22, 0),
+          service: __S(200, __c25, 0),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ServicePostResponse" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -1864,7 +1974,7 @@ function __c19(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          weekdays: __S(152, __c19, 0),
+          weekdays: __S(176, __c22, 0),
           startHourUtc: S.Number,
           endHourUtc: S.Number,
           autoscalingMode: S.String,
@@ -1878,7 +1988,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ScalingScheduleEntry" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1894,20 +2004,20 @@ function __c19(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(154, __c19, 2),
-          baseConfig: __S(155, __c19, 3),
+          entries: __S(178, __c22, 2),
+          baseConfig: __S(179, __c22, 3),
           activeEntryId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScalingSchedule" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1917,7 +2027,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "IpAccessListEntry" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(192, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1926,7 +2036,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ResourceTagsV1" });
     case 3:
-      return S.Array(__S(170, __c21, 2));
+      return S.Array(__S(194, __c24, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1937,7 +2047,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ServiceEndpoint" });
     case 5:
-      return S.Array(__S(172, __c21, 4));
+      return S.Array(__S(196, __c24, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1953,7 +2063,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CurrentScaling" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1964,7 +2074,7 @@ function __c22(j: number): any {
           region: S.optional(S.String),
           state: S.optional(S.String),
           clickhouseVersion: S.optional(S.String),
-          endpoints: S.optional(__S(173, __c21, 5)),
+          endpoints: S.optional(__S(197, __c24, 5)),
           tier: S.optional(S.String),
           minTotalMemoryGb: S.optional(S.Number),
           maxTotalMemoryGb: S.optional(S.Number),
@@ -1977,13 +2087,13 @@ function __c22(j: number): any {
           replicaMemoryGb: S.optional(S.Number),
           idleScaling: S.optional(S.Boolean),
           idleTimeoutMinutes: S.optional(S.Number),
-          ipAccessList: S.optional(__S(169, __c21, 1)),
+          ipAccessList: S.optional(__S(193, __c24, 1)),
           createdAt: S.optional(S.String),
           encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           encryptionAssumedRoleIdentifier: S.optional(S.String),
           iamRole: S.optional(S.String),
-          privateEndpointIds: S.optional(__S(160, __c20, 0)),
-          availablePrivateEndpointIds: S.optional(__S(160, __c20, 0)),
+          privateEndpointIds: S.optional(__S(184, __c23, 0)),
+          availablePrivateEndpointIds: S.optional(__S(184, __c23, 0)),
           dataWarehouseId: S.optional(S.String),
           isPrimary: S.optional(S.Boolean),
           isReadonly: S.optional(S.Boolean),
@@ -1994,16 +2104,16 @@ function __c22(j: number): any {
           transparentDataEncryptionKeyId: S.optional(S.String),
           encryptionRoleId: S.optional(S.String),
           complianceType: S.optional(S.String),
-          tags: S.optional(__S(171, __c21, 3)),
+          tags: S.optional(__S(195, __c24, 3)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
-          scalingSchedule: S.optional(__S(156, __c19, 4)),
-          currentScaling: __S(174, __c21, 6),
+          scalingSchedule: S.optional(__S(180, __c22, 4)),
+          currentScaling: __S(198, __c24, 6),
         }),
       ).annotate({ identifier: "Service" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2013,10 +2123,10 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ServiceEndpointChange" });
     case 1:
-      return S.Array(__S(184, __c23, 0));
+      return S.Array(__S(208, __c26, 0));
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2044,7 +2154,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "InstancePrivateEndpoint" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2061,7 +2171,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteScalingScheduleRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2072,7 +2182,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteScalingScheduleResponse" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2089,7 +2199,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteServiceRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

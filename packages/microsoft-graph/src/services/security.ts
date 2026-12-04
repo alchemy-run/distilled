@@ -22477,7 +22477,7 @@ export const computeInheritance: API.OperationMethod<
 }));
 
 export type ComputeRightsAndInheritanceError = MicrosoftGraphOpError;
-/** Invoke action computeRightsAndInheritance Computes the rights and inheritance for sensitivity labels based on the input content and labels. */
+/** Invoke action computeRightsAndInheritance Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements: */
 export const computeRightsAndInheritance: API.OperationMethod<
   ComputeRightsAndInheritanceRequest,
   ComputeRightsAndInheritanceResponse,
@@ -28815,7 +28815,7 @@ export const getReviewSetsQueriesCount: API.OperationMethod<
 }));
 
 export type GetRightsError = MicrosoftGraphOpError;
-/** Get usageRightsIncluded Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. */
+/** Get usageRightsIncluded Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements: */
 export const getRights: API.OperationMethod<
   GetRightsRequest,
   GetRightsResponse,
@@ -33140,7 +33140,7 @@ export const sublabelsComputeInheritance: API.OperationMethod<
 }));
 
 export type SublabelsComputeRightsAndInheritanceError = MicrosoftGraphOpError;
-/** Invoke action computeRightsAndInheritance Computes the rights and inheritance for sensitivity labels based on the input content and labels. */
+/** Invoke action computeRightsAndInheritance Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements: */
 export const sublabelsComputeRightsAndInheritance: API.OperationMethod<
   SublabelsComputeRightsAndInheritanceRequest,
   SublabelsComputeRightsAndInheritanceResponse,

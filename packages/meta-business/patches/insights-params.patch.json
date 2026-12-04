@@ -1,0 +1,85 @@
+{
+  "description": "Type the Insights edges' `metric`, `breakdown` and `period` the way the Graph API reads them. Graph reads a list parameter from a comma-separated value or a JSON array alike, but refuses a JSON array for a single-value parameter (`Param aggregation_period must be one of {DAY, TOTAL} - got \"[\\\"day\\\"]\"`, tried on 2026-12-02), so a list Meta documents as comma-separated is sent comma-delimited, which Graph reads whatever type it gives the parameter. Page and PagePost insights type `metric` as `list<Object>`; the edge takes metric names, as a comma-separated list (`metric=page_impressions,page_fans`, https://developers.facebook.com/docs/graph-api/reference/insights/), so the list holds strings and is sent comma-delimited. IGMedia, IGUser and IGUserForIGOnlyAPI insights take `metric` and `breakdown` as comma-separated lists (`metric=reach,likes`, https://developers.facebook.com/docs/instagram-platform/api-reference/instagram-user/insights, https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights), so both are sent comma-delimited. They type `period` as a list; the endpoints take one period (`period=day`), so `period` is the enum itself. IGUserForIGOnlyAPI insights answer like IGUser's, with `total_value` when `metric_type=total_value` (`\"total_value\": { \"value\": 123 }`), so their data is InstagramInsightsResult; InsightsResult has no `total_value`, which decoding would drop. An insight's `value` (InsightsValue, InstagramInsightsValue) is any JSON value, not an object: Meta answers a number for most metrics (`\"values\": [{ \"value\": 37, \"end_time\": \"2026-11-30T08:00:00+0000\" }]` in the Insights reference's example, https://developers.facebook.com/docs/graph-api/reference/insights/, and `\"values\": [{ \"value\": 0 }]` for Instagram media insights, https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights) and an object for a breakdown metric (`page_fans_country`: `{ \"US\": 10 }`). Typed as a map, every numeric insight fails response validation, so `value` is a document.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListPageInsightsRequestMetricList/member/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListPageInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListPagePostInsightsRequestMetricList/member/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListPagePostInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListIGUserInsightsRequest/members/period/target",
+      "value": "com.meta.business#ShadowiguserinsightsPeriodEnumParam"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListIGUserForIGOnlyAPIInsightsRequest/members/period/target",
+      "value": "com.meta.business#UserinsightsPeriodEnumParam"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListIGMediaInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListIGMediaInsightsRequest/members/breakdown/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListIGUserInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListIGUserInsightsRequest/members/breakdown/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListIGUserForIGOnlyAPIInsightsRequest/members/metric/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.meta.business#ListIGUserForIGOnlyAPIInsightsRequest/members/breakdown/traits/com.meta.business#commaDelimited",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListIGMediaInsightsRequest/members/period/target",
+      "value": "com.meta.business#ShadowigmediainsightsPeriodEnumParam"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#ListIGUserForIGOnlyAPIInsightsResponseDataList/member/target",
+      "value": "com.meta.business#InstagramInsightsResult"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#InsightsValue/members/value/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.meta.business#InstagramInsightsValue/members/value/target",
+      "value": "smithy.api#Document"
+    }
+  ]
+}

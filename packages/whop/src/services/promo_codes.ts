@@ -253,6 +253,7 @@ export interface PromoCode {
   /** Memberships that used the promo code. */
   uses: number;
 }
+/** Defaults to the currency of the account's country, or `usd`. */
 export type CreatePromoCodeRequestBaseCurrency =
   | "usd"
   | "sgd"
@@ -349,19 +350,21 @@ export type CreatePromoCodeRequestPromoType = "percentage" | "flat_amount";
 export type CreatePromoCodeRequestVariantIdsList = Array<string>;
 export interface CreatePromoCodeRequest {
   account_id: string;
-  /** The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00). */
+  /** The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00). */
   amount_off: number;
-  base_currency: CreatePromoCodeRequestBaseCurrency | (string & {});
+  /** Defaults to the currency of the account's country, or `usd`. */
+  base_currency?: CreatePromoCodeRequestBaseCurrency | (string & {}) | undefined;
   churned_users_only?: boolean | undefined;
   /** The code customers enter at checkout. Stored lowercase. */
   code: string;
   existing_memberships_only?: boolean | undefined;
   expires_at?: string | null | undefined;
-  new_users_only: boolean;
+  /** Defaults to false. */
+  new_users_only?: boolean | undefined;
   one_per_customer?: boolean | undefined;
   product_id?: string | null | undefined;
-  /** How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. */
-  promo_duration_months: number;
+  /** How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0. */
+  promo_duration_months?: number | undefined;
   promo_type: CreatePromoCodeRequestPromoType | (string & {});
   /** How many times the code can be used. Required unless `unlimited_stock` is true. */
   stock?: number | null | undefined;
@@ -808,15 +811,15 @@ function __c4(j: number): any {
         S.Struct({
           account_id: S.String,
           amount_off: S.Number,
-          base_currency: S.String,
+          base_currency: S.optional(S.String),
           churned_users_only: S.optional(S.Boolean),
           code: S.String,
           existing_memberships_only: S.optional(S.Boolean),
           expires_at: S.optional(S.NullOr(S.String)),
-          new_users_only: S.Boolean,
+          new_users_only: S.optional(S.Boolean),
           one_per_customer: S.optional(S.Boolean),
           product_id: S.optional(S.NullOr(S.String)),
-          promo_duration_months: S.Number,
+          promo_duration_months: S.optional(S.Number),
           promo_type: S.String,
           stock: S.optional(S.NullOr(S.Number)),
           unlimited_stock: S.optional(S.Boolean),

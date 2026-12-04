@@ -55,7 +55,7 @@ export class Conflict
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(4, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
           S.String,
         ]),
       ),
@@ -91,6 +91,22 @@ export class NotFound
   declare readonly body?: NotFoundErrorResponse | GenericErrorResponse | string;
 }
 
+export interface TeamMappingRow {
+  /** Name of the organization in STACKIT Git. */
+  organization: string;
+  /** Name of the team within the organization. */
+  team: string;
+}
+/** Team mapping rows for this group. */
+export type GroupDefinitionTeamMappingsList = Array<TeamMappingRow>;
+export interface GroupDefinition {
+  /** Identity provider group identifier. */
+  group: string;
+  /** Team mapping rows for this group. */
+  team_mappings?: GroupDefinitionTeamMappingsList | undefined;
+}
+/** Group definitions mapping IdP groups to STACKIT Git teams. */
+export type CreateAuthenticationRequestGroupsList = Array<GroupDefinition>;
 export interface CreateAuthenticationRequest {
   /** Project identifier. */
   projectId: string;
@@ -98,10 +114,16 @@ export interface CreateAuthenticationRequest {
   instanceId: string;
   /** The well-known configuration url to use for this authentication definition. */
   auto_discover_url: string;
+  /** Whether to automatically remove users from teams when group membership is revoked. */
+  auto_team_removal?: boolean | undefined;
   /** The IDP client id to use. */
   client_id: string;
   /** The IDP client secret to use. */
   client_secret: string | Redacted.Redacted<string>;
+  /** The name of the JWT claim used to identify group memberships. Must be set together with groups. */
+  group_claim_name?: string | undefined;
+  /** Group definitions mapping IdP groups to STACKIT Git teams. */
+  groups?: CreateAuthenticationRequestGroupsList | undefined;
   /** The url of the icon to use for this authentication definition. */
   icon_url?: string | undefined;
   /** The name to identify an authentication definition associated with a STACKIT Git instance. */
@@ -111,16 +133,24 @@ export interface CreateAuthenticationRequest {
   /** Scopes defines the OIDC scopes to request. */
   scopes?: string | undefined;
 }
+/** Effective group definitions mapping IdP groups to STACKIT Git teams. */
+export type AuthenticationGroupsList = Array<GroupDefinition>;
 /** The current status of the authentication definition. */
 export type AuthenticationStatus = "Creating" | "Updating" | "Deleting" | "Ready" | "Error";
 /** Describes an authentication definition associated to a STACKIT Git instance. The provider type will be an openidConnect type. */
 export interface Authentication {
   /** The well-known configuration url to use for this authentication definition. */
   auto_discover_url: string;
+  /** Whether to automatically remove users from teams when group membership is revoked. */
+  auto_team_removal?: boolean | undefined;
   /** The IDP client id to use. */
   client_id: string;
   /** The date and time the creation of the authentication definition was triggered. */
   created_at: string;
+  /** The name of the JWT claim used to identify group memberships. */
+  group_claim_name?: string | undefined;
+  /** Effective group definitions mapping IdP groups to STACKIT Git teams. */
+  groups?: AuthenticationGroupsList | undefined;
   /** The url of the icon to use for this authentication definition. */
   icon_url: string;
   /** An auto generated unique uuid which identifies the authentication definition in STACKIT Git instances. */
@@ -211,15 +241,17 @@ export interface Instance {
   /** The current version of STACKIT Git deployed to the instance. */
   version: string;
 }
-export type CreateRunnerRequestLabelsList = Array<string>;
-export interface CreateRunnerRequest {
+export type CreateOrganizationRunnerRequestLabelsList = Array<string>;
+export interface CreateOrganizationRunnerRequest {
   /** Project identifier. */
   projectId: string;
   /** Instance identifier. */
   instanceId: string;
+  /** Organization name. */
+  org: string;
   /** The runner's job family name. */
   familyName?: string | undefined;
-  labels: CreateRunnerRequestLabelsList;
+  labels: CreateOrganizationRunnerRequestLabelsList;
 }
 export type RunnerLabelsList = Array<string>;
 /** Describes a runner associated to a STACKIT Git instance. */
@@ -229,8 +261,20 @@ export interface Runner {
   familyName?: string | undefined;
   id: string;
   labels: RunnerLabelsList;
+  /** Forgejo organization name (slug, matching `Organization.name`) the runner is scoped to; omitted for global runners. Must not contain `..` or spaces. */
+  organization?: string | undefined;
   /** The current status of the runner. */
   status: string;
+}
+export type CreateRunnerRequestLabelsList = Array<string>;
+export interface CreateRunnerRequest {
+  /** Project identifier. */
+  projectId: string;
+  /** Instance identifier. */
+  instanceId: string;
+  /** The runner's job family name. */
+  familyName?: string | undefined;
+  labels: CreateRunnerRequestLabelsList;
 }
 export interface CreateUserRequest {
   /** Project identifier. */
@@ -275,6 +319,17 @@ export interface DeleteInstanceRequest {
   instanceId: string;
 }
 export interface DeleteInstanceResponse {}
+export interface DeleteOrganizationRunnerRequest {
+  /** Project identifier. */
+  projectId: string;
+  /** Instance identifier. */
+  instanceId: string;
+  /** Organization name. */
+  org: string;
+  /** The UUID of the STACKIT Git Runner. */
+  runnerId: string;
+}
+export interface DeleteOrganizationRunnerResponse {}
 export interface DeleteRunnerRequest {
   /** Project identifier. */
   projectId: string;
@@ -498,6 +553,8 @@ export type RunnerListItemsList = Array<Runner>;
 export interface RunnerList {
   items: RunnerListItemsList;
 }
+/** Group definitions mapping IdP groups to STACKIT Git teams. */
+export type PatchAuthenticationRequestGroupsList = Array<GroupDefinition>;
 export interface PatchAuthenticationRequest {
   /** Project identifier. */
   projectId: string;
@@ -507,10 +564,16 @@ export interface PatchAuthenticationRequest {
   authenticationId: string;
   /** The well-known configuration url to use for this authentication definition. */
   auto_discover_url?: string | undefined;
+  /** Whether to automatically remove users from teams when group membership is revoked. */
+  auto_team_removal?: boolean | undefined;
   /** The IDP client id to use. */
   client_id?: string | undefined;
   /** The IDP client secret to use. */
   client_secret?: string | Redacted.Redacted<string> | undefined;
+  /** The name of the JWT claim used to identify group memberships. Must be set together with groups. */
+  group_claim_name?: string | undefined;
+  /** Group definitions mapping IdP groups to STACKIT Git teams. */
+  groups?: PatchAuthenticationRequestGroupsList | undefined;
   /** The url of the icon to use for this authentication definition. */
   icon_url?: string | undefined;
   /** The Oauth2 provider to use. */
@@ -582,8 +645,8 @@ export const createAuthentication: API.OperationMethod<
   CreateAuthenticationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<CreateAuthenticationRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<Authentication>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateAuthenticationRequest>,
+  output: __S(196, __c24, 4) as any as S.Schema<Authentication>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -600,8 +663,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(99, __c24, 3) as any as S.Schema<Instance>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(211, __c26, 3) as any as S.Schema<Instance>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -610,7 +673,25 @@ export const createInstance: API.OperationMethod<
   span: "CreateInstance",
 }));
 
-export type CreateRunnerError = BadRequest | Conflict | StackitOpError;
+export type CreateOrganizationRunnerError = BadRequest | NotFound | Conflict | StackitOpError;
+/** Create an organization-scoped runner associated to this instance. Creates a runner scoped to a Forgejo organization within this STACKIT Git instance. */
+export const createOrganizationRunner: API.OperationMethod<
+  CreateOrganizationRunnerRequest,
+  Runner,
+  CreateOrganizationRunnerError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(216, __c27, 0) as any as S.Schema<CreateOrganizationRunnerRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<Runner>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOrganizationRunner",
+}));
+
+export type CreateRunnerError = BadRequest | NotFound | Conflict | StackitOpError;
 /** Create the runner associated to this instance. Creates a runner associated to this STACKIT Git instance. */
 export const createRunner: API.OperationMethod<
   CreateRunnerRequest,
@@ -618,9 +699,9 @@ export const createRunner: API.OperationMethod<
   CreateRunnerError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<CreateRunnerRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<Runner>,
-  errors: [BadRequest, Conflict],
+  input: __S(232, __c29, 0) as any as S.Schema<CreateRunnerRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<Runner>,
+  errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
@@ -636,8 +717,8 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<User>,
+  input: __S(240, __c30, 0) as any as S.Schema<CreateUserRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<User>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -654,8 +735,8 @@ export const deleteAuthentication: API.OperationMethod<
   DeleteAuthenticationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<DeleteAuthenticationRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<DeleteAuthenticationResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DeleteAuthenticationRequest>,
+  output: __S(264, __c33, 0) as any as S.Schema<DeleteAuthenticationResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -672,14 +753,32 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<DeleteInstanceResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(264, __c33, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteInstance",
+}));
+
+export type DeleteOrganizationRunnerError = BadRequest | NotFound | StackitOpError;
+/** Delete Organization Runner. Deletes the organization-scoped runner associated to this STACKIT Git instance and destroys all associated data. */
+export const deleteOrganizationRunner: API.OperationMethod<
+  DeleteOrganizationRunnerRequest,
+  DeleteOrganizationRunnerResponse,
+  DeleteOrganizationRunnerError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteOrganizationRunnerRequest>,
+  output: __S(264, __c33, 0) as any as S.Schema<DeleteOrganizationRunnerResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteOrganizationRunner",
 }));
 
 export type DeleteRunnerError = BadRequest | NotFound | StackitOpError;
@@ -690,8 +789,8 @@ export const deleteRunner: API.OperationMethod<
   DeleteRunnerError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<DeleteRunnerRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<DeleteRunnerResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteRunnerRequest>,
+  output: __S(264, __c33, 0) as any as S.Schema<DeleteRunnerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -708,8 +807,8 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<DeleteUserResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(264, __c33, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -726,8 +825,8 @@ export const getAuthentication: API.OperationMethod<
   GetAuthenticationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetAuthenticationRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<Authentication>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetAuthenticationRequest>,
+  output: __S(196, __c24, 4) as any as S.Schema<Authentication>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -744,8 +843,8 @@ export const getInstance: API.OperationMethod<
   GetInstanceError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(99, __c24, 3) as any as S.Schema<Instance>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetInstanceRequest>,
+  output: __S(211, __c26, 3) as any as S.Schema<Instance>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -762,8 +861,8 @@ export const getOrganizations: API.OperationMethod<
   GetOrganizationsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetOrganizationsRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<ListOrganizations>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetOrganizationsRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<ListOrganizations>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -780,8 +879,8 @@ export const getOrganizationTeams: API.OperationMethod<
   GetOrganizationTeamsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetOrganizationTeamsRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<ListOrganizationTeams>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetOrganizationTeamsRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<ListOrganizationTeams>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -798,8 +897,8 @@ export const getRunner: API.OperationMethod<
   GetRunnerError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetRunnerRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<Runner>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetRunnerRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<Runner>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -816,8 +915,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<GetUserResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(264, __c33, 0) as any as S.Schema<GetUserResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -834,8 +933,8 @@ export const getUsers: API.OperationMethod<
   GetUsersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetUsersRequest>,
-  output: __S(42, __c10, 2) as any as S.Schema<ListUsers>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetUsersRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<ListUsers>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -852,8 +951,8 @@ export const listAuthentication: API.OperationMethod<
   ListAuthenticationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<ListAuthenticationRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<AuthenticationList>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListAuthenticationRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<AuthenticationList>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -870,8 +969,8 @@ export const listFlavors2: API.OperationMethod<
   ListFlavors2Error,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<ListFlavorsRequest>,
-  output: __S(51, __c12, 3) as any as S.Schema<ListFlavors>,
+  input: __S(112, __c14, 0) as any as S.Schema<ListFlavorsRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<ListFlavors>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -888,8 +987,8 @@ export const listInstances2: API.OperationMethod<
   ListInstances2Error,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ListInstancesRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<ListInstances>,
+  input: __S(120, __c15, 0) as any as S.Schema<ListInstancesRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<ListInstances>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -906,8 +1005,8 @@ export const listRunnerFamilies: API.OperationMethod<
   ListRunnerFamiliesError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<ListRunnerFamiliesRequest>,
-  output: __S(59, __c14, 3) as any as S.Schema<RunnerFamilyList>,
+  input: __S(128, __c16, 0) as any as S.Schema<ListRunnerFamiliesRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<RunnerFamilyList>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -924,8 +1023,8 @@ export const listRunnerRuntimes: API.OperationMethod<
   ListRunnerRuntimesError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<ListRunnerRuntimesRequest>,
-  output: __S(63, __c15, 3) as any as S.Schema<RunnerRuntimeList>,
+  input: __S(136, __c17, 0) as any as S.Schema<ListRunnerRuntimesRequest>,
+  output: __S(139, __c17, 3) as any as S.Schema<RunnerRuntimeList>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -942,8 +1041,8 @@ export const listRunners: API.OperationMethod<
   ListRunnersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<ListRunnersRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<RunnerList>,
+  input: __S(144, __c18, 0) as any as S.Schema<ListRunnersRequest>,
+  output: __S(146, __c18, 2) as any as S.Schema<RunnerList>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -960,8 +1059,8 @@ export const patchAuthentication: API.OperationMethod<
   PatchAuthenticationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<PatchAuthenticationRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<Authentication>,
+  input: __S(152, __c19, 0) as any as S.Schema<PatchAuthenticationRequest>,
+  output: __S(196, __c24, 4) as any as S.Schema<Authentication>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -978,8 +1077,8 @@ export const patchInstance: API.OperationMethod<
   PatchInstanceError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<PatchInstanceRequest>,
-  output: __S(99, __c24, 3) as any as S.Schema<Instance>,
+  input: __S(160, __c20, 0) as any as S.Schema<PatchInstanceRequest>,
+  output: __S(211, __c26, 3) as any as S.Schema<Instance>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -996,8 +1095,8 @@ export const patchRunner: API.OperationMethod<
   PatchRunnerError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<PatchRunnerRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<Runner>,
+  input: __S(168, __c21, 0) as any as S.Schema<PatchRunnerRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<Runner>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1014,8 +1113,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(112, __c28, 0) as any as S.Schema<User>,
+  input: __S(176, __c22, 0) as any as S.Schema<UpdateUserRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<User>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1062,6 +1161,45 @@ function __c2(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
+          org: S.String.pipe(T.Label()),
+          runnerId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/runners/{runnerId}",
+            code: 200,
+            baseUrl: "https://git.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationRunnerRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          instanceId: S.String.pipe(T.Label()),
+          runnerId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}",
+            code: 200,
+            baseUrl: "https://git.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRunnerRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          instanceId: S.String.pipe(T.Label()),
           username: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1074,7 +1212,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1093,7 +1231,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetAuthenticationRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1111,7 +1249,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetInstanceRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1133,13 +1271,13 @@ function __c5(j: number): any {
         S.Struct({
           itemsCount: S.Number,
           offset: S.Number,
-          organizations: __S(25, __c6, 1),
+          organizations: __S(65, __c8, 1),
           totalPages: S.Number,
         }),
       ).annotate({ identifier: "ListOrganizations" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1148,10 +1286,10 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "Organization" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(64, __c8, 0));
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1174,13 +1312,13 @@ function __c7(j: number): any {
         S.Struct({
           itemsCount: S.Number,
           offset: S.Number,
-          teams: __S(25, __c6, 1),
+          teams: __S(65, __c8, 1),
           totalPages: S.Number,
         }),
       ).annotate({ identifier: "ListOrganizationTeams" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1199,7 +1337,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetRunnerRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1218,7 +1356,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1236,19 +1374,19 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "GetUsersRequest" });
     case 1:
-      return S.Array(__S(112, __c28, 0));
+      return S.Array(__S(248, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           itemsCount: S.Number,
           offset: S.Number,
           totalPages: S.Number,
-          users: __S(41, __c10, 1),
+          users: __S(97, __c12, 1),
         }),
       ).annotate({ identifier: "ListUsers" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1265,16 +1403,16 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListAuthenticationRequest" });
     case 1:
-      return S.Array(__S(88, __c22, 0));
+      return S.Array(__S(196, __c24, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authentication: __S(45, __c11, 1),
+          authentication: __S(105, __c13, 1),
         }),
       ).annotate({ identifier: "AuthenticationList" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1300,16 +1438,16 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "Flavor" });
     case 2:
-      return S.Array(__S(49, __c12, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          flavors: __S(50, __c12, 2),
+          flavors: __S(114, __c14, 2),
         }),
       ).annotate({ identifier: "ListFlavors" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1325,16 +1463,16 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListInstancesRequest" });
     case 1:
-      return S.Array(__S(99, __c24, 3));
+      return S.Array(__S(211, __c26, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: __S(53, __c13, 1),
+          instances: __S(121, __c15, 1),
         }),
       ).annotate({ identifier: "ListInstances" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1362,16 +1500,16 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "RunnerFamily" });
     case 2:
-      return S.Array(__S(57, __c14, 1));
+      return S.Array(__S(129, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(58, __c14, 2),
+          items: __S(130, __c16, 2),
         }),
       ).annotate({ identifier: "RunnerFamilyList" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1398,16 +1536,16 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "RunnerRuntime" });
     case 2:
-      return S.Array(__S(61, __c15, 1));
+      return S.Array(__S(137, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(62, __c15, 2),
+          items: __S(138, __c17, 2),
         }),
       ).annotate({ identifier: "RunnerRuntimeList" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1424,16 +1562,16 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListRunnersRequest" });
     case 1:
-      return S.Array(__S(104, __c26, 0));
+      return S.Array(__S(224, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(65, __c16, 1),
+          items: __S(145, __c18, 1),
         }),
       ).annotate({ identifier: "RunnerList" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1442,8 +1580,11 @@ function __c17(j: number): any {
           instanceId: S.String.pipe(T.Label()),
           authenticationId: S.String.pipe(T.Label()),
           auto_discover_url: S.optional(S.String),
+          auto_team_removal: S.optional(S.Boolean),
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          group_claim_name: S.optional(S.String),
+          groups: S.optional(__S(195, __c24, 3)),
           icon_url: S.optional(S.String),
           provider: S.optional(S.String),
           scopes: S.optional(S.String),
@@ -1458,7 +1599,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "PatchAuthenticationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1467,8 +1608,8 @@ function __c18(j: number): any {
           instanceId: S.String.pipe(T.Label()),
           acl: S.optional(S.NullOr(__S(0, __c0, 0))),
           admin_login: S.optional(S.Boolean),
-          feature_toggle: S.optional(__S(97, __c24, 1)),
-          labels: S.optional(__S(98, __c24, 2)),
+          feature_toggle: S.optional(__S(209, __c26, 1)),
+          labels: S.optional(__S(210, __c26, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1480,7 +1621,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PatchInstanceRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1501,7 +1642,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PatchRunnerRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1523,7 +1664,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1531,8 +1672,11 @@ function __c21(j: number): any {
           projectId: S.String.pipe(T.Label()),
           instanceId: S.String.pipe(T.Label()),
           auto_discover_url: S.String,
+          auto_team_removal: S.optional(S.Boolean),
           client_id: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
+          group_claim_name: S.optional(S.String),
+          groups: S.optional(__S(195, __c24, 3)),
           icon_url: S.optional(S.String),
           name: S.String,
           provider: S.optional(S.String),
@@ -1548,14 +1692,35 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          organization: S.String,
+          team: S.String,
+        }),
+      ).annotate({ identifier: "TeamMappingRow" });
+    case 1:
+      return S.Array(__S(192, __c24, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          group: S.String,
+          team_mappings: S.optional(__S(193, __c24, 1)),
+        }),
+      ).annotate({ identifier: "GroupDefinition" });
+    case 3:
+      return S.Array(__S(194, __c24, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           auto_discover_url: S.String,
+          auto_team_removal: S.optional(S.Boolean),
           client_id: S.String,
           created_at: S.String,
+          group_claim_name: S.optional(S.String),
+          groups: S.optional(__S(195, __c24, 3)),
           icon_url: S.String,
           id: S.String,
           name: S.String,
@@ -1567,7 +1732,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "Authentication" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1587,7 +1752,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateInstanceRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1601,7 +1766,7 @@ function __c24(j: number): any {
         S.Struct({
           default_email_notifications: S.optional(S.NullOr(S.String)),
           enable_local_login: S.optional(S.NullOr(S.Boolean)),
-          pipelines: S.optional(__S(96, __c24, 0)),
+          pipelines: S.optional(__S(208, __c26, 0)),
         }),
       ).annotate({ identifier: "FeatureToggle" });
     case 2:
@@ -1614,10 +1779,10 @@ function __c24(j: number): any {
           consumed_disk: S.String,
           consumed_object_storage: S.String,
           created: S.String,
-          feature_toggle: __S(97, __c24, 1),
+          feature_toggle: __S(209, __c26, 1),
           flavor: S.String,
           id: S.String,
-          labels: S.optional(__S(98, __c24, 2)),
+          labels: S.optional(__S(210, __c26, 2)),
           name: S.String,
           state: S.String,
           url: S.String,
@@ -1626,7 +1791,43 @@ function __c24(j: number): any {
       ).annotate({ identifier: "Instance" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          instanceId: S.String.pipe(T.Label()),
+          org: S.String.pipe(T.Label()),
+          familyName: S.optional(S.String),
+          labels: __S(0, __c0, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/runners",
+            code: 200,
+            baseUrl: "https://git.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationRunnerRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.String,
+          familyName: S.optional(S.String),
+          id: S.String,
+          labels: __S(0, __c0, 0),
+          organization: S.optional(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "Runner" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1646,21 +1847,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateRunnerRequest" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          created_at: S.String,
-          familyName: S.optional(S.String),
-          id: S.String,
-          labels: __S(0, __c0, 0),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "Runner" });
-  }
-}
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1683,7 +1870,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateUserRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1696,7 +1883,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1715,13 +1902,13 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAuthenticationResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1737,25 +1924,6 @@ function __c31(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteInstanceRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          instanceId: S.String.pipe(T.Label()),
-          runnerId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}",
-            code: 200,
-            baseUrl: "https://git.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRunnerRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

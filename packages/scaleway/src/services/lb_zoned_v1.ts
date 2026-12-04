@@ -864,7 +864,7 @@ export interface DeleteLbRequest {
   zone?: DeleteLbRequestZone | (string & {}) | undefined;
   /** ID of the Load Balancer to delete. */
   lb_id: string;
-  /** Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. */
+  /** Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless. */
   release_ip: boolean;
 }
 export interface DeleteLbResponse {}

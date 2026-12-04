@@ -2114,6 +2114,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -2222,6 +2223,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -7458,6 +7461,7 @@ export type IntegrationKind =
   | "google-pubsub"
   | "google-cloud-service-account"
   | "google-cloud-storage"
+  | "google-admob"
   | "google-ads"
   | "google-analytics"
   | "google-calendar"
@@ -7499,6 +7503,7 @@ export type IntegrationKind =
   | "s3-compatible"
   | "snowflake"
   | "motherduck"
+  | "notion"
   | "youtube-analytics"
   | "twitter-ads";
 export interface ErrorTrackingExternalReferenceIntegration {
@@ -12593,7 +12598,7 @@ export interface MinimalHedgehogConfig {
   skin?: HedgehogActorSkinOption | (string & {}) | null | undefined;
   use_as_profile?: boolean | undefined;
 }
-export type Type = "human" | "service_account";
+export type UserTypeEnumApi = "human" | "service_account";
 export interface UserBasicType {
   distinct_id?: string | undefined;
   email?: string | undefined;
@@ -12603,7 +12608,7 @@ export interface UserBasicType {
   is_email_verified?: unknown | undefined;
   last_name?: string | null | undefined;
   role_at_organization?: string | null | undefined;
-  type?: Type | (string & {}) | null | undefined;
+  type?: UserTypeEnumApi | (string & {}) | null | undefined;
   uuid?: string | undefined;
 }
 export type FeatureFlagGroupTypePropertiesItem =
@@ -12742,7 +12747,8 @@ export type ExperimentExposureHealthFindingActionKind =
   | "edit_exposure_criteria"
   | "adjust_distribution"
   | "use_first_seen_variant"
-  | "move_start_date";
+  | "move_start_date"
+  | "show_setup_code";
 /** The actions that fix the problem, in order of preference. */
 export type ExperimentExposureHealthFindingActionsList = Array<
   ExperimentExposureHealthFindingActionKind | (string & {})

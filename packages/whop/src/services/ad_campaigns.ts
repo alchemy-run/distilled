@@ -92,6 +92,26 @@ export interface StorefrontAccount {
   /** Account display name. */
   title: string;
 }
+/** The kind of certified business. */
+export type AdsCertificationBusinessType =
+  | "online_pharmacy"
+  | "pharmaceutical_manufacturer"
+  | "telehealth_provider";
+/** The certification, such as `prescription_drug_ads` for a LegitScript certification. */
+export type AdsCertificationCertificationType = "prescription_drug_ads";
+export type AdsCertificationCountriesList = Array<string>;
+export interface AdsCertification {
+  /** The business name on the certification. */
+  business_name: string | null;
+  /** The kind of certified business. */
+  business_type: AdsCertificationBusinessType | null;
+  /** The certification, such as `prescription_drug_ads` for a LegitScript certification. */
+  certification_type: AdsCertificationCertificationType;
+  countries: AdsCertificationCountriesList;
+  /** The LegitScript-certified website. Every ad on the account links to this domain. */
+  url: string | null;
+}
+export type AdCampaignAccountAdsCertificationsList = Array<AdsCertification>;
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). */
 export type AdCampaignBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
@@ -164,6 +184,7 @@ export type AdCampaignStatus =
 export interface AdCampaign {
   /** The business running this campaign, with the name and logo its ads show. */
   account: StorefrontAccount | null;
+  account_ads_certifications: AdCampaignAccountAdsCertificationsList;
   /** USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   added_to_cart_value: number;
   /** Whop pixel-attributed add-to-cart events, last-click. */
@@ -505,7 +526,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type ClaimAdCampaignError = Conflict | WhopOpError;
-/** Claim an Ad Campaign Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active advertiser-supplier program access. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour. */
+/** Claim an Ad Campaign Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active access to the open advertising supply protocol. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour. */
 export const claimAdCampaign: API.OperationMethod<
   ClaimAdCampaignRequest,
   AdCampaign,
@@ -513,7 +534,7 @@ export const claimAdCampaign: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<ClaimAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  output: __S(39, __c4, 7) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -531,7 +552,7 @@ export const createAdCampaign: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<CreateAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  output: __S(39, __c4, 7) as any as S.Schema<AdCampaign>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -585,7 +606,7 @@ export const getAdCampaign: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<GetAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  output: __S(39, __c4, 7) as any as S.Schema<AdCampaign>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -633,7 +654,7 @@ export const pauseAdCampaign: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<PauseAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  output: __S(39, __c4, 7) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -643,7 +664,7 @@ export const pauseAdCampaign: API.OperationMethod<
 }));
 
 export type UnpauseAdCampaignError = Conflict | WhopOpError;
-/** Unpause an Ad Campaign Resumes a paused ad campaign. Requires an ads payment method on the account. */
+/** Unpause an Ad Campaign Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account. */
 export const unpauseAdCampaign: API.OperationMethod<
   UnpauseAdCampaignRequest,
   AdCampaign,
@@ -651,7 +672,7 @@ export const unpauseAdCampaign: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  output: __S(39, __c4, 7) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -669,7 +690,7 @@ export const updateAdCampaign: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<UpdateAdCampaignRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<AdCampaign>,
+  output: __S(39, __c4, 7) as any as S.Schema<AdCampaign>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -723,7 +744,7 @@ function __c2(j: number): any {
           campaign_type: S.optional(S.String),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
-          special_ad_categories: S.optional(__S(35, __c4, 3)),
+          special_ad_categories: S.optional(__S(38, __c4, 6)),
           starts_at: S.optional(S.String),
           status: S.optional(S.String),
           title: S.optional(S.String),
@@ -757,6 +778,20 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "StorefrontAccount" });
     case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          business_name: S.NullOr(S.String),
+          business_type: S.NullOr(S.String),
+          certification_type: S.String,
+          countries: __S(33, __c4, 1),
+          url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AdsCertification" });
+    case 3:
+      return S.Array(__S(34, __c4, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
@@ -767,14 +802,15 @@ function __c4(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "AdPlatformIssue" });
-    case 2:
-      return S.Array(__S(33, __c4, 1));
-    case 3:
+    case 5:
+      return S.Array(__S(36, __c4, 4));
+    case 6:
       return S.Array(S.String);
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(__S(32, __c4, 0)),
+          account_ads_certifications: __S(35, __c4, 3),
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
           budget_amount: S.NullOr(S.Number),
@@ -811,7 +847,7 @@ function __c4(j: number): any {
           frequency: S.NullOr(S.Number),
           id: S.String,
           impressions: S.Number,
-          issues: __S(34, __c4, 2),
+          issues: __S(37, __c4, 5),
           lead_value: S.Number,
           leads: S.Number,
           link_clicks: S.Number,
@@ -825,7 +861,7 @@ function __c4(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
-          special_ad_categories: __S(35, __c4, 3),
+          special_ad_categories: __S(38, __c4, 6),
           spend: S.Number,
           spend_currency: S.NullOr(S.String),
           starts_at: S.NullOr(S.String),
@@ -858,7 +894,7 @@ function __c5(j: number): any {
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
           objective: S.String,
-          special_ad_categories: S.optional(__S(35, __c4, 3)),
+          special_ad_categories: S.optional(__S(38, __c4, 6)),
           starts_at: S.optional(S.String),
           title: S.String,
           idempotency_key: S.optional(
@@ -908,7 +944,7 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(36, __c4, 4));
+      return S.Array(__S(39, __c4, 7));
   }
 }
 function __c9(j: number): any {

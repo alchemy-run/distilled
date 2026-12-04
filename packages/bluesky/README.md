@@ -88,6 +88,41 @@ yield* Repo.createRecord({
 });
 ```
 
+Bluesky's video service (`https://video.bsky.app`) takes video uploads with
+a service-auth token for the account's PDS. The SDK does not route there by
+itself yet, so give the video calls their own `Credentials`:
+
+```ts
+import * as Redacted from "effect/Redacted";
+import * as Video from "@distilled.cloud/bluesky/bsky-video";
+
+const session = yield* Effect.flatten(Bluesky.Credentials);
+const { token } = yield* Server.getServiceAuth({
+  aud: `did:web:${new URL(session.service).host}`,
+  lxm: "com.atproto.repo.uploadBlob",
+  exp: Math.floor(Date.now() / 1000) + 30 * 60,
+});
+const videoService = Effect.provideService(
+  Bluesky.Credentials,
+  Effect.succeed({
+    service: "https://video.bsky.app",
+    accessJwt: Redacted.isRedacted(token) ? token : Redacted.make(token),
+  }),
+);
+const { jobId } = yield* Video.uploadVideo({
+  did: session.did!,
+  name: "clip.mp4",
+  body: bytes,
+  contentType: "video/mp4",
+}).pipe(
+  // The service processed this video before: poll that job.
+  Effect.catchTag("AlreadyExists", (e) => Effect.succeed({ jobId: e.jobId })),
+  videoService,
+);
+const { jobStatus } = yield* Video.getJobStatus({ jobId }).pipe(videoService);
+// Poll until jobStatus.blob is set, then embed it as app.bsky.embed.video.
+```
+
 `chat-*` calls carry `atproto-proxy: did:web:api.bsky.chat#bsky_chat`, so
 the PDS forwards them to Bluesky's chat service. Name another service for a
 scope with `Effect.provide(Bluesky.atprotoProxy("did:plc:…#atproto_labeler"))`
@@ -110,6 +145,5 @@ is core's class for the status (`BadRequest`, `Unauthorized`,
 
 - `subscription` methods (`com.atproto.sync.subscribeRepos`,
   `subscribeLabels`, ...) are WebSocket event streams and are not generated.
-- `app.bsky.video.uploadVideo` is generated, but Bluesky serves it from
-  `video.bsky.app` with a service-auth token from
-  `com.atproto.server.getServiceAuth`; the SDK does not route it there.
+- The SDK does not route the `app.bsky.video.*` calls to `video.bsky.app`
+  or mint their service-auth token itself; see the video upload above.

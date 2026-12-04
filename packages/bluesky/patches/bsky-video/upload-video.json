@@ -1,0 +1,126 @@
+{
+  "description": "Model app.bsky.video.uploadVideo as Bluesky's video service answers it. (1) The `did` and `name` query parameters: Bluesky's video tutorial (https://docs.bsky.app/docs/tutorials/video, bluesky-social/bsky-docs docs/tutorials/video.mdx at 7d638ba) posts to `https://video.bsky.app/xrpc/app.bsky.video.uploadVideo` with `uploadUrl.searchParams.append(\"did\", userAgent.session!.did)` and `uploadUrl.searchParams.append(\"name\", ...)`, and the official app does the same (bluesky-social/social-app src/lib/media/video/upload.web.ts at cf2684b, `createVideoEndpointUrl('/xrpc/app.bsky.video.uploadVideo', { did, name })`); the Lexicon declares no parameters. (2) The response is the job status itself, not `{ jobStatus }`: the tutorial reads `(await uploadResponse.json()) as AppBskyVideoDefs.JobStatus` and then `jobStatus.jobId` and `jobStatus.blob`, and the official app parses the body `as app.bsky.video.defs.JobStatus` and fails when `responseBody.jobId` is missing (src/lib/media/video/upload.ts at cf2684b). (3) A video the service already processed answers 409 `already_exists` with the existing job's `jobId` (\"Video already processed\"); the tutorial says to use that job's BlobRef, and the official app reads the body of a failed upload as a job status too. Typed as `AlreadyExists` so a caller can poll its `jobId`. (4) An optional `content-length` header member: the tutorial sends `\"Content-Length\": fs.statSync(videoPath).size` with the file, and core sends a `Stream` body with its length only when the operation models that header, so a video read as a stream (never whole in memory) can go with its size.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.bsky_video#UploadVideoRequest/members/did",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "did",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "DID of the account the video is uploaded for: the video service stores the processed video on this account's PDS."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.bsky_video#UploadVideoRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "name",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "File name of the video, with its extension (`clip.mp4`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.bsky_video#UploadVideoRequest/members/contentLength",
+      "value": {
+        "target": "smithy.api#Long",
+        "traits": {
+          "smithy.api#httpHeader": "content-length",
+          "smithy.api#documentation": "Size of the video in bytes. Give it with a `Stream` body, so the video is sent as it is read with its length, as Bluesky's tutorial sends it, rather than chunked."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/bluesky.bsky_video#UploadVideoResponse/members",
+      "value": {
+        "jobId": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "did": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "state": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "The state of the video processing job. All values not listed as a known value indicate that the job is in process.",
+            "smithy.api#required": {}
+          }
+        },
+        "progress": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#documentation": "Progress within the current processing state."
+          }
+        },
+        "blob": {
+          "target": "bluesky.bsky_video#BlobRef"
+        },
+        "error": {
+          "target": "smithy.api#String"
+        },
+        "failureCode": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "A machine-readable code for why the video processing job failed."
+          }
+        },
+        "message": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.bsky_video#AlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "jobId": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The video service processed this video before. `jobId` is that job: poll it with `getJobStatus` and use its blob.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/error": "already_exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/bluesky.bsky_video#UploadVideo/errors",
+      "value": [
+        {
+          "target": "bluesky.bsky_video#AlreadyExists"
+        }
+      ]
+    }
+  ]
+}

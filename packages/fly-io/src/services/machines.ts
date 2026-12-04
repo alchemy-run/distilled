@@ -1402,6 +1402,8 @@ export interface SetAppSecretResponse {
 }
 /** Filesystem to format the volume with: `ext4`, or `raw` for an unformatted block device. */
 export type CreateVolumeRequestFstype = "ext4" | "raw";
+/** Prefer eligible hosts reporting all these features for this create only. If any feature is not enabled for the organization, the preference is ignored. */
+export type CreateVolumeRequestPreferHostFeaturesList = Array<string>;
 export interface CreateVolumeRequest {
   /** Fly App Name */
   app_name: string;
@@ -1417,6 +1419,8 @@ export interface CreateVolumeRequest {
   fstype?: CreateVolumeRequestFstype | (string & {}) | undefined;
   /** Name of the volume: at most 30 lowercase letters, digits, and underscores. Required. */
   name?: string | undefined;
+  /** Prefer eligible hosts reporting all these features for this create only. If any feature is not enabled for the organization, the preference is ignored. */
+  prefer_host_features?: CreateVolumeRequestPreferHostFeaturesList | undefined;
   /** Region to create the volume in. Accepts the same values as the `region` of Create Machine. When forking, defaults to the source volume's region; otherwise defaults to the region of the API server handling the request. */
   region?: string | undefined;
   /** Place the volume on a host that has no other volume of the app with the same name in the region, so that Machines using these volumes don't share a host. Fails with 400 if no such host is available. */
@@ -1473,6 +1477,8 @@ export interface Volume {
   id?: string | undefined;
   /** Name of the volume. Several volumes of an app can share a name. */
   name?: string | undefined;
+  /** Set on create when an authorized host preference was evaluated. */
+  preferred_host_features_matched?: boolean | undefined;
   /** Code of the region the volume is in. */
   region?: string | undefined;
   /** Host features the volume's host was required to have; see `compute.required_host_features` in the create request. */
@@ -2539,6 +2545,8 @@ export interface OrgVolume {
   id?: string | undefined;
   /** Name of the volume. Several volumes of an app can share a name. */
   name?: string | undefined;
+  /** Set on create when an authorized host preference was evaluated. */
+  preferred_host_features_matched?: boolean | undefined;
   /** Code of the region the volume is in. */
   region?: string | undefined;
   /** Host features the volume's host was required to have; see `compute.required_host_features` in the create request. */
@@ -6155,6 +6163,7 @@ function __c40(j: number): any {
           encrypted: S.optional(S.Boolean),
           fstype: S.optional(S.String),
           name: S.optional(S.String),
+          prefer_host_features: S.optional(__S(3520, __c110, 0)),
           region: S.optional(S.String),
           require_unique_zone: S.optional(S.Boolean),
           size_gb: S.optional(S.Number),
@@ -6187,6 +6196,7 @@ function __c41(j: number): any {
           host_status: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
+          preferred_host_features_matched: S.optional(S.Boolean),
           region: S.optional(S.String),
           required_host_features: S.optional(__S(3520, __c110, 0)),
           size_gb: S.optional(S.Number),
@@ -7707,6 +7717,7 @@ function __c112(j: number): any {
           host_status: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
+          preferred_host_features_matched: S.optional(S.Boolean),
           region: S.optional(S.String),
           required_host_features: S.optional(__S(3520, __c110, 0)),
           size_gb: S.optional(S.Number),

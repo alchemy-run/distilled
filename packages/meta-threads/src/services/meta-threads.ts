@@ -37,6 +37,22 @@ export interface CreateMediaRepostRequest {
 export interface CreateMediaRepostResponse {
   id?: string | undefined;
 }
+export interface CreateOauthAccessTokenRequest {
+  /** Your Threads app ID displayed in **App Dashboard** > **App settings** > **Basic** > **Threads App ID**. **Example:** `990602627938098` */
+  client_id: string;
+  /** Your Threads app secret displayed in **App Dashboard** > **App settings** > **Basic** > **Threads App secret**. **Example:** `a1b2C3D4` */
+  client_secret: string | Redacted.Redacted<string>;
+  /** The authorization code that Threads passed in the `code` parameter when redirecting the user to your `redirect_uri`. **Example:** `AQBx-hBsH3...` */
+  code: string | Redacted.Redacted<string>;
+  /** Set this value to `authorization_code`. */
+  grant_type: string;
+  /** The `redirect_uri` value you used in the Authorization Window request. It must match exactly, or the request is rejected. **Example:** https://socialsizzle.herokuapp.com/auth/ */
+  redirect_uri: string;
+}
+export interface CreateOauthAccessTokenResponse {
+  access_token?: string | Redacted.Redacted<string> | undefined;
+  token_type?: string | undefined;
+}
 export interface CreateReplyManagePendingReplyRequest {
   /** The path parameter of the media identifier of the Threads reply. */
   threads_reply_id: string;
@@ -1320,6 +1336,24 @@ export const createMediaRepost: API.OperationMethod<
   span: "CreateMediaRepost",
 }));
 
+export type CreateOauthAccessTokenError = MetaThreadsOpError;
+/** Exchange the authorization code that Threads passed to your `redirect_uri` for a short-lived Threads user access token. Send the parameters in the `POST` request body. */
+export const createOauthAccessToken: API.OperationMethod<
+  CreateOauthAccessTokenRequest,
+  CreateOauthAccessTokenResponse,
+  CreateOauthAccessTokenError,
+  MetaThreadsOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<CreateOauthAccessTokenRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<CreateOauthAccessTokenResponse>,
+  errors: [],
+  serviceErrors: MetaThreadsServiceErrors,
+  protocol: MetaThreadsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOauthAccessToken",
+}));
+
 export type CreateReplyManagePendingReplyError = MetaThreadsOpError;
 /** Approve or ignore a pending reply on your Threads post. See [Reply approvals](https://developers.facebook.com/documentation/threads/reply-management#reply-approvals) for more information. */
 export const createReplyManagePendingReply: API.OperationMethod<
@@ -1328,8 +1362,8 @@ export const createReplyManagePendingReply: API.OperationMethod<
   CreateReplyManagePendingReplyError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateReplyManagePendingReplyRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<CreateReplyManagePendingReplyResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<CreateReplyManagePendingReplyRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<CreateReplyManagePendingReplyResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1346,8 +1380,8 @@ export const createReplyManageReply: API.OperationMethod<
   CreateReplyManageReplyError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateReplyManageReplyRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<CreateReplyManageReplyResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<CreateReplyManageReplyRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<CreateReplyManageReplyResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1364,7 +1398,7 @@ export const createUserThreads: API.OperationMethod<
   CreateUserThreadsError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(217, __c27, 1) as any as S.Schema<CreateUserThreadsRequest>,
+  input: __S(241, __c30, 1) as any as S.Schema<CreateUserThreadsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CreateUserThreadsResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
@@ -1382,8 +1416,8 @@ export const createUserThreadsPublish: API.OperationMethod<
   CreateUserThreadsPublishError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<CreateUserThreadsPublishRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<CreateUserThreadsPublishResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<CreateUserThreadsPublishRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<CreateUserThreadsPublishResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1400,8 +1434,8 @@ export const deleteMedia: API.OperationMethod<
   DeleteMediaError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DeleteMediaRequest>,
-  output: __S(241, __c30, 1) as any as S.Schema<DeleteMediaResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeleteMediaRequest>,
+  output: __S(265, __c33, 1) as any as S.Schema<DeleteMediaResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1418,8 +1452,8 @@ export const getAccessToken: API.OperationMethod<
   GetAccessTokenError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetAccessTokenRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<GetAccessTokenResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetAccessTokenRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<GetAccessTokenResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1436,8 +1470,8 @@ export const getContainer: API.OperationMethod<
   GetContainerError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetContainerRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<GetContainerResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetContainerRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<GetContainerResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1454,8 +1488,8 @@ export const getDebugToken: API.OperationMethod<
   GetDebugTokenError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetDebugTokenRequest>,
-  output: __S(282, __c35, 2) as any as S.Schema<GetDebugTokenResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetDebugTokenRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<GetDebugTokenResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1472,8 +1506,8 @@ export const getLocation: API.OperationMethod<
   GetLocationError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetLocationRequest>,
-  output: __S(296, __c37, 0) as any as S.Schema<GetLocationResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetLocationRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetLocationResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1490,8 +1524,8 @@ export const getLocationSearch: API.OperationMethod<
   GetLocationSearchError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetLocationSearchRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<GetLocationSearchResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetLocationSearchRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<GetLocationSearchResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1508,8 +1542,8 @@ export const getMedia: API.OperationMethod<
   GetMediaError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetMediaRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<GetMediaResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetMediaRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<GetMediaResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1526,8 +1560,8 @@ export const getMediaInsights: API.OperationMethod<
   GetMediaInsightsError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetMediaInsightsRequest>,
-  output: __S(77, __c9, 5) as any as S.Schema<GetMediaInsightsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetMediaInsightsRequest>,
+  output: __S(85, __c10, 5) as any as S.Schema<GetMediaInsightsResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1544,8 +1578,8 @@ export const getOembed: API.OperationMethod<
   GetOembedError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetOembedRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<GetOembedResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetOembedRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<GetOembedResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1562,8 +1596,8 @@ export const getProfileLookup: API.OperationMethod<
   GetProfileLookupError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetProfileLookupRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<GetProfileLookupResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetProfileLookupRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<GetProfileLookupResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1580,8 +1614,8 @@ export const getRefreshAccessToken: API.OperationMethod<
   GetRefreshAccessTokenError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetRefreshAccessTokenRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<GetRefreshAccessTokenResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetRefreshAccessTokenRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<GetRefreshAccessTokenResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1598,8 +1632,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<GetUserResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<GetUserResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1616,8 +1650,8 @@ export const getUserThreadsInsights: API.OperationMethod<
   GetUserThreadsInsightsError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetUserThreadsInsightsRequest>,
-  output: __S(117, __c14, 5) as any as S.Schema<GetUserThreadsInsightsResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetUserThreadsInsightsRequest>,
+  output: __S(125, __c15, 5) as any as S.Schema<GetUserThreadsInsightsResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1634,8 +1668,8 @@ export const getUserThreadsPublishingLimit: API.OperationMethod<
   GetUserThreadsPublishingLimitError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetUserThreadsPublishingLimitRequest>,
-  output: __S(124, __c15, 4) as any as S.Schema<GetUserThreadsPublishingLimitResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetUserThreadsPublishingLimitRequest>,
+  output: __S(132, __c16, 4) as any as S.Schema<GetUserThreadsPublishingLimitResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1652,8 +1686,8 @@ export const listKeywordSearch: API.OperationMethod<
   ListKeywordSearchError,
   MetaThreadsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListKeywordSearchRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<ListKeywordSearchResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<ListKeywordSearchRequest>,
+  output: __S(155, __c19, 3) as any as S.Schema<ListKeywordSearchResponse>,
   errors: [],
   serviceErrors: MetaThreadsServiceErrors,
   protocol: MetaThreadsProtocol,
@@ -1672,8 +1706,8 @@ export const listMediaConversation: API.PaginatedOperationMethod<
   ListMediaConversationResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c18, 0) as any as S.Schema<ListMediaConversationRequest>,
-    output: __S(154, __c19, 2) as any as S.Schema<ListMediaConversationResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListMediaConversationRequest>,
+    output: __S(170, __c21, 2) as any as S.Schema<ListMediaConversationResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1700,8 +1734,8 @@ export const listMediaPendingReplies: API.PaginatedOperationMethod<
   ListMediaPendingRepliesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListMediaPendingRepliesRequest>,
-    output: __S(163, __c20, 3) as any as S.Schema<ListMediaPendingRepliesResponse>,
+    input: __S(176, __c22, 0) as any as S.Schema<ListMediaPendingRepliesRequest>,
+    output: __S(179, __c22, 3) as any as S.Schema<ListMediaPendingRepliesResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1728,8 +1762,8 @@ export const listMediaReplies: API.PaginatedOperationMethod<
   ListMediaConversationResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(168, __c21, 0) as any as S.Schema<ListMediaRepliesRequest>,
-    output: __S(154, __c19, 2) as any as S.Schema<ListMediaRepliesResponse>,
+    input: __S(184, __c23, 0) as any as S.Schema<ListMediaRepliesRequest>,
+    output: __S(170, __c21, 2) as any as S.Schema<ListMediaRepliesResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1756,8 +1790,8 @@ export const listProfilePosts: API.PaginatedOperationMethod<
   ListProfilePostsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c22, 0) as any as S.Schema<ListProfilePostsRequest>,
-    output: __S(179, __c22, 3) as any as S.Schema<ListProfilePostsResponse>,
+    input: __S(192, __c24, 0) as any as S.Schema<ListProfilePostsRequest>,
+    output: __S(195, __c24, 3) as any as S.Schema<ListProfilePostsResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1785,8 +1819,8 @@ export const listUserGhostPosts: API.PaginatedOperationMethod<
   ListUserGhostPostsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(184, __c23, 0) as any as S.Schema<ListUserGhostPostsRequest>,
-    output: __S(187, __c23, 3) as any as S.Schema<ListUserGhostPostsResponse>,
+    input: __S(200, __c25, 0) as any as S.Schema<ListUserGhostPostsRequest>,
+    output: __S(203, __c25, 3) as any as S.Schema<ListUserGhostPostsResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1814,8 +1848,8 @@ export const listUserMentions: API.PaginatedOperationMethod<
   ListUserMentionsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c24, 0) as any as S.Schema<ListUserMentionsRequest>,
-    output: __S(195, __c24, 3) as any as S.Schema<ListUserMentionsResponse>,
+    input: __S(208, __c26, 0) as any as S.Schema<ListUserMentionsRequest>,
+    output: __S(211, __c26, 3) as any as S.Schema<ListUserMentionsResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1843,8 +1877,8 @@ export const listUserReplies: API.PaginatedOperationMethod<
   ListUserRepliesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(200, __c25, 0) as any as S.Schema<ListUserRepliesRequest>,
-    output: __S(203, __c25, 3) as any as S.Schema<ListUserRepliesResponse>,
+    input: __S(216, __c27, 0) as any as S.Schema<ListUserRepliesRequest>,
+    output: __S(219, __c27, 3) as any as S.Schema<ListUserRepliesResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1872,8 +1906,8 @@ export const listUserThreads: API.PaginatedOperationMethod<
   ListUserThreadsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c26, 0) as any as S.Schema<ListUserThreadsRequest>,
-    output: __S(211, __c26, 3) as any as S.Schema<ListUserThreadsResponse>,
+    input: __S(224, __c28, 0) as any as S.Schema<ListUserThreadsRequest>,
+    output: __S(227, __c28, 3) as any as S.Schema<ListUserThreadsResponse>,
     errors: [],
     serviceErrors: MetaThreadsServiceErrors,
     protocol: MetaThreadsProtocol,
@@ -1917,12 +1951,27 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          threads_reply_id: S.String.pipe(T.Label()),
-          approve: S.Boolean.pipe(T.Query()),
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          code: S.String.pipe(T.SensitiveValue({})),
+          grant_type: S.String,
+          redirect_uri: S.String,
         }).pipe(
-          T.Http({ method: "POST", uri: "/{threads_reply_id}/manage_pending_reply", code: 200 }),
+          T.Http({
+            method: "POST",
+            uri: "/oauth/access_token",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
         ),
-      ).annotate({ identifier: "CreateReplyManagePendingReplyRequest" });
+      ).annotate({ identifier: "CreateOauthAccessTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          token_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOauthAccessTokenResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1930,9 +1979,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          success: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateReplyManagePendingReplyResponse" });
+          location_id: S.String.pipe(T.Label()),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
+        }).pipe(T.Http({ method: "GET", uri: "/{location_id}", code: 200 })),
+      ).annotate({ identifier: "GetLocationRequest" });
   }
 }
 function __c4(j: number): any {
@@ -1940,10 +1990,27 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          address: S.optional(S.String),
+          name: S.optional(S.String),
+          city: S.optional(S.String),
+          country: S.optional(S.String),
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+          postal_code: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetLocationResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           query: S.optional(S.String.pipe(T.Query())),
           latitude: S.optional(S.Number.pipe(T.Query())),
           longitude: S.optional(S.Number.pipe(T.Query())),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/location_search", code: 200 })),
       ).annotate({ identifier: "GetLocationSearchRequest" });
     case 1:
@@ -1960,17 +2027,17 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "GetLocationSearchResponseDataItem" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(34, __c4, 2)),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: S.optional(__S(42, __c5, 2)),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "GetLocationSearchResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1982,28 +2049,28 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cursors: S.optional(__S(40, __c5, 0)),
+          cursors: S.optional(__S(48, __c6, 0)),
           next: S.optional(S.String),
           previous: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetLocationSearchResponsePaging" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{threads_media_id}", code: 200 })),
       ).annotate({ identifier: "GetMediaRequest" });
     case 1:
-      return S.Array(__S(296, __c37, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(49, __c6, 1)),
+          data: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "GetMediaResponseLocation" });
     case 3:
@@ -2011,9 +2078,9 @@ function __c6(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           location_id: S.optional(S.String),
-          location: S.optional(__S(50, __c6, 2)),
-          poll_attachment: S.optional(__S(56, __c7, 0)),
-          text_attachment: S.optional(__S(66, __c8, 2)),
+          location: S.optional(__S(58, __c7, 2)),
+          poll_attachment: S.optional(__S(64, __c8, 0)),
+          text_attachment: S.optional(__S(74, __c9, 2)),
           link_attachment_url: S.optional(S.String),
           alt_text: S.optional(S.String),
           is_quote_post: S.optional(S.Boolean),
@@ -2045,7 +2112,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetMediaResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2064,35 +2131,35 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetMediaResponsePollAttachment" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           offset: S.optional(S.Number),
           length: S.optional(S.Number),
-          styling_info: S.optional(__S(224, __c28, 0)),
+          styling_info: S.optional(__S(248, __c31, 0)),
         }),
       ).annotate({ identifier: "GetMediaResponseTextAttachmentTextWithStylingInfoItem" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           plaintext: S.optional(S.String),
           link_attachment_url: S.optional(S.String),
-          text_with_styling_info: S.optional(__S(65, __c8, 1)),
+          text_with_styling_info: S.optional(__S(73, __c9, 1)),
         }),
       ).annotate({ identifier: "GetMediaResponseTextAttachment" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_media_id: S.String.pipe(T.Label()),
-          metric: __S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({})),
+          metric: __S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({})),
         }).pipe(T.Http({ method: "GET", uri: "/{threads_media_id}/insights", code: 200 })),
       ).annotate({ identifier: "GetMediaInsightsRequest" });
     case 1:
@@ -2102,30 +2169,30 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "GetMediaInsightsResponseDataItemValuesItem" });
     case 2:
-      return S.Array(__S(73, __c9, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           period: S.optional(S.String),
-          values: S.optional(__S(74, __c9, 2)),
+          values: S.optional(__S(82, __c10, 2)),
           title: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetMediaInsightsResponseDataItem" });
     case 4:
-      return S.Array(__S(75, __c9, 3));
+      return S.Array(__S(83, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(76, __c9, 4)),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: S.optional(__S(84, __c10, 4)),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "GetMediaInsightsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2148,7 +2215,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetOembedResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2174,7 +2241,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetProfileLookupResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2184,13 +2251,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetRefreshAccessTokenRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{threads_user_id}", code: 200 })),
       ).annotate({ identifier: "GetUserRequest" });
     case 1:
@@ -2201,12 +2268,12 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "GetUserResponseRecentlySearchedKeywordsItem" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          recently_searched_keywords: S.optional(__S(106, __c13, 2)),
+          recently_searched_keywords: S.optional(__S(114, __c14, 2)),
           is_eligible_for_geo_gating: S.optional(S.Boolean),
           username: S.optional(S.String),
           name: S.optional(S.String),
@@ -2217,7 +2284,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2225,7 +2292,7 @@ function __c14(j: number): any {
           threads_user_id: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
-          metric: __S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({})),
+          metric: __S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({})),
         }).pipe(T.Http({ method: "GET", uri: "/{threads_user_id}/threads_insights", code: 200 })),
       ).annotate({ identifier: "GetUserThreadsInsightsRequest" });
     case 1:
@@ -2236,36 +2303,36 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "GetUserThreadsInsightsResponseDataItemValuesItem" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(121, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           period: S.optional(S.String),
-          values: S.optional(__S(114, __c14, 2)),
+          values: S.optional(__S(122, __c15, 2)),
           title: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetUserThreadsInsightsResponseDataItem" });
     case 4:
-      return S.Array(__S(115, __c14, 3));
+      return S.Array(__S(123, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(116, __c14, 4)),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: S.optional(__S(124, __c15, 4)),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "GetUserThreadsInsightsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(
           T.Http({ method: "GET", uri: "/{threads_user_id}/threads_publishing_limit", code: 200 }),
         ),
@@ -2281,27 +2348,50 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           quota_usage: S.optional(S.Number),
-          config: S.optional(__S(121, __c15, 1)),
+          config: S.optional(__S(129, __c16, 1)),
           reply_quota_usage: S.optional(S.Number),
-          reply_config: S.optional(__S(121, __c15, 1)),
+          reply_config: S.optional(__S(129, __c16, 1)),
           delete_quota_usage: S.optional(S.Number),
-          delete_config: S.optional(__S(121, __c15, 1)),
+          delete_config: S.optional(__S(129, __c16, 1)),
           location_search_quota_usage: S.optional(S.Number),
-          location_search_config: S.optional(__S(121, __c15, 1)),
+          location_search_config: S.optional(__S(129, __c16, 1)),
         }),
       ).annotate({ identifier: "GetUserThreadsPublishingLimitResponseDataItem" });
     case 3:
-      return S.Array(__S(122, __c15, 2));
+      return S.Array(__S(130, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(123, __c15, 3)),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: S.optional(__S(131, __c16, 3)),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "GetUserThreadsPublishingLimitResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          threads_reply_id: S.String.pipe(T.Label()),
+          approve: S.Boolean.pipe(T.Query()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/{threads_reply_id}/manage_pending_reply", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateReplyManagePendingReplyRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateReplyManagePendingReplyResponse" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2310,7 +2400,7 @@ function __c16(j: number): any {
           search_type: S.optional(S.String.pipe(T.Query())),
           search_mode: S.optional(S.String.pipe(T.Query())),
           media_type: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2342,39 +2432,28 @@ function __c16(j: number): any {
           quoted_post: S.optional(__S(8, __c1, 0)),
           reposted_post: S.optional(__S(8, __c1, 0)),
           gif_url: S.optional(S.Unknown),
-          poll_attachment: S.optional(__S(56, __c7, 0)),
+          poll_attachment: S.optional(__S(64, __c8, 0)),
           topic_tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListKeywordSearchResponseDataItem" });
     case 2:
-      return S.Array(__S(129, __c16, 1));
+      return S.Array(__S(153, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(130, __c16, 2)),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: S.optional(__S(154, __c19, 2)),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListKeywordSearchResponse" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          threads_reply_id: S.String.pipe(T.Label()),
-          hide: S.Boolean.pipe(T.Query()),
-        }).pipe(T.Http({ method: "POST", uri: "/{threads_reply_id}/manage_reply", code: 200 })),
-      ).annotate({ identifier: "CreateReplyManageReplyRequest" });
-  }
-}
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           reverse: S.optional(S.Boolean.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -2382,7 +2461,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListMediaConversationRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2415,23 +2494,23 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ListMediaConversationResponseDataItem" });
     case 1:
-      return S.Array(__S(152, __c19, 0));
+      return S.Array(__S(168, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(153, __c19, 1),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(169, __c21, 1),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListMediaConversationResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           reverse: S.optional(S.Boolean.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -2469,23 +2548,23 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "ListMediaPendingRepliesResponseDataItem" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(162, __c20, 2),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(178, __c22, 2),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListMediaPendingRepliesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_media_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           reverse: S.optional(S.Boolean.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -2493,13 +2572,13 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListMediaRepliesRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Query()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2535,23 +2614,23 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "ListProfilePostsResponseDataItem" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(193, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(178, __c22, 2),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(194, __c24, 2),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListProfilePostsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(224, __c28, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(248, __c31, 0).pipe(T.Query(), T.CommaDelimited({}))),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2582,33 +2661,33 @@ function __c23(j: number): any {
           alt_text: S.optional(S.String),
           link_attachment_url: S.optional(S.String),
           gif_url: S.optional(S.Unknown),
-          poll_attachment: S.optional(__S(56, __c7, 0)),
+          poll_attachment: S.optional(__S(64, __c8, 0)),
           topic_tag: S.optional(S.String),
           is_spoiler_media: S.optional(S.Unknown),
           text_entities: S.optional(S.Unknown),
-          text_attachment: S.optional(__S(66, __c8, 2)),
+          text_attachment: S.optional(__S(74, __c9, 2)),
           is_verified: S.optional(S.Boolean),
           profile_picture_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserGhostPostsResponseDataItem" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(186, __c23, 2),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(202, __c25, 2),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListUserGhostPostsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(224, __c28, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(248, __c31, 0).pipe(T.Query(), T.CommaDelimited({}))),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2637,11 +2716,11 @@ function __c24(j: number): any {
           alt_text: S.optional(S.String),
           link_attachment_url: S.optional(S.String),
           gif_url: S.optional(S.Unknown),
-          poll_attachment: S.optional(__S(56, __c7, 0)),
+          poll_attachment: S.optional(__S(64, __c8, 0)),
           topic_tag: S.optional(S.String),
           is_spoiler_media: S.optional(S.Unknown),
           text_entities: S.optional(S.Unknown),
-          text_attachment: S.optional(__S(66, __c8, 2)),
+          text_attachment: S.optional(__S(74, __c9, 2)),
           ghost_post_status: S.optional(S.String),
           ghost_post_expiration_timestamp: S.optional(S.String),
           is_verified: S.optional(S.Boolean),
@@ -2649,23 +2728,23 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ListUserMentionsResponseDataItem" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(209, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(194, __c24, 2),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(210, __c26, 2),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListUserMentionsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2703,23 +2782,23 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ListUserRepliesResponseDataItem" });
     case 2:
-      return S.Array(__S(201, __c25, 1));
+      return S.Array(__S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(202, __c25, 2),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(218, __c27, 2),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListUserRepliesResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_user_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2731,7 +2810,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          allowlisted_country_codes: S.optional(__S(224, __c28, 0)),
+          allowlisted_country_codes: S.optional(__S(248, __c31, 0)),
           media_product_type: S.optional(S.String),
           media_type: S.optional(S.String),
           permalink: S.optional(S.String),
@@ -2754,23 +2833,34 @@ function __c26(j: number): any {
           gif_url: S.optional(S.Unknown),
           is_spoiler_media: S.optional(S.Unknown),
           text_entities: S.optional(S.Unknown),
-          text_attachment: S.optional(__S(66, __c8, 2)),
+          text_attachment: S.optional(__S(74, __c9, 2)),
           is_verified: S.optional(S.Boolean),
           profile_picture_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserThreadsResponseDataItem" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(225, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(210, __c26, 2),
-          paging: S.optional(__S(41, __c5, 1)),
+          data: __S(226, __c28, 2),
+          paging: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListUserThreadsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          threads_reply_id: S.String.pipe(T.Label()),
+          hide: S.Boolean.pipe(T.Query()),
+        }).pipe(T.Http({ method: "POST", uri: "/{threads_reply_id}/manage_reply", code: 200 })),
+      ).annotate({ identifier: "CreateReplyManageReplyRequest" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -2784,22 +2874,22 @@ function __c27(j: number): any {
           video_url: S.optional(S.String.pipe(T.Query())),
           is_made_with_ai: S.optional(S.Boolean.pipe(T.Query())),
           is_carousel_item: S.optional(S.Boolean.pipe(T.Query())),
-          children: S.optional(__S(224, __c28, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          children: S.optional(__S(248, __c31, 0).pipe(T.Query(), T.CommaDelimited({}))),
           reply_to_id: S.optional(S.String.pipe(T.Query())),
           reply_control: S.optional(S.String.pipe(T.Query())),
           allowlisted_country_codes: S.optional(
-            __S(224, __c28, 0).pipe(T.Query(), T.CommaDelimited({})),
+            __S(248, __c31, 0).pipe(T.Query(), T.CommaDelimited({})),
           ),
           alt_text: S.optional(S.String.pipe(T.Query())),
           link_attachment: S.optional(S.String.pipe(T.Query())),
           quote_post_id: S.optional(S.String.pipe(T.Query())),
-          poll_attachment: S.optional(__S(216, __c27, 0).pipe(T.Query())),
+          poll_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query())),
           auto_publish_text: S.optional(S.Boolean.pipe(T.Query())),
           topic_tag: S.optional(S.String.pipe(T.Query())),
           is_spoiler_media: S.optional(S.Boolean.pipe(T.Query())),
-          text_entities: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          text_attachment: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          gif_attachment: S.optional(__S(216, __c27, 0).pipe(T.Query())),
+          text_entities: S.optional(__S(240, __c30, 0).pipe(T.Query())),
+          text_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query())),
+          gif_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query())),
           is_ghost_post: S.optional(S.Boolean.pipe(T.Query())),
           enable_reply_approvals: S.optional(S.Boolean.pipe(T.Query())),
           crossreshare_to_ig: S.optional(S.Boolean.pipe(T.Query())),
@@ -2809,13 +2899,13 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateUserThreadsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2833,7 +2923,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateUserThreadsPublishResponse" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2850,7 +2940,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteMediaResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2861,7 +2951,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAccessTokenRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2873,13 +2963,13 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetAccessTokenResponse" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           threads_container_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          fields: S.optional(__S(296, __c37, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{threads_container_id}", code: 200 })),
       ).annotate({ identifier: "GetContainerRequest" });
     case 1:
@@ -2892,13 +2982,13 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetContainerResponse" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2915,44 +3005,16 @@ function __c35(j: number): any {
           expires_at: S.optional(S.Number),
           is_valid: S.optional(S.Boolean),
           issued_at: S.optional(S.Number),
-          scopes: S.optional(__S(224, __c28, 0)),
+          scopes: S.optional(__S(248, __c31, 0)),
           user_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDebugTokenResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(281, __c35, 1)),
+          data: S.optional(__S(305, __c38, 1)),
         }),
       ).annotate({ identifier: "GetDebugTokenResponse" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          location_id: S.String.pipe(T.Label()),
-          fields: S.optional(__S(272, __c34, 0).pipe(T.Query(), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/{location_id}", code: 200 })),
-      ).annotate({ identifier: "GetLocationRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          address: S.optional(S.String),
-          name: S.optional(S.String),
-          city: S.optional(S.String),
-          country: S.optional(S.String),
-          latitude: S.optional(S.Number),
-          longitude: S.optional(S.Number),
-          postal_code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetLocationResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

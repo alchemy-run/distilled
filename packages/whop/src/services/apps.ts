@@ -286,6 +286,18 @@ export interface AppIcon {
 }
 /** Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product. */
 export type AppMarketplaceStatus = "not_available" | "pending_review" | "live_marketplace";
+/** `building` while Whop is still rebuilding the site, `ready` once the rebuilt site is drafted and waiting for the owner to publish it. */
+export type AppMigratedFromWebsiteStatus = "building" | "ready";
+export interface AppMigratedFromWebsite {
+  /** Milliseconds this website's draft took to send its home page from Whop's servers, timed alongside `source_load_ms`. `null` while `building` or when it could not be timed. */
+  load_ms: number | null;
+  /** Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of five timings taken after two warm-up loads. `null` while `building` or when it could not be timed. */
+  source_load_ms: number | null;
+  /** The address of the owner's own website that Whop rebuilt this website from, such as `https://shop.example.com`. */
+  source_url: string;
+  /** `building` while Whop is still rebuilding the site, `ready` once the rebuilt site is drafted and waiting for the owner to publish it. */
+  status: AppMigratedFromWebsiteStatus;
+}
 /** How the app authenticates at the OAuth token endpoint. */
 export type AppOauthClientType = "public" | "confidential";
 /** The build's review status. */
@@ -375,8 +387,14 @@ export interface App {
   is_app_store_listed: boolean;
   /** Whether Whop publishes this app. */
   is_whop_app: boolean;
+  /** The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`. */
+  localized_description: string | null;
+  /** The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`. */
+  localized_name: string;
   /** Approval status of the app's product listing on the Whop app store, or `null` when the app has no associated product. */
   marketplace_status: AppMarketplaceStatus | null;
+  /** The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account. */
+  migrated_from_website: AppMigratedFromWebsite | null;
   /** Display name shown on the app store and in experience navigation. */
   name: string;
   /** How the app authenticates at the OAuth token endpoint. */
@@ -553,7 +571,7 @@ export interface ListAppsRequest {
   query?: string | undefined;
   /** Only return apps whose `product_category` is this product category, such as `pressure_washing`. An unknown product category is rejected. */
   product_category?: string | undefined;
-  /** Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. An unknown business type is rejected. */
+  /** Only return apps whose `product_category` sits under this business type in Whop's business taxonomy, such as `services`. A blueprint whose `product_category` sits under several is returned under its account's `business_type` when that is one of them. An unknown business type is rejected. */
   business_type?: string | undefined;
   /** Only return apps whose `product_category` sits under this industry type of `business_type`, such as `exterior_cleaning`. Requires `business_type`. An industry type outside it is rejected. */
   industry_type?: string | undefined;
@@ -619,6 +637,12 @@ export interface AppListItem {
   id: string;
   /** Whether Whop publishes this app. */
   is_whop_app: boolean;
+  /** The description to show a reader, in the language of the request when Whop has a current translation of `description` in that language. Otherwise the same as `description`. */
+  localized_description: string | null;
+  /** The name to show a reader, in the language of the request when Whop has a current translation of `name` in that language. Otherwise the same as `name`. */
+  localized_name: string;
+  /** The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account. */
+  migrated_from_website: AppMigratedFromWebsite | null;
   /** Display name shown on the app store and in experience navigation. */
   name: string;
   /** URL path to the app's OpenAPI spec file, or `null` when not configured. */
@@ -754,8 +778,8 @@ export type CreateAppError = BadRequest | Forbidden | NotFound | Conflict | Whop
 /** Create App Registers a new app on the Whop developer platform. Apps provide custom experiences that can be added to products. */
 export const createApp: API.OperationMethod<CreateAppRequest, App, CreateAppError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(32, __c4, 0) as any as S.Schema<CreateAppRequest>,
-    output: __S(71, __c8, 7) as any as S.Schema<App>,
+    input: __S(64, __c4, 0) as any as S.Schema<CreateAppRequest>,
+    output: __S(135, __c8, 7) as any as S.Schema<App>,
     errors: [BadRequest, Forbidden, NotFound, Conflict],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -772,8 +796,8 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<DeleteAppResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<DeleteAppResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -790,8 +814,8 @@ export const deployApp: API.OperationMethod<
   DeployAppError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeployAppRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<AppDeployment>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeployAppRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<AppDeployment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -804,8 +828,8 @@ export type GetAppError = NotFound | WhopOpError;
 /** Retrieve App Retrieves an app by ID, claimed route, active verified custom hostname, or proxy domain id. Authentication is optional; credential fields stay `null` unless you have the matching developer permission on the owning account. */
 export const getApp: API.OperationMethod<GetAppRequest, App, GetAppError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(96, __c12, 0) as any as S.Schema<GetAppRequest>,
-    output: __S(71, __c8, 7) as any as S.Schema<App>,
+    input: __S(192, __c12, 0) as any as S.Schema<GetAppRequest>,
+    output: __S(135, __c8, 7) as any as S.Schema<App>,
     errors: [NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -824,8 +848,8 @@ export const listAppCategories: API.PaginatedOperationMethod<
   AppCategory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListAppCategoriesRequest>,
-    output: __S(107, __c13, 3) as any as S.Schema<ListAppCategoriesResponse>,
+    input: __S(208, __c13, 0) as any as S.Schema<ListAppCategoriesRequest>,
+    output: __S(211, __c13, 3) as any as S.Schema<ListAppCategoriesResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -854,8 +878,8 @@ export const listAppLogs: API.PaginatedOperationMethod<
   ListAppLogsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<ListAppLogsRequest>,
-    output: __S(116, __c14, 4) as any as S.Schema<ListAppLogsResponse>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListAppLogsRequest>,
+    output: __S(228, __c14, 4) as any as S.Schema<ListAppLogsResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -884,8 +908,8 @@ export const listApps: API.PaginatedOperationMethod<
   AppListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(12, __c1, 4) as any as S.Schema<ListAppsResponse>,
+    input: __S(16, __c1, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(20, __c1, 4) as any as S.Schema<ListAppsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -908,8 +932,8 @@ export type UpdateAppError = BadRequest | Forbidden | NotFound | WhopOpError;
 /** Update App Updates the settings, metadata, or status of an app. Fields that are omitted keep their current value. */
 export const updateApp: API.OperationMethod<UpdateAppRequest, App, UpdateAppError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(16, __c2, 0) as any as S.Schema<UpdateAppRequest>,
-    output: __S(71, __c8, 7) as any as S.Schema<App>,
+    input: __S(32, __c2, 0) as any as S.Schema<UpdateAppRequest>,
+    output: __S(135, __c8, 7) as any as S.Schema<App>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -926,8 +950,8 @@ export const updateAppPermissions: API.OperationMethod<
   UpdateAppPermissionsError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c3, 2) as any as S.Schema<UpdateAppPermissionsRequest>,
-  output: __S(71, __c8, 7) as any as S.Schema<App>,
+  input: __S(50, __c3, 2) as any as S.Schema<UpdateAppPermissionsRequest>,
+  output: __S(135, __c8, 7) as any as S.Schema<App>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -983,26 +1007,29 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account: __S(59, __c7, 3),
+          account: __S(115, __c7, 3),
           app_type: S.String,
           average_review_rating: S.Number,
-          banner_image: S.NullOr(__S(60, __c7, 4)),
+          banner_image: S.NullOr(__S(116, __c7, 4)),
           base_url: S.NullOr(S.String),
           businesses_created_count: S.Number,
-          businesses_created_logo_urls: __S(56, __c7, 0),
+          businesses_created_logo_urls: __S(112, __c7, 0),
           businesses_with_recent_sales_count: S.Number,
-          category: S.NullOr(__S(72, __c9, 0)),
-          creator: __S(61, __c7, 5),
+          category: S.NullOr(__S(144, __c9, 0)),
+          creator: __S(117, __c7, 5),
           dashboard_path: S.NullOr(S.String),
           description: S.NullOr(S.String),
           discover_path: S.NullOr(S.String),
           domain_id: S.String,
-          domains: __S(63, __c7, 7),
+          domains: __S(119, __c7, 7),
           experience_path: S.NullOr(S.String),
           hosted_url: S.NullOr(S.String),
-          icon: __S(60, __c7, 4),
+          icon: __S(116, __c7, 4),
           id: S.String,
           is_whop_app: S.Boolean,
+          localized_description: S.NullOr(S.String),
+          localized_name: S.String,
+          migrated_from_website: S.NullOr(__S(120, __c7, 8)),
           name: S.String,
           openapi_path: S.NullOr(S.String),
           origin: S.NullOr(S.String),
@@ -1015,7 +1042,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "AppListItem" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1030,8 +1057,8 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10, __c1, 2),
-          page_info: __S(11, __c1, 3),
+          data: __S(18, __c1, 2),
+          page_info: __S(19, __c1, 3),
         }),
       ).annotate({ identifier: "ListAppsResponse" });
   }
@@ -1050,7 +1077,7 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           discover_path: S.optional(S.NullOr(S.String)),
           experience_path: S.optional(S.NullOr(S.String)),
-          icon: S.optional(__S(40, __c5, 0)),
+          icon: S.optional(__S(80, __c5, 0)),
           imported_from_url: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
           oauth_client_type: S.optional(S.String),
@@ -1059,8 +1086,8 @@ function __c2(j: number): any {
           production_android_build_id: S.optional(S.NullOr(S.String)),
           production_ios_build_id: S.optional(S.NullOr(S.String)),
           production_web_build_id: S.optional(S.NullOr(S.String)),
-          redirect_uris: S.optional(__S(56, __c7, 0)),
-          required_scopes: S.optional(__S(56, __c7, 0)),
+          redirect_uris: S.optional(__S(112, __c7, 0)),
+          required_scopes: S.optional(__S(112, __c7, 0)),
           route: S.optional(S.String),
           schedule: S.optional(S.NullOr(S.String)),
           secrets: S.optional(S.Unknown),
@@ -1081,12 +1108,12 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAppPermissionsRequestRequestedPermissionsItem" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(48, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          requested_permissions: __S(25, __c3, 1),
+          requested_permissions: __S(49, __c3, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/apps/{id}/permissions", code: 200 })),
       ).annotate({ identifier: "UpdateAppPermissionsRequest" });
   }
@@ -1100,10 +1127,10 @@ function __c4(j: number): any {
           app_type: S.optional(S.String),
           base_url: S.optional(S.NullOr(S.String)),
           domain_id: S.optional(S.NullOr(S.String)),
-          icon: S.optional(__S(40, __c5, 0)),
+          icon: S.optional(__S(80, __c5, 0)),
           imported_from_url: S.optional(S.NullOr(S.String)),
           name: S.String,
-          redirect_uris: S.optional(__S(56, __c7, 0)),
+          redirect_uris: S.optional(__S(112, __c7, 0)),
           route: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -1156,11 +1183,11 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "AccountParentFeesValue" });
     case 2:
-      return S.Record(S.String, __S(57, __c7, 1));
+      return S.Record(S.String, __S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fees: S.optional(__S(58, __c7, 2)),
+          fees: S.optional(__S(114, __c7, 2)),
           id: S.String,
           logo_url: S.NullOr(S.String),
           route: S.String,
@@ -1190,7 +1217,16 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "AppDomain" });
     case 7:
-      return S.Array(__S(62, __c7, 6));
+      return S.Array(__S(118, __c7, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          load_ms: S.NullOr(S.Number),
+          source_load_ms: S.NullOr(S.Number),
+          source_url: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "AppMigratedFromWebsite" });
   }
 }
 function __c8(j: number): any {
@@ -1235,42 +1271,45 @@ function __c8(j: number): any {
         S.Struct({
           is_required: S.Boolean,
           justification: S.NullOr(S.String),
-          permission_action: __S(68, __c8, 4),
+          permission_action: __S(132, __c8, 4),
         }),
       ).annotate({ identifier: "AppRequestedPermission" });
     case 6:
-      return S.Array(__S(69, __c8, 5));
+      return S.Array(__S(133, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          account: __S(59, __c7, 3),
-          api_key: S.NullOr(__S(64, __c8, 0)),
+          account: __S(115, __c7, 3),
+          api_key: S.NullOr(__S(128, __c8, 0)),
           app_store_description: S.NullOr(S.String),
           app_type: S.String,
           average_review_rating: S.Number,
-          banner_image: S.NullOr(__S(60, __c7, 4)),
+          banner_image: S.NullOr(__S(116, __c7, 4)),
           base_url: S.NullOr(S.String),
           businesses_created_count: S.Number,
-          businesses_created_logo_urls: __S(56, __c7, 0),
+          businesses_created_logo_urls: __S(112, __c7, 0),
           businesses_with_recent_sales_count: S.Number,
-          category: S.NullOr(__S(72, __c9, 0)),
-          creator: __S(61, __c7, 5),
+          category: S.NullOr(__S(144, __c9, 0)),
+          creator: __S(117, __c7, 5),
           dashboard_path: S.NullOr(S.String),
-          default_api_key: S.NullOr(__S(65, __c8, 1)),
-          deployment: S.NullOr(__S(48, __c6, 0)),
+          default_api_key: S.NullOr(__S(129, __c8, 1)),
+          deployment: S.NullOr(__S(96, __c6, 0)),
           description: S.NullOr(S.String),
           discover_path: S.NullOr(S.String),
           domain_id: S.String,
-          domains: __S(63, __c7, 7),
-          elements_used: __S(66, __c8, 2),
+          domains: __S(119, __c7, 7),
+          elements_used: __S(130, __c8, 2),
           experience_path: S.NullOr(S.String),
           hosted_url: S.NullOr(S.String),
-          icon: __S(60, __c7, 4),
+          icon: __S(116, __c7, 4),
           id: S.String,
           imported_from_url: S.NullOr(S.String),
           is_app_store_listed: S.Boolean,
           is_whop_app: S.Boolean,
+          localized_description: S.NullOr(S.String),
+          localized_name: S.String,
           marketplace_status: S.NullOr(S.String),
+          migrated_from_website: S.NullOr(__S(120, __c7, 8)),
           name: S.String,
           oauth_client_type: S.String,
           openapi_path: S.NullOr(S.String),
@@ -1279,13 +1318,13 @@ function __c8(j: number): any {
           preview_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           product_category: S.NullOr(S.String),
           product_id: S.NullOr(S.String),
-          production_android_build: S.NullOr(__S(67, __c8, 3)),
-          production_ios_build: S.NullOr(__S(67, __c8, 3)),
-          production_web_build: S.NullOr(__S(67, __c8, 3)),
+          production_android_build: S.NullOr(__S(131, __c8, 3)),
+          production_ios_build: S.NullOr(__S(131, __c8, 3)),
+          production_web_build: S.NullOr(__S(131, __c8, 3)),
           published_reviews_count: S.Number,
-          redirect_uris: __S(56, __c7, 0),
-          requested_permissions: __S(70, __c8, 6),
-          required_scopes: __S(66, __c8, 2),
+          redirect_uris: __S(112, __c7, 0),
+          requested_permissions: __S(134, __c8, 6),
+          required_scopes: __S(130, __c8, 2),
           route: S.NullOr(S.String),
           schedule: S.NullOr(S.String),
           secrets: S.NullOr(S.Unknown),
@@ -1362,7 +1401,7 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/apps/categories", code: 200 })),
       ).annotate({ identifier: "ListAppCategoriesRequest" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(144, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1375,8 +1414,8 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(105, __c13, 1),
-          page_info: __S(106, __c13, 2),
+          data: __S(209, __c13, 1),
+          page_info: __S(210, __c13, 2),
         }),
       ).annotate({ identifier: "ListAppCategoriesResponse" });
   }
@@ -1418,7 +1457,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ListAppLogsResponseDataItem" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1431,8 +1470,8 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(114, __c14, 2),
-          page_info: __S(115, __c14, 3),
+          data: __S(226, __c14, 2),
+          page_info: __S(227, __c14, 3),
         }),
       ).annotate({ identifier: "ListAppLogsResponse" });
   }
