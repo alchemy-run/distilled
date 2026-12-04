@@ -490,6 +490,12 @@
       "path": "./packages/mailchimp/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/mastodon/tsconfig.json"
+    },
+    {
+      "path": "./packages/mastodon/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/meilisearch/tsconfig.json"
     },
     {

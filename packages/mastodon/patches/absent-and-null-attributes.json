@@ -1,0 +1,18 @@
+{
+  "description": "Attributes the entity pages list as always present that mastodon.social leaves out, and one it sends as null. Seen on 2026-12-04: GET /api/v1/trends/statuses?limit=5 returned no `text` on any status (the page says it is \"returned instead of `content` when status is deleted\", https://docs.joinmastodon.org/entities/Status/#text); GET /api/v1/custom_emojis returned 35 of 119 emoji with no `category` (https://docs.joinmastodon.org/entities/CustomEmoji/#category); GET /api/v1/accounts/1/statuses returned `\"application\": null`, which the page types as a Hash (https://docs.joinmastodon.org/entities/Status/#application). With ResponseValidation on, each of these failed the call with MastodonParseError. The first two become optional, and `application` nullable.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/org.joinmastodon#Status/members/text/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/org.joinmastodon#CustomEmoji/members/category/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/org.joinmastodon#Status/members/application/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}
