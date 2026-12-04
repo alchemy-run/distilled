@@ -4452,7 +4452,28 @@ export interface ExecuteWebhookRequest {
   wait?: boolean | undefined;
   thread_id?: string | undefined;
   with_components?: boolean | undefined;
+  /** The message, sent JSON-encoded as the `payload_json` part. Each new file's attachment names its part by `id`: `{ id: "0" }` is `files_0_`. */
   body: ExecuteWebhookRequestBody;
+  /** The file of the attachment whose `id` is "0" in `body.attachments`, sent as the `files[0]` part. A `File` keeps its own name as the part's filename. */
+  files_0_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "1" in `body.attachments`, sent as the `files[1]` part. A `File` keeps its own name as the part's filename. */
+  files_1_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "2" in `body.attachments`, sent as the `files[2]` part. A `File` keeps its own name as the part's filename. */
+  files_2_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "3" in `body.attachments`, sent as the `files[3]` part. A `File` keeps its own name as the part's filename. */
+  files_3_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "4" in `body.attachments`, sent as the `files[4]` part. A `File` keeps its own name as the part's filename. */
+  files_4_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "5" in `body.attachments`, sent as the `files[5]` part. A `File` keeps its own name as the part's filename. */
+  files_5_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "6" in `body.attachments`, sent as the `files[6]` part. A `File` keeps its own name as the part's filename. */
+  files_6_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "7" in `body.attachments`, sent as the `files[7]` part. A `File` keeps its own name as the part's filename. */
+  files_7_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "8" in `body.attachments`, sent as the `files[8]` part. A `File` keeps its own name as the part's filename. */
+  files_8_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "9" in `body.attachments`, sent as the `files[9]` part. A `File` keeps its own name as the part's filename. */
+  files_9_?: Blob | Uint8Array | ArrayBuffer | undefined;
 }
 export interface FollowChannelRequest {
   channel_id: string;
@@ -7144,31 +7165,34 @@ export type UpdateWebhookByTokenResponseBody =
   | ChannelFollowerWebhookResponse
   | GuildIncomingWebhookResponse;
 export type UpdateWebhookByTokenResponse = UpdateWebhookByTokenResponseBody;
-export type UpdateWebhookMessageRequestEmbedsList = Array<RichEmbed>;
-export type UpdateWebhookMessageRequestComponentsItem =
-  | ActionRowComponentForMessageRequest
-  | ContainerComponentForMessageRequest
-  | FileComponentForMessageRequest
-  | MediaGalleryComponentForMessageRequest
-  | SectionComponentForMessageRequest
-  | SeparatorComponentForMessageRequest
-  | TextDisplayComponentForMessageRequest;
-export type UpdateWebhookMessageRequestComponentsList =
-  Array<UpdateWebhookMessageRequestComponentsItem>;
-export type UpdateWebhookMessageRequestAttachmentsList = Array<MessageAttachmentRequest>;
 export interface UpdateWebhookMessageRequest {
   webhook_id: string;
   webhook_token: string | Redacted.Redacted<string>;
   message_id: string;
   thread_id?: string | undefined;
   with_components?: boolean | undefined;
-  content?: string | null | undefined;
-  embeds?: UpdateWebhookMessageRequestEmbedsList | null | undefined;
-  allowed_mentions?: MessageAllowedMentionsRequest | null | undefined;
-  components?: UpdateWebhookMessageRequestComponentsList | null | undefined;
-  attachments?: UpdateWebhookMessageRequestAttachmentsList | null | undefined;
-  poll?: PollCreateRequest | null | undefined;
-  flags?: number | null | undefined;
+  /** The message, sent JSON-encoded as the `payload_json` part. Each new file's attachment names its part by `id`: `{ id: "0" }` is `files_0_`. `attachments` lists every attachment the message keeps: the existing ones by their own id, the new ones by `n`. */
+  body?: IncomingWebhookUpdateRequestPartial | undefined;
+  /** The file of the attachment whose `id` is "0" in `body.attachments`, sent as the `files[0]` part. A `File` keeps its own name as the part's filename. */
+  files_0_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "1" in `body.attachments`, sent as the `files[1]` part. A `File` keeps its own name as the part's filename. */
+  files_1_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "2" in `body.attachments`, sent as the `files[2]` part. A `File` keeps its own name as the part's filename. */
+  files_2_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "3" in `body.attachments`, sent as the `files[3]` part. A `File` keeps its own name as the part's filename. */
+  files_3_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "4" in `body.attachments`, sent as the `files[4]` part. A `File` keeps its own name as the part's filename. */
+  files_4_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "5" in `body.attachments`, sent as the `files[5]` part. A `File` keeps its own name as the part's filename. */
+  files_5_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "6" in `body.attachments`, sent as the `files[6]` part. A `File` keeps its own name as the part's filename. */
+  files_6_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "7" in `body.attachments`, sent as the `files[7]` part. A `File` keeps its own name as the part's filename. */
+  files_7_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "8" in `body.attachments`, sent as the `files[8]` part. A `File` keeps its own name as the part's filename. */
+  files_8_?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The file of the attachment whose `id` is "9" in `body.attachments`, sent as the `files[9]` part. A `File` keeps its own name as the part's filename. */
+  files_9_?: Blob | Uint8Array | ArrayBuffer | undefined;
 }
 export interface UploadApplicationAttachmentRequest {
   application_id: string;
@@ -11470,7 +11494,7 @@ export const updateWebhookMessage: API.OperationMethod<
   UpdateWebhookMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6562, __c205, 2) as any as S.Schema<UpdateWebhookMessageRequest>,
+  input: __S(6563, __c205, 3) as any as S.Schema<UpdateWebhookMessageRequest>,
   output: __S(8134, __c254, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
@@ -17335,11 +17359,6 @@ function __c205(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          webhook_id: S.String.pipe(T.Label()),
-          webhook_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
-          message_id: S.String.pipe(T.Label()),
-          thread_id: S.optional(S.String.pipe(T.Query())),
-          with_components: S.optional(S.Boolean.pipe(T.Query())),
           content: S.optional(S.NullOr(S.String)),
           embeds: S.optional(S.NullOr(__S(7816, __c244, 8))),
           allowed_mentions: S.optional(S.NullOr(__S(7818, __c244, 10))),
@@ -17347,11 +17366,73 @@ function __c205(j: number): any {
           attachments: S.optional(S.NullOr(__S(7820, __c244, 12))),
           poll: S.optional(S.NullOr(__S(7844, __c245, 4))),
           flags: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "IncomingWebhookUpdateRequestPartial" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          webhook_id: S.String.pipe(T.Label()),
+          webhook_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          message_id: S.String.pipe(T.Label()),
+          thread_id: S.optional(S.String.pipe(T.Query())),
+          with_components: S.optional(S.Boolean.pipe(T.Query())),
+          body: S.optional(__S(6562, __c205, 2).pipe(T.Body("payload_json"))),
+          files_0_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[0]"),
+            ),
+          ),
+          files_1_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[1]"),
+            ),
+          ),
+          files_2_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[2]"),
+            ),
+          ),
+          files_3_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[3]"),
+            ),
+          ),
+          files_4_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[4]"),
+            ),
+          ),
+          files_5_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[5]"),
+            ),
+          ),
+          files_6_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[6]"),
+            ),
+          ),
+          files_7_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[7]"),
+            ),
+          ),
+          files_8_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[8]"),
+            ),
+          ),
+          files_9_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[9]"),
+            ),
+          ),
         }).pipe(
           T.Http({
             method: "PATCH",
             uri: "/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
             code: 200,
+            contentType: "multipart",
           }),
         ),
       ).annotate({ identifier: "UpdateWebhookMessageRequest" });
@@ -20875,9 +20956,64 @@ function __c317(j: number): any {
           wait: S.optional(S.Boolean.pipe(T.Query())),
           thread_id: S.optional(S.String.pipe(T.Query())),
           with_components: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(10144, __c317, 0).pipe(T.HttpBody()),
+          body: __S(10144, __c317, 0).pipe(T.Body("payload_json")),
+          files_0_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[0]"),
+            ),
+          ),
+          files_1_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[1]"),
+            ),
+          ),
+          files_2_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[2]"),
+            ),
+          ),
+          files_3_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[3]"),
+            ),
+          ),
+          files_4_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[4]"),
+            ),
+          ),
+          files_5_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[5]"),
+            ),
+          ),
+          files_6_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[6]"),
+            ),
+          ),
+          files_7_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[7]"),
+            ),
+          ),
+          files_8_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[8]"),
+            ),
+          ),
+          files_9_: S.optional(
+            S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
+              T.Body("files[9]"),
+            ),
+          ),
         }).pipe(
-          T.Http({ method: "POST", uri: "/webhooks/{webhook_id}/{webhook_token}", code: 200 }),
+          T.Http({
+            method: "POST",
+            uri: "/webhooks/{webhook_id}/{webhook_token}",
+            code: 200,
+            contentType: "multipart",
+          }),
         ),
       ).annotate({ identifier: "ExecuteWebhookRequest" });
   }
