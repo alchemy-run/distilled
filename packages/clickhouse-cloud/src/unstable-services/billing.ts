@@ -127,11 +127,11 @@ export type ObservabilityUsageCostRecordMetricsList = Array<ObservabilityUsageCo
 export interface ObservabilityUsageCostRecord {
   /** Date of the usage. ISO-8601 date, based on the UTC timezone. */
   date?: string | undefined;
-  /** Unique ID of the ClickStack service. */
+  /** Unique ID of the ClickHouse Observability service. */
   entityId?: string | undefined;
-  /** Name of the ClickStack service. */
+  /** Name of the ClickHouse Observability service. */
   entityName?: string | undefined;
-  /** Cloud provider in which the ClickStack service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values. */
+  /** Cloud provider in which the ClickHouse Observability service is located. One of 'aws', 'gcp', 'azure'. New providers may be added, so clients must accept unknown values. */
   cloudProvider?: string | undefined;
   /** Usage and cost for each signal that has usage. The costs add up to `totalCHC`. */
   metrics?: ObservabilityUsageCostRecordMetricsList | undefined;
@@ -140,12 +140,12 @@ export interface ObservabilityUsageCostRecord {
   /** When true, the record is immutable. Unlocked records are subject to change until locked. */
   locked?: boolean | undefined;
 }
-/** List of daily, per-service observability (ClickStack) usage cost records. */
+/** List of daily, per-service ClickHouse Observability usage cost records. */
 export type ObservabilityUsageCostCostsList = Array<ObservabilityUsageCostRecord>;
 export interface ObservabilityUsageCost {
   /** Grand total cost of usage in ClickHouse Credits (CHCs). */
   grandTotalCHC?: number | undefined;
-  /** List of daily, per-service observability (ClickStack) usage cost records. */
+  /** List of daily, per-service ClickHouse Observability usage cost records. */
   costs?: ObservabilityUsageCostCostsList | undefined;
 }
 export type GetCreditBalancesError = ClickHouseCloudOpError;
@@ -185,7 +185,7 @@ export const getInferenceUsageCost: API.OperationMethod<
 }));
 
 export type GetObservabilityUsageCostError = ClickHouseCloudOpError;
-/** Get organization observability (ClickStack) usage costs **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service observability (ClickStack) usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone. */
+/** Get organization ClickHouse Observability usage costs **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns a grand total and a list of daily, per-service ClickHouse Observability usage cost records for the organization in the queried time period (maximum 31 days). All days in both the request and the response are evaluated based on the UTC timezone. */
 export const getObservabilityUsageCost: API.OperationMethod<
   GetObservabilityUsageCostRequest,
   ObservabilityUsageCost,

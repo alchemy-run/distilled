@@ -197,6 +197,8 @@ export interface CreateServiceRequest {
   isReadonly?: boolean | undefined;
   /** Data warehouse containing this service */
   dataWarehouseId?: string | undefined;
+  /** Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId. */
+  dataWarehouseName?: string | undefined;
   /** Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, `backupEncryptionConfig` is required; it must be omitted otherwise. */
   backupId?: string | undefined;
   backupEncryptionConfig?: BackupEncryptionConfig | undefined;
@@ -1283,7 +1285,7 @@ export const listServices: API.OperationMethod<
 }));
 
 export type UpdateReplicaAwareRoutingError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Update replica aware routing Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged. */
+/** Update replica aware routing Updates replica aware routing (sticky routing) for the service. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged. */
 export const updateReplicaAwareRouting: API.OperationMethod<
   UpdateReplicaAwareRoutingRequest,
   ReplicaAwareRouting,
@@ -1936,6 +1938,7 @@ function __c21(j: number): any {
           idleTimeoutMinutes: S.optional(S.Number),
           isReadonly: S.optional(S.Boolean),
           dataWarehouseId: S.optional(S.String),
+          dataWarehouseName: S.optional(S.String),
           backupId: S.optional(S.String),
           backupEncryptionConfig: S.optional(__S(168, __c21, 0)),
           privateEndpointIds: S.optional(__S(184, __c23, 0)),

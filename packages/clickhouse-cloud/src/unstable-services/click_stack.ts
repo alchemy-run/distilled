@@ -338,6 +338,10 @@ export interface ClickStackAlertLineBuilderChartConfig {
   formulas?: ClickStackAlertLineBuilderChartConfigFormulasList | undefined;
   /** Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden. */
   showOperandSeries?: boolean | undefined;
+  /** Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible -- a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert. */
+  enableExemplars?: boolean | undefined;
+  /** ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted. */
+  exemplarTraceSourceId?: string | undefined;
   /** Display name for the alert query. Used in notification titles and as an alert-name fallback when the alert itself has no name. */
   name?: string | undefined;
   /** Chart-level filter applied on top of every select item's own "where" (combined via AND). Builder variants only; rejected on Raw SQL variants (filter inside the sqlTemplate instead). */
@@ -470,6 +474,10 @@ export interface ClickStackAlertBarBuilderChartConfig {
   formulas?: ClickStackAlertBarBuilderChartConfigFormulasList | undefined;
   /** Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden. */
   showOperandSeries?: boolean | undefined;
+  /** Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible -- a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert. */
+  enableExemplars?: boolean | undefined;
+  /** ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted. */
+  exemplarTraceSourceId?: string | undefined;
   /** Display name for the alert query. Used in notification titles and as an alert-name fallback when the alert itself has no name. */
   name?: string | undefined;
   /** Chart-level filter applied on top of every select item's own "where" (combined via AND). Builder variants only; rejected on Raw SQL variants (filter inside the sqlTemplate instead). */
@@ -1098,6 +1106,8 @@ export interface ClickStackAlertResponse {
   note?: string | null | undefined;
   /** Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state. */
   numConsecutiveWindows?: number | null | undefined;
+  /** While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode. */
+  renotifyIntervalMinutes?: number | null | undefined;
   /** The display name for the alert in the UI. Derived from the saved search name, dashboard tile name, or inline chartConfig name when not explicitly set. */
   displayName: string;
   /** The tags for the alert. Derived from the tags of the referenced saved search or dashboard when not explicitly set; inline alerts default to an empty list. */
@@ -1253,6 +1263,8 @@ export interface CreateClickStackAlertRequest {
   note?: string | null | undefined;
   /** Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state. */
   numConsecutiveWindows?: number | null | undefined;
+  /** While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode. */
+  renotifyIntervalMinutes?: number | null | undefined;
 }
 /** Display type discriminator. Must be "line" for line charts. */
 export type ClickStackLineBuilderChartConfigDisplayType = "line";
@@ -1290,6 +1302,10 @@ export interface ClickStackLineBuilderChartConfig {
   formulas?: ClickStackLineBuilderChartConfigFormulasList | undefined;
   /** Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden. */
   showOperandSeries?: boolean | undefined;
+  /** Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible -- a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert. */
+  enableExemplars?: boolean | undefined;
+  /** ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted. */
+  exemplarTraceSourceId?: string | undefined;
 }
 /** Must be "sql" to use the Raw SQL chart config variant. */
 export type ClickStackLineRawSqlChartConfigConfigType = "sql";
@@ -1385,6 +1401,10 @@ export interface ClickStackBarBuilderChartConfig {
   formulas?: ClickStackBarBuilderChartConfigFormulasList | undefined;
   /** Only meaningful with formulas. When false, only the formula series are returned; the raw operand series are hidden. */
   showOperandSeries?: boolean | undefined;
+  /** Overlay exemplars: markers for individual trace-linked data points. Only renders when the tile is exemplar-eligible -- a single non-ratio histogram metric series with no groupBy, aggregated with avg, min, max, quantile or last_value. Not count or sum: a counted point is not attributable to any one trace, so the overlay is accepted but stays inert. */
+  enableExemplars?: boolean | undefined;
+  /** ID of the Trace source an exemplar marker links to. Must exist and be a Trace source; a request naming anything else is rejected. Defaults to the chart source's linked trace source when omitted. */
+  exemplarTraceSourceId?: string | undefined;
 }
 /** Must be "sql" to use the Raw SQL chart config variant. */
 export type ClickStackBarRawSqlChartConfigConfigType = "sql";
@@ -1572,7 +1592,7 @@ export type ClickStackOnClickSearchWhereLanguage = "sql" | "lucene";
 export type ClickStackOnClickFilterTemplateKind = "expressionTemplate";
 export interface ClickStackOnClickFilterTemplate {
   /** Filter template kind. Currently only "expressionTemplate" is supported. */
-  kind: ClickStackOnClickFilterTemplateKind | (string & {});
+  kind: ClickStackOnClickFilterTemplateKind;
   /** The column/expression to filter the destination by (e.g. "ServiceName"). */
   expression: string;
   /** Value template rendered against the clicked row; supports row column variables in `{{column}}` form (e.g. `{{ServiceName}}`). */
@@ -1595,8 +1615,21 @@ export interface ClickStackOnClickSearch {
 export type ClickStackOnClickDashboardType = "dashboard";
 /** Language of the rendered whereTemplate. */
 export type ClickStackOnClickDashboardWhereLanguage = "sql" | "lucene";
+/** Filter template kind. */
+export type ClickStackOnClickVariableTemplateKind = "variableTemplate";
+export interface ClickStackOnClickVariableTemplate {
+  /** Filter template kind. */
+  kind: ClickStackOnClickVariableTemplateKind;
+  /** The destination dashboard filter's variable name, without the `$`. */
+  variableName: string;
+  /** Value template rendered against the clicked row; supports row column variables in `{{column}}` form. */
+  template: string;
+}
+export type ClickStackOnClickDashboardFiltersItem =
+  | ClickStackOnClickFilterTemplate
+  | ClickStackOnClickVariableTemplate;
 /** Optional dashboard filter templates rendered against the clicked row. */
-export type ClickStackOnClickDashboardFiltersList = Array<ClickStackOnClickFilterTemplate>;
+export type ClickStackOnClickDashboardFiltersList = Array<ClickStackOnClickDashboardFiltersItem>;
 export interface ClickStackOnClickDashboard {
   /** OnClick variant discriminator. Must be "dashboard" for dashboard link-outs. */
   type: ClickStackOnClickDashboardType;
@@ -1607,13 +1640,15 @@ export interface ClickStackOnClickDashboard {
   whereLanguage?: ClickStackOnClickDashboardWhereLanguage | (string & {}) | undefined;
   /** Optional dashboard filter templates rendered against the clicked row. */
   filters?: ClickStackOnClickDashboardFiltersList | undefined;
+  /** Carry the current dashboard's filter selections over to the destination. A filter set by `filters` replaces the carried-over selection for the same expression or variable. */
+  includeCurrentFilters?: boolean | undefined;
 }
 /** OnClick variant discriminator. Must be "external" for external link-outs. */
 export type ClickStackOnClickExternalType = "external";
 export interface ClickStackOnClickExternal {
   /** OnClick variant discriminator. Must be "external" for external link-outs. */
   type: ClickStackOnClickExternalType;
-  /** Handlebars template rendered against the clicked row; supports `{{column}}` variables. The rendered value must be an absolute http(s) URL. */
+  /** Handlebars template rendered against the clicked row; supports `{{column}}` variables, plus the globals `{{__from}}` and `{{__to}}` (epoch ms), `{{__timezone}}`, `{{__url_time_range}}`, `{{__all_variables}}`, and the `{{formatDate <value> "iso"}}` helper. The rendered value must be an absolute http(s) URL. */
   urlTemplate: string;
 }
 export type ClickStackOnClick =
@@ -3609,6 +3644,8 @@ export interface CreateClickStackWebhookRequest {
   url: string | Redacted.Redacted<string>;
   /** Webhook description, shown in the UI. */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins. */
   body?: string | undefined;
   headers?: ClickStackWebhookInputHeaders | undefined;
@@ -3627,6 +3664,8 @@ export interface ClickStackSlackWebhook {
   url?: string | Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Last update timestamp */
   updatedAt: string;
   /** Creation timestamp */
@@ -3645,6 +3684,8 @@ export interface ClickStackIncidentIOWebhook {
   url?: string | Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Last update timestamp */
   updatedAt: string;
   /** Creation timestamp */
@@ -3663,6 +3704,8 @@ export interface ClickStackGenericWebhook {
   url?: string | Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Optional request body template */
   body?: string | undefined;
   /** Last update timestamp */
@@ -3683,6 +3726,8 @@ export interface ClickStackSlackAPIWebhook {
   url?: string | Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Last update timestamp */
   updatedAt: string;
   /** Creation timestamp */
@@ -3701,6 +3746,8 @@ export interface ClickStackPagerDutyAPIWebhook {
   url?: string | Redacted.Redacted<string> | undefined;
   /** Webhook description, shown in the UI */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Last update timestamp */
   updatedAt: string;
   /** Creation timestamp */
@@ -3995,6 +4042,8 @@ export interface UpdateClickStackAlertRequest {
   note?: string | null | undefined;
   /** Fire the alert only after its condition has been met for this many consecutive evaluation windows. While the condition is met but fewer than this many consecutive windows have violated, the alert is in the PENDING state. */
   numConsecutiveWindows?: number | null | undefined;
+  /** While the alert keeps firing, repeat its notification at most once every this many minutes. Omit or set to null to notify on every evaluation. The alert only notifies when it is evaluated, so a value below its interval has no effect. A resolve notification is always sent when the alert returns to OK. Ignored for anomaly alerts, which notify once per episode. */
+  renotifyIntervalMinutes?: number | null | undefined;
 }
 /** Full list of tiles for the dashboard. Existing tiles are matched by ID; tiles with an ID that does not match an existing tile will be assigned a new generated ID. */
 export type UpdateClickStackDashboardRequestTilesList = Array<ClickStackTileInput>;
@@ -4110,6 +4159,8 @@ export interface UpdateClickStackWebhookRequest {
   url: string | Redacted.Redacted<string>;
   /** Webhook description, shown in the UI. */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins. */
   body?: string | undefined;
   headers?: ClickStackWebhookInputHeaders | undefined;
@@ -4185,6 +4236,8 @@ export interface ValidateClickStackWebhookRequest {
   url: string | Redacted.Redacted<string>;
   /** Webhook description, shown in the UI. */
   description?: string | undefined;
+  /** Set to false to omit the state emoji prefix from notification titles sent through this webhook. Unset or true keeps the default prefix. */
+  titleEmoji?: boolean | undefined;
   /** Optional Handlebars request body template. Only for generic/incidentio; rejected for slack. Rejected with a 400 if it does not compile or calls a helper other than `eq` and the Handlebars built-ins. */
   body?: string | undefined;
   headers?: ClickStackWebhookInputHeaders | undefined;
@@ -4849,7 +4902,7 @@ export const updateClickStackSource: API.OperationMethod<
 }));
 
 export type UpdateClickStackWebhookError = FeatureUnavailable | ClickHouseCloudOpError;
-/** ClickStack: Update Webhook **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`{}`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination. */
+/** ClickStack: Update Webhook **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: Replaces an existing webhook. Readable optional fields (`description`, `titleEmoji`, `body`) are a full replace: omitting them clears them. The write-only fields `headers` and `queryParams` are never returned on read, so omitting them preserves the stored values; send an explicit empty object (`{}`) to clear them. Exception: if the destination (`url` or `service`) changes, omitted `headers`/ `queryParams` are cleared rather than preserved so stored secrets are never forwarded to a new destination. */
 export const updateClickStackWebhook: API.OperationMethod<
   UpdateClickStackWebhookRequest,
   UpdateClickStackWebhookResponse,
@@ -4985,8 +5038,8 @@ function __c3(j: number): any {
           filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(241, __c7, 17)),
-          containers: S.optional(__S(245, __c7, 21)),
+          savedFilterValues: S.optional(__S(245, __c7, 21)),
+          containers: S.optional(__S(249, __c7, 25)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5018,7 +5071,7 @@ function __c5(j: number): any {
           y: S.Number,
           w: S.Number,
           h: S.Number,
-          config: S.optional(__S(235, __c7, 11)),
+          config: S.optional(__S(239, __c7, 15)),
           containerId: S.optional(S.String),
           tabId: S.optional(S.String),
           description: S.optional(S.String),
@@ -5182,8 +5235,8 @@ function __c5(j: number): any {
           filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(241, __c7, 17)),
-          containers: S.optional(__S(245, __c7, 21)),
+          savedFilterValues: S.optional(__S(245, __c7, 21)),
+          containers: S.optional(__S(249, __c7, 25)),
         }),
       ).annotate({ identifier: "ClickStackDashboardResponse" });
   }
@@ -5207,6 +5260,8 @@ function __c6(j: number): any {
           seriesLimit: S.optional(S.Number),
           formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
+          enableExemplars: S.optional(S.Boolean),
+          exemplarTraceSourceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackLineBuilderChartConfig" });
     case 1:
@@ -5258,6 +5313,8 @@ function __c6(j: number): any {
           seriesLimit: S.optional(S.Number),
           formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
+          enableExemplars: S.optional(S.Boolean),
+          exemplarTraceSourceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackBarBuilderChartConfig" });
     case 5:
@@ -5378,13 +5435,36 @@ function __c6(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          variableName: S.String,
+          template: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackOnClickVariableTemplate" });
+    case 19:
+      return S.Union([__S(207, __c6, 15), __S(210, __c6, 18)]);
+    case 20:
+      return S.Array(__S(211, __c6, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          target: __S(206, __c6, 14),
+          whereTemplate: S.optional(S.String),
+          whereLanguage: S.optional(S.String),
+          filters: S.optional(__S(212, __c6, 20)),
+          includeCurrentFilters: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClickStackOnClickDashboard" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
           urlTemplate: S.String,
         }),
       ).annotate({ identifier: "ClickStackOnClickExternal" });
-    case 19:
-      return S.Union([__S(209, __c6, 17), __S(209, __c6, 17), __S(210, __c6, 18)]);
-    case 20:
+    case 23:
+      return S.Union([__S(209, __c6, 17), __S(213, __c6, 21), __S(214, __c6, 22)]);
+    case 24:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
@@ -5396,12 +5476,12 @@ function __c6(j: number): any {
           asRatio: S.optional(S.Boolean),
           numberFormat: S.optional(__S(1696, __c53, 0)),
           groupByColumnsOnLeft: S.optional(S.Boolean),
-          onClick: S.optional(__S(211, __c6, 19)),
+          onClick: S.optional(__S(215, __c6, 23)),
           formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackTableBuilderChartConfig" });
-    case 21:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           configType: S.String,
@@ -5410,10 +5490,10 @@ function __c6(j: number): any {
           sourceId: S.optional(S.String),
           numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          onClick: S.optional(__S(211, __c6, 19)),
+          onClick: S.optional(__S(215, __c6, 23)),
         }),
       ).annotate({ identifier: "ClickStackTableRawSqlChartConfig" });
-    case 22:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           expression: S.String,
@@ -5421,9 +5501,9 @@ function __c6(j: number): any {
           queryType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackPromqlInstantExpression" });
-    case 23:
-      return S.Array(__S(214, __c6, 22));
-    case 24:
+    case 27:
+      return S.Array(__S(218, __c6, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           configType: S.String,
@@ -5431,12 +5511,12 @@ function __c6(j: number): any {
           granularity: S.optional(S.String),
           numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
-          expressions: __S(215, __c6, 23),
+          expressions: __S(219, __c6, 27),
         }),
       ).annotate({ identifier: "ClickStackTablePromqlChartConfig" });
-    case 25:
-      return S.Union([__S(212, __c6, 20), __S(213, __c6, 21), __S(216, __c6, 24)]);
-    case 26:
+    case 29:
+      return S.Union([__S(216, __c6, 24), __S(217, __c6, 25), __S(220, __c6, 28)]);
+    case 30:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
@@ -5449,7 +5529,7 @@ function __c6(j: number): any {
           backgroundChart: S.optional(__S(1710, __c53, 14)),
         }),
       ).annotate({ identifier: "ClickStackNumberBuilderChartConfig" });
-    case 27:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           configType: S.String,
@@ -5462,45 +5542,6 @@ function __c6(j: number): any {
           colorRules: S.optional(__S(1709, __c53, 13)),
         }),
       ).annotate({ identifier: "ClickStackNumberRawSqlChartConfig" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          sourceId: S.String,
-          granularity: S.optional(S.String),
-          numberFormat: S.optional(__S(1696, __c53, 0)),
-          displayType: S.String,
-          expressions: __S(1712, __c53, 16),
-          color: S.optional(S.String),
-          colorRules: S.optional(__S(1709, __c53, 13)),
-          backgroundChart: S.optional(__S(1710, __c53, 14)),
-        }),
-      ).annotate({ identifier: "ClickStackNumberPromqlChartConfig" });
-    case 29:
-      return S.Union([__S(218, __c6, 26), __S(219, __c6, 27), __S(220, __c6, 28)]);
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          displayType: S.String,
-          sourceId: S.String,
-          select: __S(1698, __c53, 2),
-          groupBy: S.optional(S.String),
-          orderBy: S.optional(S.String),
-          numberFormat: S.optional(__S(1696, __c53, 0)),
-          limit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ClickStackPieBuilderChartConfig" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          configType: S.String,
-          connectionId: S.String,
-          sqlTemplate: S.String,
-          sourceId: S.optional(S.String),
-          numberFormat: S.optional(__S(1696, __c53, 0)),
-          displayType: S.String,
-        }),
-      ).annotate({ identifier: "ClickStackPieRawSqlChartConfig" });
   }
 }
 function __c7(j: number): any {
@@ -5514,13 +5555,52 @@ function __c7(j: number): any {
           numberFormat: S.optional(__S(1696, __c53, 0)),
           displayType: S.String,
           expressions: __S(1712, __c53, 16),
+          color: S.optional(S.String),
+          colorRules: S.optional(__S(1709, __c53, 13)),
+          backgroundChart: S.optional(__S(1710, __c53, 14)),
+        }),
+      ).annotate({ identifier: "ClickStackNumberPromqlChartConfig" });
+    case 1:
+      return S.Union([__S(222, __c6, 30), __S(223, __c6, 31), __S(224, __c7, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          displayType: S.String,
+          sourceId: S.String,
+          select: __S(1698, __c53, 2),
+          groupBy: S.optional(S.String),
+          orderBy: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          limit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ClickStackPieBuilderChartConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          connectionId: S.String,
+          sqlTemplate: S.String,
+          sourceId: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackPieRawSqlChartConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          configType: S.String,
+          sourceId: S.String,
+          granularity: S.optional(S.String),
+          numberFormat: S.optional(__S(1696, __c53, 0)),
+          displayType: S.String,
+          expressions: __S(1712, __c53, 16),
           legendTemplate: S.optional(S.String),
           limit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClickStackPiePromqlChartConfig" });
-    case 1:
-      return S.Union([__S(222, __c6, 30), __S(223, __c6, 31), __S(224, __c7, 0)]);
-    case 2:
+    case 5:
+      return S.Union([__S(226, __c7, 2), __S(227, __c7, 3), __S(228, __c7, 4)]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           valueExpression: S.String,
@@ -5528,21 +5608,21 @@ function __c7(j: number): any {
           heatmapScaleType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackHeatmapSelectItem" });
-    case 3:
-      return S.Array(__S(226, __c7, 2));
-    case 4:
+    case 7:
+      return S.Array(__S(230, __c7, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           heatmapMode: S.optional(S.String),
           sourceId: S.String,
-          select: __S(227, __c7, 3),
+          select: __S(231, __c7, 7),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
           numberFormat: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ClickStackHeatmapDistributionChartConfig" });
-    case 5:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
@@ -5553,7 +5633,7 @@ function __c7(j: number): any {
           numberFormat: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ClickStackHeatmapSeriesChartConfig" });
-    case 6:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           configType: S.String,
@@ -5567,9 +5647,9 @@ function __c7(j: number): any {
           legendTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackHeatmapPromqlChartConfig" });
-    case 7:
-      return S.Union([__S(228, __c7, 4), __S(229, __c7, 5), __S(230, __c7, 6)]);
-    case 8:
+    case 11:
+      return S.Union([__S(232, __c7, 8), __S(233, __c7, 9), __S(234, __c7, 10)]);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
@@ -5579,7 +5659,7 @@ function __c7(j: number): any {
           whereLanguage: S.String,
         }),
       ).annotate({ identifier: "ClickStackSearchChartConfig" });
-    case 9:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
@@ -5589,28 +5669,28 @@ function __c7(j: number): any {
           whereLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackEventPatternsChartConfig" });
-    case 10:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           displayType: S.String,
           markdown: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickStackMarkdownChartConfig" });
-    case 11:
+    case 15:
       return S.Union([
         __S(195, __c6, 3),
         __S(199, __c6, 7),
         __S(203, __c6, 11),
-        __S(217, __c6, 25),
         __S(221, __c6, 29),
         __S(225, __c7, 1),
-        __S(225, __c7, 1),
-        __S(231, __c7, 7),
-        __S(232, __c7, 8),
-        __S(233, __c7, 9),
-        __S(234, __c7, 10),
+        __S(229, __c7, 5),
+        __S(229, __c7, 5),
+        __S(235, __c7, 11),
+        __S(236, __c7, 12),
+        __S(237, __c7, 13),
+        __S(238, __c7, 14),
       ]);
-    case 12:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -5619,7 +5699,7 @@ function __c7(j: number): any {
           all: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackVariableSavedFilterValue" });
-    case 13:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -5627,30 +5707,30 @@ function __c7(j: number): any {
           value: S.String,
         }),
       ).annotate({ identifier: "ClickStackAdhocFilterCondition" });
-    case 14:
-      return S.Array(__S(237, __c7, 13));
-    case 15:
+    case 18:
+      return S.Array(__S(241, __c7, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          conditions: __S(238, __c7, 14),
+          conditions: __S(242, __c7, 18),
         }),
       ).annotate({ identifier: "ClickStackAdhocSavedFilterValue" });
-    case 16:
-      return S.Union([__S(128, __c4, 0), __S(236, __c7, 12), __S(239, __c7, 15)]);
-    case 17:
-      return S.Array(__S(240, __c7, 16));
-    case 18:
+    case 20:
+      return S.Union([__S(128, __c4, 0), __S(240, __c7, 16), __S(243, __c7, 19)]);
+    case 21:
+      return S.Array(__S(244, __c7, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "ClickStackDashboardContainerTab" });
-    case 19:
-      return S.Array(__S(242, __c7, 18));
-    case 20:
+    case 23:
+      return S.Array(__S(246, __c7, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5658,11 +5738,11 @@ function __c7(j: number): any {
           collapsed: S.Boolean,
           collapsible: S.optional(S.Boolean),
           bordered: S.optional(S.Boolean),
-          tabs: S.optional(__S(243, __c7, 19)),
+          tabs: S.optional(__S(247, __c7, 23)),
         }),
       ).annotate({ identifier: "ClickStackDashboardContainer" });
-    case 21:
-      return S.Array(__S(244, __c7, 20));
+    case 25:
+      return S.Array(__S(248, __c7, 24));
   }
 }
 function __c8(j: number): any {
@@ -5754,7 +5834,7 @@ function __c8(j: number): any {
           y: S.Number,
           w: S.Number,
           h: S.Number,
-          config: S.optional(__S(235, __c7, 11)),
+          config: S.optional(__S(239, __c7, 15)),
           containerId: S.optional(S.String),
           tabId: S.optional(S.String),
           description: S.optional(S.String),
@@ -6322,6 +6402,7 @@ function __c18(j: number): any {
           service: S.String,
           url: S.String.pipe(T.SensitiveValue({})),
           description: S.optional(S.String),
+          titleEmoji: S.optional(S.Boolean),
           body: S.optional(S.String),
           headers: S.optional(__S(672, __c21, 0)),
           queryParams: S.optional(__S(672, __c21, 0)),
@@ -6345,6 +6426,7 @@ function __c19(j: number): any {
           service: S.String,
           url: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
+          titleEmoji: S.optional(S.Boolean),
           updatedAt: S.String,
           createdAt: S.String,
         }),
@@ -6357,6 +6439,7 @@ function __c19(j: number): any {
           service: S.String,
           url: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
+          titleEmoji: S.optional(S.Boolean),
           body: S.optional(S.String),
           updatedAt: S.String,
           createdAt: S.String,
@@ -6809,6 +6892,7 @@ function __c42(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
           numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
+          renotifyIntervalMinutes: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -6833,8 +6917,8 @@ function __c43(j: number): any {
           filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(241, __c7, 17)),
-          containers: S.optional(__S(245, __c7, 21)),
+          savedFilterValues: S.optional(__S(245, __c7, 21)),
+          containers: S.optional(__S(249, __c7, 25)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -6923,6 +7007,7 @@ function __c47(j: number): any {
           service: S.String,
           url: S.String.pipe(T.SensitiveValue({})),
           description: S.optional(S.String),
+          titleEmoji: S.optional(S.Boolean),
           body: S.optional(S.String),
           headers: S.optional(__S(672, __c21, 0)),
           queryParams: S.optional(__S(672, __c21, 0)),
@@ -6949,8 +7034,8 @@ function __c48(j: number): any {
           filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(241, __c7, 17)),
-          containers: S.optional(__S(245, __c7, 21)),
+          savedFilterValues: S.optional(__S(245, __c7, 21)),
+          containers: S.optional(__S(249, __c7, 25)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6984,6 +7069,7 @@ function __c50(j: number): any {
           service: S.String,
           url: S.String.pipe(T.SensitiveValue({})),
           description: S.optional(S.String),
+          titleEmoji: S.optional(S.Boolean),
           body: S.optional(S.String),
           headers: S.optional(__S(672, __c21, 0)),
           queryParams: S.optional(__S(672, __c21, 0)),
@@ -7178,6 +7264,8 @@ function __c54(j: number): any {
           seriesLimit: S.optional(S.Number),
           formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
+          enableExemplars: S.optional(S.Boolean),
+          exemplarTraceSourceId: S.optional(S.String),
           name: S.optional(S.String),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
@@ -7238,6 +7326,8 @@ function __c54(j: number): any {
           seriesLimit: S.optional(S.Number),
           formulas: S.optional(__S(1700, __c53, 4)),
           showOperandSeries: S.optional(S.Boolean),
+          enableExemplars: S.optional(S.Boolean),
+          exemplarTraceSourceId: S.optional(S.String),
           name: S.optional(S.String),
           where: S.optional(S.String),
           whereLanguage: S.optional(S.String),
@@ -7455,6 +7545,7 @@ function __c54(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
           numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
+          renotifyIntervalMinutes: S.optional(S.NullOr(S.Number)),
           displayName: S.String,
           tags: __S(32, __c1, 0),
           id: S.optional(S.String),
@@ -7586,6 +7677,7 @@ function __c59(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
           numConsecutiveWindows: S.optional(S.NullOr(S.Number)),
+          renotifyIntervalMinutes: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "POST",

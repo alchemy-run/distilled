@@ -240,6 +240,8 @@ export interface ClickPipePostPubSubServiceAccountSource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
   serviceAccountKey: ServiceAccount;
 }
 /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -268,6 +270,8 @@ export interface ClickPipePostPubSubWorkloadIdentitySource {
   enableOrdering?: boolean | null | undefined;
   /** Acknowledgement deadline for messages, in seconds. Must be between 10 and 600. */
   ackDeadline?: number | null | undefined;
+  /** Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with enableOrdering. Can only be set at pipe creation. In private preview -- contact support to enable this feature for your organization. */
+  exactlyOnce?: boolean | undefined;
 }
 export type ClickPipePostPubSubSource =
   | ClickPipePostPubSubServiceAccountSource
@@ -567,6 +571,7 @@ function __c0(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
           serviceAccountKey: __S(16, __c0, 16),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubServiceAccountSource" });
@@ -582,6 +587,7 @@ function __c0(j: number): any {
           filter: S.optional(S.NullOr(S.String)),
           enableOrdering: S.optional(S.NullOr(S.Boolean)),
           ackDeadline: S.optional(S.NullOr(S.Number)),
+          exactlyOnce: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickPipePostPubSubWorkloadIdentitySource" });
     case 19:
