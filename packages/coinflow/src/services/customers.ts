@@ -786,6 +786,7 @@ export type PaymentProcessor =
   | "mock"
   | "shift4"
   | "greenlight"
+  | "netevia"
   | "nmi_direct"
   | "mvb"
   | "fifththird"
@@ -824,6 +825,7 @@ export interface GreenlightMerchantArgs {
   securityKey: string;
   mid: string;
 }
+export type NeteviaMerchantArgs = GreenlightMerchantArgs;
 export interface NuveiV1MerchantArgs {
   merchantId: string;
   merchantSiteId: string;
@@ -1262,6 +1264,7 @@ export interface CardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   enforce3DSWhenProtectionExempt: boolean;
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
+  neteviaMerchantArgs?: GreenlightMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
@@ -1672,10 +1675,12 @@ export interface VerisoulSettings {
   enabled: boolean;
   riskThresholds: VerisoulRiskThresholds;
 }
-/** Per-merchant chargeback-fight enrollment. This is the only per-merchant dimension of the `shouldFight` flag: when `enabled` is false (or the settings are absent) `shouldFight` is always false for that merchant. The actual match rules (processor + protection decision) live in the global {@link ChargebackFightRuleset }, configured by ops on the Chargeback Ops page. */
-export interface ChargebackFightSettings {
-  /** Master enrollment switch. When false, shouldFight is always false. */
+export interface ChargebackFightVendorSettings {
   enabled: boolean;
+}
+export interface ChargebackFightSettings {
+  enabled: boolean;
+  justt?: ChargebackFightVendorSettings | undefined;
 }
 /** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
 export type IMerchantStringBlockConfigBlockedBinsList = Array<string>;
@@ -2219,6 +2224,8 @@ export interface IMerchantStringRiskControls {
 export interface MerchantSsoSettings {
   requireSso: boolean;
 }
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantStringDashboardAllowedIpsList = Array<string>;
 /** The zones a merchant can save as their statement timezone. */
 export type StatementTimezone =
   | "UTC"
@@ -2410,6 +2417,8 @@ export interface IMerchantString {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantStringDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -2503,6 +2512,9 @@ export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudContr
   Array<PickIIbanAccountExcludeKeyofIIbanAccountVendorData>;
 export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsFasterPaymentsList =
   Array<PickIIbanAccountExcludeKeyofIIbanAccountVendorData>;
+/** Active PayPal accounts, most recently linked first. */
+export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsPaypalsList =
+  Array<CustomerPayPalAccount>;
 export type PickIInteracExcludeKeyofIInteracVendorDataType = "interac";
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PickIInteracExcludeKeyofIInteracVendorData {
@@ -2544,6 +2556,8 @@ export interface PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraud
   bankAccounts: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsBankAccountsList;
   sepas: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsSepasList;
   fasterPayments: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsFasterPaymentsList;
+  /** Active PayPal accounts, most recently linked first. */
+  paypals: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsPaypalsList;
   interacs: PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsInteracsList;
   mobiles?:
     | PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsMobilesList
@@ -2770,8 +2784,8 @@ export const addBankAccount: API.OperationMethod<
   AddBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<AddBankAccountRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<AddBankAccountResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<AddBankAccountRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AddBankAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2788,8 +2802,8 @@ export const addIban: API.OperationMethod<
   AddIbanError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c10, 1) as any as S.Schema<AddIbanRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<AddIbanResponse>,
+  input: __S(321, __c10, 1) as any as S.Schema<AddIbanRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AddIbanResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2806,8 +2820,8 @@ export const checkPlaid: API.OperationMethod<
   CheckPlaidError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(178, __c11, 2) as any as S.Schema<CheckPlaidRequest>,
-  output: __S(182, __c11, 6) as any as S.Schema<CheckPlaidResponse>,
+  input: __S(354, __c11, 2) as any as S.Schema<CheckPlaidRequest>,
+  output: __S(358, __c11, 6) as any as S.Schema<CheckPlaidResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2824,8 +2838,8 @@ export const createCardForCustomer: API.OperationMethod<
   CreateCardForCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
-  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
+  input: __S(385, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2842,8 +2856,8 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2860,8 +2874,8 @@ export const deleteBankAccount: API.OperationMethod<
   DeleteBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteBankAccountRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteBankAccountResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteBankAccountRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteBankAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2878,8 +2892,8 @@ export const deleteCard: API.OperationMethod<
   DeleteCardError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteCardRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteCardResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteCardRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteCardResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2896,8 +2910,8 @@ export const deleteIban: API.OperationMethod<
   DeleteIbanError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteIbanRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteIbanResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteIbanRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteIbanResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2915,7 +2929,7 @@ export const deleteInterac: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteInteracRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteInteracResponse>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteInteracResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2932,8 +2946,8 @@ export const deletePaypal: API.OperationMethod<
   DeletePaypalError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DeletePaypalRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeletePaypalResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DeletePaypalRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeletePaypalResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2950,8 +2964,8 @@ export const deleteVenmo: API.OperationMethod<
   DeleteVenmoError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteVenmoRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteVenmoResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteVenmoRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteVenmoResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2968,8 +2982,8 @@ export const getCheckoutBalances: API.OperationMethod<
   GetCheckoutBalancesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c3, 1) as any as S.Schema<GetCheckoutBalancesRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<CustomerBalances>,
+  input: __S(97, __c3, 1) as any as S.Schema<GetCheckoutBalancesRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<CustomerBalances>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2986,8 +3000,8 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
   errors: [PreconditionFailed, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3004,8 +3018,8 @@ export const getCustomerPaymentById: API.OperationMethod<
   GetCustomerPaymentByIdError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetCustomerPaymentByIdRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<CustomersGetCustomerPaymentByIdResponse200>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetCustomerPaymentByIdRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<CustomersGetCustomerPaymentByIdResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3022,8 +3036,8 @@ export const getHistory: API.OperationMethod<
   GetHistoryError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetHistoryRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<CustomersGetHistoryResponse200>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetHistoryRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<CustomersGetHistoryResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3098,8 +3112,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          credits: __S(48, __c3, 0),
-          usdc: __S(48, __c3, 0),
+          credits: __S(96, __c3, 0),
+          usdc: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "CustomerBalances" });
   }
@@ -3132,7 +3146,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          payment: __S(100, __c6, 4),
+          payment: __S(196, __c6, 4),
         }),
       ).annotate({ identifier: "CustomersGetCustomerPaymentByIdResponse200" });
   }
@@ -3149,27 +3163,27 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subtotal: __S(96, __c6, 0),
-          creditCardFees: __S(96, __c6, 0),
-          chargebackProtectionFees: __S(96, __c6, 0),
-          gasFees: __S(96, __c6, 0),
-          fxFees: __S(96, __c6, 0),
-          networkFees: S.optional(__S(96, __c6, 0)),
-          payInFees: S.optional(__S(96, __c6, 0)),
-          total: __S(96, __c6, 0),
-          reserve: S.optional(__S(96, __c6, 0)),
-          merchantPaidCreditCardFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidChargebackProtectionFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidGasFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidFxFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidNetworkFees: S.optional(__S(96, __c6, 0)),
-          invoicedCreditCardFees: S.optional(__S(96, __c6, 0)),
-          invoicedChargebackProtectionFees: S.optional(__S(96, __c6, 0)),
-          invoicedGasFees: S.optional(__S(96, __c6, 0)),
-          invoicedFxFees: S.optional(__S(96, __c6, 0)),
-          invoicedNetworkFees: S.optional(__S(96, __c6, 0)),
-          rebate: S.optional(__S(96, __c6, 0)),
-          invoicedRebate: S.optional(__S(96, __c6, 0)),
+          subtotal: __S(192, __c6, 0),
+          creditCardFees: __S(192, __c6, 0),
+          chargebackProtectionFees: __S(192, __c6, 0),
+          gasFees: __S(192, __c6, 0),
+          fxFees: __S(192, __c6, 0),
+          networkFees: S.optional(__S(192, __c6, 0)),
+          payInFees: S.optional(__S(192, __c6, 0)),
+          total: __S(192, __c6, 0),
+          reserve: S.optional(__S(192, __c6, 0)),
+          merchantPaidCreditCardFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidChargebackProtectionFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidGasFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidFxFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidNetworkFees: S.optional(__S(192, __c6, 0)),
+          invoicedCreditCardFees: S.optional(__S(192, __c6, 0)),
+          invoicedChargebackProtectionFees: S.optional(__S(192, __c6, 0)),
+          invoicedGasFees: S.optional(__S(192, __c6, 0)),
+          invoicedFxFees: S.optional(__S(192, __c6, 0)),
+          invoicedNetworkFees: S.optional(__S(192, __c6, 0)),
+          rebate: S.optional(__S(192, __c6, 0)),
+          invoicedRebate: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "TotalsResponse" });
     case 2:
@@ -3202,12 +3216,12 @@ function __c6(j: number): any {
         S.Struct({
           paymentId: S.String,
           merchant: S.String,
-          totals: __S(97, __c6, 1),
+          totals: __S(193, __c6, 1),
           createdAt: S.String,
           status: S.String,
           signature: S.optional(S.String),
-          subscription: S.optional(__S(98, __c6, 2)),
-          crypto: S.optional(__S(99, __c6, 3)),
+          subscription: S.optional(__S(194, __c6, 2)),
+          crypto: S.optional(__S(195, __c6, 3)),
         }),
       ).annotate({ identifier: "PaymentHistory" });
   }
@@ -3225,11 +3239,11 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/customer/history", code: 200 })),
       ).annotate({ identifier: "GetHistoryRequest" });
     case 1:
-      return S.Array(__S(100, __c6, 4));
+      return S.Array(__S(196, __c6, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          history: __S(113, __c7, 1),
+          history: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "CustomersGetHistoryResponse200" });
   }
@@ -3291,7 +3305,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           merchantId: S.String,
-          data: __S(160, __c10, 0),
+          data: __S(320, __c10, 0),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3312,11 +3326,11 @@ function __c11(j: number): any {
         identifier: "CustomerPlaidCheckPostRequestBodyContentApplicationJsonSchemaAccountsItems",
       });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(177, __c11, 1),
+          accounts: __S(353, __c11, 1),
         }).pipe(T.Http({ method: "POST", uri: "/customer/plaid-check", code: 200 })),
       ).annotate({ identifier: "CheckPlaidRequest" });
     case 3:
@@ -3335,7 +3349,7 @@ function __c11(j: number): any {
           status: S.String,
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
-          balance: S.optional(S.NullOr(__S(179, __c11, 3))),
+          balance: S.optional(S.NullOr(__S(355, __c11, 3))),
           accountType: S.optional(S.String),
           accountSubtype: S.optional(S.String),
           customerId: S.String,
@@ -3343,9 +3357,9 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "MultiPlaidAccountStatusResponse" });
     case 5:
-      return S.Array(__S(180, __c11, 4));
+      return S.Array(__S(356, __c11, 4));
     case 6:
-      return S.suspend(() => __S(181, __c11, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(357, __c11, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "CheckPlaidResponse",
       });
   }
@@ -3373,7 +3387,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          card: __S(192, __c12, 0),
+          card: __S(384, __c12, 0),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/customer/card", code: 200 })),
       ).annotate({ identifier: "CreateCardForCustomerRequest" });
@@ -3417,7 +3431,7 @@ function __c13(j: number): any {
           nameOnCard: S.optional(S.String),
           createdAt: S.String,
           walletGenus: S.optional(S.String),
-          retiredTokens: S.optional(__S(210, __c13, 2)),
+          retiredTokens: S.optional(__S(418, __c13, 2)),
           funding: S.optional(S.String),
           hasAddress: S.Boolean,
           expMonth: S.optional(S.String),
@@ -3425,7 +3439,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ICardAccountWithExpiry" });
     case 4:
-      return S.Array(__S(211, __c13, 3));
+      return S.Array(__S(419, __c13, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3444,11 +3458,11 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "SerializedBankAccount" });
     case 6:
-      return S.Array(__S(213, __c13, 5));
+      return S.Array(__S(421, __c13, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accountOwnerNames: S.optional(__S(210, __c13, 2)),
+          accountOwnerNames: S.optional(__S(418, __c13, 2)),
           nameMatchStatus: S.optional(S.String),
           accountHash: S.String,
           last4: S.String,
@@ -3463,8 +3477,10 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "PickIIbanAccountExcludeKeyofIIbanAccountVendorData" });
     case 8:
-      return S.Array(__S(215, __c13, 7));
+      return S.Array(__S(423, __c13, 7));
     case 9:
+      return S.Array(__S(417, __c13, 1));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           isDeleted: S.optional(S.Boolean),
@@ -3473,9 +3489,9 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 10:
-      return S.Array(__S(217, __c13, 9));
     case 11:
+      return S.Array(__S(426, __c13, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -3483,7 +3499,7 @@ function __c13(j: number): any {
           type: S.String,
           disbursementStatus: S.optional(S.String),
           currency: S.optional(S.String),
-          retiredTokens: S.optional(__S(210, __c13, 2)),
+          retiredTokens: S.optional(__S(418, __c13, 2)),
           deletedAt: S.optional(S.String),
           genus: S.String,
           hasAddress: S.Boolean,
@@ -3491,42 +3507,43 @@ function __c13(j: number): any {
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IMobileAccountWithExpiry" });
-    case 12:
-      return S.Array(__S(219, __c13, 11));
     case 13:
+      return S.Array(__S(428, __c13, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           createdAt: S.String,
-          venmo: S.optional(__S(208, __c13, 0)),
-          paypal: S.optional(__S(209, __c13, 1)),
+          venmo: S.optional(__S(416, __c13, 0)),
+          paypal: S.optional(__S(417, __c13, 1)),
           _id: S.String,
           blockchain: S.optional(S.String),
           merchant: S.Unknown,
           customerId: S.String,
-          cards: __S(212, __c13, 4),
-          bankAccounts: __S(214, __c13, 6),
-          sepas: __S(216, __c13, 8),
-          fasterPayments: __S(216, __c13, 8),
-          interacs: __S(218, __c13, 10),
-          mobiles: S.optional(__S(220, __c13, 12)),
+          cards: __S(420, __c13, 4),
+          bankAccounts: __S(422, __c13, 6),
+          sepas: __S(424, __c13, 8),
+          fasterPayments: __S(424, __c13, 8),
+          paypals: __S(425, __c13, 9),
+          interacs: __S(427, __c13, 11),
+          mobiles: S.optional(__S(429, __c13, 13)),
         }),
       ).annotate({
         identifier: "PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFields",
       });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.Boolean,
           address: S.Boolean,
         }),
       ).annotate({ identifier: "CustomerInfoOnFile" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          customer: S.NullOr(__S(221, __c13, 13)),
+          customer: S.NullOr(__S(430, __c13, 14)),
           kycApproved: S.optional(S.Boolean),
-          customerInfoOnFile: S.optional(__S(222, __c13, 14)),
+          customerInfoOnFile: S.optional(__S(431, __c13, 15)),
         }),
       ).annotate({ identifier: "GetCustomerResponse" });
   }

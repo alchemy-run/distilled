@@ -861,6 +861,7 @@ export type PaymentProcessor =
   | "mock"
   | "shift4"
   | "greenlight"
+  | "netevia"
   | "nmi_direct"
   | "mvb"
   | "fifththird"
@@ -899,6 +900,7 @@ export interface GreenlightMerchantArgs {
   securityKey: string;
   mid: string;
 }
+export type NeteviaMerchantArgs = GreenlightMerchantArgs;
 export interface NuveiV1MerchantArgs {
   merchantId: string;
   merchantSiteId: string;
@@ -1337,6 +1339,7 @@ export interface CardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   enforce3DSWhenProtectionExempt: boolean;
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
+  neteviaMerchantArgs?: GreenlightMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
@@ -1747,10 +1750,12 @@ export interface VerisoulSettings {
   enabled: boolean;
   riskThresholds: VerisoulRiskThresholds;
 }
-/** Per-merchant chargeback-fight enrollment. This is the only per-merchant dimension of the `shouldFight` flag: when `enabled` is false (or the settings are absent) `shouldFight` is always false for that merchant. The actual match rules (processor + protection decision) live in the global {@link ChargebackFightRuleset }, configured by ops on the Chargeback Ops page. */
-export interface ChargebackFightSettings {
-  /** Master enrollment switch. When false, shouldFight is always false. */
+export interface ChargebackFightVendorSettings {
   enabled: boolean;
+}
+export interface ChargebackFightSettings {
+  enabled: boolean;
+  justt?: ChargebackFightVendorSettings | undefined;
 }
 /** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
 export type IMerchantStringBlockConfigBlockedBinsList = Array<string>;
@@ -2294,6 +2299,8 @@ export interface IMerchantStringRiskControls {
 export interface MerchantSsoSettings {
   requireSso: boolean;
 }
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantStringDashboardAllowedIpsList = Array<string>;
 /** The zones a merchant can save as their statement timezone. */
 export type StatementTimezone =
   | "UTC"
@@ -2485,6 +2492,8 @@ export interface IMerchantString {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantStringDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -2666,6 +2675,8 @@ export interface PickIPayPalExcludeKeyofIPayPalVendorData {
   linkedAt?: string | undefined;
   deletedAt?: string | undefined;
 }
+/** Active PayPal accounts, most recently linked first. */
+export type IWithdrawerWithAccountsPaypalsList = Array<PickIPayPalExcludeKeyofIPayPalVendorData>;
 export type PickIInteracExcludeKeyofIInteracVendorDataType = "interac";
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PickIInteracExcludeKeyofIInteracVendorData {
@@ -2734,12 +2745,16 @@ export interface IWithdrawerWithAccounts {
   localBankAccounts: IWithdrawerWithAccountsLocalBankAccountsList;
   venmo?: PickIVenmoExcludeKeyofIVenmoVendorData | undefined;
   paypal?: PickIPayPalExcludeKeyofIPayPalVendorData | undefined;
+  /** Active PayPal accounts, most recently linked first. */
+  paypals: IWithdrawerWithAccountsPaypalsList;
   interac?: PickIInteracExcludeKeyofIInteracVendorData | undefined;
   mobiles: IWithdrawerWithAccountsMobilesList;
   p2cAvailable: boolean;
   applePayAvailable: boolean;
   bankCurrencyOptions: IWithdrawerWithAccountsBankCurrencyOptionsList;
   freeWithdrawSpeeds: IWithdrawerWithAccountsFreeWithdrawSpeedsList;
+  /** Linking another PayPal account adds it alongside `paypals`. False while PayPal multiple accounts is off (a new link replaces the current account) or the withdrawer is at the active-account limit. */
+  canAddPaypal: boolean;
 }
 export type AddWithdrawMethodResponseTokensRequiringWireRoutingNumberList = Array<string>;
 export interface AddWithdrawMethodResponse {
@@ -4371,7 +4386,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(146, __c4, 18),
+          withdrawer: __S(147, __c4, 19),
           tokensRequiringWireRoutingNumber: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "AddWithdrawMethodResponse" });
@@ -4597,6 +4612,8 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "PickIPayPalExcludeKeyofIPayPalVendorData" });
     case 16:
+      return S.Array(__S(143, __c4, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -4611,9 +4628,9 @@ function __c4(j: number): any {
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IWithdrawerMobileAccount" });
-    case 17:
-      return S.Array(__S(144, __c4, 16));
     case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -4641,12 +4658,14 @@ function __c4(j: number): any {
           localBankAccounts: __S(141, __c4, 13),
           venmo: S.optional(__S(142, __c4, 14)),
           paypal: S.optional(__S(143, __c4, 15)),
+          paypals: __S(144, __c4, 16),
           interac: S.optional(__S(142, __c4, 14)),
-          mobiles: __S(145, __c4, 17),
+          mobiles: __S(146, __c4, 18),
           p2cAvailable: S.Boolean,
           applePayAvailable: S.Boolean,
           bankCurrencyOptions: __S(160, __c5, 0),
           freeWithdrawSpeeds: __S(160, __c5, 0),
+          canAddPaypal: S.Boolean,
         }),
       ).annotate({ identifier: "IWithdrawerWithAccounts" });
   }
@@ -4919,7 +4938,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(146, __c4, 18),
+          withdrawer: __S(147, __c4, 19),
         }),
       ).annotate({ identifier: "WithdrawDeleteEftAccountResponse200" });
   }
