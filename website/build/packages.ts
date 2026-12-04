@@ -231,7 +231,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   twitch: "helix live streaming chat eventsub clips moderation",
   x: "twitter tweets posts social media direct messages",
   pinterest: "pins boards social media ads analytics catalogs",
-  snapchat: "snap conversions api capi pixel ads events",
+  snapchat:
+    "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",
   verified: "e-signature esign envelopes signing aml kyc compliance bankid",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
