@@ -27,7 +27,7 @@ carries it in `metadata` under the same key.
 | `system` | `rpc.system.name` of every operation span. |
 | `attributes` | Fixed attributes on every operation span. |
 | `responseHeaders` | Response headers recorded on the span when present: lower-case `header`, attribute `name`, optional `transform`. Several rules may name one attribute; the last header present wins. |
-| `propagation` | How every request carries the span's context: `w3c`, a `traceparent` header (`00-<trace>-<span>-<flags>`), the default for every provider; `xray`, an `X-Amzn-Trace-Id` header (`Root=1-<8 hex>-<24 hex>;Parent=<span>;Sampled=<0\|1>`, the W3C trace id split after 8 digits), set for AWS. Sent only when a span is recorded. |
+| `propagation` | How every request carries the span's context: `w3c`, a `traceparent` header (`00-<trace>-<span>-<flags>`), the default for every provider; `xray`, an `X-Amzn-Trace-Id` header (`Root=1-<8 hex>-<24 hex>;Parent=<span>;Sampled=<0\|1>`, the W3C trace id split after 8 digits), set for AWS. With an exporter the header names the operation span; without one, the caller's parent span, if any. None is sent under `Effect.withTracerEnabled(false)`, `Tracer.DisablePropagation` or `HttpClient.TracerPropagationEnabled` false. |
 | `hosts` | Facts for requests to a host ending in `suffix` (an S3-compatible service reached through the S3 SDK): fixed `attributes`, `hostLabel` (the attribute for the host label just before the suffix) and `copy` (`{ from: to }`: attribute values recorded under a second name). |
 
 S3's trait, so R2 through the S3 SDK records what the Cloudflare SDK's R2
