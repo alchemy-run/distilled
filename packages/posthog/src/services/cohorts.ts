@@ -199,7 +199,7 @@ export interface CreateCohortRequest {
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: CreateCohortRequestCohortType | null | undefined;
-  /** Whether realtime is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn realtime on for it. It stays false when the project has no realtime cohorts or the cohort's criteria can't be realtime. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
+  /** Whether real-time is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn real-time on for it. It stays false when the project has no real-time cohorts or the cohort's criteria can't be real-time. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
   realtime_enabled?: boolean | undefined;
   _create_in_folder?: string | undefined;
   /** Person UUIDs to add to a new static cohort. */
@@ -265,7 +265,7 @@ export interface CohortHistoryBuild {
   /** When this build last made progress. Null while it is still queued. */
   updated_at: string | null;
 }
-/** * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range */
+/** * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range * `negated_criteria` - Negated criteria */
 export type CohortRealtimeUnavailableReasonEnum =
   | "history_over_limit"
   | "too_large_to_build"
@@ -274,17 +274,18 @@ export type CohortRealtimeUnavailableReasonEnum =
   | "includes_non_realtime_cohort"
   | "members_over_limit"
   | "test_account_filter"
-  | "unsupported_time_range";
+  | "unsupported_time_range"
+  | "negated_criteria";
 export interface CohortRealtimeReadiness {
-  /** Whether feature flags can target this cohort now. `ready`: they can, and they see membership changes within about a minute. `building` / `rebuilding`: PostHog is preparing the cohort from past events, and flags cannot target it yet. `needs_attention`: the cohort qualifies but nothing is preparing it. `off`: the cohort qualifies and realtime is off for it, so feature flags cannot target it until it is turned on. When `reason` is set, it can't be turned on, and `reason` says why. `daily`: the cohort can't be realtime, so its membership only comes from the once-a-day calculation. See `reason`. `person_properties`: it matches on person properties, which flags read directly, so they can always target it. `static`: it is a fixed list of people. * `static` - Static * `person_properties` - Person properties * `daily` - Daily * `off` - Off * `building` - Building * `rebuilding` - Rebuilding * `ready` - Ready * `needs_attention` - Needs attention */
+  /** Whether feature flags can target this cohort now. `ready`: they can, and they see membership changes within about a minute. `building` / `rebuilding`: PostHog is preparing the cohort from past events, and flags cannot target it yet. `needs_attention`: the cohort qualifies but nothing is preparing it. `off`: the cohort qualifies and real-time is off for it, so feature flags cannot target it until it is turned on. When `reason` is set, it can't be turned on, and `reason` says why. `daily`: the cohort can't be real-time, so its membership only comes from the once-a-day calculation. See `reason`. `person_properties`: it matches on person properties, which flags read directly, so they can always target it. `static`: it is a fixed list of people. * `static` - Static * `person_properties` - Person properties * `daily` - Daily * `off` - Off * `building` - Building * `rebuilding` - Rebuilding * `ready` - Ready * `needs_attention` - Needs attention */
   state: CohortRealtimeStateEnum;
   /** When the cohort became targetable by feature flags. Null unless the state is `ready`. */
   ready_at: string | null;
   /** The build preparing the cohort. Null unless the state is `building` or `rebuilding`. */
   build: CohortHistoryBuild | null;
-  /** Why feature flags can't target the cohort. On a `daily` cohort, the first of these that keeps it off realtime: `unsupported_criteria`, one of its criteria can't be matched in realtime, such as a sequence of events or a lifecycle criterion. `action_criteria`, one of its criteria matches on an action. `includes_non_realtime_cohort`, it includes a cohort that was not realtime when it was last saved. `history_over_limit`, its criteria look back further than realtime cohorts can. `members_over_limit`, it matches more people than a realtime cohort can hold. `test_account_filter`, it filters out internal and test users. On an `off` cohort, the first of these that keeps it from being turned on: `unsupported_time_range`, one of its event criteria uses a time range realtime cohorts don't support. `history_over_limit`, its criteria look back further than the project's plan allows. On a `needs_attention` cohort, why nothing can prepare it: `too_large_to_build`, the events in its criteria happen too often for PostHog to prepare it automatically. `unsupported_time_range`, one of its event criteria uses a time range realtime cohorts don't support, so PostHog can't prepare it. Null in every other case, including a `daily` cohort whose stored criteria don't show why. * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range */
+  /** Why feature flags can't target the cohort. On a `daily` cohort, the first of these that keeps it off real-time: `unsupported_criteria`, one of its criteria can't be matched in real time, such as a sequence of events or a lifecycle criterion. `action_criteria`, one of its criteria matches on an action. `includes_non_realtime_cohort`, it includes a cohort that was not real-time when it was last saved. `history_over_limit`, its criteria look back further than real-time cohorts can. `members_over_limit`, it matches more people than a real-time cohort can hold. `test_account_filter`, it filters out internal and test users. On an `off` cohort, the first of these that keeps it from being turned on: `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support. `negated_criteria`, some people match it only through negated criteria, such as did not complete an event. `history_over_limit`, its criteria look back further than the project's plan allows. On a `needs_attention` cohort, why nothing can prepare it: `too_large_to_build`, the events in its criteria happen too often for PostHog to prepare it automatically. `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support, so PostHog can't prepare it. `negated_criteria`, some people match it only through negated criteria, so PostHog can't prepare it. Null in every other case, including a `daily` cohort whose stored criteria don't show why. * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range * `negated_criteria` - Negated criteria */
   reason: CohortRealtimeUnavailableReasonEnum | null;
-  /** The most days realtime cohort criteria can look back on the project's plan. Null unless the reason is `history_over_limit`. */
+  /** The most days real-time cohort criteria can look back on the project's plan. Null unless the reason is `history_over_limit`. */
   history_limit_days: number | null;
 }
 export type CohortOutputExperimentSetList = Array<number>;
@@ -316,9 +317,9 @@ export interface CohortOutput {
   cohort_type?: CohortOutputCohortType | null | undefined;
   /** Flags describing which kinds of conditions the cohort's filters contain. Null when the cohort has no filters to classify. */
   condition_type?: CohortConditionTypeFlags | null | undefined;
-  /** Whether feature flags can target this cohort, and the progress of the build that gets it there. Null outside the realtime cohort flag targeting rollout, on projects the realtime pipeline does not cover, and for cohorts that match on neither events nor person properties, which nothing in the flag API decides on. */
+  /** Whether feature flags can target this cohort, and the progress of the build that gets it there. Null outside the real-time cohort flag targeting rollout, on projects the realtime pipeline does not cover, and for cohorts that match on neither events nor person properties, which nothing in the flag API decides on. */
   realtime?: CohortRealtimeReadiness | null | undefined;
-  /** Whether realtime is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn realtime on for it. It stays false when the project has no realtime cohorts or the cohort's criteria can't be realtime. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
+  /** Whether real-time is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn real-time on for it. It stays false when the project has no real-time cohorts or the cohort's criteria can't be real-time. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
   realtime_enabled?: boolean | undefined;
   experiment_set?: CohortOutputExperimentSetList | undefined;
   /** How this row matched the `search` query parameter: `exact` (the term is a case-insensitive substring of a searched field) or `similar` (a fuzzy trigram match, returned only when no exact match exists). Null when the list is not filtered by `search`. */
@@ -329,7 +330,7 @@ export interface CreateCohortsRealtimeRequest {
   project_id: string;
   /** A unique integer value identifying this cohort. */
   id: number;
-  /** True turns realtime on for the cohort and for every realtime cohort it includes as criteria, and starts preparing them from past events. PostHog refuses that when the project's plan allows no more cohorts with realtime on, or when the criteria look back further than the plan allows. True for a cohort that is already on, and that nothing is preparing, asks PostHog to prepare it again. False turns realtime off. PostHog refuses that while a feature flag, an active workflow, or another cohort with realtime on reads the cohort. */
+  /** True turns real-time on for the cohort and for every real-time cohort it includes as criteria, and starts preparing them from past events. PostHog refuses that when the project's plan allows no more cohorts with real-time on, or when the criteria look back further than the plan allows. True for a cohort that is already on, and that nothing is preparing, asks PostHog to prepare it again. False turns real-time off. PostHog refuses that while a feature flag, an active workflow, or another cohort with real-time on reads the cohort. */
   enabled: boolean;
 }
 export interface GetCohortRequest {
@@ -720,7 +721,7 @@ export interface UpdateCohortRequest {
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: UpdateCohortRequestCohortType | null | undefined;
-  /** Whether realtime is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn realtime on for it. It stays false when the project has no realtime cohorts or the cohort's criteria can't be realtime. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
+  /** Whether real-time is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn real-time on for it. It stays false when the project has no real-time cohorts or the cohort's criteria can't be real-time. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
   realtime_enabled?: boolean | undefined;
   _create_in_folder?: string | undefined;
   /** Person UUIDs to add to a new static cohort. */
@@ -744,7 +745,7 @@ export interface UpdateCohortsPartialRequest {
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: UpdateCohortsPartialRequestCohortType | null | undefined;
-  /** Whether realtime is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn realtime on for it. It stays false when the project has no realtime cohorts or the cohort's criteria can't be realtime. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
+  /** Whether real-time is on for this cohort, so PostHog keeps its membership current for feature flags and workflows. Send true when you create a cohort to turn real-time on for it. It stays false when the project has no real-time cohorts or the cohort's criteria can't be real-time. For an existing cohort, use the `realtime` endpoint to turn it on or off. */
   realtime_enabled?: boolean | undefined;
   _create_in_folder?: string | undefined;
   /** Person UUIDs to add to a new static cohort. */
@@ -840,7 +841,7 @@ export const createCohort: API.OperationMethod<
 }));
 
 export type CreateCohortsRealtimeError = PosthogOpError;
-/** Turn realtime on or off for a cohort. Turning it on also turns it on for every realtime cohort it includes as criteria, and PostHog prepares them from past events before feature flags can target them. Turning it on for a cohort that is already on, and that nothing is preparing, asks PostHog to prepare it again. */
+/** Turn real-time on or off for a cohort. Turning it on also turns it on for every real-time cohort it includes as criteria, and PostHog prepares them from past events before feature flags can target them. Turning it on for a cohort that is already on, and that nothing is preparing, asks PostHog to prepare it again. */
 export const createCohortsRealtime: API.OperationMethod<
   CreateCohortsRealtimeRequest,
   CohortOutput,

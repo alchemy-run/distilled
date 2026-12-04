@@ -154,6 +154,8 @@ export interface ErrorTrackingPlatformAlertConfigurationCreate {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. Defaults to 0. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: ErrorTrackingPlatformAlertConfigurationCreateLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -639,6 +641,8 @@ export interface LogsPlatformAlertConfigurationCreate {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. Defaults to 0. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: LogsPlatformAlertConfigurationCreateLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -688,6 +692,8 @@ export interface MetricsPlatformAlertConfigurationCreate {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. Defaults to 0. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: MetricsPlatformAlertConfigurationCreateLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -751,6 +757,8 @@ export interface TracesPlatformAlertConfigurationCreate {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. Defaults to 0. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: TracesPlatformAlertConfigurationCreateLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -792,6 +800,8 @@ export interface WarehouseDestinationPlatformAlertConfigurationCreate {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. Defaults to 0. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseDestinationPlatformAlertConfigurationCreateLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -838,6 +848,8 @@ export interface WarehouseSourcePlatformAlertConfigurationCreate {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. Defaults to 0. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseSourcePlatformAlertConfigurationCreateLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -864,6 +876,8 @@ export type PlatformAlertConfigurationSourceKindEnum =
   | "metrics"
   | "traces"
   | "error_tracking";
+/** * `threshold` - Threshold * `appearance` - Appearance */
+export type PlatformAlertKindEnum = "threshold" | "appearance";
 /** Source-specific settings. The shape depends on source_kind. The bound the alert is evaluated against is under the condition key. */
 export type PlatformAlertConfigurationSourceConfigMap = { [key: string]: unknown | undefined };
 /** * `day` - Day * `week` - Week * `month` - Month */
@@ -965,6 +979,8 @@ export interface PlatformAlertConfiguration {
   enabled: boolean;
   /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
   source_kind: PlatformAlertConfigurationSourceKindEnum;
+  /** How the alert's checks decide. threshold compares a value with a bound. appearance announces each new, or returning, identity once, such as a new log pattern. * `threshold` - Threshold * `appearance` - Appearance */
+  alert_kind: PlatformAlertKindEnum;
   /** Source-specific settings. The shape depends on source_kind. The bound the alert is evaluated against is under the condition key. */
   source_config: PlatformAlertConfigurationSourceConfigMap;
   /** Minutes between scheduled checks. Applies when recurrence_unit is null. */
@@ -979,6 +995,8 @@ export interface PlatformAlertConfiguration {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved: boolean;
   /** Blocked local time windows (HH:MM in the project timezone) when the alert does not run. Null means no quiet hours. */
   schedule_restriction: AlertScheduleRestriction | null;
   /** When the next check is due. Null when no check is scheduled. */
@@ -1231,6 +1249,8 @@ export interface ErrorTrackingPlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: ErrorTrackingPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1314,6 +1334,8 @@ export interface InsightPlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: InsightPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1345,6 +1367,8 @@ export interface LogsPlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: LogsPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1376,6 +1400,8 @@ export interface MetricsPlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: MetricsPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1409,6 +1435,8 @@ export interface TracesPlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: TracesPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1442,6 +1470,8 @@ export interface WarehouseDestinationPlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseDestinationPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1475,6 +1505,8 @@ export interface WarehouseSourcePlatformAlertConfigurationEdit {
   datapoints_to_alarm: number;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseSourcePlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1522,6 +1554,8 @@ export interface PatchedErrorTrackingPlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedErrorTrackingPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1555,6 +1589,8 @@ export interface PatchedInsightPlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedInsightPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1588,6 +1624,8 @@ export interface PatchedLogsPlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedLogsPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1621,6 +1659,8 @@ export interface PatchedMetricsPlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedMetricsPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1656,6 +1696,8 @@ export interface PatchedTracesPlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedTracesPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1689,6 +1731,8 @@ export interface PatchedWarehouseDestinationPlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedWarehouseDestinationPlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -1722,6 +1766,8 @@ export interface PatchedWarehouseSourcePlatformAlertConfigurationEdit {
   datapoints_to_alarm?: number | undefined;
   /** Minimum minutes between notifications for the same alert. */
   cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedWarehouseSourcePlatformAlertConfigurationEditLabelsMap | undefined;
   /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
@@ -2266,6 +2312,7 @@ function __c13(j: number): any {
           name: S.String,
           enabled: S.Boolean,
           source_kind: S.String,
+          alert_kind: S.String,
           source_config: __S(176, __c11, 0),
           check_interval_minutes: S.Number,
           recurrence_unit: S.NullOr(S.String),
@@ -2273,6 +2320,7 @@ function __c13(j: number): any {
           evaluation_periods: S.Number,
           datapoints_to_alarm: S.Number,
           cooldown_minutes: S.Number,
+          send_resolved: S.Boolean,
           schedule_restriction: S.NullOr(__S(211, __c13, 3)),
           next_check_at: S.NullOr(S.String),
           consecutive_failures: S.Number,

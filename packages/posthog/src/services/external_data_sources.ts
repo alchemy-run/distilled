@@ -750,11 +750,14 @@ export type ExternalDataSourcesBulkUpdateSchemasPartialUpdateResponseBodyList =
   Array<ExternalDataSchemaOutput>;
 export type ExternalDataSourcesBulkUpdateSchemasPartialUpdateResponse =
   ExternalDataSourcesBulkUpdateSchemasPartialUpdateResponseBodyList;
+export type ExternalDataSourcesConnectLinkRetrieveRequestReturnTo = "index";
 export interface ExternalDataSourcesConnectLinkRetrieveRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Optional warehouse migration item. The connect page then shows the item's non-secret settings from the vendor, so the user only enters the secret. */
   migration_item_id?: string | undefined;
+  /** Optional. 'index' makes the connect page create the source when the user saves, then return them to index_url. Can't be combined with migration_item_id. */
+  return_to?: ExternalDataSourcesConnectLinkRetrieveRequestReturnTo | (string & {}) | undefined;
   /** The source type to generate a connect link for (e.g. 'Stripe', 'Postgres', 'Hubspot'). */
   source_type: string;
 }
@@ -767,6 +770,8 @@ export interface SourceConnectLink {
   auth_method: AuthMethodEnum;
   /** Full URL to share with the user. It opens the source's connection form in PostHog -- credentials never pass through the agent or the chat. */
   connect_url: string;
+  /** URL of the project's connect page without a source picked. It lists the sources PostHog found in the project's code and lets the user connect several in a row. Share it instead of one connect_url per source when the user has several to connect. */
+  index_url: string;
   /** Next steps for the agent to relay to the user. */
   instructions: string;
 }
@@ -960,6 +965,7 @@ export interface ExternalDataSourceSerializersOutput {
   created_via?: ExternalDataSourceCreatedViaEnum | null | undefined;
   status?: string | undefined;
   source_type?: string | undefined;
+  /** The newest error among the source's enabled tables, with secrets redacted. Null when none has one. */
   latest_error?: string | null | undefined;
   prefix?: string | null | undefined;
   description?: string | null | undefined;
@@ -2961,6 +2967,7 @@ function __c16(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           migration_item_id: S.optional(S.String.pipe(T.Query())),
+          return_to: S.optional(S.String.pipe(T.Query())),
           source_type: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -2976,6 +2983,7 @@ function __c16(j: number): any {
           source_type: S.String,
           auth_method: S.String,
           connect_url: S.String,
+          index_url: S.String,
           instructions: S.String,
         }),
       ).annotate({ identifier: "SourceConnectLink" });

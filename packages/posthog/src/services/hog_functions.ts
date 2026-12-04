@@ -75,7 +75,7 @@ export type HogFunctionTypeEnum =
   | "transformation"
   | "transformation_log"
   | "legacy_destination";
-/** * `string` - string * `number` - number * `boolean` - boolean * `dictionary` - dictionary * `choice` - choice * `json` - json * `integration` - integration * `integration_multi` - integration_multi * `integration_field` - integration_field * `email` - email * `native_email` - native_email * `posthog_assignee` - posthog_assignee * `posthog_ticket_tags` - posthog_ticket_tags * `posthog_business_hours` - posthog_business_hours * `non_failure_status_codes` - non_failure_status_codes * `customer_analytics_account_properties` - customer_analytics_account_properties * `customer_analytics_account_relationships` - customer_analytics_account_relationships * `task_model` - task_model * `task_repository` - task_repository * `task_mcp_installations` - task_mcp_installations * `signals_scout` - signals_scout * `posthog_survey` - posthog_survey * `task_skills` - task_skills * `replay_vision_scan` - replay_vision_scan */
+/** * `string` - string * `number` - number * `boolean` - boolean * `dictionary` - dictionary * `choice` - choice * `json` - json * `integration` - integration * `integration_multi` - integration_multi * `integration_field` - integration_field * `email` - email * `native_email` - native_email * `posthog_assignee` - posthog_assignee * `posthog_ticket_tags` - posthog_ticket_tags * `posthog_business_hours` - posthog_business_hours * `non_failure_status_codes` - non_failure_status_codes * `customer_analytics_account_properties` - customer_analytics_account_properties * `customer_analytics_account_relationships` - customer_analytics_account_relationships * `task_model` - task_model * `task_repository` - task_repository * `task_mcp_installations` - task_mcp_installations * `task_sandbox_environment` - task_sandbox_environment * `signals_scout` - signals_scout * `posthog_survey` - posthog_survey * `task_skills` - task_skills * `replay_vision_scan` - replay_vision_scan */
 export type InputsSchemaItemTypeEnum =
   | "string"
   | "number"
@@ -97,6 +97,7 @@ export type InputsSchemaItemTypeEnum =
   | "task_model"
   | "task_repository"
   | "task_mcp_installations"
+  | "task_sandbox_environment"
   | "signals_scout"
   | "posthog_survey"
   | "task_skills"

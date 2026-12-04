@@ -341,11 +341,13 @@ export type ListEventDefinitionsRequestOrderingItem =
   | "-last_seen_at"
   | "-last_seen_at::date"
   | "-name"
+  | "-query_usage"
   | "created_at"
   | "created_at::date"
   | "last_seen_at"
   | "last_seen_at::date"
-  | "name";
+  | "name"
+  | "query_usage";
 export type ListEventDefinitionsRequestOrderingList = Array<
   ListEventDefinitionsRequestOrderingItem | (string & {})
 >;
@@ -370,7 +372,9 @@ export interface ListEventDefinitionsRequest {
   names?: ListEventDefinitionsRequestNamesList | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** Sort keys, prefixed with `-` for descending. Default `-last_seen_at::date` then `name`. Projects with more than 100000 event definitions default to `name`, unless the request sets `search`, `exclude_stale`, `verified`, `names`, `tags` or `event_type=event_posthog`. */
+  /** When true, keep only events last ingested more than 30 days ago. Events never seen are left out. The inverse of `exclude_stale`. */
+  only_stale?: boolean | undefined;
+  /** Sort keys, prefixed with `-` for descending. Default `-last_seen_at::date` then `name`. Projects with more than 100000 event definitions default to `name`, unless the request sets `search`, `exclude_stale`, `verified`, `names`, `tags` or `event_type=event_posthog`. `-query_usage` and `query_usage` sort by query usage in the last 30 days, most or least queried first, and replace every other key. */
   ordering?: ListEventDefinitionsRequestOrderingList | undefined;
   /** Case-insensitive match on the event name. Every whitespace-separated term has to match. */
   search?: string | undefined;
@@ -446,7 +450,7 @@ export const createEventDefinition: API.OperationMethod<
 }));
 
 export type EventDefinitionsBulkUpdateHiddenCreateError = PosthogOpError;
-/** Hide or unhide multiple event definitions in one request. Mirrors ``bulk_update_verified``: ``hidden`` lives on the ``EnterpriseEventDefinition`` extension, so this requires an enterprise license, scopes by project, lazily promotes base rows, skips events already in the target state, and logs a "changed" activity per event. Mirrors the single-object semantics: hiding unverifies the event (an event cannot be both hidden and verified); unhiding cancels a scheduled delete. */
+/** Hide or unhide multiple event definitions in one request. Mirrors ``bulk_update_verified``: ``hidden`` lives in the definition's metadata, so this requires an enterprise license, scopes by project, skips events already in the target state, and logs a "changed" activity per event. Mirrors the single-object semantics: hiding unverifies the event (an event cannot be both hidden and verified); unhiding cancels a scheduled delete. */
 export const eventDefinitionsBulkUpdateHiddenCreate: API.OperationMethod<
   EventDefinitionsBulkUpdateHiddenCreateRequest,
   EventDefinitionBulkUpdateHiddenResponse,
@@ -464,7 +468,7 @@ export const eventDefinitionsBulkUpdateHiddenCreate: API.OperationMethod<
 }));
 
 export type EventDefinitionsBulkUpdateVerifiedCreateError = PosthogOpError;
-/** Mark multiple event definitions as verified or unverified in one request. In the same vein as ``bulk_update_tags``, but ``verified`` lives on the enterprise ``EnterpriseEventDefinition`` extension rather than the base row, so this action: - requires an enterprise license; - scopes by project (``team__project_id``) and relies on project membership -- the same boundary the single-object update path uses -- rather than object-level RBAC; - lazily promotes ingestion-created base rows to ``EnterpriseEventDefinition`` (mirroring ``_get_event_definition``) before setting ``verified``; - mirrors the single-object semantics: verifying stamps ``verified_by``/``verified_at`` and unhides the event (an event cannot be both hidden and verified); unverifying clears them; - logs a "changed" activity per event so the History tab matches the single-object path. Events already in the target state are skipped (not re-written, not logged). */
+/** Mark multiple event definitions as verified or unverified in one request. In the same vein as ``bulk_update_tags``, but ``verified`` lives in the definition's metadata rather than on the base row, so this action: - requires an enterprise license; - scopes by project (``team__project_id``) and relies on project membership -- the same boundary the single-object update path uses -- rather than object-level RBAC; - mirrors the single-object semantics: verifying stamps ``verified_by``/``verified_at`` and unhides the event (an event cannot be both hidden and verified); unverifying clears them; - logs a "changed" activity per event so the History tab matches the single-object path. Events already in the target state are skipped (not re-written, not logged). */
 export const eventDefinitionsBulkUpdateVerifiedCreate: API.OperationMethod<
   EventDefinitionsBulkUpdateVerifiedCreateRequest,
   EventDefinitionBulkUpdateVerifiedResponse,
@@ -777,6 +781,7 @@ function __c5(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           names: S.optional(__S(72, __c9, 0).pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          only_stale: S.optional(S.Boolean.pipe(T.Query())),
           ordering: S.optional(__S(152, __c19, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           tags: S.optional(S.String.pipe(T.Query())),
