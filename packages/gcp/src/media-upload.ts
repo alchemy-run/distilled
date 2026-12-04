@@ -26,6 +26,7 @@ import type { RawBody, UploadStream } from "@distilled.cloud/core/protocol-rest"
  */
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
+import { type Chunk, chunksOf } from "@distilled.cloud/upload";
 import type * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -50,14 +51,7 @@ const STATUS_QUERIES = 4;
 const DEFAULT_CONTENT_TYPE = "application/octet-stream";
 
 /** The file's size in bytes, when it is known before it is read. */
-export const sizeOf = (media: RawBody): number | undefined =>
-  typeof media === "string"
-    ? new TextEncoder().encode(media).byteLength
-    : media instanceof Uint8Array || media instanceof ArrayBuffer
-      ? media.byteLength
-      : media instanceof Blob
-        ? media.size
-        : undefined;
+export { sizeOf } from "@distilled.cloud/upload";
 
 /** The file's content type: the caller's, a Blob's own, then `application/octet-stream`. */
 export const contentTypeOf = (media: RawBody, contentType: string | undefined): string =>
@@ -133,13 +127,6 @@ const readFailed = (request: HttpClientRequest.HttpClientRequest, cause: unknown
     }),
   });
 
-const concat = (a: Uint8Array, b: Uint8Array): Uint8Array => {
-  const out = new Uint8Array(a.byteLength + b.byteLength);
-  out.set(a, 0);
-  out.set(b, a.byteLength);
-  return out;
-};
-
 const bytesSource = (bytes: Uint8Array): Source => ({
   size: bytes.byteLength,
   read: (offset, length) =>
@@ -164,46 +151,58 @@ const blobSource = (blob: Blob, request: HttpClientRequest.HttpClientRequest): S
 });
 
 const streamSource = (stream: UploadStream, request: HttpClientRequest.HttpClientRequest) =>
-  Effect.map(Stream.toPull(stream), (pull): Source => {
-    // `buffer` holds the stream's bytes from `start` on.
-    let buffer: Uint8Array = new Uint8Array(0);
-    let start = 0;
-    let ended = false;
-    const fill = (wanted: number): Effect.Effect<void, HttpClientError.HttpClientError> =>
-      ended || buffer.byteLength >= wanted
-        ? Effect.void
-        : pull.pipe(
-            Effect.map((chunks): void => {
-              for (const chunk of chunks) buffer = concat(buffer, chunk);
-            }),
-            Pull.catchDone(() =>
-              Effect.sync((): void => {
-                ended = true;
-              }),
-            ),
-            Effect.mapError((cause) => readFailed(request, cause)),
-            Effect.flatMap(() => fill(wanted)),
-          );
-    return {
-      size: undefined,
-      read: (offset, length) =>
-        Effect.gen(function* () {
-          if (offset < start) {
-            return yield* new SdkError({
-              message: `The media stream can't be read again from byte ${offset}`,
-            });
-          }
-          buffer = buffer.subarray(offset - start);
-          start = offset;
-          // One byte more than the chunk tells whether the chunk is the last.
-          yield* fill(length + 1);
-          return {
-            bytes: buffer.subarray(0, length),
-            last: ended && buffer.byteLength <= length,
-          };
-        }),
-    };
-  });
+  Effect.map(
+    Stream.toPull(
+      chunksOf(
+        Stream.mapError(stream, (cause) => readFailed(request, cause)),
+        CHUNK_SIZE,
+      ),
+    ),
+    (pull): Source => {
+      // The chunk that holds the next bytes to send, and the chunks pulled
+      // after it. Only this chunk can be sent again.
+      let current: Chunk | undefined;
+      const pulled: Chunk[] = [];
+      const next: Effect.Effect<Chunk | undefined, HttpClientError.HttpClientError> =
+        Effect.suspend(() =>
+          pulled.length > 0
+            ? Effect.succeed(pulled.shift())
+            : pull.pipe(
+                Effect.map((chunks): Chunk | undefined => {
+                  pulled.push(...chunks.slice(1));
+                  return chunks[0];
+                }),
+                Pull.catchDone(() => Effect.succeed(undefined)),
+              ),
+        );
+      return {
+        size: undefined,
+        read: (offset) =>
+          Effect.gen(function* () {
+            for (;;) {
+              if (current !== undefined) {
+                if (offset < current.offset) {
+                  return yield* new SdkError({
+                    message: `The media stream can't be read again from byte ${offset}`,
+                  });
+                }
+                const end = current.offset + current.bytes.byteLength;
+                if (offset < end || current.last) {
+                  return {
+                    bytes: current.bytes.subarray(Math.min(offset, end) - current.offset),
+                    last: current.last,
+                  };
+                }
+              }
+              const chunk = yield* next;
+              // `chunksOf` always ends with a chunk marked last.
+              if (chunk === undefined) return { bytes: new Uint8Array(0), last: true };
+              current = chunk;
+            }
+          }),
+      };
+    },
+  );
 
 const sourceOf = (media: RawBody, request: HttpClientRequest.HttpClientRequest) =>
   isEffectStream(media)
@@ -246,6 +245,16 @@ export const contentRange = (offset: number, length: number, size: number | unde
 };
 
 /**
+ * Whether a session's URI may receive the caller's token: it is on
+ * `origin` (the origin the session was opened on, or the endpoint
+ * override's), or over HTTPS on a `googleapis.com` host.
+ */
+export const isSessionHost = (uri: URL, origin: string | undefined): boolean =>
+  uri.origin === origin ||
+  (uri.protocol === "https:" &&
+    (uri.hostname === "googleapis.com" || uri.hostname.endsWith(".googleapis.com")));
+
+/**
  * The session's URI from the first answer's `Location`, or a failure when
  * there is none or it is not on Google's API hosts: every `PUT` to it
  * carries the caller's token. It is accepted on the origin the session was
@@ -262,13 +271,7 @@ export const sessionUriOf = (
     );
   }
   const uri = URL.parse(location, opened.request.url);
-  const host = uri?.hostname ?? "";
-  const allowed =
-    uri !== null &&
-    (uri.origin === URL.parse(opened.request.url)?.origin ||
-      (uri.protocol === "https:" &&
-        (host === "googleapis.com" || host.endsWith(".googleapis.com"))));
-  return allowed
+  return uri !== null && isSessionHost(uri, URL.parse(opened.request.url)?.origin)
     ? Effect.succeed(uri.href)
     : Effect.fail(
         new SdkError({

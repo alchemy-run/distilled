@@ -221,7 +221,8 @@ or `Complete` with what the method made, as its call would answer it. A
 session that answers `404` or `410` fails with `UploadSessionExpired`: open a
 new one. A session whose `Location` is neither on the origin it was opened on
 nor on a `googleapis.com` host over HTTPS fails `open` with `SdkError`: the
-token goes with every chunk. Each function sends one request and never retries it; after a lost
+token goes with every chunk. For the same reason, `send` and `status` refuse a
+saved `uri` on any other host with `InvalidInput`. Each function sends one request and never retries it; after a lost
 answer, ask `status` before sending again.
 
 ## Google Ads

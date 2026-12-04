@@ -34,9 +34,17 @@ import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Option from "effect/Option";
 import type * as AST from "effect/SchemaAST";
+import * as Endpoint from "./endpoint.ts";
 import { GcpServiceErrors, UploadSessionExpired } from "./errors.ts";
-import { contentRange, putToSession, receivedUpTo, sessionUriOf } from "./media-upload.ts";
+import {
+  contentRange,
+  isSessionHost,
+  putToSession,
+  receivedUpTo,
+  sessionUriOf,
+} from "./media-upload.ts";
 import { authHeaders, build, decode } from "./protocol.ts";
 
 /** Every chunk but the last is a multiple of this many bytes (256 KiB). */
@@ -195,9 +203,21 @@ const putAndRead = (
 ) =>
   withClient((context, client) =>
     Effect.gen(function* () {
+      // The URI comes back from the caller's storage: the token goes only
+      // where `open` would have accepted the session.
+      const override = Option.getOrUndefined(
+        Option.flatten(yield* Effect.serviceOption(Endpoint.Endpoint)),
+      );
+      const uri = URL.parse(session.uri);
+      if (uri === null || !isSessionHost(uri, override?.origin)) {
+        return yield* new InvalidInput({
+          member: "session",
+          message: "The session's uri is not on Google's upload host or the endpoint override",
+        });
+      }
       const { outputAst, errors } = yield* partsOf(operation);
       const headers = yield* authHeaders;
-      const response = yield* putToSession(context, client, session.uri, {
+      const response = yield* putToSession(context, client, uri.href, {
         headers,
         range,
         bytes,
@@ -255,11 +275,11 @@ export const status = <I, O, E, R>(
   operation: API.OperationMethod<I, O, E, R>,
   session: UploadSession,
   file: { readonly size?: number } = {},
-): Effect.Effect<Progress<O>, E | SessionError, R> =>
+): Effect.Effect<Progress<O>, E | SessionError | InvalidInput, R> =>
   putAndRead(
     operation,
     session,
     contentRange(0, 0, file.size),
     new Uint8Array(0),
     "application/octet-stream",
-  ) as Effect.Effect<Progress<O>, E | SessionError, R>;
+  ) as Effect.Effect<Progress<O>, E | SessionError | InvalidInput, R>;
