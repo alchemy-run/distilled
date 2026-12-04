@@ -489,6 +489,29 @@ export interface ListConfigsResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface MtlsBindRequest {
+  /** Define configurations using a unique string identifier. */
+  accountId: string;
+  /** Set to true to enable the certificate for Hyperdrive, or false to disable it. */
+  enabled: boolean;
+  /** Specifies the ID of the uploaded mTLS client or CA certificate. */
+  mtlsCertificateId: string;
+}
+export type MtlsBindResponseBindingStatus =
+  | "active"
+  | "inactive"
+  | "pending_deployment"
+  | "pending_deletion"
+  | "deleted";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface MtlsBindResponse {
+  /** Defines the ID of the certificate. */
+  id: string;
+  /** Defines the deployment status of the certificate for Hyperdrive. */
+  bindingStatus: MtlsBindResponseBindingStatus;
+  /** Defines the ID of the certificate. */
+  mtlsCertificateId: string;
+}
 export interface ConfigsEditRequestCachingHyperdriveHyperdriveCachingCommon {
   /** Set to true to disable caching of SQL responses. Default is false. */
   disabled?: boolean | undefined;
@@ -930,8 +953,8 @@ export const createConfig: API.OperationMethod<
   CreateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c5, 1) as any as S.Schema<CreateConfigRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<CreateConfigResponse>,
+  input: __S(49, __c6, 1) as any as S.Schema<CreateConfigRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<CreateConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     InvalidHyperdriveConfig,
@@ -954,8 +977,8 @@ export const createDatabaseSignature: API.OperationMethod<
   CreateDatabaseSignatureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateDatabaseSignatureRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<CreateDatabaseSignatureResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<CreateDatabaseSignatureRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<CreateDatabaseSignatureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -977,8 +1000,8 @@ export const deleteConfig: API.OperationMethod<
   DeleteConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteConfigRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DeleteConfigResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeleteConfigRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<DeleteConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     HyperdriveConfigNotFound,
@@ -1043,6 +1066,24 @@ export const listConfigs: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type MtlsBindError = CloudflareOpError;
+/** Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write. */
+export const mtlsBind: API.OperationMethod<
+  MtlsBindRequest,
+  MtlsBindResponse,
+  MtlsBindError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<MtlsBindRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<MtlsBindResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MtlsBind",
+}));
+
 export type PatchConfigError =
   | PrivateHostNotAllowed
   | HyperdriveConfigNotFound
@@ -1057,8 +1098,8 @@ export const patchConfig: API.OperationMethod<
   PatchConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<PatchConfigRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<PatchConfigResponse>,
+  input: __S(26, __c3, 2) as any as S.Schema<PatchConfigRequest>,
+  output: __S(28, __c3, 4) as any as S.Schema<PatchConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     HyperdriveConfigNotFound,
@@ -1081,8 +1122,8 @@ export const restartConfig: API.OperationMethod<
   RestartConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<RestartConfigRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<RestartConfigResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<RestartConfigRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<RestartConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1105,8 +1146,8 @@ export const updateConfig: API.OperationMethod<
   UpdateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c4, 2) as any as S.Schema<UpdateConfigRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<UpdateConfigResponse>,
+  input: __S(42, __c5, 2) as any as S.Schema<UpdateConfigRequest>,
+  output: __S(44, __c5, 4) as any as S.Schema<UpdateConfigResponse>,
   errors: [
     PrivateHostNotAllowed,
     HyperdriveConfigNotFound,
@@ -1151,13 +1192,13 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          caching: __S(48, __c6, 0),
+          caching: __S(56, __c7, 0),
           name: S.String,
           origin: __S(1, __c0, 1),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(49, __c6, 1))),
+          integration: S.optional(S.NullOr(__S(57, __c7, 1))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(50, __c6, 2))),
+          mtls: S.optional(S.NullOr(__S(58, __c7, 2))),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1192,13 +1233,13 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          caching: __S(48, __c6, 0),
+          caching: __S(56, __c7, 0),
           name: S.String,
           origin: __S(9, __c1, 1),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(49, __c6, 1))),
+          integration: S.optional(S.NullOr(__S(57, __c7, 1))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(50, __c6, 2))),
+          mtls: S.optional(S.NullOr(__S(58, __c7, 2))),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1219,6 +1260,34 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          enabled: S.Boolean,
+          mtlsCertificateId: S.String.pipe(T.Body("mtls_certificate_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/hyperdrive/mtls/bind",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MtlsBindRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          bindingStatus: S.String.pipe(T.Body("binding_status")),
+          mtlsCertificateId: S.String.pipe(T.Body("mtls_certificate_id")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MtlsBindResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([["disabled"], ["disabled", "maxAge", "staleWhileRevalidate"]]),
       );
@@ -1236,10 +1305,10 @@ function __c2(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           hyperdriveId: S.String.pipe(T.Label("hyperdrive_id")),
-          caching: S.optional(__S(16, __c2, 0)),
-          mtls: S.optional(__S(56, __c7, 0)),
+          caching: S.optional(__S(24, __c3, 0)),
+          mtls: S.optional(__S(64, __c8, 0)),
           name: S.optional(S.String),
-          origin: S.optional(__S(17, __c2, 1)),
+          origin: S.optional(__S(25, __c3, 1)),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
         })
           .pipe(
@@ -1263,13 +1332,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          caching: __S(48, __c6, 0),
+          caching: __S(56, __c7, 0),
           name: S.String,
-          origin: __S(19, __c2, 3),
+          origin: __S(27, __c3, 3),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(49, __c6, 1))),
+          integration: S.optional(S.NullOr(__S(57, __c7, 1))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(50, __c6, 2))),
+          mtls: S.optional(S.NullOr(__S(58, __c7, 2))),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1278,7 +1347,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PatchConfigResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1315,13 +1384,13 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          caching: __S(48, __c6, 0),
+          caching: __S(56, __c7, 0),
           name: S.String,
-          origin: __S(25, __c3, 1),
+          origin: __S(33, __c4, 1),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(49, __c6, 1))),
+          integration: S.optional(S.NullOr(__S(57, __c7, 1))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(50, __c6, 2))),
+          mtls: S.optional(S.NullOr(__S(58, __c7, 2))),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1330,7 +1399,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "RestartConfigResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -1358,9 +1427,9 @@ function __c4(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           hyperdriveId: S.String.pipe(T.Label("hyperdrive_id")),
           name: S.String,
-          origin: __S(32, __c4, 0),
-          caching: S.optional(__S(33, __c4, 1)),
-          mtls: S.optional(__S(56, __c7, 0)),
+          origin: __S(40, __c5, 0),
+          caching: S.optional(__S(41, __c5, 1)),
+          mtls: S.optional(__S(64, __c8, 0)),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
         })
           .pipe(
@@ -1384,13 +1453,13 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          caching: __S(48, __c6, 0),
+          caching: __S(56, __c7, 0),
           name: S.String,
-          origin: __S(35, __c4, 3),
+          origin: __S(43, __c5, 3),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(49, __c6, 1))),
+          integration: S.optional(S.NullOr(__S(57, __c7, 1))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(50, __c6, 2))),
+          mtls: S.optional(S.NullOr(__S(58, __c7, 2))),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1399,7 +1468,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateConfigResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -1414,9 +1483,9 @@ function __c5(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
           origin: S.optional(S.Unknown),
-          caching: S.optional(__S(40, __c5, 0)),
+          caching: S.optional(__S(48, __c6, 0)),
           integration: S.optional(S.Unknown),
-          mtls: S.optional(__S(56, __c7, 0)),
+          mtls: S.optional(__S(64, __c8, 0)),
           originConnectionLimit: S.optional(S.Number.pipe(T.Body("origin_connection_limit"))),
         })
           .pipe(
@@ -1436,13 +1505,13 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          caching: __S(48, __c6, 0),
+          caching: __S(56, __c7, 0),
           name: S.String,
-          origin: __S(42, __c5, 2),
+          origin: __S(50, __c6, 2),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          integration: S.optional(S.NullOr(__S(49, __c6, 1))),
+          integration: S.optional(S.NullOr(__S(57, __c7, 1))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          mtls: S.optional(S.NullOr(__S(50, __c6, 2))),
+          mtls: S.optional(S.NullOr(__S(58, __c7, 2))),
           originConnectionLimit: S.optional(
             S.NullOr(S.Number).pipe(T.Body("origin_connection_limit")),
           ),
@@ -1451,7 +1520,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateConfigResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1484,7 +1553,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ConfigsCreateResponseMtls" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1496,7 +1565,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ConfigsCreateRequestMtls" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1522,11 +1591,11 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateDatabaseSignatureResult" });
     case 2:
       return S.suspend(() =>
-        __S(65, __c8, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(73, __c9, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDatabaseSignatureResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -202,13 +202,16 @@ export class ZoneQuotaExceeded
   ) {}
 
 export interface EnvironmentsCreateRequestEnvironmentsItemPosition {
+  /** The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length. */
   after?: string | undefined;
+  /** The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length. */
   before?: string | undefined;
 }
 export interface EnvironmentsCreateRequestEnvironmentsItem {
   expression: string;
   lockedOnDeployment: boolean;
   name: string;
+  /** Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length. */
   position: EnvironmentsCreateRequestEnvironmentsItemPosition;
   ref: string;
   version: number;
@@ -221,13 +224,16 @@ export interface CreateEnvironmentRequest {
   environments: EnvironmentsCreateRequestEnvironmentsList;
 }
 export interface EnvironmentsCreateResponseEnvironmentsItemPosition {
+  /** The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length. */
   after?: string | null | undefined;
+  /** The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length. */
   before?: string | null | undefined;
 }
 export interface EnvironmentsCreateResponseEnvironmentsItem {
   expression: string;
   lockedOnDeployment: boolean;
   name: string;
+  /** Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length. */
   position: EnvironmentsCreateResponseEnvironmentsItemPosition;
   ref: string;
   version: number;

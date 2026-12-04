@@ -112,6 +112,7 @@ export interface TrailSettingsOutputBody {
 export interface ApiError {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  blocking_trail?: number | undefined;
   code?: string | undefined;
   detail?: string | undefined;
   error: string;
@@ -241,6 +242,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          blocking_trail: S.optional(S.Number),
           code: S.optional(S.String),
           detail: S.optional(S.String),
           error: S.String,

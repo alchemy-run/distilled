@@ -216,7 +216,9 @@ export const failResponse = ({
     if (StatusErrorClass) {
       return yield* Effect.fail(
         new StatusErrorClass({
-          message: arm?.message ?? (nonJson && text.trim() ? text.trim() : ""),
+          // Without an ARM error body, the response text is the only
+          // explanation (a JSON body in another shape included).
+          message: arm?.message ?? text.trim().slice(0, 1_000),
           retryAfter: parseRetryAfterForStatus(status, headers),
         }),
       );
