@@ -401,7 +401,7 @@ export const v1AuditDeleted: API.OperationMethod<
 }));
 
 export type V1ControlCommentCreatedError = VantaOpError;
-/** Control comment created An external comment was created on an audit control. Fires once per comment. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts and is gated by the early-access `audit_control_comment_webhook` feature -- reach out to your Vanta contact to enable it. The payload contains only identifiers. Fetch the comment body from `GET /v1/audits/{auditId}/controls/{controlId}/comments`. */
+/** Control comment created An external comment was created on an audit control. Fires once per comment. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts. The payload contains only identifiers. Fetch the comment body from `GET /v1/audits/{auditId}/controls/{controlId}/comments`. */
 export const v1ControlCommentCreated: API.OperationMethod<
   V1ControlCommentCreatedRequest,
   V1ControlCommentCreatedResponse,
@@ -419,7 +419,7 @@ export const v1ControlCommentCreated: API.OperationMethod<
 }));
 
 export type V1ControlCommentDeletedError = VantaOpError;
-/** Control comment deleted An external comment was deleted from an audit control. Fires once per comment deletion. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts and is gated by the early-access `audit_control_comment_webhook` feature -- reach out to your Vanta contact to enable it. The payload contains only identifiers. The deleted comment no longer appears in `GET /v1/audits/{auditId}/controls/{controlId}/comments`. */
+/** Control comment deleted An external comment was deleted from an audit control. Fires once per comment deletion. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts. The payload contains only identifiers. The deleted comment no longer appears in `GET /v1/audits/{auditId}/controls/{controlId}/comments`. */
 export const v1ControlCommentDeleted: API.OperationMethod<
   V1ControlCommentDeletedRequest,
   V1ControlCommentDeletedResponse,
@@ -437,7 +437,7 @@ export const v1ControlCommentDeleted: API.OperationMethod<
 }));
 
 export type V1ControlCommentUpdatedError = VantaOpError;
-/** Control comment updated An external comment on an audit control was updated. Fires once per comment update. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts and is gated by the early-access `audit_control_comment_webhook` feature -- reach out to your Vanta contact to enable it. The payload contains only identifiers. Fetch the current comment body from `GET /v1/audits/{auditId}/controls/{controlId}/comments`. */
+/** Control comment updated An external comment on an audit control was updated. Fires once per comment update. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts. The payload contains only identifiers. Fetch the current comment body from `GET /v1/audits/{auditId}/controls/{controlId}/comments`. */
 export const v1ControlCommentUpdated: API.OperationMethod<
   V1ControlCommentUpdatedRequest,
   V1ControlCommentUpdatedResponse,

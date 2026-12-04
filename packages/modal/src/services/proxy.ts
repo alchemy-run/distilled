@@ -73,6 +73,10 @@ export interface Proxy {
   proxyIps: ProxyIpList;
   proxyId: string;
   region: string;
+  /** User or service user name */
+  createdBy?: string | undefined;
+  createdByAvatarUrl?: string | undefined;
+  createdByUserId?: string | undefined;
 }
 export interface CreateProxyResponse {
   proxy?: Proxy | undefined;
@@ -172,7 +176,7 @@ export const listProxy: API.OperationMethod<
 }));
 
 export type ProxyAddIpError = ProxyNotFound | ModalOpError;
-/** Proxies */
+/** Persistent sandboxes Proxies */
 export const proxyAddIp: API.OperationMethod<
   ProxyAddIpRequest & MaxMessageBytesInput,
   ProxyAddIpResponse,
@@ -244,6 +248,9 @@ function __c2(j: number): any {
           proxyIps: __S(8, __c2, 0),
           proxyId: S.String,
           region: S.String,
+          createdBy: S.optional(S.String),
+          createdByAvatarUrl: S.optional(S.String),
+          createdByUserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Proxy" });
   }

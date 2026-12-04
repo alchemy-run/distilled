@@ -1672,7 +1672,10 @@ export interface Member {
   /** The role attributes for the member */
   roleAttributes?: RoleAttributeMap | undefined;
   mfaEnforced?: boolean | undefined;
+  /** When the member's grace period for enrolling in multi-factor authentication (MFA) ends. Only present for a member who has not enrolled, while their grace period is running: after it has started and before it has ended. */
   mfaGracePeriodExpiresAt?: number | undefined;
+  /** True when multi-factor authentication (MFA) is required for the member, the member has not enrolled, and their grace period has not started. Omitted otherwise, including when the member has no grace period. */
+  mfaGracePeriodPending?: boolean | undefined;
 }
 /** An array of members */
 export type MembersItemsList = Array<Member>;
@@ -3144,15 +3147,34 @@ export interface ObservabilityAlertSource {
   type: ObservabilityAlertSourceType | (string & {});
   alertId: number;
 }
-export type AdaptiveTriggerInstructionKind =
+export type VariationAdaptiveTriggerInstructionKind =
   | "updateFallthroughVariationOrRollout"
   | "updateRuleVariationOrRollout";
-export interface AdaptiveTriggerInstruction {
-  kind: AdaptiveTriggerInstructionKind | (string & {});
+export interface VariationAdaptiveTriggerInstruction {
+  kind: VariationAdaptiveTriggerInstructionKind | (string & {});
+  /** The variation to serve. */
   variationId: string;
   /** The targeting rule this adaptive trigger acts on. Required for updateRuleVariationOrRollout instructions. */
   ruleId?: string | undefined;
 }
+export type StopAutomatedReleaseAdaptiveTriggerInstructionKind = "stopAutomatedRelease";
+/** How stopAutomatedRelease finishes the release. The only accepted value is rollBackAllPhases. */
+export type StopAutomatedReleaseAdaptiveTriggerInstructionFinalizationBehavior =
+  "rollBackAllPhases";
+export interface StopAutomatedReleaseAdaptiveTriggerInstruction {
+  kind: StopAutomatedReleaseAdaptiveTriggerInstructionKind;
+  /** The automated release the trigger stops when it fires. Choose a release that is running on the trigger's flag and environment. */
+  releaseId: string;
+  /** The targeting rule whose in-progress release is stopped. Set this when the target is a rule. Leave it out when fallthrough is true. */
+  ruleId?: string | undefined;
+  /** Whether stopAutomatedRelease targets the flag's default rule. Set this to true when the instruction does not include a ruleId. */
+  fallthrough?: boolean | undefined;
+  /** How stopAutomatedRelease finishes the release. The only accepted value is rollBackAllPhases. */
+  finalizationBehavior: StopAutomatedReleaseAdaptiveTriggerInstructionFinalizationBehavior;
+}
+export type AdaptiveTriggerInstruction =
+  | VariationAdaptiveTriggerInstruction
+  | StopAutomatedReleaseAdaptiveTriggerInstruction;
 export type AdaptiveTriggerTaskInstructionsList = Array<AdaptiveTriggerInstruction>;
 export interface AdaptiveTriggerTask {
   instructions: AdaptiveTriggerTaskInstructionsList;
@@ -10232,7 +10254,7 @@ export const deleteWorkflowTemplate: API.OperationMethod<
 }));
 
 export type EvaluateContextInstanceError = BadRequest | Forbidden | NotFound | LaunchDarklyOpError;
-/** Evaluate flags for context instance Evaluate flags for a context instance, for example, to determine the expected flag variation. **Do not use this API instead of an SDK.** The LaunchDarkly SDKs are specialized for the tasks of evaluating feature flags in your application at scale and generating analytics events based on those evaluations. This API is not designed for that use case. Any evaluations you perform with this API will not be reflected in features such as flag statuses and flag insights. Context instances evaluated by this API will not appear in the Contexts list. To learn more, read [Comparing LaunchDarkly SDKs and REST API](https://launchdarkly.com/docs/guides/api/comparing-sdk-rest-api). ### Filtering LaunchDarkly supports the `filter` query param for filtering, with the following fields: - `query` filters for a string that matches against the flags' keys and names. It is not case sensitive. For example: `filter=query equals dark-mode`. - `tags` filters the list to flags that have all of the tags in the list. For example: `filter=tags contains ["beta","q1"]`. You can also apply multiple filters at once. For example, setting `filter=query equals dark-mode, tags contains ["beta","q1"]` matches flags which match the key or name `dark-mode` and are tagged `beta` and `q1`. */
+/** Evaluate flags for context instance Evaluate flags for a context instance, for example, to determine the expected flag variation. **Do not use this API instead of an SDK.** The LaunchDarkly SDKs are specialized for the tasks of evaluating feature flags in your application at scale and generating analytics events based on those evaluations. This API is not designed for that use case. Any evaluations you perform with this API will not be reflected in features such as flag statuses and flag insights. Context instances evaluated by this API will not appear in the Contexts list. To learn more, read [Comparing LaunchDarkly SDKs and REST API](https://launchdarkly.com/docs/guides/api/comparing-sdk-rest-api). ### Filtering LaunchDarkly supports the `filter` query param for filtering, with the following fields: - `query` filters for a string that matches against the flags' keys, names, and descriptions. It is not case sensitive, and it matches any part of the value. For example: `filter=query equals dark-mode`. - `tags` filters the list to flags that have all of the tags in the list. For example: `filter=tags contains ["beta","q1"]`. - `purpose` filters the list by flag purpose. Use `equals` to include only flags with that purpose, or `notEquals` to exclude them. For example: `filter=purpose equals migration` or `filter=purpose notEquals holdout`. You can also apply multiple filters at once. For example, setting `filter=query equals dark-mode, tags contains ["beta","q1"]` matches flags whose key, name, or description contains `dark-mode` and are tagged `beta` and `q1`. */
 export const evaluateContextInstance: API.OperationMethod<
   EvaluateContextInstanceRequest,
   ContextInstanceEvaluations,
@@ -10258,7 +10280,7 @@ export const getAdaptiveTrigger: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9984, __c312, 0) as any as S.Schema<GetAdaptiveTriggerRequest>,
-  output: __S(10020, __c313, 4) as any as S.Schema<AdaptiveTrigger>,
+  output: __S(10019, __c313, 3) as any as S.Schema<AdaptiveTrigger>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12470,7 +12492,7 @@ export const patchAdaptiveTrigger: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4384, __c137, 0) as any as S.Schema<PatchAdaptiveTriggerRequest>,
-  output: __S(10020, __c313, 4) as any as S.Schema<AdaptiveTrigger>,
+  output: __S(10019, __c313, 3) as any as S.Schema<AdaptiveTrigger>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12998,7 +13020,7 @@ export const postAdaptiveTrigger: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<PostAdaptiveTriggerRequest>,
-  output: __S(10020, __c313, 4) as any as S.Schema<AdaptiveTrigger>,
+  output: __S(10019, __c313, 3) as any as S.Schema<AdaptiveTrigger>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -15965,6 +15987,7 @@ function __c71(j: number): any {
           roleAttributes: S.optional(__S(1184, __c37, 0)),
           mfaEnforced: S.optional(S.Boolean),
           mfaGracePeriodExpiresAt: S.optional(S.Number),
+          mfaGracePeriodPending: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Member" });
   }
@@ -16612,7 +16635,7 @@ function __c105(j: number): any {
         ),
       ).annotate({ identifier: "ListAdaptiveTriggersRequest" });
     case 1:
-      return S.Array(__S(10020, __c313, 4));
+      return S.Array(__S(10019, __c313, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17290,7 +17313,7 @@ function __c137(j: number): any {
           environmentKey: S.String.pipe(T.Label()),
           triggerID: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          task: S.optional(__S(10019, __c313, 3)),
+          task: S.optional(__S(10018, __c313, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -18179,7 +18202,7 @@ function __c178(j: number): any {
           resourceKind: S.String,
           resourceKey: S.String,
           triggerSource: __S(10016, __c313, 0),
-          task: __S(10019, __c313, 3),
+          task: __S(10018, __c313, 2),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21374,22 +21397,14 @@ function __c313(j: number): any {
         }),
       ).annotate({ identifier: "ObservabilityAlertSource" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          variationId: S.String,
-          ruleId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AdaptiveTriggerInstruction" });
+      return S.Array(S.Unknown);
     case 2:
-      return S.Array(__S(10017, __c313, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          instructions: __S(10018, __c313, 2),
+          instructions: __S(10017, __c313, 1),
         }),
       ).annotate({ identifier: "AdaptiveTriggerTask" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -21398,7 +21413,7 @@ function __c313(j: number): any {
           resourceKey: S.String,
           enabled: S.Boolean,
           triggerSource: __S(10016, __c313, 0),
-          task: __S(10019, __c313, 3),
+          task: __S(10018, __c313, 2),
           createdAt: S.Number,
           updatedAt: S.Number,
         }),

@@ -113,7 +113,8 @@ export type AutomationEnrollmentTriggerEvent =
   | "dispute.created"
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
-  | "course_lesson_interaction.completed";
+  | "course_lesson_interaction.completed"
+  | "events.created";
 export interface AutomationEnrollment {
   /** ID of the account the automation belongs to, prefixed `biz_`. */
   account_id: string;

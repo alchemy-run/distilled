@@ -6454,6 +6454,9 @@ export interface FindOrganizationalEntityShareStatisticsByOrganizationalEntityRe
   timeIntervals_timeGranularityType?: string | undefined;
   timeIntervals_timeRange_end?: number | undefined;
   timeIntervals_timeRange_start?: number | undefined;
+  ugcPosts?:
+    | FindOrganizationalEntityShareStatisticsByOrganizationalEntityRequestSharesList
+    | undefined;
 }
 export type FindOrganizationalEntityShareStatisticsByOrganizationalEntityResponsePagingLinksList =
   Array<unknown>;
@@ -9666,6 +9669,8 @@ export interface ListOrganizationAuthorizationsResponse {
 }
 export interface ListSocialActionCommentsRequest {
   socialActionId: string;
+  start?: number | undefined;
+  count?: number | undefined;
 }
 export type ListSocialActionCommentsResponseElementsItemCreated =
   GetSocialActionCommentResponseCreated;
@@ -20757,6 +20762,7 @@ function __c145(j: number): any {
           timeIntervals_timeRange_start: S.optional(
             S.Number.pipe(T.Query("timeIntervals.timeRange.start")),
           ),
+          ugcPosts: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -24702,6 +24708,8 @@ function __c282(j: number): any {
       return S.suspend(() =>
         S.Struct({
           socialActionId: S.String.pipe(T.Label()),
+          start: S.optional(S.Number.pipe(T.Query())),
+          count: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

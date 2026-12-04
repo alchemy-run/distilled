@@ -86,7 +86,13 @@ export interface ActivateExperimentRequest {
 }
 /** Randomization unit -- `user` buckets each user independently, `account` buckets whole accounts (every user of an account gets the same arm). `null` for feature flags. */
 export type ExperimentBucketBy = "user" | "account" | "anonymous";
-export type ExperimentResourceReferenceObject = "app" | "app_build" | "product" | "plan";
+export type ExperimentResourceReferenceObject =
+  | "app"
+  | "app_build"
+  | "product"
+  | "plan"
+  | "account"
+  | "checkout_configuration";
 export interface ExperimentResourceReference {
   /** Referenced resource tag, belonging to the experiment owner. */
   id: string;
@@ -379,7 +385,7 @@ export interface ListExperimentsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
-  /** The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed. */
+  /** The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed. */
   order?: ListExperimentsRequestOrder | (string & {}) | undefined;
   /** Sort direction. */
   direction?: ListExperimentsRequestDirection | (string & {}) | undefined;

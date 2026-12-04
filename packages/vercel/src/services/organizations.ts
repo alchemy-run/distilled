@@ -128,7 +128,7 @@ export interface Organization {
 export interface DeleteOrganizationDsyncGroupRequest {
   organizationId: string;
   groupId: string;
-  /** Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it. */
+  /** Delete even if it would leave the root team without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -326,6 +326,7 @@ export interface PutOrganizationDsyncGroupRequestAssignmentsTeamsValue {
 export type PutOrganizationDsyncGroupRequestAssignmentsTeamsMap = {
   [key: string]: PutOrganizationDsyncGroupRequestAssignmentsTeamsValue | undefined;
 };
+/** The group's configuration. Empty assignments record an explicit decision to grant the group no access. */
 export interface PutOrganizationDsyncGroupRequestAssignments {
   organizationPermissions?:
     | PutOrganizationDsyncGroupRequestAssignmentsOrganizationPermissionsList
@@ -342,8 +343,9 @@ export interface PutOrganizationDsyncGroupRequest {
   slug?: string | undefined;
   ifMatch?: string | undefined;
   ifNoneMatch?: string | undefined;
+  /** The group's configuration. Empty assignments record an explicit decision to grant the group no access. */
   assignments: PutOrganizationDsyncGroupRequestAssignments;
-  /** Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it. */
+  /** Save even if the change would leave the root team without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
 }
 /** Whether the Organization's Directory Sync or the team's own directory governs the team's memberships. */
@@ -356,7 +358,7 @@ export interface PutOrganizationTeamDsyncRequest {
   teamId?: string | undefined;
   /** Whether the Organization's Directory Sync or the team's own directory governs the team's memberships. */
   dsyncMode: PutOrganizationTeamDsyncRequestDsyncMode | (string & {});
-  /** Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it. */
+  /** Change the root team's mode even if it would leave it without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
 }
 export type PutOrganizationTeamDsyncResponseDsyncMode = "organization" | "team";
@@ -368,7 +370,7 @@ export interface PutOrganizationTeamDsyncResponse {
 export interface RemoveOrganizationTeamRequest {
   /** The ID of the organization. */
   organizationId: string;
-  /** The ID of the team to remove. */
+  /** The ID of the team to delete. */
   targetTeamId: string;
 }
 export interface RemoveOrganizationTeamResponse {
@@ -427,7 +429,7 @@ export type DeleteOrganizationDsyncGroupError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Delete Organization Directory Sync Group Configuration Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Delete Organization Directory Sync Group Configuration Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
 export const deleteOrganizationDsyncGroup: API.OperationMethod<
   DeleteOrganizationDsyncGroupRequest,
   DeleteOrganizationDsyncGroupResponse,
@@ -540,7 +542,7 @@ export type PutOrganizationDsyncGroupError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Create or Replace Organization Directory Sync Group Configuration Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Create or Replace Organization Directory Sync Group Configuration Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
 export const putOrganizationDsyncGroup: API.OperationMethod<
   PutOrganizationDsyncGroupRequest,
   OrganizationDirectorySyncGroup,
@@ -563,7 +565,7 @@ export type PutOrganizationTeamDsyncError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update Organization Team Directory Sync Mode Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Update Organization Team Directory Sync Mode Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
 export const putOrganizationTeamDsync: API.OperationMethod<
   PutOrganizationTeamDsyncRequest,
   PutOrganizationTeamDsyncResponse,
@@ -586,7 +588,7 @@ export type RemoveOrganizationTeamError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Delete Team from Organization Delete a team from an organization. This endpoint is in private beta. Contact your Vercel account team for access. */
+/** Delete Team from Organization Delete a team in an organization. This call deletes the team. The team does not continue as a team outside the organization. Vercel deletes the projects, domains, aliases, and deployments of the team in the background. After the call, `GET /v2/teams/{teamId}` returns `403` (`Not authorized`), not `404`. The team does not appear in `GET /v1/organizations/{organizationId}/teams`. This endpoint is in private beta. Contact your Vercel account team for access. */
 export const removeOrganizationTeam: API.OperationMethod<
   RemoveOrganizationTeamRequest,
   RemoveOrganizationTeamResponse,

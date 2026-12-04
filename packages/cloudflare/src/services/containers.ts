@@ -356,8 +356,58 @@ export interface CreateContainerApplicationRequest {
   affinities?: unknown | undefined;
 }
 export type DurableObjectSchedulingPolicy = "durable_object";
+export type ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestCommandList =
+  Array<string>;
+export interface ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestDisk {
+  sizeMb: number;
+}
+export type ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestEntrypointList =
+  Array<string>;
+export type ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestEnvironmentVariablesItem =
+  EnvironmentVariable;
+export type ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestEnvironmentVariablesList =
+  Array<EnvironmentVariable>;
+export type ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestInstanceType =
+  | "lite"
+  | "basic"
+  | "standard-1"
+  | "standard-2"
+  | "standard-3"
+  | "standard-4";
 export interface DurableObjectContainerConfiguration {
   authorizedKeys?: UserSSHPublicKeyList | null | undefined;
+  /** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image. */
+  command?:
+    | ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestCommandList
+    | null
+    | undefined;
+  /** Default disk allocation. Cannot be combined with instance_type. */
+  disk?:
+    | ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestDisk
+    | null
+    | undefined;
+  /** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults. */
+  entrypoint?:
+    | ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestEntrypointList
+    | null
+    | undefined;
+  /** Container environment variables. Start options override matching application variable names. */
+  environmentVariables?:
+    | ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestEnvironmentVariablesList
+    | null
+    | undefined;
+  /** Default image for a container started without an explicit image or guest snapshot. */
+  image?: string | null | undefined;
+  /** Default resource allocation for a container started without an explicit instance. */
+  instanceType?:
+    | ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestInstanceType
+    | (string & {})
+    | null
+    | undefined;
+  /** Default memory allocation, in MiB. Cannot be combined with instance_type. */
+  memoryMib?: number | null | undefined;
+  /** Default vCPU allocation. Cannot be combined with instance_type. */
+  vcpu?: number | null | undefined;
   /** Configuration properties for connecting with SSH to a container using Wrangler. */
   wranglerSsh?: WranglerSSHConfiguration | null | undefined;
   experimentalFlags?: StringList | null | undefined;
@@ -394,6 +444,8 @@ export interface DurableObjectContainerApplication {
   schedulingPolicy: DurableObjectSchedulingPolicy;
   /** UTC timestamp string in ISO 8601 format. */
   updatedAt: string;
+  /** An identifier for a specific rollout within an application. */
+  activeRolloutId?: string | null | undefined;
   /** Application-wide settings for a Durable Object-managed application. */
   configuration?: DurableObjectContainerConfiguration | null | undefined;
   /** The jurisdiction of a Durable Object-managed application's primary control-plane object. Set this when creating the application; it cannot be changed afterwards. Other placement constraints are not supported by this scheduling policy. */
@@ -402,6 +454,8 @@ export interface DurableObjectContainerApplication {
   health?: DurableObjectApplicationHealth | null | undefined;
   /** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. */
   observability?: ContainerApplicationObservability | null | undefined;
+  /** The latest application configuration version. */
+  version?: number | null | undefined;
 }
 export interface ContainerApplicationConfiguration {
   authorizedKeys?: UserSSHPublicKeyList | null | undefined;
@@ -1069,7 +1123,7 @@ export const createDurableObjectContainerApplication: API.OperationMethod<
   CreateDurableObjectContainerApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(178, __c11, 2) as any as S.Schema<CreateDurableObjectContainerApplicationRequest>,
+  input: __S(179, __c11, 3) as any as S.Schema<CreateDurableObjectContainerApplicationRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<CreateDurableObjectContainerApplicationResponse>,
   errors: [
     InvalidRoute,
@@ -1234,7 +1288,7 @@ export type ListContainerApplicationVersionsError =
   | InvalidRoute
   | ContainerApplicationNotFound
   | CloudflareOpError;
-/** Returns all versions for a scheduler-backed application with `scheduling_policy: "default"`. Versions and rollouts do not apply to applications with `scheduling_policy: "durable_object"`. */
+/** Returns configuration history for applications with `scheduling_policy: "default"` and for Durable Object applications with versioning enabled. */
 export const listContainerApplicationVersions: API.OperationMethod<
   ListContainerApplicationVersionsRequest,
   ListContainerApplicationVersionsResponse,
@@ -1340,21 +1394,21 @@ function __c0(j: number): any {
           authorizedKeys: S.optional(__S(17, __c1, 1).pipe(T.Body("authorized_keys"))),
           command: S.optional(__S(18, __c1, 2)),
           entrypoint: S.optional(__S(18, __c1, 2)),
-          environmentVariables: S.optional(__S(33, __c2, 1).pipe(T.Body("environment_variables"))),
+          environmentVariables: S.optional(__S(20, __c1, 4).pipe(T.Body("environment_variables"))),
           instanceType: S.optional(S.String.pipe(T.Body("instance_type"))),
-          observability: S.optional(__S(20, __c1, 4)),
+          observability: S.optional(__S(22, __c1, 6)),
           vcpu: S.optional(S.Number),
           memory: S.optional(S.String),
           memoryMib: S.optional(S.Number.pipe(T.Body("memory_mib"))),
           disk: S.optional(S.Unknown),
-          secrets: S.optional(__S(34, __c2, 2)),
-          labels: S.optional(__S(34, __c2, 2)),
-          ports: S.optional(__S(34, __c2, 2)),
-          network: S.optional(__S(35, __c2, 3)),
-          checks: S.optional(__S(34, __c2, 2)),
+          secrets: S.optional(__S(32, __c2, 0)),
+          labels: S.optional(__S(32, __c2, 0)),
+          ports: S.optional(__S(32, __c2, 0)),
+          network: S.optional(__S(33, __c2, 1)),
+          checks: S.optional(__S(32, __c2, 0)),
           dns: S.optional(S.Unknown),
           sshPublicKeyIds: S.optional(__S(18, __c1, 2).pipe(T.Body("ssh_public_key_ids"))),
-          wranglerSsh: S.optional(__S(21, __c1, 5).pipe(T.Body("wrangler_ssh"))),
+          wranglerSsh: S.optional(__S(23, __c1, 7).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(__S(18, __c1, 2).pipe(T.Body("experimental_flags"))),
         }),
       ).annotate({ identifier: "ContainerConfiguration" });
@@ -1369,7 +1423,7 @@ function __c0(j: number): any {
           schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
           constraints: S.optional(__S(96, __c6, 0)),
           durableObjects: S.optional(__S(48, __c3, 0).pipe(T.Body("durable_objects"))),
-          observability: S.optional(__S(20, __c1, 4)),
+          observability: S.optional(__S(22, __c1, 6)),
           rolloutActiveGracePeriod: S.optional(
             S.Number.pipe(T.Body("rollout_active_grace_period")),
           ),
@@ -1402,16 +1456,25 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "EnvironmentVariable" });
+    case 4:
+      return S.Array(__S(19, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "ContainerApplicationLogs" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          logs: S.optional(S.NullOr(__S(19, __c1, 3))),
+          logs: S.optional(S.NullOr(__S(21, __c1, 5))),
         }),
       ).annotate({ identifier: "ContainerApplicationObservability" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
@@ -1423,17 +1486,8 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "EnvironmentVariable" });
-    case 1:
-      return S.Array(__S(32, __c2, 0));
-    case 2:
       return S.Array(S.Unknown);
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           assignIpv4: S.optional(S.NullOr(S.String).pipe(T.Body("assign_ipv4"))),
@@ -1464,10 +1518,12 @@ function __c4(j: number): any {
             "name",
             "schedulingPolicy",
             "updatedAt",
+            "activeRolloutId",
             "configuration",
             "constraints",
             "health",
             "observability",
+            "version",
           ],
           [
             "id",
@@ -1676,25 +1732,25 @@ function __c8(j: number): any {
           command: S.optional(S.NullOr(__S(18, __c1, 2))),
           entrypoint: S.optional(S.NullOr(__S(18, __c1, 2))),
           environmentVariables: S.optional(
-            S.NullOr(__S(33, __c2, 1)).pipe(T.Body("environment_variables")),
+            S.NullOr(__S(20, __c1, 4)).pipe(T.Body("environment_variables")),
           ),
           image: S.optional(S.NullOr(S.String)),
           instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
-          observability: S.optional(S.NullOr(__S(20, __c1, 4))),
+          observability: S.optional(S.NullOr(__S(22, __c1, 6))),
           vcpu: S.optional(S.NullOr(S.Number)),
           memory: S.optional(S.NullOr(S.String)),
           memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
           disk: S.optional(S.NullOr(S.Unknown)),
-          secrets: S.optional(S.NullOr(__S(34, __c2, 2))),
-          labels: S.optional(S.NullOr(__S(34, __c2, 2))),
-          ports: S.optional(S.NullOr(__S(34, __c2, 2))),
-          network: S.optional(S.NullOr(__S(35, __c2, 3))),
-          checks: S.optional(S.NullOr(__S(34, __c2, 2))),
+          secrets: S.optional(S.NullOr(__S(32, __c2, 0))),
+          labels: S.optional(S.NullOr(__S(32, __c2, 0))),
+          ports: S.optional(S.NullOr(__S(32, __c2, 0))),
+          network: S.optional(S.NullOr(__S(33, __c2, 1))),
+          checks: S.optional(S.NullOr(__S(32, __c2, 0))),
           dns: S.optional(S.NullOr(S.Unknown)),
           sshPublicKeyIds: S.optional(
             S.NullOr(__S(18, __c1, 2)).pipe(T.Body("ssh_public_key_ids")),
           ),
-          wranglerSsh: S.optional(S.NullOr(__S(21, __c1, 5)).pipe(T.Body("wrangler_ssh"))),
+          wranglerSsh: S.optional(S.NullOr(__S(23, __c1, 7)).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(
             S.NullOr(__S(18, __c1, 2)).pipe(T.Body("experimental_flags")),
           ),
@@ -1784,29 +1840,48 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sizeMb: S.Number.pipe(T.Body("size_mb")),
+        }),
+      ).annotate({
+        identifier:
+          "ApplicationsCreateRequestConfigurationCcContainersCreateDurableObjectApplicationRequestDisk",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           authorizedKeys: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("authorized_keys"))),
-          wranglerSsh: S.optional(S.NullOr(__S(21, __c1, 5)).pipe(T.Body("wrangler_ssh"))),
+          command: S.optional(S.NullOr(__S(18, __c1, 2))),
+          disk: S.optional(S.NullOr(__S(176, __c11, 0))),
+          entrypoint: S.optional(S.NullOr(__S(18, __c1, 2))),
+          environmentVariables: S.optional(
+            S.NullOr(__S(20, __c1, 4)).pipe(T.Body("environment_variables")),
+          ),
+          image: S.optional(S.NullOr(S.String)),
+          instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
+          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
+          vcpu: S.optional(S.NullOr(S.Number)),
+          wranglerSsh: S.optional(S.NullOr(__S(23, __c1, 7)).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(
             S.NullOr(__S(18, __c1, 2)).pipe(T.Body("experimental_flags")),
           ),
         }),
       ).annotate({ identifier: "DurableObjectContainerConfiguration" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           jurisdiction: S.String,
         }),
       ).annotate({ identifier: "DurableObjectApplicationConstraints" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
           schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
           durableObjects: __S(48, __c3, 0).pipe(T.Body("durable_objects")),
-          configuration: S.optional(__S(176, __c11, 0)),
-          constraints: S.optional(__S(177, __c11, 1)),
-          observability: S.optional(__S(20, __c1, 4)),
+          configuration: S.optional(__S(177, __c11, 1)),
+          constraints: S.optional(__S(178, __c11, 2)),
+          observability: S.optional(__S(22, __c1, 6)),
         })
           .pipe(
             T.Http({
@@ -2141,7 +2216,7 @@ function __c23(j: number): any {
           configuration: S.optional(__S(128, __c8, 0)),
           constraints: S.optional(__S(96, __c6, 0)),
           maxInstances: S.optional(S.Number.pipe(T.Body("max_instances"))),
-          observability: S.optional(__S(20, __c1, 4)),
+          observability: S.optional(__S(22, __c1, 6)),
           rolloutActiveGracePeriod: S.optional(
             S.Number.pipe(T.Body("rollout_active_grace_period")),
           ),

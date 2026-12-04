@@ -86,7 +86,8 @@ export interface AzureBackupBucketProperties {
   /** Container Name */
   containerName?: string | undefined;
 }
-export type BackupBucketProperties =
+/** Backup bucket where the snapshot is stored. */
+export type SnapshotBucket =
   | AwsBackupBucketProperties
   | GcpBackupBucketProperties
   | AzureBackupBucketProperties;
@@ -110,7 +111,7 @@ export interface Snapshot {
   /** Snapshot name on the external backup bucket. */
   backupName?: string | undefined;
   /** Backup bucket where the snapshot is stored. */
-  bucket?: BackupBucketProperties | undefined;
+  bucket?: SnapshotBucket | undefined;
 }
 export interface GetSnapshotConfigurationRequest {
   /** ID of the organization that owns the service. */
@@ -136,12 +137,14 @@ export interface ListSnapshotsRequest {
   /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
   cursor?: string | undefined;
 }
+/** List of results. */
 export type ListSnapshotsResponseResultList = Array<Snapshot>;
 export interface ListSnapshotsResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListSnapshotsResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;

@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/boxd",
-  "version": "1.0.0-rc.22",
+  "version": "1.0.0-rc.23",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -79,7 +79,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-28",
-    "specUpdatedAt": "2026-11-28"
+    "generatedAt": "2026-12-04",
+    "specUpdatedAt": "2026-12-03"
   }
 }

@@ -152,9 +152,9 @@ export interface TransactionalEmailActivityEvent {
   elements_chain: string;
 }
 /** The person's events in the week before the send, oldest first. */
-export type TransactionalEmailActivityBeforeList = Array<TransactionalEmailActivityEvent>;
+export type TransactionalEmailSendActivityBeforeList = Array<TransactionalEmailActivityEvent>;
 /** The person's events in the week after the send, oldest first. */
-export type TransactionalEmailActivityAfterList = Array<TransactionalEmailActivityEvent>;
+export type TransactionalEmailSendActivityAfterList = Array<TransactionalEmailActivityEvent>;
 export interface TransactionalEmailActivitySession {
   /** The session ID, the same one session recordings use. */
   session_id: string;
@@ -168,22 +168,34 @@ export interface TransactionalEmailActivitySession {
   started_after_send: boolean;
 }
 /** The sessions the returned events belong to, in the order they first appear. */
-export type TransactionalEmailActivitySessionsList = Array<TransactionalEmailActivitySession>;
-export interface TransactionalEmailActivity {
+export type TransactionalEmailSendActivitySessionsList = Array<TransactionalEmailActivitySession>;
+export interface TransactionalEmailClick {
+  /** When the recipient clicked. */
+  at: string;
+  /** The link that was clicked, with no path for an email marked sensitive. Null when no engagement event of the click carries a link: the project or the send turned engagement events off, the send named no distinct ID, or the link could not be read. */
+  link_url: string | null;
+}
+/** The newest 200 clicks on the email's links, oldest first. */
+export type TransactionalEmailSendActivityClicksList = Array<TransactionalEmailClick>;
+export interface TransactionalEmailSendActivity {
   /** The distinct ID the send named. Empty when it named none, and then there are no events. */
   distinct_id: string;
   /** When the email went to the provider, or when it was queued if it was never sent. */
   sent_at: string;
   /** The person's events in the week before the send, oldest first. */
-  before: TransactionalEmailActivityBeforeList;
+  before: TransactionalEmailSendActivityBeforeList;
   /** The person's events in the week after the send, oldest first. */
-  after: TransactionalEmailActivityAfterList;
+  after: TransactionalEmailSendActivityAfterList;
   /** True when older events in the window were left out. */
   has_more_before: boolean;
   /** True when later events in the window were left out. */
   has_more_after: boolean;
   /** The sessions the returned events belong to, in the order they first appear. */
-  sessions: TransactionalEmailActivitySessionsList;
+  sessions: TransactionalEmailSendActivitySessionsList;
+  /** The newest 200 clicks on the email's links, oldest first. */
+  clicks: TransactionalEmailSendActivityClicksList;
+  /** True when older clicks were left out. */
+  has_more_clicks: boolean;
 }
 export interface GetTransactionalEmailLogImpactRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -408,6 +420,28 @@ export interface GetWorkflowEmailLogActivityRequest {
   /** The email step that sent the email, the `action_id` of a send. */
   action_id: string;
 }
+/** The person's events in the week before the send, oldest first. */
+export type TransactionalEmailActivityBeforeList = Array<TransactionalEmailActivityEvent>;
+/** The person's events in the week after the send, oldest first. */
+export type TransactionalEmailActivityAfterList = Array<TransactionalEmailActivityEvent>;
+/** The sessions the returned events belong to, in the order they first appear. */
+export type TransactionalEmailActivitySessionsList = Array<TransactionalEmailActivitySession>;
+export interface TransactionalEmailActivity {
+  /** The distinct ID the send named. Empty when it named none, and then there are no events. */
+  distinct_id: string;
+  /** When the email went to the provider, or when it was queued if it was never sent. */
+  sent_at: string;
+  /** The person's events in the week before the send, oldest first. */
+  before: TransactionalEmailActivityBeforeList;
+  /** The person's events in the week after the send, oldest first. */
+  after: TransactionalEmailActivityAfterList;
+  /** True when older events in the window were left out. */
+  has_more_before: boolean;
+  /** True when later events in the window were left out. */
+  has_more_after: boolean;
+  /** The sessions the returned events belong to, in the order they first appear. */
+  sessions: TransactionalEmailActivitySessionsList;
+}
 export type ListTransactionalEmailLogRequestStatus =
   | "queued"
   | "failed"
@@ -536,15 +570,15 @@ export const getTransactionalEmailLog: API.OperationMethod<
 }));
 
 export type GetTransactionalEmailLogActivityError = Forbidden | NotFound | PosthogOpError;
-/** Get what a transactional email's recipient did around the send The recipient's events in the 7 days before and after one send, with the sessions they belong to. */
+/** Get what a transactional email's recipient did around the send The recipient's events in the 7 days before and after one send, with the sessions they belong to, and the newest 200 clicks on the email's links. */
 export const getTransactionalEmailLogActivity: API.OperationMethod<
   GetTransactionalEmailLogActivityRequest,
-  TransactionalEmailActivity,
+  TransactionalEmailSendActivity,
   GetTransactionalEmailLogActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetTransactionalEmailLogActivityRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<TransactionalEmailActivity>,
+  output: __S(43, __c5, 3) as any as S.Schema<TransactionalEmailSendActivity>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -670,7 +704,7 @@ export const getWorkflowEmailLogActivity: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetWorkflowEmailLogActivityRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<TransactionalEmailActivity>,
+  output: __S(1, __c0, 1) as any as S.Schema<TransactionalEmailActivity>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -732,6 +766,18 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetWorkflowEmailLogActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          distinct_id: S.String,
+          sent_at: S.String,
+          before: __S(49, __c6, 1),
+          after: __S(49, __c6, 1),
+          has_more_before: S.Boolean,
+          has_more_after: S.Boolean,
+          sessions: __S(51, __c6, 3),
+        }),
+      ).annotate({ identifier: "TransactionalEmailActivity" });
   }
 }
 function __c1(j: number): any {
@@ -908,6 +954,29 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetTransactionalEmailLogActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          at: S.String,
+          link_url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "TransactionalEmailClick" });
+    case 2:
+      return S.Array(__S(41, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          distinct_id: S.String,
+          sent_at: S.String,
+          before: __S(49, __c6, 1),
+          after: __S(49, __c6, 1),
+          has_more_before: S.Boolean,
+          has_more_after: S.Boolean,
+          sessions: __S(51, __c6, 3),
+          clicks: __S(42, __c5, 2),
+          has_more_clicks: S.Boolean,
+        }),
+      ).annotate({ identifier: "TransactionalEmailSendActivity" });
   }
 }
 function __c6(j: number): any {
@@ -939,18 +1008,6 @@ function __c6(j: number): any {
       ).annotate({ identifier: "TransactionalEmailActivitySession" });
     case 3:
       return S.Array(__S(50, __c6, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          distinct_id: S.String,
-          sent_at: S.String,
-          before: __S(49, __c6, 1),
-          after: __S(49, __c6, 1),
-          has_more_before: S.Boolean,
-          has_more_after: S.Boolean,
-          sessions: __S(51, __c6, 3),
-        }),
-      ).annotate({ identifier: "TransactionalEmailActivity" });
   }
 }
 function __c7(j: number): any {

@@ -114,8 +114,8 @@ export interface AzureBackupBucket {
   /** Container Name */
   containerName?: string | undefined;
 }
-export type BackupBucket = AwsBackupBucket | GcpBackupBucket | AzureBackupBucket;
-export type CreateBackupBucketResponse = BackupBucket;
+export type BackupBucket2 = AwsBackupBucket | GcpBackupBucket | AzureBackupBucket;
+export type CreateBackupBucketResponse = BackupBucket2;
 export interface DeleteBackupBucketRequest {
   /** ID of the requested organization. */
   organizationId: string;
@@ -134,7 +134,7 @@ export interface GetBackupBucketRequest {
   /** ID of the service. */
   serviceId: string;
 }
-export type GetBackupBucketResponse = BackupBucket;
+export type GetBackupBucketResponse = BackupBucket2;
 /** Bucket provider */
 export type AwsBackupBucketPatchRequestV1BucketProvider = "AWS";
 export interface AwsBackupBucketPatchRequestV1 {
@@ -182,7 +182,7 @@ export interface UpdateBackupBucketRequest {
   serviceId: string;
   body?: BackupBucketPatchRequest | undefined;
 }
-export type UpdateBackupBucketResponse = BackupBucket;
+export type UpdateBackupBucketResponse = BackupBucket2;
 export type CreateBackupBucketError = ClickHouseCloudOpError;
 /** Create service backup bucket **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Create service backup bucket. Requires ADMIN auth key role. */
 export const createBackupBucket: API.OperationMethod<

@@ -74,7 +74,7 @@ export interface AgentFile {
 /** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
 export type AgentMode = "review" | "write";
 export type AgentPausedBy = AgentArchivedBy;
-/** What the agent's hosted runs may do in the repositories it selects, in the plugin permission vocabulary: trails:create lets a run create a Trail in its own repository. Checked when the run acts, so a revocation takes effect at once. Absent on an agent defined in a repository, which holds none. */
+/** Desired Core grants for this Agent on its selected run repositories. [] grants no extra Trail access; trails:write allows reading, creating and editing Trails. Dependency repositories are excluded. Absent on an agent defined in a repository, which holds none. */
 export type AgentPermissionsList = Array<string>;
 export interface AgentPreset2 {
   /** Preset id (GET /agents/presets). */
@@ -154,14 +154,14 @@ export interface Agent {
   is_enabled: boolean;
   /** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
   mode?: AgentMode | undefined;
-  /** Absent while the agent's file has errors. Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
+  /** Absent while the agent's file has errors. Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. Null for a preset agent in a free trial project, where Entire runs the preset on another model than the catalog lists. */
   model?: string | null | undefined;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's; an agent defined in a repository is named by its file, else by the file's name. */
   name: string;
   /** When the agent was paused; null while is_enabled is true. Kept through archive and restore. */
   paused_at: string | null;
   paused_by?: AgentArchivedBy | undefined;
-  /** What the agent's hosted runs may do in the repositories it selects, in the plugin permission vocabulary: trails:create lets a run create a Trail in its own repository. Checked when the run acts, so a revocation takes effect at once. Absent on an agent defined in a repository, which holds none. */
+  /** Desired Core grants for this Agent on its selected run repositories. [] grants no extra Trail access; trails:write allows reading, creating and editing Trails. Dependency repositories are excluded. Absent on an agent defined in a repository, which holds none. */
   permissions?: AgentPermissionsList | null | undefined;
   preset?: AgentPreset2 | undefined;
   /** Owning project id (ULID). */
@@ -274,8 +274,8 @@ export interface CreateProjectAgentRequestEnvironment {
 export type CreateProjectAgentRequestHarness = "claude" | "codex" | "pi";
 /** review (the default on a create; a replace that omits it keeps the agent's mode): the agent reviews. write: each run changes files for a launcher that names an objective (POST .../runs with write), and pushes them to the Change's agent branch; it takes no signal, no trigger and no preset, and runs only where Entire runs it. */
 export type CreateProjectAgentRequestMode = "review" | "write";
-export type CreateProjectAgentRequestPermissionsItem = "trails:create";
-/** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+export type CreateProjectAgentRequestPermissionsItem = "trails:write";
+/** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
 export type CreateProjectAgentRequestPermissionsList = Array<
   CreateProjectAgentRequestPermissionsItem | (string & {})
 >;
@@ -359,7 +359,7 @@ export interface CreateProjectAgentRequest {
   model?: string | null | undefined;
   /** Display name, without surrounding whitespace, unique among the project's active agents (ignoring case). Required without a preset. */
   name?: string | undefined;
-  /** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+  /** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
   permissions?: CreateProjectAgentRequestPermissionsList | undefined;
   /** Run an Entire preset (GET /agents/presets) as it is now: its name, description, model, instructions and signal are the preset's, on every read and run. Send null or omit it for a custom agent. One active agent per preset per project. */
   preset?: string | null | undefined;
@@ -418,7 +418,7 @@ export interface AgentPresetAgent {
   instructions: string;
   /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
   mode: AgentPresetAgentMode;
-  /** Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
+  /** Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. Null for a preset agent in a free trial project, where Entire runs the preset on another model than the catalog lists. */
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
@@ -523,7 +523,7 @@ export interface AgentVersion {
   instructions: string;
   /** review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
   mode: AgentVersionMode;
-  /** Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
+  /** Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. Null for a preset agent in a free trial project, where Entire runs the preset on another model than the catalog lists. */
   model: string | null;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's. */
   name: string;
@@ -707,7 +707,7 @@ export interface AgentEvent {
   id: string;
   /** What changed. */
   kind: AgentEventKind;
-  /** The permission granted or revoked (trails:create); present only for those kinds. */
+  /** The declared permission added or removed; present only for those event kinds. */
   permission?: string | undefined;
   /** The run or dependency repository added or removed; null for other kinds. */
   repository_id: string | null;
@@ -813,7 +813,7 @@ export interface AgentListItem {
   is_enabled: boolean;
   /** Absent while the agent's file has errors. review: each run reviews its Change and reports findings and a signal. write: each run changes files, commits them and pushes to the Change's agent branch. */
   mode?: AgentListItemMode | undefined;
-  /** Absent while the agent's file has errors. Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. */
+  /** Absent while the agent's file has errors. Configured model id. Null preserves the model family's default selection; GET /agents/models lists each family's default model id. Null for a preset agent in a free trial project, where Entire runs the preset on another model than the catalog lists. */
   model?: string | null | undefined;
   /** Display name, unique among the project's active agents (ignoring case). A preset agent's is its preset's; an agent defined in a repository is named by its file, else by the file's name. */
   name: string;
@@ -957,7 +957,7 @@ export interface RepositoryAgent {
   is_enabled: boolean;
   latest_reading: RepositoryAgentLatestReading;
   latest_run: RepositoryAgentLatestRun;
-  /** Model passed to the harness; null uses the harness default. */
+  /** Model passed to the harness; null uses the harness default. Also null for a preset agent in a free trial project, where Entire runs the preset on another model than the catalog lists. */
   model: string | null;
   /** The agent's name; a preset agent's is its preset's. */
   name: string;
@@ -1032,8 +1032,8 @@ export type ReplaceProjectAgentRequestDependencyRepositoryIdsList = Array<string
 export type ReplaceProjectAgentRequestHarness = "claude" | "codex" | "pi";
 /** review (the default on a create; a replace that omits it keeps the agent's mode): the agent reviews. write: each run changes files for a launcher that names an objective (POST .../runs with write), and pushes them to the Change's agent branch; it takes no signal, no trigger and no preset, and runs only where Entire runs it. */
 export type ReplaceProjectAgentRequestMode = "review" | "write";
-export type ReplaceProjectAgentRequestPermissionsItem = "trails:create";
-/** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+export type ReplaceProjectAgentRequestPermissionsItem = "trails:write";
+/** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
 export type ReplaceProjectAgentRequestPermissionsList = Array<
   ReplaceProjectAgentRequestPermissionsItem | (string & {})
 >;
@@ -1094,7 +1094,7 @@ export interface ReplaceProjectAgentRequest {
   model?: string | null | undefined;
   /** Display name, without surrounding whitespace, unique among the project's active agents (ignoring case). Required without a preset. */
   name?: string | undefined;
-  /** The whole permission set: trails:create. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
+  /** The desired permission set: [] or [trails:write]. A create defaults to []; a replace that omits it keeps the agent's. Changing it needs push on each selected repository, like saving a new version, and is recorded as permission_granted and permission_revoked events. */
   permissions?: ReplaceProjectAgentRequestPermissionsList | undefined;
   /** Run an Entire preset (GET /agents/presets) as it is now: its name, description, model, instructions and signal are the preset's, on every read and run. Send null or omit it for a custom agent. One active agent per preset per project. */
   preset?: string | null | undefined;
@@ -1133,7 +1133,7 @@ export interface ResumeProjectAgentRequest {
   ifMatch?: string | undefined;
 }
 export type ArchiveProjectAgentError = EntireOpError;
-/** Archive an agent Archives the agent under the same If-Match precondition as a replace (428 missing, 412 stale). Send no body, or an empty object. The version does not change but the ETag does; history stays readable, the record leaves the default list, and further writes, including a second archive, return 409. Needs no repository push. Restore it with POST .../agents/{id}/restore. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
+/** Archive an agent Archives the agent under the same If-Match precondition as a replace (428 missing, 412 stale). Send no body, or an empty object. The version does not change but the ETag does; history stays readable, the record leaves the default list, and further writes, including a second archive, return 409. Needs no repository push. Restore it with POST .../agents/{id}/restore. A 503 agent_trail_revocation_pending means the agent was archived but Core has not confirmed revocation. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
 export const archiveProjectAgent: API.OperationMethod<
   ArchiveProjectAgentRequest,
   Agent,
@@ -1479,7 +1479,7 @@ export const pauseProjectAgent: API.OperationMethod<
 }));
 
 export type ReplaceProjectAgentError = EntireOpError;
-/** Replace an agent Replaces every editable field as a new immutable version; omitted optional fields take their defaults. Send If-Match with the JSON etag value of the last read or write: missing returns 428 and stale returns 412. An archived agent returns 409. Send the definition as for a create, with environment_id or runs_on self_hosted alone. On a hosted model-only replace, omitting model or sending null retains the current selection. runs_on may accompany environment_id when it matches, so an agent read can be sent back. A preset agent's name, model, instructions and signal are the preset's: a replace that sends different ones is refused (422); send preset null with a custom definition to customize the agent under the same id. It saves a version only when what the agent runs changes; repository_ids is applied as adds and removes. is_enabled, if sent, must match the agent's state (422 agent_state_not_replaceable). Requires push on each repository it adds, and on each one it keeps when it saves a version or changes permissions, departed ones included. Removing a repository needs no push. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
+/** Replace an agent Replaces every editable field as a new immutable version; omitted optional fields take their defaults. Send If-Match with the JSON etag value of the last read or write: missing returns 428 and stale returns 412. An archived agent returns 409. Send the definition as for a create, with environment_id or runs_on self_hosted alone. On a hosted model-only replace, omitting model or sending null retains the current selection. runs_on may accompany environment_id when it matches, so an agent read can be sent back. A preset agent's name, model, instructions and signal are the preset's: a replace that sends different ones is refused (422); send preset null with a custom definition to customize the agent under the same id. It saves a version only when what the agent runs changes; repository_ids is applied as adds and removes. is_enabled, if sent, must match the agent's state (422 agent_state_not_replaceable). Requires push on each repository it adds, and on each one it keeps when it saves a version or changes permissions, departed ones included. Removing a repository needs no push. A 503 agent_trail_revocation_pending means the settings were saved but Core has not confirmed revocation. Read the new revision before retrying. Requires canManageAgents (automation principals require project write or manage). Route requests to the project's API URL returned by Core. */
 export const replaceProjectAgent: API.OperationMethod<
   ReplaceProjectAgentRequest,
   Agent,
