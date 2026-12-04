@@ -16,6 +16,15 @@ number.
    `packages/<pkg>/src/errors.ts`, as a class with a matcher and the evidence
    of rule 7. Example: a Clerk error code is a body matcher,
    `{ "status": 404, "body": { "/errors/0/code": "resource_not_found" } }`.
+   **A missing operation is a patch too.** If an SDK is generated from a
+   spec, add an endpoint the spec leaves out as a patch that adds the
+   operation and its shapes, so it is generated with the rest. Do not write
+   it by hand in a new `src/*.ts` module, even with core's `API.make*`
+   builders. Hand-written operations are only for SDKs that have no spec and
+   write every operation by hand. Example: Meta's `GET /search` and
+   `GET /ads_archive` go in `packages/meta-business/patches/`, like
+   `packages/doppler/patches/cli-auth.patch.json` adds the Doppler CLI login
+   operations.
 2. **Do not edit generated files.** `packages/*/src/services/` comes only from
    `pnpm generate`. Example: a `NotFound` added by hand to
    `services/turnstile.ts` is gone after the next generate.
