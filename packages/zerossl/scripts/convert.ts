@@ -366,4 +366,4 @@ console.log(
   `✅ zerossl: ${operations.length} operations from ${manifest.repository}@${manifest.commit.slice(0, 7)}`,
 );
 
-await finalizeConvert({ root, operationNaming: "as-is", patchesFor: () => "" });
+await finalizeConvert({ root, operationNaming: "as-is" });
