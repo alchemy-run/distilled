@@ -1,5 +1,5 @@
 {
-  "description": "Type the Send API's `message` and `tag`, and its response. The Page node spec types `message` and `tag` on `POST /{page_id}/messages` as `Object` (free-form maps), and its return as `Page`. The Send API takes `message` as an object with `text`, an `attachment` (`image`, `audio`, `video` or `file` by `url` or `attachment_id`, or a `template` whose payload is a generic, button or media template), `attachments` (up to 30 images) and `quick_replies` (https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages, .../send-messages/quick-replies, .../send-messages/saving-assets, .../send-messages/template/generic, .../send-messages/template/button, .../send-messages/template/media, .../send-messages/buttons/url, .../buttons/postback, .../buttons/call). `tag` is the tag's name as a string (`HUMAN_AGENT`; `CUSTOMER_FEEDBACK` with the customer feedback template, .../send-messages/templates/customer-feedback-template), an open enum here. It answers `{ \"recipient_id\": \"PAGE-SCOPED-ID\", \"message_id\": \"AG5Hz2U...\" }` (.../send-messages), not a Page.",
+  "description": "Type the Send API's `message` and `tag`, and its response. The Page node spec types `message` and `tag` on `POST /{page_id}/messages` as `Object` (free-form maps), and its return as `Page`. The Send API takes `message` as an object with `text`, an `attachment` (`image`, `audio`, `video` or `file` by `url` or `attachment_id`, or a `template` whose payload is a generic, button or media template), `attachments` (up to 30 images), `quick_replies` and `metadata` (https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages, .../send-messages/quick-replies, .../send-messages/saving-assets, .../send-messages/template/generic (`image_aspect_ratio`), .../send-messages/template/button, .../send-messages/template/media, .../send-messages/buttons/url, .../buttons/postback, .../buttons/call). `tag` is the tag's name as a string (`HUMAN_AGENT`; `CUSTOMER_FEEDBACK` with the customer feedback template, .../send-messages/templates/customer-feedback-template), an open enum here. It answers `{ \"recipient_id\": \"PAGE-SCOPED-ID\", \"message_id\": \"AG5Hz2U...\" }` (.../send-messages), not a Page.",
   "patches": [
     {
       "op": "replace",
@@ -89,6 +89,9 @@
           },
           "quick_replies": {
             "target": "com.meta.business#PageMessagesQuickReplyList"
+          },
+          "metadata": {
+            "target": "smithy.api#String"
           }
         },
         "traits": {}
@@ -196,6 +199,9 @@
           },
           "sharable": {
             "target": "smithy.api#Boolean"
+          },
+          "image_aspect_ratio": {
+            "target": "smithy.api#String"
           }
         },
         "traits": {}
