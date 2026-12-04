@@ -86,17 +86,17 @@ export type MemberRoleEnum = "ROLE_UNSPECIFIED" | "COHOST";
 export interface Member {
   /** Email for the member. This is required for creating the member. */
   email?: string | undefined;
-  /** The meeting role assigned to the member. */
-  role?: MemberRoleEnum | (string & {}) | undefined;
   /** Identifier. Resource name of the member. Format: `spaces/{space}/members/{member}` */
   name?: string | undefined;
+  /** The meeting role assigned to the member. */
+  role?: MemberRoleEnum | (string & {}) | undefined;
 }
 /** Request to update a member. */
 export interface UpdateMemberRequest {
-  /** Optional. Field mask used to specify the fields to be updated in the member. If update_mask isn't provided(not set, set with empty paths, or only has "" as paths), it defaults to update all fields provided with values in the request. Using "*" as update_mask will update all fields, including deleting fields not set in the request. In case of BatchUpdate, it must be absent or the same as the update_mask in BatchUpdateMembersRequest when UpdateMemberRequest is built as a child request of BatchUpdateMembersRequest. */
-  updateMask?: string | undefined;
   /** Required. The Member to update. Format: spaces/{space}/members/{member} */
   member?: Member | undefined;
+  /** Optional. Field mask used to specify the fields to be updated in the member. If update_mask isn't provided(not set, set with empty paths, or only has "" as paths), it defaults to update all fields provided with values in the request. Using "*" as update_mask will update all fields, including deleting fields not set in the request. In case of BatchUpdate, it must be absent or the same as the update_mask in BatchUpdateMembersRequest when UpdateMemberRequest is built as a child request of BatchUpdateMembersRequest. */
+  updateMask?: string | undefined;
 }
 export type UpdateMemberRequestList = Array<UpdateMemberRequest>;
 /** Request to update members of one space within a batch. */
@@ -116,66 +116,32 @@ export interface BatchUpdateMembersResponse {
   /** Members updated. */
   members?: MemberList | undefined;
 }
-/** Details how to join the conference through a SIP gateway. */
-export interface GatewaySipAccess {
-  /** The Session Initiation Protocol (SIP) URI the conference can be reached through. The string is in one of these formats: * "sip:USER_ID@GATEWAY_ADDRESS" * "sips:USER_ID@GATEWAY_ADDRESS" where USER_ID is the 13-digit universal pin (with the future option to support using a Meet meeting code as well), and GATEWAY_ADDRESS is a valid address to be resolved using a DNS SRV lookup, or a dotted quad. */
-  uri?: string | undefined;
-  /** The permanent numeric code for manual entry on specially configured devices. */
-  sipAccessCode?: string | undefined;
-}
-export type GatewaySipAccessList = Array<GatewaySipAccess>;
-/** Active conference. */
-export interface ActiveConference {
-  /** Output only. Reference to 'ConferenceRecord' resource. Format: `conferenceRecords/{conference_record}` where `{conference_record}` is a unique ID for each instance of a call within a space. */
-  conferenceRecord?: string | undefined;
-}
 /** Phone access contains information required to dial into a conference using a regional phone number and a PIN that is specific to that phone number. */
 export interface PhoneAccess {
-  /** The phone number to dial for this meeting space in E.164 format. Full phone number with a leading '+' character. */
-  phoneNumber?: string | undefined;
-  /** The PIN that users must enter after dialing the given number. The PIN consists of only decimal digits and the length may vary. */
-  pin?: string | undefined;
   /** The BCP 47/LDML language code for the language associated with this phone access. To be parsed by the i18n LanguageCode utility. Examples: "es-419" for Latin American Spanish, "fr-CA" for Canadian French. */
   languageCode?: string | undefined;
   /** The CLDR/ISO 3166 region code for the country associated with this phone access. To be parsed by the i18n RegionCode utility. Example: "SE" for Sweden. */
   regionCode?: string | undefined;
+  /** The PIN that users must enter after dialing the given number. The PIN consists of only decimal digits and the length may vary. */
+  pin?: string | undefined;
+  /** The phone number to dial for this meeting space in E.164 format. Full phone number with a leading '+' character. */
+  phoneNumber?: string | undefined;
 }
 export type PhoneAccessList = Array<PhoneAccess>;
-export type ModerationRestrictionsChatRestrictionEnum =
-  | "RESTRICTION_TYPE_UNSPECIFIED"
-  | "HOSTS_ONLY"
-  | "NO_RESTRICTION";
-export type ModerationRestrictionsReactionRestrictionEnum =
-  | "RESTRICTION_TYPE_UNSPECIFIED"
-  | "HOSTS_ONLY"
-  | "NO_RESTRICTION";
-export type ModerationRestrictionsDefaultJoinAsViewerTypeEnum =
-  | "DEFAULT_JOIN_AS_VIEWER_TYPE_UNSPECIFIED"
-  | "ON"
-  | "OFF";
-export type ModerationRestrictionsPresentRestrictionEnum =
-  | "RESTRICTION_TYPE_UNSPECIFIED"
-  | "HOSTS_ONLY"
-  | "NO_RESTRICTION";
-/** Defines restrictions for features when the meeting is moderated. */
-export interface ModerationRestrictions {
-  /** Defines who has permission to send chat messages in the meeting space. */
-  chatRestriction?: ModerationRestrictionsChatRestrictionEnum | (string & {}) | undefined;
-  /** Defines who has permission to send reactions in the meeting space. */
-  reactionRestriction?: ModerationRestrictionsReactionRestrictionEnum | (string & {}) | undefined;
-  /** Defines whether to restrict the default role assigned to users as viewer. */
-  defaultJoinAsViewerType?:
-    | ModerationRestrictionsDefaultJoinAsViewerTypeEnum
-    | (string & {})
-    | undefined;
-  /** Defines who has permission to share their screen in the meeting space. */
-  presentRestriction?: ModerationRestrictionsPresentRestrictionEnum | (string & {}) | undefined;
-}
+export type SpaceConfigModerationEnum = "MODERATION_UNSPECIFIED" | "OFF" | "ON";
 export type SpaceConfigAccessTypeEnum =
   | "ACCESS_TYPE_UNSPECIFIED"
   | "OPEN"
   | "TRUSTED"
   | "RESTRICTED";
+export type SpaceConfigEntryPointAccessEnum =
+  | "ENTRY_POINT_ACCESS_UNSPECIFIED"
+  | "ALL"
+  | "CREATOR_APP_ONLY";
+export type SpaceConfigAttendanceReportGenerationTypeEnum =
+  | "ATTENDANCE_REPORT_GENERATION_TYPE_UNSPECIFIED"
+  | "GENERATE_REPORT"
+  | "DO_NOT_GENERATE";
 export type SmartNotesConfigAutoSmartNotesGenerationEnum =
   | "AUTO_GENERATION_TYPE_UNSPECIFIED"
   | "ON"
@@ -187,15 +153,6 @@ export interface SmartNotesConfig {
     | SmartNotesConfigAutoSmartNotesGenerationEnum
     | (string & {})
     | undefined;
-}
-export type RecordingConfigAutoRecordingGenerationEnum =
-  | "AUTO_GENERATION_TYPE_UNSPECIFIED"
-  | "ON"
-  | "OFF";
-/** Configuration related to recording in a meeting space. */
-export interface RecordingConfig {
-  /** Defines whether a meeting space is automatically recorded when someone with the privilege to record joins the meeting. */
-  autoRecordingGeneration?: RecordingConfigAutoRecordingGenerationEnum | (string & {}) | undefined;
 }
 export type TranscriptionConfigAutoTranscriptionGenerationEnum =
   | "AUTO_GENERATION_TYPE_UNSPECIFIED"
@@ -209,58 +166,101 @@ export interface TranscriptionConfig {
     | (string & {})
     | undefined;
 }
+export type RecordingConfigAutoRecordingGenerationEnum =
+  | "AUTO_GENERATION_TYPE_UNSPECIFIED"
+  | "ON"
+  | "OFF";
+/** Configuration related to recording in a meeting space. */
+export interface RecordingConfig {
+  /** Defines whether a meeting space is automatically recorded when someone with the privilege to record joins the meeting. */
+  autoRecordingGeneration?: RecordingConfigAutoRecordingGenerationEnum | (string & {}) | undefined;
+}
 /** Configuration related to meeting artifacts potentially generated by this meeting space. */
 export interface ArtifactConfig {
   /** Configuration for auto-smart-notes. */
   smartNotesConfig?: SmartNotesConfig | undefined;
-  /** Configuration for recording. */
-  recordingConfig?: RecordingConfig | undefined;
   /** Configuration for auto-transcript. */
   transcriptionConfig?: TranscriptionConfig | undefined;
+  /** Configuration for recording. */
+  recordingConfig?: RecordingConfig | undefined;
 }
-export type SpaceConfigModerationEnum = "MODERATION_UNSPECIFIED" | "OFF" | "ON";
-export type SpaceConfigAttendanceReportGenerationTypeEnum =
-  | "ATTENDANCE_REPORT_GENERATION_TYPE_UNSPECIFIED"
-  | "GENERATE_REPORT"
-  | "DO_NOT_GENERATE";
-export type SpaceConfigEntryPointAccessEnum =
-  | "ENTRY_POINT_ACCESS_UNSPECIFIED"
-  | "ALL"
-  | "CREATOR_APP_ONLY";
+export type ModerationRestrictionsChatRestrictionEnum =
+  | "RESTRICTION_TYPE_UNSPECIFIED"
+  | "HOSTS_ONLY"
+  | "NO_RESTRICTION";
+export type ModerationRestrictionsReactionRestrictionEnum =
+  | "RESTRICTION_TYPE_UNSPECIFIED"
+  | "HOSTS_ONLY"
+  | "NO_RESTRICTION";
+export type ModerationRestrictionsPresentRestrictionEnum =
+  | "RESTRICTION_TYPE_UNSPECIFIED"
+  | "HOSTS_ONLY"
+  | "NO_RESTRICTION";
+export type ModerationRestrictionsDefaultJoinAsViewerTypeEnum =
+  | "DEFAULT_JOIN_AS_VIEWER_TYPE_UNSPECIFIED"
+  | "ON"
+  | "OFF";
+/** Defines restrictions for features when the meeting is moderated. */
+export interface ModerationRestrictions {
+  /** Defines who has permission to send chat messages in the meeting space. */
+  chatRestriction?: ModerationRestrictionsChatRestrictionEnum | (string & {}) | undefined;
+  /** Defines who has permission to send reactions in the meeting space. */
+  reactionRestriction?: ModerationRestrictionsReactionRestrictionEnum | (string & {}) | undefined;
+  /** Defines who has permission to share their screen in the meeting space. */
+  presentRestriction?: ModerationRestrictionsPresentRestrictionEnum | (string & {}) | undefined;
+  /** Defines whether to restrict the default role assigned to users as viewer. */
+  defaultJoinAsViewerType?:
+    | ModerationRestrictionsDefaultJoinAsViewerTypeEnum
+    | (string & {})
+    | undefined;
+}
 /** The configuration pertaining to a meeting space. */
 export interface SpaceConfig {
-  /** When moderation.ON, these restrictions go into effect for the meeting. When moderation.OFF, will be reset to default ModerationRestrictions. */
-  moderationRestrictions?: ModerationRestrictions | undefined;
-  /** Access type of the meeting space that determines who can join without knocking. Default: The user's default access settings. Controlled by the user's admin for enterprise users or RESTRICTED. */
-  accessType?: SpaceConfigAccessTypeEnum | (string & {}) | undefined;
-  /** Configuration pertaining to the auto-generated artifacts that the meeting supports. */
-  artifactConfig?: ArtifactConfig | undefined;
   /** The pre-configured moderation mode for the Meeting. Default: Controlled by the user's policies. */
   moderation?: SpaceConfigModerationEnum | (string & {}) | undefined;
+  /** Access type of the meeting space that determines who can join without knocking. Default: The user's default access settings. Controlled by the user's admin for enterprise users or RESTRICTED. */
+  accessType?: SpaceConfigAccessTypeEnum | (string & {}) | undefined;
+  /** Defines the entry points that can be used to join meetings hosted in this meeting space. Default: EntryPointAccess.ALL */
+  entryPointAccess?: SpaceConfigEntryPointAccessEnum | (string & {}) | undefined;
   /** Whether attendance report is enabled for the meeting space. */
   attendanceReportGenerationType?:
     | SpaceConfigAttendanceReportGenerationTypeEnum
     | (string & {})
     | undefined;
-  /** Defines the entry points that can be used to join meetings hosted in this meeting space. Default: EntryPointAccess.ALL */
-  entryPointAccess?: SpaceConfigEntryPointAccessEnum | (string & {}) | undefined;
+  /** Configuration pertaining to the auto-generated artifacts that the meeting supports. */
+  artifactConfig?: ArtifactConfig | undefined;
+  /** When moderation.ON, these restrictions go into effect for the meeting. When moderation.OFF, will be reset to default ModerationRestrictions. */
+  moderationRestrictions?: ModerationRestrictions | undefined;
 }
+/** Active conference. */
+export interface ActiveConference {
+  /** Output only. Reference to 'ConferenceRecord' resource. Format: `conferenceRecords/{conference_record}` where `{conference_record}` is a unique ID for each instance of a call within a space. */
+  conferenceRecord?: string | undefined;
+}
+/** Details how to join the conference through a SIP gateway. */
+export interface GatewaySipAccess {
+  /** The Session Initiation Protocol (SIP) URI the conference can be reached through. The string is in one of these formats: * "sip:USER_ID@GATEWAY_ADDRESS" * "sips:USER_ID@GATEWAY_ADDRESS" where USER_ID is the 13-digit universal pin (with the future option to support using a Meet meeting code as well), and GATEWAY_ADDRESS is a valid address to be resolved using a DNS SRV lookup, or a dotted quad. */
+  uri?: string | undefined;
+  /** The permanent numeric code for manual entry on specially configured devices. */
+  sipAccessCode?: string | undefined;
+}
+export type GatewaySipAccessList = Array<GatewaySipAccess>;
 /** Virtual place where conferences are held. Only one active conference can be held in one space at any given time. */
 export interface Space {
-  /** Output only. The SIP-based access methods that can be used to join the conference. Can be empty. */
-  gatewaySipAccess?: GatewaySipAccessList | undefined;
-  /** Immutable. Resource name of the space. Format: `spaces/{space}`. `{space}` is the resource identifier for the space. It's a unique, server-generated ID and is case sensitive. For example, `jQCFfuBOdN5z`. For more information, see [How Meet identifies a meeting space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#identify-meeting-space). */
-  name?: string | undefined;
-  /** Active conference, if it exists. */
-  activeConference?: ActiveConference | undefined;
-  /** Output only. URI used to join meetings consisting of `https://meet.google.com/` followed by the `meeting_code`. For example, `https://meet.google.com/abc-mnop-xyz`. */
-  meetingUri?: string | undefined;
   /** Output only. All regional phone access methods for this meeting space. Can be empty. */
   phoneAccess?: PhoneAccessList | undefined;
+  /** Output only. URI used to join meetings consisting of `https://meet.google.com/` followed by the `meeting_code`. For example, `https://meet.google.com/abc-mnop-xyz`. */
+  meetingUri?: string | undefined;
   /** Configuration pertaining to the meeting space. */
   config?: SpaceConfig | undefined;
   /** Output only. Type friendly unique string used to join the meeting. Format: `[a-z]+-[a-z]+-[a-z]+`. For example, `abc-mnop-xyz`. The maximum length is 128 characters. Can only be used as an alias of the space name to get the space. */
   meetingCode?: string | undefined;
+  /** Active conference, if it exists. */
+  activeConference?: ActiveConference | undefined;
+  /** Immutable. Resource name of the space. Format: `spaces/{space}`. `{space}` is the resource identifier for the space. It's a unique, server-generated ID and is case sensitive. For example, `jQCFfuBOdN5z`. For more information, see [How Meet identifies a meeting space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#identify-meeting-space). */
+  name?: string | undefined;
+  /** Output only. The SIP-based access methods that can be used to join the conference. Can be empty. */
+  gatewaySipAccess?: GatewaySipAccessList | undefined;
 }
 export interface CreateSpacesRequest extends Space {}
 export interface CreateSpacesMembersRequest extends Member {
@@ -291,21 +291,16 @@ export interface ConferenceRecord {
   endTime?: string | undefined;
   /** Output only. Server enforced expiration time for when this conference record resource is deleted. The resource is deleted 30 days after the conference ends. */
   expireTime?: string | undefined;
-  /** Output only. Timestamp when the conference started. Always set. */
-  startTime?: string | undefined;
   /** Identifier. Resource name of the conference record. Format: `conferenceRecords/{conference_record}` where `{conference_record}` is a unique ID for each instance of a call within a space. */
   name?: string | undefined;
+  /** Output only. Timestamp when the conference started. Always set. */
+  startTime?: string | undefined;
   /** Output only. The space where the conference was held. */
   space?: string | undefined;
 }
 export interface GetConferenceRecordsParticipantsRequest {
   /** Required. Resource name of the participant. */
   name: string;
-}
-/** User dialing in from a phone where the user's identity is unknown because they haven't signed in with a Google Account. */
-export interface PhoneUser {
-  /** Output only. Partially redacted user's phone number when calling. */
-  displayName?: string | undefined;
 }
 /** User who joins anonymously (meaning not signed into a Google Account). */
 export interface AnonymousUser {
@@ -319,20 +314,25 @@ export interface SignedinUser {
   /** Output only. For a personal device, it's the user's first name and last name. For a robot account, it's the administrator-specified device name. For example, "Altostrat Room". */
   displayName?: string | undefined;
 }
+/** User dialing in from a phone where the user's identity is unknown because they haven't signed in with a Google Account. */
+export interface PhoneUser {
+  /** Output only. Partially redacted user's phone number when calling. */
+  displayName?: string | undefined;
+}
 /** User who attended or is attending a conference. */
 export interface Participant {
-  /** Output only. Time when the participant first joined the meeting. */
-  earliestStartTime?: string | undefined;
-  /** User calling from their phone. */
-  phoneUser?: PhoneUser | undefined;
-  /** Output only. Time when the participant left the meeting for the last time. This can be null if it's an active meeting. */
-  latestEndTime?: string | undefined;
   /** Anonymous user. */
   anonymousUser?: AnonymousUser | undefined;
-  /** Signed-in user. */
-  signedinUser?: SignedinUser | undefined;
   /** Output only. Resource name of the participant. Format: `conferenceRecords/{conference_record}/participants/{participant}` */
   name?: string | undefined;
+  /** Signed-in user. */
+  signedinUser?: SignedinUser | undefined;
+  /** Output only. Time when the participant left the meeting for the last time. This can be null if it's an active meeting. */
+  latestEndTime?: string | undefined;
+  /** User calling from their phone. */
+  phoneUser?: PhoneUser | undefined;
+  /** Output only. Time when the participant first joined the meeting. */
+  earliestStartTime?: string | undefined;
 }
 export interface GetConferenceRecordsParticipantsParticipantSessionsRequest {
   /** Required. Resource name of the participant. */
@@ -361,16 +361,16 @@ export interface DriveDestination {
 export type RecordingStateEnum = "STATE_UNSPECIFIED" | "STARTED" | "ENDED" | "FILE_GENERATED";
 /** Metadata about a recording created during a conference. */
 export interface Recording {
-  /** Output only. Timestamp when the recording ended. */
-  endTime?: string | undefined;
-  /** Output only. Timestamp when the recording started. */
-  startTime?: string | undefined;
   /** Output only. Recording is saved to Google Drive as an MP4 file. The `drive_destination` includes the Drive `fileId` that can be used to download the file using the `files.get` method of the Drive API. */
   driveDestination?: DriveDestination | undefined;
-  /** Output only. Resource name of the recording. Format: `conferenceRecords/{conference_record}/recordings/{recording}` where `{recording}` is a 1:1 mapping to each unique recording session during the conference. */
-  name?: string | undefined;
+  /** Output only. Timestamp when the recording started. */
+  startTime?: string | undefined;
   /** Output only. Current state. */
   state?: RecordingStateEnum | undefined;
+  /** Output only. Timestamp when the recording ended. */
+  endTime?: string | undefined;
+  /** Output only. Resource name of the recording. Format: `conferenceRecords/{conference_record}/recordings/{recording}` where `{recording}` is a 1:1 mapping to each unique recording session during the conference. */
+  name?: string | undefined;
 }
 export interface GetConferenceRecordsSmartNotesRequest {
   /** Required. Resource name of the smart note. Format: conferenceRecords/{conference_record}/smartNotes/{smart_note} */
@@ -379,23 +379,23 @@ export interface GetConferenceRecordsSmartNotesRequest {
 export type SmartNoteStateEnum = "STATE_UNSPECIFIED" | "STARTED" | "ENDED" | "FILE_GENERATED";
 /** Google Docs location where the transcript file is saved. */
 export interface DocsDestination {
-  /** Output only. The document ID for the underlying Google Docs transcript file. For example, "1kuceFZohVoCh6FulBHxwy6I15Ogpc4hP". Use the `documents.get` method of the Google Docs API (https://developers.google.com/docs/api/reference/rest/v1/documents/get) to fetch the content. */
-  document?: string | undefined;
   /** Output only. URI for the Google Docs transcript file. Use `https://docs.google.com/document/d/{$DocumentId}/view` to browse the transcript in the browser. */
   exportUri?: string | undefined;
+  /** Output only. The document ID for the underlying Google Docs transcript file. For example, "1kuceFZohVoCh6FulBHxwy6I15Ogpc4hP". Use the `documents.get` method of the Google Docs API (https://developers.google.com/docs/api/reference/rest/v1/documents/get) to fetch the content. */
+  document?: string | undefined;
 }
 /** Metadata for a smart note generated from a conference. It refers to the notes generated from Take Notes with Gemini during the conference. */
 export interface SmartNote {
-  /** Output only. Timestamp when the smart notes stopped. */
-  endTime?: string | undefined;
-  /** Output only. Identifier. Resource name of the smart notes. Format: `conferenceRecords/{conference_record}/smartNotes/{smart_note}`, where `{smart_note}` is a 1:1 mapping to each unique smart notes session of the conference. */
-  name?: string | undefined;
-  /** Output only. Current state. */
-  state?: SmartNoteStateEnum | undefined;
-  /** Output only. The Google Doc destination where the smart notes are saved. */
-  docsDestination?: DocsDestination | undefined;
   /** Output only. Timestamp when the smart notes started. */
   startTime?: string | undefined;
+  /** Output only. Current state. */
+  state?: SmartNoteStateEnum | undefined;
+  /** Output only. Identifier. Resource name of the smart notes. Format: `conferenceRecords/{conference_record}/smartNotes/{smart_note}`, where `{smart_note}` is a 1:1 mapping to each unique smart notes session of the conference. */
+  name?: string | undefined;
+  /** Output only. Timestamp when the smart notes stopped. */
+  endTime?: string | undefined;
+  /** Output only. The Google Doc destination where the smart notes are saved. */
+  docsDestination?: DocsDestination | undefined;
 }
 export interface GetConferenceRecordsTranscriptsRequest {
   /** Required. Resource name of the transcript. */
@@ -404,14 +404,14 @@ export interface GetConferenceRecordsTranscriptsRequest {
 export type TranscriptStateEnum = "STATE_UNSPECIFIED" | "STARTED" | "ENDED" | "FILE_GENERATED";
 /** Metadata for a transcript generated from a conference. It refers to the ASR (Automatic Speech Recognition) result of user's speech during the conference. */
 export interface Transcript {
-  /** Output only. Timestamp when the transcript started. */
-  startTime?: string | undefined;
+  /** Output only. Current state. */
+  state?: TranscriptStateEnum | undefined;
   /** Output only. Where the Google Docs transcript is saved. */
   docsDestination?: DocsDestination | undefined;
   /** Output only. Timestamp when the transcript stopped. */
   endTime?: string | undefined;
-  /** Output only. Current state. */
-  state?: TranscriptStateEnum | undefined;
+  /** Output only. Timestamp when the transcript started. */
+  startTime?: string | undefined;
   /** Output only. Resource name of the transcript. Format: `conferenceRecords/{conference_record}/transcripts/{transcript}`, where `{transcript}` is a 1:1 mapping to each unique transcription session of the conference. */
   name?: string | undefined;
 }
@@ -421,18 +421,18 @@ export interface GetConferenceRecordsTranscriptsEntriesRequest {
 }
 /** Single entry for one user's speech during a transcript session. */
 export interface TranscriptEntry {
-  /** Output only. Resource name of the entry. Format: `conferenceRecords/{conference_record}/transcripts/{transcript}/entries/{entry}` */
-  name?: string | undefined;
   /** Output only. Timestamp when the transcript entry ended. */
   endTime?: string | undefined;
+  /** Output only. Resource name of the entry. Format: `conferenceRecords/{conference_record}/transcripts/{transcript}/entries/{entry}` */
+  name?: string | undefined;
   /** Output only. Timestamp when the transcript entry started. */
   startTime?: string | undefined;
   /** Output only. Language of spoken text, such as "en-US". IETF BCP 47 syntax (https://tools.ietf.org/html/bcp47) */
   languageCode?: string | undefined;
-  /** Output only. Refers to the participant who speaks. */
-  participant?: string | undefined;
   /** Output only. The transcribed text of the participant's voice, at maximum 10K words. Note that the limit is subject to change. */
   text?: string | undefined;
+  /** Output only. Refers to the participant who speaks. */
+  participant?: string | undefined;
 }
 export interface GetSpacesRequest {
   /** Required. Resource name of the space. Format: `spaces/{space}` or `spaces/{meetingCode}`. `{space}` is the resource identifier for the space. It's a unique, server-generated ID and is case sensitive. For example, `jQCFfuBOdN5z`. `{meetingCode}` is an alias for the space. It's a typeable, unique character string and is non-case sensitive. For example, `abc-mnop-xyz`. The maximum length is 128 characters. A `meetingCode` shouldn't be stored long term as it can become dissociated from a meeting space and can be reused for different meeting spaces in the future. Generally, a `meetingCode` expires 365 days after last use. For more information, see [Learn about meeting codes in Google Meet](https://support.google.com/meet/answer/10710509). For more information, see [How Meet identifies a meeting space](https://developers.google.com/workspace/meet/api/guides/meeting-spaces#identify-meeting-space). */
@@ -443,12 +443,12 @@ export interface GetSpacesMembersRequest {
   name: string;
 }
 export interface ListConferenceRecordsRequest {
+  /** Optional. Page token returned from previous List Call. */
+  pageToken?: string | undefined;
   /** Optional. User specified filtering condition in [EBNF format](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form). The following are the filterable fields: * `space.meeting_code` * `space.name` * `start_time` * `end_time` For example, consider the following filters: * `space.name = "spaces/NAME"` * `space.meeting_code = "abc-mnop-xyz"` * `start_time>="2024-01-01T00:00:00.000Z" AND start_time<="2024-01-02T00:00:00.000Z"` * `end_time IS NULL` */
   filter?: string | undefined;
   /** Optional. Maximum number of conference records to return. The service might return fewer than this value. If unspecified, at most 25 conference records are returned. The maximum value is 100; values above 100 are coerced to 100. Maximum might change in the future. */
   pageSize?: number | undefined;
-  /** Optional. Page token returned from previous List Call. */
-  pageToken?: string | undefined;
 }
 export type ConferenceRecordList = Array<ConferenceRecord>;
 /** Response of ListConferenceRecords method. */
@@ -461,32 +461,32 @@ export interface ListConferenceRecordsResponse {
 export interface ListConferenceRecordsParticipantsRequest {
   /** Required. Format: `conferenceRecords/{conference_record}` */
   parent: string;
-  /** Optional. User specified filtering condition in [EBNF format](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form). The following are the filterable fields: * `earliest_start_time` * `latest_end_time` For example, `latest_end_time IS NULL` returns active participants in the conference. */
-  filter?: string | undefined;
   /** Page token returned from previous List Call. */
   pageToken?: string | undefined;
   /** Maximum number of participants to return. The service might return fewer than this value. If unspecified, at most 100 participants are returned. The maximum value is 250; values above 250 are coerced to 250. Maximum might change in the future. */
   pageSize?: number | undefined;
+  /** Optional. User specified filtering condition in [EBNF format](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form). The following are the filterable fields: * `earliest_start_time` * `latest_end_time` For example, `latest_end_time IS NULL` returns active participants in the conference. */
+  filter?: string | undefined;
 }
 export type ParticipantList = Array<Participant>;
 /** Response of ListParticipants method. */
 export interface ListParticipantsResponse {
-  /** List of participants in one page. */
-  participants?: ParticipantList | undefined;
-  /** Token to be circulated back for further List call if current List doesn't include all the participants. Unset if all participants are returned. */
-  nextPageToken?: string | undefined;
   /** Total, exact number of `participants`. By default, this field isn't included in the response. Set the field mask in [SystemParameterContext](https://cloud.google.com/apis/docs/system-parameters) to receive this field in the response. */
   totalSize?: number | undefined;
+  /** Token to be circulated back for further List call if current List doesn't include all the participants. Unset if all participants are returned. */
+  nextPageToken?: string | undefined;
+  /** List of participants in one page. */
+  participants?: ParticipantList | undefined;
 }
 export interface ListConferenceRecordsParticipantsParticipantSessionsRequest {
-  /** Optional. Page token returned from previous List Call. */
-  pageToken?: string | undefined;
-  /** Optional. Maximum number of participant sessions to return. The service might return fewer than this value. If unspecified, at most 100 participants are returned. The maximum value is 250; values above 250 are coerced to 250. Maximum might change in the future. */
-  pageSize?: number | undefined;
-  /** Required. Format: `conferenceRecords/{conference_record}/participants/{participant}` */
-  parent: string;
   /** Optional. User specified filtering condition in [EBNF format](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form). The following are the filterable fields: * `start_time` * `end_time` For example, `end_time IS NULL` returns active participant sessions in the conference record. */
   filter?: string | undefined;
+  /** Optional. Maximum number of participant sessions to return. The service might return fewer than this value. If unspecified, at most 100 participants are returned. The maximum value is 250; values above 250 are coerced to 250. Maximum might change in the future. */
+  pageSize?: number | undefined;
+  /** Optional. Page token returned from previous List Call. */
+  pageToken?: string | undefined;
+  /** Required. Format: `conferenceRecords/{conference_record}/participants/{participant}` */
+  parent: string;
 }
 export type ParticipantSessionList = Array<ParticipantSession>;
 /** Response of ListParticipants method. */
@@ -507,32 +507,32 @@ export interface ListConferenceRecordsRecordingsRequest {
 export type RecordingList = Array<Recording>;
 /** Response for ListRecordings method. */
 export interface ListRecordingsResponse {
-  /** Token to be circulated back for further List call if current List doesn't include all the recordings. Unset if all recordings are returned. */
-  nextPageToken?: string | undefined;
   /** List of recordings in one page. */
   recordings?: RecordingList | undefined;
+  /** Token to be circulated back for further List call if current List doesn't include all the recordings. Unset if all recordings are returned. */
+  nextPageToken?: string | undefined;
 }
 export interface ListConferenceRecordsSmartNotesRequest {
+  /** Required. Format: `conferenceRecords/{conference_record}` */
+  parent: string;
   /** Optional. Page token returned from previous List Call. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of smart notes to return. The service might return fewer than this value. If unspecified, at most 10 smart notes are returned. The maximum value is 100; values above 100 are coerced to 100. Maximum might change in the future. */
   pageSize?: number | undefined;
-  /** Required. Format: `conferenceRecords/{conference_record}` */
-  parent: string;
 }
 export type SmartNoteList = Array<SmartNote>;
 /** Response for ListSmartNotes method. */
 export interface ListSmartNotesResponse {
-  /** Token to be circulated back for further List call if current List doesn't include all the smart notes. Unset if all smart notes are returned. */
-  nextPageToken?: string | undefined;
   /** List of smart notes in one page. */
   smartNotes?: SmartNoteList | undefined;
+  /** Token to be circulated back for further List call if current List doesn't include all the smart notes. Unset if all smart notes are returned. */
+  nextPageToken?: string | undefined;
 }
 export interface ListConferenceRecordsTranscriptsRequest {
-  /** Maximum number of transcripts to return. The service might return fewer than this value. If unspecified, at most 10 transcripts are returned. The maximum value is 100; values above 100 are coerced to 100. Maximum might change in the future. */
-  pageSize?: number | undefined;
   /** Required. Format: `conferenceRecords/{conference_record}` */
   parent: string;
+  /** Maximum number of transcripts to return. The service might return fewer than this value. If unspecified, at most 10 transcripts are returned. The maximum value is 100; values above 100 are coerced to 100. Maximum might change in the future. */
+  pageSize?: number | undefined;
   /** Page token returned from previous List Call. */
   pageToken?: string | undefined;
 }
@@ -545,12 +545,12 @@ export interface ListTranscriptsResponse {
   transcripts?: TranscriptList | undefined;
 }
 export interface ListConferenceRecordsTranscriptsEntriesRequest {
-  /** Required. Format: `conferenceRecords/{conference_record}/transcripts/{transcript}` */
-  parent: string;
   /** Page token returned from previous List Call. */
   pageToken?: string | undefined;
   /** Maximum number of entries to return. The service might return fewer than this value. If unspecified, at most 10 entries are returned. The maximum value is 100; values above 100 are coerced to 100. Maximum might change in the future. */
   pageSize?: number | undefined;
+  /** Required. Format: `conferenceRecords/{conference_record}/transcripts/{transcript}` */
+  parent: string;
 }
 export type TranscriptEntryList = Array<TranscriptEntry>;
 /** Response for ListTranscriptEntries method. */
@@ -1110,7 +1110,7 @@ function __c1(j: number): any {
         S.Struct({
           displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PhoneUser" });
+      ).annotate({ identifier: "AnonymousUser" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1121,12 +1121,12 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          earliestStartTime: S.optional(S.String),
-          phoneUser: S.optional(__S(16, __c1, 0)),
-          latestEndTime: S.optional(S.String),
           anonymousUser: S.optional(__S(16, __c1, 0)),
-          signedinUser: S.optional(__S(17, __c1, 1)),
           name: S.optional(S.String),
+          signedinUser: S.optional(__S(17, __c1, 1)),
+          latestEndTime: S.optional(S.String),
+          phoneUser: S.optional(__S(16, __c1, 0)),
+          earliestStartTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Participant" });
   }
@@ -1179,11 +1179,11 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
           driveDestination: S.optional(__S(80, __c5, 0)),
-          name: S.optional(S.String),
+          startTime: S.optional(S.String),
           state: S.optional(S.String),
+          endTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Recording" });
   }
@@ -1205,8 +1205,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(S.String),
           exportUri: S.optional(S.String),
+          document: S.optional(S.String),
         }),
       ).annotate({ identifier: "DocsDestination" });
   }
@@ -1216,11 +1216,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          docsDestination: S.optional(__S(112, __c7, 0)),
           startTime: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          endTime: S.optional(S.String),
+          docsDestination: S.optional(__S(112, __c7, 0)),
         }),
       ).annotate({ identifier: "SmartNote" });
   }
@@ -1242,10 +1242,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
+          state: S.optional(S.String),
           docsDestination: S.optional(__S(112, __c7, 0)),
           endTime: S.optional(S.String),
-          state: S.optional(S.String),
+          startTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Transcript" });
@@ -1268,12 +1268,12 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           endTime: S.optional(S.String),
+          name: S.optional(S.String),
           startTime: S.optional(S.String),
           languageCode: S.optional(S.String),
-          participant: S.optional(S.String),
           text: S.optional(S.String),
+          participant: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranscriptEntry" });
   }
@@ -1307,9 +1307,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1335,9 +1335,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1351,9 +1351,9 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          participants: S.optional(__S(257, __c16, 1)),
-          nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
+          participants: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "ListParticipantsResponse" });
   }
@@ -1363,10 +1363,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1407,8 +1407,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           recordings: S.optional(__S(289, __c18, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRecordingsResponse" });
   }
@@ -1418,9 +1418,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1434,8 +1434,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           smartNotes: S.optional(__S(305, __c19, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSmartNotesResponse" });
   }
@@ -1445,8 +1445,8 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1472,9 +1472,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1556,8 +1556,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           member: S.optional(__S(432, __c27, 0)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateMemberRequest" });
     case 1:
@@ -1604,8 +1604,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
-          role: S.optional(S.String),
           name: S.optional(S.String),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Member" });
   }
@@ -1625,85 +1625,85 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          sipAccessCode: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          pin: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GatewaySipAccess" });
+      ).annotate({ identifier: "PhoneAccess" });
     case 1:
       return S.Array(__S(464, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conferenceRecord: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActiveConference" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          phoneNumber: S.optional(S.String),
-          pin: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          regionCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PhoneAccess" });
-    case 4:
-      return S.Array(__S(467, __c29, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          chatRestriction: S.optional(S.String),
-          reactionRestriction: S.optional(S.String),
-          defaultJoinAsViewerType: S.optional(S.String),
-          presentRestriction: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModerationRestrictions" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           autoSmartNotesGeneration: S.optional(S.String),
         }),
       ).annotate({ identifier: "SmartNotesConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          autoRecordingGeneration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RecordingConfig" });
-    case 8:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           autoTranscriptionGeneration: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranscriptionConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          autoRecordingGeneration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecordingConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          smartNotesConfig: S.optional(__S(466, __c29, 2)),
+          transcriptionConfig: S.optional(__S(467, __c29, 3)),
+          recordingConfig: S.optional(__S(468, __c29, 4)),
+        }),
+      ).annotate({ identifier: "ArtifactConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          chatRestriction: S.optional(S.String),
+          reactionRestriction: S.optional(S.String),
+          presentRestriction: S.optional(S.String),
+          defaultJoinAsViewerType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModerationRestrictions" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          moderation: S.optional(S.String),
+          accessType: S.optional(S.String),
+          entryPointAccess: S.optional(S.String),
+          attendanceReportGenerationType: S.optional(S.String),
+          artifactConfig: S.optional(__S(469, __c29, 5)),
+          moderationRestrictions: S.optional(__S(470, __c29, 6)),
+        }),
+      ).annotate({ identifier: "SpaceConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          conferenceRecord: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActiveConference" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          smartNotesConfig: S.optional(__S(470, __c29, 6)),
-          recordingConfig: S.optional(__S(471, __c29, 7)),
-          transcriptionConfig: S.optional(__S(472, __c29, 8)),
+          uri: S.optional(S.String),
+          sipAccessCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ArtifactConfig" });
+      ).annotate({ identifier: "GatewaySipAccess" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          moderationRestrictions: S.optional(__S(469, __c29, 5)),
-          accessType: S.optional(S.String),
-          artifactConfig: S.optional(__S(473, __c29, 9)),
-          moderation: S.optional(S.String),
-          attendanceReportGenerationType: S.optional(S.String),
-          entryPointAccess: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SpaceConfig" });
+      return S.Array(__S(473, __c29, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          gatewaySipAccess: S.optional(__S(465, __c29, 1)),
-          name: S.optional(S.String),
-          activeConference: S.optional(__S(466, __c29, 2)),
+          phoneAccess: S.optional(__S(465, __c29, 1)),
           meetingUri: S.optional(S.String),
-          phoneAccess: S.optional(__S(468, __c29, 4)),
-          config: S.optional(__S(474, __c29, 10)),
+          config: S.optional(__S(471, __c29, 7)),
           meetingCode: S.optional(S.String),
+          activeConference: S.optional(__S(472, __c29, 8)),
+          name: S.optional(S.String),
+          gatewaySipAccess: S.optional(__S(474, __c29, 10)),
         }),
       ).annotate({ identifier: "Space" });
   }
@@ -1781,8 +1781,8 @@ function __c35(j: number): any {
         S.Struct({
           endTime: S.optional(S.String),
           expireTime: S.optional(S.String),
-          startTime: S.optional(S.String),
           name: S.optional(S.String),
+          startTime: S.optional(S.String),
           space: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConferenceRecord" });
