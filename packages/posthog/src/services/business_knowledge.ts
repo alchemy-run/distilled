@@ -264,8 +264,8 @@ export type RefreshStatusEnum = "success" | "not_modified" | "error";
 /** * `manual` - Manual only * `1h` - Every hour * `6h` - Every 6 hours * `24h` - Every day * `7d` - Every week */
 export type RefreshIntervalEnum = "manual" | "1h" | "6h" | "24h" | "7d";
 export type EmbeddingStatusEnum = "pending" | "completed" | "disabled";
-/** * `single` - Single page * `sitemap` - Sitemap * `same_origin` - Same origin crawl * `github_repo` - GitHub repository */
-export type CrawlModeEnum = "single" | "sitemap" | "same_origin" | "github_repo";
+/** * `single` - Single page * `sitemap` - Sitemap * `same_origin` - Same origin crawl * `github_repo` - GitHub repository * `notion` - Notion workspace */
+export type CrawlModeEnum = "single" | "sitemap" | "same_origin" | "github_repo" | "notion";
 /** Libraries this source belongs to. Empty when the source is in none. */
 export type KnowledgeSourceLibraryIdsList = Array<string>;
 export interface KnowledgeSource {

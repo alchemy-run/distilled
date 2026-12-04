@@ -1820,7 +1820,7 @@ export type ExperimentHealthFindingEvidenceValue = string | number | boolean;
 export type ExperimentHealthFindingEvidenceMap = {
   [key: string]: ExperimentHealthFindingEvidenceValue | null | undefined;
 };
-/** * `open_feature_flag` - Open Feature Flag * `open_feature_flag_history` - Open Feature Flag History * `adjust_distribution` - Adjust Distribution * `use_first_seen_variant` - Use First Seen Variant * `add_primary_metric` - Add Primary Metric * `add_secondary_metric` - Add Secondary Metric * `edit_exposure_criteria` - Edit Exposure Criteria * `edit_release_conditions` - Edit Release Conditions * `end_experiment` - End Experiment * `freeze_exposure` - Freeze Exposure * `move_start_date` - Move Start Date */
+/** * `open_feature_flag` - Open Feature Flag * `open_feature_flag_history` - Open Feature Flag History * `adjust_distribution` - Adjust Distribution * `use_first_seen_variant` - Use First Seen Variant * `add_primary_metric` - Add Primary Metric * `add_secondary_metric` - Add Secondary Metric * `edit_exposure_criteria` - Edit Exposure Criteria * `edit_release_conditions` - Edit Release Conditions * `end_experiment` - End Experiment * `freeze_exposure` - Freeze Exposure * `move_start_date` - Move Start Date * `show_setup_code` - Show Setup Code */
 export type ExperimentHealthFindingActionKindEnum =
   | "open_feature_flag"
   | "open_feature_flag_history"
@@ -1832,7 +1832,8 @@ export type ExperimentHealthFindingActionKindEnum =
   | "edit_release_conditions"
   | "end_experiment"
   | "freeze_exposure"
-  | "move_start_date";
+  | "move_start_date"
+  | "show_setup_code";
 /** The actions that fix the problem, in order of preference, for example 'open_feature_flag' or 'add_primary_metric'. */
 export type ExperimentHealthFindingActionsList = Array<ExperimentHealthFindingActionKindEnum>;
 /** * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out */

@@ -1660,6 +1660,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -1768,6 +1769,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
