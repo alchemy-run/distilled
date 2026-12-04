@@ -3583,6 +3583,7 @@ export interface ApiV1ReceiptResponse {
   failureReason?: unknown | null | undefined;
   fileName: string;
   id: string;
+  matchedAttachmentId?: unknown | null | undefined;
   matchedTransactionId?: unknown | null | undefined;
   status: ApiV1ReceiptStatus;
   uploadedAt?: unknown | null | undefined;
@@ -6569,7 +6570,7 @@ export const getRecipients: API.OperationMethod<
 }));
 
 export type GetReimbursementError = NotFound | MercuryOpError;
-/** Get a reimbursement Retrieve details of a specific reimbursement by its id, including its review and payment status. Attachments include an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. */
+/** Get a reimbursement Retrieve details of a specific reimbursement by its id, including its review and payment status. Members without permission to view all of the organization's expenses can only retrieve reimbursements they submitted. Attachments include an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. */
 export const getReimbursement: API.OperationMethod<
   GetReimbursementRequest,
   ApiV1ReimbursementResponse,
@@ -7141,7 +7142,7 @@ export const listRecipientsAttachments: API.OperationMethod<
 }));
 
 export type ListReimbursementsError = BadRequest | MercuryOpError;
-/** List reimbursements Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Each reimbursement includes its attachments, with an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters. */
+/** List reimbursements Retrieve a paginated list of reimbursements for the organization ordered by creation time, ascending (oldest first) by default. Members without permission to view all of the organization's expenses only see reimbursements they submitted. Each reimbursement includes its attachments, with an id, a file name, and a presigned download URL. The URL expires after 24 hours. Request the reimbursement again for a new URL. Supports cursor-based pagination with limit, order, start_at, start_after, and end_before query parameters. */
 export const listReimbursements: API.OperationMethod<
   ListReimbursementsRequest,
   ApiV1ReimbursementsPaginatedResponse,
@@ -12040,6 +12041,7 @@ function __c179(j: number): any {
           failureReason: S.optional(S.NullOr(S.Unknown)),
           fileName: S.String,
           id: S.String,
+          matchedAttachmentId: S.optional(S.NullOr(S.Unknown)),
           matchedTransactionId: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
           uploadedAt: S.optional(S.NullOr(S.Unknown)),
