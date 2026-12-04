@@ -225,6 +225,22 @@ token goes with every chunk. For the same reason, `send` and `status` refuse a
 saved `uri` on any other host with `InvalidInput`. Each function sends one request and never retries it; after a lost
 answer, ask `status` before sending again.
 
+## Google Workspace
+
+The Workspace APIs ship here: `gmail_v1`, `drive_v3`, `calendar_v3`,
+`admin_directory_v1`, `sheets_v4`, `docs_v1`, `chat_v1`, `meet_v2` and the
+rest. They were also published as `@distilled.cloud/google-workspace`, which
+is retired. To move from it, change the package name in each import:
+
+| `@distilled.cloud/google-workspace` | `@distilled.cloud/gcp` |
+| --- | --- |
+| `@distilled.cloud/google-workspace/gmail_v1` | `@distilled.cloud/gcp/gmail_v1` |
+| `UnknownGoogleWorkspaceError` | `UnknownGCPError` |
+| `GoogleWorkspaceParseError` | `GCPParseError` |
+
+`CredentialsFromEnv` and `fromAccessToken` take the same values in both
+packages.
+
 ## Google Ads
 
 `googleads_v26` is the Google Ads API: accounts, GAQL reporting, campaigns,
