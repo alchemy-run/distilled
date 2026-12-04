@@ -184,6 +184,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "vanta" },
   { package: "vercel" },
   { package: "verified" },
+  // Viber publishes no API description: the mirror transcribes the REST Bot
+  // API and Channels Post API reference pages.
+  { package: "viber" },
   // WeChat publishes no machine-readable description; the mirror saves the
   // Markdown twins of the Official Account API reference pages, in Chinese
   // and in English.

@@ -15769,7 +15769,68 @@ export interface CreatePageMessageAttachmentsRequest {
 export type CreatePageMessageAttachmentsResponseBodyMap = { [key: string]: unknown | undefined };
 export type CreatePageMessageAttachmentsResponse = CreatePageMessageAttachmentsResponseBodyMap;
 export type PagemessagesFolderEnumParam = "PARTNERSHIP";
-export type CreatePageMessagesRequestMessageMap = { [key: string]: unknown | undefined };
+export type PageMessagesAttachmentType = "audio" | "file" | "image" | "template" | "video";
+export type PageMessagesTemplateType = "button" | "generic" | "media";
+export type PageMessagesButtonType =
+  | "account_link"
+  | "account_unlink"
+  | "game_play"
+  | "phone_number"
+  | "postback"
+  | "web_url";
+export interface PageMessagesButton {
+  type?: PageMessagesButtonType | (string & {}) | undefined;
+  title?: string | undefined;
+  url?: string | undefined;
+  payload?: string | undefined;
+  webview_height_ratio?: string | undefined;
+  messenger_extensions?: boolean | undefined;
+  fallback_url?: string | undefined;
+  webview_share_button?: string | undefined;
+}
+export type PageMessagesButtonList = Array<PageMessagesButton>;
+export interface PageMessagesTemplateElement {
+  title?: string | undefined;
+  subtitle?: string | undefined;
+  image_url?: string | undefined;
+  default_action?: PageMessagesButton | undefined;
+  media_type?: string | undefined;
+  url?: string | undefined;
+  attachment_id?: string | undefined;
+  buttons?: PageMessagesButtonList | undefined;
+}
+export type PageMessagesTemplateElementList = Array<PageMessagesTemplateElement>;
+export interface PageMessagesAttachmentPayload {
+  url?: string | undefined;
+  is_reusable?: boolean | undefined;
+  attachment_id?: string | undefined;
+  template_type?: PageMessagesTemplateType | (string & {}) | undefined;
+  text?: string | undefined;
+  elements?: PageMessagesTemplateElementList | undefined;
+  buttons?: PageMessagesButtonList | undefined;
+  sharable?: boolean | undefined;
+  image_aspect_ratio?: string | undefined;
+}
+export interface PageMessagesAttachment {
+  type: PageMessagesAttachmentType | (string & {});
+  payload: PageMessagesAttachmentPayload;
+}
+export type PageMessagesAttachmentList = Array<PageMessagesAttachment>;
+export type PageMessagesQuickReplyContentType = "text" | "user_email" | "user_phone_number";
+export interface PageMessagesQuickReply {
+  content_type: PageMessagesQuickReplyContentType | (string & {});
+  title?: string | undefined;
+  payload?: string | undefined;
+  image_url?: string | undefined;
+}
+export type PageMessagesQuickReplyList = Array<PageMessagesQuickReply>;
+export interface PageMessagesMessage {
+  text?: string | undefined;
+  attachment?: PageMessagesAttachment | undefined;
+  attachments?: PageMessagesAttachmentList | undefined;
+  quick_replies?: PageMessagesQuickReplyList | undefined;
+  metadata?: string | undefined;
+}
 export type PagemessagesMessagingTypeEnumParam = "MESSAGE_TAG" | "RESPONSE" | "UPDATE" | "UTILITY";
 export type PagemessagesNotificationTypeEnumParam = "NO_PUSH" | "REGULAR" | "SILENT_PUSH";
 export type CreatePageMessagesRequestRecipientMap = { [key: string]: unknown | undefined };
@@ -15781,12 +15842,17 @@ export type PagemessagesSenderActionEnumParam =
   | "TYPING_ON"
   | "UNREACT";
 export type PagemessagesSuggestionActionEnumParam = "ACCEPT" | "DISMISS" | "IMPRESSION";
-export type CreatePageMessagesRequestTagMap = { [key: string]: unknown | undefined };
+export type PageMessagesTag =
+  | "ACCOUNT_UPDATE"
+  | "CONFIRMED_EVENT_UPDATE"
+  | "CUSTOMER_FEEDBACK"
+  | "HUMAN_AGENT"
+  | "POST_PURCHASE_UPDATE";
 export type CreatePageMessagesRequestThreadControlMap = { [key: string]: unknown | undefined };
 export interface CreatePageMessagesRequest {
   page_id: string;
   folder?: PagemessagesFolderEnumParam | (string & {}) | undefined;
-  message?: CreatePageMessagesRequestMessageMap | undefined;
+  message?: PageMessagesMessage | undefined;
   messaging_type?: PagemessagesMessagingTypeEnumParam | (string & {}) | undefined;
   notification_type?: PagemessagesNotificationTypeEnumParam | (string & {}) | undefined;
   payload?: string | undefined;
@@ -15795,8 +15861,12 @@ export interface CreatePageMessagesRequest {
   reply_to?: CreatePageMessagesRequestReplyToMap | undefined;
   sender_action?: PagemessagesSenderActionEnumParam | (string & {}) | undefined;
   suggestion_action?: PagemessagesSuggestionActionEnumParam | (string & {}) | undefined;
-  tag?: CreatePageMessagesRequestTagMap | undefined;
+  tag?: PageMessagesTag | (string & {}) | undefined;
   thread_control?: CreatePageMessagesRequestThreadControlMap | undefined;
+}
+export interface PageMessagesSent {
+  recipient_id?: string | undefined;
+  message_id?: string | undefined;
 }
 export type PagemessageTemplatesCategoryEnumParam = "UTILITY";
 export type CreatePageMessageTemplatesRequestComponentsItemMap = {
@@ -56990,12 +57060,12 @@ export const createPageMessageAttachments: API.OperationMethod<
 export type CreatePageMessagesError = MetaBusinessOpError;
 export const createPageMessages: API.OperationMethod<
   CreatePageMessagesRequest,
-  Page,
+  PageMessagesSent,
   CreatePageMessagesError,
   MetaBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26752, __c836, 0) as any as S.Schema<CreatePageMessagesRequest>,
-  output: __S(24592, __c768, 16) as any as S.Schema<Page>,
+  input: __S(26762, __c836, 10) as any as S.Schema<CreatePageMessagesRequest>,
+  output: __S(26763, __c836, 11) as any as S.Schema<PageMessagesSent>,
   errors: [],
   serviceErrors: MetaBusinessServiceErrors,
   protocol: MetaBusinessProtocol,
@@ -108348,9 +108418,83 @@ function __c836(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
+          title: S.optional(S.String),
+          url: S.optional(S.String),
+          payload: S.optional(S.String),
+          webview_height_ratio: S.optional(S.String),
+          messenger_extensions: S.optional(S.Boolean),
+          fallback_url: S.optional(S.String),
+          webview_share_button: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesButton" });
+    case 1:
+      return S.Array(__S(26752, __c836, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          image_url: S.optional(S.String),
+          default_action: S.optional(__S(26752, __c836, 0)),
+          media_type: S.optional(S.String),
+          url: S.optional(S.String),
+          attachment_id: S.optional(S.String),
+          buttons: S.optional(__S(26753, __c836, 1)),
+        }),
+      ).annotate({ identifier: "PageMessagesTemplateElement" });
+    case 3:
+      return S.Array(__S(26754, __c836, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          is_reusable: S.optional(S.Boolean),
+          attachment_id: S.optional(S.String),
+          template_type: S.optional(S.String),
+          text: S.optional(S.String),
+          elements: S.optional(__S(26755, __c836, 3)),
+          buttons: S.optional(__S(26753, __c836, 1)),
+          sharable: S.optional(S.Boolean),
+          image_aspect_ratio: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesAttachmentPayload" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          payload: __S(26756, __c836, 4),
+        }),
+      ).annotate({ identifier: "PageMessagesAttachment" });
+    case 6:
+      return S.Array(__S(26757, __c836, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          content_type: S.String,
+          title: S.optional(S.String),
+          payload: S.optional(S.String),
+          image_url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesQuickReply" });
+    case 8:
+      return S.Array(__S(26759, __c836, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          attachment: S.optional(__S(26757, __c836, 5)),
+          attachments: S.optional(__S(26758, __c836, 6)),
+          quick_replies: S.optional(__S(26760, __c836, 8)),
+          metadata: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesMessage" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           page_id: S.String.pipe(T.Label()),
           folder: S.optional(S.String),
-          message: S.optional(__S(32, __c1, 0)),
+          message: S.optional(__S(26761, __c836, 9)),
           messaging_type: S.optional(S.String),
           notification_type: S.optional(S.String),
           payload: S.optional(S.String),
@@ -108359,10 +108503,17 @@ function __c836(j: number): any {
           reply_to: S.optional(__S(32, __c1, 0)),
           sender_action: S.optional(S.String),
           suggestion_action: S.optional(S.String),
-          tag: S.optional(__S(32, __c1, 0)),
+          tag: S.optional(S.String),
           thread_control: S.optional(__S(32, __c1, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{page_id}/messages", code: 200 })),
       ).annotate({ identifier: "CreatePageMessagesRequest" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          recipient_id: S.optional(S.String),
+          message_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesSent" });
   }
 }
 function __c837(j: number): any {
