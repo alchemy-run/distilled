@@ -34,11 +34,14 @@
           "host": "https://{scmHostName}",
           "bodyMediaType": "application/octet-stream"
         },
-        "smithy.api#documentation": "Deploy an artifact with OneDeploy (`POST /api/publish?type=…`): a zip package, a static file, a WAR/JAR/EAR, a library or a startup script."
+        "smithy.api#documentation": "Deploy an artifact with OneDeploy (`POST /api/publish?type=\u2026`): a zip package, a static file, a WAR/JAR/EAR, a library or a startup script."
       },
       "errors": [
         {
           "target": "com.azure.kudu#KuduDeploymentInProgress"
+        },
+        {
+          "target": "com.azure.kudu#KuduDeploymentStorageForbidden"
         }
       ]
     },
@@ -293,6 +296,9 @@
       "errors": [
         {
           "target": "com.azure.kudu#KuduDeploymentInProgress"
+        },
+        {
+          "target": "com.azure.kudu#KuduDeploymentStorageForbidden"
         }
       ]
     },
@@ -791,6 +797,32 @@
       },
       "traits": {
         "smithy.api#output": {}
+      }
+    },
+    "com.azure.kudu#KuduDeploymentStorageForbidden": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "The service's error detail."
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400,
+        "smithy.api#documentation": "The deployment service could not write the package to the app's deployment storage (HTTP 400 `{\"error\":\"BlobUploadFailedException: ... 403 (This request is not authorized to perform this operation using this permission.)\"}`). A new app's identity is granted its storage role first, and the grant takes minutes to propagate; retry until it does.",
+        "com.distilled.openapi#errorMatchers": [
+          {
+            "status": 400,
+            "body": {
+              "/error": {
+                "includes": "BlobUploadFailedException"
+              }
+            }
+          }
+        ]
       }
     }
   }

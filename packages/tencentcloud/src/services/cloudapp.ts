@@ -75,6 +75,7 @@ export interface SaleParam {
   ModuleId?: string | undefined;
   ModuleKey?: string | undefined;
   ModuleName?: string | undefined;
+  ParamUnit?: string | undefined;
 }
 export type SaleParamList = Array<SaleParam>;
 export interface DisplayMetadata {
@@ -86,6 +87,7 @@ export interface LicenseData {
   Text?: string | undefined;
   DeploymentOutput?: string | undefined;
   Metadata?: DisplayMetadataList | undefined;
+  DosageType?: string | undefined;
 }
 export interface License {
   LicenseId?: string | undefined;
@@ -249,6 +251,7 @@ function __c2(j: number): any {
           ModuleId: S.optional(S.String),
           ModuleKey: S.optional(S.String),
           ModuleName: S.optional(S.String),
+          ParamUnit: S.optional(S.String),
         }),
       ).annotate({ identifier: "SaleParam" });
     case 2:
@@ -268,6 +271,7 @@ function __c2(j: number): any {
           Text: S.optional(S.String),
           DeploymentOutput: S.optional(S.String),
           Metadata: S.optional(__S(20, __c2, 4)),
+          DosageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "LicenseData" });
     case 6:

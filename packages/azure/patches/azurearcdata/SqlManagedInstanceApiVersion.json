@@ -1,0 +1,105 @@
+{
+  "description": "ARM has not rolled out api-version 2026-01-01 for Microsoft.AzureArcData/sqlManagedInstances (InvalidResourceType; registered up to 2023-09-01-preview). Pin the SQL managed instance and failover group operations to 2023-09-01-preview, as DataControllerApiVersion does for data controllers.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsCreate/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsCreate/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesCreate/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesCreate/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsDelete/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesDelete/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesDelete/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsGet/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesGet/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesGet/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsList/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#FailoverGroupsList/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesListByResourceGroup/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesListByResourceGroup/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesList/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesList/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesUpdate/traits/smithy.api#http/apiVersion",
+      "value": "2023-09-01-preview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.azurearcdata#SqlManagedInstancesUpdate/traits/com.distilled.openapi#apiVersion",
+      "value": "2023-09-01-preview"
+    }
+  ]
+}

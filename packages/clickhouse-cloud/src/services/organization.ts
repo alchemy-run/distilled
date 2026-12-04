@@ -86,7 +86,7 @@ export type CreateByocInfrastructureRequestPublicSubnetIdsList = Array<string>;
 /** GCP BYO-VPC only: secondary IP range names on the subnet to use for pod IPs. Omitted: all secondary ranges are used */
 export type CreateByocInfrastructureRequestGcpPodCidrRangeNamesList = Array<string>;
 export type ByocInfrastructureTags = { [key: string]: string | undefined };
-/** At least three distinct availability zones of the region. Omitted: the region default */
+/** At least three distinct availability zones of the region. Omitted: the zones of the cluster's private subnets, which the connector reads when installed */
 export type ByocRestrictedFactsAvailabilityZonesList = Array<string>;
 /** Direct image mode only (required there): IAM roles of the cluster nodes, in `accountId` */
 export type ByocRestrictedFactsNodeRoleArnsList = Array<string>;
@@ -95,7 +95,7 @@ export interface ByocRestrictedFacts {
   clusterName: string;
   /** Node group the platform components run on. Omitted: `system` */
   platformNodeGroup?: string | undefined;
-  /** At least three distinct availability zones of the region. Omitted: the region default */
+  /** At least three distinct availability zones of the region. Omitted: the zones of the cluster's private subnets, which the connector reads when installed */
   availabilityZones?: ByocRestrictedFactsAvailabilityZonesList | undefined;
   /** Prefix of the namespace each service runs in. Must match the executor configuration. Omitted: `ns-` */
   namespacePrefix?: string | undefined;
@@ -250,7 +250,7 @@ export interface Activity {
   id?: string | undefined;
   /** Timestamp of the activity. ISO-8601. */
   createdAt?: string | undefined;
-  /** Type of the activity. One of 'create_organization', 'delete_organization', 'organization_update_name', 'transfer_service_in', 'transfer_service_out', 'save_payment_method', 'marketplace_subscription', 'migrate_marketplace_billing_details_in', 'migrate_marketplace_billing_details_out', 'organization_update_tier', 'organization_invite_create', 'organization_invite_delete', 'organization_member_join', 'organization_member_add', 'organization_member_leave', 'organization_member_delete', 'organization_member_update_role', 'organization_member_update_roles', 'organization_member_update_mfa_method', 'organization_saml_connection_create', 'organization_saml_connection_update', 'user_login', 'user_login_failed', 'user_logout', 'key_create', 'key_delete', 'openapi_key_update', 'service_create', 'service_start', 'service_stop', 'service_awaken', 'service_idle', 'service_running', 'service_partially_running', 'service_delete', 'service_update_name', 'service_update_ip_access_list', 'service_update_autoscaling_memory', 'service_update_autoscaling_idling', 'service_update_password', 'service_update_autoscaling_replicas', 'service_update_max_allowable_replicas', 'service_update_backup_configuration', 'service_restore_backup', 'service_update_release_channel', 'service_update_gpt_usage_consent', 'service_update_private_endpoints', 'service_import_to_organization', 'service_export_from_organization', 'service_maintenance_start', 'service_maintenance_end', 'service_update_core_dump', 'service_update_deletion_protection', 'service_update_autoscaling_schedule', 'service_update_query_endpoints', 'service_update_direct_connection', 'service_update_sql_console_jwt_auth', 'service_update_snapshot_configuration', 'service_update_collector_ip_access_list', 'service_update_mysql_interface', 'service_update_upgrade_window', 'service_delete_upgrade_window', 'service_trigger_failover', 'service_trigger_recovery', 'service_mcp_enabled', 'service_mcp_disabled', 'service_upgrade', 'service_scaled_down_for_tier_change', 'service_encryption_key_check_failed', 'service_encryption_key_rotation_failed', 'service_encryption_key_rotated', 'service_stop_encryption_key_inaccessible', 'service_restart_encryption_key_rotation', 'backup_delete', 'backup_bucket_create', 'backup_bucket_update', 'backup_bucket_delete', 'backup_bucket_archive', 'warehouse_update_name', 'warehouse_update_release_channel', 'role_create', 'role_update', 'role_delete', 'role_resources_delete', 'organization_member_remove_roles', 'scim_user_profile_update', 'scim_group_create', 'scim_group_update', 'scim_group_delete', 'organization_saml_connection_delete', 'organization_update_saml_query_ownership_migration', 'organization_approved_domain_verify', 'organization_approved_domain_update', 'organization_approved_domain_delete', 'organization_approved_domain_auto_join', 'organization_approved_domain_auto_invite', 'datadog_integration_create', 'datadog_integration_delete', 'organization_update_spend_alert', 'organization_update_core_dumps', 'organization_update_ai_support', 'organization_update_ai_data_sharing', 'organization_update_private_endpoints', 'organization_update_pci_compliance', 'organization_update_hipaa_status', 'organization_security_contact_add', 'organization_security_contact_remove', 'organization_security_contact_replace', 'organization_update_public_preview', 'byoc_infrastructure_update_customer_authorized_access', 'transfer_credits_in', 'transfer_credits_out', 'promo_code_claim', 'schema_advisor_seed', 'schema_advisor_generate_plan', 'schema_advisor_approve_plan', 'schema_advisor_start_deployment', 'schema_advisor_start_benchmark', 'schema_advisor_run_benchmark', 'schema_advisor_start_promotion', 'schema_advisor_exchange_tables', 'schema_advisor_drop_sandbox', 'udf_create', 'udf_update', 'udf_delete', 'udf_version_create', 'udf_version_delete', 'udf_attach', 'udf_detach', 'udf_update_services', 'udf_redeploy', 'udf_rebuild', 'postgres_action'. New values may be added; treat unknown values as valid. */
+  /** Type of the activity. One of 'create_organization', 'delete_organization', 'organization_update_name', 'transfer_service_in', 'transfer_service_out', 'save_payment_method', 'marketplace_subscription', 'migrate_marketplace_billing_details_in', 'migrate_marketplace_billing_details_out', 'organization_update_tier', 'organization_invite_create', 'organization_invite_delete', 'organization_member_join', 'organization_member_add', 'organization_member_leave', 'organization_member_delete', 'organization_member_update_role', 'organization_member_update_roles', 'organization_member_update_mfa_method', 'organization_saml_connection_create', 'organization_saml_connection_update', 'user_login', 'user_login_failed', 'user_logout', 'key_create', 'key_delete', 'openapi_key_update', 'service_create', 'service_start', 'service_stop', 'service_awaken', 'service_idle', 'service_running', 'service_partially_running', 'service_delete', 'service_update_name', 'service_update_ip_access_list', 'service_update_autoscaling_memory', 'service_update_autoscaling_idling', 'service_update_password', 'service_update_autoscaling_replicas', 'service_update_max_allowable_replicas', 'service_update_backup_configuration', 'service_restore_backup', 'service_update_release_channel', 'service_update_gpt_usage_consent', 'service_update_private_endpoints', 'service_import_to_organization', 'service_export_from_organization', 'service_maintenance_start', 'service_maintenance_end', 'service_update_core_dump', 'service_update_deletion_protection', 'service_update_autoscaling_schedule', 'service_update_query_endpoints', 'service_update_direct_connection', 'service_update_sql_console_jwt_auth', 'service_update_snapshot_configuration', 'service_update_collector_ip_access_list', 'service_update_mysql_interface', 'service_update_upgrade_window', 'service_delete_upgrade_window', 'service_trigger_failover', 'service_trigger_recovery', 'service_mcp_enabled', 'service_mcp_disabled', 'service_upgrade', 'service_scaled_down_for_tier_change', 'service_encryption_key_check_failed', 'service_encryption_key_rotation_failed', 'service_encryption_key_rotated', 'service_stop_encryption_key_inaccessible', 'service_restart_encryption_key_rotation', 'backup_delete', 'backup_bucket_create', 'backup_bucket_update', 'backup_bucket_delete', 'backup_bucket_archive', 'warehouse_update_name', 'warehouse_update_release_channel', 'role_create', 'role_update', 'role_delete', 'role_resources_delete', 'organization_member_remove_roles', 'scim_user_profile_update', 'scim_group_create', 'scim_group_update', 'scim_group_delete', 'organization_saml_connection_delete', 'organization_update_saml_query_ownership_migration', 'organization_approved_domain_verify', 'organization_approved_domain_update', 'organization_approved_domain_delete', 'organization_approved_domain_auto_join', 'organization_approved_domain_auto_invite', 'datadog_integration_create', 'datadog_integration_delete', 'organization_update_spend_alert', 'organization_update_core_dumps', 'organization_update_ai_support', 'organization_update_ai_data_sharing', 'organization_update_private_endpoints', 'organization_update_pci_compliance', 'organization_update_hipaa_status', 'organization_security_contact_add', 'organization_security_contact_remove', 'organization_security_contact_replace', 'organization_update_public_preview', 'byoc_infrastructure_update_customer_authorized_access', 'transfer_credits_in', 'transfer_credits_out', 'promo_code_claim', 'schema_advisor_seed', 'schema_advisor_generate_plan', 'schema_advisor_approve_plan', 'schema_advisor_start_deployment', 'schema_advisor_start_benchmark', 'schema_advisor_run_benchmark', 'schema_advisor_start_promotion', 'schema_advisor_exchange_tables', 'schema_advisor_drop_sandbox', 'udf_create', 'udf_update', 'udf_delete', 'udf_version_create', 'udf_version_delete', 'udf_attach', 'udf_detach', 'udf_update_services', 'udf_redeploy', 'udf_rebuild', 'claude_billing_link', 'claude_billing_unlink', 'postgres_action'. New values may be added; treat unknown values as valid. */
   type?: string | undefined;
   /** Type of the actor: 'user', 'support', 'system', 'api'. */
   actorType?: ActivityActorType | undefined;
@@ -344,6 +344,10 @@ export interface Organization {
   byocConfig?: OrganizationByocConfigList | undefined;
   /** Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports. */
   enableCoreDumps?: boolean | undefined;
+  /** Whether PCI compliance is turned on for the organization. Creating a service with `complianceType` `pci` requires it, along with the Enterprise tier and a region that supports PCI. */
+  isPciEnabled?: boolean | undefined;
+  /** Status of the organization's HIPAA business associate agreement. Current values: 'not_requested', 'in_progress', 'signed'. New values may be added over time. Creating a service with `complianceType` `hipaa` requires `signed`. Read-only. */
+  hipaaContractStatus?: string | undefined;
   capabilities?: OrganizationCapabilities | undefined;
   /** Whether knowledge-based AI support, which answers support questions with an AI model trained on public documentation, is turned on in the organization's settings. Read-only. */
   knowledgeBasedAiSupportEnabled?: boolean | undefined;
@@ -358,6 +362,7 @@ export interface ListActivitiesRequest {
   /** An ending date for a search */
   to_date?: string | undefined;
 }
+/** List of results. */
 export type ListActivitiesResponseBodyList = Array<Activity>;
 export type ListActivitiesResponse = ListActivitiesResponseBodyList;
 export interface ListOrganizationsRequest {
@@ -366,12 +371,14 @@ export interface ListOrganizationsRequest {
   /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
   cursor?: string | undefined;
 }
+/** List of results. */
 export type ListOrganizationsResponseResultList = Array<Organization>;
 export interface ListOrganizationsResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListOrganizationsResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;
@@ -451,6 +458,8 @@ export interface UpdateOrganizationRequest {
   privateEndpoints?: OrganizationPrivateEndpointsPatch | undefined;
   /** Whether crash reports (core dumps) collection is enabled for services in the organization. When disabled at the organization level, individual services cannot enable crash reports. */
   enableCoreDumps?: boolean | undefined;
+  /** Turns PCI compliance on or off for the organization. Sending the current value changes nothing. Turning it on requires the Enterprise tier. Turning it off is always allowed, and existing PCI services keep running. */
+  isPciEnabled?: boolean | undefined;
 }
 export type CreateByocInfrastructureError = FeatureUnavailable | ClickHouseCloudOpError;
 /** Create BYOC Infrastructure Create a new BYOC Infrastructure in the organization. Returns the configuration of the newly created infrastructure */
@@ -798,6 +807,8 @@ function __c8(j: number): any {
           privateEndpoints: S.optional(__S(65, __c8, 1)),
           byocConfig: S.optional(__S(66, __c8, 2)),
           enableCoreDumps: S.optional(S.Boolean),
+          isPciEnabled: S.optional(S.Boolean),
+          hipaaContractStatus: S.optional(S.String),
           capabilities: S.optional(__S(67, __c8, 3)),
           knowledgeBasedAiSupportEnabled: S.optional(S.Boolean),
           aiDataUseForProductImprovementEnabled: S.optional(S.Boolean),
@@ -891,6 +902,7 @@ function __c12(j: number): any {
           name: S.optional(S.String),
           privateEndpoints: S.optional(__S(96, __c12, 0)),
           enableCoreDumps: S.optional(S.Boolean),
+          isPciEnabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/organizations/{organizationId}", code: 200 })),
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }

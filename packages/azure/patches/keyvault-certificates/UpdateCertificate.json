@@ -1,0 +1,9 @@
+{
+  "description": "The spec marks `{certificate-version}` required on UpdateCertificate, but the service treats an empty segment as the latest version (as on GetCertificate). Make it optional so callers can update the latest version without an empty path label, which the protocol rejects.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.azure.keyvault_certificates#UpdateCertificateRequest/members/certificateVersion/traits/smithy.api#required"
+    }
+  ]
+}

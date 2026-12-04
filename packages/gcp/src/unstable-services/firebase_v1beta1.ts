@@ -120,16 +120,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface AddGoogleAnalyticsRequest {
   /** The ID for the existing Google Analytics property that you want to associate with the `FirebaseProject`. */
@@ -145,28 +145,28 @@ export type StringList = Array<string>;
 export type AndroidAppStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Details of a Firebase App for Android. */
 export interface AndroidApp {
-  /** The globally unique, Google-assigned identifier (UID) for the Firebase API key associated with the `AndroidApp`. Be aware that this value is the UID of the API key, _not_ the [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key. The `keyString` is the value that can be found in the App's [configuration artifact](../../rest/v1beta1/projects.androidApps/getConfig). If `api_key_id` is not set in requests to [`androidApps.Create`](../../rest/v1beta1/projects.androidApps/create), then Firebase automatically associates an `api_key_id` with the `AndroidApp`. This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned. In patch requests, `api_key_id` cannot be set to an empty value, and the new UID must have no restrictions or only have restrictions that are valid for the associated `AndroidApp`. We recommend using the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) to manage API keys. */
-  apiKeyId?: string | undefined;
-  /** The SHA256 certificate hashes for the AndroidApp. */
-  sha256Hashes?: StringList | undefined;
-  /** Output only. The lifecycle state of the App. */
-  state?: AndroidAppStateEnum | (string & {}) | undefined;
-  /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
-  expireTime?: string | undefined;
-  /** The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.androidApps#AndroidApp.FIELDS.app_id)). */
-  name?: string | undefined;
-  /** Output only. Immutable. The globally unique, Firebase-assigned identifier for the `AndroidApp`. This identifier should be treated as an opaque token, as the data format is not specified. */
-  appId?: string | undefined;
-  /** The user-assigned display name for the `AndroidApp`. */
-  displayName?: string | undefined;
   /** This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about `etag` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated. */
   etag?: string | undefined;
-  /** The SHA1 certificate hashes for the AndroidApp. */
-  sha1Hashes?: StringList | undefined;
-  /** Immutable. The canonical package name of the Android app as would appear in the Google Play Developer Console. */
-  packageName?: string | undefined;
+  /** The SHA256 certificate hashes for the AndroidApp. */
+  sha256Hashes?: StringList | undefined;
   /** Output only. Immutable. A user-assigned unique identifier of the parent FirebaseProject for the `AndroidApp`. */
   projectId?: string | undefined;
+  /** Output only. Immutable. The globally unique, Firebase-assigned identifier for the `AndroidApp`. This identifier should be treated as an opaque token, as the data format is not specified. */
+  appId?: string | undefined;
+  /** Output only. The lifecycle state of the App. */
+  state?: AndroidAppStateEnum | (string & {}) | undefined;
+  /** The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.androidApps#AndroidApp.FIELDS.app_id)). */
+  name?: string | undefined;
+  /** Immutable. The canonical package name of the Android app as would appear in the Google Play Developer Console. */
+  packageName?: string | undefined;
+  /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
+  expireTime?: string | undefined;
+  /** The globally unique, Google-assigned identifier (UID) for the Firebase API key associated with the `AndroidApp`. Be aware that this value is the UID of the API key, _not_ the [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key. The `keyString` is the value that can be found in the App's [configuration artifact](../../rest/v1beta1/projects.androidApps/getConfig). If `api_key_id` is not set in requests to [`androidApps.Create`](../../rest/v1beta1/projects.androidApps/create), then Firebase automatically associates an `api_key_id` with the `AndroidApp`. This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned. In patch requests, `api_key_id` cannot be set to an empty value, and the new UID must have no restrictions or only have restrictions that are valid for the associated `AndroidApp`. We recommend using the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) to manage API keys. */
+  apiKeyId?: string | undefined;
+  /** The SHA1 certificate hashes for the AndroidApp. */
+  sha1Hashes?: StringList | undefined;
+  /** The user-assigned display name for the `AndroidApp`. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsAndroidAppsRequest extends AndroidApp {
   /** The resource name of the parent FirebaseProject in which to create an AndroidApp, in the format: projects/PROJECT_IDENTIFIER/androidApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
@@ -175,12 +175,12 @@ export interface CreateProjectsAndroidAppsRequest extends AndroidApp {
 export type ShaCertificateCertTypeEnum = "SHA_CERTIFICATE_TYPE_UNSPECIFIED" | "SHA_1" | "SHA_256";
 /** A SHA-1 or SHA-256 certificate associated with the AndroidApp. */
 export interface ShaCertificate {
+  /** The certificate hash for the `AndroidApp`. */
+  shaHash?: string | undefined;
   /** The resource name of the ShaCertificate for the AndroidApp, in the format: projects/PROJECT_IDENTIFIER/androidApps/APP_ID/sha/SHA_HASH * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.androidApps#AndroidApp.FIELDS.app_id)). * SHA_HASH: the certificate hash for the App (see [`shaHash`](../projects.androidApps.sha#ShaCertificate.FIELDS.sha_hash)). */
   name?: string | undefined;
   /** The type of SHA certificate encoded in the hash. */
   certType?: ShaCertificateCertTypeEnum | (string & {}) | undefined;
-  /** The certificate hash for the `AndroidApp`. */
-  shaHash?: string | undefined;
 }
 export interface CreateProjectsAndroidAppsShaRequest extends ShaCertificate {
   /** The resource name of the parent AndroidApp to which to add a ShaCertificate, in the format: projects/PROJECT_IDENTIFIER/androidApps/ APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/androidApps/APP_ID Refer to the `AndroidApp` [`name`](../projects.androidApps#AndroidApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
@@ -189,28 +189,28 @@ export interface CreateProjectsAndroidAppsShaRequest extends ShaCertificate {
 export type IosAppStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Details of a Firebase App for iOS. */
 export interface IosApp {
-  /** Output only. The lifecycle state of the App. */
-  state?: IosAppStateEnum | (string & {}) | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about `etag` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated. */
-  etag?: string | undefined;
-  /** The user-assigned display name for the `IosApp`. */
-  displayName?: string | undefined;
-  /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
-  expireTime?: string | undefined;
   /** The globally unique, Google-assigned identifier (UID) for the Firebase API key associated with the `IosApp`. Be aware that this value is the UID of the API key, _not_ the [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key. The `keyString` is the value that can be found in the App's [configuration artifact](../../rest/v1beta1/projects.iosApps/getConfig). If `api_key_id` is not set in requests to [`iosApps.Create`](../../rest/v1beta1/projects.iosApps/create), then Firebase automatically associates an `api_key_id` with the `IosApp`. This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned. In patch requests, `api_key_id` cannot be set to an empty value, and the new UID must have no restrictions or only have restrictions that are valid for the associated `IosApp`. We recommend using the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) to manage API keys. */
   apiKeyId?: string | undefined;
-  /** The Apple Developer Team ID associated with the App in the App Store. */
-  teamId?: string | undefined;
-  /** The resource name of the IosApp, in the format: projects/PROJECT_IDENTIFIER /iosApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.iosApps#IosApp.FIELDS.app_id)). */
-  name?: string | undefined;
-  /** Output only. Immutable. A user-assigned unique identifier of the parent FirebaseProject for the `IosApp`. */
-  projectId?: string | undefined;
+  /** Output only. The lifecycle state of the App. */
+  state?: IosAppStateEnum | (string & {}) | undefined;
   /** Output only. Immutable. The globally unique, Firebase-assigned identifier for the `IosApp`. This identifier should be treated as an opaque token, as the data format is not specified. */
   appId?: string | undefined;
   /** The automatically generated Apple ID assigned to the iOS app by Apple in the iOS App Store. */
   appStoreId?: string | undefined;
   /** Immutable. The canonical bundle ID of the iOS app as it would appear in the iOS AppStore. */
   bundleId?: string | undefined;
+  /** The user-assigned display name for the `IosApp`. */
+  displayName?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about `etag` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated. */
+  etag?: string | undefined;
+  /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
+  expireTime?: string | undefined;
+  /** The Apple Developer Team ID associated with the App in the App Store. */
+  teamId?: string | undefined;
+  /** Output only. Immutable. A user-assigned unique identifier of the parent FirebaseProject for the `IosApp`. */
+  projectId?: string | undefined;
+  /** The resource name of the IosApp, in the format: projects/PROJECT_IDENTIFIER /iosApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.iosApps#IosApp.FIELDS.app_id)). */
+  name?: string | undefined;
 }
 export interface CreateProjectsIosAppsRequest extends IosApp {
   /** The resource name of the parent FirebaseProject in which to create an IosApp, in the format: projects/PROJECT_IDENTIFIER/iosApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
@@ -220,26 +220,26 @@ export type StringMap = { [key: string]: string | undefined };
 export type WebAppStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Details of a Firebase App for the web. */
 export interface WebApp {
-  /** Output only. Immutable. A user-assigned unique identifier of the parent FirebaseProject for the `WebApp`. */
-  projectId?: string | undefined;
-  /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
-  expireTime?: string | undefined;
-  /** The resource name of the WebApp, in the format: projects/PROJECT_IDENTIFIER /webApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.webApps#WebApp.FIELDS.app_id)). */
-  name?: string | undefined;
-  /** Optional. Set of labels assigned to the `WebApp`. Valid label keys have two segments: an optional prefix and a name, separated by a slash (`/`). `firebase.*\/` prefixes are reserved for Firebase-service use, and `express.cloud/` is reserved for Google Cloud Express. In update requests, `labels` is only replaced when explicitly named in `update_mask` or populated in the request. To change one label, name it in `update_mask` as `labels.`, for example `labels.env`. If the request's `labels` doesn't have that key, the label is removed. Write keys in lowercase. In REST requests, `update_mask` uses the [JSON encoding](https://protobuf.dev/programming-guides/json/), which converts each path from lowerCamelCase to snake_case, keys included. So `labels.myKey` becomes `labels.my_key`, and `labels.Env` becomes `labels.env`. */
-  labels?: StringMap | undefined;
-  /** The URLs where the `WebApp` is hosted. */
-  appUrls?: StringList | undefined;
-  /** Output only. The lifecycle state of the App. */
-  state?: WebAppStateEnum | (string & {}) | undefined;
   /** This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about `etag` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated. */
   etag?: string | undefined;
+  /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
+  expireTime?: string | undefined;
+  /** Optional. Set of labels assigned to the `WebApp`. Valid label keys have two segments: an optional prefix and a name, separated by a slash (`/`). `firebase.*\/` prefixes are reserved for Firebase-service use, and `express.cloud/` is reserved for Google Cloud Express. In update requests, `labels` is only replaced when explicitly named in `update_mask` or populated in the request. To change one label, name it in `update_mask` as `labels.`, for example `labels.env`. If the request's `labels` doesn't have that key, the label is removed. Write keys in lowercase. In REST requests, `update_mask` uses the [JSON encoding](https://protobuf.dev/programming-guides/json/), which converts each path from lowerCamelCase to snake_case, keys included. So `labels.myKey` becomes `labels.my_key`, and `labels.Env` becomes `labels.env`. */
+  labels?: StringMap | undefined;
+  /** Output only. Immutable. A user-assigned unique identifier of the parent FirebaseProject for the `WebApp`. */
+  projectId?: string | undefined;
+  /** The resource name of the WebApp, in the format: projects/PROJECT_IDENTIFIER /webApps/APP_ID * PROJECT_IDENTIFIER: the parent Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. * APP_ID: the globally unique, Firebase-assigned identifier for the App (see [`appId`](../projects.webApps#WebApp.FIELDS.app_id)). */
+  name?: string | undefined;
   /** The globally unique, Google-assigned identifier (UID) for the Firebase API key associated with the `WebApp`. Be aware that this value is the UID of the API key, _not_ the [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key. The `keyString` is the value that can be found in the App's [configuration artifact](../../rest/v1beta1/projects.webApps/getConfig). If `api_key_id` is not set in requests to [`webApps.Create`](../../rest/v1beta1/projects.webApps/create), then Firebase automatically associates an `api_key_id` with the `WebApp`. This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned. In patch requests, `api_key_id` cannot be set to an empty value, and the new UID must have no restrictions or only have restrictions that are valid for the associated `WebApp`. We recommend using the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) to manage API keys. */
   apiKeyId?: string | undefined;
-  /** The user-assigned display name for the `WebApp`. */
-  displayName?: string | undefined;
+  /** The URLs where the `WebApp` is hosted. */
+  appUrls?: StringList | undefined;
   /** Output only. Immutable. The globally unique, Firebase-assigned identifier for the `WebApp`. This identifier should be treated as an opaque token, as the data format is not specified. */
   appId?: string | undefined;
+  /** Output only. The lifecycle state of the App. */
+  state?: WebAppStateEnum | (string & {}) | undefined;
+  /** The user-assigned display name for the `WebApp`. */
+  displayName?: string | undefined;
   /** Output only. Immutable. A unique, Firebase-assigned identifier for the `WebApp`. This identifier is only used to populate the `namespace` value for the `WebApp`. For most use cases, use `appId` to identify or reference the App. The `webId` value is only unique within a `FirebaseProject` and its associated Apps. */
   webId?: string | undefined;
 }
@@ -266,10 +266,10 @@ export interface GetAdminSdkConfigProjectsRequest {
   name: string;
 }
 export interface AdminSdkConfig {
-  /** **DEPRECATED.** _Instead, find the name of the default Cloud Storage for Firebase bucket using the [list endpoint](https://firebase.google.com/docs/reference/rest/storage/rest/v1beta/projects.buckets/list) within the Cloud Storage for Firebase REST API. If the default bucket for the Project has not yet been provisioned, the return might not contain a default bucket. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Cloud Storage for Firebase endpoint to populate this value for that config._ The name of the default Cloud Storage for Firebase bucket. */
-  storageBucket?: string | undefined;
   /** Immutable. A user-assigned unique identifier for the `FirebaseProject`. This identifier may appear in URLs or names for some Firebase resources associated with the Project, but it should generally be treated as a convenience alias to reference the Project. */
   projectId?: string | undefined;
+  /** **DEPRECATED.** _Instead, find the name of the default Cloud Storage for Firebase bucket using the [list endpoint](https://firebase.google.com/docs/reference/rest/storage/rest/v1beta/projects.buckets/list) within the Cloud Storage for Firebase REST API. If the default bucket for the Project has not yet been provisioned, the return might not contain a default bucket. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Cloud Storage for Firebase endpoint to populate this value for that config._ The name of the default Cloud Storage for Firebase bucket. */
+  storageBucket?: string | undefined;
   /** **DEPRECATED.** _Instead, use product-specific REST APIs to find the location of each resource in a Project. This field may not be populated, especially for newly provisioned projects after October 30, 2024._ The ID of the Project's ["location for default Google Cloud resources"](https://firebase.google.com/docs/projects/locations#default-cloud-location), which are resources associated with Google App Engine. The location is one of the available [App Engine locations](https://cloud.google.com/about/locations#region). This field is omitted if the location for default Google Cloud resources has not been set. */
   locationId?: string | undefined;
   /** **DEPRECATED.** _Instead, find the URL of the default Realtime Database instance using the [list endpoint](https://firebase.google.com/docs/reference/rest/database/database-management/rest/v1beta/projects.locations.instances/list) within the Firebase Realtime Database REST API. If the default instance for the Project has not yet been provisioned, the return might not contain a default instance. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Realtime Database endpoint to populate this value for that config._ The URL of the default Firebase Realtime Database instance. */
@@ -281,21 +281,21 @@ export interface GetAnalyticsDetailsProjectsRequest {
 }
 /** Details of a Google Analytics property */
 export interface AnalyticsProperty {
+  /** Output only. The ID of the [Google Analytics account](https://www.google.com/analytics/) for the Google Analytics property associated with the specified FirebaseProject. */
+  analyticsAccountId?: string | undefined;
   /** The display name of the Google Analytics property associated with the specified `FirebaseProject`. */
   displayName?: string | undefined;
   /** The globally unique, Google-assigned identifier of the Google Analytics property associated with the specified `FirebaseProject`. If you called [`AddGoogleAnalytics`](../../v1beta1/projects/addGoogleAnalytics) to link the `FirebaseProject` with a Google Analytics account, the value in this `id` field is the same as the ID of the property either specified or provisioned with that call to `AddGoogleAnalytics`. */
   id?: string | undefined;
-  /** Output only. The ID of the [Google Analytics account](https://www.google.com/analytics/) for the Google Analytics property associated with the specified FirebaseProject. */
-  analyticsAccountId?: string | undefined;
 }
 /** A mapping of a Firebase App to a Google Analytics data stream */
 export interface StreamMapping {
-  /** The resource name of the Firebase App associated with the Google Analytics data stream, in the format: projects/PROJECT_IDENTIFIER/androidApps/APP_ID or projects/PROJECT_IDENTIFIER/iosApps/APP_ID or projects/PROJECT_IDENTIFIER /webApps/APP_ID Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
-  app?: string | undefined;
-  /** The unique Google-assigned identifier of the Google Analytics data stream associated with the Firebase App. Learn more about Google Analytics data streams in the [Analytics documentation](https://support.google.com/analytics/answer/9303323). */
-  streamId?: string | undefined;
   /** Applicable for Firebase Web Apps only. The unique Google-assigned identifier of the Google Analytics web stream associated with the Firebase Web App. Firebase SDKs use this ID to interact with Google Analytics APIs. Learn more about this ID and Google Analytics web streams in the [Analytics documentation](https://support.google.com/analytics/answer/9304153). */
   measurementId?: string | undefined;
+  /** The unique Google-assigned identifier of the Google Analytics data stream associated with the Firebase App. Learn more about Google Analytics data streams in the [Analytics documentation](https://support.google.com/analytics/answer/9303323). */
+  streamId?: string | undefined;
+  /** The resource name of the Firebase App associated with the Google Analytics data stream, in the format: projects/PROJECT_IDENTIFIER/androidApps/APP_ID or projects/PROJECT_IDENTIFIER/iosApps/APP_ID or projects/PROJECT_IDENTIFIER /webApps/APP_ID Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
+  app?: string | undefined;
 }
 export type StreamMappingList = Array<StreamMapping>;
 export interface AnalyticsDetails {
@@ -332,32 +332,32 @@ export interface GetConfigProjectsWebAppsRequest {
 }
 /** Configuration metadata of a single Firebase App for the web. */
 export interface WebAppConfig {
+  /** Version of the config specification. */
+  version?: string | undefined;
+  /** Immutable. The globally unique, Firebase-assigned identifier for the `WebApp`. */
+  appId?: string | undefined;
+  /** The unique Google-assigned identifier of the Google Analytics web stream associated with the `WebApp`. Firebase SDKs use this ID to interact with Google Analytics APIs. This field is only present if the `WebApp` is linked to a web stream in a Google Analytics App + Web property. Learn more about this ID and Google Analytics web streams in the [Analytics documentation](https://support.google.com/analytics/answer/9304153). To generate a `measurementId` and link the `WebApp` with a Google Analytics web stream, call [`AddGoogleAnalytics`](../../v1beta1/projects/addGoogleAnalytics). For apps using the Firebase JavaScript SDK v7.20.0 and later, Firebase dynamically fetches the `measurementId` when your app initializes Analytics. Having this ID in your config object is optional, but it does serve as a fallback in the rare case that the dynamic fetch fails. */
+  measurementId?: string | undefined;
+  /** Output only. Immutable. The globally unique, Google-assigned canonical identifier for the Project. Use this identifier when configuring integrations and/or making API calls to Google Cloud or third-party services. */
+  projectNumber?: string | undefined;
+  /** The [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key associated with the `WebApp`. Note that this value is _not_ the [`apiKeyId`](../projects.webApps#WebApp.FIELDS.api_key_id) (the UID) of the API key associated with the `WebApp`. */
+  apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** **DEPRECATED.** _Instead, find the URL of the default Realtime Database instance using the [list endpoint](https://firebase.google.com/docs/reference/rest/database/database-management/rest/v1beta/projects.locations.instances/list) within the Firebase Realtime Database REST API. If the default instance for the Project has not yet been provisioned, the return might not contain a default instance. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Realtime Database endpoint to populate this value for that config._ The URL of the default Firebase Realtime Database instance. */
+  databaseURL?: string | undefined;
+  /** Optional. Recaptcha Enterprise site key associated with the Firebase App. */
+  recaptchaSiteKey?: string | undefined;
+  /** The sender ID for use with Firebase Cloud Messaging. */
+  messagingSenderId?: string | undefined;
+  /** **DEPRECATED.** _Instead, use product-specific REST APIs to find the location of each resource in a Project. This field may not be populated, especially for newly provisioned projects after October 30, 2024._ The ID of the Project's ["location for default Google Cloud resources"](https://firebase.google.com/docs/projects/locations#default-cloud-location), which are resources associated with Google App Engine. The location is one of the available [App Engine locations](https://cloud.google.com/about/locations#region). This field is omitted if the location for default Google Cloud resources has not been set. */
+  locationId?: string | undefined;
   /** Immutable. A user-assigned unique identifier for the `FirebaseProject`. */
   projectId?: string | undefined;
   /** The domain Firebase Auth configures for OAuth redirects, in the format: PROJECT_ID.firebaseapp.com */
   authDomain?: string | undefined;
-  /** The sender ID for use with Firebase Cloud Messaging. */
-  messagingSenderId?: string | undefined;
-  /** The [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key associated with the `WebApp`. Note that this value is _not_ the [`apiKeyId`](../projects.webApps#WebApp.FIELDS.api_key_id) (the UID) of the API key associated with the `WebApp`. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
-  /** **DEPRECATED.** _Instead, find the name of the default Cloud Storage for Firebase bucket using the [list endpoint](https://firebase.google.com/docs/reference/rest/storage/rest/v1beta/projects.buckets/list) within the Cloud Storage for Firebase REST API. If the default bucket for the Project has not yet been provisioned, the return might not contain a default bucket. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Cloud Storage for Firebase endpoint to populate this value for that config._ The name of the default Cloud Storage for Firebase bucket. */
-  storageBucket?: string | undefined;
-  /** Immutable. The globally unique, Firebase-assigned identifier for the `WebApp`. */
-  appId?: string | undefined;
-  /** Output only. Immutable. The globally unique, Google-assigned canonical identifier for the Project. Use this identifier when configuring integrations and/or making API calls to Google Cloud or third-party services. */
-  projectNumber?: string | undefined;
-  /** **DEPRECATED.** _Instead, use product-specific REST APIs to find the location of each resource in a Project. This field may not be populated, especially for newly provisioned projects after October 30, 2024._ The ID of the Project's ["location for default Google Cloud resources"](https://firebase.google.com/docs/projects/locations#default-cloud-location), which are resources associated with Google App Engine. The location is one of the available [App Engine locations](https://cloud.google.com/about/locations#region). This field is omitted if the location for default Google Cloud resources has not been set. */
-  locationId?: string | undefined;
-  /** Optional. Recaptcha Enterprise site key associated with the Firebase App. */
-  recaptchaSiteKey?: string | undefined;
-  /** **DEPRECATED.** _Instead, find the URL of the default Realtime Database instance using the [list endpoint](https://firebase.google.com/docs/reference/rest/database/database-management/rest/v1beta/projects.locations.instances/list) within the Firebase Realtime Database REST API. If the default instance for the Project has not yet been provisioned, the return might not contain a default instance. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Realtime Database endpoint to populate this value for that config._ The URL of the default Firebase Realtime Database instance. */
-  databaseURL?: string | undefined;
-  /** Version of the config specification. */
-  version?: string | undefined;
   /** Optional. Duplicate field for the URL of the default Realtime Database instances (if the default instance has been provisioned). If the request asks for the V2 config format, this field will be populated instead of `realtime_database_instance_uri`. */
   realtimeDatabaseUrl?: string | undefined;
-  /** The unique Google-assigned identifier of the Google Analytics web stream associated with the `WebApp`. Firebase SDKs use this ID to interact with Google Analytics APIs. This field is only present if the `WebApp` is linked to a web stream in a Google Analytics App + Web property. Learn more about this ID and Google Analytics web streams in the [Analytics documentation](https://support.google.com/analytics/answer/9304153). To generate a `measurementId` and link the `WebApp` with a Google Analytics web stream, call [`AddGoogleAnalytics`](../../v1beta1/projects/addGoogleAnalytics). For apps using the Firebase JavaScript SDK v7.20.0 and later, Firebase dynamically fetches the `measurementId` when your app initializes Analytics. Having this ID in your config object is optional, but it does serve as a fallback in the rare case that the dynamic fetch fails. */
-  measurementId?: string | undefined;
+  /** **DEPRECATED.** _Instead, find the name of the default Cloud Storage for Firebase bucket using the [list endpoint](https://firebase.google.com/docs/reference/rest/storage/rest/v1beta/projects.buckets/list) within the Cloud Storage for Firebase REST API. If the default bucket for the Project has not yet been provisioned, the return might not contain a default bucket. Note that the config that's generated for the Firebase console or the Firebase CLI uses the Cloud Storage for Firebase endpoint to populate this value for that config._ The name of the default Cloud Storage for Firebase bucket. */
+  storageBucket?: string | undefined;
 }
 export interface GetOperationsRequest {
   /** The name of the operation resource. */
@@ -369,34 +369,34 @@ export interface GetProjectsRequest {
 }
 /** **DEPRECATED.** _Auto-provisioning of these resources is changing, so this object no longer reliably provides information about the resources within the Project. Instead, retrieve information about each resource directly from its resource-specific API._ The default auto-provisioned resources associated with the Project. */
 export interface DefaultResources {
-  /** Output only. **DEPRECATED.** _Instead, find the name of the default Realtime Database instance using the [list endpoint](https://firebase.google.com/docs/reference/rest/database/database-management/rest/v1beta/projects.locations.instances/list) within the Firebase Realtime Database REST API. If the default Realtime Database instance for a Project has not yet been provisioned, the return might not contain a default instance._ The default Firebase Realtime Database instance name, in the format: PROJECT_ID Though rare, your `projectId` might already be used as the name for an existing Realtime Database instance in another project (learn more about [database sharding](https://firebase.google.com/docs/database/usage/sharding)). In these cases, your `projectId` is appended with a hyphen then five alphanumeric characters to create your default Realtime Database instance name. For example, if your `projectId` is `myproject123`, your default database instance name might be: `myproject123-a5c16` */
-  realtimeDatabaseInstance?: string | undefined;
   /** Output only. **DEPRECATED.** _Instead, find the name of the default Firebase Hosting site using [ListSites](https://firebase.google.com/docs/reference/hosting/rest/v1beta1/projects.sites/list) within the Firebase Hosting REST API. If the default Hosting site for the Project has not yet been provisioned, the return might not contain a default site._ The name of the default Firebase Hosting site, in the format: PROJECT_ID Though rare, your `projectId` might already be used as the name for an existing Hosting site in another project (learn more about creating non-default, [additional sites](https://firebase.google.com/docs/hosting/multisites)). In these cases, your `projectId` is appended with a hyphen then five alphanumeric characters to create your default Hosting site name. For example, if your `projectId` is `myproject123`, your default Hosting site name might be: `myproject123-a5c16` */
   hostingSite?: string | undefined;
   /** Output only. **DEPRECATED.** _Instead, use product-specific REST APIs to find the location of each resource in a Project. This field may not be populated, especially for newly provisioned projects after October 30, 2024._ The ID of the Project's ["location for default Google Cloud resources"](https://firebase.google.com/docs/projects/locations#default-cloud-location), which are resources associated with Google App Engine. The location is one of the available [Google App Engine locations](https://cloud.google.com/about/locations#region). This field is omitted if the location for default Google Cloud resources has not been set. */
   locationId?: string | undefined;
+  /** Output only. **DEPRECATED.** _Instead, find the name of the default Realtime Database instance using the [list endpoint](https://firebase.google.com/docs/reference/rest/database/database-management/rest/v1beta/projects.locations.instances/list) within the Firebase Realtime Database REST API. If the default Realtime Database instance for a Project has not yet been provisioned, the return might not contain a default instance._ The default Firebase Realtime Database instance name, in the format: PROJECT_ID Though rare, your `projectId` might already be used as the name for an existing Realtime Database instance in another project (learn more about [database sharding](https://firebase.google.com/docs/database/usage/sharding)). In these cases, your `projectId` is appended with a hyphen then five alphanumeric characters to create your default Realtime Database instance name. For example, if your `projectId` is `myproject123`, your default database instance name might be: `myproject123-a5c16` */
+  realtimeDatabaseInstance?: string | undefined;
   /** Output only. **DEPRECATED.** _Instead, find the name of the default Cloud Storage for Firebase bucket using the [list endpoint](https://firebase.google.com/docs/reference/rest/storage/rest/v1beta/projects.buckets/list) within the Cloud Storage for Firebase REST API. If the default bucket for the Project has not yet been provisioned, the return might not contain a default bucket._ The name of the default Cloud Storage for Firebase bucket, in one of the following formats: * If provisioned _before_ October 30, 2024: PROJECT_ID.firebasestorage.app * If provisioned _on or after_ October 30, 2024: PROJECT_ID.firebasestorage.app */
   storageBucket?: string | undefined;
 }
 export type FirebaseProjectStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** A `FirebaseProject` is the top-level Firebase entity. It is the container for Firebase Apps, Firebase Hosting sites, storage systems (Firebase Realtime Database, Cloud Firestore, Cloud Storage buckets), and other Firebase and Google Cloud resources. You create a `FirebaseProject` by calling AddFirebase and specifying an *existing* [Google Cloud `Project`](https://cloud.google.com/resource-manager/reference/rest/v1/projects). This adds Firebase resources to the existing Google Cloud `Project`. Since a FirebaseProject is actually also a Google Cloud `Project`, a `FirebaseProject` has the same underlying Google Cloud identifiers (`projectNumber` and `projectId`). This allows for easy interop with Google APIs. */
 export interface FirebaseProject {
-  /** Output only. **DEPRECATED.** _Auto-provisioning of these resources is changing, so this object no longer reliably provides information about the Project. Instead, retrieve information about each resource directly from its resource-specific API._ The default Firebase resources associated with the Project. */
-  resources?: DefaultResources | undefined;
-  /** A set of user-defined annotations for the FirebaseProject. Learn more about annotations in Google's [AIP-128 standard](https://google.aip.dev/128#annotations). These annotations are intended solely for developers and client-side tools. Firebase services will not mutate this annotations set. */
-  annotations?: StringMap | undefined;
-  /** Output only. The lifecycle state of the Project. */
-  state?: FirebaseProjectStateEnum | (string & {}) | undefined;
+  /** The user-assigned display name of the Project. */
+  displayName?: string | undefined;
   /** The resource name of the Project, in the format: projects/PROJECT_IDENTIFIER PROJECT_IDENTIFIER: the Project's [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its [`ProjectId`](../projects#FirebaseProject.FIELDS.project_id). Learn more about using project identifiers in Google's [AIP 2510 standard](https://google.aip.dev/cloud/2510). Note that the value for PROJECT_IDENTIFIER in any response body will be the `ProjectId`. */
   name?: string | undefined;
   /** This checksum is computed by the server based on the value of other fields, and it may be sent with update requests to ensure the client has an up-to-date value before proceeding. Learn more about `etag` in Google's [AIP-154 standard](https://google.aip.dev/154#declarative-friendly-resources). This etag is strongly validated. */
   etag?: string | undefined;
-  /** Output only. Immutable. A user-assigned unique identifier for the Project. This identifier may appear in URLs or names for some Firebase resources associated with the Project, but it should generally be treated as a convenience alias to reference the Project. */
-  projectId?: string | undefined;
   /** Output only. Immutable. The globally unique, Google-assigned canonical identifier for the Project. Use this identifier when configuring integrations and/or making API calls to Firebase or third-party services. */
   projectNumber?: string | undefined;
-  /** The user-assigned display name of the Project. */
-  displayName?: string | undefined;
+  /** A set of user-defined annotations for the FirebaseProject. Learn more about annotations in Google's [AIP-128 standard](https://google.aip.dev/128#annotations). These annotations are intended solely for developers and client-side tools. Firebase services will not mutate this annotations set. */
+  annotations?: StringMap | undefined;
+  /** Output only. **DEPRECATED.** _Auto-provisioning of these resources is changing, so this object no longer reliably provides information about the Project. Instead, retrieve information about each resource directly from its resource-specific API._ The default Firebase resources associated with the Project. */
+  resources?: DefaultResources | undefined;
+  /** Output only. Immutable. A user-assigned unique identifier for the Project. This identifier may appear in URLs or names for some Firebase resources associated with the Project, but it should generally be treated as a convenience alias to reference the Project. */
+  projectId?: string | undefined;
+  /** Output only. The lifecycle state of the Project. */
+  state?: FirebaseProjectStateEnum | (string & {}) | undefined;
 }
 export interface GetProjectsAndroidAppsRequest {
   /** The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/androidApps/APP_ID Refer to the `AndroidApp` [`name`](../projects.androidApps#AndroidApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
@@ -418,12 +418,12 @@ export interface ListAvailableProjectsRequest {
 }
 /** A reference to a Google Cloud `Project`. */
 export interface ProjectInfo {
-  /** The user-assigned display name of the Google Cloud `Project`, for example: `My App`. */
-  displayName?: string | undefined;
-  /** The resource name of the Google Cloud `Project` to which Firebase resources can be added, in the format: projects/PROJECT_IDENTIFIER Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
-  project?: string | undefined;
   /** **DEPRECATED** _Instead, use product-specific REST APIs to work with the location of each resource in a Project. This field may not be populated, especially for newly provisioned projects after October 30, 2024._ The ID of the Project's ["location for default Google Cloud resources"](https://firebase.google.com/docs/projects/locations#default-cloud-location). The location is one of the available [Google App Engine locations](https://cloud.google.com/about/locations#region). Not all Projects will have this field populated. If it is not populated, it means that the Project does not yet have a location for default Google Cloud resources. */
   locationId?: string | undefined;
+  /** The resource name of the Google Cloud `Project` to which Firebase resources can be added, in the format: projects/PROJECT_IDENTIFIER Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
+  project?: string | undefined;
+  /** The user-assigned display name of the Google Cloud `Project`, for example: `My App`. */
+  displayName?: string | undefined;
 }
 export type ProjectInfoList = Array<ProjectInfo>;
 export interface ListAvailableProjectsResponse {
@@ -433,29 +433,29 @@ export interface ListAvailableProjectsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsRequest {
-  /** Optional. Controls whether Projects in the DELETED state should be returned in the response. If not specified, only `ACTIVE` Projects will be returned. */
-  showDeleted?: boolean | undefined;
   /** The maximum number of Projects to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), the server will impose its own limit. This value cannot be negative. */
   pageSize?: number | undefined;
   /** Token returned from a previous call to `ListFirebaseProjects` indicating where in the set of Projects to resume listing. */
   pageToken?: string | undefined;
+  /** Optional. Controls whether Projects in the DELETED state should be returned in the response. If not specified, only `ACTIVE` Projects will be returned. */
+  showDeleted?: boolean | undefined;
 }
 export type FirebaseProjectList = Array<FirebaseProject>;
 export interface ListFirebaseProjectsResponse {
-  /** If the result list is too large to fit in a single response, then a token is returned. If the string is empty, then this response is the last page of results. This token can be used in a subsequent calls to `ListFirebaseProjects` to find the next group of Projects. Page tokens are short-lived and should not be persisted. */
-  nextPageToken?: string | undefined;
   /** One page of the list of Projects that are accessible to the caller. */
   results?: FirebaseProjectList | undefined;
+  /** If the result list is too large to fit in a single response, then a token is returned. If the string is empty, then this response is the last page of results. This token can be used in a subsequent calls to `ListFirebaseProjects` to find the next group of Projects. Page tokens are short-lived and should not be persisted. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsAndroidAppsRequest {
   /** Token returned from a previous call to `ListAndroidApps` indicating where in the set of Apps to resume listing. */
   pageToken?: string | undefined;
   /** Controls whether Apps in the DELETED state should be returned in the response. If not specified, only `ACTIVE` Apps will be returned. */
   showDeleted?: boolean | undefined;
-  /** The maximum number of Apps to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), then the server will impose its own limit. */
-  pageSize?: number | undefined;
   /** The resource name of the parent FirebaseProject for which to list each associated AndroidApp, in the format: projects/PROJECT_IDENTIFIER /androidApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
   parent: string;
+  /** The maximum number of Apps to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), then the server will impose its own limit. */
+  pageSize?: number | undefined;
 }
 export type AndroidAppList = Array<AndroidApp>;
 export interface ListAndroidAppsResponse {
@@ -481,38 +481,38 @@ export interface ListProjectsAvailableLocationsRequest {
   /** Token returned from a previous call to `ListAvailableLocations` indicating where in the list of locations to resume listing. */
   pageToken?: string | undefined;
 }
-export type LocationTypeEnum = "LOCATION_TYPE_UNSPECIFIED" | "REGIONAL" | "MULTI_REGIONAL";
 export type LocationFeaturesItemEnum =
   | "LOCATION_FEATURE_UNSPECIFIED"
   | "FIRESTORE"
   | "DEFAULT_STORAGE"
   | "FUNCTIONS";
 export type LocationFeaturesItemEnumList = Array<LocationFeaturesItemEnum>;
+export type LocationTypeEnum = "LOCATION_TYPE_UNSPECIFIED" | "REGIONAL" | "MULTI_REGIONAL";
 /** **DEPRECATED.** _This Location is no longer used to determine Firebase resource locations. Instead, consult product documentation to determine valid locations for each resource used in your Project._ A ["location for default Google Cloud resources"](https://firebase.google.com/docs/projects/locations#default-cloud-location) that can be selected for a FirebaseProject. These are resources associated with Google App Engine. */
 export interface Location {
-  /** Indicates whether the location for default Google Cloud resources is a [regional or multi-regional location](https://firebase.google.com/docs/projects/locations#types) for data replication. */
-  type?: LocationTypeEnum | undefined;
   /** Products and services that are available in the location for default Google Cloud resources. */
   features?: LocationFeaturesItemEnumList | undefined;
   /** The ID of the Project's location for default Google Cloud resources. It will be one of the available [Google App Engine locations](https://cloud.google.com/about/locations#region). */
   locationId?: string | undefined;
+  /** Indicates whether the location for default Google Cloud resources is a [regional or multi-regional location](https://firebase.google.com/docs/projects/locations#types) for data replication. */
+  type?: LocationTypeEnum | undefined;
 }
 export type LocationList = Array<Location>;
 export interface ListAvailableLocationsResponse {
-  /** One page of results from a call to `ListAvailableLocations`. */
-  locations?: LocationList | undefined;
   /** If the result list is too large to fit in a single response, then a token is returned. If the string is empty, then this response is the last page of results and all available locations have been listed. This token can be used in a subsequent call to `ListAvailableLocations` to find more locations. Page tokens are short-lived and should not be persisted. */
   nextPageToken?: string | undefined;
+  /** One page of results from a call to `ListAvailableLocations`. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsIosAppsRequest {
-  /** Token returned from a previous call to `ListIosApps` indicating where in the set of Apps to resume listing. */
-  pageToken?: string | undefined;
-  /** The maximum number of Apps to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), the server will impose its own limit. */
-  pageSize?: number | undefined;
-  /** The resource name of the parent FirebaseProject for which to list each associated IosApp, in the format: projects/PROJECT_IDENTIFIER/iosApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
-  parent: string;
   /** Controls whether Apps in the DELETED state should be returned in the response. If not specified, only `ACTIVE` Apps will be returned. */
   showDeleted?: boolean | undefined;
+  /** The maximum number of Apps to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), the server will impose its own limit. */
+  pageSize?: number | undefined;
+  /** Token returned from a previous call to `ListIosApps` indicating where in the set of Apps to resume listing. */
+  pageToken?: string | undefined;
+  /** The resource name of the parent FirebaseProject for which to list each associated IosApp, in the format: projects/PROJECT_IDENTIFIER/iosApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
+  parent: string;
 }
 export type IosAppList = Array<IosApp>;
 export interface ListIosAppsResponse {
@@ -522,10 +522,10 @@ export interface ListIosAppsResponse {
   apps?: IosAppList | undefined;
 }
 export interface ListProjectsWebAppsRequest {
-  /** The resource name of the parent FirebaseProject for which to list each associated WebApp, in the format: projects/PROJECT_IDENTIFIER/webApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
-  parent: string;
   /** Token returned from a previous call to `ListWebApps` indicating where in the set of Apps to resume listing. */
   pageToken?: string | undefined;
+  /** The resource name of the parent FirebaseProject for which to list each associated WebApp, in the format: projects/PROJECT_IDENTIFIER/webApps Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
+  parent: string;
   /** The maximum number of Apps to return in the response. The server may return fewer than this value at its discretion. If no value is specified (or too large a value is specified), then the server will impose its own limit. */
   pageSize?: number | undefined;
   /** Controls whether Apps in the DELETED state should be returned in the response. If not specified, only `ACTIVE` Apps will be returned. */
@@ -573,56 +573,56 @@ export interface RemoveAnalyticsProjectsRequest extends RemoveAnalyticsRequest {
 export interface RemoveAndroidAppRequest {
   /** Checksum provided in the AndroidApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
-  /** Determines whether to _immediately_ delete the AndroidApp. If set to true, the App is immediately deleted from the Project and cannot be undeleted (that is, restored to the Project). If not set, defaults to false, which means the App will be set to expire in 30 days. Within the 30 days, the App may be restored to the Project using UndeleteAndroidApp. */
-  immediate?: boolean | undefined;
-  /** If set to true, and the App is not found, the request will succeed but no action will be taken on the server. */
-  allowMissing?: boolean | undefined;
   /** If set to true, the request is only validated. The App will _not_ be removed. */
   validateOnly?: boolean | undefined;
+  /** If set to true, and the App is not found, the request will succeed but no action will be taken on the server. */
+  allowMissing?: boolean | undefined;
+  /** Determines whether to _immediately_ delete the AndroidApp. If set to true, the App is immediately deleted from the Project and cannot be undeleted (that is, restored to the Project). If not set, defaults to false, which means the App will be set to expire in 30 days. Within the 30 days, the App may be restored to the Project using UndeleteAndroidApp. */
+  immediate?: boolean | undefined;
 }
 export interface RemoveProjectsAndroidAppsRequest extends RemoveAndroidAppRequest {
   /** Required. The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/androidApps/APP_ID Refer to the AndroidApp [name](../projects.androidApps#AndroidApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
   name: string;
 }
 export interface RemoveIosAppRequest {
-  /** Determines whether to _immediately_ delete the IosApp. If set to true, the App is immediately deleted from the Project and cannot be undeleted (that is, restored to the Project). If not set, defaults to false, which means the App will be set to expire in 30 days. Within the 30 days, the App may be restored to the Project using UndeleteIosApp */
-  immediate?: boolean | undefined;
-  /** If set to true, the request is only validated. The App will _not_ be removed. */
-  validateOnly?: boolean | undefined;
-  /** Checksum provided in the IosApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
   /** If set to true, and the App is not found, the request will succeed but no action will be taken on the server. */
   allowMissing?: boolean | undefined;
+  /** Checksum provided in the IosApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** If set to true, the request is only validated. The App will _not_ be removed. */
+  validateOnly?: boolean | undefined;
+  /** Determines whether to _immediately_ delete the IosApp. If set to true, the App is immediately deleted from the Project and cannot be undeleted (that is, restored to the Project). If not set, defaults to false, which means the App will be set to expire in 30 days. Within the 30 days, the App may be restored to the Project using UndeleteIosApp */
+  immediate?: boolean | undefined;
 }
 export interface RemoveProjectsIosAppsRequest extends RemoveIosAppRequest {
   /** Required. The resource name of the IosApp, in the format: projects/ PROJECT_IDENTIFIER/iosApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/iosApps/APP_ID Refer to the IosApp [name](../projects.iosApps#IosApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
   name: string;
 }
 export interface RemoveWebAppRequest {
+  /** If set to true, the request is only validated. The App will _not_ be removed. */
+  validateOnly?: boolean | undefined;
+  /** Determines whether to _immediately_ delete the WebApp. If set to true, the App is immediately deleted from the Project and cannot be undeleted (that is, restored to the Project). If not set, defaults to false, which means the App will be set to expire in 30 days. Within the 30 days, the App may be restored to the Project using UndeleteWebApp */
+  immediate?: boolean | undefined;
   /** If set to true, and the App is not found, the request will succeed but no action will be taken on the server. */
   allowMissing?: boolean | undefined;
   /** Checksum provided in the WebApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
-  /** Determines whether to _immediately_ delete the WebApp. If set to true, the App is immediately deleted from the Project and cannot be undeleted (that is, restored to the Project). If not set, defaults to false, which means the App will be set to expire in 30 days. Within the 30 days, the App may be restored to the Project using UndeleteWebApp */
-  immediate?: boolean | undefined;
-  /** If set to true, the request is only validated. The App will _not_ be removed. */
-  validateOnly?: boolean | undefined;
 }
 export interface RemoveProjectsWebAppsRequest extends RemoveWebAppRequest {
   /** Required. The resource name of the WebApp, in the format: projects/ PROJECT_IDENTIFIER/webApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/webApps/APP_ID Refer to the WebApp [name](../projects.webApps#WebApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
   name: string;
 }
 export interface SearchAppsProjectsRequest {
+  /** Controls whether Apps in the DELETED state should be returned. If not specified, only `ACTIVE` Apps will be returned. */
+  showDeleted?: boolean | undefined;
   /** The parent FirebaseProject for which to list Apps, in the format: projects/ PROJECT_IDENTIFIER Refer to the `FirebaseProject` [`name`](../projects#FirebaseProject.FIELDS.name) field for details about PROJECT_IDENTIFIER values. */
   parent: string;
   /** A query string compatible with Google's [AIP-160 standard](https://google.aip.dev/160). Use any of the following fields in a query: * [`app_id`](../projects/searchApps#FirebaseAppInfo.FIELDS.app_id) * [`namespace`](../projects/searchApps#FirebaseAppInfo.FIELDS.namespace) * [`platform`](../projects/searchApps#FirebaseAppInfo.FIELDS.platform) This query also supports the following "virtual" fields. These are fields which are not actually part of the returned resource object, but they can be queried as if they are pre-populated with specific values. * `sha1_hash` or `sha1_hashes`: This field is considered to be a _repeated_ `string` field, populated with the list of all SHA-1 certificate fingerprints registered with the AndroidApp. This list is empty if the App is not an `AndroidApp`. * `sha256_hash` or `sha256_hashes`: This field is considered to be a _repeated_ `string` field, populated with the list of all SHA-256 certificate fingerprints registered with the AndroidApp. This list is empty if the App is not an `AndroidApp`. * `app_store_id`: This field is considered to be a _singular_ `string` field, populated with the Apple App Store ID registered with the IosApp. This field is empty if the App is not an `IosApp`. * `team_id`: This field is considered to be a _singular_ `string` field, populated with the Apple team ID registered with the IosApp. This field is empty if the App is not an `IosApp`. */
   filter?: string | undefined;
-  /** Token returned from a previous call to `SearchFirebaseApps` indicating where in the set of Apps to resume listing. */
-  pageToken?: string | undefined;
   /** The maximum number of Apps to return in the response. The server may return fewer than this value at its discretion. If no value is specified (or too large a value is specified), then the server will impose its own limit. This value cannot be negative. */
   pageSize?: number | undefined;
-  /** Controls whether Apps in the DELETED state should be returned. If not specified, only `ACTIVE` Apps will be returned. */
-  showDeleted?: boolean | undefined;
+  /** Token returned from a previous call to `SearchFirebaseApps` indicating where in the set of Apps to resume listing. */
+  pageToken?: string | undefined;
 }
 export type FirebaseAppInfoStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type FirebaseAppInfoPlatformEnum = "PLATFORM_UNSPECIFIED" | "IOS" | "ANDROID" | "WEB";
@@ -630,16 +630,16 @@ export type FirebaseAppInfoPlatformEnum = "PLATFORM_UNSPECIFIED" | "IOS" | "ANDR
 export interface FirebaseAppInfo {
   /** Output only. If the App has been removed from the Project, this is the timestamp of when the App is considered expired and will be permanently deleted. After this time, the App cannot be undeleted (that is, restored to the Project). This value is only provided if the App is in the `DELETED` state. */
   expireTime?: string | undefined;
-  /** The user-assigned display name of the Firebase App. */
-  displayName?: string | undefined;
   /** The resource name of the Firebase App, in the format: projects/PROJECT_ID /iosApps/APP_ID or projects/PROJECT_ID/androidApps/APP_ID or projects/ PROJECT_ID/webApps/APP_ID */
   name?: string | undefined;
   /** Output only. The lifecycle state of the App. */
   state?: FirebaseAppInfoStateEnum | undefined;
-  /** Output only. Immutable. The globally unique, Firebase-assigned identifier for the `WebApp`. This identifier should be treated as an opaque token, as the data format is not specified. */
-  appId?: string | undefined;
+  /** The user-assigned display name of the Firebase App. */
+  displayName?: string | undefined;
   /** The platform of the Firebase App. */
   platform?: FirebaseAppInfoPlatformEnum | undefined;
+  /** Output only. Immutable. The globally unique, Firebase-assigned identifier for the `WebApp`. This identifier should be treated as an opaque token, as the data format is not specified. */
+  appId?: string | undefined;
   /** Output only. Immutable. The platform-specific identifier of the App. *Note:* For most use cases, use `appId`, which is the canonical, globally unique identifier for referencing an App. This string is derived from a native identifier for each platform: `packageName` for an `AndroidApp`, `bundleId` for an `IosApp`, and `webId` for a `WebApp`. Its contents should be treated as opaque, as the native identifier format may change as platforms evolve. This string is only unique within a `FirebaseProject` and its associated Apps. */
   namespace?: string | undefined;
   /** The globally unique, Google-assigned identifier (UID) for the Firebase API key associated with the App. Be aware that this value is the UID of the API key, _not_ the [`keyString`](https://cloud.google.com/api-keys/docs/reference/rest/v2/projects.locations.keys#Key.FIELDS.key_string) of the API key. The `keyString` is the value that can be found in the App's configuration artifact ([`AndroidApp`](../../rest/v1beta1/projects.androidApps/getConfig) | [`IosApp`](../../rest/v1beta1/projects.iosApps/getConfig) | [`WebApp`](../../rest/v1beta1/projects.webApps/getConfig)). If `api_key_id` is not set in requests to create the App ([`AndroidApp`](../../rest/v1beta1/projects.androidApps/create) | [`IosApp`](../../rest/v1beta1/projects.iosApps/create) | [`WebApp`](../../rest/v1beta1/projects.webApps/create)), then Firebase automatically associates an `api_key_id` with the App. This auto-associated key may be an existing valid key or, if no valid key exists, a new one will be provisioned. */
@@ -647,36 +647,36 @@ export interface FirebaseAppInfo {
 }
 export type FirebaseAppInfoList = Array<FirebaseAppInfo>;
 export interface SearchFirebaseAppsResponse {
-  /** One page of results from a call to `SearchFirebaseApps`. */
-  apps?: FirebaseAppInfoList | undefined;
   /** If the result list is too large to fit in a single response, then a token is returned. This token can be used in a subsequent calls to `SearchFirebaseApps` to find the next group of Apps. Page tokens are short-lived and should not be persisted. */
   nextPageToken?: string | undefined;
+  /** One page of results from a call to `SearchFirebaseApps`. */
+  apps?: FirebaseAppInfoList | undefined;
 }
 export interface UndeleteAndroidAppRequest {
-  /** Checksum provided in the AndroidApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
   /** If set to true, the request is only validated. The App will _not_ be undeleted. */
   validateOnly?: boolean | undefined;
+  /** Checksum provided in the AndroidApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
 }
 export interface UndeleteProjectsAndroidAppsRequest extends UndeleteAndroidAppRequest {
   /** Required. The resource name of the AndroidApp, in the format: projects/ PROJECT_IDENTIFIER/androidApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/androidApps/APP_ID Refer to the AndroidApp [name](../projects.androidApps#AndroidApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
   name: string;
 }
 export interface UndeleteIosAppRequest {
-  /** If set to true, the request is only validated. The App will _not_ be undeleted. */
-  validateOnly?: boolean | undefined;
   /** Checksum provided in the IosApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
+  /** If set to true, the request is only validated. The App will _not_ be undeleted. */
+  validateOnly?: boolean | undefined;
 }
 export interface UndeleteProjectsIosAppsRequest extends UndeleteIosAppRequest {
   /** Required. The resource name of the IosApp, in the format: projects/ PROJECT_IDENTIFIER/iosApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/iosApps/APP_ID Refer to the IosApp [name](../projects.iosApps#IosApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
   name: string;
 }
 export interface UndeleteWebAppRequest {
-  /** Checksum provided in the WebApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
   /** If set to true, the request is only validated. The App will _not_ be undeleted. */
   validateOnly?: boolean | undefined;
+  /** Checksum provided in the WebApp resource. If provided, this checksum ensures that the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
 }
 export interface UndeleteProjectsWebAppsRequest extends UndeleteWebAppRequest {
   /** Required. The resource name of the WebApp, in the format: projects/ PROJECT_IDENTIFIER/webApps/APP_ID Since an APP_ID is a unique identifier, the Unique Resource from Sub-Collection access pattern may be used here, in the format: projects/-/webApps/APP_ID Refer to the WebApp [name](../projects.webApps#WebApp.FIELDS.name) field for details about PROJECT_IDENTIFIER and APP_ID values. */
@@ -1450,16 +1450,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          name: S.optional(S.String),
-          labels: S.optional(__S(8, __c1, 0)),
-          appUrls: S.optional(__S(336, __c42, 0)),
-          state: S.optional(S.String),
           etag: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          labels: S.optional(__S(8, __c1, 0)),
+          projectId: S.optional(S.String),
+          name: S.optional(S.String),
           apiKeyId: S.optional(S.String),
-          displayName: S.optional(S.String),
+          appUrls: S.optional(__S(336, __c42, 0)),
           appId: S.optional(S.String),
+          state: S.optional(S.String),
+          displayName: S.optional(S.String),
           webId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebApp" });
@@ -1523,8 +1523,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          storageBucket: S.optional(S.String),
           projectId: S.optional(S.String),
+          storageBucket: S.optional(S.String),
           locationId: S.optional(S.String),
           databaseURL: S.optional(S.String),
         }),
@@ -1548,17 +1548,17 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          analyticsAccountId: S.optional(S.String),
           displayName: S.optional(S.String),
           id: S.optional(S.String),
-          analyticsAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnalyticsProperty" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.String),
-          streamId: S.optional(S.String),
           measurementId: S.optional(S.String),
+          streamId: S.optional(S.String),
+          app: S.optional(S.String),
         }),
       ).annotate({ identifier: "StreamMapping" });
     case 3:
@@ -1635,19 +1635,19 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          version: S.optional(S.String),
+          appId: S.optional(S.String),
+          measurementId: S.optional(S.String),
+          projectNumber: S.optional(S.String),
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          databaseURL: S.optional(S.String),
+          recaptchaSiteKey: S.optional(S.String),
+          messagingSenderId: S.optional(S.String),
+          locationId: S.optional(S.String),
           projectId: S.optional(S.String),
           authDomain: S.optional(S.String),
-          messagingSenderId: S.optional(S.String),
-          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          storageBucket: S.optional(S.String),
-          appId: S.optional(S.String),
-          projectNumber: S.optional(S.String),
-          locationId: S.optional(S.String),
-          recaptchaSiteKey: S.optional(S.String),
-          databaseURL: S.optional(S.String),
-          version: S.optional(S.String),
           realtimeDatabaseUrl: S.optional(S.String),
-          measurementId: S.optional(S.String),
+          storageBucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebAppConfig" });
   }
@@ -1689,23 +1689,23 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          realtimeDatabaseInstance: S.optional(S.String),
           hostingSite: S.optional(S.String),
           locationId: S.optional(S.String),
+          realtimeDatabaseInstance: S.optional(S.String),
           storageBucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "DefaultResources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(104, __c13, 0)),
-          annotations: S.optional(__S(8, __c1, 0)),
-          state: S.optional(S.String),
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
           etag: S.optional(S.String),
-          projectId: S.optional(S.String),
           projectNumber: S.optional(S.String),
-          displayName: S.optional(S.String),
+          annotations: S.optional(__S(8, __c1, 0)),
+          resources: S.optional(__S(104, __c13, 0)),
+          projectId: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "FirebaseProject" });
   }
@@ -1776,9 +1776,9 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          project: S.optional(S.String),
           locationId: S.optional(S.String),
+          project: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectInfo" });
     case 2:
@@ -1797,9 +1797,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1813,8 +1813,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           results: S.optional(__S(145, __c18, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFirebaseProjectsResponse" });
   }
@@ -1826,8 +1826,8 @@ function __c19(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1892,9 +1892,9 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           features: S.optional(__S(169, __c21, 1)),
           locationId: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
     case 3:
@@ -1902,8 +1902,8 @@ function __c21(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(171, __c21, 3)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(171, __c21, 3)),
         }),
       ).annotate({ identifier: "ListAvailableLocationsResponse" });
   }
@@ -1913,10 +1913,10 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1941,8 +1941,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -2075,9 +2075,9 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String),
-          immediate: S.optional(S.Boolean),
-          allowMissing: S.optional(S.Boolean),
           validateOnly: S.optional(S.Boolean),
+          allowMissing: S.optional(S.Boolean),
+          immediate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RemoveAndroidAppRequest" });
     case 1:
@@ -2102,10 +2102,10 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          immediate: S.optional(S.Boolean),
-          validateOnly: S.optional(S.Boolean),
-          etag: S.optional(S.String),
           allowMissing: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
+          immediate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RemoveIosAppRequest" });
     case 1:
@@ -2130,10 +2130,10 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          validateOnly: S.optional(S.Boolean),
+          immediate: S.optional(S.Boolean),
           allowMissing: S.optional(S.Boolean),
           etag: S.optional(S.String),
-          immediate: S.optional(S.Boolean),
-          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RemoveWebAppRequest" });
     case 1:
@@ -2158,11 +2158,11 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2175,11 +2175,11 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expireTime: S.optional(S.String),
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          appId: S.optional(S.String),
+          displayName: S.optional(S.String),
           platform: S.optional(S.String),
+          appId: S.optional(S.String),
           namespace: S.optional(S.String),
           apiKeyId: S.optional(S.String),
         }),
@@ -2189,8 +2189,8 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apps: S.optional(__S(258, __c32, 2)),
           nextPageToken: S.optional(S.String),
+          apps: S.optional(__S(258, __c32, 2)),
         }),
       ).annotate({ identifier: "SearchFirebaseAppsResponse" });
   }
@@ -2219,8 +2219,8 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "UndeleteAndroidAppRequest" });
   }
@@ -2230,8 +2230,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
           etag: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UndeleteIosAppRequest" });
     case 1:
@@ -2316,11 +2316,11 @@ function __c39(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(312, __c39, 0)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
           error: S.optional(__S(314, __c39, 2)),
           metadata: S.optional(__S(312, __c39, 0)),
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          response: S.optional(__S(312, __c39, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2381,17 +2381,17 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          apiKeyId: S.optional(S.String),
-          sha256Hashes: S.optional(__S(336, __c42, 0)),
-          state: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          name: S.optional(S.String),
-          appId: S.optional(S.String),
-          displayName: S.optional(S.String),
           etag: S.optional(S.String),
-          sha1Hashes: S.optional(__S(336, __c42, 0)),
-          packageName: S.optional(S.String),
+          sha256Hashes: S.optional(__S(336, __c42, 0)),
           projectId: S.optional(S.String),
+          appId: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          packageName: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          apiKeyId: S.optional(S.String),
+          sha1Hashes: S.optional(__S(336, __c42, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AndroidApp" });
   }
@@ -2420,9 +2420,9 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          shaHash: S.optional(S.String),
           name: S.optional(S.String),
           certType: S.optional(S.String),
-          shaHash: S.optional(S.String),
         }),
       ).annotate({ identifier: "ShaCertificate" });
   }
@@ -2451,17 +2451,17 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          etag: S.optional(S.String),
-          displayName: S.optional(S.String),
-          expireTime: S.optional(S.String),
           apiKeyId: S.optional(S.String),
-          teamId: S.optional(S.String),
-          name: S.optional(S.String),
-          projectId: S.optional(S.String),
+          state: S.optional(S.String),
           appId: S.optional(S.String),
           appStoreId: S.optional(S.String),
           bundleId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          etag: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          teamId: S.optional(S.String),
+          projectId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "IosApp" });
   }

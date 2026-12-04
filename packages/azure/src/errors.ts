@@ -301,7 +301,8 @@ export class InvalidResourceNamespace
  */
 export class QuotaExceeded
   extends /*@__PURE__*/ Schema.TaggedError<QuotaExceeded>()("QuotaExceeded", AzureErrorFields).pipe(
-    Category.withThrottlingError,
+    // A resource quota, not a rate limit: retrying cannot succeed.
+    Category.withQuotaError,
   ) {}
 
 /**
@@ -772,7 +773,9 @@ export class ApiManagementServiceNotFound
 /**
  * Returned while an API Management service is activating, updating, or
  * being deleted: "The API Service {name} is transitioning at this time.
- * Please try the request again later." Retry after a delay.
+ * Please try the request again later.", or 400 "Invalid state transition
+ * from Activating to Terminating" for a delete during activation. Retry
+ * after a delay.
  */
 export class ApiManagementServiceTransitioning
   extends /*@__PURE__*/ Schema.TaggedError<ApiManagementServiceTransitioning>()(
@@ -1434,6 +1437,19 @@ export class CosmosAccountBeingCreated
   ).pipe(Category.withConflictError) {}
 
 /**
+ * Microsoft.App rejects a container app or job whose image is in a
+ * container registry it can't resolve yet: `BadRequest` "...is invalid with
+ * details: 'Invalid value: "<registry>.azurecr.io/...": failed to resolve
+ * registry '<registry>.azurecr.io': lookup ... no such host'". A registry
+ * created moments earlier takes a while to resolve (matched by message).
+ */
+export class ContainerRegistryNotResolvable
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerRegistryNotResolvable>()(
+    "ContainerRegistryNotResolvable",
+    AzureErrorFields,
+  ).pipe(Category.withDependencyViolationError) {}
+
+/**
  * Power BI Embedded rejects capacity creation when the tenant has never
  * signed up for Microsoft Fabric / Power BI (matched by message).
  */
@@ -1735,6 +1751,148 @@ export class AppServicePlanCreateThrottled
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Returned when Microsoft.Web is still creating or updating another App
+ * Service plan in the same scope: `429` "Cannot acquire exclusive lock to
+ * create or update this server farm. Retry the request later." Seen when
+ * several Function apps create their plans at once.
+ */
+export class ServerFarmLocked
+  extends /*@__PURE__*/ Schema.TaggedError<ServerFarmLocked>()(
+    "ServerFarmLocked",
+    AzureErrorFields,
+  ).pipe(Category.withThrottlingError) {}
+
+/**
+ * Returned by Microsoft.HybridCompute when the subscription cannot enroll
+ * in Extended Security Updates: `502` "ESU enrollment is not available."
+ * (even for a deactivated license).
+ */
+export class HybridComputeEsuNotAvailable
+  extends /*@__PURE__*/ Schema.TaggedError<HybridComputeEsuNotAvailable>()(
+    "HybridComputeEsuNotAvailable",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.Synapse when the subscription already holds its
+ * maximum number of workspaces: "Reached the maximum number of Synapse
+ * workspaces allowed for this subscription. Please contact Microsoft
+ * support to request an exception."
+ */
+export class SynapseWorkspaceQuotaExceeded
+  extends /*@__PURE__*/ Schema.TaggedError<SynapseWorkspaceQuotaExceeded>()(
+    "SynapseWorkspaceQuotaExceeded",
+    AzureErrorFields,
+  ).pipe(Category.withQuotaError) {}
+
+/**
+ * Returned by a Synapse workspace's data plane (dev endpoint) when its
+ * firewall does not admit the caller: `403` "Client Ip address : <ip>".
+ */
+export class SynapseClientIpNotAllowed
+  extends /*@__PURE__*/ Schema.TaggedError<SynapseClientIpNotAllowed>()(
+    "SynapseClientIpNotAllowed",
+    AzureErrorFields,
+  ).pipe(Category.withAuthError) {}
+
+/**
+ * Returned by Microsoft.Web while another operation holds the App Service
+ * plan or webspace: `409` "Cannot modify this web hosting plan because
+ * another operation is in progress" / "Cannot modify this webspace because
+ * another operation is in progress" / "Cannot modify this site because
+ * another operation is in progress". Seen when several apps or certificates
+ * in one resource group change at once.
+ */
+export class WebOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<WebOperationInProgress>()(
+    "WebOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withThrottlingError) {}
+
+/**
+ * Microsoft.App answers a write to a container app or job while another
+ * operation on it runs with 409 "Cannot perform operation on container apps
+ * job '<name>' because another operation is in progress. Please retry the
+ * operation." Categorized as throttling so deploy retries wait it out.
+ */
+export class ContainerAppsOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerAppsOperationInProgress>()(
+    "ContainerAppsOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.DocumentDB answers a write to an account or fleetspace while
+ * another operation holds its lock with 412 "There is already an operation
+ * in progress which requires exclusive lock on this service <name>. Please
+ * retry the operation after sometime." Categorized as throttling so deploy
+ * retries wait it out.
+ */
+export class CosmosDBOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<CosmosDBOperationInProgress>()(
+    "CosmosDBOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.Devices (IoT Hub, Device Provisioning Service) answers a write
+ * to a hub or DPS instance while another operation on it runs with 409
+ * "Operation in progress. ... errorcode: IH409304." Categorized as
+ * throttling so deploy retries wait it out.
+ */
+export class IotOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<IotOperationInProgress>()(
+    "IotOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.Web answers a plan or app create while its scale unit is full
+ * with 409 "No available instances to satisfy this request. App Service is
+ * attempting to increase capacity. Please retry your request later".
+ * Categorized as throttling so deploy retries wait for the capacity.
+ */
+export class WebCapacityUnavailable
+  extends /*@__PURE__*/ Schema.TaggedError<WebCapacityUnavailable>()(
+    "WebCapacityUnavailable",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Returned by Microsoft.DataShare when creating an account: "Creation of new
+ * Azure Data Share accounts is no longer supported. You can continue to
+ * manage existing accounts." The service is retired for new accounts.
+ */
+export class DataShareAccountCreationRetired
+  extends /*@__PURE__*/ Schema.TaggedError<DataShareAccountCreationRetired>()(
+    "DataShareAccountCreationRetired",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
+ * Returned by Microsoft.Batch when the account may not create another pool:
+ * `Conflict` "Pool quota for the account has been reached." New
+ * subscriptions get a pool quota of 0 until a quota increase is approved.
+ */
+export class BatchPoolQuotaReached
+  extends /*@__PURE__*/ Schema.TaggedError<BatchPoolQuotaReached>()(
+    "BatchPoolQuotaReached",
+    AzureErrorFields,
+  ).pipe(Category.withQuotaError) {}
+
+/**
+ * Returned by Microsoft.Advisor when a suppression targets a recommendation
+ * Advisor has already resolved (its condition no longer holds): `BadRequest`
+ * "State changes are not allowed for recommendations that have already been
+ * resolved from platform side." (matched by message).
+ */
+export class AdvisorRecommendationResolved
+  extends /*@__PURE__*/ Schema.TaggedError<AdvisorRecommendationResolved>()(
+    "AdvisorRecommendationResolved",
+    AzureErrorFields,
+  ).pipe(Category.withBadRequestError) {}
+
+/**
  * Returned by Microsoft.Web when a custom hostname binding fails domain
  * verification: the `asuid.{host}` TXT record or the CNAME/A record to the
  * app is missing. Microsoft.Web error code: `BadRequest` with "A TXT record
@@ -2027,13 +2185,16 @@ export class CustomLocationClusterExtensionNotFound
  * returns HTTP 409 `InvalidResourceOperation` with "Another 'PUT'
  * operation ... is active/in-progress" or "... is being provisioned with
  * state" (matched by message); retry until it settles. Microsoft.Mission
- * (Virtual Enclaves) hubs return the same error.
+ * (Virtual Enclaves) hubs return the same error, and so do resources such
+ * as Confidential Ledgers written again while a previous write is still
+ * `Accepted`. Categorized as throttling as well, so deploy retries wait it
+ * out.
  */
 export class HybridNetworkOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<HybridNetworkOperationInProgress>()(
     "HybridNetworkOperationInProgress",
     AzureErrorFields,
-  ).pipe(Category.withConflictError) {}
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
  * HTTP 409 `InvalidResourceOperation` ("Another 'DELETE' operation ... is
@@ -2675,6 +2836,72 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: AppServicePlanCreateThrottled,
   },
   {
+    includes: "Cannot acquire exclusive lock to create or update this server farm",
+    error: ServerFarmLocked,
+  },
+  {
+    includes: "ESU enrollment is not available",
+    error: HybridComputeEsuNotAvailable,
+  },
+  {
+    includes: "Reached the maximum number of Synapse workspaces",
+    error: SynapseWorkspaceQuotaExceeded,
+  },
+  {
+    includes: "Client Ip address :",
+    error: SynapseClientIpNotAllowed,
+  },
+  {
+    includes: "Cannot modify this web hosting plan because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Cannot modify this webspace because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Cannot modify this site because another operation is in progress",
+    error: WebOperationInProgress,
+  },
+  {
+    includes: "Invalid state transition from Activating to",
+    error: ApiManagementServiceTransitioning,
+  },
+  {
+    includes: "No available instances to satisfy this request",
+    error: WebCapacityUnavailable,
+  },
+  {
+    includes: "errorcode: IH409304",
+    error: IotOperationInProgress,
+  },
+  {
+    includes: "There is already an operation in progress which requires exclusive lock",
+    error: CosmosDBOperationInProgress,
+  },
+  {
+    includes: "because another operation is in progress. Please retry the operation",
+    error: ContainerAppsOperationInProgress,
+  },
+  {
+    includes: "Creation of new Azure Data Share accounts is no longer supported",
+    error: DataShareAccountCreationRetired,
+  },
+  {
+    includes: "Pool quota for the account has been reached",
+    error: BatchPoolQuotaReached,
+  },
+  {
+    includes: "already been resolved from platform side",
+    error: AdvisorRecommendationResolved,
+  },
+  // Microsoft.ApiCenter (and others): a write without If-Match raced the
+  // service's own post-create update; reported with no error code.
+  {
+    includes: "does not match the current ETag value",
+    error: PreconditionFailed,
+  },
+  {
     code: "ResourceNotFound",
     includes: "did not have proper uri path format",
     error: ApiManagementRouteNotSupported,
@@ -3087,6 +3314,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: CosmosAccountBeingCreated,
   },
   {
+    includes: "failed to resolve registry",
+    error: ContainerRegistryNotResolvable,
+  },
+  {
     includes: "isn't registered with the service",
     error: SiteRecoveryVaultNotRegistered,
   },
@@ -3265,6 +3496,18 @@ export type AzureApiError =
   | ApiManagementEmailTemplateWritesNotAllowed
   | ApiManagementRouteNotSupported
   | AppServicePlanCreateThrottled
+  | ServerFarmLocked
+  | AdvisorRecommendationResolved
+  | BatchPoolQuotaReached
+  | DataShareAccountCreationRetired
+  | WebOperationInProgress
+  | WebCapacityUnavailable
+  | ContainerAppsOperationInProgress
+  | CosmosDBOperationInProgress
+  | IotOperationInProgress
+  | SynapseClientIpNotAllowed
+  | HybridComputeEsuNotAvailable
+  | SynapseWorkspaceQuotaExceeded
   | HostNameVerificationFailed
   | WebAppSlotsNotSupported
   | WebPublicCertificateNotAllowedOnTier
@@ -3368,6 +3611,7 @@ export type AzureApiError =
   | DataTransferConnectionNotApproved
   | IotDpsStateTransitioning
   | CosmosAccountBeingCreated
+  | ContainerRegistryNotResolvable
   | SiteRecoveryVaultNotRegistered
   | SiteRecoveryNoRegisteredServers
   | SiteRecoveryOperationNotStarted
