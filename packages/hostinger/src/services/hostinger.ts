@@ -3792,7 +3792,9 @@ export type HostingV1NodeJsBuildOptionsResourceAppType =
   | "nitro"
   | "other";
 /** Package manager */
-export type HostingV1NodeJsBuildOptionsResourcePackageManager = "npm" | "yarn" | "pnpm";
+export type HostingV1NodeJsBuildOptionsResourcePackageManager = "npm" | "yarn" | "pnpm" | "bun";
+/** JavaScript runtime that runs the application built by this build */
+export type HostingV1NodeJsBuildOptionsResourceRuntime = "node" | "bun";
 /** Source type for the build */
 export type HostingV1NodeJsBuildOptionsResourceSourceType = "archive" | "git";
 export interface HostingV1GitGitCommitAuthorResource {
@@ -3840,6 +3842,8 @@ export interface HostingV1NodeJsBuildOptionsResource {
   entry_file: string | null;
   /** Package manager */
   package_manager: HostingV1NodeJsBuildOptionsResourcePackageManager | null;
+  /** JavaScript runtime that runs the application built by this build */
+  runtime?: HostingV1NodeJsBuildOptionsResourceRuntime | null | undefined;
   /** Source type for the build */
   source_type: HostingV1NodeJsBuildOptionsResourceSourceType | null;
   /** Source options, varies based on sourceType */
@@ -3907,7 +3911,7 @@ export type HostingV1NodeJsBuildSettingsResourceAppType =
   | "nitro"
   | "other";
 /** Package manager */
-export type HostingV1NodeJsBuildSettingsResourcePackageManager = "npm" | "yarn" | "pnpm";
+export type HostingV1NodeJsBuildSettingsResourcePackageManager = "npm" | "yarn" | "pnpm" | "bun";
 /** The scripts configured in the package.json file */
 export type HostingV1NodeJsBuildSettingsResourceAvailableScriptsList = Array<string>;
 export interface HostingV1NodeJsBuildSettingsResource {
@@ -3955,7 +3959,13 @@ export type HostingV1NodeJsStoredBuildSettingsResourceAppType =
   | "nitro"
   | "other";
 /** Package manager used to install dependencies */
-export type HostingV1NodeJsStoredBuildSettingsResourcePackageManager = "npm" | "yarn" | "pnpm";
+export type HostingV1NodeJsStoredBuildSettingsResourcePackageManager =
+  | "npm"
+  | "yarn"
+  | "pnpm"
+  | "bun";
+/** JavaScript runtime that runs the application, applied on the next build */
+export type HostingV1NodeJsStoredBuildSettingsResourceRuntime = "node" | "bun";
 export interface HostingV1NodeJsStoredBuildSettingsResource {
   /** Node.js major version used to build and run the application */
   node_version: number;
@@ -3971,6 +3981,8 @@ export interface HostingV1NodeJsStoredBuildSettingsResource {
   entry_file: string | null;
   /** Package manager used to install dependencies */
   package_manager: HostingV1NodeJsStoredBuildSettingsResourcePackageManager | null;
+  /** JavaScript runtime that runs the application, applied on the next build */
+  runtime?: HostingV1NodeJsStoredBuildSettingsResourceRuntime | null | undefined;
 }
 export type GetHostingNodeJsRuntimeLogsV1RequestPeriod = "1h" | "1d" | "1w" | "1m";
 export type GetHostingNodeJsRuntimeLogsV1RequestLevelsItem =
@@ -8183,7 +8195,9 @@ export type StartHostingNodeJsBuildV1RequestAppType =
   | "nitro"
   | "other";
 /** Package manager */
-export type StartHostingNodeJsBuildV1RequestPackageManager = "npm" | "yarn" | "pnpm";
+export type StartHostingNodeJsBuildV1RequestPackageManager = "npm" | "yarn" | "pnpm" | "bun";
+/** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). */
+export type StartHostingNodeJsBuildV1RequestRuntime = "node" | "bun";
 /** Where the files come from: `archive` (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). */
 export type StartHostingNodeJsBuildV1RequestSourceType = "archive" | "git";
 /** Source-specific options. For `archive` send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. */
@@ -8223,6 +8237,8 @@ export interface StartHostingNodeJsBuildV1Request {
     | (string & {})
     | null
     | undefined;
+  /** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). */
+  runtime?: StartHostingNodeJsBuildV1RequestRuntime | (string & {}) | null | undefined;
   /** Where the files come from: `archive` (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). */
   source_type: StartHostingNodeJsBuildV1RequestSourceType | (string & {});
   /** Source-specific options. For `archive` send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. */
@@ -8746,7 +8762,13 @@ export type UpdateHostingNodeJsBuildSettingsV1RequestAppType =
   | "nitro"
   | "other";
 /** Package manager used to install dependencies */
-export type UpdateHostingNodeJsBuildSettingsV1RequestPackageManager = "npm" | "yarn" | "pnpm";
+export type UpdateHostingNodeJsBuildSettingsV1RequestPackageManager =
+  | "npm"
+  | "yarn"
+  | "pnpm"
+  | "bun";
+/** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). */
+export type UpdateHostingNodeJsBuildSettingsV1RequestRuntime = "node" | "bun";
 export interface UpdateHostingNodeJsBuildSettingsV1Request {
   username: string;
   /** Domain name */
@@ -8769,6 +8791,8 @@ export interface UpdateHostingNodeJsBuildSettingsV1Request {
     | (string & {})
     | null
     | undefined;
+  /** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). */
+  runtime?: UpdateHostingNodeJsBuildSettingsV1RequestRuntime | (string & {}) | null | undefined;
 }
 /** PHP extensions to enable. */
 export type UpdateHostingPHPExtensionsV1RequestEnableList = Array<string>;
@@ -20166,6 +20190,7 @@ function __c131(j: number): any {
           build_script: S.NullOr(S.String),
           entry_file: S.NullOr(S.String),
           package_manager: S.NullOr(S.String),
+          runtime: S.optional(S.NullOr(S.String)),
           source_type: S.NullOr(S.String),
           source_options: S.NullOr(__S(4194, __c131, 2)),
         }),
@@ -20275,6 +20300,7 @@ function __c136(j: number): any {
           build_script: S.NullOr(S.String),
           entry_file: S.NullOr(S.String),
           package_manager: S.NullOr(S.String),
+          runtime: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HostingV1NodeJsStoredBuildSettingsResource" });
   }
@@ -25858,6 +25884,7 @@ function __c355(j: number): any {
           build_script: S.NullOr(S.String),
           entry_file: S.optional(S.NullOr(S.String)),
           package_manager: S.optional(S.NullOr(S.String)),
+          runtime: S.optional(S.NullOr(S.String)),
           source_type: S.String,
           source_options: S.NullOr(__S(11360, __c355, 0)),
         }).pipe(
@@ -26672,6 +26699,7 @@ function __c395(j: number): any {
           build_script: S.optional(S.NullOr(S.String)),
           entry_file: S.optional(S.NullOr(S.String)),
           package_manager: S.optional(S.NullOr(S.String)),
+          runtime: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PUT",
