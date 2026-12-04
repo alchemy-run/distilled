@@ -157,6 +157,8 @@ export interface CreateChannelRequest {
   account_id?: string | undefined;
   /** Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation. */
   customer_user_id?: string | undefined;
+  /** Your own identifier for the channel, for any channel kind. It must be unique among the account's live channels, and it requires an owning account. If a live channel on the account already has it, that channel is returned with status `200`. Another kind of channel with it returns `409`. */
+  external_id?: string | undefined;
   /** Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created. */
   icon?: CreateChannelRequestIcon | undefined;
   /** Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer. */
@@ -274,6 +276,8 @@ export interface Channel {
   /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
   deleted_at: string | null;
   experience_id: string | null;
+  /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
+  external_id: string | null;
   /** The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set. */
   icon: File | null;
   /** Existing public channel ID, preserved across REST and chat clients. */
@@ -330,6 +334,8 @@ export interface ListChannelsRequest {
   support_role?: ListChannelsRequestSupportRole | (string & {}) | undefined;
   /** Filter channels by their owning account, prefixed `biz_`. Applies to private, community and support channels. */
   account_id?: string | undefined;
+  /** Return only the channel with this `external_id`. Requires `account_id`. */
+  external_id?: string | undefined;
   /** Return only channels whose name contains this text. Private and support channels also match a member's username or name. `%` and `_` match literally. */
   query?: string | undefined;
   /** Return only support channels with this resolution. Requires `kind` to be `support` alone. */
@@ -532,6 +538,8 @@ export interface ChatMessage {
   plain_content: string | null;
   poll: ChatMessagePoll | null;
   reaction_counts: ChatMessageReactionCountsList;
+  /** Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message. */
+  reply_count: number;
   /** The replied-to message. Omitted unless `include_replying_to_message=true`. Includes all message fields except `replying_to_message`. `null` when this message is deleted or no same-channel target exists. */
   replying_to_message?: ChatMessage | null | undefined;
   replying_to_message_id: string | null;
@@ -552,6 +560,8 @@ export interface ChannelListItem {
   /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
   deleted_at: string | null;
   experience_id: string | null;
+  /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
+  external_id: string | null;
   /** The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set. */
   icon: File | null;
   /** Existing public channel ID, preserved across REST and chat clients. */
@@ -661,6 +671,8 @@ export interface UpdateChannelRequestModeration {
 export interface UpdateChannelRequest {
   /** Public resource ID. */
   id: string;
+  /** Your own identifier for the channel. It must be unique among the account's live channels. Another channel with it returns `409`. Send `null` to clear it. */
+  external_id?: string | null | undefined;
   /** Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon. */
   icon?: CreateChannelRequestIcon | null | undefined;
   /** Moderation settings, accepted only for community channels. Requires chat moderation permission. Omitted settings are preserved. */
@@ -1044,6 +1056,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          external_id: S.optional(S.NullOr(S.String)),
           icon: S.optional(S.NullOr(__S(352, __c11, 0))),
           moderation: S.optional(__S(224, __c7, 0)),
           name: S.optional(S.NullOr(S.String)),
@@ -1117,6 +1130,7 @@ function __c10(j: number): any {
         S.Struct({
           account_id: S.optional(S.String),
           customer_user_id: S.optional(S.String),
+          external_id: S.optional(S.String),
           icon: S.optional(__S(352, __c11, 0)),
           kind: S.String,
           name: S.optional(S.String),
@@ -1151,6 +1165,7 @@ function __c12(j: number): any {
           created_at: S.String,
           deleted_at: S.NullOr(S.String),
           experience_id: S.NullOr(S.String),
+          external_id: S.NullOr(S.String),
           icon: S.NullOr(__S(451, __c14, 3)),
           id: S.String,
           kind: S.String,
@@ -1294,6 +1309,7 @@ function __c19(j: number): any {
           kind: __S(608, __c19, 0).pipe(T.Query()),
           support_role: S.optional(S.String.pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
+          external_id: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           awaiting_reply: S.optional(S.Boolean.pipe(T.Query())),
@@ -1470,6 +1486,7 @@ function __c19(j: number): any {
           plain_content: S.NullOr(S.String),
           poll: S.NullOr(__S(627, __c19, 19)),
           reaction_counts: __S(629, __c19, 21),
+          reply_count: S.Number,
           replying_to_message: S.optional(S.NullOr(__S(630, __c19, 22))),
           replying_to_message_id: S.NullOr(S.String),
           replying_to_user_id: S.NullOr(S.String),
@@ -1487,6 +1504,7 @@ function __c19(j: number): any {
           created_at: S.String,
           deleted_at: S.NullOr(S.String),
           experience_id: S.NullOr(S.String),
+          external_id: S.NullOr(S.String),
           icon: S.NullOr(__S(451, __c14, 3)),
           id: S.String,
           kind: S.String,

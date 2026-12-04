@@ -24,7 +24,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2";
+export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2" | "TUNNEL_TYPE_H3";
 export interface StartTunnelRequest {
   port?: number | undefined;
   unencrypted?: boolean | undefined;

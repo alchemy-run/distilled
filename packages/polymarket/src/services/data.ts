@@ -882,6 +882,53 @@ export interface GetResolutionsRequest {
 }
 /** Per-outcome payout in micro-USDC per share, `[outcome0, outcome1]`; present on resolved condition-keyed rows. */
 export type EnvelopeVecResolutionDataItemPayoutsList = Array<number>;
+/** A dispute on the current UMA request cycle. */
+export interface ResolutionUmaDispute {
+  /** When the dispute was raised, RFC3339 UTC. */
+  disputed_at: string;
+  /** Address that disputed. */
+  disputer: string;
+  /** Log index of the dispute within its transaction. */
+  log_index: number;
+  /** Transaction of the dispute. */
+  transaction_hash: string;
+}
+/** A proposal on the current UMA request cycle. */
+export interface ResolutionUmaProposal {
+  /** End of the proposal's challenge window, RFC3339 UTC. */
+  expires_at: string;
+  /** Log index of the proposal within its transaction. */
+  log_index: number;
+  /** Proposed price as a numeric string (1e18 scale). */
+  price: string;
+  /** When the proposal was made, RFC3339 UTC. */
+  proposed_at: string;
+  /** Address that proposed. */
+  proposer: string;
+  /** Transaction of the proposal. */
+  transaction_hash: string;
+}
+/** The UMA request behind a native V2 market. Each dispute starts a new request cycle; `proposal` and `dispute` describe the current cycle only, while the counts span every cycle. */
+export interface ResolutionUma {
+  /** Current request cycle, 1-based. */
+  cycle: number;
+  dispute?: ResolutionUmaDispute | null | undefined;
+  /** Disputes raised across every cycle. */
+  dispute_count: number;
+  proposal?: ResolutionUmaProposal | null | undefined;
+  /** Proposals made across every cycle. */
+  proposal_count: number;
+  /** Log index of that request within its transaction. */
+  request_log_index?: number | null | undefined;
+  /** Transaction of the current cycle's UMA price request. */
+  request_transaction_hash?: string | null | undefined;
+  /** When the current cycle was requested, RFC3339 UTC. */
+  requested_at: string;
+  /** Price UMA settled on as a numeric string (1e18 scale); present when `state` is `settled`. */
+  settled_price?: string | null | undefined;
+  /** `requested` (awaiting a proposal), `proposed` (a proposal in or past its challenge window), `disputed` (the current cycle's proposal went to a UMA vote) or `settled` (UMA returned a price to the market). */
+  state: string;
+}
 /** One non-paginated `/v2/resolutions` row. UMA lifecycle rows populate the numeric-string price fields; direct question lookups omit `condition_id`, while condition/event lookups retain both the selected condition and backing UMA question. Native V2 and terminal CTF rows populate condition lifecycle, payout, provenance, and finality fields where those sources provide them. */
 export interface EnvelopeVecResolutionDataItem {
   /** Condition id the row answers for; absent on question-keyed rows. */
@@ -904,7 +951,7 @@ export interface EnvelopeVecResolutionDataItem {
   price?: string | null | undefined;
   /** Price of the first proposal as a numeric string; `69` means unset. Present on question-keyed rows only. */
   proposed_price?: string | null | undefined;
-  /** UMA question id serving the row; absent on condition-keyed rows. */
+  /** UMA question id serving the row. On a native V2 market resolved through UMA it is keccak256 of the request rules: shown for linking to UMA, not accepted by the `question_id` filter (query those markets by condition or event). Absent on other condition-keyed rows. */
   question_id?: string | null | undefined;
   /** Reporter family that resolved it: UMA_OO, CHAINLINK or EOA. */
   reporter?: string | null | undefined;
@@ -922,6 +969,7 @@ export interface EnvelopeVecResolutionDataItem {
   status: string;
   /** Transaction of the latest lifecycle event; empty on condition-keyed rows without one. */
   transaction_hash: string;
+  uma?: ResolutionUma | null | undefined;
   /** Whether arbitration was triggered on the request. */
   was_arbitrated?: boolean | null | undefined;
   /** Whether the resolution was disputed at any point. */
@@ -1528,7 +1576,7 @@ export const getResolutions: API.OperationMethod<
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetResolutionsRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<EnvelopeVecResolution>,
+  output: __S(119, __c7, 7) as any as S.Schema<EnvelopeVecResolution>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: DataProtocol,
@@ -1983,6 +2031,41 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          disputed_at: S.String,
+          disputer: S.String,
+          log_index: S.Number,
+          transaction_hash: S.String,
+        }),
+      ).annotate({ identifier: "ResolutionUmaDispute" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expires_at: S.String,
+          log_index: S.Number,
+          price: S.String,
+          proposed_at: S.String,
+          proposer: S.String,
+          transaction_hash: S.String,
+        }),
+      ).annotate({ identifier: "ResolutionUmaProposal" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cycle: S.Number,
+          dispute: S.optional(S.NullOr(__S(114, __c7, 2))),
+          dispute_count: S.Number,
+          proposal: S.optional(S.NullOr(__S(115, __c7, 3))),
+          proposal_count: S.Number,
+          request_log_index: S.optional(S.NullOr(S.Number)),
+          request_transaction_hash: S.optional(S.NullOr(S.String)),
+          requested_at: S.String,
+          settled_price: S.optional(S.NullOr(S.String)),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "ResolutionUma" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           condition_id: S.optional(S.NullOr(S.String)),
           expected_settlement_time: S.optional(S.NullOr(S.String)),
           extended_review: S.Boolean,
@@ -2002,16 +2085,17 @@ function __c7(j: number): any {
           settlement_time_basis: S.optional(S.NullOr(S.String)),
           status: S.String,
           transaction_hash: S.String,
+          uma: S.optional(S.NullOr(__S(116, __c7, 4))),
           was_arbitrated: S.optional(S.NullOr(S.Boolean)),
           was_disputed: S.Boolean,
         }),
       ).annotate({ identifier: "EnvelopeVecResolutionDataItem" });
-    case 3:
-      return S.Array(__S(114, __c7, 2));
-    case 4:
+    case 6:
+      return S.Array(__S(117, __c7, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(115, __c7, 3),
+          data: __S(118, __c7, 6),
         }),
       ).annotate({ identifier: "EnvelopeVecResolution" });
   }

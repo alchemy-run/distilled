@@ -442,11 +442,19 @@ export interface ConsumersCreateResultHTTPPull {
 export type ConsumersCreateResult = ConsumersCreateResultWorker | ConsumersCreateResultHTTPPull;
 export type CreateConsumerResponse = ConsumersCreateResult;
 export type CreateRequestJurisdiction = "eu" | "us" | "fedramp";
+export interface CreateRequestSettings {
+  /** Number of seconds to delay delivery of all messages to consumers. */
+  deliveryDelay?: number | undefined;
+  /** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan. */
+  messageRetentionPeriod?: number | undefined;
+}
 export interface CreateQueueRequest {
   /** A Resource identifier. */
   accountId: string;
   queueName: string;
   jurisdiction?: CreateRequestJurisdiction | (string & {}) | undefined;
+  /** Optional delivery and message retention settings for the new queue. */
+  settings?: CreateRequestSettings | undefined;
 }
 export type CreateResponseConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
 export type CreateResponseConsumersItemWorkerType = "worker";
@@ -1983,8 +1991,8 @@ export const createQueue: API.OperationMethod<
   CreateQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateQueueRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<CreateQueueResponse>,
+  input: __S(49, __c6, 1) as any as S.Schema<CreateQueueRequest>,
+  output: __S(54, __c6, 6) as any as S.Schema<CreateQueueResponse>,
   errors: [QueueAlreadyExists, InvalidQueueName, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2633,14 +2641,22 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          deliveryDelay: S.optional(S.Number.pipe(T.Body("delivery_delay"))),
+          messageRetentionPeriod: S.optional(S.Number.pipe(T.Body("message_retention_period"))),
+        }),
+      ).annotate({ identifier: "CreateRequestSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueName: S.String.pipe(T.Body("queue_name")),
           jurisdiction: S.optional(S.String),
+          settings: S.optional(__S(48, __c6, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/queues", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateQueueRequest" });
-    case 1:
+    case 2:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
           [
@@ -2658,9 +2674,9 @@ function __c6(j: number): any {
           { key: "type", values: ["worker", "http_pull"] },
         ),
       );
-    case 2:
-      return S.Array(__S(49, __c6, 1));
     case 3:
+      return S.Array(__S(50, __c6, 2));
+    case 4:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
           [
@@ -2670,17 +2686,17 @@ function __c6(j: number): any {
           { key: "type", values: ["worker", "r2_bucket"] },
         ),
       );
-    case 4:
-      return S.Array(__S(51, __c6, 3));
     case 5:
+      return S.Array(__S(52, __c6, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          consumers: S.optional(S.NullOr(__S(50, __c6, 2))),
+          consumers: S.optional(S.NullOr(__S(51, __c6, 3))),
           consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(52, __c6, 4))),
+          producers: S.optional(S.NullOr(__S(53, __c6, 5))),
           producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
           queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
           queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),

@@ -2074,6 +2074,8 @@ export interface CreateGranularDriveRestoreArtifactsRequest {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | (string & {}) | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -2100,6 +2102,8 @@ export interface CreateGranularDriveRestoreArtifactsResponse {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -2178,6 +2182,8 @@ export interface CreateGranularSiteRestoreArtifactsRequest {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | (string & {}) | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -2204,6 +2210,8 @@ export interface CreateGranularSiteRestoreArtifactsResponse {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -6680,6 +6688,8 @@ export interface GetGranularDriveRestoreArtifactsResponse {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -6796,6 +6806,8 @@ export interface GetGranularSiteRestoreArtifactsResponse {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -10970,6 +10982,8 @@ export interface GranularDriveRestoreArtifact {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -11085,6 +11099,8 @@ export interface GranularSiteRestoreArtifact {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -14543,6 +14559,8 @@ export interface UpdateGranularDriveRestoreArtifactsRequest {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | (string & {}) | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -14569,6 +14587,8 @@ export interface UpdateGranularDriveRestoreArtifactsResponse {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -14651,6 +14671,8 @@ export interface UpdateGranularSiteRestoreArtifactsRequest {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | (string & {}) | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -14677,6 +14699,8 @@ export interface UpdateGranularSiteRestoreArtifactsResponse {
   browseSessionId?: string | null | undefined;
   /** Date time when the artifact's restoration completes. */
   completionDateTime?: string | null | undefined;
+  /** The restoration destination. The possible values are: new, inPlace, unknownFutureValue. Nullable. Use inPlace to restore to the original location. */
+  destinationType?: DestinationType | null | undefined;
   /** Contains error details if the restoration fails or completes with an error. */
   error?: PublicError | null | undefined;
   /** The unique identifier for the restored artifact. */
@@ -35380,6 +35404,7 @@ function __c387(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           browseSessionId: S.optional(S.NullOr(S.String)),
           completionDateTime: S.optional(S.NullOr(S.String)),
+          destinationType: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(2067, __c129, 3))),
           restoredItemKey: S.optional(S.NullOr(S.String)),
           restoredItemPath: S.optional(S.NullOr(S.String)),
@@ -35408,6 +35433,7 @@ function __c388(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           browseSessionId: S.optional(S.NullOr(S.String)),
           completionDateTime: S.optional(S.NullOr(S.String)),
+          destinationType: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(2067, __c129, 3))),
           restoredItemKey: S.optional(S.NullOr(S.String)),
           restoredItemPath: S.optional(S.NullOr(S.String)),
@@ -36007,6 +36033,7 @@ function __c415(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           browseSessionId: S.optional(S.NullOr(S.String)),
           completionDateTime: S.optional(S.NullOr(S.String)),
+          destinationType: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(2067, __c129, 3))),
           restoredItemKey: S.optional(S.NullOr(S.String)),
           restoredItemPath: S.optional(S.NullOr(S.String)),
@@ -36035,6 +36062,7 @@ function __c416(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           browseSessionId: S.optional(S.NullOr(S.String)),
           completionDateTime: S.optional(S.NullOr(S.String)),
+          destinationType: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(2067, __c129, 3))),
           restoredItemKey: S.optional(S.NullOr(S.String)),
           restoredItemPath: S.optional(S.NullOr(S.String)),
@@ -36882,6 +36910,7 @@ function __c444(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           browseSessionId: S.optional(S.NullOr(S.String)),
           completionDateTime: S.optional(S.NullOr(S.String)),
+          destinationType: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(2067, __c129, 3))),
           restoredItemKey: S.optional(S.NullOr(S.String)),
           restoredItemPath: S.optional(S.NullOr(S.String)),
@@ -36940,6 +36969,7 @@ function __c446(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           browseSessionId: S.optional(S.NullOr(S.String)),
           completionDateTime: S.optional(S.NullOr(S.String)),
+          destinationType: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(2067, __c129, 3))),
           restoredItemKey: S.optional(S.NullOr(S.String)),
           restoredItemPath: S.optional(S.NullOr(S.String)),

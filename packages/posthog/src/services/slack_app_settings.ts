@@ -145,7 +145,7 @@ export interface SlackAppSettings2 {
   integration_id: number;
   /** Name of the Slack workspace, as Slack sent it at install time. */
   slack_workspace_name: string | null;
-  /** Whether this person can change workspace settings: the person who installed Slack, or a project admin. */
+  /** Whether this person can change workspace settings: the person who last connected Slack, a Slack admin or owner they linked, or a project admin. */
   can_edit_workspace: boolean;
   /** Settings for everyone in the Slack workspace. */
   workspace: SlackAppWorkspaceSettings;
@@ -157,8 +157,8 @@ export interface GetSlackAppSettingsChannelRequest {
   project_id: string;
   id: string;
 }
-/** * `ask` - Asks before answering * `never` - Only answers @-mentions */
-export type SlackChannelQuestionModeEnum = "ask" | "never";
+/** * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
+export type SlackChannelQuestionModeEnum = "auto" | "ask" | "never";
 export interface SlackAppChannelSettings {
   /** Slack channel ID. */
   slack_channel_id: string;
@@ -166,12 +166,18 @@ export interface SlackAppChannelSettings {
   default_integration_id: number | null;
   /** Repository, as owner/name, that tasks started in this channel use. Null inherits. */
   default_repository: string | null;
-  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. A channel only makes it stricter. * `ask` - Asks before answering * `never` - Only answers @-mentions */
+  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. Any other value replaces each person's mode. Only project admins can change it. * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
   untagged_question_mode: SlackChannelQuestionModeEnum | null;
+  /** Instructions that the agent gets with every task started in this channel. Null when none are set. */
+  task_instructions: string | null;
   /** First name of the person who last changed this channel's settings. Null when unknown. */
   updated_by_name: string | null;
   /** When this channel's settings last changed. */
   updated_at: string | null;
+  /** When someone in this channel approved PostHog to answer in it. Only externally shared channels need approval. Null when nobody approved it. */
+  approved_at: string | null;
+  /** First name of the person who approved PostHog in this channel. Null when nobody approved it or the name is unknown. */
+  approved_by_name: string | null;
 }
 /** Channels that this install's organization gave at least one setting. */
 export type SlackAppChannelSettingsListChannelsList = Array<SlackAppChannelSettings>;
@@ -201,8 +207,10 @@ export interface UpdateSlackAppSettingsChannelRequest {
   default_integration_id: number | null;
   /** Repository as owner/name. Null inherits. */
   default_repository: string | null;
-  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. A channel only makes it stricter. * `ask` - Asks before answering * `never` - Only answers @-mentions */
+  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. Any other value replaces each person's mode. Only project admins can change it. * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
   untagged_question_mode: SlackChannelQuestionModeEnum | (string & {}) | null;
+  /** Instructions that the agent gets with every task started in this channel, such as where the code lives or how to format answers. They do not override the request or each person's own instructions. Null or blank removes them. */
+  task_instructions?: string | null | undefined;
 }
 export interface UpdateSlackAppSettingsPersonalPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -491,8 +499,11 @@ function __c3(j: number): any {
           default_integration_id: S.NullOr(S.Number),
           default_repository: S.NullOr(S.String),
           untagged_question_mode: S.NullOr(S.String),
+          task_instructions: S.NullOr(S.String),
           updated_by_name: S.NullOr(S.String),
           updated_at: S.NullOr(S.String),
+          approved_at: S.NullOr(S.String),
+          approved_by_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SlackAppChannelSettings" });
   }
@@ -534,6 +545,7 @@ function __c5(j: number): any {
           default_integration_id: S.NullOr(S.Number),
           default_repository: S.NullOr(S.String),
           untagged_question_mode: S.NullOr(S.String),
+          task_instructions: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PUT",

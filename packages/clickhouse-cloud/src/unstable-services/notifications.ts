@@ -58,12 +58,14 @@ export interface NotificationSetting {
   /** Whether the member receives this notification on this channel for this resource. One of 'enabled', 'disabled'. */
   effect: string;
 }
+/** List of results. */
 export type ListMemberNotificationSettingsResponseResultList = Array<NotificationSetting>;
 export interface ListMemberNotificationSettingsResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListMemberNotificationSettingsResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;
@@ -110,12 +112,14 @@ export interface Notification {
   /** Human-readable body as plain text, with any links written as "label (url)". */
   description: string;
 }
+/** List of results. */
 export type ListNotificationsResponseResultList = Array<Notification>;
 export interface ListNotificationsResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListNotificationsResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;
@@ -146,6 +150,7 @@ export interface NotificationType {
   /** False when the caller lacks the permission this type requires. The type is still returned, just flagged. */
   isAvailable: boolean;
 }
+/** List of results. */
 export type ListNotificationTypesResponseBodyList = Array<NotificationType>;
 export type ListNotificationTypesResponse = ListNotificationTypesResponseBodyList;
 /** Notification types the rule applies to, named as in [List notification types](#tag/Notifications/operation/notificationTypesGetList). */

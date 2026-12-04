@@ -590,6 +590,8 @@ export interface CreateCanvaseRequest {
   /** Canvas template identifier. */
   template_id?: string | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -608,6 +610,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -669,7 +673,7 @@ export type CanvasSourceDraftResponseDiagnosticsList = Array<CanvasDiagnostic>;
 export type CanvasCapabilityWideningInsightsAddedList = Array<string>;
 /** Event names the draft newly declares it may capture. */
 export type CanvasCapabilityWideningCaptureEventsAddedList = Array<string>;
-/** Network origins the draft newly declares it may reach. */
+/** Network origins the draft newly declares. Declared origins are listed but not granted. */
 export type CanvasCapabilityWideningNetworkOriginsAddedList = Array<string>;
 /** State scopes (user, shared) the draft newly declares for ph.state. */
 export type CanvasCapabilityWideningStateScopesAddedList = Array<string>;
@@ -691,7 +695,7 @@ export interface CanvasCapabilityWidening {
   inline_queries_enabled: boolean;
   /** True when the draft enables requests to the canvas's authoring agent and the current head does not. */
   agent_requests_enabled: boolean;
-  /** Network origins the draft newly declares it may reach. */
+  /** Network origins the draft newly declares. Declared origins are listed but not granted. */
   network_origins_added: CanvasCapabilityWideningNetworkOriginsAddedList;
   /** State scopes (user, shared) the draft newly declares for ph.state. */
   state_scopes_added: CanvasCapabilityWideningStateScopesAddedList;
@@ -2125,6 +2129,7 @@ function __c7(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

@@ -740,7 +740,8 @@ export type ListPartnerBusinessEarningsRequestIncomeSourceItem =
   | "onboarding_reward"
   | "partner_reward"
   | "verified_partner_referral_payback"
-  | "commission_advance";
+  | "commission_advance"
+  | "invest";
 export type ListPartnerBusinessEarningsRequestIncomeSourceList = Array<
   ListPartnerBusinessEarningsRequestIncomeSourceItem | (string & {})
 >;
@@ -808,7 +809,8 @@ export type ListPartnerBusinessEarningsResponseDataItemIncomeSource =
   | "onboarding_reward"
   | "partner_reward"
   | "verified_partner_referral_payback"
-  | "commission_advance";
+  | "commission_advance"
+  | "invest";
 export type ListPartnerBusinessEarningsResponseDataItemObject = "partner_business_earning";
 export interface ListPartnerBusinessEarningsResponseDataItemProduct {
   id: string;
@@ -884,7 +886,8 @@ export type ListPartnerBusinessEarningsResponseDataItemResourceCase6IncomeSource
   | "onboarding_reward"
   | "partner_reward"
   | "verified_partner_referral_payback"
-  | "commission_advance";
+  | "commission_advance"
+  | "invest";
 export type ListPartnerBusinessEarningsResponseDataItemResourceCase6Object = "commission";
 export interface ListPartnerBusinessEarningsResponseDataItemResourceCase6 {
   created_at: string;
@@ -974,6 +977,7 @@ export type ListPartnerBusinessesRequestOrder =
   | "earnings_usd";
 export type ListPartnerBusinessesRequestDirection = "asc" | "desc";
 export type ListPartnerBusinessesRequestTier = "first" | "second" | "blueprint";
+export type ListPartnerBusinessesRequestEarningPartnerIdsList = Array<string>;
 export interface ListPartnerBusinessesRequest {
   /** List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart. */
   referring_account_id?: string | undefined;
@@ -1017,6 +1021,8 @@ export interface ListPartnerBusinessesRequest {
   business_prefix_query?: string | undefined;
   /** Only the referrals this team member made, plus the ones they were added to as a deal participant. User ID, prefixed `user_`. Requires `referring_account_id`. */
   earning_partner_id?: string | undefined;
+  /** Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`. */
+  earning_partner_ids?: ListPartnerBusinessesRequestEarningPartnerIdsList | undefined;
 }
 /** Referred account. */
 export type ListPartnerBusinessesResponseDataItemAccount =
@@ -1647,30 +1653,31 @@ function __c3(j: number): any {
           tier: S.optional(S.String.pipe(T.Query())),
           business_prefix_query: S.optional(S.String.pipe(T.Query())),
           earning_partner_id: S.optional(S.String.pipe(T.Query())),
+          earning_partner_ids: S.optional(__S(256, __c16, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/partners/businesses", code: 200 })),
       ).annotate({ identifier: "ListPartnerBusinessesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(__S(240, __c15, 0)),
-          blueprint_partner: S.NullOr(__S(256, __c16, 0)),
+          blueprint_partner: S.NullOr(__S(257, __c16, 1)),
           commission_advance: S.optional(S.NullOr(__S(144, __c9, 0))),
           commission_advance_projections_allowed: S.optional(S.Boolean),
           created_at: S.String,
           deal_closed_reason: S.NullOr(S.String),
-          earnings_usd: __S(257, __c16, 1),
-          first_tier_partner: S.NullOr(__S(256, __c16, 0)),
+          earnings_usd: __S(258, __c16, 2),
+          first_tier_partner: S.NullOr(__S(257, __c16, 1)),
           id: S.String,
           my_partner_tier: S.String,
           object: S.String,
-          owner: S.NullOr(__S(258, __c16, 2)),
-          payout_percentages: __S(259, __c16, 3),
+          owner: S.NullOr(__S(259, __c16, 3)),
+          payout_percentages: __S(260, __c16, 4),
           referral_expires_at: S.NullOr(S.String),
           referral_started_at: S.NullOr(S.String),
           referring_business: S.optional(S.NullOr(__S(240, __c15, 0))),
-          second_tier_partner: S.NullOr(__S(256, __c16, 0)),
+          second_tier_partner: S.NullOr(__S(257, __c16, 1)),
           status: S.String,
-          volume_usd: __S(260, __c16, 4),
+          volume_usd: __S(261, __c16, 5),
         }),
       ).annotate({ identifier: "ListPartnerBusinessesResponseDataItem" });
     case 2:
@@ -1712,27 +1719,27 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(278, __c17, 6)),
-          blueprint_partner: S.NullOr(__S(256, __c16, 0)),
+          account: S.NullOr(__S(277, __c17, 5)),
+          blueprint_partner: S.NullOr(__S(257, __c16, 1)),
           commission_advance: S.optional(S.NullOr(__S(144, __c9, 0))),
           commission_advance_projections_allowed: S.optional(S.Boolean),
           created_at: S.String,
           deal_closed_reason: S.NullOr(S.String),
-          earnings_usd: __S(257, __c16, 1),
-          first_tier_partner: S.NullOr(__S(256, __c16, 0)),
+          earnings_usd: __S(258, __c16, 2),
+          first_tier_partner: S.NullOr(__S(257, __c16, 1)),
           id: S.String,
           my_partner_tier: S.String,
-          my_payout_percentages: S.NullOr(__S(279, __c17, 7)),
+          my_payout_percentages: S.NullOr(__S(278, __c17, 6)),
           object: S.String,
-          owner: S.NullOr(__S(258, __c16, 2)),
-          payout_percentages: __S(259, __c16, 3),
-          pending_owner_invites: S.optional(__S(281, __c17, 9)),
+          owner: S.NullOr(__S(259, __c16, 3)),
+          payout_percentages: __S(260, __c16, 4),
+          pending_owner_invites: S.optional(__S(280, __c17, 8)),
           referral_expires_at: S.NullOr(S.String),
           referral_started_at: S.NullOr(S.String),
           referring_business: S.optional(S.NullOr(__S(240, __c15, 0))),
-          second_tier_partner: S.NullOr(__S(256, __c16, 0)),
+          second_tier_partner: S.NullOr(__S(257, __c16, 1)),
           status: S.String,
-          volume_usd: __S(260, __c16, 4),
+          volume_usd: __S(261, __c16, 5),
         }),
       ).annotate({ identifier: "ResendPartnerBusinessInviteResponse" });
   }
@@ -1960,8 +1967,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(278, __c17, 6)),
-          blueprint_partner: S.NullOr(__S(256, __c16, 0)),
+          account: S.NullOr(__S(277, __c17, 5)),
+          blueprint_partner: S.NullOr(__S(257, __c16, 1)),
           can_edit_fees: S.Boolean,
           commission_advance: S.optional(S.NullOr(__S(144, __c9, 0))),
           commission_advance_cap: S.optional(__S(128, __c8, 0)),
@@ -1969,22 +1976,22 @@ function __c14(j: number): any {
           commission_advance_rate: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           deal_closed_reason: S.NullOr(S.String),
-          earnings_usd: __S(257, __c16, 1),
+          earnings_usd: __S(258, __c16, 2),
           estimated_commission_rate: S.NullOr(S.String),
-          first_tier_partner: S.NullOr(__S(256, __c16, 0)),
+          first_tier_partner: S.NullOr(__S(257, __c16, 1)),
           id: S.String,
           my_partner_tier: S.String,
-          my_payout_percentages: S.NullOr(__S(279, __c17, 7)),
+          my_payout_percentages: S.NullOr(__S(278, __c17, 6)),
           object: S.String,
-          owner: S.NullOr(__S(258, __c16, 2)),
-          payout_percentages: __S(259, __c16, 3),
-          pending_owner_invites: S.optional(__S(281, __c17, 9)),
+          owner: S.NullOr(__S(259, __c16, 3)),
+          payout_percentages: __S(260, __c16, 4),
+          pending_owner_invites: S.optional(__S(280, __c17, 8)),
           referral_expires_at: S.NullOr(S.String),
           referral_started_at: S.NullOr(S.String),
           referring_business: S.optional(S.NullOr(__S(240, __c15, 0))),
-          second_tier_partner: S.NullOr(__S(256, __c16, 0)),
+          second_tier_partner: S.NullOr(__S(257, __c16, 1)),
           status: S.String,
-          volume_usd: __S(260, __c16, 4),
+          volume_usd: __S(261, __c16, 5),
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponse" });
   }
@@ -2005,6 +2012,8 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -2013,7 +2022,7 @@ function __c16(j: number): any {
           username: S.String,
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponseBlueprintPartner" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           completed: S.String,
@@ -2021,7 +2030,7 @@ function __c16(j: number): any {
           total: S.String,
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponseEarningsUsd" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           email: S.NullOr(S.String),
@@ -2031,7 +2040,7 @@ function __c16(j: number): any {
           username: S.String,
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponseOwner" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           ad_spend: S.NullOr(S.Number),
@@ -2041,7 +2050,7 @@ function __c16(j: number): any {
           withdrawal: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponsePayoutPercentages" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           attributed: S.String,
@@ -2072,12 +2081,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "AccountCapabilities" });
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          blocked_capabilities: __S(273, __c17, 1),
+          blocked_capabilities: __S(256, __c16, 0),
           cta: S.String,
           cta_label: S.String,
           description: S.String,
@@ -2088,13 +2095,13 @@ function __c17(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "AccountRecommendedAction" });
+    case 2:
+      return S.Array(__S(273, __c17, 1));
     case 3:
-      return S.Array(__S(274, __c17, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          blocked_capabilities: __S(273, __c17, 1),
+          blocked_capabilities: __S(256, __c16, 0),
           cta: S.NullOr(S.String),
           cta_label: S.String,
           description: S.String,
@@ -2103,21 +2110,21 @@ function __c17(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "AccountRequiredAction" });
+    case 4:
+      return S.Array(__S(275, __c17, 3));
     case 5:
-      return S.Array(__S(276, __c17, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           capabilities: S.NullOr(__S(272, __c17, 0)),
           id: S.String,
           logo_url: S.NullOr(S.String),
-          recommended_actions: S.NullOr(__S(275, __c17, 3)),
-          required_actions: S.NullOr(__S(277, __c17, 5)),
+          recommended_actions: S.NullOr(__S(274, __c17, 2)),
+          required_actions: S.NullOr(__S(276, __c17, 4)),
           route: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponseAccount" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           ad_spend: S.NullOr(S.Number),
@@ -2127,15 +2134,15 @@ function __c17(j: number): any {
           withdrawal: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponseMyPayoutPercentages" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           id: S.String,
         }),
       ).annotate({ identifier: "GetPartnerBusinessResponsePendingOwnerInvitesItem" });
-    case 9:
-      return S.Array(__S(280, __c17, 8));
+    case 8:
+      return S.Array(__S(279, __c17, 7));
   }
 }
 function __c18(j: number): any {

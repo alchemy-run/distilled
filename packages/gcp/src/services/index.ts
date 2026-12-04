@@ -325,7 +325,6 @@ export * as vault_v1 from "./vault_v1.ts";
 export * as verifiedaccess_v1 from "./verifiedaccess_v1.ts";
 export * as verifiedaccess_v2 from "./verifiedaccess_v2.ts";
 export * as versionhistory_v1 from "./versionhistory_v1.ts";
-export * as videointelligence_v1 from "./videointelligence_v1.ts";
 export * as vision_v1 from "./vision_v1.ts";
 export * as vmmigration_v1 from "./vmmigration_v1.ts";
 export * as vmwareengine_v1 from "./vmwareengine_v1.ts";

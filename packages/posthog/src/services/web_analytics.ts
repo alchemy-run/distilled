@@ -1006,6 +1006,24 @@ export interface AEORankedPage {
 }
 /** The 20 pages the engines cited most in the window, most cited first. */
 export type AEOPromptSetRankingsTopPagesList = Array<AEORankedPage>;
+export interface AEORankedTopicBrand {
+  /** The prompt topic the checks ran with. Spellings that differ only in letter case are one topic. Empty for prompts with no topic. */
+  topic: string;
+  /** The brand's registrable domain, matching a row in 'brands'. */
+  domain: string;
+  /** Answered checks in the current window for this topic: the denominator of 'visibility'. */
+  answers: number;
+  /** Of those, the answers that named the brand or cited its domain. */
+  answers_mentioning: number;
+  /** Share (0-1) of the topic's answers that named the brand or cited its domain. */
+  visibility: number | null;
+  /** Answers whose text names the brand: the base of 'average_place'. */
+  answers_placed: number;
+  /** Average mention order of the brand in the answers whose text names it, counting only the ranked brands: 1 means it was named before every other ranked brand. Lower is better. Null when no answer names it in its text. */
+  average_place: number | null;
+}
+/** Visibility and mention order per topic and ranked brand in the current window: a cell for every topic with answers and every brand in 'brands'. Topics are ordered by name, with the prompts that have no topic last. */
+export type AEOPromptSetRankingsTopicBrandsList = Array<AEORankedTopicBrand>;
 export interface AEOPromptSetRankings {
   /** The project's brand and up to 10 competitors, most visible first. Competitors are the ones confirmed in the brand catalog, matched by name and aliases. Until any are confirmed, they are the competitors setup suggested, and without those the brands behind the domains the engines cite most, leaving out the project's own brand on any domain and a fixed list of review sites, forums and social networks, and a common-word domain name can over-count. */
   brands: AEOPromptSetRankingsBrandsList;
@@ -1015,6 +1033,8 @@ export interface AEOPromptSetRankings {
   top_domains: AEOPromptSetRankingsTopDomainsList;
   /** The 20 pages the engines cited most in the window, most cited first. */
   top_pages: AEOPromptSetRankingsTopPagesList;
+  /** Visibility and mention order per topic and ranked brand in the current window: a cell for every topic with answers and every brand in 'brands'. Topics are ordered by name, with the prompts that have no topic last. */
+  topic_brands: AEOPromptSetRankingsTopicBrandsList;
   /** Length of each window in days. */
   days: number;
   /** First day of the current window, in the project's timezone. */
@@ -1140,6 +1160,71 @@ export interface AeoPromptsSuggestRequest {
   count?: number | undefined;
 }
 export interface AeoPromptsSuggestResponse {}
+export type AeoPromptsTopicBrandPromptsRequestBranded = "all" | "branded" | "non_branded";
+export interface AeoPromptsTopicBrandPromptsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Registrable domain of a brand in the rankings' 'brands', for example 'example.com'. */
+  brand: string;
+  /** The topic whose prompts to list, as in the rankings' 'topic_brands'. Empty for prompts with no topic. */
+  brand_topic: string;
+  /** Which checks to count, by the prompt as it ran: 'all' (default), 'branded' (the prompt names the brand) or 'non_branded'. Every count, the window before included, uses the same checks. Use 'non_branded' to judge visibility, since a prompt that names the brand almost always gets an answer that mentions it. A prompt is branded when its text names the brand: the registrable name of a target domain as a word, case ignored, so 'example' and 'example.com' both name example.com. Branded prompts almost always get answers that mention the brand. * `all` - All * `branded` - Branded * `non_branded` - Non-branded */
+  branded?: AeoPromptsTopicBrandPromptsRequestBranded | (string & {}) | undefined;
+  /** Count only the checks of prompts that aren't archived. Setup's first results use it, so the answers to prompts archived by a reset don't count. */
+  current_prompts?: boolean | undefined;
+  /** First day of the window. Takes a date such as '2026-11-01' or a relative day such as '-30d' (30 days ago), '-2w', 'mStart' (first day of this month) or 'yStart'. Days are whole days in the project's timezone. Default '-30d'. The window from date_from to date_to can cover at most 91 days. */
+  date_from?: string | undefined;
+  /** Last day of the window, included. Takes a date such as '2026-11-01' or a relative day such as '-30d' (30 days ago), '-2w', 'mStart' (first day of this month) or 'yStart'. Days are whole days in the project's timezone. Default today. A later day is read as today. */
+  date_to?: string | undefined;
+  /** Only count checks from this answer engine, for example 'claude-web-search'. Omit to count every engine. */
+  engine?: string | undefined;
+  /** Only count checks that ran with this prompt topic. A prompt moved to another topic keeps its past checks under the old one. An empty value counts the checks of prompts that had no topic. Omit to count every topic. */
+  topic?: string | undefined;
+}
+export interface AEOTopicBrandPrompt {
+  /** ID of the tracked prompt. */
+  prompt_id: string;
+  /** The prompt's current text. */
+  prompt: string;
+  /** Answered checks of the prompt in the window, under this topic. */
+  answers: number;
+  /** Answers that named the project's brand or cited its site. */
+  target_answers_mentioning: number;
+  /** Share (0-1) of the answers that named the project's brand or cited its site. */
+  target_visibility: number | null;
+  /** The project's average mention order. Average mention order of the brand in the answers whose text names it, counting only the ranked brands: 1 means it was named before every other ranked brand. Lower is better. Null when no answer names it in its text. */
+  target_average_place: number | null;
+  /** Answers that named the compared brand or cited its domain. */
+  brand_answers_mentioning: number;
+  /** Share (0-1) of the answers that named the compared brand or cited its domain. */
+  brand_visibility: number | null;
+  /** The compared brand's average mention order. Average mention order of the brand in the answers whose text names it, counting only the ranked brands: 1 means it was named before every other ranked brand. Lower is better. Null when no answer names it in its text. */
+  brand_average_place: number | null;
+}
+/** Every prompt with answers under the topic, the ones naming the compared brand most first. */
+export type AEOPromptSetTopicBrandPromptsPromptsList = Array<AEOTopicBrandPrompt>;
+export interface AEOPromptSetTopicBrandPrompts {
+  /** Every prompt with answers under the topic, the ones naming the compared brand most first. */
+  prompts: AEOPromptSetTopicBrandPromptsPromptsList;
+  /** Length of the window in days. */
+  days: number;
+  /** First day of the window, in the project's timezone. */
+  window_from: string;
+  /** Last day of the window, in the project's timezone. */
+  window_to: string;
+  /** Which checks every count covers: 'all', 'branded' or 'non_branded' prompts, as requested. * `all` - All * `branded` - Branded * `non_branded` - Non-branded */
+  branded: BrandedSegmentEnum;
+  /** The answer engine every count covers, as requested. Null when every engine counts. */
+  engine: string | null;
+  /** The topic the prompts ran with, as requested. Empty for prompts with no topic. */
+  topic: string;
+  /** The compared brand's registrable domain, as requested. */
+  domain: string;
+  /** The compared brand's name, as in the rankings. */
+  name: string;
+  /** Whether the compared brand is the project's own, so both sides are the same. */
+  is_target: boolean;
+}
 export interface AeoPromptsTopicsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2356,8 +2441,8 @@ export const aeoBrandsCompetitorCandidates: API.OperationMethod<
   AeoBrandsCompetitorCandidatesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<AeoBrandsCompetitorCandidatesRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<AeoBrandsCompetitorCandidatesResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<AeoBrandsCompetitorCandidatesRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<AeoBrandsCompetitorCandidatesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2410,8 +2495,8 @@ export const aeoKeywordsModifiers: API.OperationMethod<
   AeoKeywordsModifiersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<AeoKeywordsModifiersRequest>,
-  output: __S(1157, __c72, 5) as any as S.Schema<AEOKeywordModifierReport>,
+  input: __S(1136, __c71, 0) as any as S.Schema<AeoKeywordsModifiersRequest>,
+  output: __S(1141, __c71, 5) as any as S.Schema<AEOKeywordModifierReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2428,8 +2513,8 @@ export const aeoKeywordsReport: API.OperationMethod<
   AeoKeywordsReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<AeoKeywordsReportRequest>,
-  output: __S(1187, __c74, 3) as any as S.Schema<AEOKeywordReport>,
+  input: __S(1200, __c75, 0) as any as S.Schema<AeoKeywordsReportRequest>,
+  output: __S(1203, __c75, 3) as any as S.Schema<AEOKeywordReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2446,7 +2531,7 @@ export const aeoKeywordsSuggest: API.OperationMethod<
   AeoKeywordsSuggestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<AeoKeywordsSuggestRequest>,
+  input: __S(1216, __c76, 0) as any as S.Schema<AeoKeywordsSuggestRequest>,
   output: __S(960, __c60, 0) as any as S.Schema<AeoKeywordsSuggestResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
@@ -2464,8 +2549,8 @@ export const aeoPromptsBulkImport: API.OperationMethod<
   AeoPromptsBulkImportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1218, __c76, 2) as any as S.Schema<AeoPromptsBulkImportRequest>,
-  output: __S(1219, __c76, 3) as any as S.Schema<AEOPromptImportResult>,
+  input: __S(1234, __c77, 2) as any as S.Schema<AeoPromptsBulkImportRequest>,
+  output: __S(1235, __c77, 3) as any as S.Schema<AEOPromptImportResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2573,7 +2658,7 @@ export const aeoPromptsRankings: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<AeoPromptsRankingsRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<AEOPromptSetRankings>,
+  output: __S(171, __c10, 11) as any as S.Schema<AEOPromptSetRankings>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2618,6 +2703,24 @@ export const aeoPromptsSuggest: API.OperationMethod<
   span: "AeoPromptsSuggest",
 }));
 
+export type AeoPromptsTopicBrandPromptsError = NotFound | PosthogOpError;
+/** Compare the project with one brand across a topic's prompts Lists the prompts of one topic from 'date_from' to 'date_to' (default the last 30 days) in the project's timezone, each with the share of its answers that named the project and the share that named one ranked brand, and the average mention order of each. It is the detail behind one cell of the rankings' 'topic_brands'. Pass the 'date_from', 'date_to', 'branded', 'engine', 'topic' and 'current_prompts' values of those rankings, so the same brands rank, with the cell's topic in 'brand_topic' and its brand in 'brand'. */
+export const aeoPromptsTopicBrandPrompts: API.OperationMethod<
+  AeoPromptsTopicBrandPromptsRequest,
+  AEOPromptSetTopicBrandPrompts,
+  AeoPromptsTopicBrandPromptsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<AeoPromptsTopicBrandPromptsRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<AEOPromptSetTopicBrandPrompts>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AeoPromptsTopicBrandPrompts",
+}));
+
 export type AeoPromptsTopicsError = PosthogOpError;
 /** List AEO prompt topics Lists the topics in the project's AEO prompt set, with the number of prompts in each. Archived prompts are not counted, and a topic only archived prompts have is left out. */
 export const aeoPromptsTopics: API.OperationMethod<
@@ -2626,8 +2729,8 @@ export const aeoPromptsTopics: API.OperationMethod<
   AeoPromptsTopicsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<AeoPromptsTopicsRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<AeoPromptsTopicsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<AeoPromptsTopicsRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<AeoPromptsTopicsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2644,8 +2747,8 @@ export const aeoPromptsVersions: API.OperationMethod<
   AeoPromptsVersionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<AeoPromptsVersionsRequest>,
-  output: __S(228, __c14, 4) as any as S.Schema<AeoPromptsVersionsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<AeoPromptsVersionsRequest>,
+  output: __S(244, __c15, 4) as any as S.Schema<AeoPromptsVersionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2662,8 +2765,8 @@ export const aeoSetupContext: API.OperationMethod<
   AeoSetupContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<AeoSetupContextRequest>,
-  output: __S(245, __c15, 5) as any as S.Schema<AEOSetupContext>,
+  input: __S(256, __c16, 0) as any as S.Schema<AeoSetupContextRequest>,
+  output: __S(261, __c16, 5) as any as S.Schema<AEOSetupContext>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2680,8 +2783,8 @@ export const bulkAeoPromptSetTopic: API.OperationMethod<
   BulkAeoPromptSetTopicError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<BulkAeoPromptSetTopicRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<AEOPromptTopicChange>,
+  input: __S(304, __c19, 0) as any as S.Schema<BulkAeoPromptSetTopicRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<AEOPromptTopicChange>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2698,8 +2801,8 @@ export const cancelAeoSetup: API.OperationMethod<
   CancelAeoSetupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CancelAeoSetupRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<AEOSetupJob>,
+  input: __S(336, __c21, 0) as any as S.Schema<CancelAeoSetupRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<AEOSetupJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2716,8 +2819,8 @@ export const cancelWebAnalyticsContentAutopilotRun: API.OperationMethod<
   CancelWebAnalyticsContentAutopilotRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<CancelWebAnalyticsContentAutopilotRunRequest>,
-  output: __S(356, __c22, 4) as any as S.Schema<ContentAutopilotRun>,
+  input: __S(368, __c23, 0) as any as S.Schema<CancelWebAnalyticsContentAutopilotRunRequest>,
+  output: __S(372, __c23, 4) as any as S.Schema<ContentAutopilotRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2734,7 +2837,7 @@ export const createAeoBrand: API.OperationMethod<
   CreateAeoBrandError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateAeoBrandRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateAeoBrandRequest>,
   output: __S(752, __c47, 0) as any as S.Schema<AEOBrand>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2752,8 +2855,8 @@ export const createAeoKeyword: API.OperationMethod<
   CreateAeoKeywordError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateAeoKeywordRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<AEOKeywordCreateResult>,
+  input: __S(400, __c25, 0) as any as S.Schema<CreateAeoKeywordRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<AEOKeywordCreateResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2770,8 +2873,8 @@ export const createAeoPromptDashboard: API.OperationMethod<
   CreateAeoPromptDashboardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<CreateAeoPromptDashboardRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<AEOVisibilityDashboard>,
+  input: __S(416, __c26, 0) as any as S.Schema<CreateAeoPromptDashboardRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<AEOVisibilityDashboard>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2788,7 +2891,7 @@ export const createAeoSetup: API.OperationMethod<
   CreateAeoSetupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<CreateAeoSetupRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateAeoSetupRequest>,
   output: __S(960, __c60, 0) as any as S.Schema<CreateAeoSetupResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -2807,11 +2910,11 @@ export const dismissWebAnalyticsContentAutopilotOpportunity: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    432,
-    __c27,
+    448,
+    __c28,
     0,
   ) as any as S.Schema<DismissWebAnalyticsContentAutopilotOpportunityRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<ContentAutopilotOpportunity>,
+  output: __S(483, __c30, 3) as any as S.Schema<ContentAutopilotOpportunity>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2828,8 +2931,8 @@ export const editWebAnalyticsContentAutopilotProposal: API.OperationMethod<
   EditWebAnalyticsContentAutopilotProposalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<EditWebAnalyticsContentAutopilotProposalRequest>,
-  output: __S(520, __c32, 8) as any as S.Schema<ContentAutopilotProposal>,
+  input: __S(512, __c32, 0) as any as S.Schema<EditWebAnalyticsContentAutopilotProposalRequest>,
+  output: __S(552, __c34, 8) as any as S.Schema<ContentAutopilotProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2846,8 +2949,8 @@ export const exportWebAnalyticsContentAutopilotProposal: API.OperationMethod<
   ExportWebAnalyticsContentAutopilotProposalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ExportWebAnalyticsContentAutopilotProposalRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<ContentAutopilotExportResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<ExportWebAnalyticsContentAutopilotProposalRequest>,
+  output: __S(561, __c35, 1) as any as S.Schema<ContentAutopilotExportResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2864,8 +2967,8 @@ export const fetchWebAnalyticsLlmsTxt: API.OperationMethod<
   FetchWebAnalyticsLlmsTxtError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<FetchWebAnalyticsLlmsTxtRequest>,
-  output: __S(561, __c35, 1) as any as S.Schema<LlmsTxtFetchResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<FetchWebAnalyticsLlmsTxtRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<LlmsTxtFetchResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2882,7 +2985,7 @@ export const getAeoBrand: API.OperationMethod<
   GetAeoBrandError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetAeoBrandRequest>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetAeoBrandRequest>,
   output: __S(752, __c47, 0) as any as S.Schema<AEOBrand>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2900,8 +3003,8 @@ export const getAeoKeyword: API.OperationMethod<
   GetAeoKeywordError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetAeoKeywordRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<AEOKeyword>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetAeoKeywordRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<AEOKeyword>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2918,8 +3021,8 @@ export const getAeoKeywordsSuggestion: API.OperationMethod<
   GetAeoKeywordsSuggestionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetAeoKeywordsSuggestionRequest>,
-  output: __S(627, __c39, 3) as any as S.Schema<AEOKeywordSuggestionJob>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetAeoKeywordsSuggestionRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<AEOKeywordSuggestionJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2936,8 +3039,8 @@ export const getAeoPrompt: API.OperationMethod<
   GetAeoPromptError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetAeoPromptRequest>,
-  output: __S(658, __c41, 2) as any as S.Schema<AEOPrompt>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetAeoPromptRequest>,
+  output: __S(674, __c42, 2) as any as S.Schema<AEOPrompt>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2954,7 +3057,7 @@ export const getAeoPromptsCheck: API.OperationMethod<
   GetAeoPromptsCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetAeoPromptsCheckRequest>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetAeoPromptsCheckRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<AEOPromptCheck>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -2972,8 +3075,8 @@ export const getAeoPromptsSuggestion: API.OperationMethod<
   GetAeoPromptsSuggestionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetAeoPromptsSuggestionRequest>,
-  output: __S(693, __c43, 5) as any as S.Schema<AEOPromptSuggestionJob>,
+  input: __S(704, __c44, 0) as any as S.Schema<GetAeoPromptsSuggestionRequest>,
+  output: __S(709, __c44, 5) as any as S.Schema<AEOPromptSuggestionJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2990,8 +3093,8 @@ export const getAeoSetup: API.OperationMethod<
   GetAeoSetupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetAeoSetupRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<AEOSetupJob>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetAeoSetupRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<AEOSetupJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3008,8 +3111,8 @@ export const listAeoBrands: API.OperationMethod<
   ListAeoBrandsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListAeoBrandsRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<PaginatedAEOBrandList>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListAeoBrandsRequest>,
+  output: __S(786, __c49, 2) as any as S.Schema<PaginatedAEOBrandList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3026,8 +3129,8 @@ export const listAeoEngines: API.OperationMethod<
   ListAeoEnginesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListAeoEnginesRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<ListAeoEnginesResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListAeoEnginesRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<ListAeoEnginesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3044,8 +3147,8 @@ export const listAeoKeywords: API.OperationMethod<
   ListAeoKeywordsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<ListAeoKeywordsRequest>,
-  output: __S(802, __c50, 2) as any as S.Schema<ListAeoKeywordsResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ListAeoKeywordsRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<ListAeoKeywordsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3062,8 +3165,8 @@ export const listAeoPrompts: API.OperationMethod<
   ListAeoPromptsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ListAeoPromptsRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<PaginatedAEOPromptList>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListAeoPromptsRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<PaginatedAEOPromptList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3080,8 +3183,8 @@ export const mergeAeoPromptsTopic: API.OperationMethod<
   MergeAeoPromptsTopicError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<MergeAeoPromptsTopicRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<AEOPromptTopicChange>,
+  input: __S(848, __c53, 0) as any as S.Schema<MergeAeoPromptsTopicRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<AEOPromptTopicChange>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3099,13 +3202,13 @@ export const refreshWebAnalyticsContentAutopilotOpportunity: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    848,
-    __c53,
+    864,
+    __c54,
     0,
   ) as any as S.Schema<RefreshWebAnalyticsContentAutopilotOpportunityRequest>,
   output: __S(
-    850,
-    __c53,
+    866,
+    __c54,
     2,
   ) as any as S.Schema<RefreshWebAnalyticsContentAutopilotOpportunityResponse>,
   errors: [],
@@ -3125,8 +3228,8 @@ export const regenerateWebAnalyticsContentAutopilotProposal: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    864,
-    __c54,
+    880,
+    __c55,
     0,
   ) as any as S.Schema<RegenerateWebAnalyticsContentAutopilotProposalRequest>,
   output: __S(
@@ -3150,8 +3253,8 @@ export const rejectWebAnalyticsContentAutopilotProposal: API.OperationMethod<
   RejectWebAnalyticsContentAutopilotProposalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<RejectWebAnalyticsContentAutopilotProposalRequest>,
-  output: __S(520, __c32, 8) as any as S.Schema<ContentAutopilotProposal>,
+  input: __S(896, __c56, 0) as any as S.Schema<RejectWebAnalyticsContentAutopilotProposalRequest>,
+  output: __S(552, __c34, 8) as any as S.Schema<ContentAutopilotProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3168,8 +3271,8 @@ export const removeAeoPromptsTopic: API.OperationMethod<
   RemoveAeoPromptsTopicError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<RemoveAeoPromptsTopicRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<AEOPromptTopicChange>,
+  input: __S(912, __c57, 0) as any as S.Schema<RemoveAeoPromptsTopicRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<AEOPromptTopicChange>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3186,8 +3289,8 @@ export const renameAeoPromptsTopic: API.OperationMethod<
   RenameAeoPromptsTopicError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<RenameAeoPromptsTopicRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<AEOPromptTopicChange>,
+  input: __S(928, __c58, 0) as any as S.Schema<RenameAeoPromptsTopicRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<AEOPromptTopicChange>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3204,7 +3307,7 @@ export const resetAeoSetup: API.OperationMethod<
   ResetAeoSetupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ResetAeoSetupRequest>,
+  input: __S(976, __c61, 0) as any as S.Schema<ResetAeoSetupRequest>,
   output: __S(960, __c60, 0) as any as S.Schema<ResetAeoSetupResponse>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -3222,8 +3325,8 @@ export const runAeoEnginesLast: API.OperationMethod<
   RunAeoEnginesLastError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<RunAeoEnginesLastRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<AEOLastRun>,
+  input: __S(992, __c62, 0) as any as S.Schema<RunAeoEnginesLastRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<AEOLastRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3240,8 +3343,8 @@ export const searchAeoPromptDetail: API.OperationMethod<
   SearchAeoPromptDetailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<SearchAeoPromptDetailRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<AEOPromptSetSearchDetail>,
+  input: __S(1008, __c63, 0) as any as S.Schema<SearchAeoPromptDetailRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<AEOPromptSetSearchDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3258,7 +3361,7 @@ export const startWebAnalyticsContentAutopilotRun: API.OperationMethod<
   StartWebAnalyticsContentAutopilotRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<StartWebAnalyticsContentAutopilotRunRequest>,
+  input: __S(1024, __c64, 0) as any as S.Schema<StartWebAnalyticsContentAutopilotRunRequest>,
   output: __S(960, __c60, 0) as any as S.Schema<StartWebAnalyticsContentAutopilotRunResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3276,7 +3379,7 @@ export const stopAeoSetupChecks: API.OperationMethod<
   StopAeoSetupChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<StopAeoSetupChecksRequest>,
+  input: __S(1040, __c65, 0) as any as S.Schema<StopAeoSetupChecksRequest>,
   output: __S(960, __c60, 0) as any as S.Schema<StopAeoSetupChecksResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3294,7 +3397,7 @@ export const updateAeoBrandsPartial: API.OperationMethod<
   UpdateAeoBrandsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<UpdateAeoBrandsPartialRequest>,
+  input: __S(1056, __c66, 0) as any as S.Schema<UpdateAeoBrandsPartialRequest>,
   output: __S(752, __c47, 0) as any as S.Schema<AEOBrand>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -3312,8 +3415,8 @@ export const updateAeoEnginesPartial: API.OperationMethod<
   UpdateAeoEnginesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<UpdateAeoEnginesPartialRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<AEOEngineSetting>,
+  input: __S(1072, __c67, 0) as any as S.Schema<UpdateAeoEnginesPartialRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<AEOEngineSetting>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3330,8 +3433,8 @@ export const updateAeoPromptsPartial: API.OperationMethod<
   UpdateAeoPromptsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<UpdateAeoPromptsPartialRequest>,
-  output: __S(658, __c41, 2) as any as S.Schema<AEOPrompt>,
+  input: __S(1088, __c68, 0) as any as S.Schema<UpdateAeoPromptsPartialRequest>,
+  output: __S(674, __c42, 2) as any as S.Schema<AEOPrompt>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3349,8 +3452,8 @@ export const webAnalyticsContentAutopilotOpportunitiesDraft: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1088,
-    __c68,
+    1104,
+    __c69,
     0,
   ) as any as S.Schema<WebAnalyticsContentAutopilotOpportunitiesDraftRequest>,
   output: __S(
@@ -3375,11 +3478,11 @@ export const webAnalyticsContentAutopilotProfilesDiscover: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1104,
-    __c69,
+    1120,
+    __c70,
     0,
   ) as any as S.Schema<WebAnalyticsContentAutopilotProfilesDiscoverRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<ContentAutopilotSiteDiscoveryResponse>,
+  output: __S(1121, __c70, 1) as any as S.Schema<ContentAutopilotSiteDiscoveryResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3396,8 +3499,8 @@ export const webAnalyticsRecap: API.OperationMethod<
   WebAnalyticsRecapError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<WebAnalyticsRecapRequest>,
-  output: __S(1124, __c70, 4) as any as S.Schema<WebAnalyticsRecapResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<WebAnalyticsRecapRequest>,
+  output: __S(1156, __c72, 4) as any as S.Schema<WebAnalyticsRecapResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3414,8 +3517,8 @@ export const webAnalyticsWeeklyDigest: API.OperationMethod<
   WebAnalyticsWeeklyDigestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<WebAnalyticsWeeklyDigestRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<WeeklyDigestResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<WebAnalyticsWeeklyDigestRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<WeeklyDigestResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3905,10 +4008,25 @@ function __c10(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          topic: S.String,
+          domain: S.String,
+          answers: S.Number,
+          answers_mentioning: S.Number,
+          visibility: S.NullOr(S.Number),
+          answers_placed: S.Number,
+          average_place: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "AEORankedTopicBrand" });
+    case 10:
+      return S.Array(__S(169, __c10, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           brands: __S(162, __c10, 2),
           daily: __S(164, __c10, 4),
           top_domains: __S(166, __c10, 6),
           top_pages: __S(168, __c10, 8),
+          topic_brands: __S(170, __c10, 10),
           days: S.Number,
           window_from: S.String,
           window_to: S.String,
@@ -4029,6 +4147,61 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          brand: S.String.pipe(T.Query()),
+          brand_topic: S.String.pipe(T.Query()),
+          branded: S.optional(S.String.pipe(T.Query())),
+          current_prompts: S.optional(S.Boolean.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          engine: S.optional(S.String.pipe(T.Query())),
+          topic: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/aeo_prompts/topic_brand_prompts/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AeoPromptsTopicBrandPromptsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          prompt_id: S.String,
+          prompt: S.String,
+          answers: S.Number,
+          target_answers_mentioning: S.Number,
+          target_visibility: S.NullOr(S.Number),
+          target_average_place: S.NullOr(S.Number),
+          brand_answers_mentioning: S.Number,
+          brand_visibility: S.NullOr(S.Number),
+          brand_average_place: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "AEOTopicBrandPrompt" });
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          prompts: __S(210, __c13, 2),
+          days: S.Number,
+          window_from: S.String,
+          window_to: S.String,
+          branded: S.String,
+          engine: S.NullOr(S.String),
+          topic: S.String,
+          domain: S.String,
+          name: S.String,
+          is_target: S.Boolean,
+        }),
+      ).annotate({ identifier: "AEOPromptSetTopicBrandPrompts" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4045,14 +4218,14 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "AEOPromptTopic" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
-      return S.suspend(() => __S(210, __c13, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(226, __c14, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "AeoPromptsTopicsResponse",
       });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4077,7 +4250,7 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          created_by: S.NullOr(__S(225, __c14, 1)),
+          created_by: S.NullOr(__S(241, __c15, 1)),
           version: S.Number,
           text: S.String,
           version_description: S.String,
@@ -4086,14 +4259,14 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "AEOPromptVersion" });
     case 3:
-      return S.Array(__S(226, __c14, 2));
+      return S.Array(__S(242, __c15, 2));
     case 4:
-      return S.suspend(() => __S(227, __c14, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(243, __c15, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "AeoPromptsVersionsResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4116,7 +4289,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "AEOWebsiteCandidate" });
     case 2:
-      return S.Array(__S(241, __c15, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4125,13 +4298,13 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "AEOEngineCheckCount" });
     case 4:
-      return S.Array(__S(243, __c15, 3));
+      return S.Array(__S(259, __c16, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          websites: __S(242, __c15, 2),
-          first_run_checks: __S(244, __c15, 4),
-          engines: __S(256, __c16, 0),
+          websites: __S(258, __c16, 2),
+          first_run_checks: __S(260, __c16, 4),
+          engines: __S(272, __c17, 0),
           own_domains: __S(768, __c48, 0),
           active_prompts: S.Number,
           max_active_prompts: S.Number,
@@ -4148,13 +4321,13 @@ function __c15(j: number): any {
       ).annotate({ identifier: "AEOSetupContext" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(288, __c18, 0));
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4168,7 +4341,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "AEOEngineSetting" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4186,7 +4359,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "BulkAeoPromptSetTopicRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4197,7 +4370,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "AEOPromptTopicChange" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4214,7 +4387,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CancelAeoSetupRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4227,11 +4400,11 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "AEOSetupStep" });
     case 1:
-      return S.Array(__S(336, __c21, 0));
+      return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(337, __c21, 1),
+          steps: __S(353, __c22, 1),
           id: S.String,
           status: S.String,
           error: S.optional(S.String),
@@ -4239,7 +4412,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "AEOSetupJob" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4272,15 +4445,15 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "ContentAutopilotError" });
     case 3:
-      return S.Array(__S(354, __c22, 2));
+      return S.Array(__S(370, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           profile_id: S.String,
           run_status: S.String,
-          input_snapshot: __S(353, __c22, 1),
-          errors: __S(355, __c22, 3),
+          input_snapshot: __S(369, __c23, 1),
+          errors: __S(371, __c23, 3),
           created_at: S.String,
           updated_at: S.String,
           completed_at: S.NullOr(S.String),
@@ -4288,7 +4461,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ContentAutopilotRun" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4304,7 +4477,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateAeoBrandRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4324,7 +4497,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "AEOKeywordCreateResult" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4347,7 +4520,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "AEOVisibilityDashboard" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4367,7 +4540,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateAeoSetupRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4384,7 +4557,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DismissWebAnalyticsContentAutopilotOpportunityRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4396,10 +4569,10 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "ContentAutopilotEvidence" });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(464, __c29, 0));
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4410,7 +4583,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "ContentAutopilotEngineAnswer" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4424,7 +4597,7 @@ function __c29(j: number): any {
           competitor_domains: __S(768, __c48, 0),
           engine_search_queries: __S(768, __c48, 0),
           our_cited_urls: __S(768, __c48, 0),
-          latest_answers: __S(465, __c29, 1),
+          latest_answers: __S(481, __c30, 1),
           last_checked_at: S.String,
         }),
       ).annotate({ identifier: "ContentAutopilotCitationGap" });
@@ -4441,8 +4614,8 @@ function __c29(j: number): any {
           score: S.Number,
           recommended_type: S.String,
           target_url: S.String,
-          evidence: __S(449, __c28, 1),
-          gap: __S(466, __c29, 2),
+          evidence: __S(465, __c29, 1),
+          gap: __S(482, __c30, 2),
           status: S.String,
           last_refreshed_at: S.String,
           created_at: S.String,
@@ -4451,134 +4624,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ContentAutopilotOpportunity" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          proposed_markdown: S.String,
-          content_package: __S(498, __c31, 2),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/edit/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EditWebAnalyticsContentAutopilotProposalRequest" });
-  }
-}
 function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "ContentAutopilotFrontmatterEntry" });
-    case 1:
-      return S.Array(__S(496, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          file_path: S.String,
-          title: S.String,
-          description: S.String,
-          slug: S.String,
-          frontmatter: __S(497, __c31, 1),
-          internal_links: __S(768, __c48, 0),
-          source_notes: __S(768, __c48, 0),
-          json_ld: S.optional(S.String),
-          llms_txt_line: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentAutopilotPackage" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          check_key: S.String,
-          label: S.String,
-          passed: S.Boolean,
-          message: S.String,
-          blocking: S.Boolean,
-        }),
-      ).annotate({ identifier: "ContentAutopilotValidationCheck" });
-    case 1:
-      return S.Array(__S(512, __c32, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          passed: S.Boolean,
-          checks: __S(513, __c32, 1),
-        }),
-      ).annotate({ identifier: "ContentAutopilotValidationReport" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ContentAutopilotBriefCompetitor" });
-    case 4:
-      return S.Array(__S(515, __c32, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          intent: S.optional(S.String),
-          audience: S.optional(S.String),
-          recommended_type: S.optional(S.String),
-          target_page: S.optional(S.String),
-          site_pages_to_read: S.optional(__S(768, __c48, 0)),
-          competitors_to_research: S.optional(__S(516, __c32, 4)),
-          working_title: S.optional(S.String),
-          outline: S.optional(__S(768, __c48, 0)),
-          questions_to_answer: S.optional(__S(768, __c48, 0)),
-          competitor_coverage: S.optional(__S(768, __c48, 0)),
-          engine_answer_summary: S.optional(S.String),
-          disambiguation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentAutopilotBrief" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          claim: S.String,
-          source_url: S.String,
-          quote: S.String,
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentAutopilotSourceLedgerEntry" });
-    case 7:
-      return S.Array(__S(518, __c32, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          run_id: S.String,
-          proposal_type: S.String,
-          lifecycle_status: S.String,
-          title: S.String,
-          target_query: S.String,
-          target_url: S.String,
-          evidence: __S(449, __c28, 1),
-          validation_report: __S(514, __c32, 2),
-          content_package: __S(498, __c31, 2),
-          original_markdown: S.String,
-          proposed_markdown: S.String,
-          brief: __S(517, __c32, 5),
-          source_ledger: __S(519, __c32, 7),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "ContentAutopilotProposal" });
-  }
-}
-function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4604,14 +4650,141 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "AEOCompetitorCandidate" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
-      return S.suspend(() => __S(530, __c33, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(498, __c31, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "AeoBrandsCompetitorCandidatesResponse",
       });
   }
 }
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          proposed_markdown: S.String,
+          content_package: __S(530, __c33, 2),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/edit/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EditWebAnalyticsContentAutopilotProposalRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "ContentAutopilotFrontmatterEntry" });
+    case 1:
+      return S.Array(__S(528, __c33, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          file_path: S.String,
+          title: S.String,
+          description: S.String,
+          slug: S.String,
+          frontmatter: __S(529, __c33, 1),
+          internal_links: __S(768, __c48, 0),
+          source_notes: __S(768, __c48, 0),
+          json_ld: S.optional(S.String),
+          llms_txt_line: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContentAutopilotPackage" });
+  }
+}
 function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          check_key: S.String,
+          label: S.String,
+          passed: S.Boolean,
+          message: S.String,
+          blocking: S.Boolean,
+        }),
+      ).annotate({ identifier: "ContentAutopilotValidationCheck" });
+    case 1:
+      return S.Array(__S(544, __c34, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          passed: S.Boolean,
+          checks: __S(545, __c34, 1),
+        }),
+      ).annotate({ identifier: "ContentAutopilotValidationReport" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ContentAutopilotBriefCompetitor" });
+    case 4:
+      return S.Array(__S(547, __c34, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          intent: S.optional(S.String),
+          audience: S.optional(S.String),
+          recommended_type: S.optional(S.String),
+          target_page: S.optional(S.String),
+          site_pages_to_read: S.optional(__S(768, __c48, 0)),
+          competitors_to_research: S.optional(__S(548, __c34, 4)),
+          working_title: S.optional(S.String),
+          outline: S.optional(__S(768, __c48, 0)),
+          questions_to_answer: S.optional(__S(768, __c48, 0)),
+          competitor_coverage: S.optional(__S(768, __c48, 0)),
+          engine_answer_summary: S.optional(S.String),
+          disambiguation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContentAutopilotBrief" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          claim: S.String,
+          source_url: S.String,
+          quote: S.String,
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContentAutopilotSourceLedgerEntry" });
+    case 7:
+      return S.Array(__S(550, __c34, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          run_id: S.String,
+          proposal_type: S.String,
+          lifecycle_status: S.String,
+          title: S.String,
+          target_query: S.String,
+          target_url: S.String,
+          evidence: __S(465, __c29, 1),
+          validation_report: __S(546, __c34, 2),
+          content_package: __S(530, __c33, 2),
+          original_markdown: S.String,
+          proposed_markdown: S.String,
+          brief: __S(549, __c34, 5),
+          source_ledger: __S(551, __c34, 7),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "ContentAutopilotProposal" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4631,12 +4804,12 @@ function __c34(j: number): any {
         S.Struct({
           filename: S.String,
           markdown: S.String,
-          content_package: __S(498, __c31, 2),
+          content_package: __S(530, __c33, 2),
         }),
       ).annotate({ identifier: "ContentAutopilotExportResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4660,7 +4833,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "LlmsTxtFetchResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4673,7 +4846,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetAeoBrandRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4690,7 +4863,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetAeoKeywordRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4702,7 +4875,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "AEOKeyword" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4726,11 +4899,11 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "AEOKeywordSuggestion" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          suggestions: __S(626, __c39, 2),
+          suggestions: __S(642, __c40, 2),
           id: S.String,
           status: S.String,
           error: S.optional(S.String),
@@ -4738,7 +4911,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "AEOKeywordSuggestionJob" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4751,7 +4924,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetAeoPromptRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4767,11 +4940,11 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "AEOPromptEngineCheck" });
     case 1:
-      return S.Array(__S(656, __c41, 0));
+      return S.Array(__S(672, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          latest_checks: __S(657, __c41, 1),
+          latest_checks: __S(673, __c42, 1),
           id: S.String,
           prompt: S.String,
           topic: S.String,
@@ -4790,7 +4963,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "AEOPrompt" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4808,7 +4981,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetAeoPromptsCheckRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4835,7 +5008,7 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "AEOPromptSuggestion" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(705, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4844,12 +5017,12 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "AEOSuggestedCompetitor" });
     case 4:
-      return S.Array(__S(691, __c43, 3));
+      return S.Array(__S(707, __c44, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          suggestions: __S(690, __c43, 2),
-          competitors: __S(692, __c43, 4),
+          suggestions: __S(706, __c44, 2),
+          competitors: __S(708, __c44, 4),
           id: S.String,
           status: S.String,
           error: S.optional(S.String),
@@ -4857,7 +5030,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "AEOPromptSuggestionJob" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4868,34 +5041,6 @@ function __c44(j: number): any {
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/aeo_setup/{id}/", code: 200 }),
         ),
       ).annotate({ identifier: "GetAeoSetupRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          kind: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/projects/{project_id}/aeo_brands/", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListAeoBrandsRequest" });
-    case 1:
-      return S.Array(__S(752, __c47, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: __S(721, __c45, 1),
-        }),
-      ).annotate({ identifier: "PaginatedAEOBrandList" });
   }
 }
 function __c46(j: number): any {
@@ -5052,17 +5197,45 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          kind: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/aeo_brands/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListAeoBrandsRequest" });
+    case 1:
+      return S.Array(__S(752, __c47, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: __S(785, __c49, 1),
+        }),
+      ).annotate({ identifier: "PaginatedAEOBrandList" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/aeo_engines/", code: 200 }),
         ),
       ).annotate({ identifier: "ListAeoEnginesRequest" });
     case 1:
-      return S.suspend(() => __S(256, __c16, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(272, __c17, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAeoEnginesResponse",
       });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5073,14 +5246,14 @@ function __c50(j: number): any {
         ),
       ).annotate({ identifier: "ListAeoKeywordsRequest" });
     case 1:
-      return S.Array(__S(608, __c38, 0));
+      return S.Array(__S(624, __c39, 0));
     case 2:
-      return S.suspend(() => __S(801, __c50, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(817, __c51, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAeoKeywordsResponse",
       });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5101,19 +5274,19 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "ListAeoPromptsRequest" });
     case 1:
-      return S.Array(__S(658, __c41, 2));
+      return S.Array(__S(674, __c42, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(817, __c51, 1),
+          results: __S(833, __c52, 1),
         }),
       ).annotate({ identifier: "PaginatedAEOPromptList" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5131,7 +5304,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "MergeAeoPromptsTopicRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5147,14 +5320,14 @@ function __c53(j: number): any {
         ),
       ).annotate({ identifier: "RefreshWebAnalyticsContentAutopilotOpportunityRequest" });
     case 1:
-      return S.Array(__S(467, __c29, 3));
+      return S.Array(__S(483, __c30, 3));
     case 2:
-      return S.suspend(() => __S(849, __c53, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(865, __c54, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "RefreshWebAnalyticsContentAutopilotOpportunityResponse",
       });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,7 +5344,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "RegenerateWebAnalyticsContentAutopilotProposalRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5188,7 +5361,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "RejectWebAnalyticsContentAutopilotProposalRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5205,7 +5378,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "RemoveAeoPromptsTopicRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5221,18 +5394,6 @@ function __c57(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RenameAeoPromptsTopicRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/projects/{project_id}/aeo_setup/reset/", code: 200 }),
-        ),
-      ).annotate({ identifier: "ResetAeoSetupRequest" });
   }
 }
 function __c59(j: number): any {
@@ -5265,6 +5426,18 @@ function __c61(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
         }).pipe(
+          T.Http({ method: "POST", uri: "/api/projects/{project_id}/aeo_setup/reset/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ResetAeoSetupRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "/api/projects/{project_id}/aeo_engines/last_run/",
@@ -5280,7 +5453,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "AEOLastRun" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5309,12 +5482,12 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "AEOPromptSetRelatedSearch" });
     case 2:
-      return S.Array(__S(993, __c62, 1));
+      return S.Array(__S(1009, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           domains: __S(145, __c9, 1),
-          related_searches: __S(994, __c62, 2),
+          related_searches: __S(1010, __c63, 2),
           top_prompts: __S(147, __c9, 3),
           query: S.String,
           window_from: S.String,
@@ -5330,7 +5503,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "AEOPromptSetSearchDetail" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5347,7 +5520,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "StartWebAnalyticsContentAutopilotRunRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5363,7 +5536,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "StopAeoSetupChecksRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5384,7 +5557,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateAeoBrandsPartialRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5403,7 +5576,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateAeoEnginesPartialRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5426,7 +5599,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "UpdateAeoPromptsPartialRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5444,7 +5617,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "WebAnalyticsContentAutopilotOpportunitiesDraftRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5472,7 +5645,64 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ContentAutopilotSiteDiscoveryResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          branded: S.optional(S.String.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          engine: S.optional(S.String.pipe(T.Query())),
+          keyword: S.optional(S.String.pipe(T.Query())),
+          topic: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/aeo_keywords/modifiers/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AeoKeywordsModifiersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          engine: S.String,
+          answers: S.Number,
+        }),
+      ).annotate({ identifier: "AEOModifierEngineCount" });
+    case 2:
+      return S.Array(__S(1137, __c71, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          engines: __S(1138, __c71, 2),
+          term: S.String,
+          kind: S.String,
+          answers: S.Number,
+          share: S.Number,
+          cited_rate: S.NullOr(S.Number),
+          example_searches: __S(768, __c48, 0),
+        }),
+      ).annotate({ identifier: "AEOKeywordModifier" });
+    case 4:
+      return S.Array(__S(1139, __c71, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          modifiers: __S(1140, __c71, 4),
+          days: S.Number,
+          window_from: S.String,
+          window_to: S.String,
+          keyword: S.NullOr(S.String),
+          answers: S.Number,
+          baseline_cited_rate: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "AEOKeywordModifierReport" });
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5509,22 +5739,22 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "RecapHighlight" });
     case 3:
-      return S.Array(__S(1122, __c70, 2));
+      return S.Array(__S(1154, __c72, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          visitors: __S(1137, __c71, 1),
-          pageviews: __S(1137, __c71, 1),
-          sessions: __S(1137, __c71, 1),
-          bounce_rate: __S(1137, __c71, 1),
-          avg_session_duration: __S(1138, __c71, 2),
-          top_pages: __S(1140, __c71, 4),
-          top_sources: __S(1142, __c71, 6),
-          goals: __S(1144, __c71, 8),
-          metadata: __S(1145, __c71, 9),
+          visitors: __S(1169, __c73, 1),
+          pageviews: __S(1169, __c73, 1),
+          sessions: __S(1169, __c73, 1),
+          bounce_rate: __S(1169, __c73, 1),
+          avg_session_duration: __S(1170, __c73, 2),
+          top_pages: __S(1172, __c73, 4),
+          top_sources: __S(1174, __c73, 6),
+          goals: __S(1176, __c73, 8),
+          metadata: __S(1177, __c73, 9),
           dashboard_url: S.String,
-          persona: __S(1121, __c70, 1),
-          highlights: __S(1123, __c70, 3),
+          persona: __S(1153, __c72, 1),
+          highlights: __S(1155, __c72, 3),
           period_label: S.String,
           period_start: S.String,
           period_end: S.String,
@@ -5534,7 +5764,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "WebAnalyticsRecapResponse" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5551,7 +5781,7 @@ function __c71(j: number): any {
         S.Struct({
           current: S.optional(S.Number),
           previous: S.optional(S.NullOr(S.Number)),
-          change: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          change: S.optional(S.NullOr(__S(1168, __c73, 0))),
         }),
       ).annotate({ identifier: "NumericMetric" });
     case 2:
@@ -5559,7 +5789,7 @@ function __c71(j: number): any {
         S.Struct({
           current: S.optional(S.String),
           previous: S.optional(S.NullOr(S.String)),
-          change: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          change: S.optional(S.NullOr(__S(1168, __c73, 0))),
         }),
       ).annotate({ identifier: "DurationMetric" });
     case 3:
@@ -5568,31 +5798,31 @@ function __c71(j: number): any {
           host: S.optional(S.String),
           path: S.optional(S.String),
           visitors: S.optional(S.Number),
-          change: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          change: S.optional(S.NullOr(__S(1168, __c73, 0))),
         }),
       ).annotate({ identifier: "TopPage" });
     case 4:
-      return S.Array(__S(1139, __c71, 3));
+      return S.Array(__S(1171, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           visitors: S.optional(S.Number),
-          change: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          change: S.optional(S.NullOr(__S(1168, __c73, 0))),
         }),
       ).annotate({ identifier: "TopSource" });
     case 6:
-      return S.Array(__S(1141, __c71, 5));
+      return S.Array(__S(1173, __c73, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           conversions: S.optional(S.Number),
-          change: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          change: S.optional(S.NullOr(__S(1168, __c73, 0))),
         }),
       ).annotate({ identifier: "Goal" });
     case 8:
-      return S.Array(__S(1143, __c71, 7));
+      return S.Array(__S(1175, __c73, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5606,64 +5836,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "DigestMetadata" });
   }
 }
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          branded: S.optional(S.String.pipe(T.Query())),
-          date_from: S.optional(S.String.pipe(T.Query())),
-          date_to: S.optional(S.String.pipe(T.Query())),
-          engine: S.optional(S.String.pipe(T.Query())),
-          keyword: S.optional(S.String.pipe(T.Query())),
-          topic: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/aeo_keywords/modifiers/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AeoKeywordsModifiersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          engine: S.String,
-          answers: S.Number,
-        }),
-      ).annotate({ identifier: "AEOModifierEngineCount" });
-    case 2:
-      return S.Array(__S(1153, __c72, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          engines: __S(1154, __c72, 2),
-          term: S.String,
-          kind: S.String,
-          answers: S.Number,
-          share: S.Number,
-          cited_rate: S.NullOr(S.Number),
-          example_searches: __S(768, __c48, 0),
-        }),
-      ).annotate({ identifier: "AEOKeywordModifier" });
-    case 4:
-      return S.Array(__S(1155, __c72, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          modifiers: __S(1156, __c72, 4),
-          days: S.Number,
-          window_from: S.String,
-          window_to: S.String,
-          keyword: S.NullOr(S.String),
-          answers: S.Number,
-          baseline_cited_rate: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "AEOKeywordModifierReport" });
-  }
-}
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5682,21 +5855,21 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          visitors: S.optional(__S(1137, __c71, 1)),
-          pageviews: S.optional(__S(1137, __c71, 1)),
-          sessions: S.optional(__S(1137, __c71, 1)),
-          bounce_rate: S.optional(__S(1137, __c71, 1)),
-          avg_session_duration: S.optional(__S(1138, __c71, 2)),
-          top_pages: S.optional(__S(1140, __c71, 4)),
-          top_sources: S.optional(__S(1142, __c71, 6)),
-          goals: S.optional(__S(1144, __c71, 8)),
-          metadata: S.optional(__S(1145, __c71, 9)),
+          visitors: S.optional(__S(1169, __c73, 1)),
+          pageviews: S.optional(__S(1169, __c73, 1)),
+          sessions: S.optional(__S(1169, __c73, 1)),
+          bounce_rate: S.optional(__S(1169, __c73, 1)),
+          avg_session_duration: S.optional(__S(1170, __c73, 2)),
+          top_pages: S.optional(__S(1172, __c73, 4)),
+          top_sources: S.optional(__S(1174, __c73, 6)),
+          goals: S.optional(__S(1176, __c73, 8)),
+          metadata: S.optional(__S(1177, __c73, 9)),
           dashboard_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "WeeklyDigestResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5735,11 +5908,11 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "AEOKeywordReportRow" });
     case 2:
-      return S.Array(__S(1185, __c74, 1));
+      return S.Array(__S(1201, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keywords: __S(1186, __c74, 2),
+          keywords: __S(1202, __c75, 2),
           days: S.Number,
           window_from: S.String,
           window_to: S.String,
@@ -5749,7 +5922,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "AEOKeywordReport" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5769,7 +5942,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "AeoKeywordsSuggestRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5781,12 +5954,12 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "AEOPromptImport" });
     case 1:
-      return S.Array(__S(1216, __c76, 0));
+      return S.Array(__S(1232, __c77, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          prompts: __S(1217, __c76, 1),
+          prompts: __S(1233, __c77, 1),
         }).pipe(
           T.Http({
             method: "POST",

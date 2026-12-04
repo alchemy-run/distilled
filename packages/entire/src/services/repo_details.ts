@@ -36,59 +36,90 @@ export class RepoNotInRegion
     [{ status: 404, message: { includes: "not in this region" } }],
   ) {}
 
-/** Repo ids to authorize and hydrate */
+/** Repo IDs to look up. */
 export type BatchReposRequestIdsList = Array<string>;
 export type BatchReposRequestIncludeItem = "activity";
 /** Extra computed fields to include; supported: activity */
 export type BatchReposRequestIncludeList = Array<BatchReposRequestIncludeItem | (string & {})>;
 export interface BatchReposRequest {
-  /** Repo ids to authorize and hydrate */
+  /** Repo IDs to look up. */
   ids: BatchReposRequestIdsList | null;
   /** Extra computed fields to include; supported: activity */
   include?: BatchReposRequestIncludeList | null | undefined;
 }
+/** Default-branch commits per week for the last 52 weeks, oldest first, weeks starting Monday UTC. Present only when include has activity. */
 export type RepoListItemActivityList = Array<number>;
-export interface RepoCapabilities {
+export interface RepoListItemCapabilities {
+  /** Whether the caller can manage who has access to the repository. Always false for a repository mirrored from GitHub, whose access GitHub controls. */
   can_manage_access: boolean;
+  /** Whether the caller can change the repository's settings. */
   can_manage_settings: boolean;
+  /** The caller's git access: read or write. Independent of can_manage_settings. */
   data_role: string;
 }
 export interface RepoListItem {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** Default-branch commits per week for the last 52 weeks, oldest first, weeks starting Monday UTC. Present only when include has activity. */
   activity?: RepoListItemActivityList | null | undefined;
+  /** Whether the repository is archived on GitHub; false until GitHub reports it. */
   archived: boolean;
+  /** Whether runners start automatically on push. */
   auto_run_on_push: boolean;
-  capabilities: RepoCapabilities;
+  capabilities: RepoListItemCapabilities;
+  /** Number of checkpoints recorded for the repository. */
   checkpoint_count: number;
+  /** Default branch name, such as main, without refs/heads/; main when unknown. */
   default_branch: string;
+  /** The repository description; null when none is known. */
   description: string | null;
+  /** owner/repo; the repository ID when no name is known. */
   full_name: string;
+  /** GitHub's numeric repository ID; 0 when the repository has no current GitHub metadata. */
   github_id: number;
+  /** The repository's GitHub URL; null when none is known. */
   html_url: string | null;
+  /** The repository's ID: repo_ followed by a ULID. */
   id: string;
+  /** Whether the caller is an admin of the repository on GitHub. For display only: it grants nothing here. Omitted for repositories not mirrored from GitHub and for anonymous callers. */
   is_provider_admin?: boolean | undefined;
+  /** Primary language as GitHub reports it; null when unknown. */
   language: string | null;
+  /** The repository name without its owner; null when no name is known. */
   name: string | null;
+  /** Number of open pull requests for a GitHub repository, or open changes for a repository hosted on Entire; 0 when none. */
   open_pr_count: number;
   /** Owning project ULID */
   owning_project_id: string;
+  /** Deprecated: use capabilities. The caller's tier: read, write, or admin. admin means can_manage_settings and does not imply write. */
   permission: string;
+  /** Whether the repository is private. */
   private: boolean;
+  /** Whether sessions on this repository can be shared by public link. */
   public_sharing_enabled: boolean;
+  /** Deprecated: use id. The ULID in id, without its repo_ prefix. */
   repo_group_id?: string | undefined;
+  /** Whether runners are enabled for the repository. */
   runners_enabled: boolean;
+  /** GitHub star count; 0 when unknown. */
   stargazers_count: number;
+  /** Whether trails are enabled for the repository. */
   trails_enabled: boolean;
-  updated_at: string;
+  /** Time of the last push; when that is unknown, the time Entire last synced the repository. */
+  updated_at?: string | undefined;
+  /** Whether the caller can read the repository's checkpoints and sessions. A caller who can manage settings but not read data sees false. */
   viewer_can_see_checkpoint_data: boolean;
 }
+/** One item per requested ID the caller can see. IDs the caller cannot see are omitted, and order does not follow ids. */
 export type ReposListOutputBodyReposList = Array<RepoListItem>;
 export interface ReposListOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** Always true. Kept for compatibility. */
   from_db: boolean;
+  /** One item per requested ID the caller can see. IDs the caller cannot see are omitted, and order does not follow ids. */
   repos: ReposListOutputBodyReposList | null;
+  /** When the response was generated. */
   updated_at: string;
 }
 export type GetRepoActivityRequestGranularity = "day" | "week";
@@ -339,7 +370,7 @@ export interface CheckRunsWriteResult {
   results: CheckRunsWriteResultResultsList | null;
 }
 export type BatchReposError = EntireOpError;
-/** Hydrate repositories by id Hydrates an explicit repository-id set from this cell. Repositories that are unknown here or that you cannot view metadata for are silently omitted. */
+/** Hydrate repositories by id **Accepted credentials:** User token, Plugin installation token. Returns the repositories named by repo IDs that are held in this region. IDs for repositories in other regions, unknown IDs, and repositories you cannot view are omitted without error. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository view_metadata permission on each requested repository, which pull, list or manage_settings grants (contents:read for plugin installations). Other authorized automation principals can also use this operation. */
 export const batchRepos: API.OperationMethod<
   BatchReposRequest,
   ReposListOutputBody,
@@ -375,7 +406,7 @@ export const getRepoActivity: API.OperationMethod<
 }));
 
 export type GetRepoMetaError = RepoNotInRegion | EntireOpError;
-/** Metadata for one repository */
+/** Metadata for one repository **Accepted credentials:** User token, Plugin installation token. Returns one repository's display metadata and its settings flags. Access fields describe the caller: for a plugin installation token, the installation's access. An anonymous caller reads the read tier, with runners_enabled, auto_run_on_push and public_sharing_enabled false and is_provider_admin omitted; trails_enabled is the stored value. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured. This exception is outside the user/plugin credential labels. */
 export const getRepoMeta: API.OperationMethod<
   GetRepoMetaRequest,
   RepoListItem,
@@ -552,7 +583,7 @@ function __c2(j: number): any {
           can_manage_settings: S.Boolean,
           data_role: S.String,
         }),
-      ).annotate({ identifier: "RepoCapabilities" });
+      ).annotate({ identifier: "RepoListItemCapabilities" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -580,7 +611,7 @@ function __c2(j: number): any {
           runners_enabled: S.Boolean,
           stargazers_count: S.Number,
           trails_enabled: S.Boolean,
-          updated_at: S.String,
+          updated_at: S.optional(S.String),
           viewer_can_see_checkpoint_data: S.Boolean,
         }),
       ).annotate({ identifier: "RepoListItem" });

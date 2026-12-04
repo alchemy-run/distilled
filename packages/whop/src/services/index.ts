@@ -61,6 +61,7 @@ export * as messages from "./messages.ts";
 export * as notifications from "./notifications.ts";
 export * as partnerReferralRequests from "./partner_referral_requests.ts";
 export * as partners from "./partners.ts";
+export * as paymentMethodTypes from "./payment_method_types.ts";
 export * as paymentMethods from "./payment_methods.ts";
 export * as paymentQuotes from "./payment_quotes.ts";
 export * as paymentRules from "./payment_rules.ts";

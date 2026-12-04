@@ -38,6 +38,14 @@ export interface AbortRequest {
   reason?: string | null | undefined;
 }
 export interface AbortResponse {}
+export interface AbortJobsPrintJobRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  reason?: string | null | undefined;
+}
+export interface AbortJobsPrintJobResponse {}
 export interface AbortPrintJobRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -53,6 +61,13 @@ export interface CancelRequest {
   printJobId: string;
 }
 export interface CancelResponse {}
+export interface CancelJobsPrintJobRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+}
+export interface CancelJobsPrintJobResponse {}
 export interface CancelPrintJobRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -191,6 +206,36 @@ export interface CreateDocumentsResponse {
   /** The time the document was uploaded. Read-only */
   uploadedDateTime?: string | null | undefined;
 }
+export interface PrintDocumentUploadProperties {
+  /** The document's content (MIME) type. */
+  contentType?: string | undefined;
+  /** The document's name. */
+  documentName?: string | undefined;
+  /** The document's size in bytes. */
+  size?: number | undefined;
+  odataType?: string | undefined;
+}
+export interface CreateDocumentsPrintDocumentUploadSessionRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+  properties?: PrintDocumentUploadProperties | undefined;
+}
+/** A collection of byte ranges that the server is missing for the file. These ranges are zero indexed and of the format 'start-end' (for example '0-26' to indicate the first 27 bytes of the file). When uploading files as Outlook attachments, instead of a collection of ranges, this property always indicates a single value '{start}', the location in the file where the next upload should begin. */
+export type UploadSessionNextExpectedRangesList = Array<string | null>;
+export interface UploadSession {
+  /** The date and time in UTC that the upload session expires. The complete file must be uploaded before this expiration time is reached. Each fragment uploaded during the session extends the expiration time. */
+  expirationDateTime?: string | null | undefined;
+  /** A collection of byte ranges that the server is missing for the file. These ranges are zero indexed and of the format 'start-end' (for example '0-26' to indicate the first 27 bytes of the file). When uploading files as Outlook attachments, instead of a collection of ranges, this property always indicates a single value '{start}', the location in the file where the next upload should begin. */
+  nextExpectedRanges?: UploadSessionNextExpectedRangesList | undefined;
+  /** The URL endpoint that accepts PUT requests for byte ranges of the file. */
+  uploadUrl?: string | null | undefined;
+  odataType?: string | undefined;
+}
+export type CreateDocumentsPrintDocumentUploadSessionResponse = UploadSession | null;
 export interface CreateEndpointsRequest {
   /** The unique identifier of printService */
   printServiceId: string;
@@ -419,11 +464,11 @@ export interface CreateJobsRequest {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -433,17 +478,19 @@ export interface CreateJobsRequest {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface CreateJobsResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -453,6 +500,8 @@ export interface CreateJobsResponse {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface CreateJobsDocumentsRequest {
@@ -580,15 +629,6 @@ export interface CreateOperationsResponse {
   createdDateTime?: string | undefined;
   status?: PrintOperationStatus | undefined;
 }
-export interface PrintDocumentUploadProperties {
-  /** The document's content (MIME) type. */
-  contentType?: string | undefined;
-  /** The document's name. */
-  documentName?: string | undefined;
-  /** The document's size in bytes. */
-  size?: number | undefined;
-  odataType?: string | undefined;
-}
 export interface CreatePrintDocumentUploadSessionRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -597,17 +637,6 @@ export interface CreatePrintDocumentUploadSessionRequest {
   /** The unique identifier of printDocument */
   printDocumentId: string;
   properties?: PrintDocumentUploadProperties | undefined;
-}
-/** A collection of byte ranges that the server is missing for the file. These ranges are zero indexed and of the format 'start-end' (for example '0-26' to indicate the first 27 bytes of the file). When uploading files as Outlook attachments, instead of a collection of ranges, this property always indicates a single value '{start}', the location in the file where the next upload should begin. */
-export type UploadSessionNextExpectedRangesList = Array<string | null>;
-export interface UploadSession {
-  /** The date and time in UTC that the upload session expires. The complete file must be uploaded before this expiration time is reached. Each fragment uploaded during the session extends the expiration time. */
-  expirationDateTime?: string | null | undefined;
-  /** A collection of byte ranges that the server is missing for the file. These ranges are zero indexed and of the format 'start-end' (for example '0-26' to indicate the first 27 bytes of the file). When uploading files as Outlook attachments, instead of a collection of ranges, this property always indicates a single value '{start}', the location in the file where the next upload should begin. */
-  nextExpectedRanges?: UploadSessionNextExpectedRangesList | undefined;
-  /** The URL endpoint that accepts PUT requests for byte ranges of the file. */
-  uploadUrl?: string | null | undefined;
-  odataType?: string | undefined;
 }
 export type CreatePrintDocumentUploadSessionResponse = UploadSession | null;
 /** A list of supported bottom margins(in microns) for the printer. */
@@ -1589,6 +1618,19 @@ export interface PrinterStatus {
   state?: PrinterProcessingState | (string & {}) | undefined;
   odataType?: string | undefined;
 }
+export type PrintJobReleaseMethods =
+  | "none"
+  | "unknown"
+  | "badge"
+  | "biometrics"
+  | "usernamePassword"
+  | "unknownFutureValue";
+export interface PrinterProvidedReleaseSupport {
+  /** Indicates whether the physical printer supports pull printing using printer-provided job release methods. */
+  isPullPrintEnabled?: boolean | undefined;
+  jobReleaseMethods?: PrintJobReleaseMethods | (string & {}) | undefined;
+  odataType?: string | undefined;
+}
 export interface CreatePrintersRequest {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
@@ -1614,6 +1656,7 @@ export interface CreatePrintersRequest {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
 }
@@ -1642,8 +1685,161 @@ export interface CreatePrintersResponse {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
+}
+export interface CreatePullPrintPrintersRequest {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export interface CreatePullPrintPrintersResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export interface CreatePullPrintPrintersJobsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  acknowledgedDateTime?: string | null | undefined;
+  configuration?: PrintJobConfiguration | undefined;
+  createdBy?: UserIdentity | null | undefined;
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  createdDateTime?: string | undefined;
+  /** The error code of the print job. Read-only. */
+  errorCode?: number | null | undefined;
+  /** If true, document can be fetched by printer. */
+  isFetchable?: boolean | undefined;
+  /** Contains the source job URL, if the job has been redirected from another printer. */
+  redirectedFrom?: string | null | undefined;
+  /** Contains the destination job URL, if the job has been redirected to another printer. */
+  redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
+  status?: PrintJobStatus | undefined;
+}
+export interface CreatePullPrintPrintersJobsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  acknowledgedDateTime?: string | null | undefined;
+  configuration?: PrintJobConfiguration | undefined;
+  createdBy?: UserIdentity | null | undefined;
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  createdDateTime?: string | undefined;
+  /** The error code of the print job. Read-only. */
+  errorCode?: number | null | undefined;
+  /** If true, document can be fetched by printer. */
+  isFetchable?: boolean | undefined;
+  /** Contains the source job URL, if the job has been redirected from another printer. */
+  redirectedFrom?: string | null | undefined;
+  /** Contains the destination job URL, if the job has been redirected to another printer. */
+  redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
+  status?: PrintJobStatus | undefined;
+}
+export interface CreatePullPrintPrintersJobsDocumentsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The document's content (MIME) type. Read-only. */
+  contentType?: string | null | undefined;
+  /** The document's name. Read-only. */
+  displayName?: string | null | undefined;
+  /** The time the document was downloaded. Read-only */
+  downloadedDateTime?: string | null | undefined;
+  /** The document's size in bytes. Read-only. */
+  size?: number | undefined;
+  /** The time the document was uploaded. Read-only */
+  uploadedDateTime?: string | null | undefined;
+}
+export interface CreatePullPrintPrintersJobsDocumentsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The document's content (MIME) type. Read-only. */
+  contentType?: string | null | undefined;
+  /** The document's name. Read-only. */
+  displayName?: string | null | undefined;
+  /** The time the document was downloaded. Read-only */
+  downloadedDateTime?: string | null | undefined;
+  /** The document's size in bytes. Read-only. */
+  size?: number | undefined;
+  /** The time the document was uploaded. Read-only */
+  uploadedDateTime?: string | null | undefined;
+}
+export interface CreatePullPrintPrintersJobsTasksRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The URL for the print entity that triggered this task. For example, https://graph.microsoft.com/v1.0/print/printers/{printerId}/jobs/{jobId}. Read-only. */
+  parentUrl?: string | undefined;
+  status?: PrintTaskStatus | undefined;
+  definition?: PrintTaskDefinition | undefined;
+  trigger?: PrintTaskTrigger | undefined;
+}
+export interface CreatePullPrintPrintersJobsTasksResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The URL for the print entity that triggered this task. For example, https://graph.microsoft.com/v1.0/print/printers/{printerId}/jobs/{jobId}. Read-only. */
+  parentUrl?: string | undefined;
+  status?: PrintTaskStatus | undefined;
+  definition?: PrintTaskDefinition | undefined;
+  trigger?: PrintTaskTrigger | undefined;
 }
 export interface CreateRefAllowedGroupsRequest {
   /** The unique identifier of printerShare */
@@ -1695,6 +1891,8 @@ export interface CreateSharesRequest {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
@@ -1721,6 +1919,8 @@ export interface CreateSharesResponse {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
@@ -1730,11 +1930,11 @@ export interface CreateSharesJobsRequest {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -1744,17 +1944,19 @@ export interface CreateSharesJobsRequest {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface CreateSharesJobsResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -1764,6 +1966,8 @@ export interface CreateSharesJobsResponse {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface CreateSharesJobsTasksRequest {
@@ -1948,6 +2152,55 @@ export interface DeletePrintersRequest {
   ifMatch?: string | undefined;
 }
 export interface DeletePrintersResponse {}
+export interface DeletePullPrintPrintersRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeletePullPrintPrintersResponse {}
+export interface DeletePullPrintPrintersJobsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeletePullPrintPrintersJobsResponse {}
+export interface DeletePullPrintPrintersJobsDocumentsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeletePullPrintPrintersJobsDocumentsResponse {}
+export interface DeletePullPrintPrintersJobsDocumentsContentRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeletePullPrintPrintersJobsDocumentsContentResponse {}
+export interface DeletePullPrintPrintersJobsTasksRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printTask */
+  printTaskId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeletePullPrintPrintersJobsTasksResponse {}
 export interface DeleteRefAllowedGroupsRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -2228,11 +2481,11 @@ export interface GetJobsResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -2242,6 +2495,8 @@ export interface GetJobsResponse {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface GetJobsCountRequest {
@@ -2571,6 +2826,7 @@ export interface GetPrinterResponse {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
 }
@@ -2609,6 +2865,7 @@ export interface GetPrintersResponse {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
 }
@@ -2657,6 +2914,51 @@ export interface GetPrintersCountRequest {
   filter?: string | undefined;
 }
 export interface GetPrintersCountResponse {}
+export type GetPrintersPullPrintPrintersRequestSelectList = Array<string>;
+export type GetPrintersPullPrintPrintersRequestExpandList = Array<string>;
+export interface GetPrintersPullPrintPrintersRequest {
+  /** The unique identifier of printer */
+  printerId: string;
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Select properties to be returned */
+  select?: GetPrintersPullPrintPrintersRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPrintersPullPrintPrintersRequestExpandList | undefined;
+}
+export interface GetPrintersPullPrintPrintersResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export interface GetPrintersPullPrintPrintersCountRequest {
+  /** The unique identifier of printer */
+  printerId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPrintersPullPrintPrintersCountResponse {}
 export type GetPrintersSharesRequestSelectList = Array<string>;
 export type GetPrintersSharesRequestExpandList = Array<string>;
 export interface GetPrintersSharesRequest {
@@ -2692,9 +2994,355 @@ export interface GetPrintersSharesResponse {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
+export type GetPullPrintPrinterRequestSelectList = Array<string>;
+export type GetPullPrintPrinterRequestExpandList = Array<string>;
+export interface GetPullPrintPrinterRequest {
+  /** The unique identifier of printerShare */
+  printerShareId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrinterRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrinterRequestExpandList | undefined;
+}
+export interface GetPullPrintPrinterResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export type GetPullPrintPrintersRequestSelectList = Array<string>;
+export type GetPullPrintPrintersRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export interface GetPullPrintPrintersCountRequest {
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPullPrintPrintersCountResponse {}
+export type GetPullPrintPrintersJobsRequestSelectList = Array<string>;
+export type GetPullPrintPrintersJobsRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersJobsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersJobsRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersJobsRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersJobsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  acknowledgedDateTime?: string | null | undefined;
+  configuration?: PrintJobConfiguration | undefined;
+  createdBy?: UserIdentity | null | undefined;
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  createdDateTime?: string | undefined;
+  /** The error code of the print job. Read-only. */
+  errorCode?: number | null | undefined;
+  /** If true, document can be fetched by printer. */
+  isFetchable?: boolean | undefined;
+  /** Contains the source job URL, if the job has been redirected from another printer. */
+  redirectedFrom?: string | null | undefined;
+  /** Contains the destination job URL, if the job has been redirected to another printer. */
+  redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
+  status?: PrintJobStatus | undefined;
+}
+export interface GetPullPrintPrintersJobsCountRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPullPrintPrintersJobsCountResponse {}
+export type GetPullPrintPrintersJobsDocumentsRequestSelectList = Array<string>;
+export type GetPullPrintPrintersJobsDocumentsRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersJobsDocumentsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersJobsDocumentsRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersJobsDocumentsRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersJobsDocumentsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The document's content (MIME) type. Read-only. */
+  contentType?: string | null | undefined;
+  /** The document's name. Read-only. */
+  displayName?: string | null | undefined;
+  /** The time the document was downloaded. Read-only */
+  downloadedDateTime?: string | null | undefined;
+  /** The document's size in bytes. Read-only. */
+  size?: number | undefined;
+  /** The time the document was uploaded. Read-only */
+  uploadedDateTime?: string | null | undefined;
+}
+export interface GetPullPrintPrintersJobsDocumentsContentRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+}
+export interface GetPullPrintPrintersJobsDocumentsContentResponse {}
+export interface GetPullPrintPrintersJobsDocumentsCountRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPullPrintPrintersJobsDocumentsCountResponse {}
+export type GetPullPrintPrintersJobsTasksRequestSelectList = Array<string>;
+export type GetPullPrintPrintersJobsTasksRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersJobsTasksRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printTask */
+  printTaskId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersJobsTasksRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersJobsTasksRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersJobsTasksResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The URL for the print entity that triggered this task. For example, https://graph.microsoft.com/v1.0/print/printers/{printerId}/jobs/{jobId}. Read-only. */
+  parentUrl?: string | undefined;
+  status?: PrintTaskStatus | undefined;
+  definition?: PrintTaskDefinition | undefined;
+  trigger?: PrintTaskTrigger | undefined;
+}
+export interface GetPullPrintPrintersJobsTasksCountRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPullPrintPrintersJobsTasksCountResponse {}
+export type GetPullPrintPrintersJobsTasksDefinitionRequestSelectList = Array<string>;
+export type GetPullPrintPrintersJobsTasksDefinitionRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersJobsTasksDefinitionRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printTask */
+  printTaskId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersJobsTasksDefinitionRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersJobsTasksDefinitionRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersJobsTasksDefinitionResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  createdBy?: AppIdentity | undefined;
+  /** The name of the printTaskDefinition. */
+  displayName?: string | undefined;
+}
+export type GetPullPrintPrintersJobsTasksTriggerRequestSelectList = Array<string>;
+export type GetPullPrintPrintersJobsTasksTriggerRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersJobsTasksTriggerRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printTask */
+  printTaskId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersJobsTasksTriggerRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersJobsTasksTriggerRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersJobsTasksTriggerResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  event?: PrintEvent | undefined;
+  definition?: PrintTaskDefinition | undefined;
+}
+export type GetPullPrintPrintersPrintersRequestSelectList = Array<string>;
+export type GetPullPrintPrintersPrintersRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersPrintersRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printer */
+  printerId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersPrintersRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersPrintersRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersPrintersResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** True if the printer has a physical device for printing. Read-only. */
+  hasPhysicalDevice?: boolean | undefined;
+  /** True if the printer is shared; false otherwise. Read-only. */
+  isShared?: boolean | undefined;
+  /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
+  lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
+  /** The DateTimeOffset when the printer was registered. Read-only. */
+  registeredDateTime?: string | undefined;
+}
+export interface GetPullPrintPrintersPrintersCountRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPullPrintPrintersPrintersCountResponse {}
+export type GetPullPrintPrintersSharesRequestSelectList = Array<string>;
+export type GetPullPrintPrintersSharesRequestExpandList = Array<string>;
+export interface GetPullPrintPrintersSharesRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printerShare */
+  printerShareId: string;
+  /** Select properties to be returned */
+  select?: GetPullPrintPrintersSharesRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetPullPrintPrintersSharesRequestExpandList | undefined;
+}
+export interface GetPullPrintPrintersSharesResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** If true, all users and groups will be granted access to this printer share. This supersedes the allow lists defined by the allowedUsers and allowedGroups navigation properties. */
+  allowAllUsers?: boolean | undefined;
+  /** The DateTimeOffset when the printer share was created. Read-only. */
+  createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
+  /** Additional data for a printer share as viewed by the signed-in user. */
+  viewPoint?: PrinterShareViewpoint | null | undefined;
+}
+export interface GetPullPrintPrintersSharesCountRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetPullPrintPrintersSharesCountResponse {}
 export interface GetServiceProvisioningErrorsCountRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -2761,6 +3409,8 @@ export interface GetSharesResponse {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
@@ -2789,11 +3439,11 @@ export interface GetSharesJobsResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -2803,6 +3453,8 @@ export interface GetSharesJobsResponse {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface GetSharesJobsCountRequest {
@@ -3015,6 +3667,43 @@ export interface GetTaskTriggersCountRequest {
   filter?: string | undefined;
 }
 export interface GetTaskTriggersCountResponse {}
+export interface JobsPrintJobRedirectRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  destinationPrinterId?: string | undefined;
+  configuration?: PrintJobConfiguration | null | undefined;
+}
+export interface PrintJob {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  acknowledgedDateTime?: string | null | undefined;
+  configuration?: PrintJobConfiguration | undefined;
+  createdBy?: UserIdentity | null | undefined;
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  createdDateTime?: string | undefined;
+  /** The error code of the print job. Read-only. */
+  errorCode?: number | null | undefined;
+  /** If true, document can be fetched by printer. */
+  isFetchable?: boolean | undefined;
+  /** Contains the source job URL, if the job has been redirected from another printer. */
+  redirectedFrom?: string | null | undefined;
+  /** Contains the destination job URL, if the job has been redirected to another printer. */
+  redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
+  status?: PrintJobStatus | undefined;
+}
+export type JobsPrintJobRedirectResponse = PrintJob | null;
+export interface JobsReleaseRequest {
+  /** The unique identifier of printerShare */
+  printerShareId: string;
+  jobId?: string | undefined;
+}
+export type JobsReleaseResponse = PrintJob | null;
 export type ListAllowedGroupsRequestOrderbyList = Array<string>;
 export type ListAllowedGroupsRequestSelectList = Array<string>;
 export type ListAllowedGroupsRequestExpandList = Array<string>;
@@ -3747,26 +4436,6 @@ export interface ListJobsRequest {
   /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
   nextLink?: string | undefined;
 }
-export interface PrintJob {
-  /** The unique identifier for an entity. Read-only. */
-  id?: string | undefined;
-  odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
-  acknowledgedDateTime?: string | null | undefined;
-  configuration?: PrintJobConfiguration | undefined;
-  createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
-  createdDateTime?: string | undefined;
-  /** The error code of the print job. Read-only. */
-  errorCode?: number | null | undefined;
-  /** If true, document can be fetched by printer. */
-  isFetchable?: boolean | undefined;
-  /** Contains the source job URL, if the job has been redirected from another printer. */
-  redirectedFrom?: string | null | undefined;
-  /** Contains the destination job URL, if the job has been redirected to another printer. */
-  redirectedTo?: string | null | undefined;
-  status?: PrintJobStatus | undefined;
-}
 export type ListJobsResponseValueList = Array<PrintJob>;
 export interface ListJobsResponse {
   odataCount?: number | null | undefined;
@@ -3934,6 +4603,7 @@ export interface Printer {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
 }
@@ -3973,6 +4643,61 @@ export interface ListPrintersConnectorsResponse {
   odataCount?: number | null | undefined;
   odataNextLink?: string | null | undefined;
   value: ListPrintersConnectorsResponseValueList;
+}
+export type ListPrintersPullPrintPrintersRequestOrderbyList = Array<string>;
+export type ListPrintersPullPrintPrintersRequestSelectList = Array<string>;
+export type ListPrintersPullPrintPrintersRequestExpandList = Array<string>;
+export interface ListPrintersPullPrintPrintersRequest {
+  /** The unique identifier of printer */
+  printerId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPrintersPullPrintPrintersRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPrintersPullPrintPrintersRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPrintersPullPrintPrintersRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export interface PullPrintPrinter {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export type ListPrintersPullPrintPrintersResponseValueList = Array<PullPrintPrinter>;
+export interface ListPrintersPullPrintPrintersResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPrintersPullPrintPrintersResponseValueList;
 }
 export type ListPrintersSharesRequestOrderbyList = Array<string>;
 export type ListPrintersSharesRequestSelectList = Array<string>;
@@ -4022,6 +4747,8 @@ export interface PrinterShare {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
@@ -4030,6 +4757,194 @@ export interface ListPrintersSharesResponse {
   odataCount?: number | null | undefined;
   odataNextLink?: string | null | undefined;
   value: ListPrintersSharesResponseValueList;
+}
+export type ListPullPrintPrintersRequestOrderbyList = Array<string>;
+export type ListPullPrintPrintersRequestSelectList = Array<string>;
+export type ListPullPrintPrintersRequestExpandList = Array<string>;
+export interface ListPullPrintPrintersRequest {
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPullPrintPrintersRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPullPrintPrintersRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPullPrintPrintersRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ListPullPrintPrintersResponseValueList = Array<PullPrintPrinter>;
+export interface ListPullPrintPrintersResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPullPrintPrintersResponseValueList;
+}
+export type ListPullPrintPrintersJobsRequestOrderbyList = Array<string>;
+export type ListPullPrintPrintersJobsRequestSelectList = Array<string>;
+export type ListPullPrintPrintersJobsRequestExpandList = Array<string>;
+export interface ListPullPrintPrintersJobsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPullPrintPrintersJobsRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPullPrintPrintersJobsRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPullPrintPrintersJobsRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ListPullPrintPrintersJobsResponseValueList = Array<PrintJob>;
+export interface ListPullPrintPrintersJobsResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPullPrintPrintersJobsResponseValueList;
+}
+export type ListPullPrintPrintersJobsDocumentsRequestOrderbyList = Array<string>;
+export type ListPullPrintPrintersJobsDocumentsRequestSelectList = Array<string>;
+export type ListPullPrintPrintersJobsDocumentsRequestExpandList = Array<string>;
+export interface ListPullPrintPrintersJobsDocumentsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPullPrintPrintersJobsDocumentsRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPullPrintPrintersJobsDocumentsRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPullPrintPrintersJobsDocumentsRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ListPullPrintPrintersJobsDocumentsResponseValueList = Array<PrintDocument>;
+export interface ListPullPrintPrintersJobsDocumentsResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPullPrintPrintersJobsDocumentsResponseValueList;
+}
+export type ListPullPrintPrintersJobsTasksRequestOrderbyList = Array<string>;
+export type ListPullPrintPrintersJobsTasksRequestSelectList = Array<string>;
+export type ListPullPrintPrintersJobsTasksRequestExpandList = Array<string>;
+export interface ListPullPrintPrintersJobsTasksRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPullPrintPrintersJobsTasksRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPullPrintPrintersJobsTasksRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPullPrintPrintersJobsTasksRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ListPullPrintPrintersJobsTasksResponseValueList = Array<PrintTask>;
+export interface ListPullPrintPrintersJobsTasksResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPullPrintPrintersJobsTasksResponseValueList;
+}
+export type ListPullPrintPrintersPrintersRequestOrderbyList = Array<string>;
+export type ListPullPrintPrintersPrintersRequestSelectList = Array<string>;
+export type ListPullPrintPrintersPrintersRequestExpandList = Array<string>;
+export interface ListPullPrintPrintersPrintersRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPullPrintPrintersPrintersRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPullPrintPrintersPrintersRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPullPrintPrintersPrintersRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ListPullPrintPrintersPrintersResponseValueList = Array<Printer>;
+export interface ListPullPrintPrintersPrintersResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPullPrintPrintersPrintersResponseValueList;
+}
+export type ListPullPrintPrintersSharesRequestOrderbyList = Array<string>;
+export type ListPullPrintPrintersSharesRequestSelectList = Array<string>;
+export type ListPullPrintPrintersSharesRequestExpandList = Array<string>;
+export interface ListPullPrintPrintersSharesRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListPullPrintPrintersSharesRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListPullPrintPrintersSharesRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListPullPrintPrintersSharesRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ListPullPrintPrintersSharesResponseValueList = Array<PrinterShare>;
+export interface ListPullPrintPrintersSharesResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListPullPrintPrintersSharesResponseValueList;
 }
 export type ListRefAllowedGroupsRequestOrderbyList = Array<string>;
 export interface ListRefAllowedGroupsRequest {
@@ -4332,6 +5247,37 @@ export interface ListTaskTriggersResponse {
   odataNextLink?: string | null | undefined;
   value: ListTaskTriggersResponseValueList;
 }
+export type MemberSuggestionsRequestSelectList = Array<string>;
+export type MemberSuggestionsRequestOrderbyList = Array<string>;
+export type MemberSuggestionsRequestExpandList = Array<string>;
+export interface MemberSuggestionsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Select properties to be returned */
+  select?: MemberSuggestionsRequestSelectList | undefined;
+  /** Order items by property values */
+  orderby?: MemberSuggestionsRequestOrderbyList | undefined;
+  /** Expand related entities */
+  expand?: MemberSuggestionsRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type MemberSuggestionsResponseValueList = Array<Printer>;
+export interface MemberSuggestionsResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: MemberSuggestionsResponseValueList;
+}
 export interface PrintJobRedirectRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -4341,6 +5287,17 @@ export interface PrintJobRedirectRequest {
   configuration?: PrintJobConfiguration | null | undefined;
 }
 export type PrintJobRedirectResponse = PrintJob | null;
+export interface PullPrintPrinterJobsReleaseRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  jobId?: string | undefined;
+}
+export type PullPrintPrinterJobsReleaseResponse = PrintJob | null;
+export interface PullPrintPrinterRestoreFactoryDefaultsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+}
+export interface PullPrintPrinterRestoreFactoryDefaultsResponse {}
 export interface RedirectRequest {
   /** The unique identifier of printer */
   printerId: string;
@@ -4350,6 +5307,43 @@ export interface RedirectRequest {
   configuration?: PrintJobConfiguration | null | undefined;
 }
 export type RedirectResponse = PrintJob | null;
+export interface ReleaseRequest {
+  /** The unique identifier of printer */
+  printerId: string;
+  jobId?: string | undefined;
+}
+export type ReleaseResponse = PrintJob | null;
+export type ReleaseWaitRequestSelectList = Array<string>;
+export type ReleaseWaitRequestOrderbyList = Array<string>;
+export type ReleaseWaitRequestExpandList = Array<string>;
+export interface ReleaseWaitRequest {
+  /** The unique identifier of printer */
+  printerId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Select properties to be returned */
+  select?: ReleaseWaitRequestSelectList | undefined;
+  /** Order items by property values */
+  orderby?: ReleaseWaitRequestOrderbyList | undefined;
+  /** Expand related entities */
+  expand?: ReleaseWaitRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type ReleaseWaitResponseValueList = Array<PrintJob>;
+export interface ReleaseWaitResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ReleaseWaitResponseValueList;
+}
 export interface RestoreFactoryDefaultsRequest {
   /** The unique identifier of printer */
   printerId: string;
@@ -4362,6 +5356,13 @@ export interface StartRequest {
   printJobId: string;
 }
 export type StartResponse = PrintJobStatus | null;
+export interface StartJobsPrintJobRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+}
+export type StartJobsPrintJobResponse = PrintJobStatus | null;
 export interface StartPrintJobRequest {
   /** The unique identifier of printerShare */
   printerShareId: string;
@@ -4480,11 +5481,11 @@ export interface UpdateJobsRequest {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -4494,17 +5495,19 @@ export interface UpdateJobsRequest {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface UpdateJobsResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -4514,6 +5517,8 @@ export interface UpdateJobsResponse {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface UpdateJobsDocumentsRequest {
@@ -4666,6 +5671,7 @@ export interface UpdatePrintersRequest {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
 }
@@ -4694,8 +5700,178 @@ export interface UpdatePrintersResponse {
   isShared?: boolean | undefined;
   /** The most recent dateTimeOffset when a printer interacted with Universal Print. Read-only. */
   lastSeenDateTime?: string | null | undefined;
+  printerProvidedReleaseSupport?: PrinterProvidedReleaseSupport | undefined;
   /** The DateTimeOffset when the printer was registered. Read-only. */
   registeredDateTime?: string | undefined;
+}
+export interface UpdatePullPrintPrintersRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export interface UpdatePullPrintPrintersResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The capabilities of the printer/printerShare. */
+  capabilities?: PrinterCapabilities | null | undefined;
+  /** The default print settings of printer/printerShare. */
+  defaults?: PrinterDefaults | null | undefined;
+  /** The name of the printer/printerShare. */
+  displayName?: string | undefined;
+  /** Specifies whether the printer/printerShare is currently accepting new print jobs. */
+  isAcceptingJobs?: boolean | null | undefined;
+  /** The physical and/or organizational location of the printer/printerShare. */
+  location?: PrinterLocation | null | undefined;
+  /** The manufacturer of the printer/printerShare. */
+  manufacturer?: string | null | undefined;
+  /** The model name of the printer/printerShare. */
+  model?: string | null | undefined;
+  status?: PrinterStatus | undefined;
+  /** Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly. */
+  includeAllPrinters?: boolean | undefined;
+  /** The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  registeredDateTime?: string | undefined;
+}
+export interface UpdatePullPrintPrintersJobsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  acknowledgedDateTime?: string | null | undefined;
+  configuration?: PrintJobConfiguration | undefined;
+  createdBy?: UserIdentity | null | undefined;
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  createdDateTime?: string | undefined;
+  /** The error code of the print job. Read-only. */
+  errorCode?: number | null | undefined;
+  /** If true, document can be fetched by printer. */
+  isFetchable?: boolean | undefined;
+  /** Contains the source job URL, if the job has been redirected from another printer. */
+  redirectedFrom?: string | null | undefined;
+  /** Contains the destination job URL, if the job has been redirected to another printer. */
+  redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
+  status?: PrintJobStatus | undefined;
+}
+export interface UpdatePullPrintPrintersJobsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  acknowledgedDateTime?: string | null | undefined;
+  configuration?: PrintJobConfiguration | undefined;
+  createdBy?: UserIdentity | null | undefined;
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  createdDateTime?: string | undefined;
+  /** The error code of the print job. Read-only. */
+  errorCode?: number | null | undefined;
+  /** If true, document can be fetched by printer. */
+  isFetchable?: boolean | undefined;
+  /** Contains the source job URL, if the job has been redirected from another printer. */
+  redirectedFrom?: string | null | undefined;
+  /** Contains the destination job URL, if the job has been redirected to another printer. */
+  redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
+  status?: PrintJobStatus | undefined;
+}
+export interface UpdatePullPrintPrintersJobsDocumentsRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The document's content (MIME) type. Read-only. */
+  contentType?: string | null | undefined;
+  /** The document's name. Read-only. */
+  displayName?: string | null | undefined;
+  /** The time the document was downloaded. Read-only */
+  downloadedDateTime?: string | null | undefined;
+  /** The document's size in bytes. Read-only. */
+  size?: number | undefined;
+  /** The time the document was uploaded. Read-only */
+  uploadedDateTime?: string | null | undefined;
+}
+export interface UpdatePullPrintPrintersJobsDocumentsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The document's content (MIME) type. Read-only. */
+  contentType?: string | null | undefined;
+  /** The document's name. Read-only. */
+  displayName?: string | null | undefined;
+  /** The time the document was downloaded. Read-only */
+  downloadedDateTime?: string | null | undefined;
+  /** The document's size in bytes. Read-only. */
+  size?: number | undefined;
+  /** The time the document was uploaded. Read-only */
+  uploadedDateTime?: string | null | undefined;
+}
+export interface UpdatePullPrintPrintersJobsDocumentsContentRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printDocument */
+  printDocumentId: string;
+}
+export interface UpdatePullPrintPrintersJobsDocumentsContentResponse {}
+export interface UpdatePullPrintPrintersJobsTasksRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** The unique identifier of printJob */
+  printJobId: string;
+  /** The unique identifier of printTask */
+  printTaskId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The URL for the print entity that triggered this task. For example, https://graph.microsoft.com/v1.0/print/printers/{printerId}/jobs/{jobId}. Read-only. */
+  parentUrl?: string | undefined;
+  status?: PrintTaskStatus | undefined;
+  definition?: PrintTaskDefinition | undefined;
+  trigger?: PrintTaskTrigger | undefined;
+}
+export interface UpdatePullPrintPrintersJobsTasksResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The URL for the print entity that triggered this task. For example, https://graph.microsoft.com/v1.0/print/printers/{printerId}/jobs/{jobId}. Read-only. */
+  parentUrl?: string | undefined;
+  status?: PrintTaskStatus | undefined;
+  definition?: PrintTaskDefinition | undefined;
+  trigger?: PrintTaskTrigger | undefined;
 }
 export interface UpdateServicesRequest {
   /** The unique identifier of printService */
@@ -4734,6 +5910,8 @@ export interface UpdateSharesRequest {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
@@ -4760,6 +5938,8 @@ export interface UpdateSharesResponse {
   allowAllUsers?: boolean | undefined;
   /** The DateTimeOffset when the printer share was created. Read-only. */
   createdDateTime?: string | undefined;
+  /** Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer. */
+  holdJobsForSecureRelease?: boolean | undefined;
   /** Additional data for a printer share as viewed by the signed-in user. */
   viewPoint?: PrinterShareViewpoint | null | undefined;
 }
@@ -4771,11 +5951,11 @@ export interface UpdateSharesJobsRequest {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -4785,17 +5965,19 @@ export interface UpdateSharesJobsRequest {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface UpdateSharesJobsResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
-  /** The dateTimeOffset when the job was acknowledged. Read-only. */
+  /** The date and time when the job was acknowledged. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   acknowledgedDateTime?: string | null | undefined;
   configuration?: PrintJobConfiguration | undefined;
   createdBy?: UserIdentity | null | undefined;
-  /** The DateTimeOffset when the job was created. Read-only. */
+  /** The date and time when the job was created. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
   createdDateTime?: string | undefined;
   /** The error code of the print job. Read-only. */
   errorCode?: number | null | undefined;
@@ -4805,6 +5987,8 @@ export interface UpdateSharesJobsResponse {
   redirectedFrom?: string | null | undefined;
   /** Contains the destination job URL, if the job has been redirected to another printer. */
   redirectedTo?: string | null | undefined;
+  /** The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. */
+  releasedDateTime?: string | null | undefined;
   status?: PrintJobStatus | undefined;
 }
 export interface UpdateSharesJobsTasksRequest {
@@ -4893,6 +6077,68 @@ export interface UpdateTaskTriggersResponse {
   event?: PrintEvent | undefined;
   definition?: PrintTaskDefinition | undefined;
 }
+export type WaitJobsReleaseRequestSelectList = Array<string>;
+export type WaitJobsReleaseRequestOrderbyList = Array<string>;
+export type WaitJobsReleaseRequestExpandList = Array<string>;
+export interface WaitJobsReleaseRequest {
+  /** The unique identifier of printerShare */
+  printerShareId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Select properties to be returned */
+  select?: WaitJobsReleaseRequestSelectList | undefined;
+  /** Order items by property values */
+  orderby?: WaitJobsReleaseRequestOrderbyList | undefined;
+  /** Expand related entities */
+  expand?: WaitJobsReleaseRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type WaitJobsReleaseResponseValueList = Array<PrintJob>;
+export interface WaitJobsReleaseResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: WaitJobsReleaseResponseValueList;
+}
+export type WaitPullPrintPrinterJobsReleaseRequestSelectList = Array<string>;
+export type WaitPullPrintPrinterJobsReleaseRequestOrderbyList = Array<string>;
+export type WaitPullPrintPrinterJobsReleaseRequestExpandList = Array<string>;
+export interface WaitPullPrintPrinterJobsReleaseRequest {
+  /** The unique identifier of pullPrintPrinter */
+  pullPrintPrinterId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Select properties to be returned */
+  select?: WaitPullPrintPrinterJobsReleaseRequestSelectList | undefined;
+  /** Order items by property values */
+  orderby?: WaitPullPrintPrinterJobsReleaseRequestOrderbyList | undefined;
+  /** Expand related entities */
+  expand?: WaitPullPrintPrinterJobsReleaseRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export type WaitPullPrintPrinterJobsReleaseResponseValueList = Array<PrintJob>;
+export interface WaitPullPrintPrinterJobsReleaseResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: WaitPullPrintPrinterJobsReleaseResponseValueList;
+}
 export type AbortError = MicrosoftGraphOpError;
 /** Invoke action abort Abort a print job. Only applications using application permissions can abort a print job. Aborting a print job will only succeed if there is a printTask in a processing state on the associated print job, started by a trigger that the requesting app created. For details about how to register a task trigger, see Extending Universal Print to support pull printing. */
 export const abort: API.OperationMethod<
@@ -4911,6 +6157,24 @@ export const abort: API.OperationMethod<
   span: "Abort",
 }));
 
+export type AbortJobsPrintJobError = MicrosoftGraphOpError;
+/** Invoke action abort Abort a print job. Only applications using application permissions can abort a print job. Aborting a print job will only succeed if there is a printTask in a processing state on the associated print job, started by a trigger that the requesting app created. For details about how to register a task trigger, see Extending Universal Print to support pull printing. */
+export const abortJobsPrintJob: API.OperationMethod<
+  AbortJobsPrintJobRequest,
+  AbortJobsPrintJobResponse,
+  AbortJobsPrintJobError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c2, 0) as any as S.Schema<AbortJobsPrintJobRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<AbortJobsPrintJobResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AbortJobsPrintJob",
+}));
+
 export type AbortPrintJobError = MicrosoftGraphOpError;
 /** Invoke action abort Abort a print job. Only applications using application permissions can abort a print job. Aborting a print job will only succeed if there is a printTask in a processing state on the associated print job, started by a trigger that the requesting app created. For details about how to register a task trigger, see Extending Universal Print to support pull printing. */
 export const abortPrintJob: API.OperationMethod<
@@ -4919,7 +6183,7 @@ export const abortPrintJob: API.OperationMethod<
   AbortPrintJobError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<AbortPrintJobRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<AbortPrintJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<AbortPrintJobResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -4937,7 +6201,7 @@ export const cancel: API.OperationMethod<
   CancelError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<CancelRequest>,
+  input: __S(4704, __c147, 0) as any as S.Schema<CancelRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CancelResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -4945,6 +6209,24 @@ export const cancel: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Cancel",
+}));
+
+export type CancelJobsPrintJobError = MicrosoftGraphOpError;
+/** Invoke action cancel Cancel a print job. Print jobs can be canceled only on behalf of a user, using delegated permissions. */
+export const cancelJobsPrintJob: API.OperationMethod<
+  CancelJobsPrintJobRequest,
+  CancelJobsPrintJobResponse,
+  CancelJobsPrintJobError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5056, __c158, 0) as any as S.Schema<CancelJobsPrintJobRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CancelJobsPrintJobResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelJobsPrintJob",
 }));
 
 export type CancelPrintJobError = MicrosoftGraphOpError;
@@ -4955,7 +6237,7 @@ export const cancelPrintJob: API.OperationMethod<
   CancelPrintJobError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<CancelPrintJobRequest>,
+  input: __S(5408, __c169, 0) as any as S.Schema<CancelPrintJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CancelPrintJobResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -4973,7 +6255,7 @@ export const create: API.OperationMethod<
   CreateError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2977, __c93, 1) as any as S.Schema<CreateRequest>,
+  input: __S(5761, __c180, 1) as any as S.Schema<CreateRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -4991,8 +6273,8 @@ export const createConnectors: API.OperationMethod<
   CreateConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CreateConnectorsRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<CreateConnectorsResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<CreateConnectorsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreateConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5009,14 +6291,36 @@ export const createDocuments: API.OperationMethod<
   CreateDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<CreateDocumentsRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<CreateDocumentsResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<CreateDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<CreateDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDocuments",
+}));
+
+export type CreateDocumentsPrintDocumentUploadSessionError = MicrosoftGraphOpError;
+/** Invoke action createUploadSession Create an upload session that allows an app to iteratively upload ranges of a binary file linked to the print document. As part of the response, this action returns an upload URL that can be used in subsequent sequential PUT queries. Request headers for each PUT operation can be used to specify the exact range of bytes to be uploaded. This allows transfer to be resumed, in case the network connection is dropped during upload. */
+export const createDocumentsPrintDocumentUploadSession: API.OperationMethod<
+  CreateDocumentsPrintDocumentUploadSessionRequest,
+  CreateDocumentsPrintDocumentUploadSessionResponse,
+  CreateDocumentsPrintDocumentUploadSessionError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7040, __c220, 0) as any as S.Schema<CreateDocumentsPrintDocumentUploadSessionRequest>,
+  output: __S(
+    7074,
+    __c221,
+    2,
+  ) as any as S.Schema<CreateDocumentsPrintDocumentUploadSessionResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDocumentsPrintDocumentUploadSession",
 }));
 
 export type CreateEndpointsError = MicrosoftGraphOpError;
@@ -5027,8 +6331,8 @@ export const createEndpoints: API.OperationMethod<
   CreateEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<CreateEndpointsRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<CreateEndpointsResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateEndpointsRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<CreateEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5045,8 +6349,8 @@ export const createJobs: API.OperationMethod<
   CreateJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<CreateJobsRequest>,
-  output: __S(4804, __c150, 4) as any as S.Schema<CreateJobsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<CreateJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5063,8 +6367,8 @@ export const createJobsDocuments: API.OperationMethod<
   CreateJobsDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<CreateJobsDocumentsRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<CreateJobsDocumentsResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<CreateJobsDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<CreateJobsDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5081,8 +6385,8 @@ export const createJobsTasks: API.OperationMethod<
   CreateJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<CreateJobsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<CreateJobsTasksResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<CreateJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5099,8 +6403,8 @@ export const createOperations: API.OperationMethod<
   CreateOperationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreateOperationsRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<CreateOperationsResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CreateOperationsRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<CreateOperationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5117,8 +6421,8 @@ export const createPrintDocumentUploadSession: API.OperationMethod<
   CreatePrintDocumentUploadSessionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<CreatePrintDocumentUploadSessionRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<CreatePrintDocumentUploadSessionResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<CreatePrintDocumentUploadSessionRequest>,
+  output: __S(7074, __c221, 2) as any as S.Schema<CreatePrintDocumentUploadSessionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5135,14 +6439,86 @@ export const createPrinters: API.OperationMethod<
   CreatePrintersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<CreatePrintersRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<CreatePrintersResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<CreatePrintersRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<CreatePrintersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePrinters",
+}));
+
+export type CreatePullPrintPrintersError = MicrosoftGraphOpError;
+/** Create pullPrintPrinter Create a new pullPrintPrinter object asynchronously. */
+export const createPullPrintPrinters: API.OperationMethod<
+  CreatePullPrintPrintersRequest,
+  CreatePullPrintPrintersResponse,
+  CreatePullPrintPrintersError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3392, __c106, 0) as any as S.Schema<CreatePullPrintPrintersRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<CreatePullPrintPrintersResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePullPrintPrinters",
+}));
+
+export type CreatePullPrintPrintersJobsError = MicrosoftGraphOpError;
+/** Create new navigation property to jobs for print */
+export const createPullPrintPrintersJobs: API.OperationMethod<
+  CreatePullPrintPrintersJobsRequest,
+  CreatePullPrintPrintersJobsResponse,
+  CreatePullPrintPrintersJobsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3776, __c118, 0) as any as S.Schema<CreatePullPrintPrintersJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<CreatePullPrintPrintersJobsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePullPrintPrintersJobs",
+}));
+
+export type CreatePullPrintPrintersJobsDocumentsError = MicrosoftGraphOpError;
+/** Create new navigation property to documents for print */
+export const createPullPrintPrintersJobsDocuments: API.OperationMethod<
+  CreatePullPrintPrintersJobsDocumentsRequest,
+  CreatePullPrintPrintersJobsDocumentsResponse,
+  CreatePullPrintPrintersJobsDocumentsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4128, __c129, 0) as any as S.Schema<CreatePullPrintPrintersJobsDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<CreatePullPrintPrintersJobsDocumentsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePullPrintPrintersJobsDocuments",
+}));
+
+export type CreatePullPrintPrintersJobsTasksError = MicrosoftGraphOpError;
+/** Create new navigation property to tasks for print */
+export const createPullPrintPrintersJobsTasks: API.OperationMethod<
+  CreatePullPrintPrintersJobsTasksRequest,
+  CreatePullPrintPrintersJobsTasksResponse,
+  CreatePullPrintPrintersJobsTasksError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4320, __c135, 0) as any as S.Schema<CreatePullPrintPrintersJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreatePullPrintPrintersJobsTasksResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePullPrintPrintersJobsTasks",
 }));
 
 export type CreateRefAllowedGroupsError = MicrosoftGraphOpError;
@@ -5153,7 +6529,7 @@ export const createRefAllowedGroups: API.OperationMethod<
   CreateRefAllowedGroupsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<CreateRefAllowedGroupsRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<CreateRefAllowedGroupsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateRefAllowedGroupsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5171,7 +6547,7 @@ export const createRefAllowedUsers: API.OperationMethod<
   CreateRefAllowedUsersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<CreateRefAllowedUsersRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<CreateRefAllowedUsersRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateRefAllowedUsersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5189,8 +6565,8 @@ export const createServices: API.OperationMethod<
   CreateServicesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<CreateServicesRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<CreateServicesResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<CreateServicesRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<CreateServicesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5207,8 +6583,8 @@ export const createShares: API.OperationMethod<
   CreateSharesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<CreateSharesRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<CreateSharesResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<CreateSharesRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<CreateSharesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5225,8 +6601,8 @@ export const createSharesJobs: API.OperationMethod<
   CreateSharesJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CreateSharesJobsRequest>,
-  output: __S(4804, __c150, 4) as any as S.Schema<CreateSharesJobsResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<CreateSharesJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<CreateSharesJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5243,8 +6619,8 @@ export const createSharesJobsTasks: API.OperationMethod<
   CreateSharesJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<CreateSharesJobsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<CreateSharesJobsTasksResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<CreateSharesJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateSharesJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5261,8 +6637,8 @@ export const createTaskDefinitions: API.OperationMethod<
   CreateTaskDefinitionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<CreateTaskDefinitionsRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<CreateTaskDefinitionsResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<CreateTaskDefinitionsRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<CreateTaskDefinitionsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5279,8 +6655,8 @@ export const createTaskDefinitionsTasks: API.OperationMethod<
   CreateTaskDefinitionsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateTaskDefinitionsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<CreateTaskDefinitionsTasksResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<CreateTaskDefinitionsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CreateTaskDefinitionsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5297,8 +6673,8 @@ export const createTaskTriggers: API.OperationMethod<
   CreateTaskTriggersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<CreateTaskTriggersRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<CreateTaskTriggersResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<CreateTaskTriggersRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<CreateTaskTriggersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5315,8 +6691,8 @@ export const createUploadSession: API.OperationMethod<
   CreateUploadSessionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<CreateUploadSessionRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<CreateUploadSessionResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<CreateUploadSessionRequest>,
+  output: __S(7074, __c221, 2) as any as S.Schema<CreateUploadSessionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5333,7 +6709,7 @@ export const deleteConnectors: API.OperationMethod<
   DeleteConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<DeleteConnectorsRequest>,
+  input: __S(4768, __c149, 0) as any as S.Schema<DeleteConnectorsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5351,7 +6727,7 @@ export const deleteDocuments: API.OperationMethod<
   DeleteDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<DeleteDocumentsRequest>,
+  input: __S(4800, __c150, 0) as any as S.Schema<DeleteDocumentsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5369,7 +6745,7 @@ export const deleteDocumentsContent: API.OperationMethod<
   DeleteDocumentsContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<DeleteDocumentsContentRequest>,
+  input: __S(4832, __c151, 0) as any as S.Schema<DeleteDocumentsContentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteDocumentsContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5387,7 +6763,7 @@ export const deleteEndpoints: API.OperationMethod<
   DeleteEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<DeleteEndpointsRequest>,
+  input: __S(4864, __c152, 0) as any as S.Schema<DeleteEndpointsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5405,7 +6781,7 @@ export const deleteJobs: API.OperationMethod<
   DeleteJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<DeleteJobsRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<DeleteJobsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5423,7 +6799,7 @@ export const deleteJobsDocuments: API.OperationMethod<
   DeleteJobsDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DeleteJobsDocumentsRequest>,
+  input: __S(4928, __c154, 0) as any as S.Schema<DeleteJobsDocumentsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteJobsDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5441,7 +6817,7 @@ export const deleteJobsDocumentsContent: API.OperationMethod<
   DeleteJobsDocumentsContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<DeleteJobsDocumentsContentRequest>,
+  input: __S(4960, __c155, 0) as any as S.Schema<DeleteJobsDocumentsContentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteJobsDocumentsContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5459,7 +6835,7 @@ export const deleteJobsTasks: API.OperationMethod<
   DeleteJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<DeleteJobsTasksRequest>,
+  input: __S(4992, __c156, 0) as any as S.Schema<DeleteJobsTasksRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5477,7 +6853,7 @@ export const deleteOperations: API.OperationMethod<
   DeleteOperationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<DeleteOperationsRequest>,
+  input: __S(5024, __c157, 0) as any as S.Schema<DeleteOperationsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteOperationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5495,7 +6871,7 @@ export const deletePrinters: API.OperationMethod<
   DeletePrintersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<DeletePrintersRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<DeletePrintersRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeletePrintersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5503,6 +6879,100 @@ export const deletePrinters: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePrinters",
+}));
+
+export type DeletePullPrintPrintersError = MicrosoftGraphOpError;
+/** Delete pullPrintPrinter Delete a pullPrintPrinter. */
+export const deletePullPrintPrinters: API.OperationMethod<
+  DeletePullPrintPrintersRequest,
+  DeletePullPrintPrintersResponse,
+  DeletePullPrintPrintersError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5120, __c160, 0) as any as S.Schema<DeletePullPrintPrintersRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeletePullPrintPrintersResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePullPrintPrinters",
+}));
+
+export type DeletePullPrintPrintersJobsError = MicrosoftGraphOpError;
+/** Delete navigation property jobs for print */
+export const deletePullPrintPrintersJobs: API.OperationMethod<
+  DeletePullPrintPrintersJobsRequest,
+  DeletePullPrintPrintersJobsResponse,
+  DeletePullPrintPrintersJobsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5152, __c161, 0) as any as S.Schema<DeletePullPrintPrintersJobsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeletePullPrintPrintersJobsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePullPrintPrintersJobs",
+}));
+
+export type DeletePullPrintPrintersJobsDocumentsError = MicrosoftGraphOpError;
+/** Delete navigation property documents for print */
+export const deletePullPrintPrintersJobsDocuments: API.OperationMethod<
+  DeletePullPrintPrintersJobsDocumentsRequest,
+  DeletePullPrintPrintersJobsDocumentsResponse,
+  DeletePullPrintPrintersJobsDocumentsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5184, __c162, 0) as any as S.Schema<DeletePullPrintPrintersJobsDocumentsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeletePullPrintPrintersJobsDocumentsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePullPrintPrintersJobsDocuments",
+}));
+
+export type DeletePullPrintPrintersJobsDocumentsContentError = MicrosoftGraphOpError;
+/** Delete media content for the navigation property documents in print The unique identifier for an entity. Read-only. */
+export const deletePullPrintPrintersJobsDocumentsContent: API.OperationMethod<
+  DeletePullPrintPrintersJobsDocumentsContentRequest,
+  DeletePullPrintPrintersJobsDocumentsContentResponse,
+  DeletePullPrintPrintersJobsDocumentsContentError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    5216,
+    __c163,
+    0,
+  ) as any as S.Schema<DeletePullPrintPrintersJobsDocumentsContentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeletePullPrintPrintersJobsDocumentsContentResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePullPrintPrintersJobsDocumentsContent",
+}));
+
+export type DeletePullPrintPrintersJobsTasksError = MicrosoftGraphOpError;
+/** Delete navigation property tasks for print */
+export const deletePullPrintPrintersJobsTasks: API.OperationMethod<
+  DeletePullPrintPrintersJobsTasksRequest,
+  DeletePullPrintPrintersJobsTasksResponse,
+  DeletePullPrintPrintersJobsTasksError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5248, __c164, 0) as any as S.Schema<DeletePullPrintPrintersJobsTasksRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeletePullPrintPrintersJobsTasksResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePullPrintPrintersJobsTasks",
 }));
 
 export type DeleteRefAllowedGroupsError = MicrosoftGraphOpError;
@@ -5513,7 +6983,7 @@ export const deleteRefAllowedGroups: API.OperationMethod<
   DeleteRefAllowedGroupsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<DeleteRefAllowedGroupsRequest>,
+  input: __S(5280, __c165, 0) as any as S.Schema<DeleteRefAllowedGroupsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteRefAllowedGroupsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5531,7 +7001,7 @@ export const deleteRefAllowedUsers: API.OperationMethod<
   DeleteRefAllowedUsersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<DeleteRefAllowedUsersRequest>,
+  input: __S(5312, __c166, 0) as any as S.Schema<DeleteRefAllowedUsersRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteRefAllowedUsersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5549,7 +7019,7 @@ export const deleteRefGroup: API.OperationMethod<
   DeleteRefGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<DeleteRefGroupRequest>,
+  input: __S(5344, __c167, 0) as any as S.Schema<DeleteRefGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteRefGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5567,7 +7037,7 @@ export const deleteRefUser: API.OperationMethod<
   DeleteRefUserError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<DeleteRefUserRequest>,
+  input: __S(5376, __c168, 0) as any as S.Schema<DeleteRefUserRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteRefUserResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5585,7 +7055,7 @@ export const deleteServices: API.OperationMethod<
   DeleteServicesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<DeleteServicesRequest>,
+  input: __S(5440, __c170, 0) as any as S.Schema<DeleteServicesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteServicesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5603,7 +7073,7 @@ export const deleteShares: API.OperationMethod<
   DeleteSharesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<DeleteSharesRequest>,
+  input: __S(5472, __c171, 0) as any as S.Schema<DeleteSharesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteSharesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5621,7 +7091,7 @@ export const deleteSharesJobs: API.OperationMethod<
   DeleteSharesJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<DeleteSharesJobsRequest>,
+  input: __S(5504, __c172, 0) as any as S.Schema<DeleteSharesJobsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteSharesJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5639,7 +7109,7 @@ export const deleteSharesJobsTasks: API.OperationMethod<
   DeleteSharesJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<DeleteSharesJobsTasksRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<DeleteSharesJobsTasksRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteSharesJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5657,7 +7127,7 @@ export const deleteTaskDefinitions: API.OperationMethod<
   DeleteTaskDefinitionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<DeleteTaskDefinitionsRequest>,
+  input: __S(5568, __c174, 0) as any as S.Schema<DeleteTaskDefinitionsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteTaskDefinitionsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5675,7 +7145,7 @@ export const deleteTaskDefinitionsTasks: API.OperationMethod<
   DeleteTaskDefinitionsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<DeleteTaskDefinitionsTasksRequest>,
+  input: __S(5600, __c175, 0) as any as S.Schema<DeleteTaskDefinitionsTasksRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteTaskDefinitionsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5693,7 +7163,7 @@ export const deleteTaskTriggers: API.OperationMethod<
   DeleteTaskTriggersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<DeleteTaskTriggersRequest>,
+  input: __S(5632, __c176, 0) as any as S.Schema<DeleteTaskTriggersRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteTaskTriggersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5711,7 +7181,7 @@ export const getAllowedGroupsCount: API.OperationMethod<
   GetAllowedGroupsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetAllowedGroupsCountRequest>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetAllowedGroupsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetAllowedGroupsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5730,8 +7200,8 @@ export const getAllowedGroupsServiceProvisioningErrorsCount: API.OperationMethod
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3200,
-    __c100,
+    5696,
+    __c178,
     0,
   ) as any as S.Schema<GetAllowedGroupsServiceProvisioningErrorsCountRequest>,
   output: __S(
@@ -5755,7 +7225,7 @@ export const getAllowedUsersCount: API.OperationMethod<
   GetAllowedUsersCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetAllowedUsersCountRequest>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetAllowedUsersCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetAllowedUsersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5773,8 +7243,8 @@ export const getConnectors: API.OperationMethod<
   GetConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GetConnectorsRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<GetConnectorsResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetConnectorsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<GetConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5791,7 +7261,7 @@ export const getConnectorsCount: API.OperationMethod<
   GetConnectorsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<GetConnectorsCountRequest>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetConnectorsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetConnectorsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5809,7 +7279,7 @@ export const getCount: API.OperationMethod<
   GetCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<GetCountRequest>,
+  input: __S(5888, __c184, 0) as any as S.Schema<GetCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5827,8 +7297,8 @@ export const getDefinition: API.OperationMethod<
   GetDefinitionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetDefinitionRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GetDefinitionResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<GetDefinitionRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetDefinitionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5845,8 +7315,8 @@ export const getDocuments: API.OperationMethod<
   GetDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<GetDocumentsRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<GetDocumentsResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<GetDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5863,7 +7333,7 @@ export const getDocumentsContent: API.OperationMethod<
   GetDocumentsContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetDocumentsContentRequest>,
+  input: __S(5984, __c187, 0) as any as S.Schema<GetDocumentsContentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetDocumentsContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5881,7 +7351,7 @@ export const getDocumentsCount: API.OperationMethod<
   GetDocumentsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetDocumentsCountRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetDocumentsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetDocumentsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5899,8 +7369,8 @@ export const getEndpoints: API.OperationMethod<
   GetEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<GetEndpointsRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<GetEndpointsResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetEndpointsRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<GetEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5917,7 +7387,7 @@ export const getEndpointsCount: API.OperationMethod<
   GetEndpointsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetEndpointsCountRequest>,
+  input: __S(6080, __c190, 0) as any as S.Schema<GetEndpointsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetEndpointsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5935,8 +7405,8 @@ export const getJobs: API.OperationMethod<
   GetJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetJobsRequest>,
-  output: __S(4804, __c150, 4) as any as S.Schema<GetJobsResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<GetJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5953,7 +7423,7 @@ export const getJobsCount: API.OperationMethod<
   GetJobsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetJobsCountRequest>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GetJobsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetJobsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5971,8 +7441,8 @@ export const getJobsDocuments: API.OperationMethod<
   GetJobsDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<GetJobsDocumentsRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<GetJobsDocumentsResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetJobsDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<GetJobsDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5989,7 +7459,7 @@ export const getJobsDocumentsContent: API.OperationMethod<
   GetJobsDocumentsContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetJobsDocumentsContentRequest>,
+  input: __S(6336, __c198, 0) as any as S.Schema<GetJobsDocumentsContentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetJobsDocumentsContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6007,7 +7477,7 @@ export const getJobsDocumentsCount: API.OperationMethod<
   GetJobsDocumentsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetJobsDocumentsCountRequest>,
+  input: __S(6368, __c199, 0) as any as S.Schema<GetJobsDocumentsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetJobsDocumentsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6025,8 +7495,8 @@ export const getJobsTasks: API.OperationMethod<
   GetJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetJobsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<GetJobsTasksResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6043,7 +7513,7 @@ export const getJobsTasksCount: API.OperationMethod<
   GetJobsTasksCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetJobsTasksCountRequest>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetJobsTasksCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetJobsTasksCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6061,8 +7531,8 @@ export const getJobsTasksDefinition: API.OperationMethod<
   GetJobsTasksDefinitionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetJobsTasksDefinitionRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GetJobsTasksDefinitionResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<GetJobsTasksDefinitionRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetJobsTasksDefinitionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6079,8 +7549,8 @@ export const getJobsTasksTrigger: API.OperationMethod<
   GetJobsTasksTriggerError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<GetJobsTasksTriggerRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetJobsTasksTriggerResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetJobsTasksTriggerRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetJobsTasksTriggerResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6097,8 +7567,8 @@ export const getMailboxSettings: API.OperationMethod<
   GetMailboxSettingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GetMailboxSettingsRequest>,
-  output: __S(4101, __c128, 5) as any as S.Schema<MailboxSettings>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetMailboxSettingsRequest>,
+  output: __S(6565, __c205, 5) as any as S.Schema<MailboxSettings>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6115,8 +7585,8 @@ export const getOperations: API.OperationMethod<
   GetOperationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<GetOperationsRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<GetOperationsResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<GetOperationsRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<GetOperationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6133,7 +7603,7 @@ export const getOperationsCount: API.OperationMethod<
   GetOperationsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<GetOperationsCountRequest>,
+  input: __S(6688, __c209, 0) as any as S.Schema<GetOperationsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetOperationsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6151,8 +7621,8 @@ export const getPrint: API.OperationMethod<
   GetPrintError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<GetPrintRequest>,
-  output: __S(4227, __c132, 3) as any as S.Schema<Print2>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetPrintRequest>,
+  output: __S(6755, __c211, 3) as any as S.Schema<Print2>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6162,15 +7632,15 @@ export const getPrint: API.OperationMethod<
 }));
 
 export type GetPrinterError = MicrosoftGraphOpError;
-/** Get printer from print The printer that this printer share is related to. */
+/** Get printer from print The printer associated with this printer share. */
 export const getPrinter: API.OperationMethod<
   GetPrinterRequest,
   GetPrinterResponse,
   GetPrinterError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetPrinterRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<GetPrinterResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<GetPrinterRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<GetPrinterResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6187,8 +7657,8 @@ export const getPrinters: API.OperationMethod<
   GetPrintersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetPrintersRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<GetPrintersResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetPrintersRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<GetPrintersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6205,8 +7675,8 @@ export const getPrintersConnectors: API.OperationMethod<
   GetPrintersConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetPrintersConnectorsRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<GetPrintersConnectorsResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<GetPrintersConnectorsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<GetPrintersConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6223,7 +7693,7 @@ export const getPrintersConnectorsCount: API.OperationMethod<
   GetPrintersConnectorsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetPrintersConnectorsCountRequest>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetPrintersConnectorsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetPrintersConnectorsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6241,7 +7711,7 @@ export const getPrintersCount: API.OperationMethod<
   GetPrintersCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetPrintersCountRequest>,
+  input: __S(6912, __c216, 0) as any as S.Schema<GetPrintersCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetPrintersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6249,6 +7719,42 @@ export const getPrintersCount: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPrintersCount",
+}));
+
+export type GetPrintersPullPrintPrintersError = MicrosoftGraphOpError;
+/** Get pullPrintPrinters from print The pull print printers that this printer is a member of. */
+export const getPrintersPullPrintPrinters: API.OperationMethod<
+  GetPrintersPullPrintPrintersRequest,
+  GetPrintersPullPrintPrintersResponse,
+  GetPrintersPullPrintPrintersError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6944, __c217, 0) as any as S.Schema<GetPrintersPullPrintPrintersRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<GetPrintersPullPrintPrintersResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPrintersPullPrintPrinters",
+}));
+
+export type GetPrintersPullPrintPrintersCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPrintersPullPrintPrintersCount: API.OperationMethod<
+  GetPrintersPullPrintPrintersCountRequest,
+  GetPrintersPullPrintPrintersCountResponse,
+  GetPrintersPullPrintPrintersCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6976, __c218, 0) as any as S.Schema<GetPrintersPullPrintPrintersCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPrintersPullPrintPrintersCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPrintersPullPrintPrintersCount",
 }));
 
 export type GetPrintersSharesError = MicrosoftGraphOpError;
@@ -6259,14 +7765,302 @@ export const getPrintersShares: API.OperationMethod<
   GetPrintersSharesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetPrintersSharesRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<GetPrintersSharesResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetPrintersSharesRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<GetPrintersSharesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPrintersShares",
+}));
+
+export type GetPullPrintPrinterError = MicrosoftGraphOpError;
+/** Get pullPrintPrinter for printerShare Get the pullPrintPrinter that is associated with a printerShare. */
+export const getPullPrintPrinter: API.OperationMethod<
+  GetPullPrintPrinterRequest,
+  GetPullPrintPrinterResponse,
+  GetPullPrintPrinterError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7104, __c222, 0) as any as S.Schema<GetPullPrintPrinterRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<GetPullPrintPrinterResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrinter",
+}));
+
+export type GetPullPrintPrintersError = MicrosoftGraphOpError;
+/** Get pullPrintPrinter Read the properties and relationships of a pullPrintPrinter object. */
+export const getPullPrintPrinters: API.OperationMethod<
+  GetPullPrintPrintersRequest,
+  GetPullPrintPrintersResponse,
+  GetPullPrintPrintersError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7136, __c223, 0) as any as S.Schema<GetPullPrintPrintersRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<GetPullPrintPrintersResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrinters",
+}));
+
+export type GetPullPrintPrintersCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPullPrintPrintersCount: API.OperationMethod<
+  GetPullPrintPrintersCountRequest,
+  GetPullPrintPrintersCountResponse,
+  GetPullPrintPrintersCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7168, __c224, 0) as any as S.Schema<GetPullPrintPrintersCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersCount",
+}));
+
+export type GetPullPrintPrintersJobsError = MicrosoftGraphOpError;
+/** Get jobs from print The list of jobs that are queued for printing by the printer/printerShare. */
+export const getPullPrintPrintersJobs: API.OperationMethod<
+  GetPullPrintPrintersJobsRequest,
+  GetPullPrintPrintersJobsResponse,
+  GetPullPrintPrintersJobsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7200, __c225, 0) as any as S.Schema<GetPullPrintPrintersJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<GetPullPrintPrintersJobsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobs",
+}));
+
+export type GetPullPrintPrintersJobsCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPullPrintPrintersJobsCount: API.OperationMethod<
+  GetPullPrintPrintersJobsCountRequest,
+  GetPullPrintPrintersJobsCountResponse,
+  GetPullPrintPrintersJobsCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7232, __c226, 0) as any as S.Schema<GetPullPrintPrintersJobsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersJobsCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsCount",
+}));
+
+export type GetPullPrintPrintersJobsDocumentsError = MicrosoftGraphOpError;
+/** Get documents from print */
+export const getPullPrintPrintersJobsDocuments: API.OperationMethod<
+  GetPullPrintPrintersJobsDocumentsRequest,
+  GetPullPrintPrintersJobsDocumentsResponse,
+  GetPullPrintPrintersJobsDocumentsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7264, __c227, 0) as any as S.Schema<GetPullPrintPrintersJobsDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<GetPullPrintPrintersJobsDocumentsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsDocuments",
+}));
+
+export type GetPullPrintPrintersJobsDocumentsContentError = MicrosoftGraphOpError;
+/** Get media content for the navigation property documents from print The unique identifier for an entity. Read-only. */
+export const getPullPrintPrintersJobsDocumentsContent: API.OperationMethod<
+  GetPullPrintPrintersJobsDocumentsContentRequest,
+  GetPullPrintPrintersJobsDocumentsContentResponse,
+  GetPullPrintPrintersJobsDocumentsContentError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7296, __c228, 0) as any as S.Schema<GetPullPrintPrintersJobsDocumentsContentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersJobsDocumentsContentResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsDocumentsContent",
+}));
+
+export type GetPullPrintPrintersJobsDocumentsCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPullPrintPrintersJobsDocumentsCount: API.OperationMethod<
+  GetPullPrintPrintersJobsDocumentsCountRequest,
+  GetPullPrintPrintersJobsDocumentsCountResponse,
+  GetPullPrintPrintersJobsDocumentsCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7328, __c229, 0) as any as S.Schema<GetPullPrintPrintersJobsDocumentsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersJobsDocumentsCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsDocumentsCount",
+}));
+
+export type GetPullPrintPrintersJobsTasksError = MicrosoftGraphOpError;
+/** Get tasks from print A list of printTasks that were triggered by this print job. */
+export const getPullPrintPrintersJobsTasks: API.OperationMethod<
+  GetPullPrintPrintersJobsTasksRequest,
+  GetPullPrintPrintersJobsTasksResponse,
+  GetPullPrintPrintersJobsTasksError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7360, __c230, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsTasks",
+}));
+
+export type GetPullPrintPrintersJobsTasksCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPullPrintPrintersJobsTasksCount: API.OperationMethod<
+  GetPullPrintPrintersJobsTasksCountRequest,
+  GetPullPrintPrintersJobsTasksCountResponse,
+  GetPullPrintPrintersJobsTasksCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7392, __c231, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsTasksCount",
+}));
+
+export type GetPullPrintPrintersJobsTasksDefinitionError = MicrosoftGraphOpError;
+/** Get definition from print The printTaskDefinition that was used to create this task. Read-only. */
+export const getPullPrintPrintersJobsTasksDefinition: API.OperationMethod<
+  GetPullPrintPrintersJobsTasksDefinitionRequest,
+  GetPullPrintPrintersJobsTasksDefinitionResponse,
+  GetPullPrintPrintersJobsTasksDefinitionError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksDefinitionRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetPullPrintPrintersJobsTasksDefinitionResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsTasksDefinition",
+}));
+
+export type GetPullPrintPrintersJobsTasksTriggerError = MicrosoftGraphOpError;
+/** Get trigger from print The printTaskTrigger that triggered this task's execution. Read-only. */
+export const getPullPrintPrintersJobsTasksTrigger: API.OperationMethod<
+  GetPullPrintPrintersJobsTasksTriggerRequest,
+  GetPullPrintPrintersJobsTasksTriggerResponse,
+  GetPullPrintPrintersJobsTasksTriggerError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksTriggerRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetPullPrintPrintersJobsTasksTriggerResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersJobsTasksTrigger",
+}));
+
+export type GetPullPrintPrintersPrintersError = MicrosoftGraphOpError;
+/** Get printers from print The member printers at which print jobs sent to this pull print printer can be released. Use Add printer and Remove printer to manage explicit membership. */
+export const getPullPrintPrintersPrinters: API.OperationMethod<
+  GetPullPrintPrintersPrintersRequest,
+  GetPullPrintPrintersPrintersResponse,
+  GetPullPrintPrintersPrintersError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<GetPullPrintPrintersPrintersRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<GetPullPrintPrintersPrintersResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersPrinters",
+}));
+
+export type GetPullPrintPrintersPrintersCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPullPrintPrintersPrintersCount: API.OperationMethod<
+  GetPullPrintPrintersPrintersCountRequest,
+  GetPullPrintPrintersPrintersCountResponse,
+  GetPullPrintPrintersPrintersCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c8, 0) as any as S.Schema<GetPullPrintPrintersPrintersCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersPrintersCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersPrintersCount",
+}));
+
+export type GetPullPrintPrintersSharesError = MicrosoftGraphOpError;
+/** Get shares from print The printer shares that are associated with this pull print printer. */
+export const getPullPrintPrintersShares: API.OperationMethod<
+  GetPullPrintPrintersSharesRequest,
+  GetPullPrintPrintersSharesResponse,
+  GetPullPrintPrintersSharesError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c9, 0) as any as S.Schema<GetPullPrintPrintersSharesRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<GetPullPrintPrintersSharesResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersShares",
+}));
+
+export type GetPullPrintPrintersSharesCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getPullPrintPrintersSharesCount: API.OperationMethod<
+  GetPullPrintPrintersSharesCountRequest,
+  GetPullPrintPrintersSharesCountResponse,
+  GetPullPrintPrintersSharesCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c10, 0) as any as S.Schema<GetPullPrintPrintersSharesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetPullPrintPrintersSharesCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPullPrintPrintersSharesCount",
 }));
 
 export type GetServiceProvisioningErrorsCountError = MicrosoftGraphOpError;
@@ -6277,7 +8071,7 @@ export const getServiceProvisioningErrorsCount: API.OperationMethod<
   GetServiceProvisioningErrorsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<GetServiceProvisioningErrorsCountRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetServiceProvisioningErrorsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetServiceProvisioningErrorsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6295,8 +8089,8 @@ export const getServices: API.OperationMethod<
   GetServicesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<GetServicesRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<GetServicesResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetServicesRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<GetServicesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6313,7 +8107,7 @@ export const getServicesCount: API.OperationMethod<
   GetServicesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetServicesCountRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetServicesCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetServicesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6331,8 +8125,8 @@ export const getShares: API.OperationMethod<
   GetSharesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<GetSharesRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<GetSharesResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetSharesRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<GetSharesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6349,7 +8143,7 @@ export const getSharesCount: API.OperationMethod<
   GetSharesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetSharesCountRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetSharesCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetSharesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6367,8 +8161,8 @@ export const getSharesJobs: API.OperationMethod<
   GetSharesJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetSharesJobsRequest>,
-  output: __S(4804, __c150, 4) as any as S.Schema<GetSharesJobsResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetSharesJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<GetSharesJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6385,7 +8179,7 @@ export const getSharesJobsCount: API.OperationMethod<
   GetSharesJobsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetSharesJobsCountRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetSharesJobsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetSharesJobsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6403,8 +8197,8 @@ export const getSharesJobsTasks: API.OperationMethod<
   GetSharesJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<GetSharesJobsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<GetSharesJobsTasksResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetSharesJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetSharesJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6421,7 +8215,7 @@ export const getSharesJobsTasksCount: API.OperationMethod<
   GetSharesJobsTasksCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<GetSharesJobsTasksCountRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetSharesJobsTasksCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetSharesJobsTasksCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6439,8 +8233,8 @@ export const getSharesJobsTasksDefinition: API.OperationMethod<
   GetSharesJobsTasksDefinitionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<GetSharesJobsTasksDefinitionRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GetSharesJobsTasksDefinitionResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetSharesJobsTasksDefinitionRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetSharesJobsTasksDefinitionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6457,8 +8251,8 @@ export const getSharesJobsTasksTrigger: API.OperationMethod<
   GetSharesJobsTasksTriggerError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<GetSharesJobsTasksTriggerRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetSharesJobsTasksTriggerResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetSharesJobsTasksTriggerRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetSharesJobsTasksTriggerResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6475,8 +8269,8 @@ export const getTaskDefinitions: API.OperationMethod<
   GetTaskDefinitionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<GetTaskDefinitionsRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GetTaskDefinitionsResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetTaskDefinitionsRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetTaskDefinitionsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6493,7 +8287,7 @@ export const getTaskDefinitionsCount: API.OperationMethod<
   GetTaskDefinitionsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetTaskDefinitionsCountRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetTaskDefinitionsCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetTaskDefinitionsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6511,8 +8305,8 @@ export const getTaskDefinitionsTasks: API.OperationMethod<
   GetTaskDefinitionsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<GetTaskDefinitionsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<GetTaskDefinitionsTasksResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetTaskDefinitionsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetTaskDefinitionsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6529,7 +8323,7 @@ export const getTaskDefinitionsTasksCount: API.OperationMethod<
   GetTaskDefinitionsTasksCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<GetTaskDefinitionsTasksCountRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetTaskDefinitionsTasksCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetTaskDefinitionsTasksCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6547,8 +8341,8 @@ export const getTaskDefinitionsTasksDefinition: API.OperationMethod<
   GetTaskDefinitionsTasksDefinitionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<GetTaskDefinitionsTasksDefinitionRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<GetTaskDefinitionsTasksDefinitionResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetTaskDefinitionsTasksDefinitionRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetTaskDefinitionsTasksDefinitionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6565,8 +8359,8 @@ export const getTaskDefinitionsTasksTrigger: API.OperationMethod<
   GetTaskDefinitionsTasksTriggerError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<GetTaskDefinitionsTasksTriggerRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetTaskDefinitionsTasksTriggerResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetTaskDefinitionsTasksTriggerRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetTaskDefinitionsTasksTriggerResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6583,8 +8377,8 @@ export const getTaskTriggers: API.OperationMethod<
   GetTaskTriggersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetTaskTriggersRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetTaskTriggersResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetTaskTriggersRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<GetTaskTriggersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6601,7 +8395,7 @@ export const getTaskTriggersCount: API.OperationMethod<
   GetTaskTriggersCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<GetTaskTriggersCountRequest>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetTaskTriggersCountRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetTaskTriggersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6609,6 +8403,42 @@ export const getTaskTriggersCount: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTaskTriggersCount",
+}));
+
+export type JobsPrintJobRedirectError = MicrosoftGraphOpError;
+/** Invoke action redirect Redirect a print job to a different printer. Redirecting a print job will only succeed if there is a printTask in a processing state on the associated print job, started by a trigger that the requesting app created. For details about how to use this API to add pull printing support to Universal Print, see Extending Universal Print to support pull printing. */
+export const jobsPrintJobRedirect: API.OperationMethod<
+  JobsPrintJobRedirectRequest,
+  JobsPrintJobRedirectResponse,
+  JobsPrintJobRedirectError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c37, 0) as any as S.Schema<JobsPrintJobRedirectRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<JobsPrintJobRedirectResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "JobsPrintJobRedirect",
+}));
+
+export type JobsReleaseError = MicrosoftGraphOpError;
+/** Invoke action release Release a printJob held in the cloud for secure release to print it at the target printer. */
+export const jobsRelease: API.OperationMethod<
+  JobsReleaseRequest,
+  JobsReleaseResponse,
+  JobsReleaseError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<JobsReleaseRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<JobsReleaseResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "JobsRelease",
 }));
 
 export type ListAllowedGroupsError = MicrosoftGraphOpError;
@@ -6621,8 +8451,8 @@ export const listAllowedGroups: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5344, __c167, 0) as any as S.Schema<ListAllowedGroupsRequest>,
-    output: __S(5350, __c167, 6) as any as S.Schema<ListAllowedGroupsResponse>,
+    input: __S(1280, __c40, 0) as any as S.Schema<ListAllowedGroupsRequest>,
+    output: __S(1286, __c40, 6) as any as S.Schema<ListAllowedGroupsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6651,13 +8481,13 @@ export const listAllowedGroupsServiceProvisioningErrors: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      5440,
-      __c170,
+      1376,
+      __c43,
       0,
     ) as any as S.Schema<ListAllowedGroupsServiceProvisioningErrorsRequest>,
     output: __S(
-      5472,
-      __c171,
+      1408,
+      __c44,
       0,
     ) as any as S.Schema<ListAllowedGroupsServiceProvisioningErrorsResponse>,
     errors: [],
@@ -6687,8 +8517,8 @@ export const listAllowedUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5504, __c172, 0) as any as S.Schema<ListAllowedUsersRequest>,
-    output: __S(5520, __c172, 16) as any as S.Schema<ListAllowedUsersResponse>,
+    input: __S(1440, __c45, 0) as any as S.Schema<ListAllowedUsersRequest>,
+    output: __S(1456, __c45, 16) as any as S.Schema<ListAllowedUsersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6716,8 +8546,8 @@ export const listConnectors: API.PaginatedOperationMethod<
   PrintConnector
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5536, __c173, 0) as any as S.Schema<ListConnectorsRequest>,
-    output: __S(5569, __c174, 1) as any as S.Schema<ListConnectorsResponse>,
+    input: __S(1632, __c51, 0) as any as S.Schema<ListConnectorsRequest>,
+    output: __S(1665, __c52, 1) as any as S.Schema<ListConnectorsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6745,8 +8575,8 @@ export const listDocuments: API.PaginatedOperationMethod<
   PrintDocument
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5600, __c175, 0) as any as S.Schema<ListDocumentsRequest>,
-    output: __S(5633, __c176, 1) as any as S.Schema<ListDocumentsResponse>,
+    input: __S(1696, __c53, 0) as any as S.Schema<ListDocumentsRequest>,
+    output: __S(1729, __c54, 1) as any as S.Schema<ListDocumentsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6774,8 +8604,8 @@ export const listEndpoints: API.PaginatedOperationMethod<
   PrintServiceEndpoint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c8, 0) as any as S.Schema<ListEndpointsRequest>,
-    output: __S(258, __c8, 2) as any as S.Schema<ListEndpointsResponse>,
+    input: __S(1760, __c55, 0) as any as S.Schema<ListEndpointsRequest>,
+    output: __S(1762, __c55, 2) as any as S.Schema<ListEndpointsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6803,8 +8633,8 @@ export const listJobs: API.PaginatedOperationMethod<
   PrintJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c9, 0) as any as S.Schema<ListJobsRequest>,
-    output: __S(321, __c10, 1) as any as S.Schema<ListJobsResponse>,
+    input: __S(1792, __c56, 0) as any as S.Schema<ListJobsRequest>,
+    output: __S(1825, __c57, 1) as any as S.Schema<ListJobsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6832,8 +8662,8 @@ export const listJobsDocuments: API.PaginatedOperationMethod<
   PrintDocument
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListJobsDocumentsRequest>,
-    output: __S(5633, __c176, 1) as any as S.Schema<ListJobsDocumentsResponse>,
+    input: __S(1856, __c58, 0) as any as S.Schema<ListJobsDocumentsRequest>,
+    output: __S(1729, __c54, 1) as any as S.Schema<ListJobsDocumentsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6861,8 +8691,8 @@ export const listJobsTasks: API.PaginatedOperationMethod<
   PrintTask
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListJobsTasksRequest>,
-    output: __S(417, __c13, 1) as any as S.Schema<ListJobsTasksResponse>,
+    input: __S(1888, __c59, 0) as any as S.Schema<ListJobsTasksRequest>,
+    output: __S(1921, __c60, 1) as any as S.Schema<ListJobsTasksResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6890,8 +8720,8 @@ export const listOperations: API.PaginatedOperationMethod<
   PrintOperation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c14, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(450, __c14, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(1952, __c61, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(1954, __c61, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6919,8 +8749,8 @@ export const listPrinters: API.PaginatedOperationMethod<
   Printer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c15, 0) as any as S.Schema<ListPrintersRequest>,
-    output: __S(482, __c15, 2) as any as S.Schema<ListPrintersResponse>,
+    input: __S(1984, __c62, 0) as any as S.Schema<ListPrintersRequest>,
+    output: __S(2017, __c63, 1) as any as S.Schema<ListPrintersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6948,14 +8778,43 @@ export const listPrintersConnectors: API.PaginatedOperationMethod<
   PrintConnector
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListPrintersConnectorsRequest>,
-    output: __S(5569, __c174, 1) as any as S.Schema<ListPrintersConnectorsResponse>,
+    input: __S(2048, __c64, 0) as any as S.Schema<ListPrintersConnectorsRequest>,
+    output: __S(1665, __c52, 1) as any as S.Schema<ListPrintersConnectorsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListPrintersConnectors",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPrintersPullPrintPrintersError = MicrosoftGraphOpError;
+/** List pullPrintPrinters for printer Get the pullPrintPrinter objects that a printer is a member of. */
+export const listPrintersPullPrintPrinters: API.PaginatedOperationMethod<
+  ListPrintersPullPrintPrintersRequest,
+  ListPrintersPullPrintPrintersResponse,
+  ListPrintersPullPrintPrintersError,
+  MicrosoftGraphOpContext,
+  PullPrintPrinter
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2080, __c65, 0) as any as S.Schema<ListPrintersPullPrintPrintersRequest>,
+    output: __S(2113, __c66, 1) as any as S.Schema<ListPrintersPullPrintPrintersResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPrintersPullPrintPrinters",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -6977,14 +8836,188 @@ export const listPrintersShares: API.PaginatedOperationMethod<
   PrinterShare
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c17, 0) as any as S.Schema<ListPrintersSharesRequest>,
-    output: __S(577, __c18, 1) as any as S.Schema<ListPrintersSharesResponse>,
+    input: __S(2208, __c69, 0) as any as S.Schema<ListPrintersSharesRequest>,
+    output: __S(2241, __c70, 1) as any as S.Schema<ListPrintersSharesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListPrintersShares",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPullPrintPrintersError = MicrosoftGraphOpError;
+/** List pullPrintPrinters Get a list of the pullPrintPrinter objects and their properties in the tenant. */
+export const listPullPrintPrinters: API.PaginatedOperationMethod<
+  ListPullPrintPrintersRequest,
+  ListPullPrintPrintersResponse,
+  ListPullPrintPrintersError,
+  MicrosoftGraphOpContext,
+  PullPrintPrinter
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2272, __c71, 0) as any as S.Schema<ListPullPrintPrintersRequest>,
+    output: __S(2113, __c66, 1) as any as S.Schema<ListPullPrintPrintersResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullPrintPrinters",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPullPrintPrintersJobsError = MicrosoftGraphOpError;
+/** Get jobs from print The list of jobs that are queued for printing by the printer/printerShare. */
+export const listPullPrintPrintersJobs: API.PaginatedOperationMethod<
+  ListPullPrintPrintersJobsRequest,
+  ListPullPrintPrintersJobsResponse,
+  ListPullPrintPrintersJobsError,
+  MicrosoftGraphOpContext,
+  PrintJob
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2304, __c72, 0) as any as S.Schema<ListPullPrintPrintersJobsRequest>,
+    output: __S(1825, __c57, 1) as any as S.Schema<ListPullPrintPrintersJobsResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullPrintPrintersJobs",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPullPrintPrintersJobsDocumentsError = MicrosoftGraphOpError;
+/** Get documents from print */
+export const listPullPrintPrintersJobsDocuments: API.PaginatedOperationMethod<
+  ListPullPrintPrintersJobsDocumentsRequest,
+  ListPullPrintPrintersJobsDocumentsResponse,
+  ListPullPrintPrintersJobsDocumentsError,
+  MicrosoftGraphOpContext,
+  PrintDocument
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2336, __c73, 0) as any as S.Schema<ListPullPrintPrintersJobsDocumentsRequest>,
+    output: __S(1729, __c54, 1) as any as S.Schema<ListPullPrintPrintersJobsDocumentsResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullPrintPrintersJobsDocuments",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPullPrintPrintersJobsTasksError = MicrosoftGraphOpError;
+/** Get tasks from print A list of printTasks that were triggered by this print job. */
+export const listPullPrintPrintersJobsTasks: API.PaginatedOperationMethod<
+  ListPullPrintPrintersJobsTasksRequest,
+  ListPullPrintPrintersJobsTasksResponse,
+  ListPullPrintPrintersJobsTasksError,
+  MicrosoftGraphOpContext,
+  PrintTask
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2368, __c74, 0) as any as S.Schema<ListPullPrintPrintersJobsTasksRequest>,
+    output: __S(1921, __c60, 1) as any as S.Schema<ListPullPrintPrintersJobsTasksResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullPrintPrintersJobsTasks",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPullPrintPrintersPrintersError = MicrosoftGraphOpError;
+/** Get printers from print The member printers at which print jobs sent to this pull print printer can be released. Use Add printer and Remove printer to manage explicit membership. */
+export const listPullPrintPrintersPrinters: API.PaginatedOperationMethod<
+  ListPullPrintPrintersPrintersRequest,
+  ListPullPrintPrintersPrintersResponse,
+  ListPullPrintPrintersPrintersError,
+  MicrosoftGraphOpContext,
+  Printer
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2400, __c75, 0) as any as S.Schema<ListPullPrintPrintersPrintersRequest>,
+    output: __S(2017, __c63, 1) as any as S.Schema<ListPullPrintPrintersPrintersResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullPrintPrintersPrinters",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListPullPrintPrintersSharesError = MicrosoftGraphOpError;
+/** Get shares from print The printer shares that are associated with this pull print printer. */
+export const listPullPrintPrintersShares: API.PaginatedOperationMethod<
+  ListPullPrintPrintersSharesRequest,
+  ListPullPrintPrintersSharesResponse,
+  ListPullPrintPrintersSharesError,
+  MicrosoftGraphOpContext,
+  PrinterShare
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2432, __c76, 0) as any as S.Schema<ListPullPrintPrintersSharesRequest>,
+    output: __S(2241, __c70, 1) as any as S.Schema<ListPullPrintPrintersSharesResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullPrintPrintersShares",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -7006,8 +9039,8 @@ export const listRefAllowedGroups: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c19, 0) as any as S.Schema<ListRefAllowedGroupsRequest>,
-    output: __S(640, __c20, 0) as any as S.Schema<ListRefAllowedGroupsResponse>,
+    input: __S(2464, __c77, 0) as any as S.Schema<ListRefAllowedGroupsRequest>,
+    output: __S(2496, __c78, 0) as any as S.Schema<ListRefAllowedGroupsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7035,8 +9068,8 @@ export const listRefAllowedUsers: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListRefAllowedUsersRequest>,
-    output: __S(640, __c20, 0) as any as S.Schema<ListRefAllowedUsersResponse>,
+    input: __S(2528, __c79, 0) as any as S.Schema<ListRefAllowedUsersRequest>,
+    output: __S(2496, __c78, 0) as any as S.Schema<ListRefAllowedUsersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7064,8 +9097,8 @@ export const listServiceProvisioningErrors: API.PaginatedOperationMethod<
   ServiceProvisioningError
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c24, 0) as any as S.Schema<ListServiceProvisioningErrorsRequest>,
-    output: __S(5472, __c171, 0) as any as S.Schema<ListServiceProvisioningErrorsResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<ListServiceProvisioningErrorsRequest>,
+    output: __S(1408, __c44, 0) as any as S.Schema<ListServiceProvisioningErrorsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7093,8 +9126,8 @@ export const listServices: API.PaginatedOperationMethod<
   PrintService
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c25, 0) as any as S.Schema<ListServicesRequest>,
-    output: __S(802, __c25, 2) as any as S.Schema<ListServicesResponse>,
+    input: __S(2624, __c82, 0) as any as S.Schema<ListServicesRequest>,
+    output: __S(2626, __c82, 2) as any as S.Schema<ListServicesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7122,8 +9155,8 @@ export const listShares: API.PaginatedOperationMethod<
   PrinterShare
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(832, __c26, 0) as any as S.Schema<ListSharesRequest>,
-    output: __S(577, __c18, 1) as any as S.Schema<ListSharesResponse>,
+    input: __S(2656, __c83, 0) as any as S.Schema<ListSharesRequest>,
+    output: __S(2241, __c70, 1) as any as S.Schema<ListSharesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7151,8 +9184,8 @@ export const listSharesJobs: API.PaginatedOperationMethod<
   PrintJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c27, 0) as any as S.Schema<ListSharesJobsRequest>,
-    output: __S(321, __c10, 1) as any as S.Schema<ListSharesJobsResponse>,
+    input: __S(2688, __c84, 0) as any as S.Schema<ListSharesJobsRequest>,
+    output: __S(1825, __c57, 1) as any as S.Schema<ListSharesJobsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7180,8 +9213,8 @@ export const listSharesJobsTasks: API.PaginatedOperationMethod<
   PrintTask
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(896, __c28, 0) as any as S.Schema<ListSharesJobsTasksRequest>,
-    output: __S(417, __c13, 1) as any as S.Schema<ListSharesJobsTasksResponse>,
+    input: __S(2720, __c85, 0) as any as S.Schema<ListSharesJobsTasksRequest>,
+    output: __S(1921, __c60, 1) as any as S.Schema<ListSharesJobsTasksResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7209,8 +9242,8 @@ export const listTaskDefinitions: API.PaginatedOperationMethod<
   PrintTaskDefinition
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(928, __c29, 0) as any as S.Schema<ListTaskDefinitionsRequest>,
-    output: __S(930, __c29, 2) as any as S.Schema<ListTaskDefinitionsResponse>,
+    input: __S(2752, __c86, 0) as any as S.Schema<ListTaskDefinitionsRequest>,
+    output: __S(2754, __c86, 2) as any as S.Schema<ListTaskDefinitionsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7238,8 +9271,8 @@ export const listTaskDefinitionsTasks: API.PaginatedOperationMethod<
   PrintTask
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c30, 0) as any as S.Schema<ListTaskDefinitionsTasksRequest>,
-    output: __S(417, __c13, 1) as any as S.Schema<ListTaskDefinitionsTasksResponse>,
+    input: __S(2784, __c87, 0) as any as S.Schema<ListTaskDefinitionsTasksRequest>,
+    output: __S(1921, __c60, 1) as any as S.Schema<ListTaskDefinitionsTasksResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -7267,14 +9300,43 @@ export const listTaskTriggers: API.PaginatedOperationMethod<
   PrintTaskTrigger
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c31, 0) as any as S.Schema<ListTaskTriggersRequest>,
-    output: __S(994, __c31, 2) as any as S.Schema<ListTaskTriggersResponse>,
+    input: __S(2816, __c88, 0) as any as S.Schema<ListTaskTriggersRequest>,
+    output: __S(2818, __c88, 2) as any as S.Schema<ListTaskTriggersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListTaskTriggers",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type MemberSuggestionsError = MicrosoftGraphOpError;
+/** Invoke function memberSuggestions Get a list of printer objects that are eligible candidates to become member printers of a pullPrintPrinter. */
+export const memberSuggestions: API.PaginatedOperationMethod<
+  MemberSuggestionsRequest,
+  MemberSuggestionsResponse,
+  MemberSuggestionsError,
+  MicrosoftGraphOpContext,
+  Printer
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2848, __c89, 0) as any as S.Schema<MemberSuggestionsRequest>,
+    output: __S(2017, __c63, 1) as any as S.Schema<MemberSuggestionsResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "MemberSuggestions",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -7294,14 +9356,50 @@ export const printJobRedirect: API.OperationMethod<
   PrintJobRedirectError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<PrintJobRedirectRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<PrintJobRedirectResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<PrintJobRedirectRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<PrintJobRedirectResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PrintJobRedirect",
+}));
+
+export type PullPrintPrinterJobsReleaseError = MicrosoftGraphOpError;
+/** Invoke action release Release a printJob held in the cloud for secure release to print it at the target printer. */
+export const pullPrintPrinterJobsRelease: API.OperationMethod<
+  PullPrintPrinterJobsReleaseRequest,
+  PullPrintPrinterJobsReleaseResponse,
+  PullPrintPrinterJobsReleaseError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2912, __c91, 0) as any as S.Schema<PullPrintPrinterJobsReleaseRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<PullPrintPrinterJobsReleaseResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PullPrintPrinterJobsRelease",
+}));
+
+export type PullPrintPrinterRestoreFactoryDefaultsError = MicrosoftGraphOpError;
+/** Invoke action restoreFactoryDefaults Restore the default settings of a pullPrintPrinter to the values specified by the manufacturer. */
+export const pullPrintPrinterRestoreFactoryDefaults: API.OperationMethod<
+  PullPrintPrinterRestoreFactoryDefaultsRequest,
+  PullPrintPrinterRestoreFactoryDefaultsResponse,
+  PullPrintPrinterRestoreFactoryDefaultsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3040, __c95, 0) as any as S.Schema<PullPrintPrinterRestoreFactoryDefaultsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<PullPrintPrinterRestoreFactoryDefaultsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PullPrintPrinterRestoreFactoryDefaults",
 }));
 
 export type RedirectError = MicrosoftGraphOpError;
@@ -7312,8 +9410,8 @@ export const redirect: API.OperationMethod<
   RedirectError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<RedirectRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<RedirectResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<RedirectRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<RedirectResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7321,6 +9419,53 @@ export const redirect: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "Redirect",
 }));
+
+export type ReleaseError = MicrosoftGraphOpError;
+/** Invoke action release Release a printJob held in the cloud for secure release to print it at the target printer. */
+export const release: API.OperationMethod<
+  ReleaseRequest,
+  ReleaseResponse,
+  ReleaseError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3104, __c97, 0) as any as S.Schema<ReleaseRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<ReleaseResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Release",
+}));
+
+export type ReleaseWaitError = MicrosoftGraphOpError;
+/** Invoke function releaseWait Get the signed-in user's printJob objects that are held in the cloud for secure release and can be released at the specified physical printer. The results include eligible jobs submitted to pullPrintPrinter resources that the specified physical printer is a member of. */
+export const releaseWait: API.PaginatedOperationMethod<
+  ReleaseWaitRequest,
+  ReleaseWaitResponse,
+  ReleaseWaitError,
+  MicrosoftGraphOpContext,
+  PrintJob
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3136, __c98, 0) as any as S.Schema<ReleaseWaitRequest>,
+    output: __S(1825, __c57, 1) as any as S.Schema<ReleaseWaitResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ReleaseWait",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type RestoreFactoryDefaultsError = MicrosoftGraphOpError;
 /** Invoke action restoreFactoryDefaults Restore a printer's default settings to the values specified by the manufacturer. */
@@ -7330,7 +9475,7 @@ export const restoreFactoryDefaults: API.OperationMethod<
   RestoreFactoryDefaultsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<RestoreFactoryDefaultsRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<RestoreFactoryDefaultsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RestoreFactoryDefaultsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -7348,14 +9493,32 @@ export const start: API.OperationMethod<
   StartError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<StartRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<StartResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<StartRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<StartResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Start",
+}));
+
+export type StartJobsPrintJobError = MicrosoftGraphOpError;
+/** Invoke action start Submits the print job to the associated printer or printerShare. It will be printed after any existing pending jobs are completed, aborted, or canceled. */
+export const startJobsPrintJob: API.OperationMethod<
+  StartJobsPrintJobRequest,
+  StartJobsPrintJobResponse,
+  StartJobsPrintJobError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3264, __c102, 0) as any as S.Schema<StartJobsPrintJobRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<StartJobsPrintJobResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartJobsPrintJob",
 }));
 
 export type StartPrintJobError = MicrosoftGraphOpError;
@@ -7366,8 +9529,8 @@ export const startPrintJob: API.OperationMethod<
   StartPrintJobError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<StartPrintJobRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<StartPrintJobResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<StartPrintJobRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<StartPrintJobResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7384,8 +9547,8 @@ export const updateConnectors: API.OperationMethod<
   UpdateConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<UpdateConnectorsRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<UpdateConnectorsResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateConnectorsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<UpdateConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7402,8 +9565,8 @@ export const updateDocuments: API.OperationMethod<
   UpdateDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<UpdateDocumentsRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<UpdateDocumentsResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<UpdateDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<UpdateDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7420,7 +9583,7 @@ export const updateDocumentsContent: API.OperationMethod<
   UpdateDocumentsContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<UpdateDocumentsContentRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateDocumentsContentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateDocumentsContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -7438,8 +9601,8 @@ export const updateEndpoints: API.OperationMethod<
   UpdateEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<UpdateEndpointsRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<UpdateEndpointsResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdateEndpointsRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<UpdateEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7456,8 +9619,8 @@ export const updateJobs: API.OperationMethod<
   UpdateJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<UpdateJobsRequest>,
-  output: __S(4804, __c150, 4) as any as S.Schema<UpdateJobsResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdateJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<UpdateJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7474,8 +9637,8 @@ export const updateJobsDocuments: API.OperationMethod<
   UpdateJobsDocumentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<UpdateJobsDocumentsRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<UpdateJobsDocumentsResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<UpdateJobsDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<UpdateJobsDocumentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7492,7 +9655,7 @@ export const updateJobsDocumentsContent: API.OperationMethod<
   UpdateJobsDocumentsContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<UpdateJobsDocumentsContentRequest>,
+  input: __S(3584, __c112, 0) as any as S.Schema<UpdateJobsDocumentsContentRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateJobsDocumentsContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -7510,8 +9673,8 @@ export const updateJobsTasks: API.OperationMethod<
   UpdateJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<UpdateJobsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<UpdateJobsTasksResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<UpdateJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7528,8 +9691,8 @@ export const updateMailboxSettings: API.OperationMethod<
   UpdateMailboxSettingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<UpdateMailboxSettingsRequest>,
-  output: __S(4101, __c128, 5) as any as S.Schema<MailboxSettings>,
+  input: __S(3648, __c114, 0) as any as S.Schema<UpdateMailboxSettingsRequest>,
+  output: __S(6565, __c205, 5) as any as S.Schema<MailboxSettings>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7546,8 +9709,8 @@ export const updateOperations: API.OperationMethod<
   UpdateOperationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<UpdateOperationsRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateOperationsResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<UpdateOperationsRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<UpdateOperationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7564,8 +9727,8 @@ export const updatePrint: API.OperationMethod<
   UpdatePrintError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<UpdatePrintRequest>,
-  output: __S(4227, __c132, 3) as any as S.Schema<Print2>,
+  input: __S(3712, __c116, 0) as any as S.Schema<UpdatePrintRequest>,
+  output: __S(6755, __c211, 3) as any as S.Schema<Print2>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7582,14 +9745,108 @@ export const updatePrinters: API.OperationMethod<
   UpdatePrintersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<UpdatePrintersRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<UpdatePrintersResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<UpdatePrintersRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<UpdatePrintersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePrinters",
+}));
+
+export type UpdatePullPrintPrintersError = MicrosoftGraphOpError;
+/** Update pullPrintPrinter Update the properties of a pullPrintPrinter object. */
+export const updatePullPrintPrinters: API.OperationMethod<
+  UpdatePullPrintPrintersRequest,
+  UpdatePullPrintPrintersResponse,
+  UpdatePullPrintPrintersError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3808, __c119, 0) as any as S.Schema<UpdatePullPrintPrintersRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<UpdatePullPrintPrintersResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePullPrintPrinters",
+}));
+
+export type UpdatePullPrintPrintersJobsError = MicrosoftGraphOpError;
+/** Update the navigation property jobs in print */
+export const updatePullPrintPrintersJobs: API.OperationMethod<
+  UpdatePullPrintPrintersJobsRequest,
+  UpdatePullPrintPrintersJobsResponse,
+  UpdatePullPrintPrintersJobsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3840, __c120, 0) as any as S.Schema<UpdatePullPrintPrintersJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<UpdatePullPrintPrintersJobsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePullPrintPrintersJobs",
+}));
+
+export type UpdatePullPrintPrintersJobsDocumentsError = MicrosoftGraphOpError;
+/** Update the navigation property documents in print */
+export const updatePullPrintPrintersJobsDocuments: API.OperationMethod<
+  UpdatePullPrintPrintersJobsDocumentsRequest,
+  UpdatePullPrintPrintersJobsDocumentsResponse,
+  UpdatePullPrintPrintersJobsDocumentsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3872, __c121, 0) as any as S.Schema<UpdatePullPrintPrintersJobsDocumentsRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<UpdatePullPrintPrintersJobsDocumentsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePullPrintPrintersJobsDocuments",
+}));
+
+export type UpdatePullPrintPrintersJobsDocumentsContentError = MicrosoftGraphOpError;
+/** Update media content for the navigation property documents in print The unique identifier for an entity. Read-only. */
+export const updatePullPrintPrintersJobsDocumentsContent: API.OperationMethod<
+  UpdatePullPrintPrintersJobsDocumentsContentRequest,
+  UpdatePullPrintPrintersJobsDocumentsContentResponse,
+  UpdatePullPrintPrintersJobsDocumentsContentError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    3904,
+    __c122,
+    0,
+  ) as any as S.Schema<UpdatePullPrintPrintersJobsDocumentsContentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<UpdatePullPrintPrintersJobsDocumentsContentResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePullPrintPrintersJobsDocumentsContent",
+}));
+
+export type UpdatePullPrintPrintersJobsTasksError = MicrosoftGraphOpError;
+/** Update the navigation property tasks in print */
+export const updatePullPrintPrintersJobsTasks: API.OperationMethod<
+  UpdatePullPrintPrintersJobsTasksRequest,
+  UpdatePullPrintPrintersJobsTasksResponse,
+  UpdatePullPrintPrintersJobsTasksError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3936, __c123, 0) as any as S.Schema<UpdatePullPrintPrintersJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdatePullPrintPrintersJobsTasksResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePullPrintPrintersJobsTasks",
 }));
 
 export type UpdateServicesError = MicrosoftGraphOpError;
@@ -7600,8 +9857,8 @@ export const updateServices: API.OperationMethod<
   UpdateServicesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<UpdateServicesRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<UpdateServicesResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<UpdateServicesRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<UpdateServicesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7618,8 +9875,8 @@ export const updateShares: API.OperationMethod<
   UpdateSharesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<UpdateSharesRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<UpdateSharesResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<UpdateSharesRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<UpdateSharesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7636,8 +9893,8 @@ export const updateSharesJobs: API.OperationMethod<
   UpdateSharesJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateSharesJobsRequest>,
-  output: __S(4804, __c150, 4) as any as S.Schema<UpdateSharesJobsResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<UpdateSharesJobsRequest>,
+  output: __S(644, __c20, 4) as any as S.Schema<UpdateSharesJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7654,8 +9911,8 @@ export const updateSharesJobsTasks: API.OperationMethod<
   UpdateSharesJobsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UpdateSharesJobsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<UpdateSharesJobsTasksResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<UpdateSharesJobsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateSharesJobsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7672,8 +9929,8 @@ export const updateTaskDefinitions: API.OperationMethod<
   UpdateTaskDefinitionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateTaskDefinitionsRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<UpdateTaskDefinitionsResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<UpdateTaskDefinitionsRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<UpdateTaskDefinitionsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7690,8 +9947,8 @@ export const updateTaskDefinitionsTasks: API.OperationMethod<
   UpdateTaskDefinitionsTasksError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<UpdateTaskDefinitionsTasksRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<UpdateTaskDefinitionsTasksResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UpdateTaskDefinitionsTasksRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateTaskDefinitionsTasksResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7708,8 +9965,8 @@ export const updateTaskTriggers: API.OperationMethod<
   UpdateTaskTriggersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UpdateTaskTriggersRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<UpdateTaskTriggersResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<UpdateTaskTriggersRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<UpdateTaskTriggersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7717,6 +9974,64 @@ export const updateTaskTriggers: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "UpdateTaskTriggers",
 }));
+
+export type WaitJobsReleaseError = MicrosoftGraphOpError;
+/** Invoke function releaseWait Get the signed-in user's printJob objects that are held in the cloud for secure release and can be released at the specified physical printer. The results include eligible jobs submitted to pullPrintPrinter resources that the specified physical printer is a member of. */
+export const waitJobsRelease: API.PaginatedOperationMethod<
+  WaitJobsReleaseRequest,
+  WaitJobsReleaseResponse,
+  WaitJobsReleaseError,
+  MicrosoftGraphOpContext,
+  PrintJob
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(4224, __c132, 0) as any as S.Schema<WaitJobsReleaseRequest>,
+    output: __S(1825, __c57, 1) as any as S.Schema<WaitJobsReleaseResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "WaitJobsRelease",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type WaitPullPrintPrinterJobsReleaseError = MicrosoftGraphOpError;
+/** Invoke function releaseWait Get the signed-in user's printJob objects that are held in the cloud for secure release and can be released at the specified physical printer. The results include eligible jobs submitted to pullPrintPrinter resources that the specified physical printer is a member of. */
+export const waitPullPrintPrinterJobsRelease: API.PaginatedOperationMethod<
+  WaitPullPrintPrinterJobsReleaseRequest,
+  WaitPullPrintPrinterJobsReleaseResponse,
+  WaitPullPrintPrinterJobsReleaseError,
+  MicrosoftGraphOpContext,
+  PrintJob
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(4256, __c133, 0) as any as S.Schema<WaitPullPrintPrinterJobsReleaseRequest>,
+    output: __S(1825, __c57, 1) as any as S.Schema<WaitPullPrintPrinterJobsReleaseResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "WaitPullPrintPrinterJobsRelease",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -7748,2568 +10063,20 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
+          pullPrintPrinterId: S.String.pipe(T.Label()),
           printJobId: S.String.pipe(T.Label()),
           reason: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/abort",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/abort",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "AbortPrintJobRequest" });
+      ).annotate({ identifier: "AbortJobsPrintJobRequest" });
   }
 }
 function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateJobsTasksRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrintTaskStatus" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          servicePrincipalId: S.optional(S.NullOr(S.String)),
-          servicePrincipalName: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "AppIdentity" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          createdBy: S.optional(__S(160, __c5, 0)),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrintTaskDefinition" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          event: S.optional(S.String),
-          definition: S.optional(__S(161, __c5, 1)),
-        }),
-      ).annotate({ identifier: "PrintTaskTrigger" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }),
-      ).annotate({ identifier: "CreateJobsTasksResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/print/services/{printServiceId}/endpoints", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListEndpointsRequest" });
-    case 1:
-      return S.Array(__S(4288, __c134, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(257, __c8, 1),
-        }),
-      ).annotate({ identifier: "ListEndpointsResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/printers/{printerId}/jobs", code: 200 })),
-      ).annotate({ identifier: "ListJobsRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4804, __c150, 4));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(320, __c10, 0),
-        }),
-      ).annotate({ identifier: "ListJobsResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListJobsDocumentsRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListJobsTasksRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(224, __c7, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(416, __c13, 0),
-        }),
-      ).annotate({ identifier: "ListJobsTasksResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/operations", code: 200 })),
-      ).annotate({ identifier: "ListOperationsRequest" });
-    case 1:
-      return S.Array(__S(736, __c23, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(449, __c14, 1),
-        }),
-      ).annotate({ identifier: "ListOperationsResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/printers", code: 200 })),
-      ).annotate({ identifier: "ListPrintersRequest" });
-    case 1:
-      return S.Array(__S(1600, __c50, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(481, __c15, 1),
-        }),
-      ).annotate({ identifier: "ListPrintersResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/print/printers/{printerId}/connectors", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListPrintersConnectorsRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/printers/{printerId}/shares", code: 200 })),
-      ).annotate({ identifier: "ListPrintersSharesRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2177, __c68, 1));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(576, __c18, 0),
-        }),
-      ).annotate({ identifier: "ListPrintersSharesResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedGroups/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListRefAllowedGroupsRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(3296, __c103, 0),
-        }),
-      ).annotate({ identifier: "ListRefAllowedGroupsResponse" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedUsers/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListRefAllowedUsersRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          createdDateTime: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/print/operations", code: 200 })),
-      ).annotate({ identifier: "CreateOperationsRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          createdDateTime: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "CreateOperationsResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/serviceProvisioningErrors",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListServiceProvisioningErrorsRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/services", code: 200 })),
-      ).annotate({ identifier: "ListServicesRequest" });
-    case 1:
-      return S.Array(__S(2112, __c66, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(801, __c25, 1),
-        }),
-      ).annotate({ identifier: "ListServicesResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/shares", code: 200 })),
-      ).annotate({ identifier: "ListSharesRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/shares/{printerShareId}/jobs", code: 200 })),
-      ).annotate({ identifier: "ListSharesJobsRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSharesJobsTasksRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/print/taskDefinitions", code: 200 })),
-      ).annotate({ identifier: "ListTaskDefinitionsRequest" });
-    case 1:
-      return S.Array(__S(161, __c5, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(929, __c29, 1),
-        }),
-      ).annotate({ identifier: "ListTaskDefinitionsResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printTaskDefinitionId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListTaskDefinitionsTasksRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/print/printers/{printerId}/taskTriggers", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListTaskTriggersRequest" });
-    case 1:
-      return S.Array(__S(192, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(993, __c31, 1),
-        }),
-      ).annotate({ identifier: "ListTaskTriggersResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          destinationPrinterId: S.optional(S.String),
-          configuration: S.optional(S.NullOr(__S(4802, __c150, 2))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/redirect",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PrintJobRedirectRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.NullOr(__S(4804, __c150, 4)).pipe(T.RawResponseRoot())).annotate({
-        identifier: "PrintJobRedirectResponse",
-      });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          destinationPrinterId: S.optional(S.String),
-          configuration: S.optional(S.NullOr(__S(4802, __c150, 2))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/redirect",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RedirectRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          properties: S.optional(__S(1152, __c36, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/createUploadSession",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreatePrintDocumentUploadSessionRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.optional(S.String),
-          documentName: S.optional(S.String),
-          size: S.optional(S.Number),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrintDocumentUploadProperties" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          expirationDateTime: S.optional(S.NullOr(S.String)),
-          nextExpectedRanges: S.optional(__S(3392, __c106, 0)),
-          uploadUrl: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "UploadSession" });
-    case 2:
-      return S.suspend(() => S.NullOr(__S(1153, __c36, 1)).pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreatePrintDocumentUploadSessionResponse",
-      });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/restoreFactoryDefaults",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RestoreFactoryDefaultsRequest" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/start",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.NullOr(__S(4768, __c149, 0)).pipe(T.RawResponseRoot())).annotate({
-        identifier: "StartResponse",
-      });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/start",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartPrintJobRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printConnectorId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          appVersion: S.optional(S.String),
-          displayName: S.optional(S.String),
-          fullyQualifiedDomainName: S.optional(S.String),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          operatingSystem: S.optional(S.String),
-          registeredDateTime: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/print/connectors/{printConnectorId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateConnectorsRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          contentType: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          downloadedDateTime: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.Number),
-          uploadedDateTime: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDocumentsRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDocumentsContentRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          printServiceEndpointId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          displayName: S.optional(S.String),
-          uri: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/services/{printServiceId}/endpoints/{printServiceEndpointId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateEndpointsRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(__S(4802, __c150, 2)),
-          createdBy: S.optional(S.NullOr(__S(4803, __c150, 3))),
-          createdDateTime: S.optional(S.String),
-          errorCode: S.optional(S.NullOr(S.Number)),
-          isFetchable: S.optional(S.Boolean),
-          redirectedFrom: S.optional(S.NullOr(S.String)),
-          redirectedTo: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(4768, __c149, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateJobsRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          contentType: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          downloadedDateTime: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.Number),
-          uploadedDateTime: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateJobsDocumentsRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateJobsDocumentsContentRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          capabilities: S.optional(S.NullOr(__S(1569, __c49, 1))),
-          defaults: S.optional(S.NullOr(__S(1570, __c49, 2))),
-          displayName: S.optional(S.String),
-          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(1571, __c49, 3)),
-          hasPhysicalDevice: S.optional(S.Boolean),
-          isShared: S.optional(S.Boolean),
-          lastSeenDateTime: S.optional(S.NullOr(S.String)),
-          registeredDateTime: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/print/printers", code: 200 })),
-      ).annotate({ identifier: "CreatePrintersRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bottomMargins: S.optional(__S(1568, __c49, 0)),
-          collation: S.optional(S.NullOr(S.Boolean)),
-          colorModes: S.optional(__S(4672, __c146, 0)),
-          contentTypes: S.optional(__S(3392, __c106, 0)),
-          copiesPerJob: S.optional(S.NullOr(__S(4736, __c148, 0))),
-          dpis: S.optional(__S(1568, __c49, 0)),
-          duplexModes: S.optional(__S(4672, __c146, 0)),
-          feedOrientations: S.optional(__S(4672, __c146, 0)),
-          finishings: S.optional(__S(4672, __c146, 0)),
-          inputBins: S.optional(__S(3392, __c106, 0)),
-          isColorPrintingSupported: S.optional(S.NullOr(S.Boolean)),
-          isPageRangeSupported: S.optional(S.NullOr(S.Boolean)),
-          leftMargins: S.optional(__S(1568, __c49, 0)),
-          mediaColors: S.optional(__S(3392, __c106, 0)),
-          mediaSizes: S.optional(__S(3392, __c106, 0)),
-          mediaTypes: S.optional(__S(3392, __c106, 0)),
-          multipageLayouts: S.optional(__S(4672, __c146, 0)),
-          orientations: S.optional(__S(4672, __c146, 0)),
-          outputBins: S.optional(__S(3392, __c106, 0)),
-          pagesPerSheet: S.optional(__S(1568, __c49, 0)),
-          qualities: S.optional(__S(4672, __c146, 0)),
-          rightMargins: S.optional(__S(1568, __c49, 0)),
-          scalings: S.optional(__S(4672, __c146, 0)),
-          supportsFitPdfToPage: S.optional(S.NullOr(S.Boolean)),
-          topMargins: S.optional(__S(1568, __c49, 0)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrinterCapabilities" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          colorMode: S.optional(S.NullOr(S.String)),
-          contentType: S.optional(S.NullOr(S.String)),
-          copiesPerJob: S.optional(S.NullOr(S.Number)),
-          dpi: S.optional(S.NullOr(S.Number)),
-          duplexMode: S.optional(S.NullOr(S.String)),
-          finishings: S.optional(__S(4672, __c146, 0)),
-          fitPdfToPage: S.optional(S.NullOr(S.Boolean)),
-          inputBin: S.optional(S.NullOr(S.String)),
-          mediaColor: S.optional(S.NullOr(S.String)),
-          mediaSize: S.optional(S.NullOr(S.String)),
-          mediaType: S.optional(S.NullOr(S.String)),
-          multipageLayout: S.optional(S.NullOr(S.String)),
-          orientation: S.optional(S.NullOr(S.String)),
-          outputBin: S.optional(S.NullOr(S.String)),
-          pagesPerSheet: S.optional(S.NullOr(S.Number)),
-          quality: S.optional(S.NullOr(S.String)),
-          scaling: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrinterDefaults" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          details: S.optional(__S(4704, __c147, 0)),
-          state: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrinterStatus" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          capabilities: S.optional(S.NullOr(__S(1569, __c49, 1))),
-          defaults: S.optional(S.NullOr(__S(1570, __c49, 2))),
-          displayName: S.optional(S.String),
-          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(1571, __c49, 3)),
-          hasPhysicalDevice: S.optional(S.Boolean),
-          isShared: S.optional(S.Boolean),
-          lastSeenDateTime: S.optional(S.NullOr(S.String)),
-          registeredDateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePrintersResponse" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateJobsTasksRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
-          archiveFolder: S.optional(S.NullOr(S.String)),
-          automaticRepliesSetting: S.optional(S.NullOr(__S(4097, __c128, 1))),
-          dateFormat: S.optional(S.NullOr(S.String)),
-          delegateMeetingMessageDeliveryOptions: S.optional(S.NullOr(S.String)),
-          language: S.optional(S.NullOr(__S(4098, __c128, 2))),
-          timeFormat: S.optional(S.NullOr(S.String)),
-          timeZone: S.optional(S.NullOr(S.String)),
-          userPurpose: S.optional(S.NullOr(S.String)),
-          workingHours: S.optional(S.NullOr(__S(4100, __c128, 4))),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/mailboxSettings",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateMailboxSettingsRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printOperationId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          createdDateTime: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/print/operations/{printOperationId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateOperationsRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          settings: S.optional(S.NullOr(__S(4226, __c132, 2))),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/print", code: 200 })),
-      ).annotate({ identifier: "UpdatePrintRequest" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          capabilities: S.optional(S.NullOr(__S(1569, __c49, 1))),
-          defaults: S.optional(S.NullOr(__S(1570, __c49, 2))),
-          displayName: S.optional(S.String),
-          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(1571, __c49, 3)),
-          hasPhysicalDevice: S.optional(S.Boolean),
-          isShared: S.optional(S.Boolean),
-          lastSeenDateTime: S.optional(S.NullOr(S.String)),
-          registeredDateTime: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/print/printers/{printerId}", code: 200 })),
-      ).annotate({ identifier: "UpdatePrintersRequest" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/print/services/{printServiceId}", code: 200 })),
-      ).annotate({ identifier: "UpdateServicesRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          capabilities: S.optional(S.NullOr(__S(1569, __c49, 1))),
-          defaults: S.optional(S.NullOr(__S(1570, __c49, 2))),
-          displayName: S.optional(S.String),
-          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(1571, __c49, 3)),
-          allowAllUsers: S.optional(S.Boolean),
-          createdDateTime: S.optional(S.String),
-          viewPoint: S.optional(S.NullOr(__S(2176, __c68, 0))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/print/shares/{printerShareId}", code: 200 })),
-      ).annotate({ identifier: "UpdateSharesRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(__S(4802, __c150, 2)),
-          createdBy: S.optional(S.NullOr(__S(4803, __c150, 3))),
-          createdDateTime: S.optional(S.String),
-          errorCode: S.optional(S.NullOr(S.Number)),
-          isFetchable: S.optional(S.Boolean),
-          redirectedFrom: S.optional(S.NullOr(S.String)),
-          redirectedTo: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(4768, __c149, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateSharesJobsRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateSharesJobsTasksRequest" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printTaskDefinitionId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          createdBy: S.optional(__S(160, __c5, 0)),
-          displayName: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/taskDefinitions/{printTaskDefinitionId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTaskDefinitionsRequest" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          odataId: S.optional(S.String.pipe(T.Body("@odata.id"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/allowedGroups/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateRefAllowedGroupsRequest" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printTaskDefinitionId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTaskDefinitionsTasksRequest" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printTaskTriggerId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          event: S.optional(S.String),
-          definition: S.optional(__S(161, __c5, 1)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/print/printers/{printerId}/taskTriggers/{printTaskTriggerId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTaskTriggersRequest" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          odataId: S.optional(S.String.pipe(T.Body("@odata.id"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/allowedUsers/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateRefAllowedUsersRequest" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }).pipe(T.Http({ method: "POST", uri: "/print/services", code: 200 })),
-      ).annotate({ identifier: "CreateServicesRequest" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "CreateServicesResponse" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          capabilities: S.optional(S.NullOr(__S(1569, __c49, 1))),
-          defaults: S.optional(S.NullOr(__S(1570, __c49, 2))),
-          displayName: S.optional(S.String),
-          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(1571, __c49, 3)),
-          allowAllUsers: S.optional(S.Boolean),
-          createdDateTime: S.optional(S.String),
-          viewPoint: S.optional(S.NullOr(__S(2176, __c68, 0))),
-        }).pipe(T.Http({ method: "POST", uri: "/print/shares", code: 200 })),
-      ).annotate({ identifier: "CreateSharesRequest" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lastUsedDateTime: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrinterShareViewpoint" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          capabilities: S.optional(S.NullOr(__S(1569, __c49, 1))),
-          defaults: S.optional(S.NullOr(__S(1570, __c49, 2))),
-          displayName: S.optional(S.String),
-          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          manufacturer: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(1571, __c49, 3)),
-          allowAllUsers: S.optional(S.Boolean),
-          createdDateTime: S.optional(S.String),
-          viewPoint: S.optional(S.NullOr(__S(2176, __c68, 0))),
-        }),
-      ).annotate({ identifier: "CreateSharesResponse" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(__S(4802, __c150, 2)),
-          createdBy: S.optional(S.NullOr(__S(4803, __c150, 3))),
-          createdDateTime: S.optional(S.String),
-          errorCode: S.optional(S.NullOr(S.Number)),
-          isFetchable: S.optional(S.Boolean),
-          redirectedFrom: S.optional(S.NullOr(S.String)),
-          redirectedTo: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(4768, __c149, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/print/shares/{printerShareId}/jobs", code: 200 })),
-      ).annotate({ identifier: "CreateSharesJobsRequest" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateSharesJobsTasksRequest" });
-  }
-}
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/cancel",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelRequest" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          createdBy: S.optional(__S(160, __c5, 0)),
-          displayName: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/print/taskDefinitions", code: 200 })),
-      ).annotate({ identifier: "CreateTaskDefinitionsRequest" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printTaskDefinitionId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parentUrl: S.optional(S.String),
-          status: S.optional(__S(128, __c4, 0)),
-          definition: S.optional(__S(161, __c5, 1)),
-          trigger: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateTaskDefinitionsTasksRequest" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          event: S.optional(S.String),
-          definition: S.optional(__S(161, __c5, 1)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/print/printers/{printerId}/taskTriggers", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateTaskTriggersRequest" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          properties: S.optional(__S(1152, __c36, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/createUploadSession",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateUploadSessionRequest" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printConnectorId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/print/connectors/{printConnectorId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteConnectorsRequest" });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteDocumentsRequest" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteDocumentsContentRequest" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          printServiceEndpointId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/services/{printServiceId}/endpoints/{printServiceEndpointId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteEndpointsRequest" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteJobsRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteJobsDocumentsRequest" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/cancel",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelPrintJobRequest" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteJobsDocumentsContentRequest" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteJobsTasksRequest" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printOperationId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/print/operations/{printOperationId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteOperationsRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(T.Http({ method: "DELETE", uri: "/print/printers/{printerId}", code: 200 })),
-      ).annotate({ identifier: "DeletePrintersRequest" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Query("@id")),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/allowedGroups/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRefAllowedGroupsRequest" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Query("@id")),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/allowedUsers/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRefAllowedUsersRequest" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          groupId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/allowedGroups/{groupId}/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRefGroupRequest" });
-  }
-}
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRefUserRequest" });
-  }
-}
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(T.Http({ method: "DELETE", uri: "/print/services/{printServiceId}", code: 200 })),
-      ).annotate({ identifier: "DeleteServicesRequest" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(T.Http({ method: "DELETE", uri: "/print/shares/{printerShareId}", code: 200 })),
-      ).annotate({ identifier: "DeleteSharesRequest" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.String),
-          transportKey: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrintCertificateSigningRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          manufacturer: S.optional(S.String),
-          model: S.optional(S.String),
-          physicalDeviceId: S.optional(S.NullOr(S.String)),
-          hasPhysicalDevice: S.optional(S.NullOr(S.Boolean)),
-          certificateSigningRequest: S.optional(__S(2976, __c93, 0)),
-          connectorId: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/print/printers/create", code: 200 })),
-      ).annotate({ identifier: "CreateRequest" });
-  }
-}
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteSharesJobsRequest" });
-  }
-}
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteSharesJobsTasksRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printTaskDefinitionId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/taskDefinitions/{printTaskDefinitionId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteTaskDefinitionsRequest" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printTaskDefinitionId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteTaskDefinitionsTasksRequest" });
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printTaskTriggerId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/print/printers/{printerId}/taskTriggers/{printTaskTriggerId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteTaskTriggersRequest" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedGroups/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAllowedGroupsCountRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          groupId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedGroups/{groupId}/serviceProvisioningErrors/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAllowedGroupsServiceProvisioningErrorsCountRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedUsers/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAllowedUsersCountRequest" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printConnectorId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/connectors/{printConnectorId}", code: 200 })),
-      ).annotate({ identifier: "GetConnectorsRequest" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/connectors/$count", code: 200 })),
-      ).annotate({ identifier: "GetConnectorsCountRequest" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          appVersion: S.optional(S.String),
-          displayName: S.optional(S.String),
-          fullyQualifiedDomainName: S.optional(S.String),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          operatingSystem: S.optional(S.String),
-          registeredDateTime: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/print/connectors", code: 200 })),
-      ).annotate({ identifier: "CreateConnectorsRequest" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.String));
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          altitudeInMeters: S.optional(S.NullOr(S.Number)),
-          building: S.optional(S.NullOr(S.String)),
-          city: S.optional(S.NullOr(S.String)),
-          countryOrRegion: S.optional(S.NullOr(S.String)),
-          floor: S.optional(S.NullOr(S.String)),
-          floorDescription: S.optional(S.NullOr(S.String)),
-          latitude: S.optional(S.Unknown),
-          longitude: S.optional(S.Unknown),
-          organization: S.optional(__S(3392, __c106, 0)),
-          postalCode: S.optional(S.NullOr(S.String)),
-          roomDescription: S.optional(S.NullOr(S.String)),
-          roomName: S.optional(S.NullOr(S.String)),
-          site: S.optional(S.NullOr(S.String)),
-          stateOrProvince: S.optional(S.NullOr(S.String)),
-          streetAddress: S.optional(S.NullOr(S.String)),
-          subdivision: S.optional(__S(3392, __c106, 0)),
-          subunit: S.optional(__S(3392, __c106, 0)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrinterLocation" });
-  }
-}
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          appVersion: S.optional(S.String),
-          displayName: S.optional(S.String),
-          fullyQualifiedDomainName: S.optional(S.String),
-          location: S.optional(S.NullOr(__S(3424, __c107, 0))),
-          operatingSystem: S.optional(S.String),
-          registeredDateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateConnectorsResponse" });
-  }
-}
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/shares/$count", code: 200 })),
-      ).annotate({ identifier: "GetCountRequest" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printTaskTriggerId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/taskTriggers/{printTaskTriggerId}/definition",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDefinitionRequest" });
-  }
-}
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDocumentsRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDocumentsContentRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDocumentsCountRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          printServiceEndpointId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/services/{printServiceId}/endpoints/{printServiceEndpointId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetEndpointsRequest" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printServiceId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/services/{printServiceId}/endpoints/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetEndpointsCountRequest" });
-  }
-}
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsRequest" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/print/printers/{printerId}/jobs/$count", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetJobsCountRequest" });
-  }
-}
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsDocumentsRequest" });
-  }
-}
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          contentType: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          downloadedDateTime: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.Number),
-          uploadedDateTime: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateDocumentsRequest" });
-  }
-}
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          contentType: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          downloadedDateTime: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.Number),
-          uploadedDateTime: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateDocumentsResponse" });
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printDocumentId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsDocumentsContentRequest" });
-  }
-}
-function __c122(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsDocumentsCountRequest" });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsTasksRequest" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsTasksCountRequest" });
-  }
-}
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}/definition",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsTasksDefinitionRequest" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printJobId: S.String.pipe(T.Label()),
-          printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}/trigger",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetJobsTasksTriggerRequest" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/mailboxSettings",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMailboxSettingsRequest" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dateTime: S.optional(S.String),
-          timeZone: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "DateTimeTimeZone" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          externalAudience: S.optional(S.NullOr(S.String)),
-          externalReplyMessage: S.optional(S.NullOr(S.String)),
-          internalReplyMessage: S.optional(S.NullOr(S.String)),
-          scheduledEndDateTime: S.optional(S.NullOr(__S(4096, __c128, 0))),
-          scheduledStartDateTime: S.optional(S.NullOr(__S(4096, __c128, 0))),
-          status: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "AutomaticRepliesSetting" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.NullOr(S.String)),
-          locale: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "LocaleInfo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "TimeZoneBase" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          daysOfWeek: S.optional(__S(4672, __c146, 0)),
-          endTime: S.optional(S.NullOr(S.String)),
-          startTime: S.optional(S.NullOr(S.String)),
-          timeZone: S.optional(S.NullOr(__S(4099, __c128, 3))),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "WorkingHours" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          archiveFolder: S.optional(S.NullOr(S.String)),
-          automaticRepliesSetting: S.optional(S.NullOr(__S(4097, __c128, 1))),
-          dateFormat: S.optional(S.NullOr(S.String)),
-          delegateMeetingMessageDeliveryOptions: S.optional(S.NullOr(S.String)),
-          language: S.optional(S.NullOr(__S(4098, __c128, 2))),
-          timeFormat: S.optional(S.NullOr(S.String)),
-          timeZone: S.optional(S.NullOr(S.String)),
-          userPurpose: S.optional(S.NullOr(S.String)),
-          workingHours: S.optional(S.NullOr(__S(4100, __c128, 4))),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "MailboxSettings" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printOperationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/operations/{printOperationId}", code: 200 })),
-      ).annotate({ identifier: "GetOperationsRequest" });
-  }
-}
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/operations/$count", code: 200 })),
-      ).annotate({ identifier: "GetOperationsCountRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/print", code: 200 })),
-      ).annotate({ identifier: "GetPrintRequest" });
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          incompatiblePrinters: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "AirPrintSettings" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          airPrint: S.optional(__S(4224, __c132, 0)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrinterDiscoverySettings" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          documentConversionEnabled: S.optional(S.Boolean),
-          printerDiscoverySettings: S.optional(S.NullOr(__S(4225, __c132, 1))),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "PrintSettings" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          settings: S.optional(S.NullOr(__S(4226, __c132, 2))),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "Print2" });
-  }
-}
-function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10325,7 +10092,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "CreateEndpointsRequest" });
   }
 }
-function __c134(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10338,100 +10105,121 @@ function __c134(j: number): any {
       ).annotate({ identifier: "CreateEndpointsResponse" });
   }
 }
-function __c135(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          printerShareId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/print/shares/{printerShareId}/printer", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetPrinterRequest" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/printers/{printerId}", code: 200 })),
-      ).annotate({ identifier: "GetPrintersRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
-          printConnectorId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/print/printers/{printerId}/connectors/{printConnectorId}",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks/{printTaskId}/definition",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetPrintersConnectorsRequest" });
+      ).annotate({ identifier: "GetPullPrintPrintersJobsTasksDefinitionRequest" });
   }
 }
-function __c138(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks/{printTaskId}/trigger",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsTasksTriggerRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
           printerId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/printers/{printerId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersPrintersRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/print/printers/{printerId}/connectors/$count",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/printers/$count",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetPrintersConnectorsCountRequest" });
+      ).annotate({ identifier: "GetPullPrintPrintersPrintersCountRequest" });
   }
 }
-function __c139(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(T.Http({ method: "GET", uri: "/print/printers/$count", code: 200 })),
-      ).annotate({ identifier: "GetPrintersCountRequest" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          printerId: S.String.pipe(T.Label()),
+          pullPrintPrinterId: S.String.pipe(T.Label()),
           printerShareId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/print/printers/{printerId}/shares/{printerShareId}",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/shares/{printerShareId}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetPrintersSharesRequest" });
+      ).annotate({ identifier: "GetPullPrintPrintersSharesRequest" });
   }
 }
-function __c141(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/shares/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersSharesCountRequest" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10450,19 +10238,19 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetServiceProvisioningErrorsCountRequest" });
   }
 }
-function __c142(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printServiceId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/print/services/{printServiceId}", code: 200 })),
       ).annotate({ identifier: "GetServicesRequest" });
   }
 }
-function __c143(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10473,19 +10261,19 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetServicesCountRequest" });
   }
 }
-function __c144(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printerShareId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/print/shares/{printerShareId}", code: 200 })),
       ).annotate({ identifier: "GetSharesRequest" });
   }
 }
-function __c145(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10494,31 +10282,32 @@ function __c145(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           acknowledgedDateTime: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(__S(4802, __c150, 2)),
-          createdBy: S.optional(S.NullOr(__S(4803, __c150, 3))),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
           createdDateTime: S.optional(S.String),
           errorCode: S.optional(S.NullOr(S.Number)),
           isFetchable: S.optional(S.Boolean),
           redirectedFrom: S.optional(S.NullOr(S.String)),
           redirectedTo: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(4768, __c149, 0)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/print/printers/{printerId}/jobs", code: 200 })),
       ).annotate({ identifier: "CreateJobsRequest" });
   }
 }
-function __c146(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c147(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c148(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10530,13 +10319,13 @@ function __c148(j: number): any {
       ).annotate({ identifier: "IntegerRange" });
   }
 }
-function __c149(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          details: S.optional(__S(4704, __c147, 0)),
+          details: S.optional(__S(544, __c17, 0)),
           isAcquiredByPrinter: S.optional(S.Boolean),
           state: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
@@ -10544,7 +10333,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "PrintJobStatus" });
   }
 }
-function __c150(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10557,7 +10346,7 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "PrintMargin" });
     case 1:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(576, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10567,16 +10356,16 @@ function __c150(j: number): any {
           dpi: S.optional(S.NullOr(S.Number)),
           duplexMode: S.optional(S.NullOr(S.String)),
           feedOrientation: S.optional(S.NullOr(S.String)),
-          finishings: S.optional(__S(4672, __c146, 0)),
+          finishings: S.optional(__S(512, __c16, 0)),
           fitPdfToPage: S.optional(S.NullOr(S.Boolean)),
           inputBin: S.optional(S.NullOr(S.String)),
-          margin: S.optional(S.NullOr(__S(4800, __c150, 0))),
+          margin: S.optional(S.NullOr(__S(640, __c20, 0))),
           mediaSize: S.optional(S.NullOr(S.String)),
           mediaType: S.optional(S.NullOr(S.String)),
           multipageLayout: S.optional(S.NullOr(S.String)),
           orientation: S.optional(S.NullOr(S.String)),
           outputBin: S.optional(S.NullOr(S.String)),
-          pageRanges: S.optional(__S(4801, __c150, 1)),
+          pageRanges: S.optional(__S(641, __c20, 1)),
           pagesPerSheet: S.optional(S.NullOr(S.Number)),
           quality: S.optional(S.NullOr(S.String)),
           scaling: S.optional(S.NullOr(S.String)),
@@ -10599,19 +10388,20 @@ function __c150(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           acknowledgedDateTime: S.optional(S.NullOr(S.String)),
-          configuration: S.optional(__S(4802, __c150, 2)),
-          createdBy: S.optional(S.NullOr(__S(4803, __c150, 3))),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
           createdDateTime: S.optional(S.String),
           errorCode: S.optional(S.NullOr(S.Number)),
           isFetchable: S.optional(S.Boolean),
           redirectedFrom: S.optional(S.NullOr(S.String)),
           redirectedTo: S.optional(S.NullOr(S.String)),
-          status: S.optional(__S(4768, __c149, 0)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "CreateJobsResponse" });
   }
 }
-function __c151(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10625,15 +10415,15 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetSharesCountRequest" });
   }
 }
-function __c152(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printerShareId: S.String.pipe(T.Label()),
           printJobId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10644,7 +10434,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetSharesJobsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10658,7 +10448,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetSharesJobsCountRequest" });
   }
 }
-function __c154(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10666,8 +10456,8 @@ function __c154(j: number): any {
           printerShareId: S.String.pipe(T.Label()),
           printJobId: S.String.pipe(T.Label()),
           printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10678,7 +10468,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "GetSharesJobsTasksRequest" });
   }
 }
-function __c155(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10697,7 +10487,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "GetSharesJobsTasksCountRequest" });
   }
 }
-function __c156(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10705,8 +10495,8 @@ function __c156(j: number): any {
           printerShareId: S.String.pipe(T.Label()),
           printJobId: S.String.pipe(T.Label()),
           printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10717,7 +10507,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetSharesJobsTasksDefinitionRequest" });
   }
 }
-function __c157(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10725,8 +10515,8 @@ function __c157(j: number): any {
           printerShareId: S.String.pipe(T.Label()),
           printJobId: S.String.pipe(T.Label()),
           printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10737,14 +10527,14 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GetSharesJobsTasksTriggerRequest" });
   }
 }
-function __c158(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printTaskDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10755,7 +10545,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetTaskDefinitionsRequest" });
   }
 }
-function __c159(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10766,15 +10556,15 @@ function __c159(j: number): any {
       ).annotate({ identifier: "GetTaskDefinitionsCountRequest" });
   }
 }
-function __c160(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printTaskDefinitionId: S.String.pipe(T.Label()),
           printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10785,7 +10575,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "GetTaskDefinitionsTasksRequest" });
   }
 }
-function __c161(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10809,7 +10599,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "CreateJobsDocumentsRequest" });
   }
 }
-function __c162(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10827,15 +10617,15 @@ function __c162(j: number): any {
       ).annotate({ identifier: "GetTaskDefinitionsTasksCountRequest" });
   }
 }
-function __c163(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printTaskDefinitionId: S.String.pipe(T.Label()),
           printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10846,15 +10636,15 @@ function __c163(j: number): any {
       ).annotate({ identifier: "GetTaskDefinitionsTasksDefinitionRequest" });
   }
 }
-function __c164(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printTaskDefinitionId: S.String.pipe(T.Label()),
           printTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10865,15 +10655,15 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetTaskDefinitionsTasksTriggerRequest" });
   }
 }
-function __c165(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           printerId: S.String.pipe(T.Label()),
           printTaskTriggerId: S.String.pipe(T.Label()),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -10884,7 +10674,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetTaskTriggersRequest" });
   }
 }
-function __c166(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10902,7 +10692,47 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetTaskTriggersCountRequest" });
   }
 }
-function __c167(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          destinationPrinterId: S.optional(S.String),
+          configuration: S.optional(S.NullOr(__S(642, __c20, 2))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/redirect",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "JobsPrintJobRedirectRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.NullOr(__S(644, __c20, 4)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "JobsPrintJobRedirectResponse",
+      });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          jobId: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/print/shares/{printerShareId}/jobs/release", code: 200 }),
+        ),
+      ).annotate({ identifier: "JobsReleaseRequest" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10913,9 +10743,9 @@ function __c167(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/print/shares/{printerShareId}/allowedGroups", code: 200 }),
@@ -10930,7 +10760,7 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "AssignedLabel" });
     case 2:
-      return S.Array(__S(5345, __c167, 1));
+      return S.Array(__S(1281, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10946,48 +10776,48 @@ function __c167(j: number): any {
           deletedDateTime: S.optional(S.NullOr(S.String)),
           accessType: S.optional(S.NullOr(S.String)),
           allowExternalSenders: S.optional(S.NullOr(S.Boolean)),
-          assignedLabels: S.optional(__S(5346, __c167, 2)),
-          assignedLicenses: S.optional(__S(5409, __c169, 1)),
+          assignedLabels: S.optional(__S(1282, __c40, 2)),
+          assignedLicenses: S.optional(__S(1345, __c42, 1)),
           autoSubscribeNewMembers: S.optional(S.NullOr(S.Boolean)),
           classification: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           expirationDateTime: S.optional(S.NullOr(S.String)),
-          groupTypes: S.optional(__S(3296, __c103, 0)),
+          groupTypes: S.optional(__S(5824, __c182, 0)),
           hasMembersWithLicenseErrors: S.optional(S.NullOr(S.Boolean)),
           hideFromAddressLists: S.optional(S.NullOr(S.Boolean)),
           hideFromOutlookClients: S.optional(S.NullOr(S.Boolean)),
-          infoCatalogs: S.optional(__S(3296, __c103, 0)),
+          infoCatalogs: S.optional(__S(5824, __c182, 0)),
           isArchived: S.optional(S.NullOr(S.Boolean)),
           isAssignableToRole: S.optional(S.NullOr(S.Boolean)),
           isFavorite: S.optional(S.NullOr(S.Boolean)),
           isManagementRestricted: S.optional(S.NullOr(S.Boolean)),
           isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
-          licenseProcessingState: S.optional(S.NullOr(__S(5347, __c167, 3))),
+          licenseProcessingState: S.optional(S.NullOr(__S(1283, __c40, 3))),
           mail: S.optional(S.NullOr(S.String)),
           mailEnabled: S.optional(S.NullOr(S.Boolean)),
           mailNickname: S.optional(S.NullOr(S.String)),
           membershipRule: S.optional(S.NullOr(S.String)),
           membershipRuleProcessingState: S.optional(S.NullOr(S.String)),
           onPremisesDomainName: S.optional(S.NullOr(S.String)),
-          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(5410, __c169, 2))),
+          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(1346, __c42, 2))),
           onPremisesLastSyncDateTime: S.optional(S.NullOr(S.String)),
           onPremisesNetBiosName: S.optional(S.NullOr(S.String)),
-          onPremisesProvisioningErrors: S.optional(__S(5412, __c169, 4)),
+          onPremisesProvisioningErrors: S.optional(__S(1348, __c42, 4)),
           onPremisesSamAccountName: S.optional(S.NullOr(S.String)),
           onPremisesSecurityIdentifier: S.optional(S.NullOr(S.String)),
           onPremisesSyncEnabled: S.optional(S.NullOr(S.Boolean)),
           organizationId: S.optional(S.NullOr(S.String)),
           preferredDataLocation: S.optional(S.NullOr(S.String)),
           preferredLanguage: S.optional(S.NullOr(S.String)),
-          proxyAddresses: S.optional(__S(3296, __c103, 0)),
+          proxyAddresses: S.optional(__S(5824, __c182, 0)),
           renewedDateTime: S.optional(S.NullOr(S.String)),
-          resourceBehaviorOptions: S.optional(__S(3296, __c103, 0)),
-          resourceProvisioningOptions: S.optional(__S(3296, __c103, 0)),
+          resourceBehaviorOptions: S.optional(__S(5824, __c182, 0)),
+          resourceProvisioningOptions: S.optional(__S(5824, __c182, 0)),
           securityEnabled: S.optional(S.NullOr(S.Boolean)),
           securityIdentifier: S.optional(S.NullOr(S.String)),
-          serviceProvisioningErrors: S.optional(__S(5377, __c168, 1)),
+          serviceProvisioningErrors: S.optional(__S(1313, __c41, 1)),
           theme: S.optional(S.NullOr(S.String)),
           uniqueName: S.optional(S.NullOr(S.String)),
           unseenConversationsCount: S.optional(S.NullOr(S.Number)),
@@ -10998,18 +10828,18 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "Group" });
     case 5:
-      return S.Array(__S(5348, __c167, 4));
+      return S.Array(__S(1284, __c40, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5349, __c167, 5),
+          value: __S(1285, __c40, 5),
         }),
       ).annotate({ identifier: "ListAllowedGroupsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11021,21 +10851,21 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "ServiceProvisioningError" });
     case 1:
-      return S.Array(__S(5376, __c168, 0));
+      return S.Array(__S(1312, __c41, 0));
   }
 }
-function __c169(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          disabledPlans: S.optional(__S(3296, __c103, 0)),
+          disabledPlans: S.optional(__S(5824, __c182, 0)),
           skuId: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AssignedLicense" });
     case 1:
-      return S.Array(__S(5408, __c169, 0));
+      return S.Array(__S(1344, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11068,10 +10898,10 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "OnPremisesProvisioningError" });
     case 4:
-      return S.Array(__S(5411, __c169, 3));
+      return S.Array(__S(1347, __c42, 3));
   }
 }
-function __c170(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11083,9 +10913,9 @@ function __c170(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -11097,19 +10927,19 @@ function __c170(j: number): any {
       ).annotate({ identifier: "ListAllowedGroupsServiceProvisioningErrorsRequest" });
   }
 }
-function __c171(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5377, __c168, 1),
+          value: __S(1313, __c41, 1),
         }),
       ).annotate({ identifier: "ListAllowedGroupsServiceProvisioningErrorsResponse" });
   }
 }
-function __c172(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11120,9 +10950,9 @@ function __c172(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/print/shares/{printerShareId}/allowedUsers", code: 200 }),
@@ -11139,11 +10969,11 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "AssignedPlan" });
     case 2:
-      return S.Array(__S(5505, __c172, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificateUserIds: S.optional(__S(3392, __c106, 0)),
+          certificateUserIds: S.optional(__S(6240, __c195, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AuthorizationInfo" });
@@ -11171,12 +11001,12 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "ObjectIdentity" });
     case 7:
-      return S.Array(__S(5510, __c172, 6));
+      return S.Array(__S(1446, __c45, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           assignedByGroup: S.optional(S.NullOr(S.String)),
-          disabledPlans: S.optional(__S(3392, __c106, 0)),
+          disabledPlans: S.optional(__S(6240, __c195, 0)),
           error: S.optional(S.NullOr(S.String)),
           lastUpdatedDateTime: S.optional(S.NullOr(S.String)),
           skuId: S.optional(S.NullOr(S.String)),
@@ -11185,7 +11015,7 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "LicenseAssignmentState" });
     case 9:
-      return S.Array(__S(5512, __c172, 8));
+      return S.Array(__S(1448, __c45, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -11205,7 +11035,7 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "ProvisionedPlan" });
     case 12:
-      return S.Array(__S(5515, __c172, 11));
+      return S.Array(__S(1451, __c45, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -11227,76 +11057,76 @@ function __c172(j: number): any {
           aboutMe: S.optional(S.NullOr(S.String)),
           accountEnabled: S.optional(S.NullOr(S.Boolean)),
           ageGroup: S.optional(S.NullOr(S.String)),
-          assignedLicenses: S.optional(__S(5409, __c169, 1)),
-          assignedPlans: S.optional(__S(5506, __c172, 2)),
-          authorizationInfo: S.optional(S.NullOr(__S(5507, __c172, 3))),
+          assignedLicenses: S.optional(__S(1345, __c42, 1)),
+          assignedPlans: S.optional(__S(1442, __c45, 2)),
+          authorizationInfo: S.optional(S.NullOr(__S(1443, __c45, 3))),
           birthday: S.optional(S.String),
-          businessPhones: S.optional(__S(3296, __c103, 0)),
+          businessPhones: S.optional(__S(5824, __c182, 0)),
           city: S.optional(S.NullOr(S.String)),
           companyName: S.optional(S.NullOr(S.String)),
           consentProvidedForMinor: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           creationType: S.optional(S.NullOr(S.String)),
-          customSecurityAttributes: S.optional(S.NullOr(__S(5508, __c172, 4))),
+          customSecurityAttributes: S.optional(S.NullOr(__S(1444, __c45, 4))),
           department: S.optional(S.NullOr(S.String)),
           deviceEnrollmentLimit: S.optional(S.Number),
           displayName: S.optional(S.NullOr(S.String)),
           employeeHireDate: S.optional(S.NullOr(S.String)),
           employeeId: S.optional(S.NullOr(S.String)),
           employeeLeaveDateTime: S.optional(S.NullOr(S.String)),
-          employeeOrgData: S.optional(S.NullOr(__S(5509, __c172, 5))),
+          employeeOrgData: S.optional(S.NullOr(__S(1445, __c45, 5))),
           employeeType: S.optional(S.NullOr(S.String)),
           externalUserState: S.optional(S.NullOr(S.String)),
           externalUserStateChangeDateTime: S.optional(S.NullOr(S.String)),
           faxNumber: S.optional(S.NullOr(S.String)),
           givenName: S.optional(S.NullOr(S.String)),
           hireDate: S.optional(S.String),
-          identities: S.optional(__S(5511, __c172, 7)),
+          identities: S.optional(__S(1447, __c45, 7)),
           identityParentId: S.optional(S.NullOr(S.String)),
-          imAddresses: S.optional(__S(3392, __c106, 0)),
-          interests: S.optional(__S(3392, __c106, 0)),
+          imAddresses: S.optional(__S(6240, __c195, 0)),
+          interests: S.optional(__S(6240, __c195, 0)),
           isManagementRestricted: S.optional(S.NullOr(S.Boolean)),
           isResourceAccount: S.optional(S.NullOr(S.Boolean)),
           jobTitle: S.optional(S.NullOr(S.String)),
           lastPasswordChangeDateTime: S.optional(S.NullOr(S.String)),
           legalAgeGroupClassification: S.optional(S.NullOr(S.String)),
-          licenseAssignmentStates: S.optional(__S(5513, __c172, 9)),
+          licenseAssignmentStates: S.optional(__S(1449, __c45, 9)),
           mail: S.optional(S.NullOr(S.String)),
-          mailboxSettings: S.optional(S.NullOr(__S(4101, __c128, 5))),
+          mailboxSettings: S.optional(S.NullOr(__S(6565, __c205, 5))),
           mailNickname: S.optional(S.NullOr(S.String)),
           mobilePhone: S.optional(S.NullOr(S.String)),
           mySite: S.optional(S.NullOr(S.String)),
           officeLocation: S.optional(S.NullOr(S.String)),
           onPremisesDistinguishedName: S.optional(S.NullOr(S.String)),
           onPremisesDomainName: S.optional(S.NullOr(S.String)),
-          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(5410, __c169, 2))),
+          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(1346, __c42, 2))),
           onPremisesImmutableId: S.optional(S.NullOr(S.String)),
           onPremisesLastSyncDateTime: S.optional(S.NullOr(S.String)),
-          onPremisesProvisioningErrors: S.optional(__S(5412, __c169, 4)),
+          onPremisesProvisioningErrors: S.optional(__S(1348, __c42, 4)),
           onPremisesSamAccountName: S.optional(S.NullOr(S.String)),
           onPremisesSecurityIdentifier: S.optional(S.NullOr(S.String)),
           onPremisesSyncEnabled: S.optional(S.NullOr(S.Boolean)),
           onPremisesUserPrincipalName: S.optional(S.NullOr(S.String)),
-          otherMails: S.optional(__S(3296, __c103, 0)),
+          otherMails: S.optional(__S(5824, __c182, 0)),
           passwordPolicies: S.optional(S.NullOr(S.String)),
-          passwordProfile: S.optional(S.NullOr(__S(5514, __c172, 10))),
-          pastProjects: S.optional(__S(3392, __c106, 0)),
+          passwordProfile: S.optional(S.NullOr(__S(1450, __c45, 10))),
+          pastProjects: S.optional(__S(6240, __c195, 0)),
           postalCode: S.optional(S.NullOr(S.String)),
           preferredDataLocation: S.optional(S.NullOr(S.String)),
           preferredLanguage: S.optional(S.NullOr(S.String)),
           preferredName: S.optional(S.NullOr(S.String)),
-          print: S.optional(S.NullOr(__S(5508, __c172, 4))),
-          provisionedPlans: S.optional(__S(5516, __c172, 12)),
-          proxyAddresses: S.optional(__S(3296, __c103, 0)),
-          responsibilities: S.optional(__S(3392, __c106, 0)),
-          schools: S.optional(__S(3392, __c106, 0)),
+          print: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          provisionedPlans: S.optional(__S(1452, __c45, 12)),
+          proxyAddresses: S.optional(__S(5824, __c182, 0)),
+          responsibilities: S.optional(__S(6240, __c195, 0)),
+          schools: S.optional(__S(6240, __c195, 0)),
           securityIdentifier: S.optional(S.NullOr(S.String)),
-          serviceProvisioningErrors: S.optional(__S(5377, __c168, 1)),
+          serviceProvisioningErrors: S.optional(__S(1313, __c41, 1)),
           showInAddressList: S.optional(S.NullOr(S.Boolean)),
-          signInActivity: S.optional(S.NullOr(__S(5517, __c172, 13))),
+          signInActivity: S.optional(S.NullOr(__S(1453, __c45, 13))),
           signInSessionsValidFromDateTime: S.optional(S.NullOr(S.String)),
-          skills: S.optional(__S(3392, __c106, 0)),
+          skills: S.optional(__S(6240, __c195, 0)),
           state: S.optional(S.NullOr(S.String)),
           streetAddress: S.optional(S.NullOr(S.String)),
           surname: S.optional(S.NullOr(S.String)),
@@ -11306,18 +11136,104 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "User" });
     case 15:
-      return S.Array(__S(5518, __c172, 14));
+      return S.Array(__S(1454, __c45, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5519, __c172, 15),
+          value: __S(1455, __c45, 15),
         }),
       ).annotate({ identifier: "ListAllowedUsersResponse" });
   }
 }
-function __c173(j: number): any {
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateJobsTasksRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrintTaskStatus" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          servicePrincipalId: S.optional(S.NullOr(S.String)),
+          servicePrincipalName: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "AppIdentity" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdBy: S.optional(__S(1536, __c48, 0)),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrintTaskDefinition" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          event: S.optional(S.String),
+          definition: S.optional(__S(1537, __c48, 1)),
+        }),
+      ).annotate({ identifier: "PrintTaskTrigger" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }),
+      ).annotate({ identifier: "CreateJobsTasksResponse" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11327,29 +11243,29 @@ function __c173(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/print/connectors", code: 200 })),
       ).annotate({ identifier: "ListConnectorsRequest" });
   }
 }
-function __c174(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3456, __c108, 0));
+      return S.Array(__S(6208, __c194, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5568, __c174, 0),
+          value: __S(1664, __c52, 0),
         }),
       ).annotate({ identifier: "ListConnectorsResponse" });
   }
 }
-function __c175(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11361,9 +11277,9 @@ function __c175(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(3296, __c103, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(3296, __c103, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(3296, __c103, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -11375,18 +11291,3537 @@ function __c175(j: number): any {
       ).annotate({ identifier: "ListDocumentsRequest" });
   }
 }
-function __c176(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3840, __c120, 0));
+      return S.Array(__S(6656, __c208, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5632, __c176, 0),
+          value: __S(1728, __c54, 0),
         }),
       ).annotate({ identifier: "ListDocumentsResponse" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/print/services/{printServiceId}/endpoints", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListEndpointsRequest" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(1761, __c55, 1),
+        }),
+      ).annotate({ identifier: "ListEndpointsResponse" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/printers/{printerId}/jobs", code: 200 })),
+      ).annotate({ identifier: "ListJobsRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(644, __c20, 4));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(1824, __c57, 0),
+        }),
+      ).annotate({ identifier: "ListJobsResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListJobsDocumentsRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListJobsTasksRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1600, __c50, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(1920, __c60, 0),
+        }),
+      ).annotate({ identifier: "ListJobsTasksResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/operations", code: 200 })),
+      ).annotate({ identifier: "ListOperationsRequest" });
+    case 1:
+      return S.Array(__S(2176, __c68, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(1953, __c61, 1),
+        }),
+      ).annotate({ identifier: "ListOperationsResponse" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/printers", code: 200 })),
+      ).annotate({ identifier: "ListPrintersRequest" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3009, __c94, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2016, __c63, 0),
+        }),
+      ).annotate({ identifier: "ListPrintersResponse" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/print/printers/{printerId}/connectors", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListPrintersConnectorsRequest" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/pullPrintPrinters",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPrintersPullPrintPrintersRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3424, __c107, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2112, __c66, 0),
+        }),
+      ).annotate({ identifier: "ListPrintersPullPrintPrintersResponse" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdDateTime: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/print/operations", code: 200 })),
+      ).annotate({ identifier: "CreateOperationsRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdDateTime: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+        }),
+      ).annotate({ identifier: "CreateOperationsResponse" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/printers/{printerId}/shares", code: 200 })),
+      ).annotate({ identifier: "ListPrintersSharesRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4513, __c141, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2240, __c70, 0),
+        }),
+      ).annotate({ identifier: "ListPrintersSharesResponse" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/pullPrintPrinters", code: 200 })),
+      ).annotate({ identifier: "ListPullPrintPrintersRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPullPrintPrintersJobsRequest" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPullPrintPrintersJobsDocumentsRequest" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPullPrintPrintersJobsTasksRequest" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/printers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPullPrintPrintersPrintersRequest" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/shares",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPullPrintPrintersSharesRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedGroups/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListRefAllowedGroupsRequest" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(5824, __c182, 0),
+        }),
+      ).annotate({ identifier: "ListRefAllowedGroupsResponse" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedUsers/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListRefAllowedUsersRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/serviceProvisioningErrors",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListServiceProvisioningErrorsRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          properties: S.optional(__S(7072, __c221, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/createUploadSession",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePrintDocumentUploadSessionRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/services", code: 200 })),
+      ).annotate({ identifier: "ListServicesRequest" });
+    case 1:
+      return S.Array(__S(4448, __c139, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2625, __c82, 1),
+        }),
+      ).annotate({ identifier: "ListServicesResponse" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/shares", code: 200 })),
+      ).annotate({ identifier: "ListSharesRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/shares/{printerShareId}/jobs", code: 200 })),
+      ).annotate({ identifier: "ListSharesJobsRequest" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSharesJobsTasksRequest" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/print/taskDefinitions", code: 200 })),
+      ).annotate({ identifier: "ListTaskDefinitionsRequest" });
+    case 1:
+      return S.Array(__S(1537, __c48, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2753, __c86, 1),
+        }),
+      ).annotate({ identifier: "ListTaskDefinitionsResponse" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printTaskDefinitionId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTaskDefinitionsTasksRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/print/printers/{printerId}/taskTriggers", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListTaskTriggersRequest" });
+    case 1:
+      return S.Array(__S(1568, __c49, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2817, __c88, 1),
+        }),
+      ).annotate({ identifier: "ListTaskTriggersResponse" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/memberSuggestions()",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MemberSuggestionsRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          destinationPrinterId: S.optional(S.String),
+          configuration: S.optional(S.NullOr(__S(642, __c20, 2))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/redirect",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PrintJobRedirectRequest" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          jobId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/release",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PullPrintPrinterJobsReleaseRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          hasPhysicalDevice: S.optional(S.Boolean),
+          isShared: S.optional(S.Boolean),
+          lastSeenDateTime: S.optional(S.NullOr(S.String)),
+          printerProvidedReleaseSupport: S.optional(__S(3008, __c94, 0)),
+          registeredDateTime: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/print/printers", code: 200 })),
+      ).annotate({ identifier: "CreatePrintersRequest" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bottomMargins: S.optional(__S(2976, __c93, 0)),
+          collation: S.optional(S.NullOr(S.Boolean)),
+          colorModes: S.optional(__S(512, __c16, 0)),
+          contentTypes: S.optional(__S(6240, __c195, 0)),
+          copiesPerJob: S.optional(S.NullOr(__S(576, __c18, 0))),
+          dpis: S.optional(__S(2976, __c93, 0)),
+          duplexModes: S.optional(__S(512, __c16, 0)),
+          feedOrientations: S.optional(__S(512, __c16, 0)),
+          finishings: S.optional(__S(512, __c16, 0)),
+          inputBins: S.optional(__S(6240, __c195, 0)),
+          isColorPrintingSupported: S.optional(S.NullOr(S.Boolean)),
+          isPageRangeSupported: S.optional(S.NullOr(S.Boolean)),
+          leftMargins: S.optional(__S(2976, __c93, 0)),
+          mediaColors: S.optional(__S(6240, __c195, 0)),
+          mediaSizes: S.optional(__S(6240, __c195, 0)),
+          mediaTypes: S.optional(__S(6240, __c195, 0)),
+          multipageLayouts: S.optional(__S(512, __c16, 0)),
+          orientations: S.optional(__S(512, __c16, 0)),
+          outputBins: S.optional(__S(6240, __c195, 0)),
+          pagesPerSheet: S.optional(__S(2976, __c93, 0)),
+          qualities: S.optional(__S(512, __c16, 0)),
+          rightMargins: S.optional(__S(2976, __c93, 0)),
+          scalings: S.optional(__S(512, __c16, 0)),
+          supportsFitPdfToPage: S.optional(S.NullOr(S.Boolean)),
+          topMargins: S.optional(__S(2976, __c93, 0)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterCapabilities" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          colorMode: S.optional(S.NullOr(S.String)),
+          contentType: S.optional(S.NullOr(S.String)),
+          copiesPerJob: S.optional(S.NullOr(S.Number)),
+          dpi: S.optional(S.NullOr(S.Number)),
+          duplexMode: S.optional(S.NullOr(S.String)),
+          finishings: S.optional(__S(512, __c16, 0)),
+          fitPdfToPage: S.optional(S.NullOr(S.Boolean)),
+          inputBin: S.optional(S.NullOr(S.String)),
+          mediaColor: S.optional(S.NullOr(S.String)),
+          mediaSize: S.optional(S.NullOr(S.String)),
+          mediaType: S.optional(S.NullOr(S.String)),
+          multipageLayout: S.optional(S.NullOr(S.String)),
+          orientation: S.optional(S.NullOr(S.String)),
+          outputBin: S.optional(S.NullOr(S.String)),
+          pagesPerSheet: S.optional(S.NullOr(S.Number)),
+          quality: S.optional(S.NullOr(S.String)),
+          scaling: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterDefaults" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          details: S.optional(__S(544, __c17, 0)),
+          state: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterStatus" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          isPullPrintEnabled: S.optional(S.Boolean),
+          jobReleaseMethods: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterProvidedReleaseSupport" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          hasPhysicalDevice: S.optional(S.Boolean),
+          isShared: S.optional(S.Boolean),
+          lastSeenDateTime: S.optional(S.NullOr(S.String)),
+          printerProvidedReleaseSupport: S.optional(__S(3008, __c94, 0)),
+          registeredDateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePrintersResponse" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/restoreFactoryDefaults",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PullPrintPrinterRestoreFactoryDefaultsRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          destinationPrinterId: S.optional(S.String),
+          configuration: S.optional(S.NullOr(__S(642, __c20, 2))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/redirect",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RedirectRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          jobId: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/print/printers/{printerId}/jobs/release", code: 200 }),
+        ),
+      ).annotate({ identifier: "ReleaseRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/releaseWait()",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ReleaseWaitRequest" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/restoreFactoryDefaults",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestoreFactoryDefaultsRequest" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartRequest" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.NullOr(__S(608, __c19, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "StartResponse",
+      });
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartJobsPrintJobRequest" });
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartPrintJobRequest" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printConnectorId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          appVersion: S.optional(S.String),
+          displayName: S.optional(S.String),
+          fullyQualifiedDomainName: S.optional(S.String),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          operatingSystem: S.optional(S.String),
+          registeredDateTime: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/print/connectors/{printConnectorId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateConnectorsRequest" });
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          contentType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          downloadedDateTime: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.Number),
+          uploadedDateTime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDocumentsRequest" });
+  }
+}
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          includeAllPrinters: S.optional(S.Boolean),
+          registeredDateTime: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/print/pullPrintPrinters", code: 200 })),
+      ).annotate({ identifier: "CreatePullPrintPrintersRequest" });
+  }
+}
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          includeAllPrinters: S.optional(S.Boolean),
+          registeredDateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePullPrintPrintersResponse" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDocumentsContentRequest" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          printServiceEndpointId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          displayName: S.optional(S.String),
+          uri: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/services/{printServiceId}/endpoints/{printServiceEndpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateEndpointsRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
+          createdDateTime: S.optional(S.String),
+          errorCode: S.optional(S.NullOr(S.Number)),
+          isFetchable: S.optional(S.Boolean),
+          redirectedFrom: S.optional(S.NullOr(S.String)),
+          redirectedTo: S.optional(S.NullOr(S.String)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateJobsRequest" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          contentType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          downloadedDateTime: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.Number),
+          uploadedDateTime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateJobsDocumentsRequest" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateJobsDocumentsContentRequest" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateJobsTasksRequest" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
+          archiveFolder: S.optional(S.NullOr(S.String)),
+          automaticRepliesSetting: S.optional(S.NullOr(__S(6561, __c205, 1))),
+          dateFormat: S.optional(S.NullOr(S.String)),
+          delegateMeetingMessageDeliveryOptions: S.optional(S.NullOr(S.String)),
+          language: S.optional(S.NullOr(__S(6562, __c205, 2))),
+          timeFormat: S.optional(S.NullOr(S.String)),
+          timeZone: S.optional(S.NullOr(S.String)),
+          userPurpose: S.optional(S.NullOr(S.String)),
+          workingHours: S.optional(S.NullOr(__S(6564, __c205, 4))),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/mailboxSettings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateMailboxSettingsRequest" });
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printOperationId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdDateTime: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/print/operations/{printOperationId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateOperationsRequest" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          settings: S.optional(S.NullOr(__S(6754, __c211, 2))),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/print", code: 200 })),
+      ).annotate({ identifier: "UpdatePrintRequest" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          hasPhysicalDevice: S.optional(S.Boolean),
+          isShared: S.optional(S.Boolean),
+          lastSeenDateTime: S.optional(S.NullOr(S.String)),
+          printerProvidedReleaseSupport: S.optional(__S(3008, __c94, 0)),
+          registeredDateTime: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/print/printers/{printerId}", code: 200 })),
+      ).annotate({ identifier: "UpdatePrintersRequest" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
+          createdDateTime: S.optional(S.String),
+          errorCode: S.optional(S.NullOr(S.Number)),
+          isFetchable: S.optional(S.Boolean),
+          redirectedFrom: S.optional(S.NullOr(S.String)),
+          redirectedTo: S.optional(S.NullOr(S.String)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePullPrintPrintersJobsRequest" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          includeAllPrinters: S.optional(S.Boolean),
+          registeredDateTime: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePullPrintPrintersRequest" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
+          createdDateTime: S.optional(S.String),
+          errorCode: S.optional(S.NullOr(S.Number)),
+          isFetchable: S.optional(S.Boolean),
+          redirectedFrom: S.optional(S.NullOr(S.String)),
+          redirectedTo: S.optional(S.NullOr(S.String)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePullPrintPrintersJobsRequest" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          contentType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          downloadedDateTime: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.Number),
+          uploadedDateTime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePullPrintPrintersJobsDocumentsRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePullPrintPrintersJobsDocumentsContentRequest" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePullPrintPrintersJobsTasksRequest" });
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/print/services/{printServiceId}", code: 200 })),
+      ).annotate({ identifier: "UpdateServicesRequest" });
+  }
+}
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          allowAllUsers: S.optional(S.Boolean),
+          createdDateTime: S.optional(S.String),
+          holdJobsForSecureRelease: S.optional(S.Boolean),
+          viewPoint: S.optional(S.NullOr(__S(4512, __c141, 0))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/print/shares/{printerShareId}", code: 200 })),
+      ).annotate({ identifier: "UpdateSharesRequest" });
+  }
+}
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
+          createdDateTime: S.optional(S.String),
+          errorCode: S.optional(S.NullOr(S.Number)),
+          isFetchable: S.optional(S.Boolean),
+          redirectedFrom: S.optional(S.NullOr(S.String)),
+          redirectedTo: S.optional(S.NullOr(S.String)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateSharesJobsRequest" });
+  }
+}
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateSharesJobsTasksRequest" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printTaskDefinitionId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdBy: S.optional(__S(1536, __c48, 0)),
+          displayName: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/taskDefinitions/{printTaskDefinitionId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTaskDefinitionsRequest" });
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          contentType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          downloadedDateTime: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.Number),
+          uploadedDateTime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePullPrintPrintersJobsDocumentsRequest" });
+  }
+}
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printTaskDefinitionId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTaskDefinitionsTasksRequest" });
+  }
+}
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printTaskTriggerId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          event: S.optional(S.String),
+          definition: S.optional(__S(1537, __c48, 1)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/print/printers/{printerId}/taskTriggers/{printTaskTriggerId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTaskTriggersRequest" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/jobs/releaseWait()",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WaitJobsReleaseRequest" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(5824, __c182, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/releaseWait()",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WaitPullPrintPrinterJobsReleaseRequest" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          reason: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/abort",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AbortPrintJobRequest" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePullPrintPrintersJobsTasksRequest" });
+  }
+}
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          odataId: S.optional(S.String.pipe(T.Body("@odata.id"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/allowedGroups/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateRefAllowedGroupsRequest" });
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          odataId: S.optional(S.String.pipe(T.Body("@odata.id"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/allowedUsers/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateRefAllowedUsersRequest" });
+  }
+}
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }).pipe(T.Http({ method: "POST", uri: "/print/services", code: 200 })),
+      ).annotate({ identifier: "CreateServicesRequest" });
+  }
+}
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "CreateServicesResponse" });
+  }
+}
+function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          allowAllUsers: S.optional(S.Boolean),
+          createdDateTime: S.optional(S.String),
+          holdJobsForSecureRelease: S.optional(S.Boolean),
+          viewPoint: S.optional(S.NullOr(__S(4512, __c141, 0))),
+        }).pipe(T.Http({ method: "POST", uri: "/print/shares", code: 200 })),
+      ).annotate({ identifier: "CreateSharesRequest" });
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lastUsedDateTime: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterShareViewpoint" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          capabilities: S.optional(S.NullOr(__S(2977, __c93, 1))),
+          defaults: S.optional(S.NullOr(__S(2978, __c93, 2))),
+          displayName: S.optional(S.String),
+          isAcceptingJobs: S.optional(S.NullOr(S.Boolean)),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          manufacturer: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(2979, __c93, 3)),
+          allowAllUsers: S.optional(S.Boolean),
+          createdDateTime: S.optional(S.String),
+          holdJobsForSecureRelease: S.optional(S.Boolean),
+          viewPoint: S.optional(S.NullOr(__S(4512, __c141, 0))),
+        }),
+      ).annotate({ identifier: "CreateSharesResponse" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          acknowledgedDateTime: S.optional(S.NullOr(S.String)),
+          configuration: S.optional(__S(642, __c20, 2)),
+          createdBy: S.optional(S.NullOr(__S(643, __c20, 3))),
+          createdDateTime: S.optional(S.String),
+          errorCode: S.optional(S.NullOr(S.Number)),
+          isFetchable: S.optional(S.Boolean),
+          redirectedFrom: S.optional(S.NullOr(S.String)),
+          redirectedTo: S.optional(S.NullOr(S.String)),
+          releasedDateTime: S.optional(S.NullOr(S.String)),
+          status: S.optional(__S(608, __c19, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/print/shares/{printerShareId}/jobs", code: 200 })),
+      ).annotate({ identifier: "CreateSharesJobsRequest" });
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateSharesJobsTasksRequest" });
+  }
+}
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdBy: S.optional(__S(1536, __c48, 0)),
+          displayName: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/print/taskDefinitions", code: 200 })),
+      ).annotate({ identifier: "CreateTaskDefinitionsRequest" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printTaskDefinitionId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          parentUrl: S.optional(S.String),
+          status: S.optional(__S(1504, __c47, 0)),
+          definition: S.optional(__S(1537, __c48, 1)),
+          trigger: S.optional(__S(1568, __c49, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateTaskDefinitionsTasksRequest" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          event: S.optional(S.String),
+          definition: S.optional(__S(1537, __c48, 1)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/print/printers/{printerId}/taskTriggers", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateTaskTriggersRequest" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelRequest" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          properties: S.optional(__S(7072, __c221, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/createUploadSession",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateUploadSessionRequest" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printConnectorId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/print/connectors/{printConnectorId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteConnectorsRequest" });
+  }
+}
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDocumentsRequest" });
+  }
+}
+function __c151(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDocumentsContentRequest" });
+  }
+}
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          printServiceEndpointId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/services/{printServiceId}/endpoints/{printServiceEndpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEndpointsRequest" });
+  }
+}
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteJobsRequest" });
+  }
+}
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteJobsDocumentsRequest" });
+  }
+}
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteJobsDocumentsContentRequest" });
+  }
+}
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteJobsTasksRequest" });
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printOperationId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/print/operations/{printOperationId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteOperationsRequest" });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelJobsPrintJobRequest" });
+  }
+}
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/print/printers/{printerId}", code: 200 })),
+      ).annotate({ identifier: "DeletePrintersRequest" });
+  }
+}
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePullPrintPrintersRequest" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePullPrintPrintersJobsRequest" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePullPrintPrintersJobsDocumentsRequest" });
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePullPrintPrintersJobsDocumentsContentRequest" });
+  }
+}
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePullPrintPrintersJobsTasksRequest" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Query("@id")),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/allowedGroups/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRefAllowedGroupsRequest" });
+  }
+}
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Query("@id")),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/allowedUsers/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRefAllowedUsersRequest" });
+  }
+}
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          groupId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/allowedGroups/{groupId}/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRefGroupRequest" });
+  }
+}
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRefUserRequest" });
+  }
+}
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelPrintJobRequest" });
+  }
+}
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/print/services/{printServiceId}", code: 200 })),
+      ).annotate({ identifier: "DeleteServicesRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/print/shares/{printerShareId}", code: 200 })),
+      ).annotate({ identifier: "DeleteSharesRequest" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSharesJobsRequest" });
+  }
+}
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSharesJobsTasksRequest" });
+  }
+}
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printTaskDefinitionId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/taskDefinitions/{printTaskDefinitionId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteTaskDefinitionsRequest" });
+  }
+}
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printTaskDefinitionId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/taskDefinitions/{printTaskDefinitionId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteTaskDefinitionsTasksRequest" });
+  }
+}
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printTaskTriggerId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/print/printers/{printerId}/taskTriggers/{printTaskTriggerId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteTaskTriggersRequest" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedGroups/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAllowedGroupsCountRequest" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          groupId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedGroups/{groupId}/serviceProvisioningErrors/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAllowedGroupsServiceProvisioningErrorsCountRequest" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedUsers/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAllowedUsersCountRequest" });
+  }
+}
+function __c180(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          transportKey: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrintCertificateSigningRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          model: S.optional(S.String),
+          physicalDeviceId: S.optional(S.NullOr(S.String)),
+          hasPhysicalDevice: S.optional(S.NullOr(S.Boolean)),
+          certificateSigningRequest: S.optional(__S(5760, __c180, 0)),
+          connectorId: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/print/printers/create", code: 200 })),
+      ).annotate({ identifier: "CreateRequest" });
+  }
+}
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printConnectorId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/connectors/{printConnectorId}", code: 200 })),
+      ).annotate({ identifier: "GetConnectorsRequest" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/connectors/$count", code: 200 })),
+      ).annotate({ identifier: "GetConnectorsCountRequest" });
+  }
+}
+function __c184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/shares/$count", code: 200 })),
+      ).annotate({ identifier: "GetCountRequest" });
+  }
+}
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printTaskTriggerId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/taskTriggers/{printTaskTriggerId}/definition",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDefinitionRequest" });
+  }
+}
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDocumentsRequest" });
+  }
+}
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDocumentsContentRequest" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDocumentsCountRequest" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          printServiceEndpointId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/services/{printServiceId}/endpoints/{printServiceEndpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEndpointsRequest" });
+  }
+}
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printServiceId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/services/{printServiceId}/endpoints/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEndpointsCountRequest" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsRequest" });
+  }
+}
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          appVersion: S.optional(S.String),
+          displayName: S.optional(S.String),
+          fullyQualifiedDomainName: S.optional(S.String),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          operatingSystem: S.optional(S.String),
+          registeredDateTime: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/print/connectors", code: 200 })),
+      ).annotate({ identifier: "CreateConnectorsRequest" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          altitudeInMeters: S.optional(S.NullOr(S.Number)),
+          building: S.optional(S.NullOr(S.String)),
+          city: S.optional(S.NullOr(S.String)),
+          countryOrRegion: S.optional(S.NullOr(S.String)),
+          floor: S.optional(S.NullOr(S.String)),
+          floorDescription: S.optional(S.NullOr(S.String)),
+          latitude: S.optional(S.Unknown),
+          longitude: S.optional(S.Unknown),
+          organization: S.optional(__S(6240, __c195, 0)),
+          postalCode: S.optional(S.NullOr(S.String)),
+          roomDescription: S.optional(S.NullOr(S.String)),
+          roomName: S.optional(S.NullOr(S.String)),
+          site: S.optional(S.NullOr(S.String)),
+          stateOrProvince: S.optional(S.NullOr(S.String)),
+          streetAddress: S.optional(S.NullOr(S.String)),
+          subdivision: S.optional(__S(6240, __c195, 0)),
+          subunit: S.optional(__S(6240, __c195, 0)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterLocation" });
+  }
+}
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          appVersion: S.optional(S.String),
+          displayName: S.optional(S.String),
+          fullyQualifiedDomainName: S.optional(S.String),
+          location: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          operatingSystem: S.optional(S.String),
+          registeredDateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateConnectorsResponse" });
+  }
+}
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.String));
+  }
+}
+function __c196(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/print/printers/{printerId}/jobs/$count", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetJobsCountRequest" });
+  }
+}
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsDocumentsRequest" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsDocumentsContentRequest" });
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/jobs/{printJobId}/documents/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsDocumentsCountRequest" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsTasksRequest" });
+  }
+}
+function __c201(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsTasksCountRequest" });
+  }
+}
+function __c202(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}/definition",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsTasksDefinitionRequest" });
+  }
+}
+function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/tasks/{printTaskId}/trigger",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetJobsTasksTriggerRequest" });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/allowedUsers/{userId}/mailboxSettings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMailboxSettingsRequest" });
+  }
+}
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dateTime: S.optional(S.String),
+          timeZone: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "DateTimeTimeZone" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          externalAudience: S.optional(S.NullOr(S.String)),
+          externalReplyMessage: S.optional(S.NullOr(S.String)),
+          internalReplyMessage: S.optional(S.NullOr(S.String)),
+          scheduledEndDateTime: S.optional(S.NullOr(__S(6560, __c205, 0))),
+          scheduledStartDateTime: S.optional(S.NullOr(__S(6560, __c205, 0))),
+          status: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "AutomaticRepliesSetting" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "LocaleInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "TimeZoneBase" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          daysOfWeek: S.optional(__S(512, __c16, 0)),
+          endTime: S.optional(S.NullOr(S.String)),
+          startTime: S.optional(S.NullOr(S.String)),
+          timeZone: S.optional(S.NullOr(__S(6563, __c205, 3))),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "WorkingHours" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          archiveFolder: S.optional(S.NullOr(S.String)),
+          automaticRepliesSetting: S.optional(S.NullOr(__S(6561, __c205, 1))),
+          dateFormat: S.optional(S.NullOr(S.String)),
+          delegateMeetingMessageDeliveryOptions: S.optional(S.NullOr(S.String)),
+          language: S.optional(S.NullOr(__S(6562, __c205, 2))),
+          timeFormat: S.optional(S.NullOr(S.String)),
+          timeZone: S.optional(S.NullOr(S.String)),
+          userPurpose: S.optional(S.NullOr(S.String)),
+          workingHours: S.optional(S.NullOr(__S(6564, __c205, 4))),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "MailboxSettings" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printOperationId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/operations/{printOperationId}", code: 200 })),
+      ).annotate({ identifier: "GetOperationsRequest" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          contentType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          downloadedDateTime: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.Number),
+          uploadedDateTime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/printers/{printerId}/jobs/{printJobId}/documents",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDocumentsRequest" });
+  }
+}
+function __c208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          contentType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          downloadedDateTime: S.optional(S.NullOr(S.String)),
+          size: S.optional(S.Number),
+          uploadedDateTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateDocumentsResponse" });
+  }
+}
+function __c209(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/operations/$count", code: 200 })),
+      ).annotate({ identifier: "GetOperationsCountRequest" });
+  }
+}
+function __c210(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(T.Http({ method: "GET", uri: "/print", code: 200 })),
+      ).annotate({ identifier: "GetPrintRequest" });
+  }
+}
+function __c211(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          incompatiblePrinters: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "AirPrintSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          airPrint: S.optional(__S(6752, __c211, 0)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrinterDiscoverySettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          documentConversionEnabled: S.optional(S.Boolean),
+          printerDiscoverySettings: S.optional(S.NullOr(__S(6753, __c211, 1))),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrintSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          settings: S.optional(S.NullOr(__S(6754, __c211, 2))),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "Print2" });
+  }
+}
+function __c212(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/print/shares/{printerShareId}/printer", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetPrinterRequest" });
+  }
+}
+function __c213(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/printers/{printerId}", code: 200 })),
+      ).annotate({ identifier: "GetPrintersRequest" });
+  }
+}
+function __c214(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printConnectorId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/connectors/{printConnectorId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPrintersConnectorsRequest" });
+  }
+}
+function __c215(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/connectors/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPrintersConnectorsCountRequest" });
+  }
+}
+function __c216(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/printers/$count", code: 200 })),
+      ).annotate({ identifier: "GetPrintersCountRequest" });
+  }
+}
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/pullPrintPrinters/{pullPrintPrinterId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPrintersPullPrintPrintersRequest" });
+  }
+}
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/pullPrintPrinters/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPrintersPullPrintPrintersCountRequest" });
+  }
+}
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerId: S.String.pipe(T.Label()),
+          printerShareId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/printers/{printerId}/shares/{printerShareId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPrintersSharesRequest" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          properties: S.optional(__S(7072, __c221, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}/createUploadSession",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDocumentsPrintDocumentUploadSessionRequest" });
+  }
+}
+function __c221(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.optional(S.String),
+          documentName: S.optional(S.String),
+          size: S.optional(S.Number),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "PrintDocumentUploadProperties" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expirationDateTime: S.optional(S.NullOr(S.String)),
+          nextExpectedRanges: S.optional(__S(6240, __c195, 0)),
+          uploadUrl: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "UploadSession" });
+    case 2:
+      return S.suspend(() => S.NullOr(__S(7073, __c221, 1)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateDocumentsPrintDocumentUploadSessionResponse",
+      });
+  }
+}
+function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          printerShareId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/shares/{printerShareId}/pullPrintPrinter",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrinterRequest" });
+  }
+}
+function __c223(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersRequest" });
+  }
+}
+function __c224(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(T.Http({ method: "GET", uri: "/print/pullPrintPrinters/$count", code: 200 })),
+      ).annotate({ identifier: "GetPullPrintPrintersCountRequest" });
+  }
+}
+function __c225(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsRequest" });
+  }
+}
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsCountRequest" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsDocumentsRequest" });
+  }
+}
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printDocumentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/{printDocumentId}/$value",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsDocumentsContentRequest" });
+  }
+}
+function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/documents/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsDocumentsCountRequest" });
+  }
+}
+function __c230(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          printTaskId: S.String.pipe(T.Label()),
+          select: S.optional(__S(5824, __c182, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(5824, __c182, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks/{printTaskId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsTasksRequest" });
+  }
+}
+function __c231(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pullPrintPrinterId: S.String.pipe(T.Label()),
+          printJobId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/print/pullPrintPrinters/{pullPrintPrinterId}/jobs/{printJobId}/tasks/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullPrintPrintersJobsTasksCountRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

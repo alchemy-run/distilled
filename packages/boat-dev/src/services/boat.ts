@@ -769,13 +769,15 @@ export interface CommandHistoryRequest {
   sandboxId: string;
   /** Only these modes, comma-separated: sync, stream, detached, process, or `commands` for the first three. Default: all. */
   mode?: string | undefined;
-  /** Only commands whose command line contains this text, in any case. */
+  /** Only commands whose command line contains this text, in any case. A search can read the whole history. On a busy sandbox, add `startedAfter`. */
   q?: string | undefined;
   /** `repeatCount`: add `repeatCount` to each record. */
   include?: string | undefined;
   limit?: number | undefined;
   /** The `nextCursor` of the previous page. */
   cursor?: string | undefined;
+  /** Only records whose `startedAt` is at or after this ISO 8601 time, for example `2026-12-01T10:00:00Z`. Send it again with each `cursor`. */
+  startedAfter?: string | undefined;
 }
 /** sync: the request waited for the result. stream: the output was streamed. detached: started in the background. process: any other process of the sandbox, recorded from what it wrote to its stdout/stderr. */
 export type CommandRecordMode = "sync" | "stream" | "detached" | "process";
@@ -803,7 +805,7 @@ export interface CommandRecord {
   stderrBytes: number;
   /** True when part of the output is not kept: the sandbox cut the output of a waiting command at 8 MiB, or the account wrote more than 10 MiB (compressed) of command output, or of process output, in one hour. */
   outputTruncated: boolean;
-  /** Mode `process` only. How many more times the same short process ran in the same hour with the same command, exit code and output. Those runs have no record of their own. Only when the request has `include=repeatCount`. */
+  /** Modes `process` and `sync`. How many more times the same command ran in the same hour with the same exit code and output (and, for `sync`, the same working directory). Those runs have no record of their own; the answer of a repeated `sync` command returns this record's `commandId`. Only when the request has `include=repeatCount`. */
   repeatCount?: number | undefined;
   startedAt: string;
   finishedAt?: string | null | undefined;
@@ -4503,7 +4505,7 @@ export const attachCommand: API.StreamingOperationMethod<
 }));
 
 export type CommandHistoryError = BadRequest | NotFound | BoatOpError;
-/** List the command and process history Every command run through `POST /sandboxes/{sandboxId}/commands` in the last 7 days, and every other process that wrote to its stdout/stderr in the last 72 hours (mode `process`), newest first. Works while the sandbox is stopped. */
+/** List the command and process history Every command run through `POST /sandboxes/{sandboxId}/commands` in the last 7 days, and every other process that wrote to its stdout/stderr in the last 72 hours (mode `process`). Newest first, by `startedAt`. Works while the sandbox is stopped. */
 export const commandHistory: API.OperationMethod<
   CommandHistoryRequest,
   CommandHistoryResponse,
@@ -8436,6 +8438,7 @@ function __c74(j: number): any {
           include: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
+          startedAfter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/command-history", code: 200 }),
         ),

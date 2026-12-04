@@ -721,6 +721,10 @@ export type CreateRepoTrustedPublisherResponsePermissionsItem =
   | "repo.content.write";
 export type CreateRepoTrustedPublisherResponsePermissionsList =
   Array<CreateRepoTrustedPublisherResponsePermissionsItem>;
+export type CreateRepoTrustedPublisherResponseDisabledReason = "lockout";
+export interface CreateRepoTrustedPublisherResponseDisabled {
+  reason: CreateRepoTrustedPublisherResponseDisabledReason;
+}
 export interface CreateRepoTrustedPublisherResponse {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -731,6 +735,7 @@ export interface CreateRepoTrustedPublisherResponse {
   lastUsedAt?: string | undefined;
   capabilities?: CreateRepoTrustedPublisherResponseCapabilitiesList | undefined;
   permissions?: CreateRepoTrustedPublisherResponsePermissionsList | undefined;
+  disabled?: CreateRepoTrustedPublisherResponseDisabled | undefined;
 }
 export type DeleteRepoTrustedPublisherRequestRepoType =
   | "models"
@@ -932,6 +937,10 @@ export type ListRepoTrustedPublishersResponseBodyItemPermissionsItem =
   | "repo.content.write";
 export type ListRepoTrustedPublishersResponseBodyItemPermissionsList =
   Array<ListRepoTrustedPublishersResponseBodyItemPermissionsItem>;
+export type ListRepoTrustedPublishersResponseBodyItemDisabledReason = "lockout";
+export interface ListRepoTrustedPublishersResponseBodyItemDisabled {
+  reason: ListRepoTrustedPublishersResponseBodyItemDisabledReason;
+}
 /** Trusted publisher */
 export interface ListRepoTrustedPublishersResponseBodyItem {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -943,6 +952,7 @@ export interface ListRepoTrustedPublishersResponseBodyItem {
   lastUsedAt?: string | undefined;
   capabilities?: ListRepoTrustedPublishersResponseBodyItemCapabilitiesList | undefined;
   permissions?: ListRepoTrustedPublishersResponseBodyItemPermissionsList | undefined;
+  disabled?: ListRepoTrustedPublishersResponseBodyItemDisabled | undefined;
 }
 export type ListRepoTrustedPublishersResponseBodyList =
   Array<ListRepoTrustedPublishersResponseBodyItem>;
@@ -1149,6 +1159,7 @@ function __c2(j: number): any {
           lastUsedAt: S.optional(S.String),
           capabilities: S.optional(__S(24, __c3, 0)),
           permissions: S.optional(__S(24, __c3, 0)),
+          disabled: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "CreateRepoTrustedPublisherResponse" });
   }
@@ -1157,6 +1168,12 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "CreateRepoTrustedPublisherResponseDisabled" });
   }
 }
 function __c4(j: number): any {
@@ -1308,6 +1325,7 @@ function __c8(j: number): any {
           lastUsedAt: S.optional(S.String),
           capabilities: S.optional(__S(24, __c3, 0)),
           permissions: S.optional(__S(24, __c3, 0)),
+          disabled: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "ListRepoTrustedPublishersResponseBodyItem" });
     case 3:
