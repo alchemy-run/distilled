@@ -107,218 +107,10 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-/** Owner details. */
-export interface GoogleCloudApihubV1Owner {
-  /** Required. The email of the owner. */
-  email?: string | undefined;
-  /** Optional. The name of the owner. */
-  displayName?: string | undefined;
-}
-export type GoogleCloudApihubV1SourceMetadataSourceTypeEnum = "SOURCE_TYPE_UNSPECIFIED" | "PLUGIN";
-/** PluginInstanceActionSource represents the plugin instance action source. */
-export interface GoogleCloudApihubV1PluginInstanceActionSource {
-  /** Output only. The id of the plugin instance action. */
-  actionId?: string | undefined;
-  /** Output only. The resource name of the source plugin instance. Format is `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
-  pluginInstance?: string | undefined;
-}
-/** SourceMetadata represents the metadata for a resource at the source. */
-export interface GoogleCloudApihubV1SourceMetadata {
-  /** Output only. The type of the source. */
-  sourceType?: GoogleCloudApihubV1SourceMetadataSourceTypeEnum | (string & {}) | undefined;
-  /** Output only. The time at which the resource was created at the source. */
-  originalResourceCreateTime?: string | undefined;
-  /** Output only. The unique identifier of the resource at the source. */
-  originalResourceId?: string | undefined;
-  /** Output only. The time at which the resource was last updated at the source. */
-  originalResourceUpdateTime?: string | undefined;
-  /** Output only. The source of the resource is a plugin instance action. */
-  pluginInstanceActionSource?: GoogleCloudApihubV1PluginInstanceActionSource | undefined;
-}
-export type GoogleCloudApihubV1SourceMetadataList = Array<GoogleCloudApihubV1SourceMetadata>;
-export type StringList = Array<string>;
-/** The attribute values of data type string or JSON. */
-export interface GoogleCloudApihubV1StringAttributeValues {
-  /** Required. The attribute values in case attribute data type is string or JSON. */
-  values?: StringList | undefined;
-}
-/** The value that can be assigned to the attribute when the data type is enum. */
-export interface GoogleCloudApihubV1AllowedValue {
-  /** Optional. When set to true, the allowed value cannot be updated or deleted by the user. It can only be true for System defined attributes. */
-  immutable?: boolean | undefined;
-  /** Required. The ID of the allowed value. * If provided, the same will be used. The service will throw an error if the specified id is already used by another allowed value in the same attribute resource. * If not provided, a system generated id derived from the display name will be used. In this case, the service will handle conflict resolution by adding a system generated suffix in case of duplicates. This value should be 3-500 characters, and valid characters are /a-z[0-9]-_/. */
-  id?: string | undefined;
-  /** Required. The display name of the allowed value. */
-  displayName?: string | undefined;
-  /** Optional. The detailed description of the allowed value. */
-  description?: string | undefined;
-}
-export type GoogleCloudApihubV1AllowedValueList = Array<GoogleCloudApihubV1AllowedValue>;
-/** The attribute values of data type enum. */
-export interface GoogleCloudApihubV1EnumAttributeValues {
-  /** Required. The attribute values in case attribute data type is enum. */
-  values?: GoogleCloudApihubV1AllowedValueList | undefined;
-}
-/** The attribute values associated with resource. */
-export interface GoogleCloudApihubV1AttributeValues {
-  /** The attribute values associated with a resource in case attribute data type is URL, URI or IP, like gs://bucket-name/object-name. */
-  uriValues?: GoogleCloudApihubV1StringAttributeValues | undefined;
-  /** The attribute values associated with a resource in case attribute data type is enum. */
-  enumValues?: GoogleCloudApihubV1EnumAttributeValues | undefined;
-  /** Output only. The name of the attribute. Format: projects/{project}/locations/{location}/attributes/{attribute} */
-  attribute?: string | undefined;
-  /** The attribute values associated with a resource in case attribute data type is string. */
-  stringValues?: GoogleCloudApihubV1StringAttributeValues | undefined;
-  /** The attribute values associated with a resource in case attribute data type is JSON. */
-  jsonValues?: GoogleCloudApihubV1StringAttributeValues | undefined;
-}
-export type GoogleCloudApihubV1AttributeValuesMap = {
-  [key: string]: GoogleCloudApihubV1AttributeValues | undefined;
-};
-/** Documentation details. */
-export interface GoogleCloudApihubV1Documentation {
-  /** Optional. The uri of the externally hosted documentation. */
-  externalUri?: string | undefined;
-}
-/** An API resource in the API Hub. */
-export interface GoogleCloudApihubV1Api {
-  /** Optional. Owner details for the API resource. */
-  owner?: GoogleCloudApihubV1Owner | undefined;
-  /** Output only. The list of sources and metadata from the sources of the API resource. */
-  sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
-  /** Optional. The api functional requirements associated with the API resource. Cardinality is 1 for this attribute. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-functional-requirements` attribute. The value of the attribute should be a proper URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
-  apiFunctionalRequirements?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Output only. The time at which the API resource was created. */
-  createTime?: string | undefined;
-  /** Optional. The type of the service. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-service-type` attribute. The cardinality of this attribute is 1. All values should be from the list of allowed values defined for the attribute. */
-  serviceType?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The list of user defined attributes associated with the API resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
-  /** Optional. The description of the API resource. */
-  description?: string | undefined;
-  /** Optional. Fingerprint of the API resource. This must be unique for each API resource. It can neither be unset nor be updated to an existing fingerprint of another API resource. */
-  fingerprint?: string | undefined;
-  /** Optional. The target users for the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-target-user` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  targetUser?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Identifier. The name of the API resource in the API Hub. Format: `projects/{project}/locations/{location}/apis/{api}` */
-  name?: string | undefined;
-  /** Optional. The style of the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-style` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  apiStyle?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Output only. The list of versions present in an API resource. Note: An API resource can be associated with more than 1 version. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
-  versions?: StringList | undefined;
-  /** Optional. The business unit owning the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-business-unit` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  businessUnit?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Required. The display name of the API resource. */
-  displayName?: string | undefined;
-  /** Optional. The documentation for the API resource. */
-  documentation?: GoogleCloudApihubV1Documentation | undefined;
-  /** Optional. The selected version for an API resource. This can be used when special handling is needed on client side for particular version of the API. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
-  selectedVersion?: string | undefined;
-  /** Output only. The time at which the API resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. The api requirement doc associated with the API resource. Cardinality is 1 for this attribute. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-requirements` attribute. The value of the attribute should be a proper URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
-  apiRequirements?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The api technical requirements associated with the API resource. Cardinality is 1 for this attribute. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-technical-requirements` attribute. The value of the attribute should be a proper URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
-  apiTechnicalRequirements?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The team owning the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-team` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  team?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The maturity level of the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-maturity-level` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  maturityLevel?: GoogleCloudApihubV1AttributeValues | undefined;
-}
-/** Details of the deployment where APIs are hosted. A deployment could represent an Apigee proxy, API gateway, other Google Cloud services or non-Google Cloud services as well. A deployment entity is a root level entity in the API hub and exists independent of any API. */
-export interface GoogleCloudApihubV1Deployment {
-  /** Optional. The project to which the deployment belongs. For Google Cloud gateways, this will refer to the project identifier. For others like Edge/OPDK, this will refer to the org identifier. */
-  sourceProject?: string | undefined;
-  /** Output only. The time at which the deployment was created. */
-  createTime?: string | undefined;
-  /** Optional. A revision identifier for the underlying gateway configuration that this deployment serves. For Apigee gateway variants, this is typically the proxy revision number populated automatically when the deployment is discovered. */
-  sourceRevision?: string | undefined;
-  /** Optional. The environment at source for the deployment. For example: prod, dev, staging, etc. */
-  sourceEnvironment?: string | undefined;
-  /** Optional. The SLO for this deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-slo` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  slo?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Required. The display name of the deployment. */
-  displayName?: string | undefined;
-  /** Optional. The list of user defined attributes associated with the deployment resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
-  /** Output only. The list of sources and metadata from the sources of the deployment. */
-  sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
-  /** Optional. The documentation of the deployment. */
-  documentation?: GoogleCloudApihubV1Documentation | undefined;
-  /** Output only. The specs linked directly to this deployment. Note: a deployment could serve multiple specs (e.g., across different revisions of the same underlying gateway configuration). */
-  specs?: StringList | undefined;
-  /** Required. The resource URI identifies the deployment within its gateway. For Apigee gateways, its recommended to use the format: organizations/{org}/environments/{env}/apis/{api}. For ex: if a proxy with name `orders` is deployed in `staging` environment of `cymbal` organization, the resource URI would be: `organizations/cymbal/environments/staging/apis/orders`. */
-  resourceUri?: string | undefined;
-  /** Optional. The description of the deployment. */
-  description?: string | undefined;
-  /** Optional. The environment mapping to this deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-environment` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  environment?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The uri where additional source specific information for this deployment can be found. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-source-uri` The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. The value of the attribute should be a valid URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
-  sourceUri?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Identifier. The name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
-  name?: string | undefined;
-  /** Optional. The uri where users can navigate to for the management of the deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-management-url` The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. The value of the attribute should be a valid URL. */
-  managementUrl?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Output only. The API versions linked to this deployment. Note: A particular deployment could be linked to multiple different API versions (of same or different APIs). */
-  apiVersions?: StringList | undefined;
-  /** Output only. The time at which the deployment was last updated. */
-  updateTime?: string | undefined;
-  /** Required. The endpoints at which this deployment resource is listening for API requests. This could be a list of complete URIs, hostnames or an IP addresses. */
-  endpoints?: StringList | undefined;
-  /** Required. The type of deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-deployment-type` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  deploymentType?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Output only. The API operations linked directly to this deployment. */
-  apiOperations?: StringList | undefined;
-}
-/** The metadata associated with a deployment. */
-export interface GoogleCloudApihubV1DeploymentMetadata {
-  /** Required. The deployment resource to be pushed to Hub's collect layer. The ID of the deployment will be generated by Hub. */
-  deployment?: GoogleCloudApihubV1Deployment | undefined;
-  /** Required. Timestamp indicating when the deployment was last updated at the source. */
-  originalUpdateTime?: string | undefined;
-  /** Optional. The unique identifier of the deployment in the system where it was originally created. */
-  originalId?: string | undefined;
-  /** Optional. Timestamp indicating when the deployment was created at the source. */
-  originalCreateTime?: string | undefined;
-}
-export type GoogleCloudApihubV1DeploymentMetadataList =
-  Array<GoogleCloudApihubV1DeploymentMetadata>;
-/** Represents a version of the API resource in API hub. This is also referred to as the API version. */
-export interface GoogleCloudApihubV1Version {
-  /** Output only. The list of sources and metadata from the sources of the version. */
-  sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
-  /** Identifier. The name of the version. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
-  name?: string | undefined;
-  /** Optional. The selected deployment for a Version resource. This can be used when special handling is needed on client side for a particular deployment linked to the version. Format is `projects/{project}/locations/{location}/deployments/{deployment}` */
-  selectedDeployment?: string | undefined;
-  /** Output only. The time at which the version was created. */
-  createTime?: string | undefined;
-  /** Optional. The description of the version. */
-  description?: string | undefined;
-  /** Optional. The accreditations associated with the API version. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-accreditation` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  accreditation?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The list of user defined attributes associated with the Version resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
-  /** Output only. The definitions contained in the API version. These definitions will be added to the version when a new spec is added or when an existing spec is updated. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/definitions/{definition}` */
-  definitions?: StringList | undefined;
-  /** Output only. The operations contained in the API version. These operations will be added to the version when a new spec is added or when an existing spec is updated. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}` */
-  apiOperations?: StringList | undefined;
-  /** Optional. The deployments linked directly to this API version. Only directly-linked deployments are returned; deployments linked to this version's specs or operations are not included. Note: A particular API version could be deployed to multiple deployments (for dev deployment, UAT deployment, etc) Format is `projects/{project}/locations/{location}/deployments/{deployment}` */
-  deployments?: StringList | undefined;
-  /** Optional. The compliance associated with the API version. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-compliance` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  compliance?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Optional. The lifecycle of the API version. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-lifecycle` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
-  lifecycle?: GoogleCloudApihubV1AttributeValues | undefined;
-  /** Required. The display name of the version. */
-  displayName?: string | undefined;
-  /** Output only. The specs associated with this version. Note that an API version can be associated with multiple specs. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
-  specs?: StringList | undefined;
-  /** Optional. The documentation of the version. */
-  documentation?: GoogleCloudApihubV1Documentation | undefined;
-  /** Output only. The time at which the version was last updated. */
-  updateTime?: string | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
+export type GoogleCloudApihubV1CollectApiDataRequestCollectionTypeEnum =
+  | "COLLECTION_TYPE_UNSPECIFIED"
+  | "COLLECTION_TYPE_UPSERT"
+  | "COLLECTION_TYPE_DELETE";
 /** The spec contents. */
 export interface GoogleCloudApihubV1SpecContents {
   /** Required. The contents of the spec. The contents should be base64 encoded while calling the OnePlatform APIs like CreateSpec, UpdateSpec and CollectApiData. */
@@ -326,20 +118,21 @@ export interface GoogleCloudApihubV1SpecContents {
   /** Required. The mime type of the content for example application/json, application/yaml, application/wsdl etc. */
   mimeType?: string | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 export type GoogleCloudApihubV1AdditionalSpecContentSpecContentTypeEnum =
   | "SPEC_CONTENT_TYPE_UNSPECIFIED"
   | "BOOSTED_SPEC_CONTENT"
   | "GATEWAY_OPEN_API_SPEC";
 /** The additional spec content for the spec. This contains the metadata and the last update time for the additional spec content. */
 export interface GoogleCloudApihubV1AdditionalSpecContent {
-  /** Optional. The labels of the spec content e.g. specboost addon version. */
-  labels?: StringMap | undefined;
   /** Optional. The additional spec contents. */
   specContents?: GoogleCloudApihubV1SpecContents | undefined;
-  /** Output only. The time at which the spec content was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The time at which the spec content was created. */
   createTime?: string | undefined;
+  /** Output only. The time at which the spec content was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. The labels of the spec content e.g. specboost addon version. */
+  labels?: StringMap | undefined;
   /** Required. The type of the spec content. */
   specContentType?:
     | GoogleCloudApihubV1AdditionalSpecContentSpecContentTypeEnum
@@ -348,50 +141,13 @@ export interface GoogleCloudApihubV1AdditionalSpecContent {
 }
 export type GoogleCloudApihubV1AdditionalSpecContentList =
   Array<GoogleCloudApihubV1AdditionalSpecContent>;
-export type GoogleCloudApihubV1SpecParsingModeEnum =
-  | "PARSING_MODE_UNSPECIFIED"
-  | "RELAXED"
-  | "STRICT";
-export type GoogleCloudApihubV1OpenApiSpecDetailsFormatEnum =
-  | "FORMAT_UNSPECIFIED"
-  | "OPEN_API_SPEC_2_0"
-  | "OPEN_API_SPEC_3_0"
-  | "OPEN_API_SPEC_3_1";
-/** OpenApiSpecDetails contains the details parsed from an OpenAPI spec in addition to the fields mentioned in SpecDetails. */
-export interface GoogleCloudApihubV1OpenApiSpecDetails {
-  /** Output only. The version in the spec. This maps to `info.version` in OpenAPI spec. */
-  version?: string | undefined;
-  /** Output only. Owner details for the spec. This maps to `info.contact` in OpenAPI spec. */
-  owner?: GoogleCloudApihubV1Owner | undefined;
-  /** Output only. The format of the spec. */
-  format?: GoogleCloudApihubV1OpenApiSpecDetailsFormatEnum | (string & {}) | undefined;
-}
-/** SpecDetails contains the details parsed from supported spec types. */
-export interface GoogleCloudApihubV1SpecDetails {
-  /** Output only. Additional details apart from `OperationDetails` parsed from an OpenAPI spec. The OperationDetails parsed from the spec can be obtained by using ListAPIOperations method. */
-  openApiSpecDetails?: GoogleCloudApihubV1OpenApiSpecDetails | undefined;
-  /** Output only. The description of the spec. */
-  description?: string | undefined;
-}
-export type GoogleCloudApihubV1SummaryEntrySeverityEnum =
+export type StringList = Array<string>;
+export type GoogleCloudApihubV1IssueSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "SEVERITY_ERROR"
   | "SEVERITY_WARNING"
   | "SEVERITY_INFO"
   | "SEVERITY_HINT";
-/** Count of issues with a given severity. */
-export interface GoogleCloudApihubV1SummaryEntry {
-  /** Required. Severity of the issue. */
-  severity?: GoogleCloudApihubV1SummaryEntrySeverityEnum | (string & {}) | undefined;
-  /** Required. Count of issues with the given severity. */
-  count?: number | undefined;
-}
-export type GoogleCloudApihubV1SummaryEntryList = Array<GoogleCloudApihubV1SummaryEntry>;
-export type GoogleCloudApihubV1LintResponseStateEnum =
-  | "LINT_STATE_UNSPECIFIED"
-  | "LINT_STATE_SUCCESS"
-  | "LINT_STATE_ERROR";
-export type GoogleCloudApihubV1LintResponseLinterEnum = "LINTER_UNSPECIFIED" | "SPECTRAL" | "OTHER";
 /** Point within the file (line and character). */
 export interface GoogleCloudApihubV1Point {
   /** Required. Line number (zero-indexed). */
@@ -406,114 +162,362 @@ export interface GoogleCloudApihubV1Range {
   /** Required. End of the issue. */
   end?: GoogleCloudApihubV1Point | undefined;
 }
-export type GoogleCloudApihubV1IssueSeverityEnum =
+/** Issue contains the details of a single issue found by the linter. */
+export interface GoogleCloudApihubV1Issue {
+  /** Required. Severity level of the rule violation. */
+  severity?: GoogleCloudApihubV1IssueSeverityEnum | (string & {}) | undefined;
+  /** Required. Rule code unique to each rule defined in linter. */
+  code?: string | undefined;
+  /** Required. Human-readable message describing the issue found by the linter. */
+  message?: string | undefined;
+  /** Required. Object describing where in the file the issue was found. */
+  range?: GoogleCloudApihubV1Range | undefined;
+  /** Required. An array of strings indicating the location in the analyzed document where the rule was triggered. */
+  path?: StringList | undefined;
+}
+export type GoogleCloudApihubV1IssueList = Array<GoogleCloudApihubV1Issue>;
+export type GoogleCloudApihubV1SummaryEntrySeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "SEVERITY_ERROR"
   | "SEVERITY_WARNING"
   | "SEVERITY_INFO"
   | "SEVERITY_HINT";
-/** Issue contains the details of a single issue found by the linter. */
-export interface GoogleCloudApihubV1Issue {
-  /** Required. Object describing where in the file the issue was found. */
-  range?: GoogleCloudApihubV1Range | undefined;
-  /** Required. Human-readable message describing the issue found by the linter. */
-  message?: string | undefined;
-  /** Required. An array of strings indicating the location in the analyzed document where the rule was triggered. */
-  path?: StringList | undefined;
-  /** Required. Rule code unique to each rule defined in linter. */
-  code?: string | undefined;
-  /** Required. Severity level of the rule violation. */
-  severity?: GoogleCloudApihubV1IssueSeverityEnum | (string & {}) | undefined;
+/** Count of issues with a given severity. */
+export interface GoogleCloudApihubV1SummaryEntry {
+  /** Required. Severity of the issue. */
+  severity?: GoogleCloudApihubV1SummaryEntrySeverityEnum | (string & {}) | undefined;
+  /** Required. Count of issues with the given severity. */
+  count?: number | undefined;
 }
-export type GoogleCloudApihubV1IssueList = Array<GoogleCloudApihubV1Issue>;
+export type GoogleCloudApihubV1SummaryEntryList = Array<GoogleCloudApihubV1SummaryEntry>;
+export type GoogleCloudApihubV1LintResponseLinterEnum = "LINTER_UNSPECIFIED" | "SPECTRAL" | "OTHER";
+export type GoogleCloudApihubV1LintResponseStateEnum =
+  | "LINT_STATE_UNSPECIFIED"
+  | "LINT_STATE_SUCCESS"
+  | "LINT_STATE_ERROR";
 /** LintResponse contains the response from the linter. */
 export interface GoogleCloudApihubV1LintResponse {
-  /** Optional. Summary of all issue types and counts for each severity level. */
-  summary?: GoogleCloudApihubV1SummaryEntryList | undefined;
-  /** Required. Name of the linting application. */
-  source?: string | undefined;
-  /** Required. Lint state represents success or failure for linting. */
-  state?: GoogleCloudApihubV1LintResponseStateEnum | (string & {}) | undefined;
-  /** Required. Timestamp when the linting response was generated. */
-  createTime?: string | undefined;
-  /** Required. Name of the linter used. */
-  linter?: GoogleCloudApihubV1LintResponseLinterEnum | (string & {}) | undefined;
   /** Optional. Array of issues found in the analyzed document. */
   issues?: GoogleCloudApihubV1IssueList | undefined;
+  /** Required. Timestamp when the linting response was generated. */
+  createTime?: string | undefined;
+  /** Required. Name of the linting application. */
+  source?: string | undefined;
+  /** Optional. Summary of all issue types and counts for each severity level. */
+  summary?: GoogleCloudApihubV1SummaryEntryList | undefined;
+  /** Required. Name of the linter used. */
+  linter?: GoogleCloudApihubV1LintResponseLinterEnum | (string & {}) | undefined;
+  /** Required. Lint state represents success or failure for linting. */
+  state?: GoogleCloudApihubV1LintResponseStateEnum | (string & {}) | undefined;
 }
+export type GoogleCloudApihubV1OpenApiSpecDetailsFormatEnum =
+  | "FORMAT_UNSPECIFIED"
+  | "OPEN_API_SPEC_2_0"
+  | "OPEN_API_SPEC_3_0"
+  | "OPEN_API_SPEC_3_1";
+/** Owner details. */
+export interface GoogleCloudApihubV1Owner {
+  /** Optional. The name of the owner. */
+  displayName?: string | undefined;
+  /** Required. The email of the owner. */
+  email?: string | undefined;
+}
+/** OpenApiSpecDetails contains the details parsed from an OpenAPI spec in addition to the fields mentioned in SpecDetails. */
+export interface GoogleCloudApihubV1OpenApiSpecDetails {
+  /** Output only. The format of the spec. */
+  format?: GoogleCloudApihubV1OpenApiSpecDetailsFormatEnum | (string & {}) | undefined;
+  /** Output only. Owner details for the spec. This maps to `info.contact` in OpenAPI spec. */
+  owner?: GoogleCloudApihubV1Owner | undefined;
+  /** Output only. The version in the spec. This maps to `info.version` in OpenAPI spec. */
+  version?: string | undefined;
+}
+/** SpecDetails contains the details parsed from supported spec types. */
+export interface GoogleCloudApihubV1SpecDetails {
+  /** Output only. The description of the spec. */
+  description?: string | undefined;
+  /** Output only. Additional details apart from `OperationDetails` parsed from an OpenAPI spec. The OperationDetails parsed from the spec can be obtained by using ListAPIOperations method. */
+  openApiSpecDetails?: GoogleCloudApihubV1OpenApiSpecDetails | undefined;
+}
+/** Documentation details. */
+export interface GoogleCloudApihubV1Documentation {
+  /** Optional. The uri of the externally hosted documentation. */
+  externalUri?: string | undefined;
+}
+/** PluginInstanceActionSource represents the plugin instance action source. */
+export interface GoogleCloudApihubV1PluginInstanceActionSource {
+  /** Output only. The id of the plugin instance action. */
+  actionId?: string | undefined;
+  /** Output only. The resource name of the source plugin instance. Format is `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
+  pluginInstance?: string | undefined;
+}
+export type GoogleCloudApihubV1SourceMetadataSourceTypeEnum = "SOURCE_TYPE_UNSPECIFIED" | "PLUGIN";
+/** SourceMetadata represents the metadata for a resource at the source. */
+export interface GoogleCloudApihubV1SourceMetadata {
+  /** Output only. The time at which the resource was created at the source. */
+  originalResourceCreateTime?: string | undefined;
+  /** Output only. The source of the resource is a plugin instance action. */
+  pluginInstanceActionSource?: GoogleCloudApihubV1PluginInstanceActionSource | undefined;
+  /** Output only. The type of the source. */
+  sourceType?: GoogleCloudApihubV1SourceMetadataSourceTypeEnum | (string & {}) | undefined;
+  /** Output only. The unique identifier of the resource at the source. */
+  originalResourceId?: string | undefined;
+  /** Output only. The time at which the resource was last updated at the source. */
+  originalResourceUpdateTime?: string | undefined;
+}
+export type GoogleCloudApihubV1SourceMetadataList = Array<GoogleCloudApihubV1SourceMetadata>;
+/** The attribute values of data type string or JSON. */
+export interface GoogleCloudApihubV1StringAttributeValues {
+  /** Required. The attribute values in case attribute data type is string or JSON. */
+  values?: StringList | undefined;
+}
+/** The value that can be assigned to the attribute when the data type is enum. */
+export interface GoogleCloudApihubV1AllowedValue {
+  /** Required. The ID of the allowed value. * If provided, the same will be used. The service will throw an error if the specified id is already used by another allowed value in the same attribute resource. * If not provided, a system generated id derived from the display name will be used. In this case, the service will handle conflict resolution by adding a system generated suffix in case of duplicates. This value should be 3-500 characters, and valid characters are /a-z[0-9]-_/. */
+  id?: string | undefined;
+  /** Required. The display name of the allowed value. */
+  displayName?: string | undefined;
+  /** Optional. The detailed description of the allowed value. */
+  description?: string | undefined;
+  /** Optional. When set to true, the allowed value cannot be updated or deleted by the user. It can only be true for System defined attributes. */
+  immutable?: boolean | undefined;
+}
+export type GoogleCloudApihubV1AllowedValueList = Array<GoogleCloudApihubV1AllowedValue>;
+/** The attribute values of data type enum. */
+export interface GoogleCloudApihubV1EnumAttributeValues {
+  /** Required. The attribute values in case attribute data type is enum. */
+  values?: GoogleCloudApihubV1AllowedValueList | undefined;
+}
+/** The attribute values associated with resource. */
+export interface GoogleCloudApihubV1AttributeValues {
+  /** The attribute values associated with a resource in case attribute data type is string. */
+  stringValues?: GoogleCloudApihubV1StringAttributeValues | undefined;
+  /** The attribute values associated with a resource in case attribute data type is JSON. */
+  jsonValues?: GoogleCloudApihubV1StringAttributeValues | undefined;
+  /** The attribute values associated with a resource in case attribute data type is URL, URI or IP, like gs://bucket-name/object-name. */
+  uriValues?: GoogleCloudApihubV1StringAttributeValues | undefined;
+  /** Output only. The name of the attribute. Format: projects/{project}/locations/{location}/attributes/{attribute} */
+  attribute?: string | undefined;
+  /** The attribute values associated with a resource in case attribute data type is enum. */
+  enumValues?: GoogleCloudApihubV1EnumAttributeValues | undefined;
+}
+export type GoogleCloudApihubV1AttributeValuesMap = {
+  [key: string]: GoogleCloudApihubV1AttributeValues | undefined;
+};
+export type GoogleCloudApihubV1SpecParsingModeEnum =
+  | "PARSING_MODE_UNSPECIFIED"
+  | "RELAXED"
+  | "STRICT";
 /** Represents a spec associated with an API version in the API Hub. Note that specs of various types can be uploaded, however parsing of details is supported for OpenAPI spec currently. */
 export interface GoogleCloudApihubV1Spec {
   /** Output only. The additional spec contents for the spec. */
   additionalSpecContents?: GoogleCloudApihubV1AdditionalSpecContentList | undefined;
-  /** Optional. Input only. Enum specifying the parsing mode for OpenAPI Specification (OAS) parsing. */
-  parsingMode?: GoogleCloudApihubV1SpecParsingModeEnum | (string & {}) | undefined;
-  /** Identifier. The name of the spec. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
-  name?: string | undefined;
-  /** Output only. The time at which the spec was last updated. */
-  updateTime?: string | undefined;
   /** Required. The display name of the spec. This can contain the file name of the spec. */
   displayName?: string | undefined;
-  /** Optional. The documentation of the spec. For OpenAPI spec, this will be populated from `externalDocs` in OpenAPI spec. */
-  documentation?: GoogleCloudApihubV1Documentation | undefined;
   /** Optional. The deployments linked directly to this spec. Format is `projects/{project}/locations/{location}/deployments/{deployment}` */
   deployments?: StringList | undefined;
-  /** Optional. Input only. The contents of the uploaded spec. */
-  contents?: GoogleCloudApihubV1SpecContents | undefined;
-  /** Optional. The list of user defined attributes associated with the spec. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
-  /** Required. The type of spec. The value should be one of the allowed values defined for `projects/{project}/locations/{location}/attributes/system-spec-type` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. Note, this field is mandatory if content is provided. */
-  specType?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Identifier. The name of the spec. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
+  name?: string | undefined;
+  /** Optional. The lint response for the spec. */
+  lintResponse?: GoogleCloudApihubV1LintResponse | undefined;
   /** Output only. Details parsed from the spec. */
   details?: GoogleCloudApihubV1SpecDetails | undefined;
+  /** Optional. Input only. The contents of the uploaded spec. */
+  contents?: GoogleCloudApihubV1SpecContents | undefined;
   /** Optional. The URI of the spec source in case file is uploaded from an external version control system. */
   sourceUri?: string | undefined;
+  /** Optional. The documentation of the spec. For OpenAPI spec, this will be populated from `externalDocs` in OpenAPI spec. */
+  documentation?: GoogleCloudApihubV1Documentation | undefined;
+  /** Output only. The time at which the spec was last updated. */
+  updateTime?: string | undefined;
   /** Output only. The list of sources and metadata from the sources of the spec. */
   sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
   /** Output only. The time at which the spec was created. */
   createTime?: string | undefined;
-  /** Optional. The lint response for the spec. */
-  lintResponse?: GoogleCloudApihubV1LintResponse | undefined;
+  /** Optional. The list of user defined attributes associated with the spec. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Optional. Input only. Enum specifying the parsing mode for OpenAPI Specification (OAS) parsing. */
+  parsingMode?: GoogleCloudApihubV1SpecParsingModeEnum | (string & {}) | undefined;
+  /** Required. The type of spec. The value should be one of the allowed values defined for `projects/{project}/locations/{location}/attributes/system-spec-type` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. Note, this field is mandatory if content is provided. */
+  specType?: GoogleCloudApihubV1AttributeValues | undefined;
 }
 /** The metadata associated with a spec of the API version. */
 export interface GoogleCloudApihubV1SpecMetadata {
-  /** Required. Timestamp indicating when the spec was last updated at the source. */
-  originalUpdateTime?: string | undefined;
-  /** Optional. The unique identifier of the spec in the system where it was originally created. */
-  originalId?: string | undefined;
   /** Required. The spec resource to be pushed to Hub's collect layer. The ID of the spec will be generated by Hub. */
   spec?: GoogleCloudApihubV1Spec | undefined;
+  /** Optional. The unique identifier of the spec in the system where it was originally created. */
+  originalId?: string | undefined;
   /** Optional. Timestamp indicating when the spec was created at the source. */
   originalCreateTime?: string | undefined;
+  /** Required. Timestamp indicating when the spec was last updated at the source. */
+  originalUpdateTime?: string | undefined;
   /** Optional. The gateway-side URIs of deployments that serve this spec. If provided, the API Hub service creates links between this spec and the deployments identified by these URIs. URIs that don't match any known deployment are ignored; a subsequent ingestion cycle that includes the missing deployment will re-establish the link. The maximum number of URIs allowed is 100. */
   deploymentResourceUris?: StringList | undefined;
 }
 export type GoogleCloudApihubV1SpecMetadataList = Array<GoogleCloudApihubV1SpecMetadata>;
+/** Details of the deployment where APIs are hosted. A deployment could represent an Apigee proxy, API gateway, other Google Cloud services or non-Google Cloud services as well. A deployment entity is a root level entity in the API hub and exists independent of any API. */
+export interface GoogleCloudApihubV1Deployment {
+  /** Optional. The uri where additional source specific information for this deployment can be found. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-source-uri` The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. The value of the attribute should be a valid URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
+  sourceUri?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Required. The resource URI identifies the deployment within its gateway. For Apigee gateways, its recommended to use the format: organizations/{org}/environments/{env}/apis/{api}. For ex: if a proxy with name `orders` is deployed in `staging` environment of `cymbal` organization, the resource URI would be: `organizations/cymbal/environments/staging/apis/orders`. */
+  resourceUri?: string | undefined;
+  /** Optional. The environment at source for the deployment. For example: prod, dev, staging, etc. */
+  sourceEnvironment?: string | undefined;
+  /** Output only. The API operations linked directly to this deployment. */
+  apiOperations?: StringList | undefined;
+  /** Optional. The project to which the deployment belongs. For Google Cloud gateways, this will refer to the project identifier. For others like Edge/OPDK, this will refer to the org identifier. */
+  sourceProject?: string | undefined;
+  /** Optional. The SLO for this deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-slo` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  slo?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Identifier. The name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
+  name?: string | undefined;
+  /** Required. The display name of the deployment. */
+  displayName?: string | undefined;
+  /** Optional. The documentation of the deployment. */
+  documentation?: GoogleCloudApihubV1Documentation | undefined;
+  /** Optional. A revision identifier for the underlying gateway configuration that this deployment serves. For Apigee gateway variants, this is typically the proxy revision number populated automatically when the deployment is discovered. */
+  sourceRevision?: string | undefined;
+  /** Required. The endpoints at which this deployment resource is listening for API requests. This could be a list of complete URIs, hostnames or an IP addresses. */
+  endpoints?: StringList | undefined;
+  /** Output only. The API versions linked to this deployment. Note: A particular deployment could be linked to multiple different API versions (of same or different APIs). */
+  apiVersions?: StringList | undefined;
+  /** Output only. The time at which the deployment was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. The uri where users can navigate to for the management of the deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-management-url` The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. The value of the attribute should be a valid URL. */
+  managementUrl?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The description of the deployment. */
+  description?: string | undefined;
+  /** Optional. The list of user defined attributes associated with the deployment resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Output only. The specs linked directly to this deployment. Note: a deployment could serve multiple specs (e.g., across different revisions of the same underlying gateway configuration). */
+  specs?: StringList | undefined;
+  /** Output only. The list of sources and metadata from the sources of the deployment. */
+  sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
+  /** Required. The type of deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-deployment-type` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  deploymentType?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Output only. The time at which the deployment was created. */
+  createTime?: string | undefined;
+  /** Optional. The environment mapping to this deployment. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-environment` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  environment?: GoogleCloudApihubV1AttributeValues | undefined;
+}
+/** The metadata associated with a deployment. */
+export interface GoogleCloudApihubV1DeploymentMetadata {
+  /** Optional. The unique identifier of the deployment in the system where it was originally created. */
+  originalId?: string | undefined;
+  /** Required. The deployment resource to be pushed to Hub's collect layer. The ID of the deployment will be generated by Hub. */
+  deployment?: GoogleCloudApihubV1Deployment | undefined;
+  /** Required. Timestamp indicating when the deployment was last updated at the source. */
+  originalUpdateTime?: string | undefined;
+  /** Optional. Timestamp indicating when the deployment was created at the source. */
+  originalCreateTime?: string | undefined;
+}
+export type GoogleCloudApihubV1DeploymentMetadataList =
+  Array<GoogleCloudApihubV1DeploymentMetadata>;
+/** Represents a version of the API resource in API hub. This is also referred to as the API version. */
+export interface GoogleCloudApihubV1Version {
+  /** Required. The display name of the version. */
+  displayName?: string | undefined;
+  /** Optional. The deployments linked directly to this API version. Only directly-linked deployments are returned; deployments linked to this version's specs or operations are not included. Note: A particular API version could be deployed to multiple deployments (for dev deployment, UAT deployment, etc) Format is `projects/{project}/locations/{location}/deployments/{deployment}` */
+  deployments?: StringList | undefined;
+  /** Optional. The compliance associated with the API version. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-compliance` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  compliance?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Output only. The time at which the version was last updated. */
+  updateTime?: string | undefined;
+  /** Identifier. The name of the version. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
+  name?: string | undefined;
+  /** Output only. The operations contained in the API version. These operations will be added to the version when a new spec is added or when an existing spec is updated. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}` */
+  apiOperations?: StringList | undefined;
+  /** Optional. The description of the version. */
+  description?: string | undefined;
+  /** Optional. The list of user defined attributes associated with the Version resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Optional. The selected deployment for a Version resource. This can be used when special handling is needed on client side for a particular deployment linked to the version. Format is `projects/{project}/locations/{location}/deployments/{deployment}` */
+  selectedDeployment?: string | undefined;
+  /** Output only. The time at which the version was created. */
+  createTime?: string | undefined;
+  /** Optional. The documentation of the version. */
+  documentation?: GoogleCloudApihubV1Documentation | undefined;
+  /** Output only. The list of sources and metadata from the sources of the version. */
+  sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
+  /** Optional. The accreditations associated with the API version. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-accreditation` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  accreditation?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The lifecycle of the API version. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-lifecycle` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  lifecycle?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Output only. The specs associated with this version. Note that an API version can be associated with multiple specs. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
+  specs?: StringList | undefined;
+  /** Output only. The definitions contained in the API version. These definitions will be added to the version when a new spec is added or when an existing spec is updated. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/definitions/{definition}` */
+  definitions?: StringList | undefined;
+}
 /** The metadata associated with a version of the API resource. */
 export interface GoogleCloudApihubV1VersionMetadata {
   /** Required. Timestamp indicating when the version was last updated at the source. */
   originalUpdateTime?: string | undefined;
-  /** Optional. The deployments linked to this API version. Note: A particular API version could be deployed to multiple deployments (for dev deployment, UAT deployment, etc.) */
-  deployments?: GoogleCloudApihubV1DeploymentMetadataList | undefined;
   /** Optional. The unique identifier of the version in the system where it was originally created. */
   originalId?: string | undefined;
-  /** Required. Represents a version of the API resource in API hub. The ID of the version will be generated by Hub. */
-  version?: GoogleCloudApihubV1Version | undefined;
-  /** Optional. The specs associated with this version. Note that an API version can be associated with multiple specs. */
-  specs?: GoogleCloudApihubV1SpecMetadataList | undefined;
   /** Optional. Timestamp indicating when the version was created at the source. */
   originalCreateTime?: string | undefined;
+  /** Optional. The specs associated with this version. Note that an API version can be associated with multiple specs. */
+  specs?: GoogleCloudApihubV1SpecMetadataList | undefined;
+  /** Optional. The deployments linked to this API version. Note: A particular API version could be deployed to multiple deployments (for dev deployment, UAT deployment, etc.) */
+  deployments?: GoogleCloudApihubV1DeploymentMetadataList | undefined;
+  /** Required. Represents a version of the API resource in API hub. The ID of the version will be generated by Hub. */
+  version?: GoogleCloudApihubV1Version | undefined;
 }
 export type GoogleCloudApihubV1VersionMetadataList = Array<GoogleCloudApihubV1VersionMetadata>;
+/** An API resource in the API Hub. */
+export interface GoogleCloudApihubV1Api {
+  /** Optional. The target users for the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-target-user` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  targetUser?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The list of user defined attributes associated with the API resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Optional. Owner details for the API resource. */
+  owner?: GoogleCloudApihubV1Owner | undefined;
+  /** Output only. The list of versions present in an API resource. Note: An API resource can be associated with more than 1 version. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
+  versions?: StringList | undefined;
+  /** Optional. The description of the API resource. */
+  description?: string | undefined;
+  /** Output only. The time at which the API resource was created. */
+  createTime?: string | undefined;
+  /** Optional. The api technical requirements associated with the API resource. Cardinality is 1 for this attribute. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-technical-requirements` attribute. The value of the attribute should be a proper URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
+  apiTechnicalRequirements?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The team owning the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-team` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  team?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The selected version for an API resource. This can be used when special handling is needed on client side for particular version of the API. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
+  selectedVersion?: string | undefined;
+  /** Optional. The api functional requirements associated with the API resource. Cardinality is 1 for this attribute. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-functional-requirements` attribute. The value of the attribute should be a proper URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
+  apiFunctionalRequirements?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Required. The display name of the API resource. */
+  displayName?: string | undefined;
+  /** Optional. The api requirement doc associated with the API resource. Cardinality is 1 for this attribute. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-requirements` attribute. The value of the attribute should be a proper URI, and in case of Cloud Storage URI, it should point to a Cloud Storage object, not a directory. */
+  apiRequirements?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Output only. The time at which the API resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The list of sources and metadata from the sources of the API resource. */
+  sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
+  /** Optional. The maturity level of the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-maturity-level` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  maturityLevel?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The style of the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-api-style` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  apiStyle?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The business unit owning the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-business-unit` attribute. The number of values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. */
+  businessUnit?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. Fingerprint of the API resource. This must be unique for each API resource. It can neither be unset nor be updated to an existing fingerprint of another API resource. */
+  fingerprint?: string | undefined;
+  /** Identifier. The name of the API resource in the API Hub. Format: `projects/{project}/locations/{location}/apis/{api}` */
+  name?: string | undefined;
+  /** Optional. The type of the service. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-service-type` attribute. The cardinality of this attribute is 1. All values should be from the list of allowed values defined for the attribute. */
+  serviceType?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Optional. The documentation for the API resource. */
+  documentation?: GoogleCloudApihubV1Documentation | undefined;
+}
 /** The API metadata. */
 export interface GoogleCloudApihubV1APIMetadata {
+  /** Optional. The list of versions present in an API resource. */
+  versions?: GoogleCloudApihubV1VersionMetadataList | undefined;
+  /** Required. The API resource to be pushed to Hub's collect layer. The ID of the API resource will be generated by Hub to ensure uniqueness across all APIs across systems. */
+  api?: GoogleCloudApihubV1Api | undefined;
   /** Optional. Timestamp indicating when the API was created at the source. */
   originalCreateTime?: string | undefined;
   /** Optional. The unique identifier of the API in the system where it was originally created. */
   originalId?: string | undefined;
-  /** Required. The API resource to be pushed to Hub's collect layer. The ID of the API resource will be generated by Hub to ensure uniqueness across all APIs across systems. */
-  api?: GoogleCloudApihubV1Api | undefined;
-  /** Optional. The list of versions present in an API resource. */
-  versions?: GoogleCloudApihubV1VersionMetadataList | undefined;
   /** Required. Timestamp indicating when the API was last updated at the source. */
   originalUpdateTime?: string | undefined;
 }
@@ -528,23 +532,19 @@ export interface GoogleCloudApihubV1ApiData {
   /** Optional. The list of API metadata. */
   apiMetadataList?: GoogleCloudApihubV1ApiMetadataList | undefined;
 }
-export type GoogleCloudApihubV1CollectApiDataRequestCollectionTypeEnum =
-  | "COLLECTION_TYPE_UNSPECIFIED"
-  | "COLLECTION_TYPE_UPSERT"
-  | "COLLECTION_TYPE_DELETE";
 /** The CollectApiData method's request. */
 export interface GoogleCloudApihubV1CollectApiDataRequest {
-  /** Required. The action ID to be used for collecting the API data. This should map to one of the action IDs specified in action configs in the plugin. */
-  actionId?: string | undefined;
-  /** Required. The plugin instance collecting the API data. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`. */
-  pluginInstance?: string | undefined;
-  /** Required. The API data to be collected. */
-  apiData?: GoogleCloudApihubV1ApiData | undefined;
   /** Required. The type of collection. Applies to all entries in api_data. */
   collectionType?:
     | GoogleCloudApihubV1CollectApiDataRequestCollectionTypeEnum
     | (string & {})
     | undefined;
+  /** Required. The action ID to be used for collecting the API data. This should map to one of the action IDs specified in action configs in the plugin. */
+  actionId?: string | undefined;
+  /** Required. The API data to be collected. */
+  apiData?: GoogleCloudApihubV1ApiData | undefined;
+  /** Required. The plugin instance collecting the API data. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`. */
+  pluginInstance?: string | undefined;
 }
 export interface CollectApiDataProjectsLocationsRequest extends GoogleCloudApihubV1CollectApiDataRequest {
   /** Required. The regional location of the API hub instance and its resources. Format: `projects/{project}/locations/{location}` */
@@ -556,23 +556,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface GoogleRpcStatus {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
 }
 /** Metadata for the server configuration in Apigee X. */
 export interface GoogleCloudApihubV1MetaData {
@@ -583,8 +583,6 @@ export interface GoogleCloudApihubV1MetaData {
 }
 /** The target configuration for Apigee X. Note: If this API is called while an earlier deployment is still in progress, the earlier deployment will be aborted and a new deployment will be triggered. */
 export interface GoogleCloudApihubV1ApigeeXTargetDetails {
-  /** Required. This name identifies the proxy resource in Apigee. It typically follows a standard alphanumeric format (e.g., "mcp-discovery-server"). */
-  proxy?: string | undefined;
   /** Required. The runtime project that hosts the Apigee X organization. This must be one of the runtime projects attached to the API Hub host project. */
   targetProject?: string | undefined;
   /** Required. The specific Apigee environment where the server will be deployed. */
@@ -593,6 +591,8 @@ export interface GoogleCloudApihubV1ApigeeXTargetDetails {
   metadata?: GoogleCloudApihubV1MetaData | undefined;
   /** Output only. The revision number of the Apigee proxy that was deployed. */
   deployedRevision?: string | undefined;
+  /** Required. This name identifies the proxy resource in Apigee. It typically follows a standard alphanumeric format (e.g., "mcp-discovery-server"). */
+  proxy?: string | undefined;
 }
 export type GoogleCloudApihubV1HttpOperationConfigMethodEnum =
   | "METHOD_UNSPECIFIED"
@@ -606,10 +606,10 @@ export type GoogleCloudApihubV1HttpOperationConfigMethodEnum =
   | "TRACE";
 /** Identifies a single API Hub operation by spec resource name + HTTP path + HTTP method. */
 export interface GoogleCloudApihubV1HttpOperationConfig {
-  /** Required. HTTP method of the operation within the referenced spec. (GET / PUT / POST / DELETE / OPTIONS / HEAD / PATCH / TRACE). */
-  method?: GoogleCloudApihubV1HttpOperationConfigMethodEnum | (string & {}) | undefined;
   /** Required. Spec resource name: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
   spec?: string | undefined;
+  /** Required. HTTP method of the operation within the referenced spec. (GET / PUT / POST / DELETE / OPTIONS / HEAD / PATCH / TRACE). */
+  method?: GoogleCloudApihubV1HttpOperationConfigMethodEnum | (string & {}) | undefined;
   /** Required. HTTP path of the operation within the referenced spec. Match is exact (no template substitution): the path here must appear verbatim on an APIOperationRevision belonging to the spec. */
   path?: string | undefined;
 }
@@ -622,10 +622,10 @@ export interface GoogleCloudApihubV1OperationConfig {
 }
 /** A tool exposed by the MCP server. Each tool wraps exactly one API Hub operation under a caller-supplied identifier. */
 export interface GoogleCloudApihubV1McpToolConfig {
-  /** Required. Description of what the tool does and how it is used. Description serves as key reference for the agent to know about the tool capabilities. */
-  description?: string | undefined;
   /** Required. Caller-supplied identifier for the tool; each tool must have a unique identifier. This will be by used by agents to invoke the tool. Tool ID must be unique across all tools in the given MCP server configuration. */
   toolId?: string | undefined;
+  /** Required. Description of what the tool does and how it is used. Description serves as key reference for the agent to know about the tool capabilities. */
+  description?: string | undefined;
   /** Required. The API Hub operation this tool exposes. Each tool wraps exactly one operation; callers that want to expose multiple operations should declare multiple tools. */
   operation?: GoogleCloudApihubV1OperationConfig | undefined;
 }
@@ -646,6 +646,14 @@ export interface ConfigureAndDeployServerProjectsLocationsServersRequest extends
   /** Required. Format: `projects/{project}/locations/{location}` */
   parent: string;
 }
+export type GoogleCloudApihubV1ApiHubInstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "INACTIVE"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING"
+  | "FAILED";
 /** The configuration for Agent Registry sync. */
 export interface GoogleCloudApihubV1AgentRegistrySyncConfig {
   /** Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value is false. */
@@ -659,94 +667,51 @@ export type GoogleCloudApihubV1ConfigEncryptionTypeEnum =
 export interface GoogleCloudApihubV1Config {
   /** Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry. */
   agentRegistrySyncConfig?: GoogleCloudApihubV1AgentRegistrySyncConfig | undefined;
-  /** Optional. The Customer Managed Encryption Key (CMEK) used for data encryption. The CMEK name should follow the format of `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`, where the location must match the instance location. If the CMEK is not provided, a GMEK will be created for the instance. */
-  cmekKeyName?: string | undefined;
-  /** Optional. If true, the search will be disabled for the instance. The default value is false. */
-  disableSearch?: boolean | undefined;
-  /** Optional. The name of the Vertex AI location where the data store is stored. */
-  vertexLocation?: string | undefined;
   /** Optional. Encryption type for the region. If the encryption type is CMEK, the cmek_key_name must be provided. If no encryption type is provided, GMEK will be used. */
   encryptionType?: GoogleCloudApihubV1ConfigEncryptionTypeEnum | (string & {}) | undefined;
+  /** Optional. The Customer Managed Encryption Key (CMEK) used for data encryption. The CMEK name should follow the format of `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`, where the location must match the instance location. If the CMEK is not provided, a GMEK will be created for the instance. */
+  cmekKeyName?: string | undefined;
+  /** Optional. The name of the Vertex AI location where the data store is stored. */
+  vertexLocation?: string | undefined;
+  /** Optional. If true, the search will be disabled for the instance. The default value is false. */
+  disableSearch?: boolean | undefined;
 }
-export type GoogleCloudApihubV1ApiHubInstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "INACTIVE"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING"
-  | "FAILED";
 /** An ApiHubInstance represents the instance resources of the API Hub. Currently, only one ApiHub instance is allowed for each project. */
 export interface GoogleCloudApihubV1ApiHubInstance {
-  /** Optional. Description of the ApiHub instance. */
-  description?: string | undefined;
-  /** Output only. Last update timestamp. */
-  updateTime?: string | undefined;
-  /** Output only. Creation timestamp. */
-  createTime?: string | undefined;
   /** Identifier. Format: `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`. */
   name?: string | undefined;
+  /** Output only. The current state of the ApiHub instance. */
+  state?: GoogleCloudApihubV1ApiHubInstanceStateEnum | (string & {}) | undefined;
   /** Output only. Extra information about ApiHub instance state. Currently the message would be populated when state is `FAILED`. */
   stateMessage?: string | undefined;
   /** Required. Config of the ApiHub instance. */
   config?: GoogleCloudApihubV1Config | undefined;
-  /** Output only. The current state of the ApiHub instance. */
-  state?: GoogleCloudApihubV1ApiHubInstanceStateEnum | (string & {}) | undefined;
+  /** Optional. Description of the ApiHub instance. */
+  description?: string | undefined;
+  /** Output only. Creation timestamp. */
+  createTime?: string | undefined;
+  /** Output only. Last update timestamp. */
+  updateTime?: string | undefined;
   /** Optional. Instance labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsApiHubInstancesRequest extends GoogleCloudApihubV1ApiHubInstance {
-  /** Required. The parent resource for the Api Hub instance resource. Format: `projects/{project}/locations/{location}` */
-  parent: string;
   /** Optional. Identifier to assign to the Api Hub instance. Must be unique within scope of the parent resource. If the field is not provided, system generated id will be used. This value should be 4-40 characters, and valid characters are `/a-z[0-9]-_/`. */
   apiHubInstanceId?: string | undefined;
+  /** Required. The parent resource for the Api Hub instance resource. Format: `projects/{project}/locations/{location}` */
+  parent: string;
 }
 export interface CreateProjectsLocationsApisRequest extends GoogleCloudApihubV1Api {
-  /** Required. The parent resource for the API resource. Format: `projects/{project}/locations/{location}` */
-  parent: string;
   /** Optional. The ID to use for the API resource, which will become the final component of the API's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another API resource in the API hub. * If not provided, a system generated id will be used. This value should be 4-500 characters, and valid characters are /a-z[0-9]-_/. */
   apiId?: string | undefined;
+  /** Required. The parent resource for the API resource. Format: `projects/{project}/locations/{location}` */
+  parent: string;
 }
 export interface CreateProjectsLocationsApisVersionsRequest extends GoogleCloudApihubV1Version {
   /** Required. The parent resource for API version. Format: `projects/{project}/locations/{location}/apis/{api}` */
   parent: string;
   /** Optional. The ID to use for the API version, which will become the final component of the version's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another version in the API resource. * If not provided, a system generated id will be used. This value should be 4-500 characters, overall resource name which will be of format `projects/{project}/locations/{location}/apis/{api}/versions/{version}`, its length is limited to 700 characters and valid characters are /a-z[0-9]-_/. */
   versionId?: string | undefined;
-}
-/** Annotations for a Tool. */
-export interface GoogleCloudApihubV1ToolAnnotations {
-  /** Optional. Additional hints which may help tools and not covered in defaults. */
-  additionalHints?: StringMap | undefined;
-  /** Optional. Hint indicating if the tool is idempotent. */
-  idempotentHint?: boolean | undefined;
-  /** Optional. Hint indicating if the tool is read-only. */
-  readOnlyHint?: boolean | undefined;
-  /** Optional. A human-readable title for the tool (if different from Tool.title). */
-  title?: string | undefined;
-  /** Optional. Hint indicating if the tool may have destructive side effects. */
-  destructiveHint?: boolean | undefined;
-  /** Optional. Hint indicating if the tool interacts with the open world (e.g., internet). */
-  openWorldHint?: boolean | undefined;
-}
-/** The operation schema needed for an operation. */
-export interface GoogleCloudApihubV1OperationSchema {
-  /** The JSON schema. Only valid JSON is accepted but semantic validation of schema is not supported right now. */
-  jsonSchema?: DocumentMap | undefined;
-}
-/** Details describing an MCP Tool. */
-export interface GoogleCloudApihubV1McpTool {
-  /** Optional. Description of what the tool does. */
-  description?: string | undefined;
-  /** Optional. Optional title for the tool. */
-  title?: string | undefined;
-  /** Optional. Optional annotations for the tool. */
-  annotations?: GoogleCloudApihubV1ToolAnnotations | undefined;
-  /** Required. The name of the tool, unique within its parent scope (version). */
-  name?: string | undefined;
-  /** Optional. Output schema for the operation. This can be parsed only from MCP schema type. */
-  outputSchema?: GoogleCloudApihubV1OperationSchema | undefined;
-  /** Optional. Input schema for the operation. This can be parsed only from MCP schema type. */
-  inputSchema?: GoogleCloudApihubV1OperationSchema | undefined;
 }
 export type GoogleCloudApihubV1HttpOperationMethodEnum =
   | "METHOD_UNSPECIFIED"
@@ -772,14 +737,49 @@ export interface GoogleCloudApihubV1HttpOperation {
   /** Optional. The path details for the Operation. Note: Even though this field is optional, it is required for CreateApiOperation API and we will fail the request if not provided. */
   path?: GoogleCloudApihubV1Path | undefined;
 }
+/** The operation schema needed for an operation. */
+export interface GoogleCloudApihubV1OperationSchema {
+  /** The JSON schema. Only valid JSON is accepted but semantic validation of schema is not supported right now. */
+  jsonSchema?: DocumentMap | undefined;
+}
+/** Annotations for a Tool. */
+export interface GoogleCloudApihubV1ToolAnnotations {
+  /** Optional. Hint indicating if the tool may have destructive side effects. */
+  destructiveHint?: boolean | undefined;
+  /** Optional. Additional hints which may help tools and not covered in defaults. */
+  additionalHints?: StringMap | undefined;
+  /** Optional. Hint indicating if the tool is read-only. */
+  readOnlyHint?: boolean | undefined;
+  /** Optional. Hint indicating if the tool is idempotent. */
+  idempotentHint?: boolean | undefined;
+  /** Optional. A human-readable title for the tool (if different from Tool.title). */
+  title?: string | undefined;
+  /** Optional. Hint indicating if the tool interacts with the open world (e.g., internet). */
+  openWorldHint?: boolean | undefined;
+}
+/** Details describing an MCP Tool. */
+export interface GoogleCloudApihubV1McpTool {
+  /** Optional. Description of what the tool does. */
+  description?: string | undefined;
+  /** Optional. Input schema for the operation. This can be parsed only from MCP schema type. */
+  inputSchema?: GoogleCloudApihubV1OperationSchema | undefined;
+  /** Optional. Optional title for the tool. */
+  title?: string | undefined;
+  /** Required. The name of the tool, unique within its parent scope (version). */
+  name?: string | undefined;
+  /** Optional. Output schema for the operation. This can be parsed only from MCP schema type. */
+  outputSchema?: GoogleCloudApihubV1OperationSchema | undefined;
+  /** Optional. Optional annotations for the tool. */
+  annotations?: GoogleCloudApihubV1ToolAnnotations | undefined;
+}
 /** The operation details parsed from the spec. */
 export interface GoogleCloudApihubV1OperationDetails {
+  /** The HTTP Operation. */
+  httpOperation?: GoogleCloudApihubV1HttpOperation | undefined;
   /** The MCP Tool Operation. */
   mcpTool?: GoogleCloudApihubV1McpTool | undefined;
   /** Optional. Additional external documentation for this operation. For OpenAPI spec, this will map to `operation.documentation` in the spec. */
   documentation?: GoogleCloudApihubV1Documentation | undefined;
-  /** The HTTP Operation. */
-  httpOperation?: GoogleCloudApihubV1HttpOperation | undefined;
   /** Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in the spec. */
   deprecated?: boolean | undefined;
   /** Optional. Description of the operation behavior. For OpenAPI spec, this will map to `operation.description` in the spec, in case description is empty, `operation.summary` will be used. */
@@ -787,20 +787,20 @@ export interface GoogleCloudApihubV1OperationDetails {
 }
 /** Represents an operation contained in an API version in the API Hub. An operation is added/updated/deleted in an API version when a new spec is added or an existing spec is updated/deleted in a version. Currently, an operation will be created only corresponding to OpenAPI spec as parsing is supported for OpenAPI spec. Alternatively operations can be managed via create,update and delete APIs, creation of apiOperation can be possible only for version with no parsed operations and update/delete can be possible only for operations created via create API. */
 export interface GoogleCloudApihubV1ApiOperation {
-  /** Output only. The name of the spec will be of the format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` Note:The name of the spec will be empty if the operation is created via CreateApiOperation API. */
-  spec?: string | undefined;
-  /** Optional. Operation details. Note: Even though this field is optional, it is required for CreateApiOperation API and we will fail the request if not provided. */
-  details?: GoogleCloudApihubV1OperationDetails | undefined;
-  /** Identifier. The name of the operation. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}` */
-  name?: string | undefined;
-  /** Output only. The time at which the operation was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. The list of user defined attributes associated with the API operation resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
   /** Output only. The time at which the operation was created. */
   createTime?: string | undefined;
+  /** Output only. The time at which the operation was last updated. */
+  updateTime?: string | undefined;
   /** Output only. The list of sources and metadata from the sources of the API operation. */
   sourceMetadata?: GoogleCloudApihubV1SourceMetadataList | undefined;
+  /** Identifier. The name of the operation. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}` */
+  name?: string | undefined;
+  /** Output only. The name of the spec will be of the format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` Note:The name of the spec will be empty if the operation is created via CreateApiOperation API. */
+  spec?: string | undefined;
+  /** Optional. The list of user defined attributes associated with the API operation resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Optional. Operation details. Note: Even though this field is optional, it is required for CreateApiOperation API and we will fail the request if not provided. */
+  details?: GoogleCloudApihubV1OperationDetails | undefined;
   /** Optional. The deployments linked directly to this API operation. For operations parsed from a spec, `UpdateApiOperation` returns `FAILED_PRECONDITION`; link the parent spec to the deployment via `Spec.deployments` instead. Format is `projects/{project}/locations/{location}/deployments/{deployment}` */
   deployments?: StringList | undefined;
 }
@@ -816,6 +816,16 @@ export interface CreateProjectsLocationsApisVersionsSpecsRequest extends GoogleC
   /** Required. The parent resource for Spec. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
   parent: string;
 }
+export type GoogleCloudApihubV1AttributeDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "ENUM"
+  | "JSON"
+  | "STRING"
+  | "URI";
+export type GoogleCloudApihubV1AttributeDefinitionTypeEnum =
+  | "DEFINITION_TYPE_UNSPECIFIED"
+  | "SYSTEM_DEFINED"
+  | "USER_DEFINED";
 export type GoogleCloudApihubV1AttributeScopeEnum =
   | "SCOPE_UNSPECIFIED"
   | "API"
@@ -827,40 +837,30 @@ export type GoogleCloudApihubV1AttributeScopeEnum =
   | "DEFINITION"
   | "EXTERNAL_API"
   | "PLUGIN";
-export type GoogleCloudApihubV1AttributeDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "ENUM"
-  | "JSON"
-  | "STRING"
-  | "URI";
-export type GoogleCloudApihubV1AttributeDefinitionTypeEnum =
-  | "DEFINITION_TYPE_UNSPECIFIED"
-  | "SYSTEM_DEFINED"
-  | "USER_DEFINED";
 /** An attribute in the API Hub. An attribute is a name value pair which can be attached to different resources in the API hub based on the scope of the attribute. Attributes can either be pre-defined by the API Hub or created by users. */
 export interface GoogleCloudApihubV1Attribute {
   /** Output only. When mandatory is true, the attribute is mandatory for the resource specified in the scope. Only System defined attributes can be mandatory. */
   mandatory?: boolean | undefined;
-  /** Optional. The list of allowed values when the attribute value is of type enum. This is required when the data_type of the attribute is ENUM. The maximum number of allowed values of an attribute will be 1000. */
-  allowedValues?: GoogleCloudApihubV1AllowedValueList | undefined;
+  /** Identifier. The name of the attribute in the API Hub. Format: `projects/{project}/locations/{location}/attributes/{attribute}` */
+  name?: string | undefined;
+  /** Output only. The time at which the attribute was last updated. */
+  updateTime?: string | undefined;
   /** Required. The display name of the attribute. */
   displayName?: string | undefined;
+  /** Required. The type of the data of the attribute. */
+  dataType?: GoogleCloudApihubV1AttributeDataTypeEnum | (string & {}) | undefined;
+  /** Optional. The list of allowed values when the attribute value is of type enum. This is required when the data_type of the attribute is ENUM. The maximum number of allowed values of an attribute will be 1000. */
+  allowedValues?: GoogleCloudApihubV1AllowedValueList | undefined;
+  /** Optional. The maximum number of values that the attribute can have when associated with an API Hub resource. Cardinality 1 would represent a single-valued attribute. It must not be less than 1 or greater than 20. If not specified, the cardinality would be set to 1 by default and represent a single-valued attribute. */
+  cardinality?: number | undefined;
+  /** Output only. The definition type of the attribute. */
+  definitionType?: GoogleCloudApihubV1AttributeDefinitionTypeEnum | (string & {}) | undefined;
   /** Output only. The time at which the attribute was created. */
   createTime?: string | undefined;
   /** Required. The scope of the attribute. It represents the resource in the API Hub to which the attribute can be linked. */
   scope?: GoogleCloudApihubV1AttributeScopeEnum | (string & {}) | undefined;
-  /** Required. The type of the data of the attribute. */
-  dataType?: GoogleCloudApihubV1AttributeDataTypeEnum | (string & {}) | undefined;
-  /** Optional. The maximum number of values that the attribute can have when associated with an API Hub resource. Cardinality 1 would represent a single-valued attribute. It must not be less than 1 or greater than 20. If not specified, the cardinality would be set to 1 by default and represent a single-valued attribute. */
-  cardinality?: number | undefined;
-  /** Output only. The time at which the attribute was last updated. */
-  updateTime?: string | undefined;
   /** Optional. The description of the attribute. */
   description?: string | undefined;
-  /** Identifier. The name of the attribute in the API Hub. Format: `projects/{project}/locations/{location}/attributes/{attribute}` */
-  name?: string | undefined;
-  /** Output only. The definition type of the attribute. */
-  definitionType?: GoogleCloudApihubV1AttributeDefinitionTypeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsAttributesRequest extends GoogleCloudApihubV1Attribute {
   /** Optional. The ID to use for the attribute, which will become the final component of the attribute's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another attribute resource in the API hub. * If not provided, a system generated id will be used. This value should be 4-500 characters, and valid characters are /a-z[0-9]-_/. */
@@ -868,16 +868,16 @@ export interface CreateProjectsLocationsAttributesRequest extends GoogleCloudApi
   /** Required. The parent resource for Attribute. Format: `projects/{project}/locations/{location}` */
   parent: string;
 }
-export type GoogleCloudApihubV1CurationLastExecutionErrorCodeEnum =
-  | "ERROR_CODE_UNSPECIFIED"
-  | "INTERNAL_ERROR"
-  | "UNAUTHORIZED";
+export type GoogleCloudApihubV1CurationLastExecutionStateEnum =
+  | "LAST_EXECUTION_STATE_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "FAILED";
 /** The details of the Application Integration endpoint to be triggered for curation. */
 export interface GoogleCloudApihubV1ApplicationIntegrationEndpointDetails {
-  /** Required. The endpoint URI should be a valid REST URI for triggering an Application Integration. Format: `https://integrations.googleapis.com/v1/{name=projects/*\/locations/*\/integrations/*}:execute` or `https://{location}-integrations.googleapis.com/v1/{name=projects/*\/locations/*\/integrations/*}:execute` */
-  uri?: string | undefined;
   /** Required. The API trigger ID of the Application Integration workflow. */
   triggerId?: string | undefined;
+  /** Required. The endpoint URI should be a valid REST URI for triggering an Application Integration. Format: `https://integrations.googleapis.com/v1/{name=projects/*\/locations/*\/integrations/*}:execute` or `https://{location}-integrations.googleapis.com/v1/{name=projects/*\/locations/*\/integrations/*}:execute` */
+  uri?: string | undefined;
 }
 /** The endpoint to be triggered for curation. The endpoint will be invoked with a request payload containing ApiMetadata. Response should contain curated data in the form of ApiMetadata. */
 export interface GoogleCloudApihubV1Endpoint {
@@ -886,10 +886,10 @@ export interface GoogleCloudApihubV1Endpoint {
     | GoogleCloudApihubV1ApplicationIntegrationEndpointDetails
     | undefined;
 }
-export type GoogleCloudApihubV1CurationLastExecutionStateEnum =
-  | "LAST_EXECUTION_STATE_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "FAILED";
+export type GoogleCloudApihubV1CurationLastExecutionErrorCodeEnum =
+  | "ERROR_CODE_UNSPECIFIED"
+  | "INTERNAL_ERROR"
+  | "UNAUTHORIZED";
 /** The plugin instance and associated action that is using the curation. */
 export interface GoogleCloudApihubV1PluginInstanceActionID {
   /** Output only. Plugin instance that is using the curation. Format is `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
@@ -901,32 +901,32 @@ export type GoogleCloudApihubV1PluginInstanceActionIDList =
   Array<GoogleCloudApihubV1PluginInstanceActionID>;
 /** A curation resource in the API Hub. */
 export interface GoogleCloudApihubV1Curation {
-  /** Optional. The description of the curation. */
-  description?: string | undefined;
-  /** Output only. The error code of the last execution of the curation. The error code is populated only when the last execution state is failed. */
-  lastExecutionErrorCode?:
-    | GoogleCloudApihubV1CurationLastExecutionErrorCodeEnum
-    | (string & {})
-    | undefined;
-  /** Required. The endpoint to be triggered for curation. */
-  endpoint?: GoogleCloudApihubV1Endpoint | undefined;
-  /** Output only. The time at which the curation was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The last execution state of the curation. */
   lastExecutionState?:
     | GoogleCloudApihubV1CurationLastExecutionStateEnum
     | (string & {})
     | undefined;
-  /** Output only. Error message describing the failure, if any, during the last execution of the curation. */
-  lastExecutionErrorMessage?: string | undefined;
-  /** Output only. The plugin instances and associated actions that are using the curation. Note: A particular curation could be used by multiple plugin instances or multiple actions in a plugin instance. */
-  pluginInstanceActions?: GoogleCloudApihubV1PluginInstanceActionIDList | undefined;
   /** Required. The display name of the curation. */
   displayName?: string | undefined;
-  /** Output only. The time at which the curation was created. */
-  createTime?: string | undefined;
+  /** Output only. The time at which the curation was last updated. */
+  updateTime?: string | undefined;
+  /** Required. The endpoint to be triggered for curation. */
+  endpoint?: GoogleCloudApihubV1Endpoint | undefined;
+  /** Output only. The error code of the last execution of the curation. The error code is populated only when the last execution state is failed. */
+  lastExecutionErrorCode?:
+    | GoogleCloudApihubV1CurationLastExecutionErrorCodeEnum
+    | (string & {})
+    | undefined;
   /** Identifier. The name of the curation. Format: `projects/{project}/locations/{location}/curations/{curation}` */
   name?: string | undefined;
+  /** Optional. The description of the curation. */
+  description?: string | undefined;
+  /** Output only. Error message describing the failure, if any, during the last execution of the curation. */
+  lastExecutionErrorMessage?: string | undefined;
+  /** Output only. The time at which the curation was created. */
+  createTime?: string | undefined;
+  /** Output only. The plugin instances and associated actions that are using the curation. Note: A particular curation could be used by multiple plugin instances or multiple actions in a plugin instance. */
+  pluginInstanceActions?: GoogleCloudApihubV1PluginInstanceActionIDList | undefined;
 }
 export interface CreateProjectsLocationsCurationsRequest extends GoogleCloudApihubV1Curation {
   /** Required. The parent resource for the curation resource. Format: `projects/{project}/locations/{location}` */
@@ -945,9 +945,7 @@ export interface GoogleCloudApihubV1DependencyErrorDetail {
   /** Optional. Timestamp at which the error was found. */
   errorTime?: string | undefined;
 }
-export type GoogleCloudApihubV1DependencyDiscoveryModeEnum =
-  | "DISCOVERY_MODE_UNSPECIFIED"
-  | "MANUAL";
+export type GoogleCloudApihubV1DependencyStateEnum = "STATE_UNSPECIFIED" | "PROPOSED" | "VALIDATED";
 /** Reference to an entity participating in a dependency. */
 export interface GoogleCloudApihubV1DependencyEntityReference {
   /** The resource name of an external API in the API Hub. Format: `projects/{project}/locations/{location}/externalApis/{external_api}` */
@@ -957,29 +955,31 @@ export interface GoogleCloudApihubV1DependencyEntityReference {
   /** The resource name of an operation in the API Hub. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}` */
   operationResourceName?: string | undefined;
 }
-export type GoogleCloudApihubV1DependencyStateEnum = "STATE_UNSPECIFIED" | "PROPOSED" | "VALIDATED";
+export type GoogleCloudApihubV1DependencyDiscoveryModeEnum =
+  | "DISCOVERY_MODE_UNSPECIFIED"
+  | "MANUAL";
 /** A dependency resource defined in the API hub describes a dependency directed from a consumer to a supplier entity. A dependency can be defined between two Operations or between an Operation and External API. */
 export interface GoogleCloudApihubV1Dependency {
   /** Optional. Human readable description corresponding of the dependency. */
   description?: string | undefined;
   /** Output only. Error details of a dependency if the system has detected it internally. */
   errorDetail?: GoogleCloudApihubV1DependencyErrorDetail | undefined;
-  /** Output only. The time at which the dependency was created. */
-  createTime?: string | undefined;
-  /** Output only. Discovery mode of the dependency. */
-  discoveryMode?: GoogleCloudApihubV1DependencyDiscoveryModeEnum | (string & {}) | undefined;
-  /** Identifier. The name of the dependency in the API Hub. Format: `projects/{project}/locations/{location}/dependencies/{dependency}` */
-  name?: string | undefined;
-  /** Output only. The time at which the dependency was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. The list of user defined attributes associated with the dependency resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
-  /** Required. Immutable. The entity acting as the supplier in the dependency. */
-  supplier?: GoogleCloudApihubV1DependencyEntityReference | undefined;
-  /** Required. Immutable. The entity acting as the consumer in the dependency. */
-  consumer?: GoogleCloudApihubV1DependencyEntityReference | undefined;
   /** Output only. State of the dependency. */
   state?: GoogleCloudApihubV1DependencyStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. The entity acting as the supplier in the dependency. */
+  supplier?: GoogleCloudApihubV1DependencyEntityReference | undefined;
+  /** Output only. The time at which the dependency was last updated. */
+  updateTime?: string | undefined;
+  /** Identifier. The name of the dependency in the API Hub. Format: `projects/{project}/locations/{location}/dependencies/{dependency}` */
+  name?: string | undefined;
+  /** Required. Immutable. The entity acting as the consumer in the dependency. */
+  consumer?: GoogleCloudApihubV1DependencyEntityReference | undefined;
+  /** Optional. The list of user defined attributes associated with the dependency resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Output only. Discovery mode of the dependency. */
+  discoveryMode?: GoogleCloudApihubV1DependencyDiscoveryModeEnum | (string & {}) | undefined;
+  /** Output only. The time at which the dependency was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDependenciesRequest extends GoogleCloudApihubV1Dependency {
   /** Required. The parent resource for the dependency resource. Format: `projects/{project}/locations/{location}` */
@@ -988,46 +988,46 @@ export interface CreateProjectsLocationsDependenciesRequest extends GoogleCloudA
   dependencyId?: string | undefined;
 }
 export interface CreateProjectsLocationsDeploymentsRequest extends GoogleCloudApihubV1Deployment {
-  /** Optional. The ID to use for the deployment resource, which will become the final component of the deployment's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another deployment resource in the API hub. * If not provided, a system generated id will be used. This value should be 4-500 characters, and valid characters are /a-z[0-9]-_/. */
-  deploymentId?: string | undefined;
   /** Required. The parent resource for the deployment resource. Format: `projects/{project}/locations/{location}` */
   parent: string;
+  /** Optional. The ID to use for the deployment resource, which will become the final component of the deployment's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another deployment resource in the API hub. * If not provided, a system generated id will be used. This value should be 4-500 characters, and valid characters are /a-z[0-9]-_/. */
+  deploymentId?: string | undefined;
 }
 /** An external API represents an API being provided by external sources. This can be used to model third-party APIs and can be used to define dependencies. */
 export interface GoogleCloudApihubV1ExternalApi {
+  /** Optional. The list of user defined attributes associated with the Version resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
+  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Optional. List of endpoints on which this API is accessible. */
+  endpoints?: StringList | undefined;
+  /** Identifier. Format: `projects/{project}/locations/{location}/externalApi/{externalApi}`. */
+  name?: string | undefined;
+  /** Output only. Creation timestamp. */
+  createTime?: string | undefined;
   /** Optional. Description of the external API. Max length is 500000 characters (Unicode Code Points). */
   description?: string | undefined;
   /** Optional. Documentation of the external API. */
   documentation?: GoogleCloudApihubV1Documentation | undefined;
-  /** Output only. Creation timestamp. */
-  createTime?: string | undefined;
-  /** Identifier. Format: `projects/{project}/locations/{location}/externalApi/{externalApi}`. */
-  name?: string | undefined;
-  /** Optional. The list of user defined attributes associated with the Version resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
-  attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Optional. List of paths served by this API. */
+  paths?: StringList | undefined;
   /** Output only. Last update timestamp. */
   updateTime?: string | undefined;
   /** Required. Display name of the external API. Max length is 500 characters (Unicode Code Points). */
   displayName?: string | undefined;
-  /** Optional. List of endpoints on which this API is accessible. */
-  endpoints?: StringList | undefined;
-  /** Optional. List of paths served by this API. */
-  paths?: StringList | undefined;
 }
 export interface CreateProjectsLocationsExternalApisRequest extends GoogleCloudApihubV1ExternalApi {
-  /** Required. The parent resource for the External API resource. Format: `projects/{project}/locations/{location}` */
-  parent: string;
   /** Optional. The ID to use for the External API resource, which will become the final component of the External API's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another External API resource in the API hub. * If not provided, a system generated id will be used. This value should be 4-500 characters, and valid characters are /a-z[0-9]-_/. */
   externalApiId?: string | undefined;
+  /** Required. The parent resource for the External API resource. Format: `projects/{project}/locations/{location}` */
+  parent: string;
 }
 /** Host project registration refers to the registration of a Google cloud project with Api Hub as a host project. This is the project where Api Hub is provisioned. It acts as the consumer project for the Api Hub instance provisioned. Multiple runtime projects can be attached to the host project and these attachments define the scope of Api Hub. */
 export interface GoogleCloudApihubV1HostProjectRegistration {
-  /** Identifier. The name of the host project registration. Format: "projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registration}". */
-  name?: string | undefined;
   /** Output only. The time at which the host project registration was created. */
   createTime?: string | undefined;
   /** Required. Immutable. Google cloud project name in the format: "projects/abc" or "projects/123". As input, project name with either project id or number are accepted. As output, this field will contain project number. */
   gcpProject?: string | undefined;
+  /** Identifier. The name of the host project registration. Format: "projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registration}". */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsHostProjectRegistrationsRequest extends GoogleCloudApihubV1HostProjectRegistration {
   /** Required. The parent resource for the host project. Format: `projects/{project}/locations/{location}` */
@@ -1039,11 +1039,25 @@ export type GoogleCloudApihubV1PluginPluginCategoryEnum =
   | "PLUGIN_CATEGORY_UNSPECIFIED"
   | "API_GATEWAY"
   | "API_PRODUCER";
-/** The information related to the service implemented by the plugin developer, used to invoke the plugin's functionality. */
-export interface GoogleCloudApihubV1HostingService {
-  /** Optional. The URI of the service implemented by the plugin developer, used to invoke the plugin's functionality. This information is only required for user defined plugins. */
-  serviceUri?: string | undefined;
+export type GoogleCloudApihubV1PluginStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type GoogleCloudApihubV1PluginActionConfigTriggerModeEnum =
+  | "TRIGGER_MODE_UNSPECIFIED"
+  | "API_HUB_ON_DEMAND_TRIGGER"
+  | "API_HUB_SCHEDULE_TRIGGER"
+  | "NON_API_HUB_MANAGED";
+/** PluginActionConfig represents the configuration of an action supported by a plugin. */
+export interface GoogleCloudApihubV1PluginActionConfig {
+  /** Required. The trigger mode supported by the action. */
+  triggerMode?: GoogleCloudApihubV1PluginActionConfigTriggerModeEnum | (string & {}) | undefined;
+  /** Required. The id of the action. */
+  id?: string | undefined;
+  /** Required. The display name of the action. */
+  displayName?: string | undefined;
+  /** Required. The description of the operation performed by the action. */
+  description?: string | undefined;
 }
+export type GoogleCloudApihubV1PluginActionConfigList =
+  Array<GoogleCloudApihubV1PluginActionConfig>;
 export type GoogleCloudApihubV1PluginGatewayTypeEnum =
   | "GATEWAY_TYPE_UNSPECIFIED"
   | "APIGEE_X_AND_HYBRID"
@@ -1055,43 +1069,14 @@ export type GoogleCloudApihubV1PluginGatewayTypeEnum =
   | "OTHERS"
   | "AWS_API_GATEWAY"
   | "AZURE_API_MANAGEMENT";
-export type GoogleCloudApihubV1PluginStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
-export type GoogleCloudApihubV1PluginOwnershipTypeEnum =
-  | "OWNERSHIP_TYPE_UNSPECIFIED"
-  | "SYSTEM_OWNED"
-  | "USER_OWNED";
-/** Config for Google service account authentication. */
-export interface GoogleCloudApihubV1GoogleServiceAccountConfig {
-  /** Required. The service account to be used for authenticating request. The `iam.serviceAccounts.getAccessToken` permission should be granted on this service account to the impersonator service account. */
-  serviceAccount?: string | undefined;
-}
-export type GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnum =
-  | "AUTH_TYPE_UNSPECIFIED"
-  | "NO_AUTH"
-  | "GOOGLE_SERVICE_ACCOUNT"
-  | "USER_PASSWORD"
-  | "API_KEY"
-  | "OAUTH2_CLIENT_CREDENTIALS";
-export type GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnumList = Array<
-  GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnum | (string & {})
->;
-/** AuthConfigTemplate represents the authentication template for a plugin. */
-export interface GoogleCloudApihubV1AuthConfigTemplate {
-  /** Optional. The service account of the plugin hosting service. This service account should be granted the required permissions on the Auth Config parameters provided while creating the plugin instances corresponding to this plugin. For example, if the plugin instance auth config requires a secret manager secret, the service account should be granted the secretmanager.versions.access permission on the corresponding secret, if the plugin instance auth config contains a service account, the service account should be granted the iam.serviceAccounts.getAccessToken permission on the corresponding service account. */
-  serviceAccount?: GoogleCloudApihubV1GoogleServiceAccountConfig | undefined;
-  /** Required. The list of authentication types supported by the plugin. */
-  supportedAuthTypes?:
-    | GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnumList
-    | undefined;
-}
 /** ConfigValueOption represents an option for a config variable of type enum or multi select. */
 export interface GoogleCloudApihubV1ConfigValueOption {
+  /** Required. Id of the option. */
+  id?: string | undefined;
   /** Required. Display name of the option. */
   displayName?: string | undefined;
   /** Optional. Description of the option. */
   description?: string | undefined;
-  /** Required. Id of the option. */
-  id?: string | undefined;
 }
 export type GoogleCloudApihubV1ConfigValueOptionList = Array<GoogleCloudApihubV1ConfigValueOption>;
 export type GoogleCloudApihubV1ConfigVariableTemplateValueTypeEnum =
@@ -1106,142 +1091,99 @@ export type GoogleCloudApihubV1ConfigVariableTemplateValueTypeEnum =
   | "MULTI_INT";
 /** ConfigVariableTemplate represents a configuration variable template present in a Plugin Config. */
 export interface GoogleCloudApihubV1ConfigVariableTemplate {
-  /** Optional. Regular expression in RE2 syntax used for validating the `value` of a `ConfigVariable`. */
-  validationRegex?: string | undefined;
+  /** Optional. Multi select options. To be populated if `ValueType` is `MULTI_SELECT`. */
+  multiSelectOptions?: GoogleCloudApihubV1ConfigValueOptionList | undefined;
   /** Optional. Flag represents that this `ConfigVariable` must be provided for a PluginInstance. */
   required?: boolean | undefined;
   /** Optional. Description. */
   description?: string | undefined;
-  /** Optional. Enum options. To be populated if `ValueType` is `ENUM`. */
-  enumOptions?: GoogleCloudApihubV1ConfigValueOptionList | undefined;
-  /** Optional. Multi select options. To be populated if `ValueType` is `MULTI_SELECT`. */
-  multiSelectOptions?: GoogleCloudApihubV1ConfigValueOptionList | undefined;
-  /** Required. Type of the parameter: string, int, bool etc. */
-  valueType?: GoogleCloudApihubV1ConfigVariableTemplateValueTypeEnum | (string & {}) | undefined;
+  /** Optional. Regular expression in RE2 syntax used for validating the `value` of a `ConfigVariable`. */
+  validationRegex?: string | undefined;
   /** Required. ID of the config variable. Must be unique within the configuration. */
   id?: string | undefined;
+  /** Optional. Enum options. To be populated if `ValueType` is `ENUM`. */
+  enumOptions?: GoogleCloudApihubV1ConfigValueOptionList | undefined;
+  /** Required. Type of the parameter: string, int, bool etc. */
+  valueType?: GoogleCloudApihubV1ConfigVariableTemplateValueTypeEnum | (string & {}) | undefined;
 }
 export type GoogleCloudApihubV1ConfigVariableTemplateList =
   Array<GoogleCloudApihubV1ConfigVariableTemplate>;
-/** ConfigTemplate represents the configuration template for a plugin. */
-export interface GoogleCloudApihubV1ConfigTemplate {
-  /** Optional. The authentication template for the plugin. */
-  authConfigTemplate?: GoogleCloudApihubV1AuthConfigTemplate | undefined;
-  /** Optional. The list of additional configuration variables for the plugin's configuration. */
-  additionalConfigTemplate?: GoogleCloudApihubV1ConfigVariableTemplateList | undefined;
-}
-export type GoogleCloudApihubV1PluginActionConfigTriggerModeEnum =
-  | "TRIGGER_MODE_UNSPECIFIED"
-  | "API_HUB_ON_DEMAND_TRIGGER"
-  | "API_HUB_SCHEDULE_TRIGGER"
-  | "NON_API_HUB_MANAGED";
-/** PluginActionConfig represents the configuration of an action supported by a plugin. */
-export interface GoogleCloudApihubV1PluginActionConfig {
-  /** Required. The display name of the action. */
-  displayName?: string | undefined;
-  /** Required. The description of the operation performed by the action. */
-  description?: string | undefined;
-  /** Required. The trigger mode supported by the action. */
-  triggerMode?: GoogleCloudApihubV1PluginActionConfigTriggerModeEnum | (string & {}) | undefined;
-  /** Required. The id of the action. */
-  id?: string | undefined;
-}
-export type GoogleCloudApihubV1PluginActionConfigList =
-  Array<GoogleCloudApihubV1PluginActionConfig>;
-/** A plugin resource in the API Hub. */
-export interface GoogleCloudApihubV1Plugin {
-  /** Required. The display name of the plugin. Max length is 500 characters (Unicode code points). */
-  displayName?: string | undefined;
-  /** Output only. Timestamp indicating when the plugin was created. */
-  createTime?: string | undefined;
-  /** Optional. The category of the plugin, identifying its primary category or purpose. This field is required for all plugins. */
-  pluginCategory?: GoogleCloudApihubV1PluginPluginCategoryEnum | (string & {}) | undefined;
-  /** Identifier. The name of the plugin. Format: `projects/{project}/locations/{location}/plugins/{plugin}` */
-  name?: string | undefined;
-  /** Optional. This field is optional. It is used to notify the plugin hosting service for any lifecycle changes of the plugin instance and trigger execution of plugin instance actions in case of API hub managed actions. This field should be provided if the plugin instance lifecycle of the developed plugin needs to be managed from API hub. Also, in this case the plugin hosting service interface needs to be implemented. This field should not be provided if the plugin wants to manage plugin instance lifecycle events outside of hub interface and use plugin framework for only registering of plugin and plugin instances to capture the source of data into hub. Note, in this case the plugin hosting service interface is not required to be implemented. Also, the plugin instance lifecycle actions will be disabled from API hub's UI. */
-  hostingService?: GoogleCloudApihubV1HostingService | undefined;
-  /** Optional. The type of the gateway. */
-  gatewayType?: GoogleCloudApihubV1PluginGatewayTypeEnum | (string & {}) | undefined;
-  /** Output only. Represents the state of the plugin. Note this field will not be set for plugins developed via plugin framework as the state will be managed at plugin instance level. */
-  state?: GoogleCloudApihubV1PluginStateEnum | (string & {}) | undefined;
-  /** Output only. The type of the plugin, indicating whether it is 'SYSTEM_OWNED' or 'USER_OWNED'. */
-  ownershipType?: GoogleCloudApihubV1PluginOwnershipTypeEnum | (string & {}) | undefined;
-  /** Output only. Timestamp indicating when the plugin was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. The documentation of the plugin, that explains how to set up and use the plugin. */
-  documentation?: GoogleCloudApihubV1Documentation | undefined;
-  /** Optional. The plugin description. Max length is 500000 characters (Unicode code points). */
-  description?: string | undefined;
-  /** Optional. The configuration template for the plugin. */
-  configTemplate?: GoogleCloudApihubV1ConfigTemplate | undefined;
-  /** Optional. The configuration of actions supported by the plugin. **REQUIRED**: This field must be provided when creating or updating a Plugin. The server will reject requests if this field is missing. */
-  actionsConfig?: GoogleCloudApihubV1PluginActionConfigList | undefined;
-  /** Optional. The type of the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-plugin-type` attribute. The number of allowed values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. Note this field is not required for plugins developed via plugin framework. */
-  type?: GoogleCloudApihubV1AttributeValues | undefined;
-}
-export interface CreateProjectsLocationsPluginsRequest extends GoogleCloudApihubV1Plugin {
-  /** Optional. The ID to use for the Plugin resource, which will become the final component of the Plugin's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another Plugin resource in the API hub instance. * If not provided, a system generated id will be used. This value should be 4-63 characters, overall resource name which will be of format `projects/{project}/locations/{location}/plugins/{plugin}`, its length is limited to 1000 characters and valid characters are /a-z[0-9]-_/. */
-  pluginId?: string | undefined;
-  /** Required. The parent resource where this plugin will be created. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
-}
-export type GoogleCloudApihubV1ApiKeyConfigHttpElementLocationEnum =
-  | "HTTP_ELEMENT_LOCATION_UNSPECIFIED"
-  | "QUERY"
-  | "HEADER"
-  | "PATH"
-  | "BODY"
-  | "COOKIE";
-/** Secret provides a reference to entries in Secret Manager. */
-export interface GoogleCloudApihubV1Secret {
-  /** Required. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
-  secretVersion?: string | undefined;
-}
-/** Config for authentication with API key. */
-export interface GoogleCloudApihubV1ApiKeyConfig {
-  /** Required. The location of the API key. The default value is QUERY. */
-  httpElementLocation?:
-    | GoogleCloudApihubV1ApiKeyConfigHttpElementLocationEnum
-    | (string & {})
-    | undefined;
-  /** Required. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secrete}/versions/{version}`. The `secretmanager.versions.access` permission should be granted to the service account accessing the secret. */
-  apiKey?: GoogleCloudApihubV1Secret | undefined;
-  /** Required. The parameter name of the API key. E.g. If the API request is "https://example.com/act?api_key=", "api_key" would be the parameter name. */
-  name?: string | undefined;
-}
-/** Parameters to support Oauth 2.0 client credentials grant authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
-export interface GoogleCloudApihubV1Oauth2ClientCredentialsConfig {
-  /** Required. The client identifier. */
-  clientId?: string | undefined;
-  /** Required. Secret version reference containing the client secret. The `secretmanager.versions.access` permission should be granted to the service account accessing the secret. */
-  clientSecret?: GoogleCloudApihubV1Secret | undefined;
-}
-/** Parameters to support Username and Password Authentication. */
-export interface GoogleCloudApihubV1UserPasswordConfig {
-  /** Required. Username. */
-  username?: string | undefined;
-  /** Required. Secret version reference containing the password. The `secretmanager.versions.access` permission should be granted to the service account accessing the secret. */
-  password?: GoogleCloudApihubV1Secret | undefined;
-}
-export type GoogleCloudApihubV1AuthConfigAuthTypeEnum =
+export type GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnum =
   | "AUTH_TYPE_UNSPECIFIED"
   | "NO_AUTH"
   | "GOOGLE_SERVICE_ACCOUNT"
   | "USER_PASSWORD"
   | "API_KEY"
   | "OAUTH2_CLIENT_CREDENTIALS";
-/** AuthConfig represents the authentication information. */
-export interface GoogleCloudApihubV1AuthConfig {
-  /** Api Key Config. */
-  apiKeyConfig?: GoogleCloudApihubV1ApiKeyConfig | undefined;
-  /** Oauth2.0 Client Credentials. */
-  oauth2ClientCredentialsConfig?: GoogleCloudApihubV1Oauth2ClientCredentialsConfig | undefined;
-  /** User Password. */
-  userPasswordConfig?: GoogleCloudApihubV1UserPasswordConfig | undefined;
-  /** Required. The authentication type. */
-  authType?: GoogleCloudApihubV1AuthConfigAuthTypeEnum | (string & {}) | undefined;
-  /** Google Service Account. */
-  googleServiceAccountConfig?: GoogleCloudApihubV1GoogleServiceAccountConfig | undefined;
+export type GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnumList = Array<
+  GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnum | (string & {})
+>;
+/** Config for Google service account authentication. */
+export interface GoogleCloudApihubV1GoogleServiceAccountConfig {
+  /** Required. The service account to be used for authenticating request. The `iam.serviceAccounts.getAccessToken` permission should be granted on this service account to the impersonator service account. */
+  serviceAccount?: string | undefined;
+}
+/** AuthConfigTemplate represents the authentication template for a plugin. */
+export interface GoogleCloudApihubV1AuthConfigTemplate {
+  /** Required. The list of authentication types supported by the plugin. */
+  supportedAuthTypes?:
+    | GoogleCloudApihubV1AuthConfigTemplateSupportedAuthTypesItemEnumList
+    | undefined;
+  /** Optional. The service account of the plugin hosting service. This service account should be granted the required permissions on the Auth Config parameters provided while creating the plugin instances corresponding to this plugin. For example, if the plugin instance auth config requires a secret manager secret, the service account should be granted the secretmanager.versions.access permission on the corresponding secret, if the plugin instance auth config contains a service account, the service account should be granted the iam.serviceAccounts.getAccessToken permission on the corresponding service account. */
+  serviceAccount?: GoogleCloudApihubV1GoogleServiceAccountConfig | undefined;
+}
+/** ConfigTemplate represents the configuration template for a plugin. */
+export interface GoogleCloudApihubV1ConfigTemplate {
+  /** Optional. The list of additional configuration variables for the plugin's configuration. */
+  additionalConfigTemplate?: GoogleCloudApihubV1ConfigVariableTemplateList | undefined;
+  /** Optional. The authentication template for the plugin. */
+  authConfigTemplate?: GoogleCloudApihubV1AuthConfigTemplate | undefined;
+}
+/** The information related to the service implemented by the plugin developer, used to invoke the plugin's functionality. */
+export interface GoogleCloudApihubV1HostingService {
+  /** Optional. The URI of the service implemented by the plugin developer, used to invoke the plugin's functionality. This information is only required for user defined plugins. */
+  serviceUri?: string | undefined;
+}
+export type GoogleCloudApihubV1PluginOwnershipTypeEnum =
+  | "OWNERSHIP_TYPE_UNSPECIFIED"
+  | "SYSTEM_OWNED"
+  | "USER_OWNED";
+/** A plugin resource in the API Hub. */
+export interface GoogleCloudApihubV1Plugin {
+  /** Optional. The category of the plugin, identifying its primary category or purpose. This field is required for all plugins. */
+  pluginCategory?: GoogleCloudApihubV1PluginPluginCategoryEnum | (string & {}) | undefined;
+  /** Output only. Represents the state of the plugin. Note this field will not be set for plugins developed via plugin framework as the state will be managed at plugin instance level. */
+  state?: GoogleCloudApihubV1PluginStateEnum | (string & {}) | undefined;
+  /** Optional. The configuration of actions supported by the plugin. **REQUIRED**: This field must be provided when creating or updating a Plugin. The server will reject requests if this field is missing. */
+  actionsConfig?: GoogleCloudApihubV1PluginActionConfigList | undefined;
+  /** Required. The display name of the plugin. Max length is 500 characters (Unicode code points). */
+  displayName?: string | undefined;
+  /** Optional. The type of the API. This maps to the following system defined attribute: `projects/{project}/locations/{location}/attributes/system-plugin-type` attribute. The number of allowed values for this attribute will be based on the cardinality of the attribute. The same can be retrieved via GetAttribute API. All values should be from the list of allowed values defined for the attribute. Note this field is not required for plugins developed via plugin framework. */
+  type?: GoogleCloudApihubV1AttributeValues | undefined;
+  /** Identifier. The name of the plugin. Format: `projects/{project}/locations/{location}/plugins/{plugin}` */
+  name?: string | undefined;
+  /** Optional. The plugin description. Max length is 500000 characters (Unicode code points). */
+  description?: string | undefined;
+  /** Optional. The type of the gateway. */
+  gatewayType?: GoogleCloudApihubV1PluginGatewayTypeEnum | (string & {}) | undefined;
+  /** Optional. The configuration template for the plugin. */
+  configTemplate?: GoogleCloudApihubV1ConfigTemplate | undefined;
+  /** Output only. Timestamp indicating when the plugin was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. This field is optional. It is used to notify the plugin hosting service for any lifecycle changes of the plugin instance and trigger execution of plugin instance actions in case of API hub managed actions. This field should be provided if the plugin instance lifecycle of the developed plugin needs to be managed from API hub. Also, in this case the plugin hosting service interface needs to be implemented. This field should not be provided if the plugin wants to manage plugin instance lifecycle events outside of hub interface and use plugin framework for only registering of plugin and plugin instances to capture the source of data into hub. Note, in this case the plugin hosting service interface is not required to be implemented. Also, the plugin instance lifecycle actions will be disabled from API hub's UI. */
+  hostingService?: GoogleCloudApihubV1HostingService | undefined;
+  /** Optional. The documentation of the plugin, that explains how to set up and use the plugin. */
+  documentation?: GoogleCloudApihubV1Documentation | undefined;
+  /** Output only. Timestamp indicating when the plugin was created. */
+  createTime?: string | undefined;
+  /** Output only. The type of the plugin, indicating whether it is 'SYSTEM_OWNED' or 'USER_OWNED'. */
+  ownershipType?: GoogleCloudApihubV1PluginOwnershipTypeEnum | (string & {}) | undefined;
+}
+export interface CreateProjectsLocationsPluginsRequest extends GoogleCloudApihubV1Plugin {
+  /** Required. The parent resource where this plugin will be created. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Optional. The ID to use for the Plugin resource, which will become the final component of the Plugin's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another Plugin resource in the API hub instance. * If not provided, a system generated id will be used. This value should be 4-63 characters, overall resource name which will be of format `projects/{project}/locations/{location}/plugins/{plugin}`, its length is limited to 1000 characters and valid characters are /a-z[0-9]-_/. */
+  pluginId?: string | undefined;
 }
 export type GoogleCloudApihubV1LastExecutionResultEnum =
   | "RESULT_UNSPECIFIED"
@@ -1251,14 +1193,14 @@ export type GoogleCloudApihubV1LastExecutionResultEnum =
 export interface GoogleCloudApihubV1LastExecution {
   /** Output only. Error message describing the failure, if any, during the last execution. */
   errorMessage?: string | undefined;
-  /** Output only. The result metadata of the last execution of the plugin instance. This will be a string representation of a JSON object and will be available on successful execution. */
-  resultMetadata?: string | undefined;
-  /** Output only. The last execution end time of the plugin instance. */
-  endTime?: string | undefined;
   /** Output only. The last execution start time of the plugin instance. */
   startTime?: string | undefined;
+  /** Output only. The result metadata of the last execution of the plugin instance. This will be a string representation of a JSON object and will be available on successful execution. */
+  resultMetadata?: string | undefined;
   /** Output only. The result of the last execution of the plugin instance. */
   result?: GoogleCloudApihubV1LastExecutionResultEnum | (string & {}) | undefined;
+  /** Output only. The last execution end time of the plugin instance. */
+  endTime?: string | undefined;
 }
 export type GoogleCloudApihubV1ExecutionStatusCurrentExecutionStateEnum =
   | "CURRENT_EXECUTION_STATE_UNSPECIFIED"
@@ -1273,6 +1215,22 @@ export interface GoogleCloudApihubV1ExecutionStatus {
     | GoogleCloudApihubV1ExecutionStatusCurrentExecutionStateEnum
     | (string & {})
     | undefined;
+}
+/** Custom curation information for this plugin instance. */
+export interface GoogleCloudApihubV1CustomCuration {
+  /** Required. The unique name of the curation resource. This will be the name of the curation resource in the format: `projects/{project}/locations/{location}/curations/{curation}` */
+  curation?: string | undefined;
+}
+export type GoogleCloudApihubV1CurationConfigCurationTypeEnum =
+  | "CURATION_TYPE_UNSPECIFIED"
+  | "DEFAULT_CURATION_FOR_API_METADATA"
+  | "CUSTOM_CURATION_FOR_API_METADATA";
+/** The curation information for this plugin instance. */
+export interface GoogleCloudApihubV1CurationConfig {
+  /** Optional. Custom curation information for this plugin instance. */
+  customCuration?: GoogleCloudApihubV1CustomCuration | undefined;
+  /** Required. The curation type for this plugin instance. */
+  curationType?: GoogleCloudApihubV1CurationConfigCurationTypeEnum | (string & {}) | undefined;
 }
 export type GoogleCloudApihubV1ResourceConfigActionTypeEnum =
   | "ACTION_TYPE_UNSPECIFIED"
@@ -1292,36 +1250,20 @@ export type GoogleCloudApihubV1PluginInstanceActionStateEnum =
   | "ENABLING"
   | "DISABLING"
   | "ERROR";
-export type GoogleCloudApihubV1CurationConfigCurationTypeEnum =
-  | "CURATION_TYPE_UNSPECIFIED"
-  | "DEFAULT_CURATION_FOR_API_METADATA"
-  | "CUSTOM_CURATION_FOR_API_METADATA";
-/** Custom curation information for this plugin instance. */
-export interface GoogleCloudApihubV1CustomCuration {
-  /** Required. The unique name of the curation resource. This will be the name of the curation resource in the format: `projects/{project}/locations/{location}/curations/{curation}` */
-  curation?: string | undefined;
-}
-/** The curation information for this plugin instance. */
-export interface GoogleCloudApihubV1CurationConfig {
-  /** Required. The curation type for this plugin instance. */
-  curationType?: GoogleCloudApihubV1CurationConfigCurationTypeEnum | (string & {}) | undefined;
-  /** Optional. Custom curation information for this plugin instance. */
-  customCuration?: GoogleCloudApihubV1CustomCuration | undefined;
-}
 /** PluginInstanceAction represents an action which can be executed in the plugin instance. */
 export interface GoogleCloudApihubV1PluginInstanceAction {
   /** Optional. The execution information for the plugin instance action done corresponding to an API hub instance. */
   hubInstanceAction?: GoogleCloudApihubV1ExecutionStatus | undefined;
-  /** Output only. The configuration of resources created for a given plugin instance action. Note these will be returned only in case of non-Google Cloud plugins like OPDK. */
-  resourceConfig?: GoogleCloudApihubV1ResourceConfig | undefined;
   /** Required. This should map to one of the action id specified in actions_config in the plugin. */
   actionId?: string | undefined;
+  /** Optional. This configuration should be provided if the plugin action is publishing data to API hub curate layer. */
+  curationConfig?: GoogleCloudApihubV1CurationConfig | undefined;
+  /** Output only. The configuration of resources created for a given plugin instance action. Note these will be returned only in case of non-Google Cloud plugins like OPDK. */
+  resourceConfig?: GoogleCloudApihubV1ResourceConfig | undefined;
   /** Optional. The schedule for this plugin instance action. This can only be set if the plugin supports API_HUB_SCHEDULE_TRIGGER mode for this action. */
   scheduleCronExpression?: string | undefined;
   /** Output only. The current state of the plugin action in the plugin instance. */
   state?: GoogleCloudApihubV1PluginInstanceActionStateEnum | (string & {}) | undefined;
-  /** Optional. This configuration should be provided if the plugin action is publishing data to API hub curate layer. */
-  curationConfig?: GoogleCloudApihubV1CurationConfig | undefined;
   /** Optional. The service account used to publish data. Note, the service account will only be accepted for non-Google Cloud plugins like OPDK. */
   serviceAccount?: string | undefined;
   /** Optional. The time zone for the schedule cron expression. If not provided, UTC will be used. */
@@ -1329,14 +1271,11 @@ export interface GoogleCloudApihubV1PluginInstanceAction {
 }
 export type GoogleCloudApihubV1PluginInstanceActionList =
   Array<GoogleCloudApihubV1PluginInstanceAction>;
-export type GoogleCloudApihubV1PluginInstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "APPLYING_CONFIG"
-  | "ERROR"
-  | "FAILED"
-  | "DELETING";
+/** Secret provides a reference to entries in Secret Manager. */
+export interface GoogleCloudApihubV1Secret {
+  /** Required. The resource name of the secret version in the format, format as: `projects/*\/secrets/*\/versions/*`. */
+  secretVersion?: string | undefined;
+}
 /** The config variable value of data type multi string. */
 export interface GoogleCloudApihubV1MultiStringValues {
   /** Optional. The config variable value of data type multi string. */
@@ -1355,36 +1294,97 @@ export interface GoogleCloudApihubV1MultiSelectValues {
 }
 /** ConfigVariable represents a additional configuration variable present in a PluginInstance Config or AuthConfig, based on a ConfigVariableTemplate. */
 export interface GoogleCloudApihubV1ConfigVariable {
-  /** Optional. The config variable value in case of config variable of type string. */
-  stringValue?: string | undefined;
-  /** Optional. The config variable value in case of config variable of type multi string. */
-  multiStringValues?: GoogleCloudApihubV1MultiStringValues | undefined;
-  /** Optional. The config variable value in case of config variable of type enum. */
-  enumValue?: GoogleCloudApihubV1ConfigValueOption | undefined;
-  /** Optional. The config variable value in case of config variable of type multi integer. */
-  multiIntValues?: GoogleCloudApihubV1MultiIntValues | undefined;
-  /** Optional. The config variable value in case of config variable of type multi select. */
-  multiSelectValues?: GoogleCloudApihubV1MultiSelectValues | undefined;
-  /** Optional. The config variable value in case of config variable of type boolean. */
-  boolValue?: boolean | undefined;
-  /** Optional. The config variable value in case of config variable of type integer. */
-  intValue?: string | undefined;
   /** Output only. Key will be the id to uniquely identify the config variable. */
   key?: string | undefined;
   /** Optional. The config variable value in case of config variable of type secret. */
   secretValue?: GoogleCloudApihubV1Secret | undefined;
+  /** Optional. The config variable value in case of config variable of type integer. */
+  intValue?: string | undefined;
+  /** Optional. The config variable value in case of config variable of type boolean. */
+  boolValue?: boolean | undefined;
+  /** Optional. The config variable value in case of config variable of type string. */
+  stringValue?: string | undefined;
+  /** Optional. The config variable value in case of config variable of type enum. */
+  enumValue?: GoogleCloudApihubV1ConfigValueOption | undefined;
+  /** Optional. The config variable value in case of config variable of type multi string. */
+  multiStringValues?: GoogleCloudApihubV1MultiStringValues | undefined;
+  /** Optional. The config variable value in case of config variable of type multi integer. */
+  multiIntValues?: GoogleCloudApihubV1MultiIntValues | undefined;
+  /** Optional. The config variable value in case of config variable of type multi select. */
+  multiSelectValues?: GoogleCloudApihubV1MultiSelectValues | undefined;
 }
 export type GoogleCloudApihubV1ConfigVariableMap = {
   [key: string]: GoogleCloudApihubV1ConfigVariable | undefined;
 };
+/** Parameters to support Username and Password Authentication. */
+export interface GoogleCloudApihubV1UserPasswordConfig {
+  /** Required. Secret version reference containing the password. The `secretmanager.versions.access` permission should be granted to the service account accessing the secret. */
+  password?: GoogleCloudApihubV1Secret | undefined;
+  /** Required. Username. */
+  username?: string | undefined;
+}
+/** Parameters to support Oauth 2.0 client credentials grant authentication. See https://tools.ietf.org/html/rfc6749#section-1.3.4 for more details. */
+export interface GoogleCloudApihubV1Oauth2ClientCredentialsConfig {
+  /** Required. Secret version reference containing the client secret. The `secretmanager.versions.access` permission should be granted to the service account accessing the secret. */
+  clientSecret?: GoogleCloudApihubV1Secret | undefined;
+  /** Required. The client identifier. */
+  clientId?: string | undefined;
+}
+export type GoogleCloudApihubV1AuthConfigAuthTypeEnum =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "NO_AUTH"
+  | "GOOGLE_SERVICE_ACCOUNT"
+  | "USER_PASSWORD"
+  | "API_KEY"
+  | "OAUTH2_CLIENT_CREDENTIALS";
+export type GoogleCloudApihubV1ApiKeyConfigHttpElementLocationEnum =
+  | "HTTP_ELEMENT_LOCATION_UNSPECIFIED"
+  | "QUERY"
+  | "HEADER"
+  | "PATH"
+  | "BODY"
+  | "COOKIE";
+/** Config for authentication with API key. */
+export interface GoogleCloudApihubV1ApiKeyConfig {
+  /** Required. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secrete}/versions/{version}`. The `secretmanager.versions.access` permission should be granted to the service account accessing the secret. */
+  apiKey?: GoogleCloudApihubV1Secret | undefined;
+  /** Required. The location of the API key. The default value is QUERY. */
+  httpElementLocation?:
+    | GoogleCloudApihubV1ApiKeyConfigHttpElementLocationEnum
+    | (string & {})
+    | undefined;
+  /** Required. The parameter name of the API key. E.g. If the API request is "https://example.com/act?api_key=", "api_key" would be the parameter name. */
+  name?: string | undefined;
+}
+/** AuthConfig represents the authentication information. */
+export interface GoogleCloudApihubV1AuthConfig {
+  /** User Password. */
+  userPasswordConfig?: GoogleCloudApihubV1UserPasswordConfig | undefined;
+  /** Google Service Account. */
+  googleServiceAccountConfig?: GoogleCloudApihubV1GoogleServiceAccountConfig | undefined;
+  /** Oauth2.0 Client Credentials. */
+  oauth2ClientCredentialsConfig?: GoogleCloudApihubV1Oauth2ClientCredentialsConfig | undefined;
+  /** Required. The authentication type. */
+  authType?: GoogleCloudApihubV1AuthConfigAuthTypeEnum | (string & {}) | undefined;
+  /** Api Key Config. */
+  apiKeyConfig?: GoogleCloudApihubV1ApiKeyConfig | undefined;
+}
+export type GoogleCloudApihubV1PluginInstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "APPLYING_CONFIG"
+  | "ERROR"
+  | "FAILED"
+  | "DELETING";
 /** Message representing the source environment details. */
 export interface GoogleCloudApihubV1SourceEnvironment {
-  /** Optional. The time at which the environment was created at the source. */
-  createTime?: string | undefined;
-  /** Required. The name of the environment at the source. This should map to Deployment. */
-  sourceEnvironment?: string | undefined;
   /** The location where additional information about source environments can be found. The location should be relative path of the environment manifest with respect to a plugin instance. */
   sourceEnvironmentUri?: string | undefined;
+  /** Required. The name of the environment at the source. This should map to Deployment. */
+  sourceEnvironment?: string | undefined;
+  /** Optional. The time at which the environment was created at the source. */
+  createTime?: string | undefined;
   /** Optional. The time at which the environment was last updated at the source. */
   updateTime?: string | undefined;
 }
@@ -1393,43 +1393,43 @@ export type GoogleCloudApihubV1SourceEnvironmentMap = {
 };
 /** Represents a plugin instance resource in the API Hub. A PluginInstance is a specific instance of a hub plugin with its own configuration, state, and execution details. */
 export interface GoogleCloudApihubV1PluginInstance {
-  /** Optional. The authentication information for this plugin instance. */
-  authConfig?: GoogleCloudApihubV1AuthConfig | undefined;
-  /** Output only. Timestamp indicating when the plugin instance was created. */
-  createTime?: string | undefined;
-  /** Identifier. The unique name of the plugin instance resource. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
-  name?: string | undefined;
-  /** Required. The action status for the plugin instance. */
-  actions?: GoogleCloudApihubV1PluginInstanceActionList | undefined;
-  /** Output only. Error message describing the failure, if any, during Create, Delete or ApplyConfig operation corresponding to the plugin instance.This field will only be populated if the plugin instance is in the ERROR or FAILED state. */
-  errorMessage?: string | undefined;
   /** Required. The display name for this plugin instance. Max length is 500 characters. */
   displayName?: string | undefined;
-  /** Output only. Timestamp indicating when the plugin instance was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. The source project id of the plugin instance. This will be the id of runtime project in case of Google Cloud based plugins and org id in case of non-Google Cloud based plugins. This field will be a required field for Google provided on-ramp plugins. */
-  sourceProjectId?: string | undefined;
-  /** Output only. The current state of the plugin instance (e.g., enabled, disabled, provisioning). */
-  state?: GoogleCloudApihubV1PluginInstanceStateEnum | (string & {}) | undefined;
+  /** Required. The action status for the plugin instance. */
+  actions?: GoogleCloudApihubV1PluginInstanceActionList | undefined;
+  /** Output only. Timestamp indicating when the plugin instance was created. */
+  createTime?: string | undefined;
+  /** Output only. Error message describing the failure, if any, during Create, Delete or ApplyConfig operation corresponding to the plugin instance.This field will only be populated if the plugin instance is in the ERROR or FAILED state. */
+  errorMessage?: string | undefined;
   /** Optional. The additional information for this plugin instance corresponding to the additional config template of the plugin. This information will be sent to plugin hosting service on each call to plugin hosted service. The key will be the config_variable_template.display_name to uniquely identify the config variable. */
   additionalConfig?: GoogleCloudApihubV1ConfigVariableMap | undefined;
+  /** Optional. The authentication information for this plugin instance. */
+  authConfig?: GoogleCloudApihubV1AuthConfig | undefined;
+  /** Optional. The source project id of the plugin instance. This will be the id of runtime project in case of Google Cloud based plugins and org id in case of non-Google Cloud based plugins. This field will be a required field for Google provided on-ramp plugins. */
+  sourceProjectId?: string | undefined;
+  /** Identifier. The unique name of the plugin instance resource. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
+  name?: string | undefined;
+  /** Output only. Timestamp indicating when the plugin instance was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The current state of the plugin instance (e.g., enabled, disabled, provisioning). */
+  state?: GoogleCloudApihubV1PluginInstanceStateEnum | (string & {}) | undefined;
   /** Optional. The source environment's config present in the gateway instance linked to the plugin instance. The key is the `source_environment` name from the SourceEnvironment message. */
   sourceEnvironmentsConfig?: GoogleCloudApihubV1SourceEnvironmentMap | undefined;
 }
 export interface CreateProjectsLocationsPluginsInstancesRequest extends GoogleCloudApihubV1PluginInstance {
-  /** Optional. The ID to use for the plugin instance, which will become the final component of the plugin instance's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another plugin instance in the plugin resource. * If not provided, a system generated id will be used. This value should be 4-63 characters, and valid characters are /a-z[0-9]-_/. */
-  pluginInstanceId?: string | undefined;
   /** Required. The parent of the plugin instance resource. Format: `projects/{project}/locations/{location}/plugins/{plugin}` */
   parent: string;
+  /** Optional. The ID to use for the plugin instance, which will become the final component of the plugin instance's resource name. This field is optional. * If provided, the same will be used. The service will throw an error if the specified id is already used by another plugin instance in the plugin resource. * If not provided, a system generated id will be used. This value should be 4-63 characters, and valid characters are /a-z[0-9]-_/. */
+  pluginInstanceId?: string | undefined;
 }
 /** Runtime project attachment represents an attachment from the runtime project to the host project. Api Hub looks for deployments in the attached runtime projects and creates corresponding resources in Api Hub for the discovered deployments. */
 export interface GoogleCloudApihubV1RuntimeProjectAttachment {
-  /** Required. Immutable. Google cloud project name in the format: "projects/abc" or "projects/123". As input, project name with either project id or number are accepted. As output, this field will contain project number. */
-  runtimeProject?: string | undefined;
   /** Output only. Create time. */
   createTime?: string | undefined;
   /** Identifier. The resource name of a runtime project attachment. Format: "projects/{project}/locations/{location}/runtimeProjectAttachments/{runtime_project_attachment}". */
   name?: string | undefined;
+  /** Required. Immutable. Google cloud project name in the format: "projects/abc" or "projects/123". As input, project name with either project id or number are accepted. As output, this field will contain project number. */
+  runtimeProject?: string | undefined;
 }
 export interface CreateProjectsLocationsRuntimeProjectAttachmentsRequest extends GoogleCloudApihubV1RuntimeProjectAttachment {
   /** Required. The ID to use for the Runtime Project Attachment, which will become the final component of the Runtime Project Attachment's name. The ID must be the same as the project ID of the Google cloud project specified in the runtime_project_attachment.runtime_project field. */
@@ -1565,10 +1565,10 @@ export interface GoogleCloudApihubV1FetchAdditionalSpecContentResponse {
 }
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface GoogleTypeInterval {
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
   /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
   endTime?: string | undefined;
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
 }
 /** Request for GenerateSpec. */
 export interface GoogleCloudApihubV1GenerateSpecRequest {
@@ -1591,12 +1591,12 @@ export type RetrieveApiViewsProjectsLocationsViewEnum =
 export interface GetApiViewsProjectsLocationsRequest {
   /** Optional. A page token, received from a previous `RetrieveApiViews` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of results to return. Default to 100. */
+  pageSize?: number | undefined;
   /** Optional. The filter expression. */
   filter?: string | undefined;
   /** Required. The view type to return. */
   view?: RetrieveApiViewsProjectsLocationsViewEnum | (string & {}) | undefined;
-  /** Optional. The maximum number of results to return. Default to 100. */
-  pageSize?: number | undefined;
   /** Required. The parent resource name. Format: `projects/{project}/locations/{location}`. */
   parent: string;
 }
@@ -1613,12 +1613,12 @@ export interface GoogleCloudApihubV1FlattenedApiVersionOperationDeploymentView {
 }
 /** A flattened view of an API, its version and one of the linked deployments. */
 export interface GoogleCloudApihubV1FlattenedApiVersionDeploymentView {
+  /** Optional. The API. */
+  api?: GoogleCloudApihubV1Api | undefined;
   /** Optional. The version. */
   version?: GoogleCloudApihubV1Version | undefined;
   /** Optional. The deployment. */
   deployment?: GoogleCloudApihubV1Deployment | undefined;
-  /** Optional. The API. */
-  api?: GoogleCloudApihubV1Api | undefined;
 }
 /** The view of an API. */
 export interface GoogleCloudApihubV1ApiView {
@@ -1656,25 +1656,27 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface GoogleCloudLocationLocation {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsAddonsRequest {
   /** Required. The name of the addon to get. Format: `projects/{project}/locations/{location}/addons/{addon}`. */
   name: string;
 }
-export type GoogleCloudApihubV1AddonDataSourceEnum =
-  | "DATA_SOURCE_UNSPECIFIED"
-  | "PLUGIN_INSTANCE"
-  | "ALL_DATA";
+export type GoogleCloudApihubV1AddonStateEnum =
+  | "ADDON_STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "UPDATING"
+  | "ERROR"
+  | "INACTIVE";
 /** Filter for environments. */
 export interface GoogleCloudApihubV1EnvironmentFilter {
   /** Optional. If provided, only environments in this list are matched. This field is ignored if `all_environments` is true. */
@@ -1682,25 +1684,25 @@ export interface GoogleCloudApihubV1EnvironmentFilter {
   /** Optional. Indicates if this filter should match all environments or only a subset of environments. If set to true, all environments are matched. */
   allEnvironments?: boolean | undefined;
 }
-/** Configuration for Apigee Edge gateways. Applicability of a filter is determined by the filter being provided. If none of the filters are provided the addon will be enabled for all data brought in by the gateway plugin instance. */
-export interface GoogleCloudApihubV1ApigeeEdgeConfig {
+/** Configuration for Apigee OPDK gateways. Applicability of a filter is determined by the filter being provided. If none of the filters are provided the addon will be enabled for all data brought in by the gateway plugin instance. */
+export interface GoogleCloudApihubV1ApigeeOPDKConfig {
   /** Optional. The filter to apply on the resources managed by the gateway plugin instance. If provided this filter applies environment specific filtering. */
   environmentFilter?: GoogleCloudApihubV1EnvironmentFilter | undefined;
 }
-/** Configuration for Apigee OPDK gateways. Applicability of a filter is determined by the filter being provided. If none of the filters are provided the addon will be enabled for all data brought in by the gateway plugin instance. */
-export type GoogleCloudApihubV1ApigeeOPDKConfig = GoogleCloudApihubV1ApigeeEdgeConfig;
+/** Configuration for Apigee Edge gateways. Applicability of a filter is determined by the filter being provided. If none of the filters are provided the addon will be enabled for all data brought in by the gateway plugin instance. */
+export type GoogleCloudApihubV1ApigeeEdgeConfig = GoogleCloudApihubV1ApigeeOPDKConfig;
 /** Configuration for Apigee X and Apigee Hybrid gateways. Applicability of a filter is determined by the filter being provided. If none of the filters are provided the addon will be enabled for all data brought in by the gateway plugin instance. */
-export type GoogleCloudApihubV1ApigeeXHybridConfig = GoogleCloudApihubV1ApigeeEdgeConfig;
+export type GoogleCloudApihubV1ApigeeXHybridConfig = GoogleCloudApihubV1ApigeeOPDKConfig;
 /** Configuration for a gateway plugin. This is used to specify configs for different gateways. */
 export interface GoogleCloudApihubV1GatewayPluginConfig {
-  /** Configuration for Apigee Edge gateways. */
-  apigeeEdgeConfig?: GoogleCloudApihubV1ApigeeEdgeConfig | undefined;
   /** Configuration for Apigee OPDK gateways. */
-  apigeeOpdkConfig?: GoogleCloudApihubV1ApigeeEdgeConfig | undefined;
+  apigeeOpdkConfig?: GoogleCloudApihubV1ApigeeOPDKConfig | undefined;
+  /** Configuration for Apigee Edge gateways. */
+  apigeeEdgeConfig?: GoogleCloudApihubV1ApigeeOPDKConfig | undefined;
   /** Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project}/locations/{location}/plugins/{plugin}/pluginInstances/{plugin_instance} */
   pluginInstance?: string | undefined;
   /** Configuration for Apigee X and Apigee Hybrid gateways. */
-  apigeeXHybridConfig?: GoogleCloudApihubV1ApigeeEdgeConfig | undefined;
+  apigeeXHybridConfig?: GoogleCloudApihubV1ApigeeOPDKConfig | undefined;
 }
 export type GoogleCloudApihubV1GatewayPluginConfigList =
   Array<GoogleCloudApihubV1GatewayPluginConfig>;
@@ -1721,32 +1723,30 @@ export interface GoogleCloudApihubV1AddonConfig {
   /** Configuration for addons which act on all data in the API hub. */
   allDataAddonConfig?: GoogleCloudApihubV1AllDataAddonConfig | undefined;
 }
-export type GoogleCloudApihubV1AddonStateEnum =
-  | "ADDON_STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "UPDATING"
-  | "ERROR"
-  | "INACTIVE";
+export type GoogleCloudApihubV1AddonDataSourceEnum =
+  | "DATA_SOURCE_UNSPECIFIED"
+  | "PLUGIN_INSTANCE"
+  | "ALL_DATA";
 /** Addon resource. */
 export interface GoogleCloudApihubV1Addon {
-  /** Output only. The Vertex AI region where the BoostSpec Gemini model calls run for this API Hub instance. Populated only for the SpecGen addon (`system-spec-generation`); other addons leave this field empty. `gemini-2.5-flash` is not available in every API Hub region, so the effective region may differ from the API Hub instance's own region. The value follows these semantics: - `""`: BoostSpec is disabled in this region (the addon is not SpecGen, or the API Hub instance region has no configured Gemini endpoint or fallback). - Equal to the API Hub instance region: BoostSpec calls run in-region. - Differs from the API Hub instance region: BoostSpec calls run in the specified fallback region. Callers rendering this field can derive the three display states from this single field combined with the API Hub instance region. */
-  boostSpecGeminiRegionId?: string | undefined;
-  /** Required. The data source on which the addon operates. This determines which field in the `config` oneof is used. */
-  dataSource?: GoogleCloudApihubV1AddonDataSourceEnum | undefined;
-  /** Output only. The time at which the addon was last updated. */
-  updateTime?: string | undefined;
-  /** Required. The display name of the addon. */
-  displayName?: string | undefined;
-  /** Required. The configuration of the addon. */
-  config?: GoogleCloudApihubV1AddonConfig | undefined;
-  /** Optional. The description of the addon. */
-  description?: string | undefined;
   /** Output only. The state of the addon. */
   state?: GoogleCloudApihubV1AddonStateEnum | undefined;
+  /** Optional. The description of the addon. */
+  description?: string | undefined;
+  /** Required. The configuration of the addon. */
+  config?: GoogleCloudApihubV1AddonConfig | undefined;
   /** Output only. The time at which the addon was created. */
   createTime?: string | undefined;
+  /** Required. The data source on which the addon operates. This determines which field in the `config` oneof is used. */
+  dataSource?: GoogleCloudApihubV1AddonDataSourceEnum | undefined;
   /** Identifier. The name of the addon to enable. Format: `projects/{project}/locations/{location}/addons/{addon}`. */
   name?: string | undefined;
+  /** Output only. The Vertex AI region where the BoostSpec Gemini model calls run for this API Hub instance. Populated only for the SpecGen addon (`system-spec-generation`); other addons leave this field empty. `gemini-2.5-flash` is not available in every API Hub region, so the effective region may differ from the API Hub instance's own region. The value follows these semantics: - `""`: BoostSpec is disabled in this region (the addon is not SpecGen, or the API Hub instance region has no configured Gemini endpoint or fallback). - Equal to the API Hub instance region: BoostSpec calls run in-region. - Differs from the API Hub instance region: BoostSpec calls run in the specified fallback region. Callers rendering this field can derive the three display states from this single field combined with the API Hub instance region. */
+  boostSpecGeminiRegionId?: string | undefined;
+  /** Required. The display name of the addon. */
+  displayName?: string | undefined;
+  /** Output only. The time at which the addon was last updated. */
+  updateTime?: string | undefined;
 }
 export interface GetProjectsLocationsApiHubInstancesRequest {
   /** Required. The name of the Api Hub instance to retrieve. Format: `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`. */
@@ -1764,7 +1764,6 @@ export interface GetProjectsLocationsApisVersionsDefinitionsRequest {
   /** Required. The name of the definition to retrieve. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/definitions/{definition}` */
   name: string;
 }
-export type GoogleCloudApihubV1DefinitionTypeEnum = "TYPE_UNSPECIFIED" | "SCHEMA";
 /** The schema details derived from the spec. Currently, this entity is supported for OpenAPI spec only. For OpenAPI spec, this maps to the schema defined in the `definitions` section for OpenAPI 2.0 version and in `components.schemas` section for OpenAPI 3.0 and 3.1 version. */
 export interface GoogleCloudApihubV1Schema {
   /** Output only. The display name of the schema. This will map to the name of the schema in the spec. */
@@ -1772,22 +1771,23 @@ export interface GoogleCloudApihubV1Schema {
   /** Output only. The raw value of the schema definition corresponding to the schema name in the spec. */
   rawValue?: string | undefined;
 }
+export type GoogleCloudApihubV1DefinitionTypeEnum = "TYPE_UNSPECIFIED" | "SCHEMA";
 /** Represents a definition for example schema, request, response definitions contained in an API version. A definition is added/updated/deleted in an API version when a new spec is added or an existing spec is updated/deleted in a version. Currently, definition will be created only corresponding to OpenAPI spec as parsing is supported for OpenAPI spec. Also, within OpenAPI spec, only `schema` object is supported. */
 export interface GoogleCloudApihubV1Definition {
-  /** Output only. The name of the spec from where the definition was parsed. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
-  spec?: string | undefined;
   /** Identifier. The name of the definition. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/definitions/{definition}` */
   name?: string | undefined;
-  /** Output only. The type of the definition. */
-  type?: GoogleCloudApihubV1DefinitionTypeEnum | undefined;
-  /** Output only. The time at which the definition was created. */
-  createTime?: string | undefined;
+  /** Output only. The name of the spec from where the definition was parsed. Format is `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
+  spec?: string | undefined;
   /** Output only. The value of a schema definition. */
   schema?: GoogleCloudApihubV1Schema | undefined;
+  /** Output only. The time at which the definition was created. */
+  createTime?: string | undefined;
   /** Output only. The time at which the definition was last updated. */
   updateTime?: string | undefined;
   /** Optional. The list of user defined attributes associated with the definition resource. The key is the attribute name. It will be of the format: `projects/{project}/locations/{location}/attributes/{attribute}`. The value is the attribute values associated with the resource. */
   attributes?: GoogleCloudApihubV1AttributeValuesMap | undefined;
+  /** Output only. The type of the definition. */
+  type?: GoogleCloudApihubV1DefinitionTypeEnum | undefined;
 }
 export interface GetProjectsLocationsApisVersionsOperationsRequest {
   /** Required. The name of the operation to retrieve. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}` */
@@ -1817,47 +1817,47 @@ export interface GetProjectsLocationsDiscoveredApiObservationsRequest {
   /** Required. The name of the DiscoveredApiObservation to retrieve. Format: projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation} */
   name: string;
 }
-export type GoogleCloudApihubV1DiscoveredApiObservationStyleEnum =
-  | "STYLE_UNSPECIFIED"
-  | "REST"
-  | "GRPC"
-  | "GRAPHQL";
 export type GoogleCloudApihubV1DiscoveredApiObservationSourceTypesItemEnum =
   | "SOURCE_TYPE_UNSPECIFIED"
   | "GCP_XLB"
   | "GCP_ILB";
 export type GoogleCloudApihubV1DiscoveredApiObservationSourceTypesItemEnumList =
   Array<GoogleCloudApihubV1DiscoveredApiObservationSourceTypesItemEnum>;
+export type GoogleCloudApihubV1DiscoveredApiObservationStyleEnum =
+  | "STYLE_UNSPECIFIED"
+  | "REST"
+  | "GRPC"
+  | "GRAPHQL";
 /** Respresents an API Observation observed in one of the sources. */
 export interface GoogleCloudApihubV1DiscoveredApiObservation {
-  /** Optional. Style of ApiObservation */
-  style?: GoogleCloudApihubV1DiscoveredApiObservationStyleEnum | undefined;
-  /** Output only. Create time stamp of the observation in API Hub. */
-  createTime?: string | undefined;
-  /** Optional. The IP address (IPv4 or IPv6) of the origin server that the request was sent to. This field can include port information. Examples: `"192.168.1.1"`, `"10.0.0.1:80"`, `"FE80::0202:B3FF:FE1E:8329"`. */
-  serverIps?: StringList | undefined;
   /** Output only. The number of known API Operations. */
   knownOperationsCount?: string | undefined;
-  /** Optional. For an observation pushed from a Google Cloud resource, this would be the Google Cloud project id. */
-  origin?: string | undefined;
-  /** Optional. The type of the source from which the observation was collected. */
-  sourceTypes?: GoogleCloudApihubV1DiscoveredApiObservationSourceTypesItemEnumList | undefined;
-  /** Optional. The number of observed API Operations. */
-  apiOperationCount?: string | undefined;
-  /** Output only. The number of unknown API Operations. */
-  unknownOperationsCount?: string | undefined;
   /** Output only. The metadata of the source from which the observation was collected. */
   sourceMetadata?: GoogleCloudApihubV1SourceMetadata | undefined;
+  /** Optional. The type of the source from which the observation was collected. */
+  sourceTypes?: GoogleCloudApihubV1DiscoveredApiObservationSourceTypesItemEnumList | undefined;
+  /** Output only. Create time stamp of the observation in API Hub. */
+  createTime?: string | undefined;
   /** Optional. The hostname of requests processed for this Observation. */
   hostname?: string | undefined;
-  /** Identifier. The name of the discovered API Observation. Format: `projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}` */
-  name?: string | undefined;
   /** Optional. Last event detected time stamp */
   lastEventDetectedTime?: string | undefined;
+  /** Optional. The IP address (IPv4 or IPv6) of the origin server that the request was sent to. This field can include port information. Examples: `"192.168.1.1"`, `"10.0.0.1:80"`, `"FE80::0202:B3FF:FE1E:8329"`. */
+  serverIps?: StringList | undefined;
+  /** Output only. The number of unknown API Operations. */
+  unknownOperationsCount?: string | undefined;
   /** Output only. Update time stamp of the observation in API Hub. */
   updateTime?: string | undefined;
+  /** Optional. For an observation pushed from a Google Cloud resource, this would be the Google Cloud project id. */
+  origin?: string | undefined;
+  /** Optional. The number of observed API Operations. */
+  apiOperationCount?: string | undefined;
+  /** Identifier. The name of the discovered API Observation. Format: `projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}` */
+  name?: string | undefined;
   /** Optional. The location of the observation source. */
   sourceLocations?: StringList | undefined;
+  /** Optional. Style of ApiObservation */
+  style?: GoogleCloudApihubV1DiscoveredApiObservationStyleEnum | undefined;
 }
 export interface GetProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperationsRequest {
   /** Required. The name of the DiscoveredApiOperation to retrieve. Format: projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}/discoveredApiOperations/{discovered_api_operation} */
@@ -1873,6 +1873,25 @@ export interface GoogleCloudApihubV1MatchResult {
   name?: string | undefined;
 }
 export type GoogleCloudApihubV1MatchResultList = Array<GoogleCloudApihubV1MatchResult>;
+export type GoogleCloudApihubV1QueryParamDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "BOOL"
+  | "INTEGER"
+  | "FLOAT"
+  | "STRING"
+  | "UUID";
+/** An aggregation of HTTP query parameter occurrences. */
+export interface GoogleCloudApihubV1QueryParam {
+  /** Optional. The number of occurrences of this query parameter across transactions. */
+  count?: string | undefined;
+  /** Optional. Data type of path param */
+  dataType?: GoogleCloudApihubV1QueryParamDataTypeEnum | undefined;
+  /** Required. Name of query param */
+  name?: string | undefined;
+}
+export type GoogleCloudApihubV1QueryParamMap = {
+  [key: string]: GoogleCloudApihubV1QueryParam | undefined;
+};
 export type GoogleCloudApihubV1PathParamDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "BOOL"
@@ -1897,80 +1916,61 @@ export type GoogleCloudApihubV1HeaderDataTypeEnum =
   | "UUID";
 /** An aggregation of HTTP header occurrences. */
 export interface GoogleCloudApihubV1Header {
-  /** Data type of header */
-  dataType?: GoogleCloudApihubV1HeaderDataTypeEnum | undefined;
-  /** Header name. */
-  name?: string | undefined;
   /** The number of occurrences of this Header across transactions. */
   count?: string | undefined;
+  /** Header name. */
+  name?: string | undefined;
+  /** Data type of header */
+  dataType?: GoogleCloudApihubV1HeaderDataTypeEnum | undefined;
 }
 export type GoogleCloudApihubV1HeaderMap = { [key: string]: GoogleCloudApihubV1Header | undefined };
+/** An aggregation of HTTP responses. */
+export interface GoogleCloudApihubV1HttpResponse {
+  /** Optional. Unordered map from header name to header metadata */
+  headers?: GoogleCloudApihubV1HeaderMap | undefined;
+  /** Optional. Map of status code to observed count */
+  responseCodes?: StringMap | undefined;
+}
 /** An aggregation of HTTP requests. */
 export interface GoogleCloudApihubV1HttpRequest {
   /** Optional. Unordered map from header name to header metadata */
   headers?: GoogleCloudApihubV1HeaderMap | undefined;
 }
-export type GoogleCloudApihubV1QueryParamDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "BOOL"
-  | "INTEGER"
-  | "FLOAT"
-  | "STRING"
-  | "UUID";
-/** An aggregation of HTTP query parameter occurrences. */
-export interface GoogleCloudApihubV1QueryParam {
-  /** Required. Name of query param */
-  name?: string | undefined;
-  /** Optional. The number of occurrences of this query parameter across transactions. */
-  count?: string | undefined;
-  /** Optional. Data type of path param */
-  dataType?: GoogleCloudApihubV1QueryParamDataTypeEnum | undefined;
-}
-export type GoogleCloudApihubV1QueryParamMap = {
-  [key: string]: GoogleCloudApihubV1QueryParam | undefined;
-};
-/** An aggregation of HTTP responses. */
-export interface GoogleCloudApihubV1HttpResponse {
-  /** Optional. Map of status code to observed count */
-  responseCodes?: StringMap | undefined;
-  /** Optional. Unordered map from header name to header metadata */
-  headers?: GoogleCloudApihubV1HeaderMap | undefined;
-}
 /** An HTTP-based API Operation, sometimes called a "REST" Operation. */
 export interface GoogleCloudApihubV1HttpOperationDetails {
-  /** Optional. Path params of HttpOperation */
-  pathParams?: GoogleCloudApihubV1PathParamList | undefined;
-  /** Optional. Request metadata. */
-  request?: GoogleCloudApihubV1HttpRequest | undefined;
   /** Optional. Query params of HttpOperation */
   queryParams?: GoogleCloudApihubV1QueryParamMap | undefined;
-  /** Optional. Response metadata. */
-  response?: GoogleCloudApihubV1HttpResponse | undefined;
+  /** Optional. Path params of HttpOperation */
+  pathParams?: GoogleCloudApihubV1PathParamList | undefined;
   /** Required. An HTTP Operation. */
   httpOperation?: GoogleCloudApihubV1HttpOperation | undefined;
+  /** Optional. Response metadata. */
+  response?: GoogleCloudApihubV1HttpResponse | undefined;
+  /** Optional. Request metadata. */
+  request?: GoogleCloudApihubV1HttpRequest | undefined;
 }
 /** DiscoveredApiOperation represents an API Operation observed in one of the sources. */
 export interface GoogleCloudApihubV1DiscoveredApiOperation {
-  /** Output only. The metadata of the source from which the api operation was collected. */
-  sourceMetadata?: GoogleCloudApihubV1SourceMetadata | undefined;
   /** Identifier. The name of the discovered API Operation. Format: `projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}/discoveredApiOperations/{discovered_api_operation}` */
   name?: string | undefined;
-  /** Output only. The classification of the discovered API operation. */
-  classification?: GoogleCloudApihubV1DiscoveredApiOperationClassificationEnum | undefined;
   /** Output only. Create time stamp of the discovered API operation in API Hub. */
   createTime?: string | undefined;
+  /** Output only. The classification of the discovered API operation. */
+  classification?: GoogleCloudApihubV1DiscoveredApiOperationClassificationEnum | undefined;
   /** Optional. Last seen time stamp */
   lastSeenTime?: string | undefined;
+  /** Output only. The metadata of the source from which the api operation was collected. */
+  sourceMetadata?: GoogleCloudApihubV1SourceMetadata | undefined;
   /** Output only. The list of matched results for the discovered API operation. This will be populated only if the classification is known. The current usecase is for a single match. Keeping it repeated to support multiple matches in future. */
   matchResults?: GoogleCloudApihubV1MatchResultList | undefined;
-  /** Optional. An HTTP Operation. */
-  httpOperation?: GoogleCloudApihubV1HttpOperationDetails | undefined;
   /** Optional. The number of occurrences of this API Operation. */
   count?: string | undefined;
-  /** Optional. First seen time stamp */
-  firstSeenTime?: string | undefined;
   /** Output only. Update time stamp of the discovered API operation in API Hub. */
   updateTime?: string | undefined;
+  /** Optional. First seen time stamp */
+  firstSeenTime?: string | undefined;
+  /** Optional. An HTTP Operation. */
+  httpOperation?: GoogleCloudApihubV1HttpOperationDetails | undefined;
 }
 export interface GetProjectsLocationsExternalApisRequest {
   /** Required. The name of the External API resource to retrieve. Format: `projects/{project}/locations/{location}/externalApis/{externalApi}` */
@@ -1980,45 +1980,45 @@ export interface GetProjectsLocationsGeneratedSpecApisRequest {
   /** Required. The resource name of the GeneratedSpecApi to retrieve. Format: `projects/{project}/locations/{location}/generatedSpecApis/{generated_spec_api}` */
   name: string;
 }
+export type GoogleCloudApihubV1GeneratedSpecApiSourceTypeEnum = "TYPE_UNSPECIFIED" | "APIGEE_X";
+/** User-facing collapse of the source-side identity tuple. */
+export interface GoogleCloudApihubV1GeneratedSpecApiSource {
+  /** Output only. Per-source instance label (e.g. "/" for Apigee X). */
+  sourceDisplayName?: string | undefined;
+  /** Output only. Server-supplied label (e.g. "Apigee X"). */
+  typeDisplayName?: string | undefined;
+  /** Output only. The source type. */
+  type?: GoogleCloudApihubV1GeneratedSpecApiSourceTypeEnum | undefined;
+}
 export type GoogleCloudApihubV1GeneratedSpecApiStateEnum =
   | "STATE_UNSPECIFIED"
   | "SPEC_API_REGISTERED"
   | "SPEC_GENERATED"
   | "SPEC_ASSOCIATED";
-export type GoogleCloudApihubV1GeneratedSpecApiSourceTypeEnum = "TYPE_UNSPECIFIED" | "APIGEE_X";
-/** User-facing collapse of the source-side identity tuple. */
-export interface GoogleCloudApihubV1GeneratedSpecApiSource {
-  /** Output only. Server-supplied label (e.g. "Apigee X"). */
-  typeDisplayName?: string | undefined;
-  /** Output only. The source type. */
-  type?: GoogleCloudApihubV1GeneratedSpecApiSourceTypeEnum | undefined;
-  /** Output only. Per-source instance label (e.g. "/" for Apigee X). */
-  sourceDisplayName?: string | undefined;
-}
 /** An API the pipeline is tracking for spec generation. */
 export interface GoogleCloudApihubV1GeneratedSpecApi {
-  /** Output only. The time at which the resource was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The time at which the most recent spec was generated. Unset while `state == SPEC_API_REGISTERED`. */
-  lastSpecGeneratedTime?: string | undefined;
-  /** Output only. Human-readable display name; server-derived. */
-  displayName?: string | undefined;
-  /** Output only. The full resource name of the associated catalog Spec; populated only when `state == SPEC_ASSOCIATED`. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
-  spec?: string | undefined;
-  /** Output only. The current lifecycle state. */
-  state?: GoogleCloudApihubV1GeneratedSpecApiStateEnum | undefined;
-  /** Output only. The time at which the resource was created. */
-  createTime?: string | undefined;
-  /** Output only. The full resource name of the associated catalog Version. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
-  version?: string | undefined;
-  /** Identifier. The full resource name. The trailing segment is the pipeline-generated identifier. Format: `projects/{project}/locations/{location}/generatedSpecApis/{generated_spec_api}` */
-  name?: string | undefined;
-  /** Output only. The full resource name of the associated catalog API. Format: `projects/{project}/locations/{location}/apis/{api}` */
-  api?: string | undefined;
   /** Output only. Where the pipeline observed this API. */
   source?: GoogleCloudApihubV1GeneratedSpecApiSource | undefined;
+  /** Output only. The time at which the most recent spec was generated. Unset while `state == SPEC_API_REGISTERED`. */
+  lastSpecGeneratedTime?: string | undefined;
+  /** Output only. The time at which the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The full resource name of the associated catalog Spec; populated only when `state == SPEC_ASSOCIATED`. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}` */
+  spec?: string | undefined;
+  /** Output only. Human-readable display name; server-derived. */
+  displayName?: string | undefined;
+  /** Output only. The current lifecycle state. */
+  state?: GoogleCloudApihubV1GeneratedSpecApiStateEnum | undefined;
+  /** Output only. The full resource name of the associated catalog API. Format: `projects/{project}/locations/{location}/apis/{api}` */
+  api?: string | undefined;
+  /** Output only. The time at which the resource was last updated. */
+  updateTime?: string | undefined;
   /** Output only. The full resource name of the associated catalog Deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
   deployment?: string | undefined;
+  /** Identifier. The full resource name. The trailing segment is the pipeline-generated identifier. Format: `projects/{project}/locations/{location}/generatedSpecApis/{generated_spec_api}` */
+  name?: string | undefined;
+  /** Output only. The full resource name of the associated catalog Version. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
+  version?: string | undefined;
 }
 export interface GetProjectsLocationsHostProjectRegistrationsRequest {
   /** Required. Host project registration resource name. projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registration_id} */
@@ -2047,12 +2047,12 @@ export interface GetStyleGuideProjectsLocationsPluginsRequest {
 export type GoogleCloudApihubV1StyleGuideLinterEnum = "LINTER_UNSPECIFIED" | "SPECTRAL" | "OTHER";
 /** Represents a singleton style guide resource to be used for linting Open API specs. */
 export interface GoogleCloudApihubV1StyleGuide {
-  /** Identifier. The name of the style guide. Format: `projects/{project}/locations/{location}/plugins/{plugin}/styleGuide` */
-  name?: string | undefined;
-  /** Required. Target linter for the style guide. */
-  linter?: GoogleCloudApihubV1StyleGuideLinterEnum | (string & {}) | undefined;
   /** Required. Input only. The contents of the uploaded style guide. */
   contents?: GoogleCloudApihubV1StyleGuideContents | undefined;
+  /** Required. Target linter for the style guide. */
+  linter?: GoogleCloudApihubV1StyleGuideLinterEnum | (string & {}) | undefined;
+  /** Identifier. The name of the style guide. Format: `projects/{project}/locations/{location}/plugins/{plugin}/styleGuide` */
+  name?: string | undefined;
 }
 /** The LintSpec method's request. */
 export type GoogleCloudApihubV1LintSpecRequest = GoogleLongrunningCancelOperationRequest;
@@ -2065,12 +2065,12 @@ export interface LintProjectsLocationsApisVersionsSpecsRequest {
 export interface ListProjectsLocationsRequest {
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
 }
@@ -2083,14 +2083,14 @@ export interface GoogleCloudLocationListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAddonsRequest {
+  /** Optional. The maximum number of hub addons to return. The service may return fewer than this value. If unspecified, at most 50 hub addons will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListAddons` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListAddons` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent resource where this addon will be created. Format: `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. An expression that filters the list of addons. The only supported filter is `plugin_instance_name`. It can be used to filter addons that are enabled for a given plugin instance. The format of the filter is `plugin_instance_name = "projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}"`. */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListAddons` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListAddons` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of hub addons to return. The service may return fewer than this value. If unspecified, at most 50 hub addons will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1AddonList = Array<GoogleCloudApihubV1Addon>;
 /** The ListAddons method's response. */
@@ -2101,14 +2101,14 @@ export interface GoogleCloudApihubV1ListAddonsResponse {
   addons?: GoogleCloudApihubV1AddonList | undefined;
 }
 export interface ListProjectsLocationsApisRequest {
-  /** Optional. A page token, received from a previous `ListApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListApis` must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Optional. The maximum number of API resources to return. The service may return fewer than this value. If unspecified, at most 50 Apis will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of API resources. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. An expression that filters the list of ApiResources. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `>`, `:` or `=`. Filters are not case sensitive. The following fields in the `ApiResource` are eligible for filtering: * `owner.email` - The email of the team which owns the ApiResource. Allowed comparison operators: `=`. * `create_time` - The time at which the ApiResource was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. * `display_name` - The display name of the ApiResource. Allowed comparison operators: `=`. * `target_user.enum_values.values.id` - The allowed value id of the target users attribute associated with the ApiResource. Allowed comparison operator is `:`. * `target_user.enum_values.values.display_name` - The allowed value display name of the target users attribute associated with the ApiResource. Allowed comparison operator is `:`. * `team.enum_values.values.id` - The allowed value id of the team attribute associated with the ApiResource. Allowed comparison operator is `:`. * `team.enum_values.values.display_name` - The allowed value display name of the team attribute associated with the ApiResource. Allowed comparison operator is `:`. * `business_unit.enum_values.values.id` - The allowed value id of the business unit attribute associated with the ApiResource. Allowed comparison operator is `:`. * `business_unit.enum_values.values.display_name` - The allowed value display name of the business unit attribute associated with the ApiResource. Allowed comparison operator is `:`. * `maturity_level.enum_values.values.id` - The allowed value id of the maturity level attribute associated with the ApiResource. Allowed comparison operator is `:`. * `maturity_level.enum_values.values.display_name` - The allowed value display name of the maturity level attribute associated with the ApiResource. Allowed comparison operator is `:`. * `api_style.enum_values.values.id` - The allowed value id of the api style attribute associated with the ApiResource. Allowed comparison operator is `:`. * `api_style.enum_values.values.display_name` - The allowed value display name of the api style attribute associated with the ApiResource. Allowed comparison operator is `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"api-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/apis/api-1\"` provided the parent is `projects/test-project-id/locations/test-location-id`. Another supported filter function is `plugins(source_metadata)`. This function filters for resources that are associated with a specific plugin. For example, `plugins(source_metadata) : "projects/test-project-id/locations/test-location-id/plugins/test-plugin-id"` will return resources sourced from the given plugin. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `owner.email = \"apihub@google.com\"` - - The owner team email is _apihub@google.com_. * `owner.email = \"apihub@google.com\" AND create_time < \"2021-08-15T14:50:00Z\" AND create_time > \"2021-08-10T12:00:00Z\"` - The owner team email is _apihub@google.com_ and the api was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `owner.email = \"apihub@google.com\" OR team.enum_values.values.id: apihub-team-id` - The filter string specifies the APIs where the owner team email is _apihub@google.com_ or the id of the allowed value associated with the team attribute is _apihub-team-id_. * `owner.email = \"apihub@google.com\" OR team.enum_values.values.display_name: ApiHub Team` - The filter string specifies the APIs where the owner team email is _apihub@google.com_ or the display name of the allowed value associated with the team attribute is `ApiHub Team`. * `owner.email = \"apihub@google.com\" AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.enum_values.values.id: test_enum_id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/1765\0f90-4a29-5431-b3d0-d5532da3764c.string_values.values: test_string_value` - The filter string specifies the APIs where the owner team email is _apihub@google.com_ and the id of the allowed value associated with the user defined attribute of type enum is _test_enum_id_ and the value of the user defined attribute of type string is _test_.. */
   filter?: string | undefined;
-  /** Optional. The maximum number of API resources to return. The service may return fewer than this value. If unspecified, at most 50 Apis will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListApis` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApihubV1ApiList = Array<GoogleCloudApihubV1Api>;
 /** The ListApis method's response. */
@@ -2119,50 +2119,50 @@ export interface GoogleCloudApihubV1ListApisResponse {
   apis?: GoogleCloudApihubV1ApiList | undefined;
 }
 export interface ListProjectsLocationsApisVersionsRequest {
-  /** Optional. The maximum number of versions to return. The service may return fewer than this value. If unspecified, at most 50 versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListVersions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListVersions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent which owns this collection of API versions i.e., the API resource Format: `projects/{project}/locations/{location}/apis/{api}` */
   parent: string;
   /** Optional. An expression that filters the list of Versions. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string, a number, or a boolean. The comparison operator must be one of: `<`, `>` or `=`. Filters are not case sensitive. The following fields in the `Version` are eligible for filtering: * `display_name` - The display name of the Version. Allowed comparison operators: `=`. * `create_time` - The time at which the Version was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. * `lifecycle.enum_values.values.id` - The allowed value id of the lifecycle attribute associated with the Version. Allowed comparison operators: `:`. * `lifecycle.enum_values.values.display_name` - The allowed value display name of the lifecycle attribute associated with the Version. Allowed comparison operators: `:`. * `compliance.enum_values.values.id` - The allowed value id of the compliances attribute associated with the Version. Allowed comparison operators: `:`. * `compliance.enum_values.values.display_name` - The allowed value display name of the compliances attribute associated with the Version. Allowed comparison operators: `:`. * `accreditation.enum_values.values.id` - The allowed value id of the accreditations attribute associated with the Version. Allowed comparison operators: `:`. * `accreditation.enum_values.values.display_name` - The allowed value display name of the accreditations attribute associated with the Version. Allowed comparison operators: `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `lifecycle.enum_values.values.id: preview-id` - The filter string specifies that the id of the allowed value associated with the lifecycle attribute of the Version is _preview-id_. * `lifecycle.enum_values.values.display_name: \"Preview Display Name\"` - The filter string specifies that the display name of the allowed value associated with the lifecycle attribute of the Version is `Preview Display Name`. * `lifecycle.enum_values.values.id: preview-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time > \"2021-08-10T12:00:00Z\"` - The id of the allowed value associated with the lifecycle attribute of the Version is _preview-id_ and it was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `compliance.enum_values.values.id: gdpr-id OR compliance.enum_values.values.id: pci-dss-id` - The id of the allowed value associated with the compliance attribute is _gdpr-id_ or _pci-dss-id_. * `lifecycle.enum_values.values.id: preview-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the id of the allowed value associated with the lifecycle attribute of the Version is _preview-id_ and the value of the user defined attribute of type string is _test_. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListVersions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListVersions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of versions to return. The service may return fewer than this value. If unspecified, at most 50 versions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1VersionList = Array<GoogleCloudApihubV1Version>;
 /** The ListVersions method's response. */
 export interface GoogleCloudApihubV1ListVersionsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The versions corresponding to an API. */
   versions?: GoogleCloudApihubV1VersionList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsApisVersionsOperationsRequest {
+  /** Optional. A page token, received from a previous `ListApiOperations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListApiOperations` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of operations to return. The service may return fewer than this value. If unspecified, at most 50 operations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The parent which owns this collection of operations i.e., the API version. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
   parent: string;
   /** Optional. An expression that filters the list of ApiOperations. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string or a boolean. The comparison operator must be one of: `<`, `>` or `=`. Filters are not case sensitive. The following fields in the `ApiOperation` are eligible for filtering: * `name` - The ApiOperation resource name. Allowed comparison operators: `=`. * `details.http_operation.path.path` - The http operation's complete path relative to server endpoint. Allowed comparison operators: `=`. * `details.http_operation.method` - The http operation method type. Allowed comparison operators: `=`. * `details.deprecated` - Indicates if the ApiOperation is deprecated. Allowed values are True / False indicating the deprycation status of the ApiOperation. Allowed comparison operators: `=`. * `create_time` - The time at which the ApiOperation was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `details.deprecated = True` - The ApiOperation is deprecated. * `details.http_operation.method = GET AND create_time < \"2021-08-15T14:50:00Z\" AND create_time > \"2021-08-10T12:00:00Z\"` - The method of the http operation of the ApiOperation is _GET_ and the spec was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `details.http_operation.method = GET OR details.http_operation.method = POST`. - The http operation of the method of ApiOperation is _GET_ or _POST_. * `details.deprecated = True AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the ApiOperation is deprecated and the value of the user defined attribute of type string is _test_. */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListApiOperations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListApiOperations` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type GoogleCloudApihubV1ApiOperationList = Array<GoogleCloudApihubV1ApiOperation>;
 /** The ListApiOperations method's response. */
 export interface GoogleCloudApihubV1ListApiOperationsResponse {
-  /** The operations corresponding to an API version. */
-  apiOperations?: GoogleCloudApihubV1ApiOperationList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The operations corresponding to an API version. */
+  apiOperations?: GoogleCloudApihubV1ApiOperationList | undefined;
 }
 export interface ListProjectsLocationsApisVersionsSpecsRequest {
+  /** Optional. A page token, received from a previous `ListSpecs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSpecs` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of specs to return. The service may return fewer than this value. If unspecified, at most 50 specs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of specs. Format: `projects/{project}/locations/{location}/apis/{api}/versions/{version}` */
   parent: string;
   /** Optional. An expression that filters the list of Specs. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `>`, `:` or `=`. Filters are not case sensitive. The following fields in the `Spec` are eligible for filtering: * `display_name` - The display name of the Spec. Allowed comparison operators: `=`. * `create_time` - The time at which the Spec was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. * `spec_type.enum_values.values.id` - The allowed value id of the spec_type attribute associated with the Spec. Allowed comparison operators: `:`. * `spec_type.enum_values.values.display_name` - The allowed value display name of the spec_type attribute associated with the Spec. Allowed comparison operators: `:`. * `lint_response.json_values.values` - The json value of the lint_response attribute associated with the Spec. Allowed comparison operators: `:`. * `mime_type` - The MIME type of the Spec. Allowed comparison operators: `=`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `spec_type.enum_values.values.id: rest-id` - The filter string specifies that the id of the allowed value associated with the spec_type attribute is _rest-id_. * `spec_type.enum_values.values.display_name: \"Rest Display Name\"` - The filter string specifies that the display name of the allowed value associated with the spec_type attribute is `Rest Display Name`. * `spec_type.enum_values.values.id: grpc-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time > \"2021-08-10T12:00:00Z\"` - The id of the allowed value associated with the spec_type attribute is _grpc-id_ and the spec was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `spec_type.enum_values.values.id: rest-id OR spec_type.enum_values.values.id: grpc-id` - The id of the allowed value associated with the spec_type attribute is _rest-id_ or _grpc-id_. * `spec_type.enum_values.values.id: rest-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.enum_values.values.id: test` - The filter string specifies that the id of the allowed value associated with the spec_type attribute is _rest-id_ and the id of the allowed value associated with the user defined attribute of type enum is _test_. */
   filter?: string | undefined;
-  /** Optional. The maximum number of specs to return. The service may return fewer than this value. If unspecified, at most 50 specs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSpecs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSpecs` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type GoogleCloudApihubV1SpecList = Array<GoogleCloudApihubV1Spec>;
 /** The ListSpecs method's response. */
@@ -2175,46 +2175,46 @@ export interface GoogleCloudApihubV1ListSpecsResponse {
 export interface ListProjectsLocationsAttributesRequest {
   /** Optional. A page token, received from a previous `ListAttributes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAttributes` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of attribute resources to return. The service may return fewer than this value. If unspecified, at most 50 attributes will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent resource for Attribute. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. An expression that filters the list of Attributes. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string or a boolean. The comparison operator must be one of: `<`, `>` or `=`. Filters are not case sensitive. The following fields in the `Attribute` are eligible for filtering: * `display_name` - The display name of the Attribute. Allowed comparison operators: `=`. * `definition_type` - The definition type of the attribute. Allowed comparison operators: `=`. * `scope` - The scope of the attribute. Allowed comparison operators: `=`. * `data_type` - The type of the data of the attribute. Allowed comparison operators: `=`. * `mandatory` - Denotes whether the attribute is mandatory or not. Allowed comparison operators: `=`. * `create_time` - The time at which the Attribute was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `display_name = production` - - The display name of the attribute is _production_. * `(display_name = production) AND (create_time < \"2021-08-15T14:50:00Z\") AND (create_time > \"2021-08-10T12:00:00Z\")` - The display name of the attribute is _production_ and the attribute was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `display_name = production OR scope = api` - The attribute where the display name is _production_ or the scope is _api_. */
   filter?: string | undefined;
+  /** Optional. The maximum number of attribute resources to return. The service may return fewer than this value. If unspecified, at most 50 attributes will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1AttributeList = Array<GoogleCloudApihubV1Attribute>;
 /** The ListAttributes method's response. */
 export interface GoogleCloudApihubV1ListAttributesResponse {
-  /** The list of all attributes. */
-  attributes?: GoogleCloudApihubV1AttributeList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of all attributes. */
+  attributes?: GoogleCloudApihubV1AttributeList | undefined;
 }
 export interface ListProjectsLocationsCurationsRequest {
-  /** Optional. The maximum number of curation resources to return. The service may return fewer than this value. If unspecified, at most 50 curations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of curation resources. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. An expression that filters the list of curation resources. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `>`, `:` or `=`. Filters are case insensitive. The following fields in the `curation resource` are eligible for filtering: * `create_time` - The time at which the curation was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. * `display_name` - The display name of the curation. Allowed comparison operators: `=`. * `state` - The state of the curation. Allowed comparison operators: `=`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `create_time < \"2021-08-15T14:50:00Z\" AND create_time > \"2021-08-10T12:00:00Z\"` - The curation resource was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. */
   filter?: string | undefined;
+  /** Optional. The maximum number of curation resources to return. The service may return fewer than this value. If unspecified, at most 50 curations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListCurations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListCurations` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 export type GoogleCloudApihubV1CurationList = Array<GoogleCloudApihubV1Curation>;
 /** The ListCurations method's response. */
 export interface GoogleCloudApihubV1ListCurationsResponse {
-  /** The curation resources present in the API hub. */
-  curations?: GoogleCloudApihubV1CurationList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The curation resources present in the API hub. */
+  curations?: GoogleCloudApihubV1CurationList | undefined;
 }
 export interface ListProjectsLocationsDependenciesRequest {
+  /** Optional. A page token, received from a previous `ListDependencies` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDependencies` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent which owns this collection of dependency resources. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. An expression that filters the list of Dependencies. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. Allowed comparison operator is `=`. Filters are not case sensitive. The following fields in the `Dependency` are eligible for filtering: * `consumer.operation_resource_name` - The operation resource name for the consumer entity involved in a dependency. Allowed comparison operators: `=`. * `consumer.external_api_resource_name` - The external api resource name for the consumer entity involved in a dependency. Allowed comparison operators: `=`. * `supplier.operation_resource_name` - The operation resource name for the supplier entity involved in a dependency. Allowed comparison operators: `=`. * `supplier.external_api_resource_name` - The external api resource name for the supplier entity involved in a dependency. Allowed comparison operators: `=`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. For example, `consumer.operation_resource_name = \"projects/p1/locations/global/apis/a1/versions/v1/operations/o1\" OR supplier.operation_resource_name = \"projects/p1/locations/global/apis/a1/versions/v1/operations/o1\"` - The dependencies with either consumer or supplier operation resource name as _projects/p1/locations/global/apis/a1/versions/v1/operations/o1_. */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListDependencies` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDependencies` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of dependency resources to return. The service may return fewer than this value. If unspecified, at most 50 dependencies will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
 }
@@ -2227,14 +2227,14 @@ export interface GoogleCloudApihubV1ListDependenciesResponse {
   dependencies?: GoogleCloudApihubV1DependencyList | undefined;
 }
 export interface ListProjectsLocationsDeploymentsRequest {
-  /** Optional. A page token, received from a previous `ListDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListDeployments` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of deployment resources to return. The service may return fewer than this value. If unspecified, at most 50 deployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of deployment resources. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. An expression that filters the list of Deployments. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `>` or `=`. Filters are not case sensitive. The following fields in the `Deployments` are eligible for filtering: * `display_name` - The display name of the Deployment. Allowed comparison operators: `=`. * `create_time` - The time at which the Deployment was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>` and `<`. * `resource_uri` - A URI to the deployment resource. Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this deployment. Allowed comparison operators: `:`. * `source_project` - The project/organization at source for the deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at source for the deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display name of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `slo.string_values.values` -The allowed string value of the slo attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.id` - The allowed value id of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.display_name` - The allowed value display name of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"deployment-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/deployments/deployment-1\"` provided the parent is `projects/test-project-id/locations/test-location-id`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `environment.enum_values.values.id: staging-id` - The allowed value id of the environment attribute associated with the Deployment is _staging-id_. * `environment.enum_values.values.display_name: \"Staging Deployment\"` - The allowed value display name of the environment attribute associated with the Deployment is `Staging Deployment`. * `environment.enum_values.values.id: production-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time > \"2021-08-10T12:00:00Z\"` - The allowed value id of the environment attribute associated with the Deployment is _production-id_ and Deployment was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `environment.enum_values.values.id: production-id OR slo.string_values.values: \"99.99%\"` - The allowed value id of the environment attribute Deployment is _production-id_ or string value of the slo attribute is _99.99%_. * `environment.enum_values.values.id: staging-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the allowed value id of the environment attribute associated with the Deployment is _staging-id_ and the value of the user defined attribute of type string is _test_. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListDeployments` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of deployment resources to return. The service may return fewer than this value. If unspecified, at most 50 deployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1DeploymentList = Array<GoogleCloudApihubV1Deployment>;
 /** The ListDeployments method's response. */
@@ -2245,12 +2245,12 @@ export interface GoogleCloudApihubV1ListDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDiscoveredApiObservationsRequest {
-  /** Optional. The maximum number of ApiObservations to return. The service may return fewer than this value. If unspecified, at most 10 ApiObservations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of ApiObservations. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Optional. A page token, received from a previous `ListApiObservations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiObservations` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of ApiObservations. Format: projects/{project}/locations/{location} */
+  parent: string;
+  /** Optional. The maximum number of ApiObservations to return. The service may return fewer than this value. If unspecified, at most 10 ApiObservations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1DiscoveredApiObservationList =
   Array<GoogleCloudApihubV1DiscoveredApiObservation>;
@@ -2262,10 +2262,10 @@ export interface GoogleCloudApihubV1ListDiscoveredApiObservationsResponse {
   discoveredApiObservations?: GoogleCloudApihubV1DiscoveredApiObservationList | undefined;
 }
 export interface ListProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperationsRequest {
-  /** Optional. DiscoveredApiOperations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListDiscoveredApiApiOperations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDiscoveredApiApiOperations` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. DiscoveredApiOperations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of DiscoveredApiOperations. Format: projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation} */
   parent: string;
 }
@@ -2273,18 +2273,18 @@ export type GoogleCloudApihubV1DiscoveredApiOperationList =
   Array<GoogleCloudApihubV1DiscoveredApiOperation>;
 /** Message for response to listing DiscoveredApiOperations */
 export interface GoogleCloudApihubV1ListDiscoveredApiOperationsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The DiscoveredApiOperations from the specified project, location and DiscoveredApiObservation. */
   discoveredApiOperations?: GoogleCloudApihubV1DiscoveredApiOperationList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsExternalApisRequest {
-  /** Optional. A page token, received from a previous `ListExternalApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListExternalApis` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of External API resources. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. The maximum number of External API resources to return. The service may return fewer than this value. If unspecified, at most 50 ExternalApis will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListExternalApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListExternalApis` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApihubV1ExternalApiList = Array<GoogleCloudApihubV1ExternalApi>;
 /** The ListExternalApis method's response. */
@@ -2295,10 +2295,10 @@ export interface GoogleCloudApihubV1ListExternalApisResponse {
   externalApis?: GoogleCloudApihubV1ExternalApiList | undefined;
 }
 export interface ListProjectsLocationsGeneratedSpecApisRequest {
-  /** Optional. A page token, received from a previous `ListGeneratedSpecApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except `page_size`) provided to `ListGeneratedSpecApis` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of results to return. The service may return fewer. If unspecified, at most 50 will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListGeneratedSpecApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except `page_size`) provided to `ListGeneratedSpecApis` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent resource, which owns this collection of tracked APIs. Format: `projects/{project}/locations/{location}` */
   parent: string;
   /** Optional. An AIP-160 filter. This release supports the fields `state` and `source.source_type`, the `=` comparison operator only, and `AND` conjunction only. Examples: - `state = "SPEC_GENERATED"` - `state = "SPEC_ASSOCIATED" AND source.source_type = APIGEE_X` */
@@ -2315,10 +2315,10 @@ export interface GoogleCloudApihubV1ListGeneratedSpecApisResponse {
 export interface ListProjectsLocationsHostProjectRegistrationsRequest {
   /** Optional. The maximum number of host project registrations to return. The service may return fewer than this value. If unspecified, at most 50 host project registrations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of host projects. Format: `projects/*\/locations/*` */
-  parent: string;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** Required. The parent, which owns this collection of host projects. Format: `projects/*\/locations/*` */
+  parent: string;
   /** Optional. A page token, received from a previous `ListHostProjectRegistrations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListHostProjectRegistrations` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. An expression that filters the list of HostProjectRegistrations. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. All standard operators as documented at https://google.aip.dev/160 are supported. The following fields in the `HostProjectRegistration` are eligible for filtering: * `name` - The name of the HostProjectRegistration. * `create_time` - The time at which the HostProjectRegistration was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. * `gcp_project` - The Google cloud project associated with the HostProjectRegistration. */
@@ -2334,14 +2334,14 @@ export interface GoogleCloudApihubV1ListHostProjectRegistrationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
@@ -2350,10 +2350,10 @@ export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 export interface GoogleLongrunningListOperationsResponse {
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPluginsRequest {
   /** Required. The parent resource where this plugin will be created. Format: `projects/{project}/locations/{location}`. */
@@ -2368,40 +2368,40 @@ export interface ListProjectsLocationsPluginsRequest {
 export type GoogleCloudApihubV1PluginList = Array<GoogleCloudApihubV1Plugin>;
 /** The ListPlugins method's response. */
 export interface GoogleCloudApihubV1ListPluginsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The plugins from the specified parent resource. */
   plugins?: GoogleCloudApihubV1PluginList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPluginsInstancesRequest {
-  /** Optional. The maximum number of hub plugins to return. The service may return fewer than this value. If unspecified, at most 50 hub plugins will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent resource where this plugin will be created. Format: `projects/{project}/locations/{location}/plugins/{plugin}`. To list plugin instances for multiple plugins, use the - character instead of the plugin ID. */
   parent: string;
   /** Optional. An expression that filters the list of plugin instances. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `>` or `=`. Filters are not case sensitive. The following fields in the `PluginInstances` are eligible for filtering: * `state` - The state of the Plugin Instance. Allowed comparison operators: `=`. * `source_project_id` - The source project id of the Plugin Instance. Allowed comparison operators: `=`. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"plugin-instance-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/plugins/plugin-1/instances/plugin-instance-1\"` provided the parent is `projects/test-project-id/locations/test-location-id/plugins/plugin-1`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `state = ENABLED` - The plugin instance is in enabled state. */
   filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListPluginInstances` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPluginInstances` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of hub plugins to return. The service may return fewer than this value. If unspecified, at most 50 hub plugins will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1PluginInstanceList = Array<GoogleCloudApihubV1PluginInstance>;
 /** The ListPluginInstances method's response. */
 export interface GoogleCloudApihubV1ListPluginInstancesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The plugin instances from the specified parent resource. */
   pluginInstances?: GoogleCloudApihubV1PluginInstanceList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRuntimeProjectAttachmentsRequest {
-  /** Required. The parent, which owns this collection of runtime project attachments. Format: `projects/{project}/locations/{location}` */
-  parent: string;
-  /** Optional. The maximum number of runtime project attachments to return. The service may return fewer than this value. If unspecified, at most 50 runtime project attachments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Optional. A page token, received from a previous `ListRuntimeProjectAttachments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListRuntimeProjectAttachments` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. An expression that filters the list of RuntimeProjectAttachments. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. All standard operators as documented at https://google.aip.dev/160 are supported. The following fields in the `RuntimeProjectAttachment` are eligible for filtering: * `name` - The name of the RuntimeProjectAttachment. * `create_time` - The time at which the RuntimeProjectAttachment was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. * `runtime_project` - The Google cloud project associated with the RuntimeProjectAttachment. */
   filter?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Required. The parent, which owns this collection of runtime project attachments. Format: `projects/{project}/locations/{location}` */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListRuntimeProjectAttachments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters (except page_size) provided to `ListRuntimeProjectAttachments` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of runtime project attachments to return. The service may return fewer than this value. If unspecified, at most 50 runtime project attachments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApihubV1RuntimeProjectAttachmentList =
   Array<GoogleCloudApihubV1RuntimeProjectAttachment>;
@@ -2456,6 +2456,8 @@ export interface GoogleCloudApihubV1ManagePluginInstanceSourceDataRequest {
     | GoogleCloudApihubV1ManagePluginInstanceSourceDataRequestActionEnum
     | (string & {})
     | undefined;
+  /** Required. Relative path of data being managed for a given plugin instance. */
+  relativePath?: string | undefined;
   /** Required. Data to be managed. */
   data?: string | undefined;
   /** Required. Type of data to be managed. */
@@ -2463,8 +2465,6 @@ export interface GoogleCloudApihubV1ManagePluginInstanceSourceDataRequest {
     | GoogleCloudApihubV1ManagePluginInstanceSourceDataRequestDataTypeEnum
     | (string & {})
     | undefined;
-  /** Required. Relative path of data being managed for a given plugin instance. */
-  relativePath?: string | undefined;
 }
 export interface ManageSourceDataProjectsLocationsPluginsInstancesRequest extends GoogleCloudApihubV1ManagePluginInstanceSourceDataRequest {
   /** Required. The name of the plugin instance for which data needs to be managed. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
@@ -2476,16 +2476,16 @@ export interface PatchProjectsLocationsApiHubInstancesRequest extends Omit<
   GoogleCloudApihubV1ApiHubInstance,
   "name"
 > {
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Format: `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`. */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsApisRequest extends Omit<GoogleCloudApihubV1Api, "name"> {
-  /** Identifier. The name of the API resource in the API Hub. Format: `projects/{project}/locations/{location}/apis/{api}` */
-  name: string;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The name of the API resource in the API Hub. Format: `projects/{project}/locations/{location}/apis/{api}` */
+  name: string;
 }
 export interface PatchProjectsLocationsApisVersionsRequest extends Omit<
   GoogleCloudApihubV1Version,
@@ -2527,10 +2527,10 @@ export interface PatchProjectsLocationsCurationsRequest extends Omit<
   GoogleCloudApihubV1Curation,
   "name"
 > {
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The name of the curation. Format: `projects/{project}/locations/{location}/curations/{curation}` */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsDependenciesRequest extends Omit<
   GoogleCloudApihubV1Dependency,
@@ -2545,39 +2545,39 @@ export interface PatchProjectsLocationsDeploymentsRequest extends Omit<
   GoogleCloudApihubV1Deployment,
   "name"
 > {
-  /** Required. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
   name: string;
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsExternalApisRequest extends Omit<
   GoogleCloudApihubV1ExternalApi,
   "name"
 > {
-  /** Required. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Format: `projects/{project}/locations/{location}/externalApi/{externalApi}`. */
   name: string;
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsPluginsInstancesRequest extends Omit<
   GoogleCloudApihubV1PluginInstance,
   "name"
 > {
-  /** Identifier. The unique name of the plugin instance resource. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
-  name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The unique name of the plugin instance resource. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
+  name: string;
 }
 /** The SearchResources method's request. */
 export interface GoogleCloudApihubV1SearchResourcesRequest {
-  /** Optional. The maximum number of search results to return. The service may return fewer than this value. If unspecified at most 10 search results will be returned. If value is negative then `INVALID_ARGUMENT` error is returned. The maximum value is 25; values above 25 will be coerced to 25. While paginating, you can specify a new page size parameter for each page of search results to be listed. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous SearchResources call. Specify this parameter to retrieve the next page of transactions. When paginating, you must specify the `page_token` parameter and all the other parameters except page_size should be specified with the same value which was used in the previous call. If the other fields are set with a different value than the previous call then `INVALID_ARGUMENT` error is returned. */
   pageToken?: string | undefined;
   /** Required. The free text search query. This query can contain keywords which could be related to any detail of the API-Hub resources such display names, descriptions, attributes etc. */
   query?: string | undefined;
   /** Optional. An expression that filters the list of search results. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`. Filters are not case sensitive. The following field names are eligible for filtering: * `resource_type` - The type of resource in the search results. Must be one of the following: `Api`, `ApiOperation`, `Deployment`, `Definition`, `Spec` or `Version`. This field can only be specified once in the filter. Here are is an example: * `resource_type = Api` - The resource_type is _Api_. */
   filter?: string | undefined;
+  /** Optional. The maximum number of search results to return. The service may return fewer than this value. If unspecified at most 10 search results will be returned. If value is negative then `INVALID_ARGUMENT` error is returned. The maximum value is 25; values above 25 will be coerced to 25. While paginating, you can specify a new page size parameter for each page of search results to be listed. */
+  pageSize?: number | undefined;
 }
 export interface SearchResourcesProjectsLocationsRequest extends GoogleCloudApihubV1SearchResourcesRequest {
   /** Required. The resource name of the location which will be of the type `projects/{project_id}/locations/{location_id}`. This field is used to identify the instance of API-Hub in which resources should be searched. */
@@ -2585,18 +2585,18 @@ export interface SearchResourcesProjectsLocationsRequest extends GoogleCloudApih
 }
 /** ApiHubResource is one of the resources such as Api, Operation, Deployment, Definition, Spec and Version resources stored in API-Hub. */
 export interface GoogleCloudApihubV1ApiHubResource {
-  /** This represents Version resource in search results. Only name, display_name, description, lifecycle, compliance and accreditation fields are populated in search results. */
-  version?: GoogleCloudApihubV1Version | undefined;
   /** This represents Spec resource in search results. Only name, display_name, description, spec_type and documentation fields are populated in search results. */
   spec?: GoogleCloudApihubV1Spec | undefined;
-  /** This represents ApiOperation resource in search results. Only name, description, spec and details fields are populated in search results. */
-  operation?: GoogleCloudApihubV1ApiOperation | undefined;
+  /** This represents Api resource in search results. Only name, display_name, description and owner fields are populated in search results. */
+  api?: GoogleCloudApihubV1Api | undefined;
+  /** This represents Version resource in search results. Only name, display_name, description, lifecycle, compliance and accreditation fields are populated in search results. */
+  version?: GoogleCloudApihubV1Version | undefined;
   /** This represents Deployment resource in search results. Only name, display_name, description, deployment_type and api_versions fields are populated in search results. */
   deployment?: GoogleCloudApihubV1Deployment | undefined;
   /** This represents Definition resource in search results. Only name field is populated in search results. */
   definition?: GoogleCloudApihubV1Definition | undefined;
-  /** This represents Api resource in search results. Only name, display_name, description and owner fields are populated in search results. */
-  api?: GoogleCloudApihubV1Api | undefined;
+  /** This represents ApiOperation resource in search results. Only name, description, spec and details fields are populated in search results. */
+  operation?: GoogleCloudApihubV1ApiOperation | undefined;
 }
 /** Represents the search results. */
 export interface GoogleCloudApihubV1SearchResult {
@@ -2606,19 +2606,19 @@ export interface GoogleCloudApihubV1SearchResult {
 export type GoogleCloudApihubV1SearchResultList = Array<GoogleCloudApihubV1SearchResult>;
 /** Response for the SearchResources method. */
 export interface GoogleCloudApihubV1SearchResourcesResponse {
-  /** Pass this token in the SearchResourcesRequest to continue to list results. If all results have been returned, this field is an empty string or not present in the response. */
-  nextPageToken?: string | undefined;
   /** List of search results according to the filter and search query specified. The order of search results represents the ranking. */
   searchResults?: GoogleCloudApihubV1SearchResultList | undefined;
+  /** Pass this token in the SearchResourcesRequest to continue to list results. If all results have been returned, this field is an empty string or not present in the response. */
+  nextPageToken?: string | undefined;
 }
 export interface UpdateStyleGuideProjectsLocationsPluginsRequest extends Omit<
   GoogleCloudApihubV1StyleGuide,
   "name"
 > {
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The name of the style guide. Format: `projects/{project}/locations/{location}/plugins/{plugin}/styleGuide` */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -5130,8 +5130,8 @@ function __c1(j: number): any {
         S.Extend(
           __S(2592, __c81, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),
@@ -5146,8 +5146,8 @@ function __c2(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),
@@ -5162,8 +5162,8 @@ function __c3(j: number): any {
         S.Extend(
           __S(851, __c26, 19),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),
@@ -5176,10 +5176,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
           query: S.optional(S.String),
           filter: S.optional(S.String),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1SearchResourcesRequest" });
     case 1:
@@ -5200,12 +5200,12 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(2464, __c77, 0)),
           spec: S.optional(__S(2570, __c80, 10)),
-          operation: S.optional(__S(260, __c8, 4)),
+          api: S.optional(__S(3008, __c94, 0)),
+          version: S.optional(__S(2464, __c77, 0)),
           deployment: S.optional(__S(2592, __c81, 0)),
           definition: S.optional(__S(2081, __c65, 1)),
-          api: S.optional(__S(3008, __c94, 0)),
+          operation: S.optional(__S(260, __c8, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ApiHubResource" });
     case 3:
@@ -5219,8 +5219,8 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           searchResults: S.optional(__S(132, __c4, 4)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1SearchResourcesResponse" });
   }
@@ -5232,8 +5232,8 @@ function __c5(j: number): any {
         S.Extend(
           __S(3328, __c104, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),
@@ -5284,37 +5284,37 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalHints: S.optional(__S(2688, __c84, 0)),
-          idempotentHint: S.optional(S.Boolean),
-          readOnlyHint: S.optional(S.Boolean),
-          title: S.optional(S.String),
-          destructiveHint: S.optional(S.Boolean),
-          openWorldHint: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1ToolAnnotations" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           jsonSchema: S.optional(__S(2624, __c82, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1OperationSchema" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          destructiveHint: S.optional(S.Boolean),
+          additionalHints: S.optional(__S(2688, __c84, 0)),
+          readOnlyHint: S.optional(S.Boolean),
+          idempotentHint: S.optional(S.Boolean),
+          title: S.optional(S.String),
+          openWorldHint: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1ToolAnnotations" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
+          inputSchema: S.optional(__S(256, __c8, 0)),
           title: S.optional(S.String),
-          annotations: S.optional(__S(256, __c8, 0)),
           name: S.optional(S.String),
-          outputSchema: S.optional(__S(257, __c8, 1)),
-          inputSchema: S.optional(__S(257, __c8, 1)),
+          outputSchema: S.optional(__S(256, __c8, 0)),
+          annotations: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1McpTool" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          httpOperation: S.optional(__S(225, __c7, 1)),
           mcpTool: S.optional(__S(258, __c8, 2)),
           documentation: S.optional(__S(2880, __c90, 0)),
-          httpOperation: S.optional(__S(225, __c7, 1)),
           deprecated: S.optional(S.Boolean),
           description: S.optional(S.String),
         }),
@@ -5322,13 +5322,13 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(S.String),
-          details: S.optional(__S(259, __c8, 3)),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          attributes: S.optional(__S(2848, __c89, 0)),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           sourceMetadata: S.optional(__S(2944, __c92, 0)),
+          name: S.optional(S.String),
+          spec: S.optional(S.String),
+          attributes: S.optional(__S(2848, __c89, 0)),
+          details: S.optional(__S(259, __c8, 3)),
           deployments: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ApiOperation" });
@@ -5380,16 +5380,16 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mandatory: S.optional(S.Boolean),
-          allowedValues: S.optional(__S(2721, __c85, 1)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          dataType: S.optional(S.String),
+          allowedValues: S.optional(__S(2721, __c85, 1)),
+          cardinality: S.optional(S.Number),
+          definitionType: S.optional(S.String),
           createTime: S.optional(S.String),
           scope: S.optional(S.String),
-          dataType: S.optional(S.String),
-          cardinality: S.optional(S.Number),
-          updateTime: S.optional(S.String),
           description: S.optional(S.String),
-          name: S.optional(S.String),
-          definitionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Attribute" });
   }
@@ -5419,8 +5419,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
           triggerId: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ApplicationIntegrationEndpointDetails" });
     case 1:
@@ -5441,16 +5441,16 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          lastExecutionErrorCode: S.optional(S.String),
-          endpoint: S.optional(__S(417, __c13, 1)),
-          updateTime: S.optional(S.String),
           lastExecutionState: S.optional(S.String),
-          lastExecutionErrorMessage: S.optional(S.String),
-          pluginInstanceActions: S.optional(__S(419, __c13, 3)),
           displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          endpoint: S.optional(__S(417, __c13, 1)),
+          lastExecutionErrorCode: S.optional(S.String),
           name: S.optional(S.String),
+          description: S.optional(S.String),
+          lastExecutionErrorMessage: S.optional(S.String),
+          createTime: S.optional(S.String),
+          pluginInstanceActions: S.optional(__S(419, __c13, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Curation" });
   }
@@ -5497,14 +5497,14 @@ function __c15(j: number): any {
         S.Struct({
           description: S.optional(S.String),
           errorDetail: S.optional(__S(480, __c15, 0)),
-          createTime: S.optional(S.String),
-          discoveryMode: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          attributes: S.optional(__S(2848, __c89, 0)),
-          supplier: S.optional(__S(481, __c15, 1)),
-          consumer: S.optional(__S(481, __c15, 1)),
           state: S.optional(S.String),
+          supplier: S.optional(__S(481, __c15, 1)),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          consumer: S.optional(__S(481, __c15, 1)),
+          attributes: S.optional(__S(2848, __c89, 0)),
+          discoveryMode: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Dependency" });
   }
@@ -5516,8 +5516,8 @@ function __c16(j: number): any {
         S.Extend(
           __S(2592, __c81, 0),
           S.Struct({
-            deploymentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            deploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5536,8 +5536,8 @@ function __c17(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             externalApiId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5554,15 +5554,15 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          attributes: S.optional(__S(2848, __c89, 0)),
+          endpoints: S.optional(__S(2752, __c86, 0)),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
           description: S.optional(S.String),
           documentation: S.optional(__S(2880, __c90, 0)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          attributes: S.optional(__S(2848, __c89, 0)),
+          paths: S.optional(__S(2752, __c86, 0)),
           updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          endpoints: S.optional(__S(2752, __c86, 0)),
-          paths: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ExternalApi" });
   }
@@ -5592,9 +5592,9 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
           gcpProject: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1HostProjectRegistration" });
   }
@@ -5606,8 +5606,8 @@ function __c21(j: number): any {
         S.Extend(
           __S(775, __c24, 7),
           S.Struct({
-            pluginId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            pluginId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5624,19 +5624,19 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1ConfigValueOption" });
+    case 1:
+      return S.Array(__S(704, __c22, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           serviceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1GoogleServiceAccountConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1ConfigValueOption" });
-    case 2:
-      return S.Array(__S(705, __c22, 1));
   }
 }
 function __c23(j: number): any {
@@ -5650,26 +5650,24 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceUri: S.optional(S.String),
+          triggerMode: S.optional(S.String),
+          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1HostingService" });
+      ).annotate({ identifier: "GoogleCloudApihubV1PluginActionConfig" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccount: S.optional(__S(704, __c22, 0)),
-          supportedAuthTypes: S.optional(__S(736, __c23, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1AuthConfigTemplate" });
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          validationRegex: S.optional(S.String),
+          multiSelectOptions: S.optional(__S(705, __c22, 1)),
           required: S.optional(S.Boolean),
           description: S.optional(S.String),
-          enumOptions: S.optional(__S(706, __c22, 2)),
-          multiSelectOptions: S.optional(__S(706, __c22, 2)),
-          valueType: S.optional(S.String),
+          validationRegex: S.optional(S.String),
           id: S.optional(S.String),
+          enumOptions: S.optional(__S(705, __c22, 1)),
+          valueType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ConfigVariableTemplate" });
     case 3:
@@ -5677,38 +5675,40 @@ function __c24(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          authConfigTemplate: S.optional(__S(769, __c24, 1)),
-          additionalConfigTemplate: S.optional(__S(771, __c24, 3)),
+          supportedAuthTypes: S.optional(__S(736, __c23, 0)),
+          serviceAccount: S.optional(__S(706, __c22, 2)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1ConfigTemplate" });
+      ).annotate({ identifier: "GoogleCloudApihubV1AuthConfigTemplate" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          triggerMode: S.optional(S.String),
-          id: S.optional(S.String),
+          additionalConfigTemplate: S.optional(__S(771, __c24, 3)),
+          authConfigTemplate: S.optional(__S(772, __c24, 4)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1PluginActionConfig" });
+      ).annotate({ identifier: "GoogleCloudApihubV1ConfigTemplate" });
     case 6:
-      return S.Array(__S(773, __c24, 5));
+      return S.suspend(() =>
+        S.Struct({
+          serviceUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1HostingService" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
           pluginCategory: S.optional(S.String),
-          name: S.optional(S.String),
-          hostingService: S.optional(__S(768, __c24, 0)),
-          gatewayType: S.optional(S.String),
           state: S.optional(S.String),
-          ownershipType: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          documentation: S.optional(__S(2880, __c90, 0)),
-          description: S.optional(S.String),
-          configTemplate: S.optional(__S(772, __c24, 4)),
-          actionsConfig: S.optional(__S(774, __c24, 6)),
+          actionsConfig: S.optional(__S(769, __c24, 1)),
+          displayName: S.optional(S.String),
           type: S.optional(__S(2817, __c88, 1)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          gatewayType: S.optional(S.String),
+          configTemplate: S.optional(__S(773, __c24, 5)),
+          updateTime: S.optional(S.String),
+          hostingService: S.optional(__S(774, __c24, 6)),
+          documentation: S.optional(__S(2880, __c90, 0)),
+          createTime: S.optional(S.String),
+          ownershipType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Plugin" });
   }
@@ -5720,8 +5720,8 @@ function __c25(j: number): any {
         S.Extend(
           __S(851, __c26, 19),
           S.Struct({
-            pluginInstanceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            pluginInstanceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5738,129 +5738,129 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secretVersion: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          startTime: S.optional(S.String),
+          resultMetadata: S.optional(S.String),
+          result: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1Secret" });
+      ).annotate({ identifier: "GoogleCloudApihubV1LastExecution" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          httpElementLocation: S.optional(S.String),
-          apiKey: S.optional(__S(832, __c26, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1ApiKeyConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(832, __c26, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1Oauth2ClientCredentialsConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(__S(832, __c26, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1UserPasswordConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          apiKeyConfig: S.optional(__S(833, __c26, 1)),
-          oauth2ClientCredentialsConfig: S.optional(__S(834, __c26, 2)),
-          userPasswordConfig: S.optional(__S(835, __c26, 3)),
-          authType: S.optional(S.String),
-          googleServiceAccountConfig: S.optional(__S(704, __c22, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1AuthConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessage: S.optional(S.String),
-          resultMetadata: S.optional(S.String),
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-          result: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1LastExecution" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          lastExecution: S.optional(__S(837, __c26, 5)),
+          lastExecution: S.optional(__S(832, __c26, 0)),
           currentExecutionState: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ExecutionStatus" });
-    case 7:
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          curation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1CustomCuration" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          customCuration: S.optional(__S(834, __c26, 2)),
+          curationType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1CurationConfig" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           actionType: S.optional(S.String),
           pubsubTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ResourceConfig" });
-    case 8:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          curation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1CustomCuration" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          curationType: S.optional(S.String),
-          customCuration: S.optional(__S(840, __c26, 8)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1CurationConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          hubInstanceAction: S.optional(__S(838, __c26, 6)),
-          resourceConfig: S.optional(__S(839, __c26, 7)),
+          hubInstanceAction: S.optional(__S(833, __c26, 1)),
           actionId: S.optional(S.String),
+          curationConfig: S.optional(__S(835, __c26, 3)),
+          resourceConfig: S.optional(__S(836, __c26, 4)),
           scheduleCronExpression: S.optional(S.String),
           state: S.optional(S.String),
-          curationConfig: S.optional(__S(841, __c26, 9)),
           serviceAccount: S.optional(S.String),
           scheduleTimeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1PluginInstanceAction" });
-    case 11:
-      return S.Array(__S(842, __c26, 10));
-    case 12:
+    case 6:
+      return S.Array(__S(837, __c26, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          secretVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1Secret" });
+    case 8:
       return S.Array(S.Number);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(840, __c26, 8)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1MultiIntValues" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(705, __c22, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1MultiSelectValues" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          secretValue: S.optional(__S(839, __c26, 7)),
+          intValue: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          stringValue: S.optional(S.String),
+          enumValue: S.optional(__S(704, __c22, 0)),
+          multiStringValues: S.optional(__S(2784, __c87, 0)),
+          multiIntValues: S.optional(__S(841, __c26, 9)),
+          multiSelectValues: S.optional(__S(842, __c26, 10)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1ConfigVariable" });
+    case 12:
+      return S.Record(S.String, __S(843, __c26, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(844, __c26, 12)),
+          password: S.optional(__S(839, __c26, 7)),
+          username: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1MultiIntValues" });
+      ).annotate({ identifier: "GoogleCloudApihubV1UserPasswordConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(706, __c22, 2)),
+          clientSecret: S.optional(__S(839, __c26, 7)),
+          clientId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1MultiSelectValues" });
+      ).annotate({ identifier: "GoogleCloudApihubV1Oauth2ClientCredentialsConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          stringValue: S.optional(S.String),
-          multiStringValues: S.optional(__S(2784, __c87, 0)),
-          enumValue: S.optional(__S(705, __c22, 1)),
-          multiIntValues: S.optional(__S(845, __c26, 13)),
-          multiSelectValues: S.optional(__S(846, __c26, 14)),
-          boolValue: S.optional(S.Boolean),
-          intValue: S.optional(S.String),
-          key: S.optional(S.String),
-          secretValue: S.optional(__S(832, __c26, 0)),
+          apiKey: S.optional(__S(839, __c26, 7)),
+          httpElementLocation: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1ConfigVariable" });
+      ).annotate({ identifier: "GoogleCloudApihubV1ApiKeyConfig" });
     case 16:
-      return S.Record(S.String, __S(847, __c26, 15));
+      return S.suspend(() =>
+        S.Struct({
+          userPasswordConfig: S.optional(__S(845, __c26, 13)),
+          googleServiceAccountConfig: S.optional(__S(706, __c22, 2)),
+          oauth2ClientCredentialsConfig: S.optional(__S(846, __c26, 14)),
+          authType: S.optional(S.String),
+          apiKeyConfig: S.optional(__S(847, __c26, 15)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1AuthConfig" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          sourceEnvironment: S.optional(S.String),
           sourceEnvironmentUri: S.optional(S.String),
+          sourceEnvironment: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1SourceEnvironment" });
@@ -5869,16 +5869,16 @@ function __c26(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          authConfig: S.optional(__S(836, __c26, 4)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          actions: S.optional(__S(843, __c26, 11)),
-          errorMessage: S.optional(S.String),
           displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          actions: S.optional(__S(838, __c26, 6)),
+          createTime: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          additionalConfig: S.optional(__S(844, __c26, 12)),
+          authConfig: S.optional(__S(848, __c26, 16)),
           sourceProjectId: S.optional(S.String),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
           state: S.optional(S.String),
-          additionalConfig: S.optional(__S(848, __c26, 16)),
           sourceEnvironmentsConfig: S.optional(__S(850, __c26, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1PluginInstance" });
@@ -5909,9 +5909,9 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          runtimeProject: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
+          runtimeProject: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1RuntimeProjectAttachment" });
   }
@@ -6279,8 +6279,8 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeInterval" });
     case 1:
@@ -6318,9 +6318,9 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6342,9 +6342,9 @@ function __c51(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          api: S.optional(__S(3008, __c94, 0)),
           version: S.optional(__S(2464, __c77, 0)),
           deployment: S.optional(__S(2592, __c81, 0)),
-          api: S.optional(__S(3008, __c94, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1FlattenedApiVersionDeploymentView" });
     case 3:
@@ -6414,11 +6414,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          labels: S.optional(__S(2688, __c84, 0)),
-          name: S.optional(S.String),
           metadata: S.optional(__S(2624, __c82, 0)),
+          name: S.optional(S.String),
+          locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudLocationLocation" });
   }
@@ -6440,15 +6440,15 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          boostSpecGeminiRegionId: S.optional(S.String),
-          dataSource: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          config: S.optional(__S(1862, __c58, 6)),
-          description: S.optional(S.String),
           state: S.optional(S.String),
+          description: S.optional(S.String),
+          config: S.optional(__S(1862, __c58, 6)),
           createTime: S.optional(S.String),
+          dataSource: S.optional(S.String),
           name: S.optional(S.String),
+          boostSpecGeminiRegionId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Addon" });
   }
@@ -6467,12 +6467,12 @@ function __c58(j: number): any {
         S.Struct({
           environmentFilter: S.optional(__S(1856, __c58, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1ApigeeEdgeConfig" });
+      ).annotate({ identifier: "GoogleCloudApihubV1ApigeeOPDKConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apigeeEdgeConfig: S.optional(__S(1857, __c58, 1)),
           apigeeOpdkConfig: S.optional(__S(1857, __c58, 1)),
+          apigeeEdgeConfig: S.optional(__S(1857, __c58, 1)),
           pluginInstance: S.optional(S.String),
           apigeeXHybridConfig: S.optional(__S(1857, __c58, 1)),
         }),
@@ -6585,13 +6585,13 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(S.String),
           name: S.optional(S.String),
-          type: S.optional(S.String),
-          createTime: S.optional(S.String),
+          spec: S.optional(S.String),
           schema: S.optional(__S(2080, __c65, 0)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           attributes: S.optional(__S(2848, __c89, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Definition" });
   }
@@ -6685,20 +6685,20 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          style: S.optional(S.String),
-          createTime: S.optional(S.String),
-          serverIps: S.optional(__S(2752, __c86, 0)),
           knownOperationsCount: S.optional(S.String),
-          origin: S.optional(S.String),
-          sourceTypes: S.optional(__S(736, __c23, 0)),
-          apiOperationCount: S.optional(S.String),
-          unknownOperationsCount: S.optional(S.String),
           sourceMetadata: S.optional(__S(2913, __c91, 1)),
+          sourceTypes: S.optional(__S(736, __c23, 0)),
+          createTime: S.optional(S.String),
           hostname: S.optional(S.String),
-          name: S.optional(S.String),
           lastEventDetectedTime: S.optional(S.String),
+          serverIps: S.optional(__S(2752, __c86, 0)),
+          unknownOperationsCount: S.optional(S.String),
           updateTime: S.optional(S.String),
+          origin: S.optional(S.String),
+          apiOperationCount: S.optional(S.String),
+          name: S.optional(S.String),
           sourceLocations: S.optional(__S(2752, __c86, 0)),
+          style: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1DiscoveredApiObservation" });
   }
@@ -6730,68 +6730,68 @@ function __c75(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          count: S.optional(S.String),
+          dataType: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1QueryParam" });
+    case 3:
+      return S.Record(S.String, __S(2402, __c75, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           position: S.optional(S.Number),
           dataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1PathParam" });
-    case 3:
-      return S.Array(__S(2402, __c75, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dataType: S.optional(S.String),
-          name: S.optional(S.String),
-          count: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1Header" });
     case 5:
-      return S.Record(S.String, __S(2404, __c75, 4));
+      return S.Array(__S(2404, __c75, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(2405, __c75, 5)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1HttpRequest" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
           count: S.optional(S.String),
+          name: S.optional(S.String),
           dataType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1QueryParam" });
+      ).annotate({ identifier: "GoogleCloudApihubV1Header" });
+    case 7:
+      return S.Record(S.String, __S(2406, __c75, 6));
     case 8:
-      return S.Record(S.String, __S(2407, __c75, 7));
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(2407, __c75, 7)),
+          responseCodes: S.optional(__S(2688, __c84, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1HttpResponse" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          responseCodes: S.optional(__S(2688, __c84, 0)),
-          headers: S.optional(__S(2405, __c75, 5)),
+          headers: S.optional(__S(2407, __c75, 7)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1HttpResponse" });
+      ).annotate({ identifier: "GoogleCloudApihubV1HttpRequest" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          pathParams: S.optional(__S(2403, __c75, 3)),
-          request: S.optional(__S(2406, __c75, 6)),
-          queryParams: S.optional(__S(2408, __c75, 8)),
-          response: S.optional(__S(2409, __c75, 9)),
+          queryParams: S.optional(__S(2403, __c75, 3)),
+          pathParams: S.optional(__S(2405, __c75, 5)),
           httpOperation: S.optional(__S(225, __c7, 1)),
+          response: S.optional(__S(2408, __c75, 8)),
+          request: S.optional(__S(2409, __c75, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1HttpOperationDetails" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          sourceMetadata: S.optional(__S(2913, __c91, 1)),
           name: S.optional(S.String),
-          classification: S.optional(S.String),
           createTime: S.optional(S.String),
+          classification: S.optional(S.String),
           lastSeenTime: S.optional(S.String),
+          sourceMetadata: S.optional(__S(2913, __c91, 1)),
           matchResults: S.optional(__S(2401, __c75, 1)),
-          httpOperation: S.optional(__S(2410, __c75, 10)),
           count: S.optional(S.String),
-          firstSeenTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          firstSeenTime: S.optional(S.String),
+          httpOperation: S.optional(__S(2410, __c75, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1DiscoveredApiOperation" });
   }
@@ -6801,35 +6801,35 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deployment: S.optional(__S(2592, __c81, 0)),
-          originalUpdateTime: S.optional(S.String),
+          spec: S.optional(__S(2570, __c80, 10)),
           originalId: S.optional(S.String),
           originalCreateTime: S.optional(S.String),
+          originalUpdateTime: S.optional(S.String),
+          deploymentResourceUris: S.optional(__S(2752, __c86, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1DeploymentMetadata" });
+      ).annotate({ identifier: "GoogleCloudApihubV1SpecMetadata" });
     case 1:
       return S.Array(__S(2432, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          originalUpdateTime: S.optional(S.String),
           originalId: S.optional(S.String),
-          spec: S.optional(__S(2570, __c80, 10)),
+          deployment: S.optional(__S(2592, __c81, 0)),
+          originalUpdateTime: S.optional(S.String),
           originalCreateTime: S.optional(S.String),
-          deploymentResourceUris: S.optional(__S(2752, __c86, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1SpecMetadata" });
+      ).annotate({ identifier: "GoogleCloudApihubV1DeploymentMetadata" });
     case 3:
       return S.Array(__S(2434, __c76, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           originalUpdateTime: S.optional(S.String),
-          deployments: S.optional(__S(2433, __c76, 1)),
           originalId: S.optional(S.String),
-          version: S.optional(__S(2464, __c77, 0)),
-          specs: S.optional(__S(2435, __c76, 3)),
           originalCreateTime: S.optional(S.String),
+          specs: S.optional(__S(2433, __c76, 1)),
+          deployments: S.optional(__S(2435, __c76, 3)),
+          version: S.optional(__S(2464, __c77, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1VersionMetadata" });
     case 5:
@@ -6837,10 +6837,10 @@ function __c76(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          versions: S.optional(__S(2437, __c76, 5)),
+          api: S.optional(__S(3008, __c94, 0)),
           originalCreateTime: S.optional(S.String),
           originalId: S.optional(S.String),
-          api: S.optional(__S(3008, __c94, 0)),
-          versions: S.optional(__S(2437, __c76, 5)),
           originalUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1APIMetadata" });
@@ -6861,10 +6861,10 @@ function __c76(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          actionId: S.optional(S.String),
-          pluginInstance: S.optional(S.String),
-          apiData: S.optional(__S(2441, __c76, 9)),
           collectionType: S.optional(S.String),
+          actionId: S.optional(S.String),
+          apiData: S.optional(__S(2441, __c76, 9)),
+          pluginInstance: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1CollectApiDataRequest" });
     case 11:
@@ -6889,22 +6889,22 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceMetadata: S.optional(__S(2944, __c92, 0)),
-          name: S.optional(S.String),
-          selectedDeployment: S.optional(S.String),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          accreditation: S.optional(__S(2817, __c88, 1)),
-          attributes: S.optional(__S(2848, __c89, 0)),
-          definitions: S.optional(__S(2752, __c86, 0)),
-          apiOperations: S.optional(__S(2752, __c86, 0)),
+          displayName: S.optional(S.String),
           deployments: S.optional(__S(2752, __c86, 0)),
           compliance: S.optional(__S(2817, __c88, 1)),
-          lifecycle: S.optional(__S(2817, __c88, 1)),
-          displayName: S.optional(S.String),
-          specs: S.optional(__S(2752, __c86, 0)),
-          documentation: S.optional(__S(2880, __c90, 0)),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          apiOperations: S.optional(__S(2752, __c86, 0)),
+          description: S.optional(S.String),
+          attributes: S.optional(__S(2848, __c89, 0)),
+          selectedDeployment: S.optional(S.String),
+          createTime: S.optional(S.String),
+          documentation: S.optional(__S(2880, __c90, 0)),
+          sourceMetadata: S.optional(__S(2944, __c92, 0)),
+          accreditation: S.optional(__S(2817, __c88, 1)),
+          lifecycle: S.optional(__S(2817, __c88, 1)),
+          specs: S.optional(__S(2752, __c86, 0)),
+          definitions: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Version" });
   }
@@ -6925,10 +6925,10 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2688, __c84, 0)),
           specContents: S.optional(__S(2496, __c78, 0)),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          labels: S.optional(__S(2688, __c84, 0)),
           specContentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1AdditionalSpecContent" });
@@ -6941,82 +6941,82 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          owner: S.optional(__S(2976, __c93, 0)),
-          format: S.optional(S.String),
+          line: S.optional(S.Number),
+          character: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1OpenApiSpecDetails" });
+      ).annotate({ identifier: "GoogleCloudApihubV1Point" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          openApiSpecDetails: S.optional(__S(2561, __c80, 1)),
-          description: S.optional(S.String),
+          start: S.optional(__S(2561, __c80, 1)),
+          end: S.optional(__S(2561, __c80, 1)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1SpecDetails" });
+      ).annotate({ identifier: "GoogleCloudApihubV1Range" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          severity: S.optional(S.String),
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          range: S.optional(__S(2562, __c80, 2)),
+          path: S.optional(__S(2752, __c86, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1Issue" });
+    case 4:
+      return S.Array(__S(2563, __c80, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           severity: S.optional(S.String),
           count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1SummaryEntry" });
-    case 4:
-      return S.Array(__S(2563, __c80, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          line: S.optional(S.Number),
-          character: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1Point" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.optional(__S(2565, __c80, 5)),
-          end: S.optional(__S(2565, __c80, 5)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApihubV1Range" });
+      return S.Array(__S(2565, __c80, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          range: S.optional(__S(2566, __c80, 6)),
-          message: S.optional(S.String),
-          path: S.optional(__S(2752, __c86, 0)),
-          code: S.optional(S.String),
-          severity: S.optional(S.String),
+          issues: S.optional(__S(2564, __c80, 4)),
+          createTime: S.optional(S.String),
+          source: S.optional(S.String),
+          summary: S.optional(__S(2566, __c80, 6)),
+          linter: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1Issue" });
+      ).annotate({ identifier: "GoogleCloudApihubV1LintResponse" });
     case 8:
-      return S.Array(__S(2567, __c80, 7));
+      return S.suspend(() =>
+        S.Struct({
+          format: S.optional(S.String),
+          owner: S.optional(__S(2976, __c93, 0)),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApihubV1OpenApiSpecDetails" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          summary: S.optional(__S(2564, __c80, 4)),
-          source: S.optional(S.String),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          linter: S.optional(S.String),
-          issues: S.optional(__S(2568, __c80, 8)),
+          description: S.optional(S.String),
+          openApiSpecDetails: S.optional(__S(2568, __c80, 8)),
         }),
-      ).annotate({ identifier: "GoogleCloudApihubV1LintResponse" });
+      ).annotate({ identifier: "GoogleCloudApihubV1SpecDetails" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           additionalSpecContents: S.optional(__S(2560, __c80, 0)),
-          parsingMode: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          documentation: S.optional(__S(2880, __c90, 0)),
           deployments: S.optional(__S(2752, __c86, 0)),
+          name: S.optional(S.String),
+          lintResponse: S.optional(__S(2567, __c80, 7)),
+          details: S.optional(__S(2569, __c80, 9)),
           contents: S.optional(__S(2496, __c78, 0)),
-          attributes: S.optional(__S(2848, __c89, 0)),
-          specType: S.optional(__S(2817, __c88, 1)),
-          details: S.optional(__S(2562, __c80, 2)),
           sourceUri: S.optional(S.String),
+          documentation: S.optional(__S(2880, __c90, 0)),
+          updateTime: S.optional(S.String),
           sourceMetadata: S.optional(__S(2944, __c92, 0)),
           createTime: S.optional(S.String),
-          lintResponse: S.optional(__S(2569, __c80, 9)),
+          attributes: S.optional(__S(2848, __c89, 0)),
+          parsingMode: S.optional(S.String),
+          specType: S.optional(__S(2817, __c88, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Spec" });
   }
@@ -7026,27 +7026,27 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceProject: S.optional(S.String),
-          createTime: S.optional(S.String),
-          sourceRevision: S.optional(S.String),
-          sourceEnvironment: S.optional(S.String),
-          slo: S.optional(__S(2817, __c88, 1)),
-          displayName: S.optional(S.String),
-          attributes: S.optional(__S(2848, __c89, 0)),
-          sourceMetadata: S.optional(__S(2944, __c92, 0)),
-          documentation: S.optional(__S(2880, __c90, 0)),
-          specs: S.optional(__S(2752, __c86, 0)),
-          resourceUri: S.optional(S.String),
-          description: S.optional(S.String),
-          environment: S.optional(__S(2817, __c88, 1)),
           sourceUri: S.optional(__S(2817, __c88, 1)),
+          resourceUri: S.optional(S.String),
+          sourceEnvironment: S.optional(S.String),
+          apiOperations: S.optional(__S(2752, __c86, 0)),
+          sourceProject: S.optional(S.String),
+          slo: S.optional(__S(2817, __c88, 1)),
           name: S.optional(S.String),
-          managementUrl: S.optional(__S(2817, __c88, 1)),
+          displayName: S.optional(S.String),
+          documentation: S.optional(__S(2880, __c90, 0)),
+          sourceRevision: S.optional(S.String),
+          endpoints: S.optional(__S(2752, __c86, 0)),
           apiVersions: S.optional(__S(2752, __c86, 0)),
           updateTime: S.optional(S.String),
-          endpoints: S.optional(__S(2752, __c86, 0)),
+          managementUrl: S.optional(__S(2817, __c88, 1)),
+          description: S.optional(S.String),
+          attributes: S.optional(__S(2848, __c89, 0)),
+          specs: S.optional(__S(2752, __c86, 0)),
+          sourceMetadata: S.optional(__S(2944, __c92, 0)),
           deploymentType: S.optional(__S(2817, __c88, 1)),
-          apiOperations: S.optional(__S(2752, __c86, 0)),
+          createTime: S.optional(S.String),
+          environment: S.optional(__S(2817, __c88, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Deployment" });
   }
@@ -7065,18 +7065,18 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(2656, __c83, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          error: S.optional(__S(2657, __c83, 1)),
           metadata: S.optional(__S(2624, __c82, 0)),
           response: S.optional(__S(2624, __c82, 0)),
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          error: S.optional(__S(2657, __c83, 1)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -7092,10 +7092,10 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          immutable: S.optional(S.Boolean),
           id: S.optional(S.String),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
+          immutable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1AllowedValue" });
     case 1:
@@ -7129,11 +7129,11 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          uriValues: S.optional(__S(2784, __c87, 0)),
-          enumValues: S.optional(__S(2816, __c88, 0)),
-          attribute: S.optional(S.String),
           stringValues: S.optional(__S(2784, __c87, 0)),
           jsonValues: S.optional(__S(2784, __c87, 0)),
+          uriValues: S.optional(__S(2784, __c87, 0)),
+          attribute: S.optional(S.String),
+          enumValues: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1AttributeValues" });
   }
@@ -7166,11 +7166,11 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sourceType: S.optional(S.String),
           originalResourceCreateTime: S.optional(S.String),
+          pluginInstanceActionSource: S.optional(__S(2912, __c91, 0)),
+          sourceType: S.optional(S.String),
           originalResourceId: S.optional(S.String),
           originalResourceUpdateTime: S.optional(S.String),
-          pluginInstanceActionSource: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1SourceMetadata" });
   }
@@ -7186,8 +7186,8 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
           displayName: S.optional(S.String),
+          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Owner" });
   }
@@ -7197,27 +7197,27 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(__S(2976, __c93, 0)),
-          sourceMetadata: S.optional(__S(2944, __c92, 0)),
-          apiFunctionalRequirements: S.optional(__S(2817, __c88, 1)),
-          createTime: S.optional(S.String),
-          serviceType: S.optional(__S(2817, __c88, 1)),
-          attributes: S.optional(__S(2848, __c89, 0)),
-          description: S.optional(S.String),
-          fingerprint: S.optional(S.String),
           targetUser: S.optional(__S(2817, __c88, 1)),
-          name: S.optional(S.String),
-          apiStyle: S.optional(__S(2817, __c88, 1)),
+          attributes: S.optional(__S(2848, __c89, 0)),
+          owner: S.optional(__S(2976, __c93, 0)),
           versions: S.optional(__S(2752, __c86, 0)),
-          businessUnit: S.optional(__S(2817, __c88, 1)),
-          displayName: S.optional(S.String),
-          documentation: S.optional(__S(2880, __c90, 0)),
-          selectedVersion: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          apiRequirements: S.optional(__S(2817, __c88, 1)),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
           apiTechnicalRequirements: S.optional(__S(2817, __c88, 1)),
           team: S.optional(__S(2817, __c88, 1)),
+          selectedVersion: S.optional(S.String),
+          apiFunctionalRequirements: S.optional(__S(2817, __c88, 1)),
+          displayName: S.optional(S.String),
+          apiRequirements: S.optional(__S(2817, __c88, 1)),
+          updateTime: S.optional(S.String),
+          sourceMetadata: S.optional(__S(2944, __c92, 0)),
           maturityLevel: S.optional(__S(2817, __c88, 1)),
+          apiStyle: S.optional(__S(2817, __c88, 1)),
+          businessUnit: S.optional(__S(2817, __c88, 1)),
+          fingerprint: S.optional(S.String),
+          name: S.optional(S.String),
+          serviceType: S.optional(__S(2817, __c88, 1)),
+          documentation: S.optional(__S(2880, __c90, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Api" });
   }
@@ -7251,25 +7251,25 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sourceDisplayName: S.optional(S.String),
           typeDisplayName: S.optional(S.String),
           type: S.optional(S.String),
-          sourceDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1GeneratedSpecApiSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          lastSpecGeneratedTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          spec: S.optional(S.String),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          version: S.optional(S.String),
-          name: S.optional(S.String),
-          api: S.optional(S.String),
           source: S.optional(__S(3104, __c97, 0)),
+          lastSpecGeneratedTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          spec: S.optional(S.String),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          api: S.optional(S.String),
+          updateTime: S.optional(S.String),
           deployment: S.optional(S.String),
+          name: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1GeneratedSpecApi" });
   }
@@ -7351,9 +7351,9 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          linter: S.optional(S.String),
           contents: S.optional(__S(2496, __c78, 0)),
+          linter: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1StyleGuide" });
   }
@@ -7381,9 +7381,9 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(2752, __c86, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7416,18 +7416,18 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          proxy: S.optional(S.String),
           targetProject: S.optional(S.String),
           environment: S.optional(S.String),
           metadata: S.optional(__S(3424, __c107, 0)),
           deployedRevision: S.optional(S.String),
+          proxy: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ApigeeXTargetDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
           spec: S.optional(S.String),
+          method: S.optional(S.String),
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1HttpOperationConfig" });
@@ -7441,8 +7441,8 @@ function __c107(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           toolId: S.optional(S.String),
+          description: S.optional(S.String),
           operation: S.optional(__S(3427, __c107, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1McpToolConfig" });
@@ -7483,10 +7483,10 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7511,10 +7511,10 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7539,10 +7539,10 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7556,8 +7556,8 @@ function __c110(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           versions: S.optional(__S(3521, __c110, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListVersionsResponse" });
   }
@@ -7567,10 +7567,10 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7584,8 +7584,8 @@ function __c111(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiOperations: S.optional(__S(3553, __c111, 1)),
           nextPageToken: S.optional(S.String),
+          apiOperations: S.optional(__S(3553, __c111, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListApiOperationsResponse" });
   }
@@ -7595,10 +7595,10 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7624,9 +7624,9 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7640,8 +7640,8 @@ function __c113(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(3617, __c113, 1)),
           nextPageToken: S.optional(S.String),
+          attributes: S.optional(__S(3617, __c113, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListAttributesResponse" });
   }
@@ -7651,9 +7651,9 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7668,8 +7668,8 @@ function __c114(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          curations: S.optional(__S(3649, __c114, 1)),
           nextPageToken: S.optional(S.String),
+          curations: S.optional(__S(3649, __c114, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListCurationsResponse" });
   }
@@ -7679,9 +7679,9 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7707,10 +7707,10 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7735,9 +7735,9 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7764,8 +7764,8 @@ function __c118(j: number): any {
         S.Extend(
           __S(3810, __c119, 2),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             apiHubInstanceId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7789,22 +7789,22 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agentRegistrySyncConfig: S.optional(__S(3808, __c119, 0)),
-          cmekKeyName: S.optional(S.String),
-          disableSearch: S.optional(S.Boolean),
-          vertexLocation: S.optional(S.String),
           encryptionType: S.optional(S.String),
+          cmekKeyName: S.optional(S.String),
+          vertexLocation: S.optional(S.String),
+          disableSearch: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1Config" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
           stateMessage: S.optional(S.String),
           config: S.optional(__S(3809, __c119, 1)),
-          state: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           labels: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ApiHubInstance" });
@@ -7815,8 +7815,8 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7833,8 +7833,8 @@ function __c120(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           discoveredApiOperations: S.optional(__S(3841, __c120, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListDiscoveredApiOperationsResponse" });
   }
@@ -7844,9 +7844,9 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7871,8 +7871,8 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7900,8 +7900,8 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7928,10 +7928,10 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7947,8 +7947,8 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(3969, __c124, 1)),
-          unreachable: S.optional(__S(2752, __c86, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2752, __c86, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -7975,8 +7975,8 @@ function __c125(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           plugins: S.optional(__S(4001, __c125, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListPluginsResponse" });
   }
@@ -7986,10 +7986,10 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8003,8 +8003,8 @@ function __c126(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           pluginInstances: S.optional(__S(4033, __c126, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ListPluginInstancesResponse" });
   }
@@ -8014,11 +8014,11 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8089,8 +8089,8 @@ function __c130(j: number): any {
         S.Extend(
           __S(3008, __c94, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             apiId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8133,9 +8133,9 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
+          relativePath: S.optional(S.String),
           data: S.optional(S.String),
           dataType: S.optional(S.String),
-          relativePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApihubV1ManagePluginInstanceSourceDataRequest" });
     case 1:
@@ -8162,8 +8162,8 @@ function __c133(j: number): any {
         S.Extend(
           __S(3810, __c119, 2),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),
@@ -8178,8 +8178,8 @@ function __c134(j: number): any {
         S.Extend(
           __S(3008, __c94, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),
@@ -8258,8 +8258,8 @@ function __c139(j: number): any {
         S.Extend(
           __S(420, __c13, 4),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apihub.googleapis.com/" }),

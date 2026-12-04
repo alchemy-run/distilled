@@ -25,6 +25,33 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class BadRequest
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400 }],
+  ) {}
+
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
+  )
+{
+  declare readonly body?: Places | string;
+}
+
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
@@ -49,6 +76,133 @@ export interface CreateTodayExcerptChoiceRequest {
 export interface ExcerptChoice {
   /** The excerpt that shows what the finding describes, or null when unsure. */
   index: number | null;
+}
+/** * `link` - Link * `section` - Section */
+export type PlaceItemKindEnum = "link" | "section";
+/** * `home` - Home * `chats` - Chats * `analytics` - Analytics * `people` - People * `release` - Release * `monitor` - Monitor * `automate` - Automate * `data` - Data * `star` - Star * `bolt` - Bolt * `bug` - Bug * `flask` - Flask * `rocket` - Rocket * `heart` - Heart * `target` - Target * `book` - Book * `globe` - Globe * `letter` - Letter * `sparkles` - Sparkles * `folder` - Folder * `bell` - Bell * `code` - Code * `shield` - Shield * `stack` - Stack * `dashboard` - Dashboard * `list` - List * `graph` - Graph * `pulse` - Pulse * `bulb` - Light bulb * `calendar` - Calendar * `cake` - Cake * `megaphone` - Megaphone * `wrench` - Wrench * `testtube` - Test tube * `notebook` - Notebook * `piggy` - Piggy bank * `coffee` - Coffee * `puzzle` - Puzzle * `lock` - Lock * `headset` - Headset */
+export type PlaceIconEnum =
+  | "home"
+  | "chats"
+  | "analytics"
+  | "people"
+  | "release"
+  | "monitor"
+  | "automate"
+  | "data"
+  | "star"
+  | "bolt"
+  | "bug"
+  | "flask"
+  | "rocket"
+  | "heart"
+  | "target"
+  | "book"
+  | "globe"
+  | "letter"
+  | "sparkles"
+  | "folder"
+  | "bell"
+  | "code"
+  | "shield"
+  | "stack"
+  | "dashboard"
+  | "list"
+  | "graph"
+  | "pulse"
+  | "bulb"
+  | "calendar"
+  | "cake"
+  | "megaphone"
+  | "wrench"
+  | "testtube"
+  | "notebook"
+  | "piggy"
+  | "coffee"
+  | "puzzle"
+  | "lock"
+  | "headset";
+export interface PlaceItemDraft {
+  /** link: a row that opens a page. section: a heading that groups the links after it. * `link` - Link * `section` - Section */
+  kind: PlaceItemKindEnum | (string & {});
+  /** Name of the page or the section. */
+  label: string;
+  /** Required for a link. Path of the page inside PostHog, starting with /, such as /insights or /dashboard/12. Leave out the /project/<id> prefix. Links to other sites are rejected. */
+  href?: string | null | undefined;
+  /** Record type when the link opens one record, such as insight, dashboard, feature_flag or cohort. Leave out for a product page. */
+  type?: string | null | undefined;
+  /** Icon key. Leave out to show the icon of the product the link points to. * `home` - Home * `chats` - Chats * `analytics` - Analytics * `people` - People * `release` - Release * `monitor` - Monitor * `automate` - Automate * `data` - Data * `star` - Star * `bolt` - Bolt * `bug` - Bug * `flask` - Flask * `rocket` - Rocket * `heart` - Heart * `target` - Target * `book` - Book * `globe` - Globe * `letter` - Letter * `sparkles` - Sparkles * `folder` - Folder * `bell` - Bell * `code` - Code * `shield` - Shield * `stack` - Stack * `dashboard` - Dashboard * `list` - List * `graph` - Graph * `pulse` - Pulse * `bulb` - Light bulb * `calendar` - Calendar * `cake` - Cake * `megaphone` - Megaphone * `wrench` - Wrench * `testtube` - Test tube * `notebook` - Notebook * `piggy` - Piggy bank * `coffee` - Coffee * `puzzle` - Puzzle * `lock` - Lock * `headset` - Headset */
+  icon?: PlaceIconEnum | (string & {}) | null | undefined;
+}
+/** Links and section headings to add, in order. A section groups the links after it. */
+export type CreateTodayPlacesItemRequestItemsList = Array<PlaceItemDraft>;
+export interface CreateTodayPlacesItemRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+  /** Links and section headings to add, in order. A section groups the links after it. */
+  items: CreateTodayPlacesItemRequestItemsList;
+  /** Index in the place's item list where the new items go. Leave out to add them last. */
+  position?: number | null | undefined;
+}
+/** Colors of the product icon. Set by the app. */
+export type PlaceItemIconColorList = Array<string>;
+export interface PlaceItem {
+  /** Id of the item, unique inside its place. */
+  id: string;
+  /** link: a row that opens a page. section: a heading that groups the links after it, up to the next section. * `link` - Link * `section` - Section */
+  kind: PlaceItemKindEnum | (string & {});
+  /** Name of the page or the section. */
+  label: string;
+  /** Path of the page inside PostHog, starting with /, such as /insights or /dashboard/12. Leave out the /project/<id> prefix. Links to other sites are rejected. */
+  href?: string | null | undefined;
+  /** Record type when the link opens one record, such as insight, dashboard or feature_flag. Empty for a product page. */
+  type?: string | null | undefined;
+  /** Product icon the link shows. Set by the app. */
+  icon_type?: string | null | undefined;
+  /** Colors of the product icon. Set by the app. */
+  icon_color?: PlaceItemIconColorList | null | undefined;
+  /** Name the person gave the link in this place. Shown in place of label when set. */
+  name?: string | null | undefined;
+  /** Icon key. Leave out to show the icon of the product the link points to. */
+  icon?: string | null | undefined;
+}
+/** Links and section headings in the place's sidebar, in order. Empty for a link tile. */
+export type PlaceItemsList = Array<PlaceItem>;
+/** Colors of the product icon. Set by the app. */
+export type PlaceLinkTargetIconColorList = Array<string>;
+export interface PlaceLinkTarget {
+  /** Path of the page inside PostHog, starting with /, such as /insights or /dashboard/12. Leave out the /project/<id> prefix. Links to other sites are rejected. */
+  href: string;
+  /** Name of the page. */
+  label: string;
+  /** Record type, if any. */
+  type?: string | null | undefined;
+  /** Product icon the tile shows. Set by the app. */
+  icon_type?: string | null | undefined;
+  /** Colors of the product icon. Set by the app. */
+  icon_color?: PlaceLinkTargetIconColorList | null | undefined;
+}
+export interface Place {
+  /** Id of the place. */
+  id: string;
+  /** Name under the place's tile on the rail. */
+  name: string;
+  /** Icon key of the tile. Empty on a link tile shows the page's icon. */
+  icon: string;
+  /** Links and section headings in the place's sidebar, in order. Empty for a link tile. */
+  items: PlaceItemsList;
+  /** Whether the sidebar shows the person's pinned pages. */
+  show_pinned: boolean;
+  /** Whether the sidebar shows the pages the person opened recently. */
+  show_recents: boolean;
+  /** Whether Pinned and Recents list pages from every product, not only the products in this place. */
+  all_products: boolean;
+  /** Key of the default place this one started from, if any. */
+  builtin?: string | null | undefined;
+  /** Page the place opens when it is a default place. */
+  home_href?: string | null | undefined;
+  /** Set for a link tile: the tile opens this page with no sidebar. */
+  link?: PlaceLinkTarget | null | undefined;
 }
 export interface GetTodayHighlightRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -228,6 +382,38 @@ export interface Highlights {
   items: HighlightsItemsList;
   /** The numbers the person keeps, in their order, with the state of each one. Pinned numbers lead `pulse`. */
   pins: HighlightsPinsList;
+}
+export interface GetTodayPlaceRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+/** The person's rail, top to bottom. Null until the person opens the new navigation once, which saves the default places. */
+export type PlacesPlacesList = Array<Place>;
+/** * `icons-labels` - Icons and labels * `icons` - Icons only */
+export type RailDisplayEnum = "icons-labels" | "icons";
+export interface Places {
+  /** The person's rail, top to bottom. Null until the person opens the new navigation once, which saves the default places. */
+  places: PlacesPlacesList | null;
+  /** Whether the rail shows icons with labels or icons only. * `icons-labels` - Icons and labels * `icons` - Icons only */
+  rail_display: RailDisplayEnum;
+  /** Version of the stored places. Every change adds 1. */
+  version: number;
+}
+export interface GetTodayPlacesIconRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface PlaceIconOption {
+  /** Icon key to pass to the icon tool. */
+  key: string;
+  /** What the icon shows, for example Rocket. */
+  label: string;
+}
+/** Every icon a place or a link can show. */
+export type PlaceIconsIconsList = Array<PlaceIconOption>;
+export interface PlaceIcons {
+  /** Every icon a place or a link can show. */
+  icons: PlaceIconsIconsList;
 }
 export interface GetTodayPulsePinRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -517,18 +703,36 @@ export type SeasonalItemIconEnum =
   | "sparkles"
   | "toggle"
   | "warning";
-/** * `ask_ai` - Do it with PostHog AI * `open_page` - Open a page in PostHog */
-export type SeasonalActionKindEnum = "ask_ai" | "open_page";
+/** * `ask_ai` - Do it with PostHog AI * `open_page` - Open a page in PostHog * `open_url` - Open a PostHog guide in a new tab */
+export type SeasonalActionKindEnum = "ask_ai" | "open_page" | "open_url";
 export interface SeasonalAction {
-  /** What the item's button does. ask_ai starts PostHog AI with the prompt. open_page opens a page in PostHog. * `ask_ai` - Do it with PostHog AI * `open_page` - Open a page in PostHog */
+  /** What the item's button does. ask_ai starts PostHog AI with the prompt. open_page opens a page in PostHog. open_url opens a PostHog guide in a new tab. * `ask_ai` - Do it with PostHog AI * `open_page` - Open a page in PostHog * `open_url` - Open a PostHog guide in a new tab */
   kind: SeasonalActionKindEnum;
   /** For ask_ai, the prompt PostHog AI starts with. Null for other actions. */
   prompt?: string | null | undefined;
   /** For open_page, the path inside the project to open, such as /error_tracking. Null for other actions. */
   path?: string | null | undefined;
-  /** For open_page, the button text. Null for other actions. */
+  /** For open_page and open_url, the button text. Null for other actions. */
   button_text?: string | null | undefined;
+  /** For open_url, the posthog.com page to open in a new tab. Null for other actions. */
+  url?: string | null | undefined;
 }
+export interface SeasonalChoice {
+  /** Stable key of the choice within its item, such as insight:abc123. */
+  key: string;
+  /** Name of the thing to act on, such as an insight or a flag. */
+  title: string;
+  /** Short note on why it is listed or its state, such as Pinned. */
+  detail: string;
+  /** The path inside the project to open for this choice. */
+  path: string;
+  /** The button text, or the state to show when the choice is done. */
+  button_text: string;
+  /** Whether this choice is already done, such as an insight with an alert. */
+  done: boolean;
+}
+/** Up to three specific things the item applies to, such as the person's key insights, each with its own page. Empty when the item has one action. */
+export type SeasonalChecklistItemChoicesList = Array<SeasonalChoice>;
 export interface SeasonalChecklistItem {
   /** Stable key of the item within its campaign. Progress is stored by this key. */
   key: string;
@@ -542,9 +746,15 @@ export interface SeasonalChecklistItem {
   action: SeasonalAction;
   /** Whether PostHog can see the item is already done for this person. Null when it cannot tell, so the person ticks it. */
   done: boolean | null;
+  /** Up to three specific things the item applies to, such as the person's key insights, each with its own page. Empty when the item has one action. */
+  choices: SeasonalChecklistItemChoicesList;
+  /** Label for the collapsed list of choices, such as Your key insights. Null when the item has no choices. */
+  choices_title: string | null;
 }
 /** Items in order. Items with a broken action are left out. */
 export type SeasonalChecklistItemsList = Array<SeasonalChecklistItem>;
+/** Keys of the items the person ticked in this campaign, saved for them in this project. */
+export type SeasonalChecklistCompletedKeysList = Array<string>;
 export interface SeasonalChecklist {
   /** Key of the campaign. A new key starts everyone's progress again. */
   campaign: string;
@@ -570,6 +780,118 @@ export interface SeasonalChecklist {
   lights: boolean;
   /** Items in order. Items with a broken action are left out. */
   items: SeasonalChecklistItemsList;
+  /** Keys of the items the person ticked in this campaign, saved for them in this project. */
+  completed_keys: SeasonalChecklistCompletedKeysList;
+  /** Whether the person chose not to see this checklist again. */
+  dismissed: boolean;
+}
+/** Links and section headings to fill the place with, in order. A section groups the links after it. */
+export type TodayPlacesCreateCreateRequestItemsList = Array<PlaceItemDraft>;
+export interface TodayPlacesCreateCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Name under the tile on the rail. */
+  name: string;
+  /** Icon of the tile. Defaults to star, or to the page's icon for a link tile. * `home` - Home * `chats` - Chats * `analytics` - Analytics * `people` - People * `release` - Release * `monitor` - Monitor * `automate` - Automate * `data` - Data * `star` - Star * `bolt` - Bolt * `bug` - Bug * `flask` - Flask * `rocket` - Rocket * `heart` - Heart * `target` - Target * `book` - Book * `globe` - Globe * `letter` - Letter * `sparkles` - Sparkles * `folder` - Folder * `bell` - Bell * `code` - Code * `shield` - Shield * `stack` - Stack * `dashboard` - Dashboard * `list` - List * `graph` - Graph * `pulse` - Pulse * `bulb` - Light bulb * `calendar` - Calendar * `cake` - Cake * `megaphone` - Megaphone * `wrench` - Wrench * `testtube` - Test tube * `notebook` - Notebook * `piggy` - Piggy bank * `coffee` - Coffee * `puzzle` - Puzzle * `lock` - Lock * `headset` - Headset */
+  icon?: PlaceIconEnum | (string & {}) | null | undefined;
+  /** Links and section headings to fill the place with, in order. A section groups the links after it. */
+  items?: TodayPlacesCreateCreateRequestItemsList | undefined;
+  /** Makes a link tile instead of a place: the tile opens this page with no sidebar, and items are ignored. */
+  link?: PlaceLinkTarget | null | undefined;
+  /** Index on the rail, 0 for the top. Leave out to add it last. */
+  position?: number | null | undefined;
+  /** Whether the sidebar shows pinned pages. */
+  show_pinned?: boolean | undefined;
+  /** Whether the sidebar shows recent pages. */
+  show_recents?: boolean | undefined;
+  /** Whether Pinned and Recents list pages from every product. */
+  all_products?: boolean | undefined;
+}
+export interface TodayPlacesDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+}
+export interface TodayPlacesItemsDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+  item_id: string;
+}
+export interface TodayPlacesItemsMoveCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+  item_id: string;
+  /** Id of the place to move the item to. Leave out to reorder it inside its place. */
+  to_place_id?: string | null | undefined;
+  /** Index in the target place's item list. Leave out to put it last. */
+  position?: number | null | undefined;
+  /** Keep the item in its place and add a copy to the target. */
+  copy?: boolean | undefined;
+}
+export interface TodayPlacesResetCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface TodaySeasonalChecklistProgressDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface TodaySeasonalChecklistProgressDestroyResponse {}
+/** The whole rail, top to bottom. Null resets to defaults. */
+export type UpdateTodayPlaceRequestPlacesList = Array<Place>;
+export interface UpdateTodayPlaceRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The whole rail, top to bottom. Null resets to defaults. */
+  places: UpdateTodayPlaceRequestPlacesList | null;
+  /** Whether the rail shows icons with labels or icons only. * `icons-labels` - Icons and labels * `icons` - Icons only */
+  rail_display: RailDisplayEnum | (string & {});
+  /** The version the change starts from. The call fails with 409 and the current places when another change came first. */
+  base_version: number;
+}
+export interface UpdateTodayPlacesDisplayRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** icons-labels shows names under the icons. icons shows icons only, in a narrower rail. * `icons-labels` - Icons and labels * `icons` - Icons only */
+  rail_display: RailDisplayEnum | (string & {});
+}
+export interface UpdateTodayPlacesIconRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+  /** Id of a link inside the place. Leave out to change the icon of the place's tile on the rail. */
+  item_id?: string | null | undefined;
+  /** Icon key from the icon list. Leave out to reset: a link or link tile shows its page's own icon, and a place shows the star. * `home` - Home * `chats` - Chats * `analytics` - Analytics * `people` - People * `release` - Release * `monitor` - Monitor * `automate` - Automate * `data` - Data * `star` - Star * `bolt` - Bolt * `bug` - Bug * `flask` - Flask * `rocket` - Rocket * `heart` - Heart * `target` - Target * `book` - Book * `globe` - Globe * `letter` - Letter * `sparkles` - Sparkles * `folder` - Folder * `bell` - Bell * `code` - Code * `shield` - Shield * `stack` - Stack * `dashboard` - Dashboard * `list` - List * `graph` - Graph * `pulse` - Pulse * `bulb` - Light bulb * `calendar` - Calendar * `cake` - Cake * `megaphone` - Megaphone * `wrench` - Wrench * `testtube` - Test tube * `notebook` - Notebook * `piggy` - Piggy bank * `coffee` - Coffee * `puzzle` - Puzzle * `lock` - Lock * `headset` - Headset */
+  icon?: PlaceIconEnum | (string & {}) | null | undefined;
+}
+export interface UpdateTodayPlacesItemsPartialRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+  item_id: string;
+  /** New name. For a link, the name shown in this place; for a section, its heading. */
+  label?: string | undefined;
+  /** New icon of a link. Null shows the page's own icon. * `home` - Home * `chats` - Chats * `analytics` - Analytics * `people` - People * `release` - Release * `monitor` - Monitor * `automate` - Automate * `data` - Data * `star` - Star * `bolt` - Bolt * `bug` - Bug * `flask` - Flask * `rocket` - Rocket * `heart` - Heart * `target` - Target * `book` - Book * `globe` - Globe * `letter` - Letter * `sparkles` - Sparkles * `folder` - Folder * `bell` - Bell * `code` - Code * `shield` - Shield * `stack` - Stack * `dashboard` - Dashboard * `list` - List * `graph` - Graph * `pulse` - Pulse * `bulb` - Light bulb * `calendar` - Calendar * `cake` - Cake * `megaphone` - Megaphone * `wrench` - Wrench * `testtube` - Test tube * `notebook` - Notebook * `piggy` - Piggy bank * `coffee` - Coffee * `puzzle` - Puzzle * `lock` - Lock * `headset` - Headset */
+  icon?: PlaceIconEnum | (string & {}) | null | undefined;
+}
+export interface UpdateTodayPlacesPartialRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  place_id: string;
+  /** New name under the tile. */
+  name?: string | undefined;
+  /** New icon of the tile. * `home` - Home * `chats` - Chats * `analytics` - Analytics * `people` - People * `release` - Release * `monitor` - Monitor * `automate` - Automate * `data` - Data * `star` - Star * `bolt` - Bolt * `bug` - Bug * `flask` - Flask * `rocket` - Rocket * `heart` - Heart * `target` - Target * `book` - Book * `globe` - Globe * `letter` - Letter * `sparkles` - Sparkles * `folder` - Folder * `bell` - Bell * `code` - Code * `shield` - Shield * `stack` - Stack * `dashboard` - Dashboard * `list` - List * `graph` - Graph * `pulse` - Pulse * `bulb` - Light bulb * `calendar` - Calendar * `cake` - Cake * `megaphone` - Megaphone * `wrench` - Wrench * `testtube` - Test tube * `notebook` - Notebook * `piggy` - Piggy bank * `coffee` - Coffee * `puzzle` - Puzzle * `lock` - Lock * `headset` - Headset */
+  icon?: PlaceIconEnum | (string & {}) | undefined;
+  /** Whether the sidebar shows pinned pages. */
+  show_pinned?: boolean | undefined;
+  /** Whether the sidebar shows recent pages. */
+  show_recents?: boolean | undefined;
+  /** Whether Pinned and Recents list pages from every product. */
+  all_products?: boolean | undefined;
+  /** New index on the rail, 0 for the top. */
+  position?: number | null | undefined;
 }
 /** Numbers the person keeps at the start of the key numbers, in order. Suggestions fill the free places. Only the first 4 distinct keys are kept. At most 20 entries. */
 export type UpdateTodayPulsePinRequestPinsList = Array<PulsePin>;
@@ -593,6 +915,28 @@ export interface HiddenPulseNumbers {
   /** Numbers the person hid from the key numbers, oldest first. Numbers the person can no longer see are left out. */
   hidden: HiddenPulseNumbersHiddenList;
 }
+/** Keys of every item the person ticked. Replaces the saved ticks; keys of items the campaign does not have are dropped. At most 20 keys. */
+export type UpdateTodaySeasonalChecklistProgressRequestCompletedKeysList = Array<string>;
+export interface UpdateTodaySeasonalChecklistProgressRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Key of the active campaign. A request for another campaign returns 404. */
+  campaign: string;
+  /** Keys of every item the person ticked. Replaces the saved ticks; keys of items the campaign does not have are dropped. At most 20 keys. */
+  completed_keys: UpdateTodaySeasonalChecklistProgressRequestCompletedKeysList;
+  /** Whether the person chose not to see the checklist again. */
+  dismissed: boolean;
+}
+/** Keys of every item the person ticked. Replaces the saved ticks; keys of items the campaign does not have are dropped. At most 20 keys. */
+export type SeasonalProgressCompletedKeysList = Array<string>;
+export interface SeasonalProgress {
+  /** Key of the active campaign. A request for another campaign returns 404. */
+  campaign: string;
+  /** Keys of every item the person ticked. Replaces the saved ticks; keys of items the campaign does not have are dropped. At most 20 keys. */
+  completed_keys: SeasonalProgressCompletedKeysList;
+  /** Whether the person chose not to see the checklist again. */
+  dismissed: boolean;
+}
 export type CreateTodayExcerptChoiceError = PosthogOpError;
 /** Pick the code excerpt a finding describes Asks the decision model which of several code excerpts shows what a finding describes. Returns null when it is unsure. 404 when the person may not use Jev. */
 export const createTodayExcerptChoice: API.OperationMethod<
@@ -601,14 +945,32 @@ export const createTodayExcerptChoice: API.OperationMethod<
   CreateTodayExcerptChoiceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateTodayExcerptChoiceRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<ExcerptChoice>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateTodayExcerptChoiceRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<ExcerptChoice>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTodayExcerptChoice",
+}));
+
+export type CreateTodayPlacesItemError = NotFound | PosthogOpError;
+/** Add links and sections to a place Adds links and section headings to a place's sidebar. A section heading groups the links after it, up to the next heading, so add a heading and then its links in one call. */
+export const createTodayPlacesItem: API.OperationMethod<
+  CreateTodayPlacesItemRequest,
+  Place,
+  CreateTodayPlacesItemError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(336, __c21, 0) as any as S.Schema<CreateTodayPlacesItemRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateTodayPlacesItem",
 }));
 
 export type GetTodayHighlightError = PosthogOpError;
@@ -619,14 +981,50 @@ export const getTodayHighlight: API.OperationMethod<
   GetTodayHighlightError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetTodayHighlightRequest>,
-  output: __S(46, __c2, 14) as any as S.Schema<Highlights>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetTodayHighlightRequest>,
+  output: __S(382, __c23, 14) as any as S.Schema<Highlights>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTodayHighlight",
+}));
+
+export type GetTodayPlaceError = NotFound | PosthogOpError;
+/** List the places on the rail The person's own navigation rail in this project, top to bottom. Each place is a tile that opens a sidebar of links and section headings, or a link tile that opens one page. Use the ids from here to change places and items. places is null until the person opens the new navigation once. 404 when the person does not have the new navigation. */
+export const getTodayPlace: API.OperationMethod<
+  GetTodayPlaceRequest,
+  Places,
+  GetTodayPlaceError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<GetTodayPlaceRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<Places>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTodayPlace",
+}));
+
+export type GetTodayPlacesIconError = NotFound | PosthogOpError;
+/** List the icons a place or link can show Every icon key with what it shows. Pick a key from here before you set an icon. */
+export const getTodayPlacesIcon: API.OperationMethod<
+  GetTodayPlacesIconRequest,
+  PlaceIcons,
+  GetTodayPlacesIconError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c25, 0) as any as S.Schema<GetTodayPlacesIconRequest>,
+  output: __S(403, __c25, 3) as any as S.Schema<PlaceIcons>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTodayPlacesIcon",
 }));
 
 export type GetTodayPulsePinError = PosthogOpError;
@@ -637,8 +1035,8 @@ export const getTodayPulsePin: API.OperationMethod<
   GetTodayPulsePinError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetTodayPulsePinRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<PulsePins>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetTodayPulsePinRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<PulsePins>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -655,8 +1053,8 @@ export const getTodayReportsFigureMark: API.OperationMethod<
   GetTodayReportsFigureMarkError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetTodayReportsFigureMarkRequest>,
-  output: __S(100, __c6, 4) as any as S.Schema<FigureMarks>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetTodayReportsFigureMarkRequest>,
+  output: __S(468, __c29, 4) as any as S.Schema<FigureMarks>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -673,8 +1071,8 @@ export const getTodayReportsKeyClause: API.OperationMethod<
   GetTodayReportsKeyClauseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetTodayReportsKeyClauseRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<ReportKeyClauses>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetTodayReportsKeyClauseRequest>,
+  output: __S(51, __c3, 3) as any as S.Schema<ReportKeyClauses>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -691,8 +1089,8 @@ export const getTodayReportsPage: API.OperationMethod<
   GetTodayReportsPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetTodayReportsPageRequest>,
-  output: __S(150, __c9, 6) as any as S.Schema<ReportPage>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetTodayReportsPageRequest>,
+  output: __S(70, __c4, 6) as any as S.Schema<ReportPage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -709,14 +1107,212 @@ export const getTodaySeasonalChecklist: API.OperationMethod<
   GetTodaySeasonalChecklistError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetTodaySeasonalChecklistRequest>,
-  output: __S(165, __c10, 5) as any as S.Schema<SeasonalChecklist>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetTodaySeasonalChecklistRequest>,
+  output: __S(87, __c5, 7) as any as S.Schema<SeasonalChecklist>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTodaySeasonalChecklist",
+}));
+
+export type TodayPlacesCreateCreateError = BadRequest | NotFound | PosthogOpError;
+/** Create a place on the rail Adds a tile to the rail. Give items to fill its sidebar with links and section headings in one call. Give link instead to make a link tile, which opens one page with no sidebar. */
+export const todayPlacesCreateCreate: API.OperationMethod<
+  TodayPlacesCreateCreateRequest,
+  Place,
+  TodayPlacesCreateCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<TodayPlacesCreateCreateRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TodayPlacesCreateCreate",
+}));
+
+export type TodayPlacesDestroyError = NotFound | PosthogOpError;
+/** Change or remove a place PATCH renames a place, changes its icon or automatic sections, or moves it on the rail. DELETE removes it from the rail. */
+export const todayPlacesDestroy: API.OperationMethod<
+  TodayPlacesDestroyRequest,
+  Place,
+  TodayPlacesDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<TodayPlacesDestroyRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TodayPlacesDestroy",
+}));
+
+export type TodayPlacesItemsDestroyError = NotFound | PosthogOpError;
+/** Change or remove a link or section PATCH renames a link or a section heading, or changes a link's icon. DELETE removes it from the place. Removing a heading keeps its links. */
+export const todayPlacesItemsDestroy: API.OperationMethod<
+  TodayPlacesItemsDestroyRequest,
+  Place,
+  TodayPlacesItemsDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<TodayPlacesItemsDestroyRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TodayPlacesItemsDestroy",
+}));
+
+export type TodayPlacesItemsMoveCreateError = NotFound | PosthogOpError;
+/** Move or copy a link or section Reorders an item inside its place, or moves or copies it to another place. Returns the place it lands in. */
+export const todayPlacesItemsMoveCreate: API.OperationMethod<
+  TodayPlacesItemsMoveCreateRequest,
+  Place,
+  TodayPlacesItemsMoveCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<TodayPlacesItemsMoveCreateRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TodayPlacesItemsMoveCreate",
+}));
+
+export type TodayPlacesResetCreateError = NotFound | PosthogOpError;
+/** Reset the rail to the default places Removes every custom place and change. The person gets the default places the next time PostHog loads. */
+export const todayPlacesResetCreate: API.OperationMethod<
+  TodayPlacesResetCreateRequest,
+  Places,
+  TodayPlacesResetCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<TodayPlacesResetCreateRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<Places>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TodayPlacesResetCreate",
+}));
+
+export type TodaySeasonalChecklistProgressDestroyError = NotFound | PosthogOpError;
+/** Reset the person's seasonal checklist progress Forgets the items the person ticked and whether they hid the checklist, for the active campaign. Items PostHog sees as done stay done. 403 when the caller cannot reach the project that owns this environment. 404 when the person does not have the new navigation or the seasonal checklist flag, or when no campaign is active. */
+export const todaySeasonalChecklistProgressDestroy: API.OperationMethod<
+  TodaySeasonalChecklistProgressDestroyRequest,
+  TodaySeasonalChecklistProgressDestroyResponse,
+  TodaySeasonalChecklistProgressDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<TodaySeasonalChecklistProgressDestroyRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<TodaySeasonalChecklistProgressDestroyResponse>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TodaySeasonalChecklistProgressDestroy",
+}));
+
+export type UpdateTodayPlaceError = NotFound | Conflict | PosthogOpError;
+/** Replace the whole rail Saves the whole rail at once, as the app does after each edit. base_version must be the version the change starts from. */
+export const updateTodayPlace: API.OperationMethod<
+  UpdateTodayPlaceRequest,
+  Places,
+  UpdateTodayPlaceError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<UpdateTodayPlaceRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<Places>,
+  errors: [NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTodayPlace",
+}));
+
+export type UpdateTodayPlacesDisplayError = NotFound | PosthogOpError;
+/** Show the rail with or without labels Sets whether the rail shows icons with labels, or only icons in a narrower rail. */
+export const updateTodayPlacesDisplay: API.OperationMethod<
+  UpdateTodayPlacesDisplayRequest,
+  Places,
+  UpdateTodayPlacesDisplayError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<UpdateTodayPlacesDisplayRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<Places>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTodayPlacesDisplay",
+}));
+
+export type UpdateTodayPlacesIconError = BadRequest | NotFound | PosthogOpError;
+/** Change the icon of a place or a link Sets the icon of a place's tile on the rail, or of one link in its sidebar when item_id is given. Leave icon out to go back to the default icon. */
+export const updateTodayPlacesIcon: API.OperationMethod<
+  UpdateTodayPlacesIconRequest,
+  Place,
+  UpdateTodayPlacesIconError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<UpdateTodayPlacesIconRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTodayPlacesIcon",
+}));
+
+export type UpdateTodayPlacesItemsPartialError = NotFound | PosthogOpError;
+/** Change or remove a link or section PATCH renames a link or a section heading, or changes a link's icon. DELETE removes it from the place. Removing a heading keeps its links. */
+export const updateTodayPlacesItemsPartial: API.OperationMethod<
+  UpdateTodayPlacesItemsPartialRequest,
+  Place,
+  UpdateTodayPlacesItemsPartialError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<UpdateTodayPlacesItemsPartialRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTodayPlacesItemsPartial",
+}));
+
+export type UpdateTodayPlacesPartialError = NotFound | PosthogOpError;
+/** Change or remove a place PATCH renames a place, changes its icon or automatic sections, or moves it on the rail. DELETE removes it from the rail. */
+export const updateTodayPlacesPartial: API.OperationMethod<
+  UpdateTodayPlacesPartialRequest,
+  Place,
+  UpdateTodayPlacesPartialError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<UpdateTodayPlacesPartialRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<Place>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTodayPlacesPartial",
 }));
 
 export type UpdateTodayPulsePinError = PosthogOpError;
@@ -727,8 +1323,8 @@ export const updateTodayPulsePin: API.OperationMethod<
   UpdateTodayPulsePinError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<UpdateTodayPulsePinRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<PulsePins>,
+  input: __S(272, __c17, 0) as any as S.Schema<UpdateTodayPulsePinRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<PulsePins>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -745,8 +1341,8 @@ export const updateTodayPulsePinsHidden: API.OperationMethod<
   UpdateTodayPulsePinsHiddenError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdateTodayPulsePinsHiddenRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<HiddenPulseNumbers>,
+  input: __S(288, __c18, 0) as any as S.Schema<UpdateTodayPulsePinsHiddenRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<HiddenPulseNumbers>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -755,15 +1351,543 @@ export const updateTodayPulsePinsHidden: API.OperationMethod<
   span: "UpdateTodayPulsePinsHidden",
 }));
 
+export type UpdateTodaySeasonalChecklistProgressError = NotFound | PosthogOpError;
+/** Save the person's seasonal checklist progress Replaces the items the person ticked in the active campaign and whether they hid the checklist. Saved per person and project, so it follows them to every device. Item keys the campaign does not have are dropped. 403 when the caller cannot reach the project that owns this environment. 404 when the person does not have the new navigation or the seasonal checklist flag, or when the campaign is not the active one. */
+export const updateTodaySeasonalChecklistProgress: API.OperationMethod<
+  UpdateTodaySeasonalChecklistProgressRequest,
+  SeasonalProgress,
+  UpdateTodaySeasonalChecklistProgressError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c19, 0) as any as S.Schema<UpdateTodaySeasonalChecklistProgressRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<SeasonalProgress>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTodaySeasonalChecklistProgress",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          label: S.String,
+          href: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          icon_type: S.optional(S.NullOr(S.String)),
+          icon_color: S.optional(S.NullOr(__S(0, __c0, 0))),
+          name: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PlaceItem" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          href: S.String,
+          label: S.String,
+          type: S.optional(S.NullOr(S.String)),
+          icon_type: S.optional(S.NullOr(S.String)),
+          icon_color: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "PlaceLinkTarget" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          icon: S.String,
+          items: __S(17, __c1, 1),
+          show_pinned: S.Boolean,
+          show_recents: S.Boolean,
+          all_products: S.Boolean,
+          builtin: S.optional(S.NullOr(S.String)),
+          home_href: S.optional(S.NullOr(S.String)),
+          link: S.optional(S.NullOr(__S(18, __c1, 2))),
+        }),
+      ).annotate({ identifier: "Place" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(19, __c1, 3));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          places: S.NullOr(__S(32, __c2, 0)),
+          rail_display: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "Places" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          report_id: S.String.pipe(T.Label()),
+          include_impact: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/today/reports/{report_id}/key_clauses/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTodayReportsKeyClauseRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.Number,
+          end: S.Number,
+          role: S.String,
+          expansion: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "KeyClause" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lead: __S(50, __c3, 2),
+          impact: __S(50, __c3, 2),
+          proposal: __S(50, __c3, 2),
+        }),
+      ).annotate({ identifier: "ReportKeyClauses" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          report_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/today/reports/{report_id}/page/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTodayReportsPageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          number: S.Number,
+        }),
+      ).annotate({ identifier: "PullRequestLink" });
+    case 2:
+      return S.Array(__S(488, __c30, 8));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          result: S.String,
+        }),
+      ).annotate({ identifier: "ImpactWorking" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+          sentence: S.String,
+          signal: S.NullOr(__S(488, __c30, 8)),
+          values: __S(0, __c0, 0),
+          working: S.NullOr(__S(67, __c4, 3)),
+        }),
+      ).annotate({ identifier: "ImpactNumber" });
+    case 5:
+      return S.Array(__S(68, __c4, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          lead: S.String,
+          proposal: S.String,
+          impact_sentence: S.String,
+          named_pull_request: S.NullOr(__S(65, __c4, 1)),
+          solution_names_pull_request: S.Boolean,
+          evidence: __S(66, __c4, 2),
+          source_count: S.Number,
+          impact_numbers: __S(69, __c4, 5),
+          last_seen: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportPage" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/today/seasonal_checklist/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTodaySeasonalChecklistRequest" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          prompt: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          button_text: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SeasonalAction" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          title: S.String,
+          detail: S.String,
+          path: S.String,
+          button_text: S.String,
+          done: S.Boolean,
+        }),
+      ).annotate({ identifier: "SeasonalChoice" });
+    case 4:
+      return S.Array(__S(83, __c5, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          title: S.String,
+          description: S.String,
+          icon: S.NullOr(S.String),
+          action: __S(82, __c5, 2),
+          done: S.NullOr(S.Boolean),
+          choices: __S(84, __c5, 4),
+          choices_title: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SeasonalChecklistItem" });
+    case 6:
+      return S.Array(__S(85, __c5, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          campaign: S.String,
+          title: S.String,
+          description: S.String,
+          reason: S.NullOr(S.String),
+          badge: S.NullOr(S.String),
+          bubble: S.String,
+          done_title: S.String,
+          done_description: S.String,
+          accessories: __S(81, __c5, 1),
+          snow: S.Boolean,
+          lights: S.Boolean,
+          items: __S(86, __c5, 6),
+          completed_keys: __S(0, __c0, 0),
+          dismissed: S.Boolean,
+        }),
+      ).annotate({ identifier: "SeasonalChecklist" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          name: S.String,
+          icon: S.optional(S.NullOr(S.String)),
+          items: S.optional(__S(353, __c22, 1)),
+          link: S.optional(S.NullOr(__S(18, __c1, 2))),
+          position: S.optional(S.NullOr(S.Number)),
+          show_pinned: S.optional(S.Boolean),
+          show_recents: S.optional(S.Boolean),
+          all_products: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/today/places/create/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TodayPlacesCreateCreateRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TodayPlacesDestroyRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+          item_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/items/{item_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TodayPlacesItemsDestroyRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+          item_id: S.String.pipe(T.Label()),
+          to_place_id: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(S.Number)),
+          copy: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/items/{item_id}/move/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TodayPlacesItemsMoveCreateRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/today/places/reset/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TodayPlacesResetCreateRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/today/seasonal_checklist/progress/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TodaySeasonalChecklistProgressDestroyRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "TodaySeasonalChecklistProgressDestroyResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          places: S.NullOr(__S(32, __c2, 0)),
+          rail_display: S.String,
+          base_version: S.Number,
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/api/projects/{project_id}/today/places/", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPlaceRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          rail_display: S.String,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/today/places/display/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPlacesDisplayRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+          item_id: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/icon/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPlacesIconRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+          item_id: S.String.pipe(T.Label()),
+          label: S.optional(S.String),
+          icon: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/items/{item_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPlacesItemsPartialRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          icon: S.optional(S.String),
+          show_pinned: S.optional(S.Boolean),
+          show_recents: S.optional(S.Boolean),
+          all_products: S.optional(S.Boolean),
+          position: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPlacesPartialRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          pins: __S(433, __c27, 1),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/api/projects/{project_id}/today/pulse_pins/", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPulsePinRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          keys: __S(0, __c0, 0),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/today/pulse_pins/hidden/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTodayPulsePinsHiddenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hidden: __S(449, __c28, 1),
+        }),
+      ).annotate({ identifier: "HiddenPulseNumbers" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          campaign: S.String,
+          completed_keys: __S(0, __c0, 0),
+          dismissed: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/today/seasonal_checklist/progress/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTodaySeasonalChecklistProgressRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          campaign: S.String,
+          completed_keys: __S(0, __c0, 0),
+          dismissed: S.Boolean,
+        }),
+      ).annotate({ identifier: "SeasonalProgress" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           finding: S.String,
-          excerpts: __S(16, __c1, 0),
+          excerpts: __S(0, __c0, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -780,13 +1904,42 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ExcerptChoice" });
   }
 }
-function __c1(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          place_id: S.String.pipe(T.Label()),
+          items: __S(353, __c22, 1),
+          position: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/today/places/{place_id}/items/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateTodayPlacesItemRequest" });
   }
 }
-function __c2(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          label: S.String,
+          href: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PlaceItemDraft" });
+    case 1:
+      return S.Array(__S(352, __c22, 0));
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -817,7 +1970,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "HighlightMover" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(371, __c23, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -838,23 +1991,23 @@ function __c2(j: number): any {
           value: S.Number,
           unit: S.String,
           change_pct: S.NullOr(S.Number),
-          series: __S(33, __c2, 1),
+          series: __S(369, __c23, 1),
           interval: S.String,
           url: S.NullOr(S.String),
-          value_format: S.NullOr(__S(34, __c2, 2)),
-          period_starts: __S(16, __c1, 0),
+          value_format: S.NullOr(__S(370, __c23, 2)),
+          period_starts: __S(0, __c0, 0),
           reason: S.NullOr(S.String),
           dashboard_name: S.NullOr(S.String),
           dashboard_id: S.NullOr(S.Number),
           opened_days: S.NullOr(S.Number),
           last_opened: S.NullOr(S.String),
           previous_value: S.NullOr(S.Number),
-          movers: __S(36, __c2, 4),
-          experiment: S.NullOr(__S(37, __c2, 5)),
+          movers: __S(372, __c23, 4),
+          experiment: S.NullOr(__S(373, __c23, 5)),
         }),
       ).annotate({ identifier: "HighlightMetric" });
     case 7:
-      return S.Array(__S(38, __c2, 6));
+      return S.Array(__S(374, __c23, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -867,7 +2020,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "PulseSlot" });
     case 9:
-      return S.Array(__S(40, __c2, 8));
+      return S.Array(__S(376, __c23, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -877,14 +2030,14 @@ function __c2(j: number): any {
           title: S.String,
           detail: S.String,
           url: S.NullOr(S.String),
-          series: S.NullOr(__S(33, __c2, 1)),
+          series: S.NullOr(__S(369, __c23, 1)),
           score: S.Number,
           source: S.String,
           product: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HighlightItem" });
     case 11:
-      return S.Array(__S(42, __c2, 10));
+      return S.Array(__S(378, __c23, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -893,7 +2046,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "HighlightPin" });
     case 13:
-      return S.Array(__S(44, __c2, 12));
+      return S.Array(__S(380, __c23, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -901,15 +2054,58 @@ function __c2(j: number): any {
           generated_at: S.NullOr(S.String),
           day: S.String,
           refresh_at: S.String,
-          pulse: __S(39, __c2, 7),
-          pulse_slots: S.optional(S.NullOr(__S(41, __c2, 9))),
-          items: __S(43, __c2, 11),
-          pins: __S(45, __c2, 13),
+          pulse: __S(375, __c23, 7),
+          pulse_slots: S.optional(S.NullOr(__S(377, __c23, 9))),
+          items: __S(379, __c23, 11),
+          pins: __S(381, __c23, 13),
         }),
       ).annotate({ identifier: "Highlights" });
   }
 }
-function __c3(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/today/places/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetTodayPlaceRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/today/places/icons/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTodayPlacesIconRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          label: S.String,
+        }),
+      ).annotate({ identifier: "PlaceIconOption" });
+    case 2:
+      return S.Array(__S(401, __c25, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          icons: __S(402, __c25, 2),
+        }),
+      ).annotate({ identifier: "PlaceIcons" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -921,7 +2117,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetTodayPulsePinRequest" });
   }
 }
-function __c4(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -932,17 +2128,17 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "PulsePin" });
     case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(432, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pins: __S(65, __c4, 1),
-          hidden: __S(81, __c5, 1),
+          pins: __S(433, __c27, 1),
+          hidden: __S(449, __c28, 1),
         }),
       ).annotate({ identifier: "PulsePins" });
   }
 }
-function __c5(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -952,10 +2148,10 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "HiddenPulseNumber" });
     case 1:
-      return S.Array(__S(80, __c5, 0));
+      return S.Array(__S(448, __c28, 0));
   }
 }
-function __c6(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -974,7 +2170,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          signal: S.NullOr(__S(120, __c7, 8)),
+          signal: S.NullOr(__S(488, __c30, 8)),
           at: S.String,
           sentence: S.String,
           start: S.Number,
@@ -988,20 +2184,20 @@ function __c6(j: number): any {
           start: S.Number,
           end: S.Number,
           figure: S.String,
-          quote: __S(97, __c6, 1),
+          quote: __S(465, __c29, 1),
         }),
       ).annotate({ identifier: "FigureMark" });
     case 3:
-      return S.Array(__S(98, __c6, 2));
+      return S.Array(__S(466, __c29, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          marks: __S(99, __c6, 3),
+          marks: __S(467, __c29, 3),
         }),
       ).annotate({ identifier: "FigureMarks" });
   }
 }
-function __c7(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -1029,7 +2225,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "CodeFile" });
     case 4:
-      return S.Array(__S(115, __c7, 3));
+      return S.Array(__S(483, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1038,16 +2234,16 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "PreviewLine" });
     case 6:
-      return S.Array(__S(117, __c7, 5));
+      return S.Array(__S(485, __c30, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           hint: S.String,
-          code: __S(116, __c7, 4),
-          block: __S(118, __c7, 6),
+          code: __S(484, __c30, 4),
+          block: __S(486, __c30, 6),
           text: S.String,
-          facts: __S(16, __c1, 0),
-          link: S.NullOr(__S(114, __c7, 2)),
+          facts: __S(0, __c0, 0),
+          link: S.NullOr(__S(482, __c30, 2)),
           link_label: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalPreview" });
@@ -1060,206 +2256,16 @@ function __c7(j: number): any {
           source_id: S.String,
           content: S.String,
           timestamp: S.String,
-          extra: __S(112, __c7, 0),
+          extra: __S(480, __c30, 0),
           headline: S.String,
           lead: S.String,
           meta: S.String,
           cited: S.NullOr(S.String),
-          recording: S.NullOr(__S(113, __c7, 1)),
-          link: S.NullOr(__S(114, __c7, 2)),
-          preview: S.NullOr(__S(119, __c7, 7)),
+          recording: S.NullOr(__S(481, __c30, 1)),
+          link: S.NullOr(__S(482, __c30, 2)),
+          preview: S.NullOr(__S(487, __c30, 7)),
         }),
       ).annotate({ identifier: "SignalView" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          report_id: S.String.pipe(T.Label()),
-          include_impact: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/today/reports/{report_id}/key_clauses/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTodayReportsKeyClauseRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.Number,
-          end: S.Number,
-          role: S.String,
-          expansion: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "KeyClause" });
-    case 2:
-      return S.Array(__S(129, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          lead: __S(130, __c8, 2),
-          impact: __S(130, __c8, 2),
-          proposal: __S(130, __c8, 2),
-        }),
-      ).annotate({ identifier: "ReportKeyClauses" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          report_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/today/reports/{report_id}/page/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTodayReportsPageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-          number: S.Number,
-        }),
-      ).annotate({ identifier: "PullRequestLink" });
-    case 2:
-      return S.Array(__S(120, __c7, 8));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          expression: S.String,
-          result: S.String,
-        }),
-      ).annotate({ identifier: "ImpactWorking" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-          sentence: S.String,
-          signal: S.NullOr(__S(120, __c7, 8)),
-          values: __S(16, __c1, 0),
-          working: S.NullOr(__S(147, __c9, 3)),
-        }),
-      ).annotate({ identifier: "ImpactNumber" });
-    case 5:
-      return S.Array(__S(148, __c9, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          lead: S.String,
-          proposal: S.String,
-          impact_sentence: S.String,
-          named_pull_request: S.NullOr(__S(145, __c9, 1)),
-          solution_names_pull_request: S.Boolean,
-          evidence: __S(146, __c9, 2),
-          source_count: S.Number,
-          impact_numbers: __S(149, __c9, 5),
-          last_seen: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportPage" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/today/seasonal_checklist/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTodaySeasonalChecklistRequest" });
-    case 1:
-      return S.Array(S.String);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          prompt: S.optional(S.NullOr(S.String)),
-          path: S.optional(S.NullOr(S.String)),
-          button_text: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SeasonalAction" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          title: S.String,
-          description: S.String,
-          icon: S.NullOr(S.String),
-          action: __S(162, __c10, 2),
-          done: S.NullOr(S.Boolean),
-        }),
-      ).annotate({ identifier: "SeasonalChecklistItem" });
-    case 4:
-      return S.Array(__S(163, __c10, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          campaign: S.String,
-          title: S.String,
-          description: S.String,
-          reason: S.NullOr(S.String),
-          badge: S.NullOr(S.String),
-          bubble: S.String,
-          done_title: S.String,
-          done_description: S.String,
-          accessories: __S(161, __c10, 1),
-          snow: S.Boolean,
-          lights: S.Boolean,
-          items: __S(164, __c10, 4),
-        }),
-      ).annotate({ identifier: "SeasonalChecklist" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          pins: __S(65, __c4, 1),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/api/projects/{project_id}/today/pulse_pins/", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateTodayPulsePinRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          keys: __S(16, __c1, 0),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/today/pulse_pins/hidden/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTodayPulsePinsHiddenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          hidden: __S(81, __c5, 1),
-        }),
-      ).annotate({ identifier: "HiddenPulseNumbers" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

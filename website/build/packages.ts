@@ -176,7 +176,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "line",
       "resend",
       "whatsapp",
-      "wechat-official-account",
+      "wechat",
       "intercom",
       "zendesk",
       "customerio",
@@ -196,6 +196,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "temporal",
       "inngest",
       "trigger-dev",
+      "n8n",
       "huggingface",
       "anthropic",
       "typesafe-ai",
@@ -221,6 +222,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
   mux: "video streaming live hls playback analytics",
+  n8n: "workflow automation executions credentials data tables low-code",
   telegram: "bot api messaging chat groups channels forum topics",
   bluesky: "at protocol atproto xrpc lexicon social posts feeds chat",
   twitch: "helix live streaming chat eventsub clips moderation",
@@ -228,8 +230,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   pinterest: "pins boards social media ads analytics catalogs",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
-  "wechat-official-account":
-    "weixin mp official accounts platform drafts publishing media comments messages china",
+  wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
   "meta-threads": "threads social posts replies publishing graph api instagram",

@@ -118,6 +118,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "modrinth" },
   { package: "mollie" },
   { package: "mux" },
+  { package: "n8n" },
   { package: "namespacelabs" },
   { package: "neon" },
   { package: "netbird" },
@@ -185,7 +186,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // WeChat publishes no machine-readable description; the mirror saves the
   // Markdown twins of the Official Account API reference pages, in Chinese
   // and in English.
-  { package: "wechat-official-account" },
+  { package: "wechat", mirror: "wechat-official-account" },
   { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },

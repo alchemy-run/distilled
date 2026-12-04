@@ -2510,10 +2510,14 @@ export interface MovePageRequestParentCase1 {
 }
 /** The new parent of the page. */
 export type MovePageRequestParent = MovePageRequestParentCase0 | MovePageRequestParentCase1;
+/** Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property. */
+export type MovePageRequestMissingProperties = "add" | "omit";
 export interface MovePageRequest {
   page_id: string;
   /** The new parent of the page. */
   parent: MovePageRequestParent;
+  /** Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property. */
+  missing_properties?: MovePageRequestMissingProperties | (string & {}) | undefined;
 }
 export type MovePageResponseBody = PartialPageObjectResponse | PageObjectResponse;
 export type MovePageResponse = MovePageResponseBody;
@@ -2879,6 +2883,7 @@ function __c7(j: number): any {
         S.Struct({
           page_id: S.String.pipe(T.Label()),
           parent: S.Unknown,
+          missing_properties: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/pages/{page_id}/move", code: 200 })),
       ).annotate({ identifier: "MovePageRequest" });
     case 1:

@@ -327,6 +327,21 @@ export interface MSTeamsConfiguration {
   transmissionTarget: MSTeamsTransmissionTarget;
   bidirectional?: MSTeamsBidirectionalConfiguration | undefined;
 }
+export type AgentSpaceArn = string;
+export type AgentSpaceRelationshipType =
+  | "lead"
+  | "member"
+  | "dependency"
+  | "consumer"
+  | (string & {});
+export type AgentSpaceName = string;
+export type Description = string | redacted.Redacted<string>;
+export interface AgentSpaceConfiguration {
+  targetAgentSpaceArn: string;
+  relationshipType: AgentSpaceRelationshipType;
+  targetAgentSpaceName?: string | undefined;
+  targetAgentSpaceDescription?: string | redacted.Redacted<string> | undefined;
+}
 export type DisplayName = string;
 export type PrivateConnectionName = string;
 export interface PrivateNetworkAccess {
@@ -361,6 +376,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -385,6 +401,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -409,6 +426,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -433,6 +451,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -457,6 +476,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -481,6 +501,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -505,6 +526,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -529,6 +551,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -553,6 +576,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -577,6 +601,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -601,6 +626,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -625,6 +651,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -649,6 +676,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -673,6 +701,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -697,6 +726,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -721,6 +751,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -745,6 +776,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -769,6 +801,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -793,6 +826,7 @@ export type ServiceConfiguration =
       remoteagent: RemoteAgentConfiguration;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -817,6 +851,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4: RemoteAgentSigV4Configuration;
       msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -841,6 +876,7 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams: MSTeamsConfiguration;
+      agentspace?: undefined;
       releaseManagement?: undefined;
     }
   | {
@@ -865,6 +901,32 @@ export type ServiceConfiguration =
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
       msteams?: undefined;
+      agentspace: AgentSpaceConfiguration;
+      releaseManagement?: undefined;
+    }
+  | {
+      sourceAws?: undefined;
+      sourceAwsOrg?: undefined;
+      aws?: undefined;
+      github?: undefined;
+      slack?: undefined;
+      dynatrace?: undefined;
+      servicenow?: undefined;
+      mcpservernewrelic?: undefined;
+      mcpserverdatadog?: undefined;
+      mcpserver?: undefined;
+      gitlab?: undefined;
+      mcpserversplunk?: undefined;
+      eventChannel?: undefined;
+      azure?: undefined;
+      azuredevops?: undefined;
+      mcpservergrafana?: undefined;
+      pagerduty?: undefined;
+      mcpserversigv4?: undefined;
+      remoteagent?: undefined;
+      remoteagentsigv4?: undefined;
+      msteams?: undefined;
+      agentspace?: undefined;
       releaseManagement: ReleaseManagementConfiguration;
     };
 export type CapabilityType =
@@ -922,8 +984,6 @@ export interface AssociateServiceOutput {
   association: Association;
   webhook?: GenericWebhook | undefined;
 }
-export type AgentSpaceName = string;
-export type Description = string | redacted.Redacted<string>;
 export type Locale = string;
 export type KmsKeyArn = string;
 export type TagKey = string;
@@ -1463,6 +1523,7 @@ export type Service =
   | "mcpserversigv4"
   | "remoteagent"
   | "remoteagentsigv4"
+  | "agentspace"
   | (string & {});
 export type ServiceName = string;
 export type DocumentList = any[];
@@ -1563,6 +1624,9 @@ export interface RegisteredRemoteAgentSigV4Details {
   service: string;
   roleArn?: string | undefined;
 }
+export interface RegisteredAgentSpaceServiceDetails {
+  assumableRoleArn: string;
+}
 export type AdditionalServiceDetails =
   | {
       github: RegisteredGithubServiceDetails;
@@ -1580,6 +1644,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1597,6 +1662,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1614,6 +1680,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1631,6 +1698,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1648,6 +1716,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1665,6 +1734,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1682,6 +1752,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1699,6 +1770,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1716,6 +1788,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1733,6 +1806,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1750,6 +1824,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1767,6 +1842,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1784,6 +1860,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4: RegisteredMCPServerSigV4Details;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1801,6 +1878,7 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent: RegisteredRemoteAgentDetails;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       github?: undefined;
@@ -1818,6 +1896,25 @@ export type AdditionalServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4: RegisteredRemoteAgentSigV4Details;
+      agentspace?: undefined;
+    }
+  | {
+      github?: undefined;
+      slack?: undefined;
+      mcpserverdatadog?: undefined;
+      mcpserver?: undefined;
+      servicenow?: undefined;
+      gitlab?: undefined;
+      mcpserversplunk?: undefined;
+      mcpservernewrelic?: undefined;
+      azuredevops?: undefined;
+      azureidentity?: undefined;
+      mcpservergrafana?: undefined;
+      pagerduty?: undefined;
+      mcpserversigv4?: undefined;
+      remoteagent?: undefined;
+      remoteagentsigv4?: undefined;
+      agentspace: RegisteredAgentSpaceServiceDetails;
     };
 export interface RegisteredService {
   serviceId: string;
@@ -2177,6 +2274,7 @@ export type PostRegisterServiceSupportedService =
   | "mcpserversigv4"
   | "remoteagent"
   | "remoteagentsigv4"
+  | "agentspace"
   | (string & {});
 export type ClientId = string | redacted.Redacted<string>;
 export type ExchangeParameterValue = string | redacted.Redacted<string>;
@@ -2429,6 +2527,9 @@ export interface RemoteAgentSigV4ServiceDetails {
   description?: string | redacted.Redacted<string> | undefined;
   authorizationConfig: RemoteAgentSigV4AuthorizationConfig;
 }
+export interface AgentSpaceServiceDetails {
+  assumableRoleArn: string;
+}
 export type ServiceDetails =
   | {
       dynatrace: DynatraceServiceDetails;
@@ -2445,6 +2546,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2461,6 +2563,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2477,6 +2580,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2493,6 +2597,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2509,6 +2614,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2525,6 +2631,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2541,6 +2648,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2557,6 +2665,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2573,6 +2682,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2589,6 +2699,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2605,6 +2716,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2621,6 +2733,7 @@ export type ServiceDetails =
       mcpserversigv4: MCPServerSigV4ServiceDetails;
       remoteagent?: undefined;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2637,6 +2750,7 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent: RemoteAgentServiceDetails;
       remoteagentsigv4?: undefined;
+      agentspace?: undefined;
     }
   | {
       dynatrace?: undefined;
@@ -2653,6 +2767,24 @@ export type ServiceDetails =
       mcpserversigv4?: undefined;
       remoteagent?: undefined;
       remoteagentsigv4: RemoteAgentSigV4ServiceDetails;
+      agentspace?: undefined;
+    }
+  | {
+      dynatrace?: undefined;
+      servicenow?: undefined;
+      mcpserverdatadog?: undefined;
+      mcpserver?: undefined;
+      gitlab?: undefined;
+      mcpserversplunk?: undefined;
+      mcpservernewrelic?: undefined;
+      eventChannel?: undefined;
+      mcpservergrafana?: undefined;
+      pagerduty?: undefined;
+      azureidentity?: undefined;
+      mcpserversigv4?: undefined;
+      remoteagent?: undefined;
+      remoteagentsigv4?: undefined;
+      agentspace: AgentSpaceServiceDetails;
     };
 export type ServiceNameInput = string;
 export interface RegisterServiceInput {
@@ -5796,8 +5928,8 @@ function __c0(j: number): any {
         S.Struct({
           agentSpaceId: S.String.pipe(T.HttpLabel("agentSpaceId")),
           serviceId: S.String,
-          configuration: __S(158, __c4, 30),
-          capabilities: S.optional(__S(163, __c5, 3)),
+          configuration: __S(159, __c4, 31),
+          capabilities: S.optional(__S(164, __c5, 4)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/agentspaces/{agentSpaceId}/associations" }),
@@ -5999,15 +6131,24 @@ function __c4(j: number): any {
       ).annotate({ identifier: "MSTeamsConfiguration" });
     case 27:
       return S.suspend(() =>
+        S.Struct({
+          targetAgentSpaceArn: S.String,
+          relationshipType: S.String,
+          targetAgentSpaceName: S.optional(S.String),
+          targetAgentSpaceDescription: S.optional(SensitiveString),
+        }),
+      ).annotate({ identifier: "AgentSpaceConfiguration" });
+    case 28:
+      return S.suspend(() =>
         S.Struct({ privateConnectionName: S.String, runtimeRoleArn: S.String }),
       ).annotate({ identifier: "PrivateNetworkAccess" });
-    case 28:
-      return S.Union([/*@__PURE__*/ S.Struct({ privateAccess: __S(155, __c4, 27) })]);
     case 29:
-      return S.suspend(() =>
-        S.Struct({ name: S.String, networkAccess: __S(156, __c4, 28) }),
-      ).annotate({ identifier: "ReleaseManagementConfiguration" });
+      return S.Union([/*@__PURE__*/ S.Struct({ privateAccess: __S(156, __c4, 28) })]);
     case 30:
+      return S.suspend(() =>
+        S.Struct({ name: S.String, networkAccess: __S(157, __c4, 29) }),
+      ).annotate({ identifier: "ReleaseManagementConfiguration" });
+    case 31:
       return S.Union([
         /*@__PURE__*/ S.Struct({ sourceAws: __S(128, __c4, 0) }),
         /*@__PURE__*/ S.Struct({ sourceAwsOrg: __S(133, __c4, 5) }),
@@ -6030,35 +6171,36 @@ function __c4(j: number): any {
         /*@__PURE__*/ S.Struct({ remoteagent: __S(64, __c2, 0) }),
         /*@__PURE__*/ S.Struct({ remoteagentsigv4: __S(64, __c2, 0) }),
         /*@__PURE__*/ S.Struct({ msteams: __S(154, __c4, 26) }),
-        /*@__PURE__*/ S.Struct({ releaseManagement: __S(157, __c4, 29) }),
+        /*@__PURE__*/ S.Struct({ agentspace: __S(155, __c4, 27) }),
+        /*@__PURE__*/ S.Struct({ releaseManagement: __S(158, __c4, 30) }),
       ]);
-    case 31:
-      return S.suspend(() => S.Struct({ patterns: __S(32, __c1, 0) })).annotate({
-        identifier: "PatternFilter",
-      });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ patterns: __S(32, __c1, 0) })).annotate({
+        identifier: "PatternFilter",
+      });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           events: S.optional(__S(96, __c3, 0)),
-          targetBranches: S.optional(__S(159, __c4, 31)),
+          targetBranches: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "TriggerFilterGroup" });
-    case 1:
-      return S.Array(__S(160, __c5, 0));
     case 2:
+      return S.Array(__S(161, __c5, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          triggerFilterGroups: S.optional(__S(161, __c5, 1)),
+          triggerFilterGroups: S.optional(__S(162, __c5, 2)),
         }),
       ).annotate({ identifier: "CapabilityConfiguration" });
-    case 3:
-      return S.Record(S.String, /*@__PURE__*/ __S(162, __c5, 2).pipe(S.optional));
     case 4:
+      return S.Record(S.String, /*@__PURE__*/ __S(163, __c5, 3).pipe(S.optional));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           agentSpaceId: S.String,
@@ -6067,8 +6209,8 @@ function __c5(j: number): any {
           status: S.optional(S.String),
           associationId: S.String,
           serviceId: S.String,
-          configuration: __S(158, __c4, 30),
-          capabilities: S.optional(__S(163, __c5, 3)),
+          configuration: __S(159, __c4, 31),
+          capabilities: S.optional(__S(164, __c5, 4)),
         }),
       ).annotate({ identifier: "Association" });
   }
@@ -6087,7 +6229,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GenericWebhook" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ association: __S(164, __c5, 4), webhook: S.optional(__S(192, __c6, 0)) }),
+        S.Struct({ association: __S(165, __c5, 5), webhook: S.optional(__S(192, __c6, 0)) }),
       ).annotate({ identifier: "AssociateServiceOutput" });
   }
 }
@@ -6911,7 +7053,7 @@ function __c45(j: number): any {
         ),
       ).annotate({ identifier: "GetAssociationInput" });
     case 1:
-      return S.suspend(() => S.Struct({ association: __S(164, __c5, 4) })).annotate({
+      return S.suspend(() => S.Struct({ association: __S(165, __c5, 5) })).annotate({
         identifier: "GetAssociationOutput",
       });
   }
@@ -7178,6 +7320,7 @@ function __c53(j: number): any {
         /*@__PURE__*/ S.Struct({ mcpserversigv4: __S(1706, __c53, 10) }),
         /*@__PURE__*/ S.Struct({ remoteagent: __S(1707, __c53, 11) }),
         /*@__PURE__*/ S.Struct({ remoteagentsigv4: __S(1708, __c53, 12) }),
+        /*@__PURE__*/ S.Struct({ agentspace: __S(1730, __c54, 2) }),
       ]);
     case 14:
       return S.suspend(() =>
@@ -7208,6 +7351,10 @@ function __c54(j: number): any {
       ).annotate({ identifier: "RegisteredAzureIdentityDetails" });
     case 1:
       return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 2:
+      return S.suspend(() => S.Struct({ assumableRoleArn: S.String })).annotate({
+        identifier: "RegisteredAgentSpaceServiceDetails",
+      });
   }
 }
 function __c55(j: number): any {
@@ -7419,7 +7566,7 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "ListAssociationsInput" });
     case 1:
-      return S.Array(__S(164, __c5, 4));
+      return S.Array(__S(165, __c5, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({ nextToken: S.optional(S.String), associations: __S(1953, __c61, 1) }),
@@ -8077,6 +8224,7 @@ function __c76(j: number): any {
         /*@__PURE__*/ S.Struct({ mcpserversigv4: __S(2453, __c76, 21) }),
         /*@__PURE__*/ S.Struct({ remoteagent: __S(2455, __c76, 23) }),
         /*@__PURE__*/ S.Struct({ remoteagentsigv4: __S(2457, __c76, 25) }),
+        /*@__PURE__*/ S.Struct({ agentspace: __S(1730, __c54, 2) }),
       ]);
     case 27:
       return S.suspend(() =>
@@ -8418,8 +8566,8 @@ function __c84(j: number): any {
         S.Struct({
           agentSpaceId: S.String.pipe(T.HttpLabel("agentSpaceId")),
           associationId: S.String.pipe(T.HttpLabel("associationId")),
-          configuration: __S(158, __c4, 30),
-          capabilities: S.optional(__S(163, __c5, 3)),
+          configuration: __S(159, __c4, 31),
+          capabilities: S.optional(__S(164, __c5, 4)),
         }).pipe(
           T.all(
             T.Http({

@@ -1881,6 +1881,7 @@ export type UpdateAiGatewayVirtualModelConfigError =
   | BadRequest
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Update virtual model config Update a virtual model config */
 export const updateAiGatewayVirtualModelConfig: API.OperationMethod<
@@ -1891,7 +1892,7 @@ export const updateAiGatewayVirtualModelConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(273, __c17, 1) as any as S.Schema<UpdateAiGatewayVirtualModelConfigRequest>,
   output: __S(554, __c34, 10) as any as S.Schema<AiGatewayVirtualModelConfig>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1903,6 +1904,7 @@ export type UpdateAiGatewayVirtualModelConfigBySlugError =
   | BadRequest
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Update virtual model config Update a virtual model config by path slug */
 export const updateAiGatewayVirtualModelConfigBySlug: API.OperationMethod<
@@ -1913,7 +1915,7 @@ export const updateAiGatewayVirtualModelConfigBySlug: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(289, __c18, 1) as any as S.Schema<UpdateAiGatewayVirtualModelConfigBySlugRequest>,
   output: __S(554, __c34, 10) as any as S.Schema<AiGatewayVirtualModelConfig>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,

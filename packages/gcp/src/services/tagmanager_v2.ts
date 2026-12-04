@@ -97,19 +97,6 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type ConditionTypeEnum =
-  | "conditionTypeUnspecified"
-  | "equals"
-  | "contains"
-  | "startsWith"
-  | "endsWith"
-  | "matchRegex"
-  | "greater"
-  | "greaterOrEquals"
-  | "less"
-  | "lessOrEquals"
-  | "cssSelector"
-  | "urlMatches";
 export type ParameterTypeEnum =
   | "typeUnspecified"
   | "template"
@@ -121,77 +108,79 @@ export type ParameterTypeEnum =
   | "tagReference";
 /** Represents a Google Tag Manager Parameter. */
 export interface Parameter {
-  /** The parameter type. Valid values are: - boolean: The value represents a boolean, represented as 'true' or 'false' - integer: The value represents a 64-bit signed integer value, in base 10 - list: A list of parameters should be specified - map: A map of parameters should be specified - template: The value represents any text; this can include variable references (even variable references that might return non-string types) - trigger_reference: The value represents a trigger, represented as the trigger id - tag_reference: The value represents a tag, represented as the tag name */
-  type?: ParameterTypeEnum | (string & {}) | undefined;
   /** This list parameter's parameters (keys will be ignored). */
   list?: ParameterList | undefined;
-  /** Whether or not a reference type parameter is strongly or weakly referenced. Only used by Transformations. */
-  isWeakReference?: boolean | undefined;
-  /** This map parameter's parameters (must have keys; keys must be unique). */
-  map?: ParameterList | undefined;
-  /** A parameter's value (may contain variable references). as appropriate to the specified type. */
-  value?: string | undefined;
+  /** The parameter type. Valid values are: - boolean: The value represents a boolean, represented as 'true' or 'false' - integer: The value represents a 64-bit signed integer value, in base 10 - list: A list of parameters should be specified - map: A map of parameters should be specified - template: The value represents any text; this can include variable references (even variable references that might return non-string types) - trigger_reference: The value represents a trigger, represented as the trigger id - tag_reference: The value represents a tag, represented as the tag name */
+  type?: ParameterTypeEnum | (string & {}) | undefined;
   /** The named key that uniquely identifies a parameter. Required for top-level parameters, as well as map values. Ignored for list values. */
   key?: string | undefined;
+  /** A parameter's value (may contain variable references). as appropriate to the specified type. */
+  value?: string | undefined;
+  /** This map parameter's parameters (must have keys; keys must be unique). */
+  map?: ParameterList | undefined;
+  /** Whether or not a reference type parameter is strongly or weakly referenced. Only used by Transformations. */
+  isWeakReference?: boolean | undefined;
 }
 export type ParameterList = Array<Parameter>;
-/** Represents a predicate. */
-export interface Condition {
-  /** The type of operator for this condition. */
-  type?: ConditionTypeEnum | (string & {}) | undefined;
-  /** A list of named parameters (key/value), depending on the condition's type. Notes: - For binary operators, include parameters named arg0 and arg1 for specifying the left and right operands, respectively. - At this time, the left operand (arg0) must be a reference to a variable. - For case-insensitive Regex matching, include a boolean parameter named ignore_case that is set to true. If not specified or set to any other value, the matching will be case sensitive. - To negate an operator, include a boolean parameter named negate boolean parameter that is set to true. */
-  parameter?: ParameterList | undefined;
+export type VariableFormatValueConvertToNumberEnum =
+  | "decimalSeparatorTypeUnspecified"
+  | "period"
+  | "comma"
+  | "automatic";
+export type VariableFormatValueCaseConversionTypeEnum = "none" | "lowercase" | "uppercase";
+export interface VariableFormatValue {
+  /** The option to convert a variable value to a boolean. */
+  convertToBoolean?: boolean | undefined;
+  /** The value to convert if a variable value is false. */
+  convertFalseToValue?: Parameter | undefined;
+  /** The value to convert if a variable value is null. */
+  convertNullToValue?: Parameter | undefined;
+  /** The value to convert if a variable value is true. */
+  convertTrueToValue?: Parameter | undefined;
+  /** The option to convert a variable value to a number. */
+  convertToNumber?: VariableFormatValueConvertToNumberEnum | (string & {}) | undefined;
+  /** The value to convert if a variable value is undefined. */
+  convertUndefinedToValue?: Parameter | undefined;
+  /** The option to convert a string-type variable value to either lowercase or uppercase. */
+  caseConversionType?: VariableFormatValueCaseConversionTypeEnum | (string & {}) | undefined;
 }
-export type ConditionList = Array<Condition>;
 export type StringList = Array<string>;
-/** Represents a Zone's boundaries. */
-export interface ZoneBoundary {
-  /** The conditions that, when conjoined, make up the boundary. */
-  condition?: ConditionList | undefined;
-  /** Custom evaluation trigger IDs. A zone will evaluate its boundary conditions when any of the listed triggers are true. */
-  customEvaluationTriggerId?: StringList | undefined;
-}
-/** Represents a child container of a Zone. */
-export interface ZoneChildContainer {
-  /** The zone's nickname for the child container. */
-  nickname?: string | undefined;
-  /** The child container's public id. */
-  publicId?: string | undefined;
-}
-export type ZoneChildContainerList = Array<ZoneChildContainer>;
-/** Represents a Zone's type restrictions. */
-export interface ZoneTypeRestriction {
-  /** True if type restrictions have been enabled for this Zone. */
-  enable?: boolean | undefined;
-  /** List of type public ids that have been whitelisted for use in this Zone. */
-  whitelistedTypeId?: StringList | undefined;
-}
-/** Represents a Google Tag Manager Zone's contents. */
-export interface Zone {
-  /** The fingerprint of the GTM Zone as computed at storage time. This value is recomputed whenever the zone is modified. */
-  fingerprint?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** This Zone's boundary. */
-  boundary?: ZoneBoundary | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
+/** Represents a Google Tag Manager Variable. */
+export interface Variable {
+  /** Variable display name. */
+  name?: string | undefined;
+  /** Parent folder id. */
+  parentFolderId?: string | undefined;
   /** GTM Container ID. */
   containerId?: string | undefined;
-  /** GTM Zone's API relative path. */
-  path?: string | undefined;
-  /** Zone display name. */
-  name?: string | undefined;
-  /** Containers that are children of this Zone. */
-  childContainer?: ZoneChildContainerList | undefined;
-  /** The Zone ID uniquely identifies the GTM Zone. */
-  zoneId?: string | undefined;
-  /** This Zone's type restrictions. */
-  typeRestriction?: ZoneTypeRestriction | undefined;
-  /** User notes on how to apply this zone in the container. */
+  /** GTM Variable Type. */
+  type?: string | undefined;
+  /** The end timestamp in milliseconds to schedule a variable. */
+  scheduleEndMs?: string | undefined;
+  /** User notes on how to apply this variable in the container. */
   notes?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** The Variable ID uniquely identifies the GTM Variable. */
+  variableId?: string | undefined;
+  /** The start timestamp in milliseconds to schedule a variable. */
+  scheduleStartMs?: string | undefined;
+  /** The variable's parameters. */
+  parameter?: ParameterList | undefined;
+  /** Option to convert a variable value to other value. */
+  formatValue?: VariableFormatValue | undefined;
+  /** For mobile containers only: A list of trigger IDs for disabling conditional variables; the variable is enabled if one of the enabling trigger is true while all the disabling trigger are false. Treated as an unordered set. */
+  disablingTriggerId?: StringList | undefined;
+  /** For mobile containers only: A list of trigger IDs for enabling conditional variables; the variable is enabled if one of the enabling triggers is true while all the disabling triggers are false. Treated as an unordered set. */
+  enablingTriggerId?: StringList | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** GTM Variable's API relative path. */
+  path?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** The fingerprint of the GTM Variable as computed at storage time. This value is recomputed whenever the variable is modified. */
+  fingerprint?: string | undefined;
 }
 export type BuiltInVariableTypeEnum =
   | "builtInVariableTypeUnspecified"
@@ -313,223 +302,40 @@ export type BuiltInVariableTypeEnum =
   | "analyticsSessionNumber";
 /** Built-in variables are a special category of variables that are pre-created and non-customizable. They provide common functionality like accessing properties of the gtm data layer, monitoring clicks, or accessing elements of a page URL. */
 export interface BuiltInVariable {
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** GTM BuiltInVariable's API relative path. */
-  path?: string | undefined;
   /** Name of the built-in variable to be used to refer to the built-in variable. */
   name?: string | undefined;
   /** GTM Container ID. */
   containerId?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** GTM BuiltInVariable's API relative path. */
+  path?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
   /** Type of built-in variable. */
   type?: BuiltInVariableTypeEnum | (string & {}) | undefined;
 }
-/** Represents the link between a custom template and an entry on the Community Template Gallery site. */
-export interface GalleryReference {
-  /** If a user has manually edited the community gallery template. */
-  isModified?: boolean | undefined;
-  /** The signature of the community gallery template as computed at import time. This value is recomputed whenever the template is updated from the gallery. */
-  signature?: string | undefined;
-  /** The name of the owner for the community gallery template. */
-  owner?: string | undefined;
-  /** The name of the repository for the community gallery template. */
-  repository?: string | undefined;
-  /** The name of the host for the community gallery template. */
-  host?: string | undefined;
-  /** The version of the community gallery template. */
-  version?: string | undefined;
-  /** The developer id of the community gallery template. This value is set whenever the template is created from the gallery. */
-  templateDeveloperId?: string | undefined;
-  /** ID for the gallery template that is generated once during first sync and travels with the template redirects. */
-  galleryTemplateId?: string | undefined;
-}
-/** Represents a Google Tag Manager Custom Template's contents. */
-export interface CustomTemplate {
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** GTM Custom Template's API relative path. */
-  path?: string | undefined;
-  /** Custom Template display name. */
-  name?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** The custom template in text format. */
-  templateData?: string | undefined;
-  /** The Custom Template ID uniquely identifies the GTM custom template. */
-  templateId?: string | undefined;
-  /** A reference to the Community Template Gallery entry. */
-  galleryReference?: GalleryReference | undefined;
-  /** The fingerprint of the GTM Custom Template as computed at storage time. This value is recomputed whenever the template is modified. */
-  fingerprint?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-}
-/** Represents a Google Tag Manager Folder. */
-export interface Folder {
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** GTM Folder's API relative path. */
-  path?: string | undefined;
-  /** Folder display name. */
-  name?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** The fingerprint of the GTM Folder as computed at storage time. This value is recomputed whenever the folder is modified. */
-  fingerprint?: string | undefined;
-  /** The Folder ID uniquely identifies the GTM Folder. */
-  folderId?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** User notes on how to apply this folder in the container. */
-  notes?: string | undefined;
-}
-/** Represents a Google tag configuration. */
-export interface GtagConfig {
-  /** Google tag account ID. */
-  accountId?: string | undefined;
-  /** Google tag container ID. */
-  containerId?: string | undefined;
-  /** Google tag config's API relative path. */
-  path?: string | undefined;
-  /** The ID uniquely identifies the Google tag config. */
-  gtagConfigId?: string | undefined;
-  /** The fingerprint of the Google tag config as computed at storage time. This value is recomputed whenever the config is modified. */
-  fingerprint?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** Google tag config type. */
-  type?: string | undefined;
-  /** Google tag workspace ID. Only used by GTM containers. Set to 0 otherwise. */
-  workspaceId?: string | undefined;
-  /** The Google tag config's parameters. */
+export type ConditionTypeEnum =
+  | "conditionTypeUnspecified"
+  | "equals"
+  | "contains"
+  | "startsWith"
+  | "endsWith"
+  | "matchRegex"
+  | "greater"
+  | "greaterOrEquals"
+  | "less"
+  | "lessOrEquals"
+  | "cssSelector"
+  | "urlMatches";
+/** Represents a predicate. */
+export interface Condition {
+  /** The type of operator for this condition. */
+  type?: ConditionTypeEnum | (string & {}) | undefined;
+  /** A list of named parameters (key/value), depending on the condition's type. Notes: - For binary operators, include parameters named arg0 and arg1 for specifying the left and right operands, respectively. - At this time, the left operand (arg0) must be a reference to a variable. - For case-insensitive Regex matching, include a boolean parameter named ignore_case that is set to true. If not specified or set to any other value, the matching will be case sensitive. - To negate an operator, include a boolean parameter named negate boolean parameter that is set to true. */
   parameter?: ParameterList | undefined;
 }
-export type VariableFormatValueConvertToNumberEnum =
-  | "decimalSeparatorTypeUnspecified"
-  | "period"
-  | "comma"
-  | "automatic";
-export type VariableFormatValueCaseConversionTypeEnum = "none" | "lowercase" | "uppercase";
-export interface VariableFormatValue {
-  /** The value to convert if a variable value is false. */
-  convertFalseToValue?: Parameter | undefined;
-  /** The value to convert if a variable value is true. */
-  convertTrueToValue?: Parameter | undefined;
-  /** The value to convert if a variable value is undefined. */
-  convertUndefinedToValue?: Parameter | undefined;
-  /** The value to convert if a variable value is null. */
-  convertNullToValue?: Parameter | undefined;
-  /** The option to convert a variable value to a number. */
-  convertToNumber?: VariableFormatValueConvertToNumberEnum | (string & {}) | undefined;
-  /** The option to convert a variable value to a boolean. */
-  convertToBoolean?: boolean | undefined;
-  /** The option to convert a string-type variable value to either lowercase or uppercase. */
-  caseConversionType?: VariableFormatValueCaseConversionTypeEnum | (string & {}) | undefined;
-}
-/** Represents a Google Tag Manager Variable. */
-export interface Variable {
-  /** The variable's parameters. */
-  parameter?: ParameterList | undefined;
-  /** The Variable ID uniquely identifies the GTM Variable. */
-  variableId?: string | undefined;
-  /** Parent folder id. */
-  parentFolderId?: string | undefined;
-  /** The fingerprint of the GTM Variable as computed at storage time. This value is recomputed whenever the variable is modified. */
-  fingerprint?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** For mobile containers only: A list of trigger IDs for enabling conditional variables; the variable is enabled if one of the enabling triggers is true while all the disabling triggers are false. Treated as an unordered set. */
-  enablingTriggerId?: StringList | undefined;
-  /** Option to convert a variable value to other value. */
-  formatValue?: VariableFormatValue | undefined;
-  /** GTM Variable Type. */
-  type?: string | undefined;
-  /** The start timestamp in milliseconds to schedule a variable. */
-  scheduleStartMs?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** For mobile containers only: A list of trigger IDs for disabling conditional variables; the variable is enabled if one of the enabling trigger is true while all the disabling trigger are false. Treated as an unordered set. */
-  disablingTriggerId?: StringList | undefined;
-  /** GTM Variable's API relative path. */
-  path?: string | undefined;
-  /** Variable display name. */
-  name?: string | undefined;
-  /** The end timestamp in milliseconds to schedule a variable. */
-  scheduleEndMs?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** User notes on how to apply this variable in the container. */
-  notes?: string | undefined;
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-}
-export type EntityChangeStatusEnum =
-  | "changeStatusUnspecified"
-  | "none"
-  | "added"
-  | "deleted"
-  | "updated";
-/** Represents a Google Tag Manager Transformation. */
-export interface Transformation {
-  /** The fingerprint of the GTM Transformation as computed at storage time. This value is recomputed whenever the transformation is modified. */
-  fingerprint?: string | undefined;
-  /** GTM transformation's API relative path. */
-  path?: string | undefined;
-  /** Transformation display name. */
-  name?: string | undefined;
-  /** The transformation's parameters. */
-  parameter?: ParameterList | undefined;
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** Parent folder id. */
-  parentFolderId?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** User notes on how to apply this transformation in the container. */
-  notes?: string | undefined;
-  /** The Transformation ID uniquely identifies the GTM transformation. */
-  transformationId?: string | undefined;
-  /** Transformation type. */
-  type?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-}
-export interface Client {
-  /** The client's parameters. */
-  parameter?: ParameterList | undefined;
-  /** GTM client's API relative path. */
-  path?: string | undefined;
-  /** Client display name. */
-  name?: string | undefined;
-  /** The fingerprint of the GTM Client as computed at storage time. This value is recomputed whenever the client is modified. */
-  fingerprint?: string | undefined;
-  /** Client type. */
-  type?: string | undefined;
-  /** The Client ID uniquely identifies the GTM client. */
-  clientId?: string | undefined;
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** Priority determines relative firing order. */
-  priority?: number | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** Parent folder id. */
-  parentFolderId?: string | undefined;
-  /** User notes on how to apply this tag in the container. */
-  notes?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-}
+export type ConditionList = Array<Condition>;
 export type TriggerTypeEnum =
   | "eventTypeUnspecified"
   | "pageview"
@@ -568,78 +374,221 @@ export type TriggerTypeEnum =
   | "elementVisibility";
 /** Represents a Google Tag Manager Trigger */
 export interface Trigger {
-  /** A visibility trigger minimum total visible time (in milliseconds). Only valid for AMP Visibility trigger. */
-  totalTimeMinMilliseconds?: Parameter | undefined;
+  /** Globally unique id of the trigger that auto-generates this (a Form Submit, Link Click or Timer listener) if any. Used to make incompatible auto-events work together with trigger filtering based on trigger ids. This value is populated during output generation since the tags implied by triggers don't exist until then. Only valid for Form Submit, Link Click and Timer triggers. */
+  uniqueTriggerId?: Parameter | undefined;
+  /** Trigger display name. */
+  name?: string | undefined;
   /** Max time to fire Timer Events (in seconds). Only valid for AMP Timer trigger. */
   maxTimerLengthSeconds?: Parameter | undefined;
+  /** List of integer percentage values for scroll triggers. The trigger will fire when each percentage is reached when the view is scrolled horizontally. Only valid for AMP scroll triggers. */
+  horizontalScrollPercentageList?: Parameter | undefined;
+  /** The fingerprint of the GTM Trigger as computed at storage time. This value is recomputed whenever the trigger is modified. */
+  fingerprint?: string | undefined;
+  /** A click trigger CSS selector (i.e. "a", "button" etc.). Only valid for AMP Click trigger. */
+  selector?: Parameter | undefined;
+  /** Time between Timer Events to fire (in seconds). Only valid for AMP Timer trigger. */
+  intervalSeconds?: Parameter | undefined;
+  /** Name of the GTM event that is fired. Only valid for Timer triggers. */
+  eventName?: Parameter | undefined;
+  /** Parent folder id. */
+  parentFolderId?: string | undefined;
+  /** The trigger will only fire iff all Conditions are true. */
+  filter?: ConditionList | undefined;
+  /** Time between triggering recurring Timer Events (in milliseconds). Only valid for Timer triggers. */
+  interval?: Parameter | undefined;
+  /** A visibility trigger minimum percent visibility. Only valid for AMP Visibility trigger. */
+  visiblePercentageMin?: Parameter | undefined;
+  /** User notes on how to apply this trigger in the container. */
+  notes?: string | undefined;
+  /** A visibility trigger minimum total visible time (in milliseconds). Only valid for AMP Visibility trigger. */
+  totalTimeMinMilliseconds?: Parameter | undefined;
+  /** A visibility trigger maximum percent visibility. Only valid for AMP Visibility trigger. */
+  visiblePercentageMax?: Parameter | undefined;
+  /** Limit of the number of GTM events this Timer Trigger will fire. If no limit is set, we will continue to fire GTM events until the user leaves the page. Only valid for Timer triggers. */
+  limit?: Parameter | undefined;
+  /** A visibility trigger CSS selector (i.e. "#id"). Only valid for AMP Visibility trigger. */
+  visibilitySelector?: Parameter | undefined;
+  /** Defines the data layer event that causes this trigger. */
+  type?: TriggerTypeEnum | (string & {}) | undefined;
+  /** List of integer percentage values for scroll triggers. The trigger will fire when each percentage is reached when the view is scrolled vertically. Only valid for AMP scroll triggers. */
+  verticalScrollPercentageList?: Parameter | undefined;
+  /** Additional parameters. */
+  parameter?: ParameterList | undefined;
+  /** Whether or not we should delay the form submissions or link opening until all of the tags have fired (by preventing the default action and later simulating the default action). Only valid for Form Submission and Link Click triggers. */
+  waitForTags?: Parameter | undefined;
+  /** A visibility trigger minimum continuous visible time (in milliseconds). Only valid for AMP Visibility trigger. */
+  continuousTimeMinMilliseconds?: Parameter | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** Used in the case of auto event tracking. */
+  autoEventFilter?: ConditionList | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** The Trigger ID uniquely identifies the GTM Trigger. */
+  triggerId?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** Whether or not we should only fire tags if the form submit or link click event is not cancelled by some other event handler (e.g. because of validation). Only valid for Form Submission and Link Click triggers. */
+  checkValidation?: Parameter | undefined;
+  /** Used in the case of custom event, which is fired iff all Conditions are true. */
+  customEventFilter?: ConditionList | undefined;
   /** Auto generated link to the tag manager UI */
   tagManagerUrl?: string | undefined;
   /** How long to wait (in milliseconds) for tags to fire when 'waits_for_tags' above evaluates to true. Only valid for Form Submission and Link Click triggers. */
   waitForTagsTimeout?: Parameter | undefined;
-  /** List of integer percentage values for scroll triggers. The trigger will fire when each percentage is reached when the view is scrolled horizontally. Only valid for AMP scroll triggers. */
-  horizontalScrollPercentageList?: Parameter | undefined;
-  /** A visibility trigger maximum percent visibility. Only valid for AMP Visibility trigger. */
-  visiblePercentageMax?: Parameter | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** A visibility trigger minimum continuous visible time (in milliseconds). Only valid for AMP Visibility trigger. */
-  continuousTimeMinMilliseconds?: Parameter | undefined;
-  /** Parent folder id. */
-  parentFolderId?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** Whether or not we should only fire tags if the form submit or link click event is not cancelled by some other event handler (e.g. because of validation). Only valid for Form Submission and Link Click triggers. */
-  checkValidation?: Parameter | undefined;
-  /** Time between Timer Events to fire (in seconds). Only valid for AMP Timer trigger. */
-  intervalSeconds?: Parameter | undefined;
-  /** List of integer percentage values for scroll triggers. The trigger will fire when each percentage is reached when the view is scrolled vertically. Only valid for AMP scroll triggers. */
-  verticalScrollPercentageList?: Parameter | undefined;
   /** GTM Trigger's API relative path. */
   path?: string | undefined;
-  /** Trigger display name. */
-  name?: string | undefined;
-  /** Name of the GTM event that is fired. Only valid for Timer triggers. */
-  eventName?: Parameter | undefined;
-  /** The Trigger ID uniquely identifies the GTM Trigger. */
-  triggerId?: string | undefined;
-  /** Defines the data layer event that causes this trigger. */
-  type?: TriggerTypeEnum | (string & {}) | undefined;
-  /** Time between triggering recurring Timer Events (in milliseconds). Only valid for Timer triggers. */
-  interval?: Parameter | undefined;
-  /** The fingerprint of the GTM Trigger as computed at storage time. This value is recomputed whenever the trigger is modified. */
-  fingerprint?: string | undefined;
-  /** Globally unique id of the trigger that auto-generates this (a Form Submit, Link Click or Timer listener) if any. Used to make incompatible auto-events work together with trigger filtering based on trigger ids. This value is populated during output generation since the tags implied by triggers don't exist until then. Only valid for Form Submit, Link Click and Timer triggers. */
-  uniqueTriggerId?: Parameter | undefined;
-  /** A visibility trigger CSS selector (i.e. "#id"). Only valid for AMP Visibility trigger. */
-  visibilitySelector?: Parameter | undefined;
-  /** Additional parameters. */
+}
+export type EntityChangeStatusEnum =
+  | "changeStatusUnspecified"
+  | "none"
+  | "added"
+  | "deleted"
+  | "updated";
+/** Represents a Google Tag Manager Transformation. */
+export interface Transformation {
+  /** The transformation's parameters. */
   parameter?: ParameterList | undefined;
-  /** A click trigger CSS selector (i.e. "a", "button" etc.). Only valid for AMP Click trigger. */
-  selector?: Parameter | undefined;
-  /** Limit of the number of GTM events this Timer Trigger will fire. If no limit is set, we will continue to fire GTM events until the user leaves the page. Only valid for Timer triggers. */
-  limit?: Parameter | undefined;
-  /** User notes on how to apply this trigger in the container. */
+  /** The Transformation ID uniquely identifies the GTM transformation. */
+  transformationId?: string | undefined;
+  /** GTM transformation's API relative path. */
+  path?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** Parent folder id. */
+  parentFolderId?: string | undefined;
+  /** Transformation type. */
+  type?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** The fingerprint of the GTM Transformation as computed at storage time. This value is recomputed whenever the transformation is modified. */
+  fingerprint?: string | undefined;
+  /** User notes on how to apply this transformation in the container. */
   notes?: string | undefined;
-  /** A visibility trigger minimum percent visibility. Only valid for AMP Visibility trigger. */
-  visiblePercentageMin?: Parameter | undefined;
-  /** Used in the case of custom event, which is fired iff all Conditions are true. */
-  customEventFilter?: ConditionList | undefined;
-  /** Whether or not we should delay the form submissions or link opening until all of the tags have fired (by preventing the default action and later simulating the default action). Only valid for Form Submission and Link Click triggers. */
-  waitForTags?: Parameter | undefined;
-  /** Used in the case of auto event tracking. */
-  autoEventFilter?: ConditionList | undefined;
-  /** The trigger will only fire iff all Conditions are true. */
-  filter?: ConditionList | undefined;
+  /** Transformation display name. */
+  name?: string | undefined;
 }
-export type TagConsentSettingConsentStatusEnum = "notSet" | "notNeeded" | "needed";
-export interface TagConsentSetting {
-  /** The type of consents to check for during tag firing if in the consent NEEDED state. This parameter must be of type LIST where each list item is of type STRING. */
-  consentType?: Parameter | undefined;
-  /** The tag's consent status. If set to NEEDED, the runtime will check that the consent types specified by the consent_type field have been granted. */
-  consentStatus?: TagConsentSettingConsentStatusEnum | (string & {}) | undefined;
+/** Represents a Zone's type restrictions. */
+export interface ZoneTypeRestriction {
+  /** True if type restrictions have been enabled for this Zone. */
+  enable?: boolean | undefined;
+  /** List of type public ids that have been whitelisted for use in this Zone. */
+  whitelistedTypeId?: StringList | undefined;
 }
+/** Represents a child container of a Zone. */
+export interface ZoneChildContainer {
+  /** The child container's public id. */
+  publicId?: string | undefined;
+  /** The zone's nickname for the child container. */
+  nickname?: string | undefined;
+}
+export type ZoneChildContainerList = Array<ZoneChildContainer>;
+/** Represents a Zone's boundaries. */
+export interface ZoneBoundary {
+  /** The conditions that, when conjoined, make up the boundary. */
+  condition?: ConditionList | undefined;
+  /** Custom evaluation trigger IDs. A zone will evaluate its boundary conditions when any of the listed triggers are true. */
+  customEvaluationTriggerId?: StringList | undefined;
+}
+/** Represents a Google Tag Manager Zone's contents. */
+export interface Zone {
+  /** GTM Zone's API relative path. */
+  path?: string | undefined;
+  /** The Zone ID uniquely identifies the GTM Zone. */
+  zoneId?: string | undefined;
+  /** User notes on how to apply this zone in the container. */
+  notes?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** The fingerprint of the GTM Zone as computed at storage time. This value is recomputed whenever the zone is modified. */
+  fingerprint?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** This Zone's type restrictions. */
+  typeRestriction?: ZoneTypeRestriction | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** Containers that are children of this Zone. */
+  childContainer?: ZoneChildContainerList | undefined;
+  /** This Zone's boundary. */
+  boundary?: ZoneBoundary | undefined;
+  /** Zone display name. */
+  name?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+}
+/** Represents a Google tag configuration. */
+export interface GtagConfig {
+  /** The fingerprint of the Google tag config as computed at storage time. This value is recomputed whenever the config is modified. */
+  fingerprint?: string | undefined;
+  /** Google tag config type. */
+  type?: string | undefined;
+  /** The Google tag config's parameters. */
+  parameter?: ParameterList | undefined;
+  /** Google tag workspace ID. Only used by GTM containers. Set to 0 otherwise. */
+  workspaceId?: string | undefined;
+  /** The ID uniquely identifies the Google tag config. */
+  gtagConfigId?: string | undefined;
+  /** Google tag account ID. */
+  accountId?: string | undefined;
+  /** Google tag container ID. */
+  containerId?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** Google tag config's API relative path. */
+  path?: string | undefined;
+}
+/** Represents the link between a custom template and an entry on the Community Template Gallery site. */
+export interface GalleryReference {
+  /** The name of the host for the community gallery template. */
+  host?: string | undefined;
+  /** The signature of the community gallery template as computed at import time. This value is recomputed whenever the template is updated from the gallery. */
+  signature?: string | undefined;
+  /** The version of the community gallery template. */
+  version?: string | undefined;
+  /** The developer id of the community gallery template. This value is set whenever the template is created from the gallery. */
+  templateDeveloperId?: string | undefined;
+  /** If a user has manually edited the community gallery template. */
+  isModified?: boolean | undefined;
+  /** ID for the gallery template that is generated once during first sync and travels with the template redirects. */
+  galleryTemplateId?: string | undefined;
+  /** The name of the repository for the community gallery template. */
+  repository?: string | undefined;
+  /** The name of the owner for the community gallery template. */
+  owner?: string | undefined;
+}
+/** Represents a Google Tag Manager Custom Template's contents. */
+export interface CustomTemplate {
+  /** The custom template in text format. */
+  templateData?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** GTM Custom Template's API relative path. */
+  path?: string | undefined;
+  /** The fingerprint of the GTM Custom Template as computed at storage time. This value is recomputed whenever the template is modified. */
+  fingerprint?: string | undefined;
+  /** The Custom Template ID uniquely identifies the GTM custom template. */
+  templateId?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** Custom Template display name. */
+  name?: string | undefined;
+  /** A reference to the Community Template Gallery entry. */
+  galleryReference?: GalleryReference | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+}
+export type TagTagFiringOptionEnum =
+  | "tagFiringOptionUnspecified"
+  | "unlimited"
+  | "oncePerEvent"
+  | "oncePerLoad";
 /** Represents a reference to atag that fires before another tag in order to set up dependencies. */
 export interface SetupTag {
   /** If true, fire the main tag if and only if the setup tag fires successfully. If false, fire the main tag regardless of setup tag firing status. */
@@ -648,6 +597,13 @@ export interface SetupTag {
   tagName?: string | undefined;
 }
 export type SetupTagList = Array<SetupTag>;
+export type TagConsentSettingConsentStatusEnum = "notSet" | "notNeeded" | "needed";
+export interface TagConsentSetting {
+  /** The tag's consent status. If set to NEEDED, the runtime will check that the consent types specified by the consent_type field have been granted. */
+  consentStatus?: TagConsentSettingConsentStatusEnum | (string & {}) | undefined;
+  /** The type of consents to check for during tag firing if in the consent NEEDED state. This parameter must be of type LIST where each list item is of type STRING. */
+  consentType?: Parameter | undefined;
+}
 /** Represents a tag that fires after another tag in order to tear down dependencies. */
 export interface TeardownTag {
   /** The name of the teardown tag. */
@@ -656,88 +612,132 @@ export interface TeardownTag {
   stopTeardownOnFailure?: boolean | undefined;
 }
 export type TeardownTagList = Array<TeardownTag>;
-export type TagTagFiringOptionEnum =
-  | "tagFiringOptionUnspecified"
-  | "unlimited"
-  | "oncePerEvent"
-  | "oncePerLoad";
 /** Represents a Google Tag Manager Tag. */
 export interface Tag {
-  /** Consent settings of a tag. */
-  consentSettings?: TagConsentSetting | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** User notes on how to apply this tag in the container. */
-  notes?: string | undefined;
-  /** The end timestamp in milliseconds to schedule a tag. */
-  scheduleEndMs?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** The start timestamp in milliseconds to schedule a tag. */
-  scheduleStartMs?: string | undefined;
-  /** If set to true, this tag will only fire in the live environment (e.g. not in preview or debug mode). */
-  liveOnly?: boolean | undefined;
-  /** The Tag ID uniquely identifies the GTM Tag. */
-  tagId?: string | undefined;
-  /** The list of setup tags. Currently we only allow one. */
-  setupTag?: SetupTagList | undefined;
-  /** GTM Workspace ID. */
-  workspaceId?: string | undefined;
-  /** Firing trigger IDs. A tag will fire when any of the listed triggers are true and all of its blockingTriggerIds (if any specified) are false. */
-  firingTriggerId?: StringList | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** Indicates whether the tag is paused, which prevents the tag from firing. */
-  paused?: boolean | undefined;
-  /** The fingerprint of the GTM Tag as computed at storage time. This value is recomputed whenever the tag is modified. */
-  fingerprint?: string | undefined;
   /** If non-empty, then the tag display name will be included in the monitoring metadata map using the key specified. */
   monitoringMetadataTagNameKey?: string | undefined;
-  /** The list of teardown tags. Currently we only allow one. */
-  teardownTag?: TeardownTagList | undefined;
-  /** GTM Tag's API relative path. */
-  path?: string | undefined;
-  /** Tag display name. */
-  name?: string | undefined;
-  /** GTM Tag Type. */
-  type?: string | undefined;
-  /** Blocking trigger IDs. If any of the listed triggers evaluate to true, the tag will not fire. */
-  blockingTriggerId?: StringList | undefined;
-  /** A map of key-value pairs of tag metadata to be included in the event data for tag monitoring. Notes: - This parameter must be type MAP. - Each parameter in the map are type TEMPLATE, however cannot contain variable references. */
-  monitoringMetadata?: Parameter | undefined;
-  /** User defined numeric priority of the tag. Tags are fired asynchronously in order of priority. Tags with higher numeric value fire first. A tag's priority can be a positive or negative value. The default value is 0. */
-  priority?: Parameter | undefined;
+  /** The start timestamp in milliseconds to schedule a tag. */
+  scheduleStartMs?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
   /** Option to fire this tag. */
   tagFiringOption?: TagTagFiringOptionEnum | (string & {}) | undefined;
+  /** GTM Tag Type. */
+  type?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** The list of setup tags. Currently we only allow one. */
+  setupTag?: SetupTagList | undefined;
+  /** GTM Tag's API relative path. */
+  path?: string | undefined;
+  /** A map of key-value pairs of tag metadata to be included in the event data for tag monitoring. Notes: - This parameter must be type MAP. - Each parameter in the map are type TEMPLATE, however cannot contain variable references. */
+  monitoringMetadata?: Parameter | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** Consent settings of a tag. */
+  consentSettings?: TagConsentSetting | undefined;
+  /** The end timestamp in milliseconds to schedule a tag. */
+  scheduleEndMs?: string | undefined;
   /** The tag's parameters. */
   parameter?: ParameterList | undefined;
   /** Parent folder id. */
   parentFolderId?: string | undefined;
+  /** User defined numeric priority of the tag. Tags are fired asynchronously in order of priority. Tags with higher numeric value fire first. A tag's priority can be a positive or negative value. The default value is 0. */
+  priority?: Parameter | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** Tag display name. */
+  name?: string | undefined;
+  /** The fingerprint of the GTM Tag as computed at storage time. This value is recomputed whenever the tag is modified. */
+  fingerprint?: string | undefined;
+  /** The Tag ID uniquely identifies the GTM Tag. */
+  tagId?: string | undefined;
+  /** The list of teardown tags. Currently we only allow one. */
+  teardownTag?: TeardownTagList | undefined;
+  /** User notes on how to apply this tag in the container. */
+  notes?: string | undefined;
+  /** Indicates whether the tag is paused, which prevents the tag from firing. */
+  paused?: boolean | undefined;
+  /** Firing trigger IDs. A tag will fire when any of the listed triggers are true and all of its blockingTriggerIds (if any specified) are false. */
+  firingTriggerId?: StringList | undefined;
+  /** If set to true, this tag will only fire in the live environment (e.g. not in preview or debug mode). */
+  liveOnly?: boolean | undefined;
+  /** Blocking trigger IDs. If any of the listed triggers evaluate to true, the tag will not fire. */
+  blockingTriggerId?: StringList | undefined;
+}
+/** Represents a Google Tag Manager Folder. */
+export interface Folder {
+  /** User notes on how to apply this folder in the container. */
+  notes?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** Folder display name. */
+  name?: string | undefined;
+  /** The Folder ID uniquely identifies the GTM Folder. */
+  folderId?: string | undefined;
+  /** The fingerprint of the GTM Folder as computed at storage time. This value is recomputed whenever the folder is modified. */
+  fingerprint?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** GTM Folder's API relative path. */
+  path?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+}
+export interface Client {
+  /** GTM client's API relative path. */
+  path?: string | undefined;
+  /** GTM Workspace ID. */
+  workspaceId?: string | undefined;
+  /** The fingerprint of the GTM Client as computed at storage time. This value is recomputed whenever the client is modified. */
+  fingerprint?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** Client type. */
+  type?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** Client display name. */
+  name?: string | undefined;
+  /** User notes on how to apply this tag in the container. */
+  notes?: string | undefined;
+  /** Parent folder id. */
+  parentFolderId?: string | undefined;
+  /** The client's parameters. */
+  parameter?: ParameterList | undefined;
+  /** The Client ID uniquely identifies the GTM client. */
+  clientId?: string | undefined;
+  /** Priority determines relative firing order. */
+  priority?: number | undefined;
 }
 /** A workspace entity that may represent a tag, trigger, variable, or folder in addition to its status in the workspace. */
 export interface Entity {
-  /** The zone being represented by the entity. */
-  zone?: Zone | undefined;
-  /** The built in variable being represented by the entity. */
-  builtInVariable?: BuiltInVariable | undefined;
-  /** The custom template being represented by the entity. */
-  customTemplate?: CustomTemplate | undefined;
-  /** The folder being represented by the entity. */
-  folder?: Folder | undefined;
-  /** The gtag config being represented by the entity. */
-  gtagConfig?: GtagConfig | undefined;
   /** The variable being represented by the entity. */
   variable?: Variable | undefined;
+  /** The built in variable being represented by the entity. */
+  builtInVariable?: BuiltInVariable | undefined;
+  /** The trigger being represented by the entity. */
+  trigger?: Trigger | undefined;
   /** Represents how the entity has been changed in the workspace. */
   changeStatus?: EntityChangeStatusEnum | (string & {}) | undefined;
   /** The transformation being represented by the entity. */
   transformation?: Transformation | undefined;
-  /** The client being represented by the entity. */
-  client?: Client | undefined;
-  /** The trigger being represented by the entity. */
-  trigger?: Trigger | undefined;
+  /** The zone being represented by the entity. */
+  zone?: Zone | undefined;
+  /** The gtag config being represented by the entity. */
+  gtagConfig?: GtagConfig | undefined;
+  /** The custom template being represented by the entity. */
+  customTemplate?: CustomTemplate | undefined;
   /** The tag being represented by the entity. */
   tag?: Tag | undefined;
+  /** The folder being represented by the entity. */
+  folder?: Folder | undefined;
+  /** The client being represented by the entity. */
+  client?: Client | undefined;
 }
 export type EntityList = Array<Entity>;
 export interface ProposedChange {
@@ -759,42 +759,12 @@ export type CombineAccountsContainersSettingSourceEnum =
 export interface CombineAccountsContainersRequest {
   /** Must be set to true to allow features.user_permissions to change from false to true. If this operation causes an update but this bit is false, the operation will fail. */
   allowUserPermissionFeatureUpdate?: boolean | undefined;
-  /** GTM Container's API relative path. */
-  path: string;
-  /** Specify the source of config setting after combine */
-  settingSource?: CombineAccountsContainersSettingSourceEnum | (string & {}) | undefined;
   /** ID of container that will be merged into the current container. */
   containerId?: string | undefined;
-}
-export interface ContainerFeatures {
-  /** Whether this Container supports user permissions managed by GTM. */
-  supportUserPermissions?: boolean | undefined;
-  /** Whether this Container supports environments. */
-  supportEnvironments?: boolean | undefined;
-  /** Whether this Container supports zones. */
-  supportZones?: boolean | undefined;
-  /** Whether this Container supports folders. */
-  supportFolders?: boolean | undefined;
-  /** Whether this Container supports clients. */
-  supportClients?: boolean | undefined;
-  /** Whether this Container supports built-in variables */
-  supportBuiltInVariables?: boolean | undefined;
-  /** Whether this Container supports Container versions. */
-  supportVersions?: boolean | undefined;
-  /** Whether this Container supports tags. */
-  supportTags?: boolean | undefined;
-  /** Whether this Container supports transformations. */
-  supportTransformations?: boolean | undefined;
-  /** Whether this Container supports templates. */
-  supportTemplates?: boolean | undefined;
-  /** Whether this Container supports workspaces. */
-  supportWorkspaces?: boolean | undefined;
-  /** Whether this Container supports variables. */
-  supportVariables?: boolean | undefined;
-  /** Whether this Container supports Google tag config. */
-  supportGtagConfigs?: boolean | undefined;
-  /** Whether this Container supports triggers. */
-  supportTriggers?: boolean | undefined;
+  /** Specify the source of config setting after combine */
+  settingSource?: CombineAccountsContainersSettingSourceEnum | (string & {}) | undefined;
+  /** GTM Container's API relative path. */
+  path: string;
 }
 export type ContainerUsageContextItemEnum =
   | "usageContextUnspecified"
@@ -808,34 +778,64 @@ export type ContainerUsageContextItemEnum =
 export type ContainerUsageContextItemEnumList = Array<
   ContainerUsageContextItemEnum | (string & {})
 >;
+export interface ContainerFeatures {
+  /** Whether this Container supports Container versions. */
+  supportVersions?: boolean | undefined;
+  /** Whether this Container supports workspaces. */
+  supportWorkspaces?: boolean | undefined;
+  /** Whether this Container supports Google tag config. */
+  supportGtagConfigs?: boolean | undefined;
+  /** Whether this Container supports variables. */
+  supportVariables?: boolean | undefined;
+  /** Whether this Container supports transformations. */
+  supportTransformations?: boolean | undefined;
+  /** Whether this Container supports tags. */
+  supportTags?: boolean | undefined;
+  /** Whether this Container supports folders. */
+  supportFolders?: boolean | undefined;
+  /** Whether this Container supports zones. */
+  supportZones?: boolean | undefined;
+  /** Whether this Container supports clients. */
+  supportClients?: boolean | undefined;
+  /** Whether this Container supports built-in variables */
+  supportBuiltInVariables?: boolean | undefined;
+  /** Whether this Container supports environments. */
+  supportEnvironments?: boolean | undefined;
+  /** Whether this Container supports user permissions managed by GTM. */
+  supportUserPermissions?: boolean | undefined;
+  /** Whether this Container supports templates. */
+  supportTemplates?: boolean | undefined;
+  /** Whether this Container supports triggers. */
+  supportTriggers?: boolean | undefined;
+}
 /** Represents a Google Tag Manager Container, which specifies the platform tags will run on, manages workspaces, and retains container versions. */
 export interface Container {
-  /** Read-only Container feature set. */
-  features?: ContainerFeatures | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** Container Notes. */
-  notes?: string | undefined;
   /** The fingerprint of the GTM Container as computed at storage time. This value is recomputed whenever the account is modified. */
   fingerprint?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** Container Public ID. */
-  publicId?: string | undefined;
-  /** List of server-side container URLs for the Container. If multiple URLs are provided, all URL paths must match. */
-  taggingServerUrls?: StringList | undefined;
-  /** GTM Container's API relative path. */
-  path?: string | undefined;
-  /** Container display name. */
-  name?: string | undefined;
-  /** List of domain names associated with the Container. */
-  domainName?: StringList | undefined;
   /** All Tag IDs that refer to this Container. */
   tagIds?: StringList | undefined;
-  /** The Container ID uniquely identifies the GTM Container. */
-  containerId?: string | undefined;
   /** List of Usage Contexts for the Container. Valid values include: web, android, or ios. */
   usageContext?: ContainerUsageContextItemEnumList | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** Container display name. */
+  name?: string | undefined;
+  /** Container Notes. */
+  notes?: string | undefined;
+  /** GTM Container's API relative path. */
+  path?: string | undefined;
+  /** The Container ID uniquely identifies the GTM Container. */
+  containerId?: string | undefined;
+  /** Read-only Container feature set. */
+  features?: ContainerFeatures | undefined;
+  /** List of server-side container URLs for the Container. If multiple URLs are provided, all URL paths must match. */
+  taggingServerUrls?: StringList | undefined;
+  /** List of domain names associated with the Container. */
+  domainName?: StringList | undefined;
+  /** Container Public ID. */
+  publicId?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
 }
 export interface CreateAccountsContainersRequest extends Container {
   /** GTM Account's API relative path. */
@@ -844,36 +844,36 @@ export interface CreateAccountsContainersRequest extends Container {
 export type EnvironmentTypeEnum = "user" | "live" | "latest" | "workspace";
 /** Represents a Google Tag Manager Environment. Note that a user can create, delete and update environments of type USER, but can only update the enable_debug and url fields of environments of other types. */
 export interface Environment {
-  /** GTM Environment ID uniquely identifies the GTM Environment. */
-  environmentId?: string | undefined;
-  /** Represents a link to a quick preview of a workspace. */
-  workspaceId?: string | undefined;
-  /** Whether or not to enable debug by default for the environment. */
-  enableDebug?: boolean | undefined;
-  /** The type of this environment. */
-  type?: EnvironmentTypeEnum | (string & {}) | undefined;
-  /** The last update time-stamp for the authorization code. */
-  authorizationTimestamp?: string | undefined;
-  /** GTM Environment's API relative path. */
-  path?: string | undefined;
-  /** The environment display name. Can be set or changed only on USER type environments. */
-  name?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** Represents a link to a container version. */
-  containerVersionId?: string | undefined;
   /** GTM Account ID. */
   accountId?: string | undefined;
-  /** Default preview page url for the environment. */
-  url?: string | undefined;
-  /** The environment description. Can be set or changed only on USER type environments. */
-  description?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** The type of this environment. */
+  type?: EnvironmentTypeEnum | (string & {}) | undefined;
   /** Auto generated link to the tag manager UI */
   tagManagerUrl?: string | undefined;
-  /** The fingerprint of the GTM environment as computed at storage time. This value is recomputed whenever the environment is modified. */
-  fingerprint?: string | undefined;
+  /** Default preview page url for the environment. */
+  url?: string | undefined;
+  /** The environment display name. Can be set or changed only on USER type environments. */
+  name?: string | undefined;
+  /** The environment description. Can be set or changed only on USER type environments. */
+  description?: string | undefined;
   /** The environment authorization code. */
   authorizationCode?: string | undefined;
+  /** GTM Environment's API relative path. */
+  path?: string | undefined;
+  /** Represents a link to a container version. */
+  containerVersionId?: string | undefined;
+  /** GTM Environment ID uniquely identifies the GTM Environment. */
+  environmentId?: string | undefined;
+  /** Whether or not to enable debug by default for the environment. */
+  enableDebug?: boolean | undefined;
+  /** The last update time-stamp for the authorization code. */
+  authorizationTimestamp?: string | undefined;
+  /** The fingerprint of the GTM environment as computed at storage time. This value is recomputed whenever the environment is modified. */
+  fingerprint?: string | undefined;
+  /** Represents a link to a quick preview of a workspace. */
+  workspaceId?: string | undefined;
 }
 export interface CreateAccountsContainersEnvironmentsRequest extends Environment {
   /** GTM Container's API relative path. */
@@ -885,18 +885,18 @@ export interface Workspace {
   tagManagerUrl?: string | undefined;
   /** GTM Workspace's API relative path. */
   path?: string | undefined;
-  /** Workspace display name. */
-  name?: string | undefined;
-  /** The Workspace ID uniquely identifies the GTM Workspace. */
-  workspaceId?: string | undefined;
   /** Workspace description. */
   description?: string | undefined;
   /** GTM Container ID. */
   containerId?: string | undefined;
-  /** The fingerprint of the GTM Workspace as computed at storage time. This value is recomputed whenever the workspace is modified. */
-  fingerprint?: string | undefined;
+  /** The Workspace ID uniquely identifies the GTM Workspace. */
+  workspaceId?: string | undefined;
   /** GTM Account ID. */
   accountId?: string | undefined;
+  /** The fingerprint of the GTM Workspace as computed at storage time. This value is recomputed whenever the workspace is modified. */
+  fingerprint?: string | undefined;
+  /** Workspace display name. */
+  name?: string | undefined;
 }
 export interface CreateAccountsContainersWorkspacesRequest extends Workspace {
   /** GTM parent Container's API relative path. */
@@ -1079,10 +1079,10 @@ export type ContainerAccessPermissionEnum =
   | "publish";
 /** Defines the Google Tag Manager Container access permissions. */
 export interface ContainerAccess {
-  /** GTM Container ID. */
-  containerId?: string | undefined;
   /** List of Container permissions. */
   permission?: ContainerAccessPermissionEnum | (string & {}) | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
 }
 export type ContainerAccessList = Array<ContainerAccess>;
 export type AccountAccessPermissionEnum =
@@ -1097,16 +1097,16 @@ export interface AccountAccess {
 }
 /** Represents a user's permissions to an account and its container. */
 export interface UserPermission {
-  /** User's email address. */
-  emailAddress?: string | undefined;
   /** GTM Container access permissions. */
   containerAccess?: ContainerAccessList | undefined;
-  /** GTM Account access permissions. */
-  accountAccess?: AccountAccess | undefined;
-  /** The Account ID uniquely identifies the GTM Account. */
-  accountId?: string | undefined;
   /** GTM UserPermission's API relative path. */
   path?: string | undefined;
+  /** The Account ID uniquely identifies the GTM Account. */
+  accountId?: string | undefined;
+  /** User's email address. */
+  emailAddress?: string | undefined;
+  /** GTM Account access permissions. */
+  accountAccess?: AccountAccess | undefined;
 }
 export interface CreateAccountsUser_permissionsRequest extends UserPermission {
   /** GTM Account's API relative path. */
@@ -1124,56 +1124,56 @@ export interface CreateVersionAccountsContainersWorkspacesRequest extends Create
   path: string;
 }
 export type ZoneList = Array<Zone>;
+export type VariableList = Array<Variable>;
 export type TransformationList = Array<Transformation>;
+export type CustomTemplateList = Array<CustomTemplate>;
 export type FolderList = Array<Folder>;
-export type TriggerList = Array<Trigger>;
 export type ClientList = Array<Client>;
 export type TagList = Array<Tag>;
 export type GtagConfigList = Array<GtagConfig>;
-export type CustomTemplateList = Array<CustomTemplate>;
-export type VariableList = Array<Variable>;
+export type TriggerList = Array<Trigger>;
 /** Represents a Google Tag Manager Container Version. */
 export interface ContainerVersion {
-  /** GTM Account ID. */
-  accountId?: string | undefined;
-  /** GTM Container Version's API relative path. */
-  path?: string | undefined;
   /** Container version display name. */
   name?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
   /** Container version description. */
   description?: string | undefined;
-  /** The built-in variables in the container that this version was taken from. */
-  builtInVariable?: BuiltInVariableList | undefined;
-  /** The fingerprint of the GTM Container Version as computed at storage time. This value is recomputed whenever the container version is modified. */
-  fingerprint?: string | undefined;
   /** The zones in the container that this version was taken from. */
   zone?: ZoneList | undefined;
-  /** The container that this version was taken from. */
-  container?: Container | undefined;
-  /** The transformations in the container that this version was taken from. */
-  transformation?: TransformationList | undefined;
-  /** The folders in the container that this version was taken from. */
-  folder?: FolderList | undefined;
-  /** The triggers in the container that this version was taken from. */
-  trigger?: TriggerList | undefined;
-  /** The clients in the container that this version was taken from. */
-  client?: ClientList | undefined;
-  /** The tags in the container that this version was taken from. */
-  tag?: TagList | undefined;
-  /** The Container Version ID uniquely identifies the GTM Container Version. */
-  containerVersionId?: string | undefined;
-  /** The Google tag configs in the container that this version was taken from. */
-  gtagConfig?: GtagConfigList | undefined;
   /** A value of true indicates this container version has been deleted. */
   deleted?: boolean | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
-  /** The custom templates in the container that this version was taken from. */
-  customTemplate?: CustomTemplateList | undefined;
   /** The variables in the container that this version was taken from. */
   variable?: VariableList | undefined;
+  /** The transformations in the container that this version was taken from. */
+  transformation?: TransformationList | undefined;
+  /** The Container Version ID uniquely identifies the GTM Container Version. */
+  containerVersionId?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** The custom templates in the container that this version was taken from. */
+  customTemplate?: CustomTemplateList | undefined;
+  /** The fingerprint of the GTM Container Version as computed at storage time. This value is recomputed whenever the container version is modified. */
+  fingerprint?: string | undefined;
+  /** The folders in the container that this version was taken from. */
+  folder?: FolderList | undefined;
+  /** The clients in the container that this version was taken from. */
+  client?: ClientList | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** The container that this version was taken from. */
+  container?: Container | undefined;
+  /** The tags in the container that this version was taken from. */
+  tag?: TagList | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** The Google tag configs in the container that this version was taken from. */
+  gtagConfig?: GtagConfigList | undefined;
+  /** GTM Container Version's API relative path. */
+  path?: string | undefined;
+  /** The triggers in the container that this version was taken from. */
+  trigger?: TriggerList | undefined;
+  /** The built-in variables in the container that this version was taken from. */
+  builtInVariable?: BuiltInVariableList | undefined;
 }
 /** The status of a workspace after synchronization. */
 export interface SyncStatus {
@@ -1184,12 +1184,12 @@ export interface SyncStatus {
 }
 /** Create container versions response. */
 export interface CreateContainerVersionResponse {
-  /** The container version created. */
-  containerVersion?: ContainerVersion | undefined;
   /** Auto generated workspace path created as a result of version creation. This field should only be populated if the created version was not a quick preview. */
   newWorkspacePath?: string | undefined;
   /** Compiler errors or not. */
   compilerError?: boolean | undefined;
+  /** The container version created. */
+  containerVersion?: ContainerVersion | undefined;
   /** Whether version creation failed when syncing the workspace to the latest container version. */
   syncStatus?: SyncStatus | undefined;
 }
@@ -1399,14 +1399,14 @@ export interface EntitiesAccountsContainersWorkspacesFoldersRequest {
 }
 /** Represents a Google Tag Manager Folder's contents. */
 export interface FolderEntities {
-  /** The list of tags inside the folder. */
-  tag?: TagList | undefined;
-  /** Continuation token for fetching the next page of results. */
-  nextPageToken?: string | undefined;
-  /** The list of variables inside the folder. */
-  variable?: VariableList | undefined;
   /** The list of triggers inside the folder. */
   trigger?: TriggerList | undefined;
+  /** The list of variables inside the folder. */
+  variable?: VariableList | undefined;
+  /** Continuation token for fetching the next page of results. */
+  nextPageToken?: string | undefined;
+  /** The list of tags inside the folder. */
+  tag?: TagList | undefined;
 }
 export interface GetAccountsRequest {
   /** GTM Account's API relative path. */
@@ -1420,20 +1420,20 @@ export interface AccountFeatures {
 }
 /** Represents a Google Tag Manager Account. */
 export interface Account {
+  /** The Account ID uniquely identifies the GTM Account. */
+  accountId?: string | undefined;
+  /** Read-only Account feature set */
+  features?: AccountFeatures | undefined;
   /** Whether the account shares data anonymously with Google and others. This flag enables benchmarking by sharing your data in an anonymous form. Google will remove all identifiable information about your website, combine the data with hundreds of other anonymous sites and report aggregate trends in the benchmarking service. */
   shareData?: boolean | undefined;
   /** GTM Account's API relative path. */
   path?: string | undefined;
-  /** Account display name. */
-  name?: string | undefined;
-  /** Auto generated link to the tag manager UI */
-  tagManagerUrl?: string | undefined;
-  /** Read-only Account feature set */
-  features?: AccountFeatures | undefined;
   /** The fingerprint of the GTM Account as computed at storage time. This value is recomputed whenever the account is modified. */
   fingerprint?: string | undefined;
-  /** The Account ID uniquely identifies the GTM Account. */
-  accountId?: string | undefined;
+  /** Auto generated link to the tag manager UI */
+  tagManagerUrl?: string | undefined;
+  /** Account display name. */
+  name?: string | undefined;
 }
 export interface GetAccountsContainersRequest {
   /** GTM Container's API relative path. */
@@ -1445,20 +1445,20 @@ export interface GetAccountsContainersDestinationsRequest {
 }
 /** Represents a Google Tag Destination. */
 export interface Destination {
-  /** The Destination link ID uniquely identifies the Destination. */
-  destinationLinkId?: string | undefined;
-  /** Destination ID. */
-  destinationId?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
   /** The fingerprint of the Google Tag Destination as computed at storage time. This value is recomputed whenever the destination is modified. */
   fingerprint?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
+  /** Destination display name. */
+  name?: string | undefined;
   /** Auto generated link to the tag manager UI. */
   tagManagerUrl?: string | undefined;
   /** Destination's API relative path. */
   path?: string | undefined;
-  /** Destination display name. */
-  name?: string | undefined;
+  /** The Destination link ID uniquely identifies the Destination. */
+  destinationLinkId?: string | undefined;
+  /** Destination ID. */
+  destinationId?: string | undefined;
   /** GTM Account ID. */
   accountId?: string | undefined;
 }
@@ -1467,10 +1467,10 @@ export interface GetAccountsContainersEnvironmentsRequest {
   path: string;
 }
 export interface GetAccountsContainersVersionsRequest {
-  /** GTM ContainerVersion's API relative path. */
-  path: string;
   /** The GTM ContainerVersion ID. Specify published to retrieve the currently published version. */
   containerVersionId?: string | undefined;
+  /** GTM ContainerVersion's API relative path. */
+  path: string;
 }
 export interface GetAccountsContainersWorkspacesRequest {
   /** GTM Workspace's API relative path. */
@@ -1530,22 +1530,22 @@ export interface MergeConflict {
 export type MergeConflictList = Array<MergeConflict>;
 /** The changes that have occurred in the workspace since the base container version. */
 export interface GetWorkspaceStatusResponse {
-  /** Entities that have been changed in the workspace. */
-  workspaceChange?: EntityList | undefined;
   /** The merge conflict after sync. */
   mergeConflict?: MergeConflictList | undefined;
+  /** Entities that have been changed in the workspace. */
+  workspaceChange?: EntityList | undefined;
 }
 export interface ImportFromGalleryAccountsContainersWorkspacesTemplatesRequest {
-  /** Repository of the Gallery template to import */
-  galleryRepository?: string | undefined;
   /** Must be set to true to allow Gallery template to be imported into the workspace. If this bit is false, the import operation will fail. */
   acknowledgePermissions?: boolean | undefined;
+  /** Repository of the Gallery template to import */
+  galleryRepository?: string | undefined;
+  /** Owner of the Gallery template to import */
+  galleryOwner?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
   /** SHA version of the Gallery template to import. Defaulted to the latest SHA version if not provided. */
   gallerySha?: string | undefined;
-  /** Owner of the Gallery template to import */
-  galleryOwner?: string | undefined;
 }
 export interface LatestAccountsContainersVersion_headersRequest {
   /** GTM Container's API relative path. */
@@ -1553,32 +1553,32 @@ export interface LatestAccountsContainersVersion_headersRequest {
 }
 /** Represents a Google Tag Manager Container Version Header. */
 export interface ContainerVersionHeader {
-  /** The Container Version ID uniquely identifies the GTM Container Version. */
-  containerVersionId?: string | undefined;
-  /** Number of triggers in the container version. */
-  numTriggers?: string | undefined;
+  /** GTM Container ID. */
+  containerId?: string | undefined;
   /** Number of transformations in the container version. */
   numTransformations?: string | undefined;
-  /** Number of Google tag configs in the container version. */
-  numGtagConfigs?: string | undefined;
-  /** Number of tags in the container version. */
-  numTags?: string | undefined;
+  /** GTM Account ID. */
+  accountId?: string | undefined;
+  /** The Container Version ID uniquely identifies the GTM Container Version. */
+  containerVersionId?: string | undefined;
   /** A value of true indicates this container version has been deleted. */
   deleted?: boolean | undefined;
   /** GTM Container Version's API relative path. */
   path?: string | undefined;
-  /** Container version display name. */
-  name?: string | undefined;
-  /** Number of clients in the container version. */
-  numClients?: string | undefined;
-  /** Number of custom templates in the container version. */
-  numCustomTemplates?: string | undefined;
-  /** GTM Account ID. */
-  accountId?: string | undefined;
   /** Number of variables in the container version. */
   numVariables?: string | undefined;
-  /** GTM Container ID. */
-  containerId?: string | undefined;
+  /** Container version display name. */
+  name?: string | undefined;
+  /** Number of triggers in the container version. */
+  numTriggers?: string | undefined;
+  /** Number of clients in the container version. */
+  numClients?: string | undefined;
+  /** Number of Google tag configs in the container version. */
+  numGtagConfigs?: string | undefined;
+  /** Number of custom templates in the container version. */
+  numCustomTemplates?: string | undefined;
+  /** Number of tags in the container version. */
+  numTags?: string | undefined;
   /** Number of zones in the container version. */
   numZones?: string | undefined;
 }
@@ -1599,10 +1599,10 @@ export interface ListAccountsRequest {
 export type AccountList = Array<Account>;
 /** List Accounts Response. */
 export interface ListAccountsResponse {
-  /** List of GTM Accounts that a user has access to. */
-  account?: AccountList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** List of GTM Accounts that a user has access to. */
+  account?: AccountList | undefined;
 }
 export interface ListAccountsContainersRequest {
   /** Continuation token for fetching the next page of results. */
@@ -1613,10 +1613,10 @@ export interface ListAccountsContainersRequest {
 export type ContainerList = Array<Container>;
 /** List Containers Response. */
 export interface ListContainersResponse {
-  /** All Containers of a GTM Account. */
-  container?: ContainerList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** All Containers of a GTM Account. */
+  container?: ContainerList | undefined;
 }
 export interface ListAccountsContainersDestinationsRequest {
   /** GTM parent Container's API relative path. */
@@ -1624,10 +1624,10 @@ export interface ListAccountsContainersDestinationsRequest {
 }
 export type DestinationList = Array<Destination>;
 export interface ListDestinationsResponse {
-  /** All Destinations linked to a GTM Container. */
-  destination?: DestinationList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** All Destinations linked to a GTM Container. */
+  destination?: DestinationList | undefined;
 }
 export interface ListAccountsContainersEnvironmentsRequest {
   /** GTM Container's API relative path. */
@@ -1644,12 +1644,12 @@ export interface ListEnvironmentsResponse {
   environment?: EnvironmentList | undefined;
 }
 export interface ListAccountsContainersVersion_headersRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
   /** Also retrieve deleted (archived) versions when true. */
   includeDeleted?: boolean | undefined;
   /** GTM Container's API relative path. */
   parent: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 export type ContainerVersionHeaderList = Array<ContainerVersionHeader>;
 /** List container versions response. */
@@ -1674,17 +1674,17 @@ export interface ListWorkspacesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesBuilt_in_variablesRequest {
-  /** GTM Workspace's API relative path. */
-  parent: string;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** GTM Workspace's API relative path. */
+  parent: string;
 }
 /** A list of enabled built-in variables. */
 export interface ListEnabledBuiltInVariablesResponse {
-  /** All GTM BuiltInVariables of a GTM container. */
-  builtInVariable?: BuiltInVariableList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** All GTM BuiltInVariables of a GTM container. */
+  builtInVariable?: BuiltInVariableList | undefined;
 }
 export interface ListAccountsContainersWorkspacesClientsRequest {
   /** GTM Workspace's API relative path. */
@@ -1693,23 +1693,23 @@ export interface ListAccountsContainersWorkspacesClientsRequest {
   pageToken?: string | undefined;
 }
 export interface ListClientsResponse {
-  /** All GTM Clients of a GTM Container. */
-  client?: ClientList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** All GTM Clients of a GTM Container. */
+  client?: ClientList | undefined;
 }
 export interface ListAccountsContainersWorkspacesFoldersRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 /** List Folders Response. */
 export interface ListFoldersResponse {
-  /** Continuation token for fetching the next page of results. */
-  nextPageToken?: string | undefined;
   /** All GTM Folders of a GTM Container. */
   folder?: FolderList | undefined;
+  /** Continuation token for fetching the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesGtag_configRequest {
   /** Workspace's API relative path. */
@@ -1718,29 +1718,29 @@ export interface ListAccountsContainersWorkspacesGtag_configRequest {
   pageToken?: string | undefined;
 }
 export interface ListGtagConfigResponse {
-  /** All Google tag configs in a Container. */
-  gtagConfig?: GtagConfigList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** All Google tag configs in a Container. */
+  gtagConfig?: GtagConfigList | undefined;
 }
 export interface ListAccountsContainersWorkspacesTagsRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 /** List Tags Response. */
 export interface ListTagsResponse {
-  /** Continuation token for fetching the next page of results. */
-  nextPageToken?: string | undefined;
   /** All GTM Tags of a GTM Container. */
   tag?: TagList | undefined;
+  /** Continuation token for fetching the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesTemplatesRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 export interface ListTemplatesResponse {
   /** All GTM Custom Templates of a GTM Container. */
@@ -1749,10 +1749,10 @@ export interface ListTemplatesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesTransformationsRequest {
-  /** GTM Workspace's API relative path. */
-  parent: string;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** GTM Workspace's API relative path. */
+  parent: string;
 }
 export interface ListTransformationsResponse {
   /** Continuation token for fetching the next page of results. */
@@ -1774,10 +1774,10 @@ export interface ListTriggersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsContainersWorkspacesVariablesRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
   /** GTM Workspace's API relative path. */
   parent: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 /** List Variables Response. */
 export interface ListVariablesResponse {
@@ -1793,16 +1793,16 @@ export interface ListAccountsContainersWorkspacesZonesRequest {
   pageToken?: string | undefined;
 }
 export interface ListZonesResponse {
-  /** All GTM Zones of a GTM Container. */
-  zone?: ZoneList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** All GTM Zones of a GTM Container. */
+  zone?: ZoneList | undefined;
 }
 export interface ListAccountsUser_permissionsRequest {
-  /** GTM Account's API relative path. */
-  parent: string;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** GTM Account's API relative path. */
+  parent: string;
 }
 export type UserPermissionList = Array<UserPermission>;
 /** List user permissions response. */
@@ -1826,31 +1826,31 @@ export interface MoveEntitiesToFolderAccountsContainersWorkspacesFoldersRequest 
   Folder,
   "path"
 > {
-  /** GTM Folder's API relative path. */
-  path: string;
-  /** The variables to be moved to the folder. */
-  variableId?: StringList | undefined;
-  /** The tags to be moved to the folder. */
-  tagId?: StringList | undefined;
   /** The triggers to be moved to the folder. */
   triggerId?: StringList | undefined;
+  /** The variables to be moved to the folder. */
+  variableId?: StringList | undefined;
+  /** GTM Folder's API relative path. */
+  path: string;
+  /** The tags to be moved to the folder. */
+  tagId?: StringList | undefined;
 }
 export interface MoveEntitiesToFolderAccountsContainersWorkspacesFoldersResponse {}
 export interface MoveTagIdAccountsContainersRequest {
+  /** Tag ID to be removed from the current Container. */
+  tagId?: string | undefined;
+  /** Must be set to true to accept all terms of service agreements copied from the current tag to the newly created tag. If this bit is false, the operation will fail. */
+  copyTermsOfService?: boolean | undefined;
+  /** The name for the newly created tag. */
+  tagName?: string | undefined;
+  /** Whether or not to copy users from this tag to the new tag. */
+  copyUsers?: boolean | undefined;
+  /** Whether or not to copy tag settings from this tag to the new tag. */
+  copySettings?: boolean | undefined;
   /** Must be set to true to allow features.user_permissions to change from false to true. If this operation causes an update but this bit is false, the operation will fail. */
   allowUserPermissionFeatureUpdate?: boolean | undefined;
   /** GTM Container's API relative path. */
   path: string;
-  /** The name for the newly created tag. */
-  tagName?: string | undefined;
-  /** Must be set to true to accept all terms of service agreements copied from the current tag to the newly created tag. If this bit is false, the operation will fail. */
-  copyTermsOfService?: boolean | undefined;
-  /** Whether or not to copy users from this tag to the new tag. */
-  copyUsers?: boolean | undefined;
-  /** Tag ID to be removed from the current Container. */
-  tagId?: string | undefined;
-  /** Whether or not to copy tag settings from this tag to the new tag. */
-  copySettings?: boolean | undefined;
 }
 export interface PreviewQuickAccountsContainersWorkspacesRequest {
   /** GTM Workspace's API relative path. */
@@ -1858,25 +1858,25 @@ export interface PreviewQuickAccountsContainersWorkspacesRequest {
 }
 /** Response to quick previewing a workspace. */
 export interface QuickPreviewResponse {
-  /** Were there compiler errors or not. */
-  compilerError?: boolean | undefined;
   /** The quick previewed container version. */
   containerVersion?: ContainerVersion | undefined;
   /** Whether quick previewing failed when syncing the workspace to the latest container version. */
   syncStatus?: SyncStatus | undefined;
+  /** Were there compiler errors or not. */
+  compilerError?: boolean | undefined;
 }
 export interface PublishAccountsContainersVersionsRequest {
-  /** GTM ContainerVersion's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of the container version in storage. */
   fingerprint?: string | undefined;
+  /** GTM ContainerVersion's API relative path. */
+  path: string;
 }
 /** Publish container version response. */
 export interface PublishContainerVersionResponse {
-  /** Compiler errors or not. */
-  compilerError?: boolean | undefined;
   /** The container version created. */
   containerVersion?: ContainerVersion | undefined;
+  /** Compiler errors or not. */
+  compilerError?: boolean | undefined;
 }
 export interface ReauthorizeAccountsContainersEnvironmentsRequest extends Omit<
   Environment,
@@ -2011,10 +2011,10 @@ export type RevertAccountsContainersWorkspacesBuilt_in_variablesTypeEnum =
   | "analyticsSessionId"
   | "analyticsSessionNumber";
 export interface RevertAccountsContainersWorkspacesBuilt_in_variablesRequest {
-  /** The type of built-in variable to revert. */
-  type?: RevertAccountsContainersWorkspacesBuilt_in_variablesTypeEnum | (string & {}) | undefined;
   /** GTM BuiltInVariable's API relative path. */
   path: string;
+  /** The type of built-in variable to revert. */
+  type?: RevertAccountsContainersWorkspacesBuilt_in_variablesTypeEnum | (string & {}) | undefined;
 }
 /** The result of reverting a built-in variable in a workspace. */
 export interface RevertBuiltInVariableResponse {
@@ -2022,10 +2022,10 @@ export interface RevertBuiltInVariableResponse {
   enabled?: boolean | undefined;
 }
 export interface RevertAccountsContainersWorkspacesClientsRequest {
-  /** When provided, this fingerprint must match the fingerprint of the client in storage. */
-  fingerprint?: string | undefined;
   /** GTM Client's API relative path. */
   path: string;
+  /** When provided, this fingerprint must match the fingerprint of the client in storage. */
+  fingerprint?: string | undefined;
 }
 /** The result of reverting a client in a workspace. */
 export interface RevertClientResponse {
@@ -2033,10 +2033,10 @@ export interface RevertClientResponse {
   client?: Client | undefined;
 }
 export interface RevertAccountsContainersWorkspacesFoldersRequest {
-  /** GTM Folder's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of the tag in storage. */
   fingerprint?: string | undefined;
+  /** GTM Folder's API relative path. */
+  path: string;
 }
 /** The result of reverting folder changes in a workspace. */
 export interface RevertFolderResponse {
@@ -2044,10 +2044,10 @@ export interface RevertFolderResponse {
   folder?: Folder | undefined;
 }
 export interface RevertAccountsContainersWorkspacesTagsRequest {
-  /** GTM Tag's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of thetag in storage. */
   fingerprint?: string | undefined;
+  /** GTM Tag's API relative path. */
+  path: string;
 }
 /** The result of reverting a tag in a workspace. */
 export interface RevertTagResponse {
@@ -2088,10 +2088,10 @@ export interface RevertTriggerResponse {
   trigger?: Trigger | undefined;
 }
 export interface RevertAccountsContainersWorkspacesVariablesRequest {
-  /** When provided, this fingerprint must match the fingerprint of the variable in storage. */
-  fingerprint?: string | undefined;
   /** GTM Variable's API relative path. */
   path: string;
+  /** When provided, this fingerprint must match the fingerprint of the variable in storage. */
+  fingerprint?: string | undefined;
 }
 /** The result of reverting a variable in a workspace. */
 export interface RevertVariableResponse {
@@ -2161,12 +2161,12 @@ export interface UpdateAccountsContainersEnvironmentsRequest extends Omit<
 }
 export interface UpdateAccountsContainersVersionsRequest extends Omit<
   ContainerVersion,
-  "path" | "fingerprint"
+  "fingerprint" | "path"
 > {
-  /** When provided, this fingerprint must match the fingerprint of the container version in storage. */
-  fingerprint?: string | undefined;
   /** GTM ContainerVersion's API relative path. */
   path: string;
+  /** When provided, this fingerprint must match the fingerprint of the container version in storage. */
+  fingerprint?: string | undefined;
 }
 export interface UpdateAccountsContainersWorkspacesRequest extends Omit<
   Workspace,
@@ -2181,14 +2181,14 @@ export interface UpdateAccountsContainersWorkspacesClientsRequest extends Omit<
   Client,
   "path" | "fingerprint"
 > {
-  /** GTM Client's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of the client in storage. */
   fingerprint?: string | undefined;
+  /** GTM Client's API relative path. */
+  path: string;
 }
 export interface UpdateAccountsContainersWorkspacesFoldersRequest extends Omit<
   Folder,
-  "path" | "fingerprint"
+  "fingerprint" | "path"
 > {
   /** When provided, this fingerprint must match the fingerprint of the folder in storage. */
   fingerprint?: string | undefined;
@@ -2197,7 +2197,7 @@ export interface UpdateAccountsContainersWorkspacesFoldersRequest extends Omit<
 }
 export interface UpdateAccountsContainersWorkspacesGtag_configRequest extends Omit<
   GtagConfig,
-  "path" | "fingerprint"
+  "fingerprint" | "path"
 > {
   /** When provided, this fingerprint must match the fingerprint of the config in storage. */
   fingerprint?: string | undefined;
@@ -2206,7 +2206,7 @@ export interface UpdateAccountsContainersWorkspacesGtag_configRequest extends Om
 }
 export interface UpdateAccountsContainersWorkspacesTagsRequest extends Omit<
   Tag,
-  "fingerprint" | "path"
+  "path" | "fingerprint"
 > {
   /** GTM Tag's API relative path. */
   path: string;
@@ -2217,14 +2217,14 @@ export interface UpdateAccountsContainersWorkspacesTemplatesRequest extends Omit
   CustomTemplate,
   "path" | "fingerprint"
 > {
-  /** GTM Custom Template's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of the templates in storage. */
   fingerprint?: string | undefined;
+  /** GTM Custom Template's API relative path. */
+  path: string;
 }
 export interface UpdateAccountsContainersWorkspacesTransformationsRequest extends Omit<
   Transformation,
-  "fingerprint" | "path"
+  "path" | "fingerprint"
 > {
   /** GTM Transformation's API relative path. */
   path: string;
@@ -2233,16 +2233,16 @@ export interface UpdateAccountsContainersWorkspacesTransformationsRequest extend
 }
 export interface UpdateAccountsContainersWorkspacesTriggersRequest extends Omit<
   Trigger,
-  "path" | "fingerprint"
+  "fingerprint" | "path"
 > {
-  /** GTM Trigger's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of the trigger in storage. */
   fingerprint?: string | undefined;
+  /** GTM Trigger's API relative path. */
+  path: string;
 }
 export interface UpdateAccountsContainersWorkspacesVariablesRequest extends Omit<
   Variable,
-  "fingerprint" | "path"
+  "path" | "fingerprint"
 > {
   /** GTM Variable's API relative path. */
   path: string;
@@ -2251,12 +2251,12 @@ export interface UpdateAccountsContainersWorkspacesVariablesRequest extends Omit
 }
 export interface UpdateAccountsContainersWorkspacesZonesRequest extends Omit<
   Zone,
-  "fingerprint" | "path"
+  "path" | "fingerprint"
 > {
-  /** GTM Zone's API relative path. */
-  path: string;
   /** When provided, this fingerprint must match the fingerprint of the zone in storage. */
   fingerprint?: string | undefined;
+  /** GTM Zone's API relative path. */
+  path: string;
 }
 export interface UpdateAccountsUser_permissionsRequest extends Omit<UserPermission, "path"> {
   /** GTM UserPermission's API relative path. */
@@ -4893,8 +4893,8 @@ function __c3(j: number): any {
         S.Extend(
           __S(560, __c70, 0),
           S.Struct({
-            path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
+            path: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4973,8 +4973,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(593, __c74, 1),
           S.Struct({
-            path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
+            path: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5013,8 +5013,8 @@ function __c9(j: number): any {
         S.Extend(
           __S(616, __c77, 0),
           S.Struct({
-            path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
+            path: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5053,8 +5053,8 @@ function __c11(j: number): any {
         S.Extend(
           __S(636, __c79, 4),
           S.Struct({
-            path: S.String.pipe(T.Label()),
             fingerprint: S.optional(S.String.pipe(T.Query())),
+            path: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5280,8 +5280,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          containerId: S.optional(S.String),
           permission: S.optional(S.String),
+          containerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerAccess" });
     case 1:
@@ -5295,11 +5295,11 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          emailAddress: S.optional(S.String),
           containerAccess: S.optional(__S(185, __c23, 1)),
-          accountAccess: S.optional(__S(186, __c23, 2)),
-          accountId: S.optional(S.String),
           path: S.optional(S.String),
+          accountId: S.optional(S.String),
+          emailAddress: S.optional(S.String),
+          accountAccess: S.optional(__S(186, __c23, 2)),
         }),
       ).annotate({ identifier: "UserPermission" });
   }
@@ -5331,9 +5331,9 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          containerVersion: S.optional(__S(272, __c34, 0)),
           newWorkspacePath: S.optional(S.String),
           compilerError: S.optional(S.Boolean),
+          containerVersion: S.optional(__S(272, __c34, 0)),
           syncStatus: S.optional(__S(280, __c35, 0)),
         }),
       ).annotate({ identifier: "CreateContainerVersionResponse" });
@@ -5398,26 +5398,26 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
-          path: S.optional(S.String),
           name: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
           description: S.optional(S.String),
-          builtInVariable: S.optional(__S(8, __c1, 0)),
-          fingerprint: S.optional(S.String),
           zone: S.optional(__S(264, __c33, 0)),
-          container: S.optional(__S(777, __c97, 1)),
-          transformation: S.optional(__S(256, __c32, 0)),
-          folder: S.optional(__S(232, __c29, 0)),
-          trigger: S.optional(__S(208, __c26, 0)),
-          client: S.optional(__S(224, __c28, 0)),
-          tag: S.optional(__S(200, __c25, 0)),
-          containerVersionId: S.optional(S.String),
-          gtagConfig: S.optional(__S(240, __c30, 0)),
           deleted: S.optional(S.Boolean),
-          containerId: S.optional(S.String),
-          customTemplate: S.optional(__S(248, __c31, 0)),
           variable: S.optional(__S(216, __c27, 0)),
+          transformation: S.optional(__S(256, __c32, 0)),
+          containerVersionId: S.optional(S.String),
+          tagManagerUrl: S.optional(S.String),
+          customTemplate: S.optional(__S(248, __c31, 0)),
+          fingerprint: S.optional(S.String),
+          folder: S.optional(__S(232, __c29, 0)),
+          client: S.optional(__S(224, __c28, 0)),
+          accountId: S.optional(S.String),
+          container: S.optional(__S(777, __c97, 1)),
+          tag: S.optional(__S(200, __c25, 0)),
+          containerId: S.optional(S.String),
+          gtagConfig: S.optional(__S(240, __c30, 0)),
+          path: S.optional(S.String),
+          trigger: S.optional(__S(208, __c26, 0)),
+          builtInVariable: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "ContainerVersion" });
   }
@@ -5700,10 +5700,10 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(__S(200, __c25, 0)),
-          nextPageToken: S.optional(S.String),
-          variable: S.optional(__S(216, __c27, 0)),
           trigger: S.optional(__S(208, __c26, 0)),
+          variable: S.optional(__S(216, __c27, 0)),
+          nextPageToken: S.optional(S.String),
+          tag: S.optional(__S(200, __c25, 0)),
         }),
       ).annotate({ identifier: "FolderEntities" });
   }
@@ -5736,13 +5736,13 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.optional(S.String),
+          features: S.optional(__S(432, __c54, 0)),
           shareData: S.optional(S.Boolean),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          features: S.optional(__S(432, __c54, 0)),
           fingerprint: S.optional(S.String),
-          accountId: S.optional(S.String),
+          tagManagerUrl: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Account" });
   }
@@ -5784,13 +5784,13 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinationLinkId: S.optional(S.String),
-          destinationId: S.optional(S.String),
-          containerId: S.optional(S.String),
           fingerprint: S.optional(S.String),
+          containerId: S.optional(S.String),
+          name: S.optional(S.String),
           tagManagerUrl: S.optional(S.String),
           path: S.optional(S.String),
-          name: S.optional(S.String),
+          destinationLinkId: S.optional(S.String),
+          destinationId: S.optional(S.String),
           accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Destination" });
@@ -5817,8 +5817,8 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.String.pipe(T.Label()),
           containerVersionId: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5971,11 +5971,11 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workspaceId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          path: S.optional(S.String),
           name: S.optional(S.String),
           containerId: S.optional(S.String),
+          workspaceId: S.optional(S.String),
+          path: S.optional(S.String),
+          accountId: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "BuiltInVariable" });
@@ -5986,12 +5986,12 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           list: S.optional(S.suspend(() => __S(553, __c69, 1))),
-          isWeakReference: S.optional(S.Boolean),
-          map: S.optional(S.suspend(() => __S(553, __c69, 1))),
-          value: S.optional(S.String),
+          type: S.optional(S.String),
           key: S.optional(S.String),
+          value: S.optional(S.String),
+          map: S.optional(S.suspend(() => __S(553, __c69, 1))),
+          isWeakReference: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Parameter" });
     case 1:
@@ -6003,19 +6003,19 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parameter: S.optional(__S(553, __c69, 1)),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          fingerprint: S.optional(S.String),
-          type: S.optional(S.String),
-          clientId: S.optional(S.String),
           workspaceId: S.optional(S.String),
-          priority: S.optional(S.Number),
-          containerId: S.optional(S.String),
-          parentFolderId: S.optional(S.String),
-          notes: S.optional(S.String),
+          fingerprint: S.optional(S.String),
           tagManagerUrl: S.optional(S.String),
+          type: S.optional(S.String),
           accountId: S.optional(S.String),
+          containerId: S.optional(S.String),
+          name: S.optional(S.String),
+          notes: S.optional(S.String),
+          parentFolderId: S.optional(S.String),
+          parameter: S.optional(__S(553, __c69, 1)),
+          clientId: S.optional(S.String),
+          priority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Client" });
   }
@@ -6025,15 +6025,15 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workspaceId: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          path: S.optional(S.String),
-          name: S.optional(S.String),
-          accountId: S.optional(S.String),
-          fingerprint: S.optional(S.String),
-          folderId: S.optional(S.String),
-          containerId: S.optional(S.String),
           notes: S.optional(S.String),
+          tagManagerUrl: S.optional(S.String),
+          name: S.optional(S.String),
+          folderId: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          workspaceId: S.optional(S.String),
+          path: S.optional(S.String),
+          accountId: S.optional(S.String),
+          containerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Folder" });
   }
@@ -6043,15 +6043,15 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fingerprint: S.optional(S.String),
+          type: S.optional(S.String),
+          parameter: S.optional(__S(553, __c69, 1)),
+          workspaceId: S.optional(S.String),
+          gtagConfigId: S.optional(S.String),
           accountId: S.optional(S.String),
           containerId: S.optional(S.String),
-          path: S.optional(S.String),
-          gtagConfigId: S.optional(S.String),
-          fingerprint: S.optional(S.String),
           tagManagerUrl: S.optional(S.String),
-          type: S.optional(S.String),
-          workspaceId: S.optional(S.String),
-          parameter: S.optional(__S(553, __c69, 1)),
+          path: S.optional(S.String),
         }),
       ).annotate({ identifier: "GtagConfig" });
   }
@@ -6061,19 +6061,19 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consentType: S.optional(__S(552, __c69, 0)),
-          consentStatus: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TagConsentSetting" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           stopOnSetupFailure: S.optional(S.Boolean),
           tagName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetupTag" });
+    case 1:
+      return S.Array(__S(584, __c73, 0));
     case 2:
-      return S.Array(__S(585, __c73, 1));
+      return S.suspend(() =>
+        S.Struct({
+          consentStatus: S.optional(S.String),
+          consentType: S.optional(__S(552, __c69, 0)),
+        }),
+      ).annotate({ identifier: "TagConsentSetting" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6086,31 +6086,31 @@ function __c73(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          consentSettings: S.optional(__S(584, __c73, 0)),
-          accountId: S.optional(S.String),
-          notes: S.optional(S.String),
-          scheduleEndMs: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          scheduleStartMs: S.optional(S.String),
-          liveOnly: S.optional(S.Boolean),
-          tagId: S.optional(S.String),
-          setupTag: S.optional(__S(586, __c73, 2)),
-          workspaceId: S.optional(S.String),
-          firingTriggerId: S.optional(__S(656, __c82, 0)),
-          containerId: S.optional(S.String),
-          paused: S.optional(S.Boolean),
-          fingerprint: S.optional(S.String),
           monitoringMetadataTagNameKey: S.optional(S.String),
-          teardownTag: S.optional(__S(588, __c73, 4)),
-          path: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          blockingTriggerId: S.optional(__S(656, __c82, 0)),
-          monitoringMetadata: S.optional(__S(552, __c69, 0)),
-          priority: S.optional(__S(552, __c69, 0)),
+          scheduleStartMs: S.optional(S.String),
+          tagManagerUrl: S.optional(S.String),
           tagFiringOption: S.optional(S.String),
+          type: S.optional(S.String),
+          workspaceId: S.optional(S.String),
+          setupTag: S.optional(__S(585, __c73, 1)),
+          path: S.optional(S.String),
+          monitoringMetadata: S.optional(__S(552, __c69, 0)),
+          containerId: S.optional(S.String),
+          consentSettings: S.optional(__S(586, __c73, 2)),
+          scheduleEndMs: S.optional(S.String),
           parameter: S.optional(__S(553, __c69, 1)),
           parentFolderId: S.optional(S.String),
+          priority: S.optional(__S(552, __c69, 0)),
+          accountId: S.optional(S.String),
+          name: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          tagId: S.optional(S.String),
+          teardownTag: S.optional(__S(588, __c73, 4)),
+          notes: S.optional(S.String),
+          paused: S.optional(S.Boolean),
+          firingTriggerId: S.optional(__S(656, __c82, 0)),
+          liveOnly: S.optional(S.Boolean),
+          blockingTriggerId: S.optional(__S(656, __c82, 0)),
         }),
       ).annotate({ identifier: "Tag" });
   }
@@ -6120,29 +6120,29 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          isModified: S.optional(S.Boolean),
-          signature: S.optional(S.String),
-          owner: S.optional(S.String),
-          repository: S.optional(S.String),
           host: S.optional(S.String),
+          signature: S.optional(S.String),
           version: S.optional(S.String),
           templateDeveloperId: S.optional(S.String),
+          isModified: S.optional(S.Boolean),
           galleryTemplateId: S.optional(S.String),
+          repository: S.optional(S.String),
+          owner: S.optional(S.String),
         }),
       ).annotate({ identifier: "GalleryReference" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          templateData: S.optional(S.String),
           workspaceId: S.optional(S.String),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          templateData: S.optional(S.String),
-          templateId: S.optional(S.String),
-          galleryReference: S.optional(__S(592, __c74, 0)),
           fingerprint: S.optional(S.String),
-          accountId: S.optional(S.String),
+          templateId: S.optional(S.String),
           containerId: S.optional(S.String),
+          accountId: S.optional(S.String),
+          name: S.optional(S.String),
+          galleryReference: S.optional(__S(592, __c74, 0)),
+          tagManagerUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomTemplate" });
   }
@@ -6152,18 +6152,18 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fingerprint: S.optional(S.String),
-          path: S.optional(S.String),
-          name: S.optional(S.String),
           parameter: S.optional(__S(553, __c69, 1)),
-          workspaceId: S.optional(S.String),
+          transformationId: S.optional(S.String),
+          path: S.optional(S.String),
           containerId: S.optional(S.String),
           parentFolderId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          notes: S.optional(S.String),
-          transformationId: S.optional(S.String),
           type: S.optional(S.String),
+          accountId: S.optional(S.String),
+          workspaceId: S.optional(S.String),
           tagManagerUrl: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          notes: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Transformation" });
   }
@@ -6186,38 +6186,38 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalTimeMinMilliseconds: S.optional(__S(552, __c69, 0)),
+          uniqueTriggerId: S.optional(__S(552, __c69, 0)),
+          name: S.optional(S.String),
           maxTimerLengthSeconds: S.optional(__S(552, __c69, 0)),
+          horizontalScrollPercentageList: S.optional(__S(552, __c69, 0)),
+          fingerprint: S.optional(S.String),
+          selector: S.optional(__S(552, __c69, 0)),
+          intervalSeconds: S.optional(__S(552, __c69, 0)),
+          eventName: S.optional(__S(552, __c69, 0)),
+          parentFolderId: S.optional(S.String),
+          filter: S.optional(__S(609, __c76, 1)),
+          interval: S.optional(__S(552, __c69, 0)),
+          visiblePercentageMin: S.optional(__S(552, __c69, 0)),
+          notes: S.optional(S.String),
+          totalTimeMinMilliseconds: S.optional(__S(552, __c69, 0)),
+          visiblePercentageMax: S.optional(__S(552, __c69, 0)),
+          limit: S.optional(__S(552, __c69, 0)),
+          visibilitySelector: S.optional(__S(552, __c69, 0)),
+          type: S.optional(S.String),
+          verticalScrollPercentageList: S.optional(__S(552, __c69, 0)),
+          parameter: S.optional(__S(553, __c69, 1)),
+          waitForTags: S.optional(__S(552, __c69, 0)),
+          continuousTimeMinMilliseconds: S.optional(__S(552, __c69, 0)),
+          workspaceId: S.optional(S.String),
+          autoEventFilter: S.optional(__S(609, __c76, 1)),
+          accountId: S.optional(S.String),
+          triggerId: S.optional(S.String),
+          containerId: S.optional(S.String),
+          checkValidation: S.optional(__S(552, __c69, 0)),
+          customEventFilter: S.optional(__S(609, __c76, 1)),
           tagManagerUrl: S.optional(S.String),
           waitForTagsTimeout: S.optional(__S(552, __c69, 0)),
-          horizontalScrollPercentageList: S.optional(__S(552, __c69, 0)),
-          visiblePercentageMax: S.optional(__S(552, __c69, 0)),
-          accountId: S.optional(S.String),
-          continuousTimeMinMilliseconds: S.optional(__S(552, __c69, 0)),
-          parentFolderId: S.optional(S.String),
-          containerId: S.optional(S.String),
-          workspaceId: S.optional(S.String),
-          checkValidation: S.optional(__S(552, __c69, 0)),
-          intervalSeconds: S.optional(__S(552, __c69, 0)),
-          verticalScrollPercentageList: S.optional(__S(552, __c69, 0)),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          eventName: S.optional(__S(552, __c69, 0)),
-          triggerId: S.optional(S.String),
-          type: S.optional(S.String),
-          interval: S.optional(__S(552, __c69, 0)),
-          fingerprint: S.optional(S.String),
-          uniqueTriggerId: S.optional(__S(552, __c69, 0)),
-          visibilitySelector: S.optional(__S(552, __c69, 0)),
-          parameter: S.optional(__S(553, __c69, 1)),
-          selector: S.optional(__S(552, __c69, 0)),
-          limit: S.optional(__S(552, __c69, 0)),
-          notes: S.optional(S.String),
-          visiblePercentageMin: S.optional(__S(552, __c69, 0)),
-          customEventFilter: S.optional(__S(609, __c76, 1)),
-          waitForTags: S.optional(__S(552, __c69, 0)),
-          autoEventFilter: S.optional(__S(609, __c76, 1)),
-          filter: S.optional(__S(609, __c76, 1)),
         }),
       ).annotate({ identifier: "Trigger" });
   }
@@ -6227,35 +6227,35 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          convertFalseToValue: S.optional(__S(552, __c69, 0)),
-          convertTrueToValue: S.optional(__S(552, __c69, 0)),
-          convertUndefinedToValue: S.optional(__S(552, __c69, 0)),
-          convertNullToValue: S.optional(__S(552, __c69, 0)),
-          convertToNumber: S.optional(S.String),
           convertToBoolean: S.optional(S.Boolean),
+          convertFalseToValue: S.optional(__S(552, __c69, 0)),
+          convertNullToValue: S.optional(__S(552, __c69, 0)),
+          convertTrueToValue: S.optional(__S(552, __c69, 0)),
+          convertToNumber: S.optional(S.String),
+          convertUndefinedToValue: S.optional(__S(552, __c69, 0)),
           caseConversionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "VariableFormatValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          parameter: S.optional(__S(553, __c69, 1)),
-          variableId: S.optional(S.String),
-          parentFolderId: S.optional(S.String),
-          fingerprint: S.optional(S.String),
-          containerId: S.optional(S.String),
-          enablingTriggerId: S.optional(__S(656, __c82, 0)),
-          formatValue: S.optional(__S(624, __c78, 0)),
-          type: S.optional(S.String),
-          scheduleStartMs: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          disablingTriggerId: S.optional(__S(656, __c82, 0)),
-          path: S.optional(S.String),
           name: S.optional(S.String),
+          parentFolderId: S.optional(S.String),
+          containerId: S.optional(S.String),
+          type: S.optional(S.String),
           scheduleEndMs: S.optional(S.String),
-          accountId: S.optional(S.String),
           notes: S.optional(S.String),
+          accountId: S.optional(S.String),
+          variableId: S.optional(S.String),
+          scheduleStartMs: S.optional(S.String),
+          parameter: S.optional(__S(553, __c69, 1)),
+          formatValue: S.optional(__S(624, __c78, 0)),
+          disablingTriggerId: S.optional(__S(656, __c82, 0)),
+          enablingTriggerId: S.optional(__S(656, __c82, 0)),
+          tagManagerUrl: S.optional(S.String),
+          path: S.optional(S.String),
           workspaceId: S.optional(S.String),
+          fingerprint: S.optional(S.String),
         }),
       ).annotate({ identifier: "Variable" });
   }
@@ -6265,15 +6265,15 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(609, __c76, 1)),
-          customEvaluationTriggerId: S.optional(__S(656, __c82, 0)),
+          enable: S.optional(S.Boolean),
+          whitelistedTypeId: S.optional(__S(656, __c82, 0)),
         }),
-      ).annotate({ identifier: "ZoneBoundary" });
+      ).annotate({ identifier: "ZoneTypeRestriction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nickname: S.optional(S.String),
           publicId: S.optional(S.String),
+          nickname: S.optional(S.String),
         }),
       ).annotate({ identifier: "ZoneChildContainer" });
     case 2:
@@ -6281,25 +6281,25 @@ function __c79(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          enable: S.optional(S.Boolean),
-          whitelistedTypeId: S.optional(__S(656, __c82, 0)),
+          condition: S.optional(__S(609, __c76, 1)),
+          customEvaluationTriggerId: S.optional(__S(656, __c82, 0)),
         }),
-      ).annotate({ identifier: "ZoneTypeRestriction" });
+      ).annotate({ identifier: "ZoneBoundary" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          fingerprint: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          boundary: S.optional(__S(632, __c79, 0)),
-          accountId: S.optional(S.String),
-          workspaceId: S.optional(S.String),
-          containerId: S.optional(S.String),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          childContainer: S.optional(__S(634, __c79, 2)),
           zoneId: S.optional(S.String),
-          typeRestriction: S.optional(__S(635, __c79, 3)),
           notes: S.optional(S.String),
+          workspaceId: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          accountId: S.optional(S.String),
+          typeRestriction: S.optional(__S(632, __c79, 0)),
+          tagManagerUrl: S.optional(S.String),
+          childContainer: S.optional(__S(634, __c79, 2)),
+          boundary: S.optional(__S(635, __c79, 3)),
+          name: S.optional(S.String),
+          containerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Zone" });
   }
@@ -6315,17 +6315,17 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zone: S.optional(__S(636, __c79, 4)),
-          builtInVariable: S.optional(__S(544, __c68, 0)),
-          customTemplate: S.optional(__S(593, __c74, 1)),
-          folder: S.optional(__S(568, __c71, 0)),
-          gtagConfig: S.optional(__S(576, __c72, 0)),
           variable: S.optional(__S(625, __c78, 1)),
+          builtInVariable: S.optional(__S(544, __c68, 0)),
+          trigger: S.optional(__S(616, __c77, 0)),
           changeStatus: S.optional(S.String),
           transformation: S.optional(__S(600, __c75, 0)),
-          client: S.optional(__S(560, __c70, 0)),
-          trigger: S.optional(__S(616, __c77, 0)),
+          zone: S.optional(__S(636, __c79, 4)),
+          gtagConfig: S.optional(__S(576, __c72, 0)),
+          customTemplate: S.optional(__S(593, __c74, 1)),
           tag: S.optional(__S(589, __c73, 5)),
+          folder: S.optional(__S(568, __c71, 0)),
+          client: S.optional(__S(560, __c70, 0)),
         }),
       ).annotate({ identifier: "Entity" });
   }
@@ -6417,8 +6417,8 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workspaceChange: S.optional(__S(640, __c80, 0)),
           mergeConflict: S.optional(__S(705, __c88, 1)),
+          workspaceChange: S.optional(__S(640, __c80, 0)),
         }),
       ).annotate({ identifier: "GetWorkspaceStatusResponse" });
   }
@@ -6441,11 +6441,11 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          galleryRepository: S.optional(S.String.pipe(T.Query())),
           acknowledgePermissions: S.optional(S.Boolean.pipe(T.Query())),
+          galleryRepository: S.optional(S.String.pipe(T.Query())),
+          galleryOwner: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           gallerySha: S.optional(S.String.pipe(T.Query())),
-          galleryOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6477,19 +6477,19 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          containerVersionId: S.optional(S.String),
-          numTriggers: S.optional(S.String),
+          containerId: S.optional(S.String),
           numTransformations: S.optional(S.String),
-          numGtagConfigs: S.optional(S.String),
-          numTags: S.optional(S.String),
+          accountId: S.optional(S.String),
+          containerVersionId: S.optional(S.String),
           deleted: S.optional(S.Boolean),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          numClients: S.optional(S.String),
-          numCustomTemplates: S.optional(S.String),
-          accountId: S.optional(S.String),
           numVariables: S.optional(S.String),
-          containerId: S.optional(S.String),
+          name: S.optional(S.String),
+          numTriggers: S.optional(S.String),
+          numClients: S.optional(S.String),
+          numGtagConfigs: S.optional(S.String),
+          numCustomTemplates: S.optional(S.String),
+          numTags: S.optional(S.String),
           numZones: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerVersionHeader" });
@@ -6533,8 +6533,8 @@ function __c93(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(__S(745, __c93, 1)),
           nextPageToken: S.optional(S.String),
+          account: S.optional(__S(745, __c93, 1)),
         }),
       ).annotate({ identifier: "ListAccountsResponse" });
   }
@@ -6559,8 +6559,8 @@ function __c94(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          container: S.optional(__S(753, __c94, 1)),
           nextPageToken: S.optional(S.String),
+          container: S.optional(__S(753, __c94, 1)),
         }),
       ).annotate({ identifier: "ListContainersResponse" });
   }
@@ -6571,9 +6571,9 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allowUserPermissionFeatureUpdate: S.optional(S.Boolean.pipe(T.Query())),
-          path: S.String.pipe(T.Label()),
-          settingSource: S.optional(S.String.pipe(T.Query())),
           containerId: S.optional(S.String.pipe(T.Query())),
+          settingSource: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6595,38 +6595,38 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          supportUserPermissions: S.optional(S.Boolean),
-          supportEnvironments: S.optional(S.Boolean),
-          supportZones: S.optional(S.Boolean),
+          supportVersions: S.optional(S.Boolean),
+          supportWorkspaces: S.optional(S.Boolean),
+          supportGtagConfigs: S.optional(S.Boolean),
+          supportVariables: S.optional(S.Boolean),
+          supportTransformations: S.optional(S.Boolean),
+          supportTags: S.optional(S.Boolean),
           supportFolders: S.optional(S.Boolean),
+          supportZones: S.optional(S.Boolean),
           supportClients: S.optional(S.Boolean),
           supportBuiltInVariables: S.optional(S.Boolean),
-          supportVersions: S.optional(S.Boolean),
-          supportTags: S.optional(S.Boolean),
-          supportTransformations: S.optional(S.Boolean),
+          supportEnvironments: S.optional(S.Boolean),
+          supportUserPermissions: S.optional(S.Boolean),
           supportTemplates: S.optional(S.Boolean),
-          supportWorkspaces: S.optional(S.Boolean),
-          supportVariables: S.optional(S.Boolean),
-          supportGtagConfigs: S.optional(S.Boolean),
           supportTriggers: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ContainerFeatures" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          features: S.optional(__S(776, __c97, 0)),
-          accountId: S.optional(S.String),
-          notes: S.optional(S.String),
           fingerprint: S.optional(S.String),
-          tagManagerUrl: S.optional(S.String),
-          publicId: S.optional(S.String),
-          taggingServerUrls: S.optional(__S(656, __c82, 0)),
-          path: S.optional(S.String),
-          name: S.optional(S.String),
-          domainName: S.optional(__S(656, __c82, 0)),
           tagIds: S.optional(__S(656, __c82, 0)),
-          containerId: S.optional(S.String),
           usageContext: S.optional(__S(768, __c96, 0)),
+          accountId: S.optional(S.String),
+          name: S.optional(S.String),
+          notes: S.optional(S.String),
+          path: S.optional(S.String),
+          containerId: S.optional(S.String),
+          features: S.optional(__S(776, __c97, 0)),
+          taggingServerUrls: S.optional(__S(656, __c82, 0)),
+          domainName: S.optional(__S(656, __c82, 0)),
+          publicId: S.optional(S.String),
+          tagManagerUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "Container" });
   }
@@ -6650,8 +6650,8 @@ function __c98(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(__S(785, __c98, 1)),
           nextPageToken: S.optional(S.String),
+          destination: S.optional(__S(785, __c98, 1)),
         }),
       ).annotate({ identifier: "ListDestinationsResponse" });
   }
@@ -6687,9 +6687,9 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6740,8 +6740,8 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6753,8 +6753,8 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          builtInVariable: S.optional(__S(8, __c1, 0)),
           nextPageToken: S.optional(S.String),
+          builtInVariable: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "ListEnabledBuiltInVariablesResponse" });
   }
@@ -6777,8 +6777,8 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          client: S.optional(__S(224, __c28, 0)),
           nextPageToken: S.optional(S.String),
+          client: S.optional(__S(224, __c28, 0)),
         }),
       ).annotate({ identifier: "ListClientsResponse" });
   }
@@ -6788,8 +6788,8 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6801,8 +6801,8 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           folder: S.optional(__S(232, __c29, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFoldersResponse" });
   }
@@ -6825,8 +6825,8 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gtagConfig: S.optional(__S(240, __c30, 0)),
           nextPageToken: S.optional(S.String),
+          gtagConfig: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "ListGtagConfigResponse" });
   }
@@ -6836,8 +6836,8 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6849,8 +6849,8 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           tag: S.optional(__S(200, __c25, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTagsResponse" });
   }
@@ -6860,8 +6860,8 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6903,8 +6903,8 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6951,8 +6951,8 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6988,8 +6988,8 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          zone: S.optional(__S(264, __c33, 0)),
           nextPageToken: S.optional(S.String),
+          zone: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "ListZonesResponse" });
   }
@@ -6999,8 +6999,8 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7060,10 +7060,10 @@ function __c116(j: number): any {
         S.Extend(
           __S(568, __c71, 0),
           S.Struct({
-            path: S.String.pipe(T.Label()),
-            variableId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
-            tagId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
             triggerId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
+            variableId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
+            path: S.String.pipe(T.Label()),
+            tagId: S.optional(__S(656, __c82, 0).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7080,13 +7080,13 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          tagId: S.optional(S.String.pipe(T.Query())),
+          copyTermsOfService: S.optional(S.Boolean.pipe(T.Query())),
+          tagName: S.optional(S.String.pipe(T.Query())),
+          copyUsers: S.optional(S.Boolean.pipe(T.Query())),
+          copySettings: S.optional(S.Boolean.pipe(T.Query())),
           allowUserPermissionFeatureUpdate: S.optional(S.Boolean.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
-          tagName: S.optional(S.String.pipe(T.Query())),
-          copyTermsOfService: S.optional(S.Boolean.pipe(T.Query())),
-          copyUsers: S.optional(S.Boolean.pipe(T.Query())),
-          tagId: S.optional(S.String.pipe(T.Query())),
-          copySettings: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7114,9 +7114,9 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compilerError: S.optional(S.Boolean),
           containerVersion: S.optional(__S(272, __c34, 0)),
           syncStatus: S.optional(__S(280, __c35, 0)),
+          compilerError: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QuickPreviewResponse" });
   }
@@ -7145,21 +7145,21 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environmentId: S.optional(S.String),
-          workspaceId: S.optional(S.String),
-          enableDebug: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          authorizationTimestamp: S.optional(S.String),
-          path: S.optional(S.String),
-          name: S.optional(S.String),
-          containerId: S.optional(S.String),
-          containerVersionId: S.optional(S.String),
           accountId: S.optional(S.String),
-          url: S.optional(S.String),
-          description: S.optional(S.String),
+          containerId: S.optional(S.String),
+          type: S.optional(S.String),
           tagManagerUrl: S.optional(S.String),
-          fingerprint: S.optional(S.String),
+          url: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
           authorizationCode: S.optional(S.String),
+          path: S.optional(S.String),
+          containerVersionId: S.optional(S.String),
+          environmentId: S.optional(S.String),
+          enableDebug: S.optional(S.Boolean),
+          authorizationTimestamp: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          workspaceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Environment" });
   }
@@ -7169,8 +7169,8 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.String.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7182,8 +7182,8 @@ function __c121(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compilerError: S.optional(S.Boolean),
           containerVersion: S.optional(__S(272, __c34, 0)),
+          compilerError: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PublishContainerVersionResponse" });
   }
@@ -7232,8 +7232,8 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
+          type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7255,8 +7255,8 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
+          fingerprint: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7278,8 +7278,8 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.String.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7301,8 +7301,8 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.String.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7414,12 +7414,12 @@ function __c132(j: number): any {
         S.Struct({
           tagManagerUrl: S.optional(S.String),
           path: S.optional(S.String),
-          name: S.optional(S.String),
-          workspaceId: S.optional(S.String),
           description: S.optional(S.String),
           containerId: S.optional(S.String),
-          fingerprint: S.optional(S.String),
+          workspaceId: S.optional(S.String),
           accountId: S.optional(S.String),
+          fingerprint: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Workspace" });
   }
@@ -7429,8 +7429,8 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fingerprint: S.optional(S.String.pipe(T.Query())),
           path: S.String.pipe(T.Label()),
+          fingerprint: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7615,8 +7615,8 @@ function __c142(j: number): any {
         S.Extend(
           __S(272, __c34, 0),
           S.Struct({
-            fingerprint: S.optional(S.String.pipe(T.Query())),
             path: S.String.pipe(T.Label()),
+            fingerprint: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
