@@ -39,7 +39,6 @@ const ON_CALL: Record<string, string> = {
   azure: "an operation that needs a subscription, when the credentials have none",
   convex: "an API that needs a token or a deployment URL, when the credentials have none",
   daytona: "a toolbox call, when the credentials name no sandbox",
-  "daytona-v2": "a toolbox call, when the credentials name no sandbox",
   e2b: "an envd call with no sandbox connection, a volume call with no volume connection",
   s2: "a stream operation, when the credentials have no basin",
   unifi: "a console-hosted call with no console, from the call or a Console layer",

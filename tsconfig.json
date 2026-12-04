@@ -753,13 +753,6 @@
       "path": "./packages/daytona/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/daytona-v2/tsconfig.json"
-    },
-    { "path": "./packages/daytona-v2/tsconfig.test.json" },
-    {
-      "path": "./packages/daytona-v2/tsconfig.scripts.json"
-    },
-    {
       "path": "./packages/e2b/tsconfig.json"
     },
     {
