@@ -187,7 +187,8 @@
   },
   "dependencies": {
     "@distilled.cloud/aws4signer": "workspace:*",
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/upload": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:"
