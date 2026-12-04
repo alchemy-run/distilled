@@ -23,6 +23,11 @@ import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 
 const ERROR_MATCHERS_TRAIT = "com.gcp.protocols#errorMatchers";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
+// Media upload (see scripts/convert.ts): the op trait goes into `T.Http`,
+// the two members it adds bind to `T.Media()` and `T.MediaContentType()`.
+const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
+const MEDIA_TRAIT = "com.gcp.protocols#media";
+const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
 
 /** Discovery simple shapes → TS type / schema expression. */
 const SIMPLE_SHAPES: Record<string, readonly [string, string]> = {
@@ -63,14 +68,26 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
         )
       : code,
 
+  // A media upload's file is core's `RawBody` (bytes, a string, a Blob or a
+  // stream), and its content type a plain string; GcpProtocol reads both.
+  extraBindings: [
+    { trait: MEDIA_TRAIT, binding: "media", pipe: "T.Media()", tsType: "RawBody" },
+    { trait: MEDIA_CONTENT_TYPE_TRAIT, binding: "mediaContentType", pipe: "T.MediaContentType()" },
+  ],
+  memberSchema: (m) => (m.binding === "media" ? "RawBody" : undefined),
+
   // Each Google service has its own host: bake `rootUrl + servicePath` from
-  // the model metadata into the op's Http trait (read by GcpProtocol).
-  structPipes: ({ httpTrait }) =>
+  // the model metadata into the op's Http trait (read by GcpProtocol), and
+  // the upload URL of a method that takes a file.
+  structPipes: ({ httpTrait, opTraits }) =>
     httpTrait
       ? [
           `T.Http(${JSON.stringify({
             ...(httpTrait as Record<string, unknown>),
             baseUrl: metadata.baseUrl ?? "",
+            ...(opTraits?.[MEDIA_UPLOAD_TRAIT] !== undefined
+              ? { media: opTraits[MEDIA_UPLOAD_TRAIT] }
+              : {}),
           })})`,
         ]
       : [],

@@ -9,7 +9,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@distilled.cloud/core/*": ["../core/src/*"]
+      "@distilled.cloud/core/*": ["../core/src/*"],
+      "@distilled.cloud/upload": ["../upload/src/index.ts"]
     }
   }
 }
