@@ -14,6 +14,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -44,7 +45,8 @@ const isStage = (value: string): value is Stage => value === "v1" || value === "
 
 /**
  * Check `config`: fails with `ConfigError` for a stage other than `"v1"` or
- * `"stage"`, and normalizes trailing slashes on `apiBaseUrl`. For a
+ * `"stage"` or an `apiBaseUrl` that is not an http(s) origin, and normalizes
+ * `apiBaseUrl` to its origin. For a
  * `Credentials` layer written by hand.
  */
 export const check = (config: {
@@ -60,10 +62,12 @@ export const check = (config: {
       }),
     );
   }
+  const apiBaseUrl = originFromConfig("Shotstack apiBaseUrl", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   const normalized: Config = {
     apiKey: config.apiKey,
     stage: config.stage,
-    apiBaseUrl: config.apiBaseUrl.replace(/\/+$/, ""),
+    apiBaseUrl,
   };
   return Effect.succeed(normalized as Checked<Config>);
 };
