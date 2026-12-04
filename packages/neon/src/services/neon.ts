@@ -183,7 +183,8 @@ export type OperationAction =
   | "finalize_migration"
   | "mark_migration_prepared"
   | "update_catalog"
-  | "epc_sync";
+  | "epc_sync"
+  | "epc_endpoint_intent";
 /** Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without executing. */
 export type OperationStatus =
   | "scheduling"
@@ -1733,7 +1734,7 @@ export interface NeonAuthEmailAndPasswordConfig {
   send_verification_email_on_sign_up: boolean;
   /** Whether to send a verification email when users sign in */
   send_verification_email_on_sign_in: boolean;
-  /** Whether to disable new user sign ups */
+  /** Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in for an email with no account returns the same response as for a known account but sends no OTP, so the subsequent verification fails with `INVALID_OTP`. Existing users are unaffected. */
   disable_sign_up: boolean;
   /** Whether all of a user's sessions are revoked when their password is reset */
   revoke_sessions_on_password_reset: boolean;
@@ -1905,14 +1906,15 @@ export type NeonAuthWebhookConfigEnabledEventsItem =
   | "organization.invitation.created"
   | "organization.invitation.accepted"
   | "phone_number.verified";
-/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
 export type NeonAuthWebhookConfigEnabledEventsList = Array<NeonAuthWebhookConfigEnabledEventsItem>;
+/** Webhook configuration for Neon Auth. Each delivery is an HTTPS POST carrying the headers `Neon-Better-Auth-Signature`, `Neon-Better-Auth-Signature-Kid`, `Neon-Better-Auth-Timestamp`, `Neon-Better-Auth-Event-Type`, `Neon-Better-Auth-Event-Id` and `Neon-Better-Auth-Delivery-Attempt`. The `X-Neon-*` headers (`X-Neon-Signature`, `X-Neon-Signature-Kid`, and so on) carry identical values and are deprecated. The signature is an Ed25519 (`EdDSA`) detached JWS (`<header>..<signature>`) over `<timestamp>.<base64url(body)>`, where `<timestamp>` is the `Neon-Better-Auth-Timestamp` value (Unix milliseconds) and `body` is the raw request body. Verify it with the key whose `kid` matches `Neon-Better-Auth-Signature-Kid` from `<auth base URL>/.well-known/jwks.json`. */
 export interface NeonAuthWebhookConfig {
   /** Whether the webhook is active. */
   enabled: boolean;
-  /** Destination URL that receives webhook event payloads. */
+  /** Destination URL that receives webhook event payloads. Must use `https://` and a public hostname: `localhost`, IP-address literals, hostnames that resolve to private or link-local addresses, URLs with embedded credentials, and Neon-hosted domains are rejected. The one exception under the Neon domains is a Neon Functions invocation URL (`https://br-<branch_id>-<slug>.compute.c-<N>.<region>.aws.neon.tech/...`), which is accepted. */
   webhook_url?: string | undefined;
-  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
   enabled_events?: NeonAuthWebhookConfigEnabledEventsList | undefined;
   /** Maximum time, in seconds, to wait for a response from the webhook endpoint. */
   timeout_seconds?: number | undefined;
@@ -2867,7 +2869,7 @@ export interface UpdateNeonAuthEmailAndPasswordConfigRequest {
   send_verification_email_on_sign_up?: boolean | undefined;
   /** Whether to send a verification email when a user with an unverified email signs in. */
   send_verification_email_on_sign_in?: boolean | undefined;
-  /** Whether to disable new user sign ups. When omitted, the current setting is not changed. */
+  /** Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in for an email with no account returns the same response as for a known account but sends no OTP, so the subsequent verification fails with `INVALID_OTP`. Existing users are unaffected. When omitted, the current setting is not changed. */
   disable_sign_up?: boolean | undefined;
   /** Whether all of a user's sessions are revoked when their password is reset. When omitted, the current setting is not changed. */
   revoke_sessions_on_password_reset?: boolean | undefined;
@@ -2963,7 +2965,7 @@ export type UpdateNeonAuthWebhookConfigRequestEnabledEventsItem =
   | "organization.invitation.created"
   | "organization.invitation.accepted"
   | "phone_number.verified";
-/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
 export type UpdateNeonAuthWebhookConfigRequestEnabledEventsList = Array<
   UpdateNeonAuthWebhookConfigRequestEnabledEventsItem | (string & {})
 >;
@@ -2974,9 +2976,9 @@ export interface UpdateNeonAuthWebhookConfigRequest {
   branch_id: string;
   /** Whether the webhook is active. */
   enabled: boolean;
-  /** Destination URL that receives webhook event payloads. */
+  /** Destination URL that receives webhook event payloads. Must use `https://` and a public hostname: `localhost`, IP-address literals, hostnames that resolve to private or link-local addresses, URLs with embedded credentials, and Neon-hosted domains are rejected. The one exception under the Neon domains is a Neon Functions invocation URL (`https://br-<branch_id>-<slug>.compute.c-<N>.<region>.aws.neon.tech/...`), which is accepted. */
   webhook_url?: string | undefined;
-  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
   enabled_events?: UpdateNeonAuthWebhookConfigRequestEnabledEventsList | undefined;
   /** Maximum time, in seconds, to wait for a response from the webhook endpoint. */
   timeout_seconds?: number | undefined;

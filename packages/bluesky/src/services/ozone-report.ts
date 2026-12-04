@@ -28,7 +28,6 @@ const TELEMETRY = {
 export class AlreadyAssigned
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<AlreadyAssigned>()("AlreadyAssigned", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -40,7 +39,6 @@ export class AlreadyAssigned
 export class AlreadyInTargetQueue
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<AlreadyInTargetQueue>()("AlreadyInTargetQueue", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -52,7 +50,6 @@ export class AlreadyInTargetQueue
 export class AlreadyInTargetState
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<AlreadyInTargetState>()("AlreadyInTargetState", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -64,7 +61,6 @@ export class AlreadyInTargetState
 export class InvalidAssignment
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<InvalidAssignment>()("InvalidAssignment", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -76,7 +72,6 @@ export class InvalidAssignment
 export class InvalidStateTransition
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<InvalidStateTransition>()("InvalidStateTransition", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -88,7 +83,6 @@ export class InvalidStateTransition
 export class QueueDisabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<QueueDisabled>()("QueueDisabled", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -100,7 +94,6 @@ export class QueueDisabled
 export class QueueNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<QueueNotFound>()("QueueNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -112,7 +105,6 @@ export class QueueNotFound
 export class ReportClosed
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ReportClosed>()("ReportClosed", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -124,7 +116,6 @@ export class ReportClosed
 export class ReportNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ReportNotFound>()("ReportNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -136,7 +127,6 @@ export class ReportNotFound
 export class XrpcNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<XrpcNotFound>()("XrpcNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),

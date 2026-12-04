@@ -117,7 +117,7 @@ jobs:
           install: true
           require-lockfile: true
 
-      # Builds and packs core, aws4signer, s3, aws, cloudflare and prisma, then
+      # Builds and packs core, aws4signer, upload, s3, aws, cloudflare and prisma, then
       # bundles a program that triggers every lazy import() of the published
       # SDKs with esbuild, rolldown, Vite, webpack and wrangler's settings, and
       # runs each bundle (benches/bundlers). No network.

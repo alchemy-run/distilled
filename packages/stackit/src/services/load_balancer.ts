@@ -194,6 +194,8 @@ export interface TlsConfig {
 }
 /** Options for the HTTP health checking. */
 export interface HttpHealthChecks {
+  /** If true, each HTTP health check probe opens a new TCP connection instead of reusing an existing one. Defaults to false (connections are reused across consecutive probes). */
+  disableConnectionReuse?: boolean | undefined;
   /** List of HTTP status codes that indicate a healthy response */
   okStatuses?: HttpHealthChecksOkStatusesList | undefined;
   /** Path to send the health check request to */
@@ -1152,6 +1154,7 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          disableConnectionReuse: S.optional(S.Boolean),
           okStatuses: S.optional(__S(416, __c13, 0)),
           path: S.optional(S.String),
           tls: S.optional(__S(417, __c13, 1)),

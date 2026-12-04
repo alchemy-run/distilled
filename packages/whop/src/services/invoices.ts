@@ -169,6 +169,29 @@ export interface CheckoutSessionPaymentMethodConfiguration {
   include_platform_defaults: boolean;
 }
 export type InvoiceQuoteInvoiceIdsList = Array<string>;
+export interface InvoiceQuote {
+  /** When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted. */
+  accepted_at: string | null;
+  /** How much of the quote its paid invoices in `invoice_ids` cover, before tax. */
+  amount_paid: Money;
+  /** How much of the quote is not yet billed: its line items before tax, minus every invoice in `invoice_ids`. */
+  amount_remaining: Money;
+  /** How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit. */
+  deposit_amount: Money | null;
+  /** The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none. */
+  deposit_percentage: number | null;
+  invoice_ids: InvoiceQuoteInvoiceIdsList;
+  /** Where the customer pays the next unpaid invoice in `invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid. */
+  payment_url: string | null;
+  /** When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. */
+  sent_at: string;
+  /** A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission. */
+  signature_url: string | null;
+  /** The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission. */
+  signer_email: string | null;
+  /** The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission. */
+  signer_name: string | null;
+}
 export type InvoiceRecipientEmailsList = Array<string>;
 /** The `collection_method` a draft's scheduled send applies when it fires. `null` when the draft has no scheduled send or it was scheduled without one, and once the invoice is issued. */
 export type InvoiceScheduledCollectionMethod = "charge_automatically" | "send_invoice";
@@ -220,27 +243,8 @@ export interface Invoice {
   /** The payment methods the customer can choose from when paying through the invoice's checkout link. It takes precedence over the invoice's variants and the account. `null` when the invoice uses its variants' payment methods. */
   payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
   payment_method_id: string | null;
-  /** When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted. */
-  quote_accepted_at: string | null;
-  /** How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote. */
-  quote_amount_paid: Money | null;
-  /** How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote. */
-  quote_amount_remaining: Money | null;
-  /** How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit. */
-  quote_deposit_amount: Money | null;
-  /** The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none. */
-  quote_deposit_percentage: number | null;
-  quote_invoice_ids: InvoiceQuoteInvoiceIdsList;
-  /** Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid. */
-  quote_payment_url: string | null;
-  /** When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. `null` when the invoice was never sent as a quote. */
-  quote_sent_at: string | null;
-  /** A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission. */
-  quote_signature_url: string | null;
-  /** The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission. */
-  quote_signer_email: string | null;
-  /** The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission. */
-  quote_signer_name: string | null;
+  /** The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit. */
+  quote: InvoiceQuote | null;
   recipient_emails: InvoiceRecipientEmailsList;
   /** When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible. */
   scheduled_charge_at: string | null;
@@ -657,6 +661,13 @@ export interface MarkInvoiceUncollectibleRequest {
 }
 /** How the subscription this invoice starts collects each renewal. `charge_automatically` charges the payment method that paid the invoice each period: the draft's `payment_method_id`, or the one the customer pays the invoice link with. `send_invoice` issues a numbered invoice each period, due on the renewal date and emailed with its payment link to the latest invoice's `recipient_emails`, so it needs at least one recipient and isn't available for invoices billed to a business. Defaults to `charge_automatically`. Only for a draft with a recurring item. A scheduled send applies it when it fires (see `scheduled_collection_method`). */
 export type SendInvoiceRequestCollectionMethod = "charge_automatically" | "send_invoice";
+/** The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit. */
+export interface SendInvoiceRequestQuote {
+  /** A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `deposit_percentage`. */
+  deposit_amount?: number | null | undefined;
+  /** The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. */
+  deposit_percentage?: number | null | undefined;
+}
 /** How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`. */
 export type SendInvoiceRequestSendAs = "invoice" | "quote";
 export interface SendInvoiceRequest {
@@ -668,10 +679,8 @@ export interface SendInvoiceRequest {
   collection_method?: SendInvoiceRequestCollectionMethod | (string & {}) | null | undefined;
   /** A note to the customer in the quote email. It is not stored. Only with `send_as` set to `quote`. Defaults to "Please review and accept this quote" when it is blank or left out. */
   message?: string | null | undefined;
-  /** A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`. */
-  quote_deposit_amount?: number | null | undefined;
-  /** The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`. */
-  quote_deposit_percentage?: number | null | undefined;
+  /** The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit. */
+  quote?: SendInvoiceRequestQuote | null | undefined;
   /** How to send the draft. `invoice` issues it and emails it to be paid. `quote` emails it as a quote and keeps it a draft. Defaults to `invoice`. */
   send_as?: SendInvoiceRequestSendAs | (string & {}) | undefined;
   /** When to send the draft, as an ISO 8601 timestamp in the future. Omit to send now. */
@@ -768,7 +777,7 @@ export const chargeInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ChargeInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -786,7 +795,7 @@ export const createInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<CreateInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -840,7 +849,7 @@ export const getInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -858,7 +867,7 @@ export const issueInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<IssueInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -936,7 +945,7 @@ export const markInvoiceUncollectible: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<MarkInvoiceUncollectibleRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -953,8 +962,8 @@ export const sendInvoice: API.OperationMethod<
   SendInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<SendInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  input: __S(65, __c4, 1) as any as S.Schema<SendInvoiceRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -972,7 +981,7 @@ export const unscheduleInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<UnscheduleInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -990,7 +999,7 @@ export const updateInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1008,7 +1017,7 @@ export const voidInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<VoidInvoiceRequest>,
-  output: __S(167, __c10, 7) as any as S.Schema<Invoice>,
+  output: __S(168, __c10, 8) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1062,7 +1071,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/invoices", code: 200 })),
       ).annotate({ identifier: "ListInvoicesRequest" });
     case 1:
-      return S.Array(__S(167, __c10, 7));
+      return S.Array(__S(168, __c10, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1167,12 +1176,18 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          deposit_amount: S.optional(S.NullOr(S.Number)),
+          deposit_percentage: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "SendInvoiceRequestQuote" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           charge_at: S.optional(S.NullOr(S.String)),
           collection_method: S.optional(S.NullOr(S.String)),
           message: S.optional(S.NullOr(S.String)),
-          quote_deposit_amount: S.optional(S.NullOr(S.Number)),
-          quote_deposit_percentage: S.optional(S.NullOr(S.Number)),
+          quote: S.optional(S.NullOr(__S(64, __c4, 0))),
           send_as: S.optional(S.String),
           send_at: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
@@ -1314,6 +1329,22 @@ function __c10(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          accepted_at: S.NullOr(S.String),
+          amount_paid: __S(161, __c10, 1),
+          amount_remaining: __S(161, __c10, 1),
+          deposit_amount: S.NullOr(__S(161, __c10, 1)),
+          deposit_percentage: S.NullOr(S.Number),
+          invoice_ids: __S(144, __c9, 0),
+          payment_url: S.NullOr(S.String),
+          sent_at: S.String,
+          signature_url: S.NullOr(S.String),
+          signer_email: S.NullOr(S.String),
+          signer_name: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "InvoiceQuote" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           account: __S(160, __c10, 0),
           account_id: S.String,
           amount_due: __S(161, __c10, 1),
@@ -1342,17 +1373,7 @@ function __c10(j: number): any {
           paid_at: S.NullOr(S.String),
           payment_method_configuration: S.NullOr(__S(166, __c10, 6)),
           payment_method_id: S.NullOr(S.String),
-          quote_accepted_at: S.NullOr(S.String),
-          quote_amount_paid: S.NullOr(__S(161, __c10, 1)),
-          quote_amount_remaining: S.NullOr(__S(161, __c10, 1)),
-          quote_deposit_amount: S.NullOr(__S(161, __c10, 1)),
-          quote_deposit_percentage: S.NullOr(S.Number),
-          quote_invoice_ids: __S(144, __c9, 0),
-          quote_payment_url: S.NullOr(S.String),
-          quote_sent_at: S.NullOr(S.String),
-          quote_signature_url: S.NullOr(S.String),
-          quote_signer_email: S.NullOr(S.String),
-          quote_signer_name: S.NullOr(S.String),
+          quote: S.NullOr(__S(167, __c10, 7)),
           recipient_emails: __S(144, __c9, 0),
           scheduled_charge_at: S.NullOr(S.String),
           scheduled_collection_method: S.NullOr(S.String),

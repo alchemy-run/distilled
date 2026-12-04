@@ -678,3 +678,38 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-tiktok-business.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/linkedin/specs/spec-mirror-linkedin"]
+	path = packages/linkedin/specs/spec-mirror-linkedin
+	url = https://github.com/distilled-mirror/spec-mirror-linkedin.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/wechat/specs/spec-mirror-wechat-official-account"]
+	path = packages/wechat/specs/spec-mirror-wechat-official-account
+	url = https://github.com/distilled-mirror/spec-mirror-wechat-official-account.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/line/specs/spec-mirror-line"]
+	path = packages/line/specs/spec-mirror-line
+	url = https://github.com/distilled-mirror/spec-mirror-line.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/n8n/specs/spec-mirror-n8n"]
+	path = packages/n8n/specs/spec-mirror-n8n
+	url = https://github.com/distilled-mirror/spec-mirror-n8n.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/verified/specs/spec-mirror-verified"]
+	path = packages/verified/specs/spec-mirror-verified
+	url = https://github.com/distilled-mirror/spec-mirror-verified.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/viber/specs/spec-mirror-viber"]
+	path = packages/viber/specs/spec-mirror-viber
+	url = https://github.com/distilled-mirror/spec-mirror-viber.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/snapchat/specs/spec-mirror-snapchat"]
+	path = packages/snapchat/specs/spec-mirror-snapchat
+	url = https://github.com/distilled-mirror/spec-mirror-snapchat.git
+	ignore = dirty
+	shallow = true

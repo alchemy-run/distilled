@@ -3672,6 +3672,266 @@ export interface CoreSearchPointInTimeReference {
 }
 /** Stats groups to associate with the search. Each group maintains a statistics aggregation for its associated searches. You can retrieve these stats using the indexes stats API. */
 export type AsynchronousSearchSearchRequestStatsList = Array<string>;
+export interface SearchPipelineCommonAgenticQueryTranslatorRequestProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  /** The ID of the agent to use for query translation. */
+  agent_id: string;
+}
+export interface SearchPipelineCommonRequestProcessorCase0 {
+  agentic_query_translator: SearchPipelineCommonAgenticQueryTranslatorRequestProcessor;
+}
+export interface SearchPipelineCommonFilterQueryRequestProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  query?: CommonQueryDslQueryContainer | undefined;
+}
+export interface SearchPipelineCommonRequestProcessorCase1 {
+  filter_query: SearchPipelineCommonFilterQueryRequestProcessor;
+}
+export type SearchPipelineCommonNeuralFieldMap = { [key: string]: string | undefined };
+export interface SearchPipelineCommonNeuralQueryEnricherRequestProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  default_model_id?: string | undefined;
+  neural_field_default_id?: SearchPipelineCommonNeuralFieldMap | undefined;
+}
+export interface SearchPipelineCommonRequestProcessorCase2 {
+  neural_query_enricher: SearchPipelineCommonNeuralQueryEnricherRequestProcessor;
+}
+export interface SearchPipelineCommonSearchScriptRequestProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  source: string;
+  lang?: string | undefined;
+}
+export interface SearchPipelineCommonRequestProcessorCase3 {
+  script: SearchPipelineCommonSearchScriptRequestProcessor;
+}
+export interface SearchPipelineCommonOversampleRequestProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  sample_factor: number;
+  content_prefix?: string | undefined;
+}
+export interface SearchPipelineCommonRequestProcessorCase4 {
+  oversample: SearchPipelineCommonOversampleRequestProcessor;
+}
+export type SearchPipelineCommonMLInferenceRequestProcessorInputMapItemMap = {
+  [key: string]: string | undefined;
+};
+export type SearchPipelineCommonMLInferenceRequestProcessorInputMapList =
+  Array<SearchPipelineCommonMLInferenceRequestProcessorInputMapItemMap>;
+export type SearchPipelineCommonMLInferenceRequestProcessorOutputMapItemMap = {
+  [key: string]: string | undefined;
+};
+export type SearchPipelineCommonMLInferenceRequestProcessorOutputMapList =
+  Array<SearchPipelineCommonMLInferenceRequestProcessorOutputMapItemMap>;
+export interface SearchPipelineCommonMLInferenceRequestProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  model_id: string;
+  function_name?: string | undefined;
+  model_config?: unknown | undefined;
+  model_input?: string | undefined;
+  input_map?: SearchPipelineCommonMLInferenceRequestProcessorInputMapList | undefined;
+  output_map?: SearchPipelineCommonMLInferenceRequestProcessorOutputMapList | undefined;
+}
+export interface SearchPipelineCommonRequestProcessorCase5 {
+  ml_inference: SearchPipelineCommonMLInferenceRequestProcessor;
+}
+export type SearchPipelineCommonRequestProcessor =
+  | SearchPipelineCommonRequestProcessorCase0
+  | SearchPipelineCommonRequestProcessorCase1
+  | SearchPipelineCommonRequestProcessorCase2
+  | SearchPipelineCommonRequestProcessorCase3
+  | SearchPipelineCommonRequestProcessorCase4
+  | SearchPipelineCommonRequestProcessorCase5;
+export type SearchPipelineCommonSearchPipelineStructureRequestProcessorsList =
+  Array<SearchPipelineCommonRequestProcessor>;
+export interface SearchPipelineCommonAgenticContextResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  /** Whether to include the agent's execution step summary in the response. Available for conversational agents only. */
+  agent_steps_summary?: boolean | undefined;
+  /** Whether to include the generated DSL query in the response. Available for both conversational and flow agents. */
+  dsl_query?: boolean | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase0 {
+  agentic_context: SearchPipelineCommonAgenticContextResponseProcessor;
+}
+export interface SearchPipelineCommonPersonalizeSearchRankingResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  campaign_arn: string;
+  recipe: string;
+  weight: number;
+  item_id_field?: string | undefined;
+  iam_role_arn?: string | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase1 {
+  personalize_search_ranking: SearchPipelineCommonPersonalizeSearchRankingResponseProcessor;
+}
+export type SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessorContextFieldListList =
+  Array<string>;
+export interface SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  model_id: string;
+  context_field_list: SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessorContextFieldListList;
+  system_prompt?: string | undefined;
+  user_instructions?: string | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase2 {
+  retrieval_augmented_generation: SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessor;
+}
+export interface SearchPipelineCommonRenameFieldResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  field: string;
+  target_field: string;
+}
+export interface SearchPipelineCommonResponseProcessorCase3 {
+  rename_field: SearchPipelineCommonRenameFieldResponseProcessor;
+}
+export interface SearchPipelineCommonMLOpenSearchReranker {
+  model_id: string;
+}
+export type SearchPipelineCommonRerankContextDocumentFieldsList = Array<string>;
+export interface SearchPipelineCommonRerankContext {
+  document_fields: SearchPipelineCommonRerankContextDocumentFieldsList;
+}
+export interface SearchPipelineCommonRerankResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  ml_opensearch?: SearchPipelineCommonMLOpenSearchReranker | undefined;
+  context?: SearchPipelineCommonRerankContext | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase4 {
+  rerank: SearchPipelineCommonRerankResponseProcessor;
+}
+export interface SearchPipelineCommonCollapseResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  field: string;
+  context_prefix?: string | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase5 {
+  collapse: SearchPipelineCommonCollapseResponseProcessor;
+}
+export interface SearchPipelineCommonTruncateHitsResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  target_size?: number | undefined;
+  context_prefix?: string | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase6 {
+  truncate_hits: SearchPipelineCommonTruncateHitsResponseProcessor;
+}
+export interface SearchPipelineCommonSortResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  field: string;
+  order?: string | undefined;
+  target_field?: string | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase7 {
+  sort: SearchPipelineCommonSortResponseProcessor;
+}
+export interface SearchPipelineCommonSplitResponseProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  field: string;
+  separator: string;
+  preserve_trailing?: boolean | undefined;
+  target_field?: string | undefined;
+}
+export interface SearchPipelineCommonResponseProcessorCase8 {
+  split: SearchPipelineCommonSplitResponseProcessor;
+}
+export type SearchPipelineCommonResponseProcessor =
+  | SearchPipelineCommonResponseProcessorCase0
+  | SearchPipelineCommonResponseProcessorCase1
+  | SearchPipelineCommonResponseProcessorCase2
+  | SearchPipelineCommonResponseProcessorCase3
+  | SearchPipelineCommonResponseProcessorCase4
+  | SearchPipelineCommonResponseProcessorCase5
+  | SearchPipelineCommonResponseProcessorCase6
+  | SearchPipelineCommonResponseProcessorCase7
+  | SearchPipelineCommonResponseProcessorCase8;
+export type SearchPipelineCommonSearchPipelineStructureResponseProcessorsList =
+  Array<SearchPipelineCommonResponseProcessor>;
+/** The score normalization technique. `z_score` is available since OpenSearch 3.0 and can only be combined with the `arithmetic_mean` combination technique. */
+export type SearchPipelineCommonScoreNormalizationTechnique = "l2" | "min_max" | "z_score";
+export interface SearchPipelineCommonScoreNormalization {
+  technique?: SearchPipelineCommonScoreNormalizationTechnique | (string & {}) | undefined;
+}
+export type SearchPipelineCommonScoreCombinationTechnique =
+  | "arithmetic_mean"
+  | "geometric_mean"
+  | "harmonic_mean";
+export type SearchPipelineCommonScoreCombinationParametersWeightsList = Array<number>;
+export interface SearchPipelineCommonScoreCombinationParameters {
+  weights?: SearchPipelineCommonScoreCombinationParametersWeightsList | undefined;
+}
+export interface SearchPipelineCommonScoreCombination {
+  technique?: SearchPipelineCommonScoreCombinationTechnique | (string & {}) | undefined;
+  parameters?: SearchPipelineCommonScoreCombinationParameters | undefined;
+}
+export interface SearchPipelineCommonNormalizationPhaseResultsProcessor {
+  tag?: string | undefined;
+  description?: string | undefined;
+  ignore_failure?: boolean | undefined;
+  normalization?: SearchPipelineCommonScoreNormalization | undefined;
+  combination?: SearchPipelineCommonScoreCombination | undefined;
+}
+export interface SearchPipelineCommonPhaseResultsProcessorCase0 {
+  normalization_processor: SearchPipelineCommonNormalizationPhaseResultsProcessor;
+}
+export type SearchPipelineCommonScoreRankerCombinationTechnique = "rrf";
+export interface SearchPipelineCommonScoreRankerCombination {
+  technique: SearchPipelineCommonScoreRankerCombinationTechnique | (string & {});
+  rank_constant?: number | undefined;
+}
+export interface SearchPipelineCommonScoreRankerPhaseResultsProcessor {
+  combination: SearchPipelineCommonScoreRankerCombination;
+}
+export interface SearchPipelineCommonPhaseResultsProcessorCase1 {
+  score_ranker_processor: SearchPipelineCommonScoreRankerPhaseResultsProcessor;
+}
+export type SearchPipelineCommonPhaseResultsProcessor =
+  | SearchPipelineCommonPhaseResultsProcessorCase0
+  | SearchPipelineCommonPhaseResultsProcessorCase1;
+export type SearchPipelineCommonSearchPipelineStructurePhaseResultsProcessorsList =
+  Array<SearchPipelineCommonPhaseResultsProcessor>;
+export interface SearchPipelineCommonSearchPipelineStructure {
+  description?: string | undefined;
+  version?: number | undefined;
+  request_processors?: SearchPipelineCommonSearchPipelineStructureRequestProcessorsList | undefined;
+  response_processors?:
+    | SearchPipelineCommonSearchPipelineStructureResponseProcessorsList
+    | undefined;
+  phase_results_processors?:
+    | SearchPipelineCommonSearchPipelineStructurePhaseResultsProcessorsList
+    | undefined;
+}
+/** A search pipeline specified either as the name of a stored pipeline or as an inline pipeline definition. */
+export type SearchPipelineCommonSearchPipelineRef =
+  | string
+  | SearchPipelineCommonSearchPipelineStructure;
 export interface AsynchronousSearchSearchRequest {
   /** The name of the index to be searched. Can be an individual name, a comma-separated list of indexes, or a wildcard expression of index names. */
   index?: string | undefined;
@@ -3737,6 +3997,10 @@ export interface AsynchronousSearchSearchRequest {
   pit?: CoreSearchPointInTimeReference | undefined;
   /** Stats groups to associate with the search. Each group maintains a statistics aggregation for its associated searches. You can retrieve these stats using the indexes stats API. */
   stats?: AsynchronousSearchSearchRequestStatsList | undefined;
+  /** The search pipeline to apply to the search. Asynchronous search applies only an inline pipeline definition; a stored pipeline name is accepted but ignored. */
+  search_pipeline?: SearchPipelineCommonSearchPipelineRef | undefined;
+  /** Enables or disables verbose mode for the search pipeline. Requires an inline `search_pipeline` definition. */
+  verbose_pipeline?: boolean | undefined;
 }
 export interface AsynchronousSearchStatsRequest {
   /** Whether to pretty-format the returned JSON response. */
@@ -7483,6 +7747,10 @@ export interface CommonAnalysisHyphenationDecompounderTokenFilter {
   word_list?: CommonAnalysisHyphenationDecompounderTokenFilterWordListList | undefined;
   word_list_path?: string | undefined;
   type: CommonAnalysisHyphenationDecompounderTokenFilterType;
+  /** If `true`, subwords that overlap with another subword are not emitted. */
+  no_overlapping_matches?: CommonStringifiedBoolean | undefined;
+  /** If `true`, subwords that are contained in a longer subword are not emitted. */
+  no_sub_matches?: CommonStringifiedBoolean | undefined;
 }
 export type CommonAnalysisKeepTypesTokenFilterType = "keep_types";
 export type CommonAnalysisKeepTypesMode = "exclude" | "include";
@@ -7757,7 +8025,7 @@ export type CommonAnalysisIcuTokenizerType = "icu_tokenizer";
 export interface CommonAnalysisIcuTokenizer {
   version?: string | undefined;
   type: CommonAnalysisIcuTokenizerType;
-  rule_files: string;
+  rule_files?: string | undefined;
 }
 export type CommonAnalysisIcuCollationTokenFilterType = "icu_collation";
 export type CommonAnalysisIcuCollationAlternate = "non-ignorable" | "shifted";
@@ -7945,7 +8213,7 @@ export type CommonAnalysisCharGroupTokenizerTokenizeOnCharsList = Array<string>;
 export interface CommonAnalysisCharGroupTokenizer {
   version?: string | undefined;
   type: CommonAnalysisCharGroupTokenizerType;
-  tokenize_on_chars: CommonAnalysisCharGroupTokenizerTokenizeOnCharsList;
+  tokenize_on_chars?: CommonAnalysisCharGroupTokenizerTokenizeOnCharsList | undefined;
   max_token_length?: number | undefined;
 }
 export type CommonAnalysisEdgeNGramTokenizerType = "edge_ngram";
@@ -7963,15 +8231,15 @@ export interface CommonAnalysisEdgeNGramTokenizer {
   version?: string | undefined;
   type: CommonAnalysisEdgeNGramTokenizerType;
   custom_token_chars?: string | undefined;
-  max_gram: number;
-  min_gram: number;
-  token_chars: CommonAnalysisEdgeNGramTokenizerTokenCharsList;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: CommonAnalysisEdgeNGramTokenizerTokenCharsList | undefined;
 }
 export type CommonAnalysisKeywordTokenizerType = "keyword";
 export interface CommonAnalysisKeywordTokenizer {
   version?: string | undefined;
   type: CommonAnalysisKeywordTokenizerType;
-  buffer_size: number;
+  buffer_size?: number | undefined;
 }
 export type CommonAnalysisLetterTokenizerType = "letter";
 export interface CommonAnalysisLetterTokenizer {
@@ -7991,9 +8259,9 @@ export interface CommonAnalysisNGramTokenizer {
   version?: string | undefined;
   type: CommonAnalysisNGramTokenizerType;
   custom_token_chars?: string | undefined;
-  max_gram: number;
-  min_gram: number;
-  token_chars: CommonAnalysisNGramTokenizerTokenCharsList;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: CommonAnalysisNGramTokenizerTokenCharsList | undefined;
 }
 export type CommonAnalysisNoriTokenizerType = "nori_tokenizer";
 export type CommonAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;
@@ -8009,11 +8277,11 @@ export type CommonAnalysisPathHierarchyTokenizerType = "path_hierarchy";
 export interface CommonAnalysisPathHierarchyTokenizer {
   version?: string | undefined;
   type: CommonAnalysisPathHierarchyTokenizerType;
-  buffer_size: CommonStringifiedInteger;
-  delimiter: string;
+  buffer_size?: CommonStringifiedInteger | undefined;
+  delimiter?: string | undefined;
   replacement?: string | undefined;
-  reverse: CommonStringifiedBoolean;
-  skip: CommonStringifiedInteger;
+  reverse?: CommonStringifiedBoolean | undefined;
+  skip?: CommonStringifiedInteger | undefined;
 }
 export type CommonAnalysisStandardTokenizerType = "standard";
 export interface CommonAnalysisStandardTokenizer {
@@ -8039,7 +8307,7 @@ export interface CommonAnalysisKuromojiTokenizer {
   version?: string | undefined;
   type: CommonAnalysisKuromojiTokenizerType;
   discard_punctuation?: boolean | undefined;
-  mode: CommonAnalysisKuromojiTokenizationMode | (string & {});
+  mode?: CommonAnalysisKuromojiTokenizationMode | (string & {}) | undefined;
   nbest_cost?: number | undefined;
   nbest_examples?: string | undefined;
   user_dictionary?: string | undefined;
@@ -9450,6 +9718,7 @@ export interface CommonMappingScaledFloatNumberProperty {
   null_value?: number | undefined;
   scaling_factor?: number | undefined;
 }
+export type CommonMappingSemanticPropertyType = "semantic";
 export type CommonMappingSemanticModelLanguageOption = "ENGLISH" | "MULTILINGUAL";
 export type CommonMappingSemanticModelType = "DENSE" | "SPARSE";
 /** Resolves the model to use for a semantic field from cluster settings instead of a hard-coded `model_id`. The `model_type` and `language_option` pair maps to the cluster setting `plugins.neural_search.model_selection.model_id.<model_type>.<language_option>` (lower-cased), whose value is the resolved model id. */
@@ -9457,7 +9726,6 @@ export interface CommonMappingSemanticModelSelection {
   language_option?: CommonMappingSemanticModelLanguageOption | (string & {}) | undefined;
   model_type?: CommonMappingSemanticModelType | (string & {}) | undefined;
 }
-export type CommonMappingSemanticPropertyType = "semantic";
 export type CommonMappingSemanticChunkingStrategyParametersMap = {
   [key: string]: unknown | undefined;
 };
@@ -9488,10 +9756,10 @@ export interface CommonMappingSemanticSparseEncodingConfig {
   prune_ratio?: number | undefined;
 }
 export interface CommonMappingSemanticProperty {
-  model_id?: string | undefined;
-  model_selection?: CommonMappingSemanticModelSelection | undefined;
   type: CommonMappingSemanticPropertyType;
   raw_field_type?: string | undefined;
+  model_id?: string | undefined;
+  model_selection?: CommonMappingSemanticModelSelection | undefined;
   search_model_id?: string | undefined;
   semantic_info_field_name?: string | undefined;
   chunking?: CommonMappingSemanticPropertyChunking | undefined;
@@ -21900,6 +22168,8 @@ export interface MlCreateConnectorRequest {
   parameters: MlCommonParameters;
   client_config?: MlCommonClientConfig | undefined;
   actions: MlCreateConnectorRequestActionsList;
+  /** An optional attribution tag identifying the plugin or client that created the connector (for example, `flow-framework`). Set at creation time only; ignored by the Update Connector API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlCreateConnectorResponse {
   connector_id?: string | undefined;
@@ -22609,6 +22879,8 @@ export interface MlCommonGetAgentResponse {
   last_updated_time?: number | undefined;
   /** Whether the agent is hidden. */
   is_hidden?: boolean | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the agent (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export type MlGetAgenticMemoryRequestType = "history" | "long-term" | "sessions" | "working";
 export interface MlGetAgenticMemoryRequest {
@@ -22767,6 +23039,8 @@ export interface MlCommonGetConnectorResponse {
   created_time?: number | undefined;
   /** The last updated time. */
   last_updated_time?: number | undefined;
+  /** An optional attribution tag identifying the plugin or client that created the connector (for example, `flow-framework`). */
+  provisioned_by?: string | undefined;
 }
 export interface MlGetControllerRequest {
   model_id: string;
@@ -22941,6 +23215,12 @@ export interface MlCommonModel {
   total_chunks?: number | undefined;
   /** Whether the model is hidden. */
   is_hidden?: boolean | undefined;
+  /** The model description. */
+  description?: string | undefined;
+  /** The ID of the connector used by a remote model. */
+  connector_id?: string | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the model (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlGetModelGroupRequest {
   model_group_id: string;
@@ -23497,6 +23777,8 @@ export interface MlRegisterAgentsRequest {
   app_type?: string | undefined;
   memory?: MlCommonMemory | undefined;
   llm?: MlCommonLLM | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the agent (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlRegisterAgentsResponse {
   agent_id?: string | undefined;
@@ -23528,6 +23810,8 @@ export interface MlRegisterModelRequest {
   function_name?: string | undefined;
   /** The connector ID. */
   connector_id?: string | undefined;
+  /** An optional attribution tag identifying the plugin or client that registered the model (for example, `flow-framework`). Recorded as a tag on ML Commons adoption metrics; not returned by the Stats API. */
+  provisioned_by?: string | undefined;
 }
 export interface MlRegisterModelResponse {
   status: string;
@@ -30627,262 +30911,6 @@ export interface SearchPipelineGetRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
-}
-export interface SearchPipelineCommonAgenticQueryTranslatorRequestProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  /** The ID of the agent to use for query translation. */
-  agent_id: string;
-}
-export interface SearchPipelineCommonRequestProcessorCase0 {
-  agentic_query_translator: SearchPipelineCommonAgenticQueryTranslatorRequestProcessor;
-}
-export interface SearchPipelineCommonFilterQueryRequestProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  query?: CommonQueryDslQueryContainer | undefined;
-}
-export interface SearchPipelineCommonRequestProcessorCase1 {
-  filter_query: SearchPipelineCommonFilterQueryRequestProcessor;
-}
-export type SearchPipelineCommonNeuralFieldMap = { [key: string]: string | undefined };
-export interface SearchPipelineCommonNeuralQueryEnricherRequestProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  default_model_id?: string | undefined;
-  neural_field_default_id?: SearchPipelineCommonNeuralFieldMap | undefined;
-}
-export interface SearchPipelineCommonRequestProcessorCase2 {
-  neural_query_enricher: SearchPipelineCommonNeuralQueryEnricherRequestProcessor;
-}
-export interface SearchPipelineCommonSearchScriptRequestProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  source: string;
-  lang?: string | undefined;
-}
-export interface SearchPipelineCommonRequestProcessorCase3 {
-  script: SearchPipelineCommonSearchScriptRequestProcessor;
-}
-export interface SearchPipelineCommonOversampleRequestProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  sample_factor: number;
-  content_prefix?: string | undefined;
-}
-export interface SearchPipelineCommonRequestProcessorCase4 {
-  oversample: SearchPipelineCommonOversampleRequestProcessor;
-}
-export type SearchPipelineCommonMLInferenceRequestProcessorInputMapItemMap = {
-  [key: string]: string | undefined;
-};
-export type SearchPipelineCommonMLInferenceRequestProcessorInputMapList =
-  Array<SearchPipelineCommonMLInferenceRequestProcessorInputMapItemMap>;
-export type SearchPipelineCommonMLInferenceRequestProcessorOutputMapItemMap = {
-  [key: string]: string | undefined;
-};
-export type SearchPipelineCommonMLInferenceRequestProcessorOutputMapList =
-  Array<SearchPipelineCommonMLInferenceRequestProcessorOutputMapItemMap>;
-export interface SearchPipelineCommonMLInferenceRequestProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  model_id: string;
-  function_name?: string | undefined;
-  model_config?: unknown | undefined;
-  model_input?: string | undefined;
-  input_map?: SearchPipelineCommonMLInferenceRequestProcessorInputMapList | undefined;
-  output_map?: SearchPipelineCommonMLInferenceRequestProcessorOutputMapList | undefined;
-}
-export interface SearchPipelineCommonRequestProcessorCase5 {
-  ml_inference: SearchPipelineCommonMLInferenceRequestProcessor;
-}
-export type SearchPipelineCommonRequestProcessor =
-  | SearchPipelineCommonRequestProcessorCase0
-  | SearchPipelineCommonRequestProcessorCase1
-  | SearchPipelineCommonRequestProcessorCase2
-  | SearchPipelineCommonRequestProcessorCase3
-  | SearchPipelineCommonRequestProcessorCase4
-  | SearchPipelineCommonRequestProcessorCase5;
-export type SearchPipelineCommonSearchPipelineStructureRequestProcessorsList =
-  Array<SearchPipelineCommonRequestProcessor>;
-export interface SearchPipelineCommonAgenticContextResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  /** Whether to include the agent's execution step summary in the response. Available for conversational agents only. */
-  agent_steps_summary?: boolean | undefined;
-  /** Whether to include the generated DSL query in the response. Available for both conversational and flow agents. */
-  dsl_query?: boolean | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase0 {
-  agentic_context: SearchPipelineCommonAgenticContextResponseProcessor;
-}
-export interface SearchPipelineCommonPersonalizeSearchRankingResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  campaign_arn: string;
-  recipe: string;
-  weight: number;
-  item_id_field?: string | undefined;
-  iam_role_arn?: string | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase1 {
-  personalize_search_ranking: SearchPipelineCommonPersonalizeSearchRankingResponseProcessor;
-}
-export type SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessorContextFieldListList =
-  Array<string>;
-export interface SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  model_id: string;
-  context_field_list: SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessorContextFieldListList;
-  system_prompt?: string | undefined;
-  user_instructions?: string | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase2 {
-  retrieval_augmented_generation: SearchPipelineCommonRetrievalAugmentedGenerationResponseProcessor;
-}
-export interface SearchPipelineCommonRenameFieldResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  field: string;
-  target_field: string;
-}
-export interface SearchPipelineCommonResponseProcessorCase3 {
-  rename_field: SearchPipelineCommonRenameFieldResponseProcessor;
-}
-export interface SearchPipelineCommonMLOpenSearchReranker {
-  model_id: string;
-}
-export type SearchPipelineCommonRerankContextDocumentFieldsList = Array<string>;
-export interface SearchPipelineCommonRerankContext {
-  document_fields: SearchPipelineCommonRerankContextDocumentFieldsList;
-}
-export interface SearchPipelineCommonRerankResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  ml_opensearch?: SearchPipelineCommonMLOpenSearchReranker | undefined;
-  context?: SearchPipelineCommonRerankContext | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase4 {
-  rerank: SearchPipelineCommonRerankResponseProcessor;
-}
-export interface SearchPipelineCommonCollapseResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  field: string;
-  context_prefix?: string | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase5 {
-  collapse: SearchPipelineCommonCollapseResponseProcessor;
-}
-export interface SearchPipelineCommonTruncateHitsResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  target_size?: number | undefined;
-  context_prefix?: string | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase6 {
-  truncate_hits: SearchPipelineCommonTruncateHitsResponseProcessor;
-}
-export interface SearchPipelineCommonSortResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  field: string;
-  order?: string | undefined;
-  target_field?: string | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase7 {
-  sort: SearchPipelineCommonSortResponseProcessor;
-}
-export interface SearchPipelineCommonSplitResponseProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  field: string;
-  separator: string;
-  preserve_trailing?: boolean | undefined;
-  target_field?: string | undefined;
-}
-export interface SearchPipelineCommonResponseProcessorCase8 {
-  split: SearchPipelineCommonSplitResponseProcessor;
-}
-export type SearchPipelineCommonResponseProcessor =
-  | SearchPipelineCommonResponseProcessorCase0
-  | SearchPipelineCommonResponseProcessorCase1
-  | SearchPipelineCommonResponseProcessorCase2
-  | SearchPipelineCommonResponseProcessorCase3
-  | SearchPipelineCommonResponseProcessorCase4
-  | SearchPipelineCommonResponseProcessorCase5
-  | SearchPipelineCommonResponseProcessorCase6
-  | SearchPipelineCommonResponseProcessorCase7
-  | SearchPipelineCommonResponseProcessorCase8;
-export type SearchPipelineCommonSearchPipelineStructureResponseProcessorsList =
-  Array<SearchPipelineCommonResponseProcessor>;
-/** The score normalization technique. `z_score` is available since OpenSearch 3.0 and can only be combined with the `arithmetic_mean` combination technique. */
-export type SearchPipelineCommonScoreNormalizationTechnique = "l2" | "min_max" | "z_score";
-export interface SearchPipelineCommonScoreNormalization {
-  technique?: SearchPipelineCommonScoreNormalizationTechnique | (string & {}) | undefined;
-}
-export type SearchPipelineCommonScoreCombinationTechnique =
-  | "arithmetic_mean"
-  | "geometric_mean"
-  | "harmonic_mean";
-export type SearchPipelineCommonScoreCombinationParametersWeightsList = Array<number>;
-export interface SearchPipelineCommonScoreCombinationParameters {
-  weights?: SearchPipelineCommonScoreCombinationParametersWeightsList | undefined;
-}
-export interface SearchPipelineCommonScoreCombination {
-  technique?: SearchPipelineCommonScoreCombinationTechnique | (string & {}) | undefined;
-  parameters?: SearchPipelineCommonScoreCombinationParameters | undefined;
-}
-export interface SearchPipelineCommonNormalizationPhaseResultsProcessor {
-  tag?: string | undefined;
-  description?: string | undefined;
-  ignore_failure?: boolean | undefined;
-  normalization?: SearchPipelineCommonScoreNormalization | undefined;
-  combination?: SearchPipelineCommonScoreCombination | undefined;
-}
-export interface SearchPipelineCommonPhaseResultsProcessorCase0 {
-  normalization_processor: SearchPipelineCommonNormalizationPhaseResultsProcessor;
-}
-export type SearchPipelineCommonScoreRankerCombinationTechnique = "rrf";
-export interface SearchPipelineCommonScoreRankerCombination {
-  technique: SearchPipelineCommonScoreRankerCombinationTechnique | (string & {});
-  rank_constant?: number | undefined;
-}
-export interface SearchPipelineCommonScoreRankerPhaseResultsProcessor {
-  combination: SearchPipelineCommonScoreRankerCombination;
-}
-export interface SearchPipelineCommonPhaseResultsProcessorCase1 {
-  score_ranker_processor: SearchPipelineCommonScoreRankerPhaseResultsProcessor;
-}
-export type SearchPipelineCommonPhaseResultsProcessor =
-  | SearchPipelineCommonPhaseResultsProcessorCase0
-  | SearchPipelineCommonPhaseResultsProcessorCase1;
-export type SearchPipelineCommonSearchPipelineStructurePhaseResultsProcessorsList =
-  Array<SearchPipelineCommonPhaseResultsProcessor>;
-export interface SearchPipelineCommonSearchPipelineStructure {
-  description?: string | undefined;
-  version?: number | undefined;
-  request_processors?: SearchPipelineCommonSearchPipelineStructureRequestProcessorsList | undefined;
-  response_processors?:
-    | SearchPipelineCommonSearchPipelineStructureResponseProcessorsList
-    | undefined;
-  phase_results_processors?:
-    | SearchPipelineCommonSearchPipelineStructurePhaseResultsProcessorsList
-    | undefined;
 }
 export type SearchPipelineCommonSearchPipelineMap = {
   [key: string]: SearchPipelineCommonSearchPipelineStructure | undefined;
@@ -41002,7 +41030,7 @@ export const knnTrainModel: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7392, __c231, 0) as any as S.Schema<KnnTrainModelRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<KnnTrainModelResponse>,
+  output: __S(7424, __c232, 0) as any as S.Schema<KnnTrainModelResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -41020,7 +41048,7 @@ export const knnTrainModelByModelId: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7456, __c233, 0) as any as S.Schema<KnnTrainModelByModelIdRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<KnnTrainModelByModelIdResponse>,
+  output: __S(7424, __c232, 0) as any as S.Schema<KnnTrainModelByModelIdResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -55965,7 +55993,7 @@ function __c231(j: number): any {
           description: S.optional(S.String),
           mode: S.optional(S.String),
           compression_level: S.optional(S.String),
-          method: S.optional(__S(7424, __c232, 0)),
+          method: S.optional(__S(7425, __c232, 1)),
           data_type: S.optional(S.String),
           space_type: S.optional(S.String),
           engine: S.optional(S.String),
@@ -55979,18 +56007,18 @@ function __c232(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          model_id: S.String,
+        }),
+      ).annotate({ identifier: "SearchPipelineCommonMLOpenSearchReranker" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           space_type: S.optional(S.String),
           engine: S.optional(S.String),
           parameters: S.optional(__S(9344, __c292, 0)),
         }),
       ).annotate({ identifier: "CommonMappingKnnVectorMethod" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          model_id: S.String,
-        }),
-      ).annotate({ identifier: "KnnTrainModelResponse" });
   }
 }
 function __c233(j: number): any {
@@ -56013,7 +56041,7 @@ function __c233(j: number): any {
           description: S.optional(S.String),
           mode: S.optional(S.String),
           compression_level: S.optional(S.String),
-          method: S.optional(__S(7424, __c232, 0)),
+          method: S.optional(__S(7425, __c232, 1)),
           data_type: S.optional(S.String),
           space_type: S.optional(S.String),
           engine: S.optional(S.String),
@@ -58197,6 +58225,7 @@ function __c313(j: number): any {
           parameters: __S(10050, __c314, 2),
           client_config: S.optional(__S(10016, __c313, 0)),
           actions: __S(10082, __c315, 2),
+          provisioned_by: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/connectors/_create", code: 200 })),
       ).annotate({ identifier: "MlCreateConnectorRequest" });
     case 2:
@@ -59061,6 +59090,7 @@ function __c349(j: number): any {
           created_time: S.optional(S.Number),
           last_updated_time: S.optional(S.Number),
           is_hidden: S.optional(S.Boolean),
+          provisioned_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlCommonGetAgentResponse" });
   }
@@ -59309,6 +59339,7 @@ function __c359(j: number): any {
           actions: S.optional(__S(10082, __c315, 2)),
           created_time: S.optional(S.Number),
           last_updated_time: S.optional(S.Number),
+          provisioned_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlCommonGetConnectorResponse" });
   }
@@ -59474,6 +59505,9 @@ function __c366(j: number): any {
           last_registered_time: S.optional(S.Number),
           total_chunks: S.optional(S.Number),
           is_hidden: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          connector_id: S.optional(S.String),
+          provisioned_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlCommonModel" });
   }
@@ -60089,6 +60123,7 @@ function __c391(j: number): any {
           app_type: S.optional(S.String),
           memory: S.optional(__S(11328, __c354, 0)),
           llm: S.optional(__S(12512, __c391, 0)),
+          provisioned_by: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/agents/_register", code: 200 })),
       ).annotate({ identifier: "MlRegisterAgentsRequest" });
     case 2:
@@ -60119,6 +60154,7 @@ function __c392(j: number): any {
           url: S.optional(S.String),
           function_name: S.optional(S.String),
           connector_id: S.optional(S.String),
+          provisioned_by: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/models/_register", code: 200 })),
       ).annotate({ identifier: "MlRegisterModelRequest" });
     case 1:
@@ -71661,6 +71697,8 @@ function __c739(j: number): any {
           stored_fields: S.optional(S.Unknown),
           pit: S.optional(__S(23791, __c743, 15)),
           stats: S.optional(__S(32, __c1, 0)),
+          search_pipeline: S.optional(S.Unknown),
+          verbose_pipeline: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_asynchronous_search", code: 200 })),
       ).annotate({ identifier: "AsynchronousSearchSearchRequest" });
   }

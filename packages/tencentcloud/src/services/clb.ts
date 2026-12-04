@@ -592,6 +592,8 @@ export interface CreateModelRequest {
   HealthCheckConfigs?: ServiceProviderHealthCheckConfigItemInputList | undefined;
   Capability?: string | undefined;
   EndpointPath?: string | undefined;
+  ConnectionType?: string | undefined;
+  IntranetSite?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -8207,6 +8209,8 @@ function __c98(j: number): any {
           HealthCheckConfigs: S.optional(__S(1569, __c98, 1)),
           Capability: S.optional(S.String),
           EndpointPath: S.optional(S.String),
+          ConnectionType: S.optional(S.String),
+          IntranetSite: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "clb", version: "2018-03-17", action: "CreateModel" })),
       ).annotate({ identifier: "CreateModelRequest" });

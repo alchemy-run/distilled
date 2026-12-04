@@ -214,7 +214,7 @@ export type CreateAdGroupRequestKeywordsList = Array<CreateAdGroupRequestKeyword
 /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
 export type CreateAdGroupRequestLanguagesList = Array<string>;
 /** The object that shows the ad group's ads. Required in a `physical` campaign. */
-export type CreateAdGroupRequestMedium = "blimp" | "billboard";
+export type CreateAdGroupRequestMedium = "billboard" | "screen" | "poster" | "bus" | "truck";
 export interface AdGroupGeoLocationsBodyCitiesItem {
   /** The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid. */
   key: string;
@@ -439,7 +439,7 @@ export interface AdGroupLearningProgress {
   progress_percent: number;
 }
 /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
-export type AdGroupMedium = "blimp" | "billboard";
+export type AdGroupMedium = "billboard" | "screen" | "poster" | "bus" | "truck" | "blimp";
 export interface AdGroupCity {
   /** The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid. */
   key: string;
@@ -824,7 +824,7 @@ export type UpdateAdGroupRequestKeywordsList = Array<UpdateAdGroupRequestKeyword
 /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
 export type UpdateAdGroupRequestLanguagesList = Array<string>;
 /** The object that shows the ad group's ads. Required in a `physical` campaign. */
-export type UpdateAdGroupRequestMedium = "blimp" | "billboard";
+export type UpdateAdGroupRequestMedium = "billboard" | "screen" | "poster" | "bus" | "truck";
 /** Initial status (default: `active`). */
 export type UpdateAdGroupRequestStatus = "active" | "paused";
 export interface UpdateAdGroupRequest {
@@ -980,7 +980,7 @@ export const listAdGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseAdGroupError = Conflict | WhopOpError;
-/** Pause an Ad Group Pauses delivery of an ad group. */
+/** Pause an Ad Group Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused. */
 export const pauseAdGroup: API.OperationMethod<
   PauseAdGroupRequest,
   AdGroup,
@@ -998,7 +998,7 @@ export const pauseAdGroup: API.OperationMethod<
 }));
 
 export type UnpauseAdGroupError = Conflict | WhopOpError;
-/** Unpause an Ad Group Resumes delivery of a paused ad group. */
+/** Unpause an Ad Group Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too. */
 export const unpauseAdGroup: API.OperationMethod<
   UnpauseAdGroupRequest,
   AdGroup,

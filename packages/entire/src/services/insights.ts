@@ -103,8 +103,16 @@ export interface RunnerUsage {
   run_created_at_lte: string;
 }
 export interface TrailMetricsReview {
-  /** Token count summed over the counters named by the field that holds this object. */
+  /** Sum of the four review token counters including cache reads. */
   tokens: number;
+  /** Input tokens not served from cache. */
+  fresh_input: number;
+  /** Input served from the prompt cache. */
+  cache_read: number;
+  /** Tokens written to the prompt cache across all TTLs. */
+  cache_write: number;
+  /** Output tokens. */
+  output: number;
 }
 /** Computation caveats for provisional (open or merged-not-yet-computed) Trail metrics, including malformed transcript lines skipped, counted once per session from its latest chosen checkpoint snapshot. Absent for stored merged metrics. */
 export type TrailMetricsNotesList = Array<string>;
@@ -141,14 +149,17 @@ export interface GetTrailActivitySummaryRequest {
 }
 /** Totals by raw phase name, sorted by name; always an array, empty when no phase rows match. */
 export type TrailActivitySummaryPhasesList = Array<PhaseUse>;
-export type TrailActivitySummaryDevelopment = TrailMetricsReview;
+export interface TrailActivitySummaryDevelopment {
+  /** Token count summed over the counters named by the field that holds this object. */
+  tokens: number;
+}
 export type TrailActivitySummaryReview = TrailMetricsReview;
 export interface TrailActivitySummary {
   /** Distinct Trails with at least one phase row, not the number of phases or all merged Trails. */
   trails_with_phases: number;
   /** Totals by raw phase name, sorted by name; always an array, empty when no phase rows match. */
   phases: TrailActivitySummaryPhasesList;
-  development?: TrailMetricsReview | undefined;
+  development?: TrailActivitySummaryDevelopment | undefined;
   review?: TrailMetricsReview | undefined;
 }
 export interface GetTrailBreakdownRequest {
@@ -355,7 +366,7 @@ export const getTrailActivitySummary: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetTrailActivitySummaryRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<TrailActivitySummary>,
+  output: __S(50, __c6, 2) as any as S.Schema<TrailActivitySummary>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -524,6 +535,10 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tokens: S.Number,
+          fresh_input: S.Number,
+          cache_read: S.Number,
+          cache_write: S.Number,
+          output: S.Number,
         }),
       ).annotate({ identifier: "TrailMetricsReview" });
   }
@@ -603,9 +618,15 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          tokens: S.Number,
+        }),
+      ).annotate({ identifier: "TrailActivitySummaryDevelopment" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           trails_with_phases: S.Number,
           phases: __S(25, __c3, 1),
-          development: S.optional(__S(26, __c3, 2)),
+          development: S.optional(__S(49, __c6, 1)),
           review: S.optional(__S(26, __c3, 2)),
         }),
       ).annotate({ identifier: "TrailActivitySummary" });

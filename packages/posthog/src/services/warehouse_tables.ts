@@ -90,6 +90,8 @@ export interface CreateWarehouseTableRequest {
   /** Per-format read options. The only one read today is `csv_allow_double_quotes` (boolean), for CSV files that quote fields with doubled quotes. */
   options?: CreateWarehouseTableRequestOptionsMap | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -108,6 +110,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -170,24 +174,6 @@ export interface TableOutput {
   /** The effective access level the user has for this object */
   user_access_level?: string | null | undefined;
 }
-/** Per-format read options. The only one read today is `csv_allow_double_quotes` (boolean), for CSV files that quote fields with doubled quotes. */
-export type CreateWarehouseTablesFileRequestOptionsMap = { [key: string]: unknown | undefined };
-export interface CreateWarehouseTablesFileRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** Whether the table is soft-deleted and hidden from queries. */
-  deleted?: boolean | null | undefined;
-  /** Name the table is queried by in HogQL. Must be unique within the project, and must start with a letter or underscore and contain only letters, numbers, and underscores. */
-  name?: string | undefined;
-  /** File format of the objects the pattern matches. Every matched file must share this format. * `CSV` - CSV * `CSVWithNames` - CSVWithNames * `Parquet` - Parquet * `JSONEachRow` - JSON * `Delta` - Delta * `DeltaS3Wrapper` - DeltaS3Wrapper */
-  format?: DataWarehouseTableFormatEnum | (string & {}) | undefined;
-  /** HTTPS URL of the files to read, with `*` matching any part of a path segment (e.g. `https://your-bucket.s3.amazonaws.com/orders/*.parquet`). All matched files are read as one table. Must point at a bucket you control, not at PostHog's own storage. */
-  url_pattern?: string | undefined;
-  credential?: CredentialInput | undefined;
-  /** Per-format read options. The only one read today is `csv_allow_double_quotes` (boolean), for CSV files that quote fields with doubled quotes. */
-  options?: CreateWarehouseTablesFileRequestOptionsMap | undefined;
-}
-export interface CreateWarehouseTablesFileResponse {}
 export interface GetWarehouseTableRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -400,31 +386,13 @@ export const createWarehouseTable: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<CreateWarehouseTableRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<TableOutput>,
+  output: __S(84, __c10, 4) as any as S.Schema<TableOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateWarehouseTable",
-}));
-
-export type CreateWarehouseTablesFileError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Create, Read, Update and Delete Warehouse Tables. */
-export const createWarehouseTablesFile: API.OperationMethod<
-  CreateWarehouseTablesFileRequest,
-  CreateWarehouseTablesFileResponse,
-  CreateWarehouseTablesFileError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateWarehouseTablesFileRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<CreateWarehouseTablesFileResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateWarehouseTablesFile",
 }));
 
 export type GetWarehouseTableError = Forbidden | NotFound | PosthogOpError;
@@ -435,8 +403,8 @@ export const getWarehouseTable: API.OperationMethod<
   GetWarehouseTableError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetWarehouseTableRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<TableOutput>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetWarehouseTableRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<TableOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -453,8 +421,8 @@ export const getWarehouseTablesHistoryTable: API.OperationMethod<
   GetWarehouseTablesHistoryTableError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetWarehouseTablesHistoryTableRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<TableHistoryTable>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetWarehouseTablesHistoryTableRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<TableHistoryTable>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -471,8 +439,8 @@ export const listWarehouseTables: API.OperationMethod<
   ListWarehouseTablesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListWarehouseTablesRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<PaginatedTableListOutput>,
+  input: __S(128, __c16, 0) as any as S.Schema<ListWarehouseTablesRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<PaginatedTableListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -489,8 +457,8 @@ export const updateWarehouseTable: API.OperationMethod<
   UpdateWarehouseTableError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<UpdateWarehouseTableRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<TableOutput>,
+  input: __S(136, __c17, 0) as any as S.Schema<UpdateWarehouseTableRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<TableOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -507,8 +475,8 @@ export const updateWarehouseTablesPartial: API.OperationMethod<
   UpdateWarehouseTablesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<UpdateWarehouseTablesPartialRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<TableOutput>,
+  input: __S(144, __c18, 0) as any as S.Schema<UpdateWarehouseTablesPartialRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<TableOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -526,11 +494,11 @@ export const warehouseTablesCopyAccessRulesToHistoryTableCreate: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    0,
-    __c0,
+    152,
+    __c19,
     0,
   ) as any as S.Schema<WarehouseTablesCopyAccessRulesToHistoryTableCreateRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<TableHistoryTable>,
+  output: __S(121, __c15, 1) as any as S.Schema<TableHistoryTable>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -547,8 +515,8 @@ export const warehouseTablesCreateFromFileCreate: API.OperationMethod<
   WarehouseTablesCreateFromFileCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<WarehouseTablesCreateFromFileCreateRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<TableOutput>,
+  input: __S(0, __c0, 0) as any as S.Schema<WarehouseTablesCreateFromFileCreateRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<TableOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -558,15 +526,15 @@ export const warehouseTablesCreateFromFileCreate: API.OperationMethod<
 }));
 
 export type WarehouseTablesCreateFromUploadCreateError = PosthogOpError;
-/** Create a warehouse table and FileUpload source from an uploaded file Turn a previously uploaded file into a warehouse table with a FileUpload source. The file already sits in PostHog's own bucket (see `upload_file`), so the table points straight at it for the initial direct read. The source imports it on its first sync. The read location is always derived from the caller's own team, so a client-supplied `upload_id` can only resolve inside that team's folder, and the table carries no credential (reads fall back to the node role, never a user-supplied key). For a team with object storage sources, the table also gets a file upload source. Its first sync imports the file and turns the same table row into a managed table. */
+/** Create a warehouse table and FileUpload source from an uploaded file Turn a previously uploaded file into a warehouse table with a FileUpload source. The file already sits in PostHog's own bucket (see `upload_file`), so the table points straight at it for the initial direct read. The source imports it on its first sync. The read location is always derived from the caller's own team, so a client-supplied `upload_id` can only resolve inside that team's folder, and the table carries no credential (reads fall back to the node role, never a user-supplied key). */
 export const warehouseTablesCreateFromUploadCreate: API.OperationMethod<
   WarehouseTablesCreateFromUploadCreateRequest,
   TableOutput,
   WarehouseTablesCreateFromUploadCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<WarehouseTablesCreateFromUploadCreateRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<TableOutput>,
+  input: __S(8, __c1, 0) as any as S.Schema<WarehouseTablesCreateFromUploadCreateRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<TableOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -583,8 +551,8 @@ export const warehouseTablesDestroy: API.OperationMethod<
   WarehouseTablesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<WarehouseTablesDestroyRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<WarehouseTablesDestroyResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<WarehouseTablesDestroyRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<WarehouseTablesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -606,7 +574,7 @@ export const warehouseTablesRefreshSchemaCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<WarehouseTablesRefreshSchemaCreateRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<WarehouseTablesRefreshSchemaCreateResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<WarehouseTablesRefreshSchemaCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -624,7 +592,7 @@ export const warehouseTablesReplaceFileCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<WarehouseTablesReplaceFileCreateRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<WarehouseTablesReplaceFileCreateResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<WarehouseTablesReplaceFileCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -642,7 +610,7 @@ export const warehouseTablesReplaceWithFileCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<WarehouseTablesReplaceWithFileCreateRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<WarehouseTablesReplaceWithFileCreateResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<WarehouseTablesReplaceWithFileCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -664,7 +632,7 @@ export const warehouseTablesUpdateSchemaCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<WarehouseTablesUpdateSchemaCreateRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<WarehouseTablesUpdateSchemaCreateResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<WarehouseTablesUpdateSchemaCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -698,23 +666,6 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/warehouse_tables/{id}/copy_access_rules_to_history_table/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "WarehouseTablesCopyAccessRulesToHistoryTableCreateRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
           notebook_cell: S.optional(S.String),
           file_format: S.String,
           file: S.String,
@@ -730,7 +681,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "WarehouseTablesCreateFromFileCreateRequest" });
   }
 }
-function __c2(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -751,7 +702,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "WarehouseTablesCreateFromUploadCreateRequest" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -766,6 +717,14 @@ function __c3(j: number): any {
           }),
         ),
       ).annotate({ identifier: "WarehouseTablesDestroyRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "WarehouseTablesDestroyResponse",
+      });
   }
 }
 function __c4(j: number): any {
@@ -838,8 +797,8 @@ function __c7(j: number): any {
           name: S.optional(S.String),
           format: S.optional(S.String),
           url_pattern: S.optional(S.String),
-          credential: S.optional(__S(88, __c11, 0)),
-          options: S.optional(__S(80, __c10, 0)),
+          credential: S.optional(__S(96, __c12, 0)),
+          options: S.optional(__S(88, __c11, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -888,8 +847,8 @@ function __c9(j: number): any {
           name: S.optional(S.String),
           format: S.optional(S.String),
           url_pattern: S.optional(S.String),
-          credential: S.optional(__S(88, __c11, 0)),
-          options: S.optional(__S(80, __c10, 0)),
+          credential: S.optional(__S(96, __c12, 0)),
+          options: S.optional(__S(88, __c11, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -903,33 +862,17 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          access_key: S.optional(S.String),
-          access_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CredentialInput" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(80, __c10, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(88, __c11, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
@@ -937,12 +880,12 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(96, __c12, 0))),
+          created_by: S.optional(S.NullOr(__S(80, __c10, 0))),
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "CredentialOutput" });
     case 2:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(88, __c11, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -961,53 +904,39 @@ function __c12(j: number): any {
           name: S.optional(S.String),
           hogql_name: S.optional(S.String),
           format: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(96, __c12, 0))),
+          created_by: S.optional(S.NullOr(__S(80, __c10, 0))),
           created_at: S.optional(S.String),
           created_via: S.optional(S.NullOr(S.String)),
           url_pattern: S.optional(S.String),
-          credential: S.optional(__S(97, __c12, 1)),
-          columns: S.optional(__S(98, __c12, 2)),
-          external_data_source: S.optional(__S(99, __c12, 3)),
-          external_schema: S.optional(S.NullOr(__S(80, __c10, 0))),
+          credential: S.optional(__S(81, __c10, 1)),
+          columns: S.optional(__S(82, __c10, 2)),
+          external_data_source: S.optional(__S(83, __c10, 3)),
+          external_schema: S.optional(S.NullOr(__S(88, __c11, 0))),
           pending_source_id: S.NullOr(S.String),
-          options: S.optional(__S(80, __c10, 0)),
+          options: S.optional(__S(88, __c11, 0)),
           user_access_level: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TableOutput" });
   }
 }
-function __c13(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          deleted: S.optional(S.NullOr(S.Boolean)),
-          name: S.optional(S.String),
-          format: S.optional(S.String),
-          url_pattern: S.optional(S.String),
-          credential: S.optional(__S(88, __c11, 0)),
-          options: S.optional(__S(80, __c10, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/warehouse_tables/file/",
-            code: 200,
-            contentType: "form-urlencoded",
-          }),
-        ),
-      ).annotate({ identifier: "CreateWarehouseTablesFileRequest" });
+          access_key: S.optional(S.String),
+          access_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CredentialInput" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "CreateWarehouseTablesFileResponse",
-      });
-  }
-}
-function __c15(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1025,7 +954,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetWarehouseTableRequest" });
   }
 }
-function __c16(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1042,7 +971,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetWarehouseTablesHistoryTableRequest" });
   }
 }
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1056,12 +985,12 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           main_table_has_copyable_rules: S.Boolean,
-          history_table: S.NullOr(__S(136, __c17, 0)),
+          history_table: S.NullOr(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "TableHistoryTable" });
   }
 }
-function __c18(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1077,19 +1006,19 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "ListWarehouseTablesRequest" });
     case 1:
-      return S.Array(__S(100, __c12, 4));
+      return S.Array(__S(84, __c10, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(145, __c18, 1)),
+          results: S.optional(__S(129, __c16, 1)),
         }),
       ).annotate({ identifier: "PaginatedTableListOutput" });
   }
 }
-function __c19(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1100,8 +1029,8 @@ function __c19(j: number): any {
           name: S.optional(S.String),
           format: S.optional(S.String),
           url_pattern: S.optional(S.String),
-          credential: S.optional(__S(88, __c11, 0)),
-          options: S.optional(__S(80, __c10, 0)),
+          credential: S.optional(__S(96, __c12, 0)),
+          options: S.optional(__S(88, __c11, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -1112,7 +1041,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UpdateWarehouseTableRequest" });
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1123,8 +1052,8 @@ function __c20(j: number): any {
           name: S.optional(S.String),
           format: S.optional(S.String),
           url_pattern: S.optional(S.String),
-          credential: S.optional(__S(88, __c11, 0)),
-          options: S.optional(__S(80, __c10, 0)),
+          credential: S.optional(__S(96, __c12, 0)),
+          options: S.optional(__S(88, __c11, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1133,6 +1062,23 @@ function __c20(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateWarehouseTablesPartialRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/warehouse_tables/{id}/copy_access_rules_to_history_table/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WarehouseTablesCopyAccessRulesToHistoryTableCreateRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

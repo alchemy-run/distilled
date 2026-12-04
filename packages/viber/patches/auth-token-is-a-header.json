@@ -1,0 +1,11 @@
+{
+  "description": "The Channels Post API samples of set_webhook, get_account_info and post carry the token as an auth_token body member (https://developers.viber.com/docs/tools/channels-post-api/). The REST Bot API says each request sends it in the X-Viber-Auth-Token header instead (\"Each API request must include an HTTP Header called X-Viber-Auth-Token\", https://developers.viber.com/docs/api/rest-bot-api/#authentication-token), and viber-bot-node sends the header on post too (https://github.com/Viber/viber-bot-node/blob/master/lib/viber-client.js). The credentials send the header, so remove the body member.",
+  "patches": [
+    { "op": "remove", "path": "/shapes/com.viber.chatapi#SetWebhookRequest/members/auth_token" },
+    {
+      "op": "remove",
+      "path": "/shapes/com.viber.chatapi#GetAccountInfoRequest/members/auth_token"
+    },
+    { "op": "remove", "path": "/shapes/com.viber.chatapi#PostRequest/members/auth_token" }
+  ]
+}

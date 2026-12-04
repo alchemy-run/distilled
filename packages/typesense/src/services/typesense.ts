@@ -154,11 +154,25 @@ export type CreateAnalyticsRuleResponseBody =
   | AnalyticsRule
   | CreateAnalyticsRuleResponseBodyCase1List;
 export type CreateAnalyticsRuleResponse = CreateAnalyticsRuleResponseBody;
+/** Parameters of the HNSW index built for a vector field. */
+export interface FieldHnswParams {
+  /** Size of the candidate list while building the index. Default: 200. */
+  ef_construction?: number | undefined;
+  /** Number of connections each node keeps in the index. Default: 16. */
+  M?: number | undefined;
+}
 /** List of symbols or special characters to be used for splitting the text into individual words in addition to space and new-line characters. */
 export type FieldTokenSeparatorsList = Array<string>;
 /** List of symbols or special characters to be indexed. */
 export type FieldSymbolsToIndexList = Array<string>;
 export type FieldEmbedFromList = Array<string>;
+/** GCP service account credentials, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export interface FieldEmbedModelConfigServiceAccount {
+  client_email: string;
+  private_key: string | import("effect/Redacted").Redacted<string>;
+  /** Default: `https://oauth2.googleapis.com/token`. */
+  token_uri?: string | undefined;
+}
 export interface FieldEmbedModelConfig {
   model_name: string;
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
@@ -168,6 +182,14 @@ export interface FieldEmbedModelConfig {
   client_id?: string | undefined;
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
   project_id?: string | undefined;
+  /** GCP region of the Vertex AI model. Default: `us-central1`. */
+  region?: string | undefined;
+  /** GCP service account credentials, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
+  /** GCP task type used when embedding documents. Default: `RETRIEVAL_DOCUMENT`. */
+  document_task?: string | undefined;
+  /** GCP task type used when embedding queries. Default: `RETRIEVAL_QUERY`. */
+  query_task?: string | undefined;
   indexing_prefix?: string | undefined;
   query_prefix?: string | undefined;
 }
@@ -188,7 +210,11 @@ export interface Field {
   reference?: string | undefined;
   /** Allow documents to be indexed successfully even when the referenced document doesn't exist yet. */
   async_reference?: boolean | undefined;
+  /** Delete this document once every document it references is deleted. Can only be false on a `reference` field with `async_reference` set to true. Default: true. */
+  cascade_delete?: boolean | undefined;
   num_dim?: number | undefined;
+  /** Parameters of the HNSW index built for a vector field. */
+  hnsw_params?: FieldHnswParams | undefined;
   drop?: boolean | undefined;
   /** When set to false, the field value will not be stored on disk. Default: true. */
   store?: boolean | undefined;
@@ -200,6 +226,8 @@ export interface Field {
   stem?: boolean | undefined;
   /** Name of the stemming dictionary to use for this field */
   stem_dictionary?: string | undefined;
+  /** String tokens longer than this many characters are truncated when indexed and filtered. 0 disables truncation. Default: 100. */
+  truncate_len?: number | undefined;
   /** List of symbols or special characters to be used for splitting the text into individual words in addition to space and new-line characters. */
   token_separators?: FieldTokenSeparatorsList | undefined;
   /** List of symbols or special characters to be indexed. */
@@ -214,11 +242,17 @@ export type CreateCollectionRequestTokenSeparatorsList = Array<string>;
 export type CreateCollectionRequestSynonymSetsList = Array<string>;
 /** List of symbols or special characters to be indexed. */
 export type CreateCollectionRequestSymbolsToIndexList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type CreateCollectionRequestCurationSetsList = Array<string>;
 /** Configuration for the voice query model */
 export interface VoiceQueryModelCollectionConfig {
   model_name?: string | undefined;
 }
 export interface CreateCollectionRequest {
+  /** Name of an existing collection to clone. The new collection copies its fields and settings, but not its `metadata`, and only `name` is read from the request body. */
+  src_name?: string | undefined;
+  /** With `src_name`, also copy the source collection's documents. The server only checks that the parameter is present, so any value, including `false`, copies them. */
+  copy_documents?: boolean | undefined;
   /** Name of the collection */
   name: string;
   /** A list of fields for querying, filtering and faceting */
@@ -233,6 +267,8 @@ export interface CreateCollectionRequest {
   enable_nested_fields?: boolean | undefined;
   /** List of symbols or special characters to be indexed. */
   symbols_to_index?: CreateCollectionRequestSymbolsToIndexList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: CreateCollectionRequestCurationSetsList | undefined;
   voice_query_model?: VoiceQueryModelCollectionConfig | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
@@ -245,6 +281,8 @@ export type CreateCollectionResponseTokenSeparatorsList = Array<string>;
 export type CreateCollectionResponseSynonymSetsList = Array<string>;
 /** List of symbols or special characters to be indexed. */
 export type CreateCollectionResponseSymbolsToIndexList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type CreateCollectionResponseCurationSetsList = Array<string>;
 export interface CreateCollectionResponse {
   /** Name of the collection */
   name: string;
@@ -260,6 +298,8 @@ export interface CreateCollectionResponse {
   enable_nested_fields?: boolean | undefined;
   /** List of symbols or special characters to be indexed. */
   symbols_to_index?: CreateCollectionResponseSymbolsToIndexList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: CreateCollectionResponseCurationSetsList | undefined;
   voice_query_model?: VoiceQueryModelCollectionConfig | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
@@ -287,6 +327,12 @@ export interface CreateConversationModelRequest {
   max_bytes: number;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export interface CreateConversationModelResponse {
   /** An explicit id for the model, otherwise the API will return a response with an auto-generated conversation model id. */
@@ -307,6 +353,12 @@ export interface CreateConversationModelResponse {
   max_bytes: number;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export type CreateKeyRequestActionsList = Array<string>;
 export type CreateKeyRequestCollectionsList = Array<string>;
@@ -316,6 +368,8 @@ export interface CreateKeyRequest {
   actions: CreateKeyRequestActionsList;
   collections: CreateKeyRequestCollectionsList;
   expires_at?: number | undefined;
+  /** Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false. */
+  autodelete?: boolean | undefined;
 }
 export type CreateKeyResponseActionsList = Array<string>;
 export type CreateKeyResponseCollectionsList = Array<string>;
@@ -325,11 +379,15 @@ export interface CreateKeyResponse {
   actions: CreateKeyResponseActionsList;
   collections: CreateKeyResponseCollectionsList;
   expires_at?: number | undefined;
+  /** Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false. */
+  autodelete?: boolean | undefined;
   id?: number | undefined;
   value_prefix?: string | undefined;
 }
 /** Stop sequences for the NL model (Google-specific) */
 export type CreateNLSearchModelRequestStopSequencesList = Array<string>;
+/** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export type CreateNLSearchModelRequestServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface CreateNLSearchModelRequest {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -337,6 +395,8 @@ export interface CreateNLSearchModelRequest {
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
   /** Maximum number of bytes to process */
   max_bytes?: number | undefined;
   /** Temperature parameter for the NL model */
@@ -361,6 +421,8 @@ export interface CreateNLSearchModelRequest {
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -372,6 +434,8 @@ export interface CreateNLSearchModelRequest {
 }
 /** Stop sequences for the NL model (Google-specific) */
 export type CreateNLSearchModelResponseStopSequencesList = Array<string>;
+/** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export type CreateNLSearchModelResponseServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface CreateNLSearchModelResponse {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -379,6 +443,8 @@ export interface CreateNLSearchModelResponse {
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
   /** Maximum number of bytes to process */
   max_bytes?: number | undefined;
   /** Temperature parameter for the NL model */
@@ -403,6 +469,8 @@ export interface CreateNLSearchModelResponse {
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -451,6 +519,8 @@ export interface DeleteAnalyticsRuleResponse {
 export interface DeleteCollectionRequest {
   /** The name of the collection to delete */
   collectionName: string;
+  /** Compact the on-disk store's key range for the collection after deleting it, to reclaim disk space immediately. Default: false. */
+  compact_store?: boolean | undefined;
 }
 /** A list of fields for querying, filtering and faceting */
 export type DeleteCollectionResponseFieldsList = Array<Field>;
@@ -460,6 +530,8 @@ export type DeleteCollectionResponseTokenSeparatorsList = Array<string>;
 export type DeleteCollectionResponseSynonymSetsList = Array<string>;
 /** List of symbols or special characters to be indexed. */
 export type DeleteCollectionResponseSymbolsToIndexList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type DeleteCollectionResponseCurationSetsList = Array<string>;
 export interface DeleteCollectionResponse {
   /** Name of the collection */
   name: string;
@@ -475,6 +547,8 @@ export interface DeleteCollectionResponse {
   enable_nested_fields?: boolean | undefined;
   /** List of symbols or special characters to be indexed. */
   symbols_to_index?: DeleteCollectionResponseSymbolsToIndexList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: DeleteCollectionResponseCurationSetsList | undefined;
   voice_query_model?: VoiceQueryModelCollectionConfig | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
@@ -506,6 +580,12 @@ export interface DeleteConversationModelResponse {
   max_bytes: number;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export interface DeleteCurationSetRequest {
   /** The name of the curation set to delete */
@@ -530,6 +610,8 @@ export interface DeleteDocumentRequest {
   collectionName: string;
   /** The Document ID */
   documentId: string;
+  /** Respond 200 with `{"id": documentId}` instead of 404 when the document doesn't exist. */
+  ignore_not_found?: boolean | undefined;
 }
 export type DeleteDocumentResponse = unknown;
 export interface DeleteDocumentsRequestDeleteDocumentsParameters {
@@ -640,12 +722,20 @@ export interface ConversationModelSchema {
   max_bytes: number;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export type GetAllConversationModelsResponseBodyList = Array<ConversationModelSchema>;
 export type GetAllConversationModelsResponse = GetAllConversationModelsResponseBodyList;
 export interface GetAllNLSearchModelsRequest {}
 /** Stop sequences for the NL model (Google-specific) */
 export type NLSearchModelSchemaStopSequencesList = Array<string>;
+/** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export type NLSearchModelSchemaServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface NLSearchModelSchema {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -653,6 +743,8 @@ export interface NLSearchModelSchema {
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
   /** Maximum number of bytes to process */
   max_bytes?: number | undefined;
   /** Temperature parameter for the NL model */
@@ -677,6 +769,8 @@ export interface NLSearchModelSchema {
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -702,6 +796,8 @@ export interface SearchParameters {
   nl_query?: boolean | undefined;
   /** The ID of the natural language model to use. */
   nl_model_id?: string | undefined;
+  /** How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400. */
+  nl_query_prompt_cache_ttl?: number | undefined;
   /** The relative weight to give each `query_by` field when ranking results. This can be used to boost fields in priority, when looking for matches. Multiple fields are separated with a comma. */
   query_by_weights?: string | undefined;
   /** In a multi-field matching context, this parameter determines how the representative text match score of a record is calculated. Possible values are max_score (default) or max_weight. */
@@ -764,6 +860,8 @@ export interface SearchParameters {
   enable_highlight_v1?: boolean | undefined;
   /** Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script). */
   enable_analytics?: boolean | undefined;
+  /** A tag recorded with the analytics events this search query generates. */
+  analytics_tag?: string | undefined;
   /** Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30 */
   snippet_threshold?: number | undefined;
   /** List of synonym set names to associate with this search query */
@@ -795,7 +893,7 @@ export interface SearchParameters {
   highlight_fields?: string | undefined;
   /** When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score. */
   rerank_hybrid_matches?: boolean | undefined;
-  /** Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always``. To disable, set value to `off`. Default is `fallback`. */
+  /** Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`. */
   split_join_tokens?: string | undefined;
   /** You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying. Set this parameter to true to do the same */
   pre_segmented_query?: boolean | undefined;
@@ -853,12 +951,20 @@ export interface SearchParameters {
   conversation_model_id?: string | undefined;
   /** The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM. */
   conversation_id?: string | undefined;
+  /** Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5. */
+  diversity_lambda?: number | undefined;
 }
 export interface MultiSearchCollectionParameters {
   /** The query text to search for in the collection. Use * as the search string to return all documents. This is typically useful when used in conjunction with filter_by. */
   q?: string | undefined;
   /** A list of `string` fields that should be queried against. Multiple fields are separated with a comma. */
   query_by?: string | undefined;
+  /** Whether to use natural language processing to parse the query. */
+  nl_query?: boolean | undefined;
+  /** The ID of the natural language model to use. */
+  nl_model_id?: string | undefined;
+  /** How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400. */
+  nl_query_prompt_cache_ttl?: number | undefined;
   /** The relative weight to give each `query_by` field when ranking results. This can be used to boost fields in priority, when looking for matches. Multiple fields are separated with a comma. */
   query_by_weights?: string | undefined;
   /** In a multi-field matching context, this parameter determines how the representative text match score of a record is calculated. Possible values are max_score (default) or max_weight. */
@@ -917,6 +1023,8 @@ export interface MultiSearchCollectionParameters {
   highlight_start_tag?: string | undefined;
   /** The end tag used for the highlighted snippets. Default: `</mark>` */
   highlight_end_tag?: string | undefined;
+  /** Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true */
+  enable_highlight_v1?: boolean | undefined;
   /** Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30 */
   snippet_threshold?: number | undefined;
   /** If the number of results found for a specific query is less than this number, Typesense will attempt to drop the tokens in the query until enough results are found. Tokens that have the least individual hits are dropped first. Set to 0 to disable. Default: 10 */
@@ -930,8 +1038,12 @@ export interface MultiSearchCollectionParameters {
   filter_curated_hits?: boolean | undefined;
   /** If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true */
   enable_synonyms?: boolean | undefined;
+  /** List of synonym set names to associate with this search query */
+  synonym_sets?: string | undefined;
   /** Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script). */
   enable_analytics?: boolean | undefined;
+  /** A tag recorded with the analytics events this search query generates. */
+  analytics_tag?: string | undefined;
   /** Allow synonym resolution on word prefixes in the query. Default: false */
   synonym_prefix?: boolean | undefined;
   /** When set to true, search results that matched via synonyms will be demoted in ranking, appearing below results that have a direct match. Default: false */
@@ -948,6 +1060,8 @@ export interface MultiSearchCollectionParameters {
   highlight_fields?: string | undefined;
   /** When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score. */
   rerank_hybrid_matches?: boolean | undefined;
+  /** Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`. */
+  split_join_tokens?: string | undefined;
   /** You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying. Set this parameter to true to do the same */
   pre_segmented_query?: boolean | undefined;
   /** Search using a bunch of search parameters by setting this parameter to the name of the existing Preset. */
@@ -956,6 +1070,8 @@ export interface MultiSearchCollectionParameters {
   enable_curations?: boolean | undefined;
   /** Set this parameter to true to ensure that an exact match is ranked above the others */
   prioritize_exact_match?: boolean | undefined;
+  /** Control the number of words that Typesense considers for typo and prefix searching. */
+  max_candidates?: number | undefined;
   /** Make Typesense prioritize documents where the query words appear earlier in the text. */
   prioritize_token_position?: boolean | undefined;
   /** Make Typesense prioritize documents where the query words appear in more number of fields. */
@@ -1002,10 +1118,16 @@ export interface MultiSearchCollectionParameters {
   conversation_model_id?: string | undefined;
   /** The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM. */
   conversation_id?: string | undefined;
+  /** When `conversation` is true, streams the response as server-sent events. Only read from the query string. */
+  conversation_stream?: boolean | undefined;
+  /** The collection to search in. In the query string, it applies to each search that doesn't name its own. */
+  collection?: string | undefined;
+  /** Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50. */
+  limit_multi_searches?: number | undefined;
   /** Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist. */
   validate_field_names?: boolean | undefined;
-  /** The collection to search in. */
-  collection?: string | undefined;
+  /** Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5. */
+  diversity_lambda?: number | undefined;
   /** A separate search API key for each search within a multi_search request */
   x_typesense_api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
 }
@@ -1013,6 +1135,8 @@ export type MultiSearchSearchesParameterSearchesList = Array<MultiSearchCollecti
 export interface MultiSearchSearchesParameter {
   /** When true, merges the search results from each search query into a single ordered set of hits. */
   union?: boolean | undefined;
+  /** When `union` is true, keeps only the highest-ranked hit of a document that more than one search returns. Ignored when the searches use `group_by`. */
+  remove_duplicates?: boolean | undefined;
   searches: MultiSearchSearchesParameterSearchesList;
 }
 export type PresetSchemaValue = SearchParameters | MultiSearchSearchesParameter;
@@ -1112,6 +1236,8 @@ export type GetCollectionResponseTokenSeparatorsList = Array<string>;
 export type GetCollectionResponseSynonymSetsList = Array<string>;
 /** List of symbols or special characters to be indexed. */
 export type GetCollectionResponseSymbolsToIndexList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type GetCollectionResponseCurationSetsList = Array<string>;
 export interface GetCollectionResponse {
   /** Name of the collection */
   name: string;
@@ -1127,6 +1253,8 @@ export interface GetCollectionResponse {
   enable_nested_fields?: boolean | undefined;
   /** List of symbols or special characters to be indexed. */
   symbols_to_index?: GetCollectionResponseSymbolsToIndexList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: GetCollectionResponseCurationSetsList | undefined;
   voice_query_model?: VoiceQueryModelCollectionConfig | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
@@ -1154,6 +1282,8 @@ export type CollectionResponseTokenSeparatorsList = Array<string>;
 export type CollectionResponseSynonymSetsList = Array<string>;
 /** List of symbols or special characters to be indexed. */
 export type CollectionResponseSymbolsToIndexList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type CollectionResponseCurationSetsList = Array<string>;
 export interface CollectionResponse {
   /** Name of the collection */
   name: string;
@@ -1169,6 +1299,8 @@ export interface CollectionResponse {
   enable_nested_fields?: boolean | undefined;
   /** List of symbols or special characters to be indexed. */
   symbols_to_index?: CollectionResponseSymbolsToIndexList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: CollectionResponseCurationSetsList | undefined;
   voice_query_model?: VoiceQueryModelCollectionConfig | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
@@ -1202,6 +1334,12 @@ export interface GetConversationModelResponse {
   max_bytes: number;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export interface GetCurationSetRequest {
   /** The name of the curation set to retrieve */
@@ -1220,6 +1358,12 @@ export interface CurationRule {
   match?: CurationRuleMatch | (string & {}) | undefined;
   /** Indicates that the curation should apply when the filter_by parameter in a search query exactly matches the string specified here (including backticks, spaces, brackets, etc). */
   filter_by?: string | undefined;
+  /** Also match search queries that match `query` through synonyms. Default: false. */
+  synonyms?: boolean | undefined;
+  /** Stem both the rule's `query` and the search query before matching them. Default: false. */
+  stem?: boolean | undefined;
+  /** Name of the stemming dictionary to stem with. Only used when `stem` is true. */
+  stemming_dictionary?: string | undefined;
 }
 export interface CurationInclude {
   /** document id that should be included */
@@ -1235,6 +1379,27 @@ export interface CurationExclude {
 }
 /** List of document `id`s that should be excluded from the search results. */
 export type CurationItemCreateSchemaExcludesList = Array<CurationExclude>;
+/** How the field's values are compared (case-insensitive). */
+export type CurationItemCreateSchemaDiversitySimilarityMetricItemMethod =
+  | "equality"
+  | "jaccard"
+  | "vector_distance";
+export interface CurationItemCreateSchemaDiversitySimilarityMetricItem {
+  /** The field to compare. */
+  field: string;
+  /** How the field's values are compared (case-insensitive). */
+  method: CurationItemCreateSchemaDiversitySimilarityMetricItemMethod | (string & {});
+  /** Weight of this measure in the combined similarity. Default: 1. */
+  weight?: number | undefined;
+}
+/** The measures that are combined to score how similar two hits are. */
+export type CurationItemCreateSchemaDiversitySimilarityMetricList =
+  Array<CurationItemCreateSchemaDiversitySimilarityMetricItem>;
+/** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+export interface CurationItemCreateSchemaDiversity {
+  /** The measures that are combined to score how similar two hits are. */
+  similarity_metric?: CurationItemCreateSchemaDiversitySimilarityMetricList | undefined;
+}
 export interface CurationItemCreateSchema {
   rule: CurationRule;
   /** List of document `id`s that should be included in the search results with their corresponding `position`s. */
@@ -1261,6 +1426,8 @@ export interface CurationItemCreateSchema {
   stop_processing?: boolean | undefined;
   /** ID of the curation item */
   id?: string | undefined;
+  /** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+  diversity?: CurationItemCreateSchemaDiversity | undefined;
 }
 /** Array of curation items */
 export type GetCurationSetResponseItemsList = Array<CurationItemCreateSchema>;
@@ -1281,6 +1448,27 @@ export interface GetCurationSetItemRequest {
 export type GetCurationSetItemResponseIncludesList = Array<CurationInclude>;
 /** List of document `id`s that should be excluded from the search results. */
 export type GetCurationSetItemResponseExcludesList = Array<CurationExclude>;
+/** How the field's values are compared (case-insensitive). */
+export type GetCurationSetItemResponseDiversitySimilarityMetricItemMethod =
+  | "equality"
+  | "jaccard"
+  | "vector_distance";
+export interface GetCurationSetItemResponseDiversitySimilarityMetricItem {
+  /** The field to compare. */
+  field: string;
+  /** How the field's values are compared (case-insensitive). */
+  method: GetCurationSetItemResponseDiversitySimilarityMetricItemMethod;
+  /** Weight of this measure in the combined similarity. Default: 1. */
+  weight?: number | undefined;
+}
+/** The measures that are combined to score how similar two hits are. */
+export type GetCurationSetItemResponseDiversitySimilarityMetricList =
+  Array<GetCurationSetItemResponseDiversitySimilarityMetricItem>;
+/** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+export interface GetCurationSetItemResponseDiversity {
+  /** The measures that are combined to score how similar two hits are. */
+  similarity_metric?: GetCurationSetItemResponseDiversitySimilarityMetricList | undefined;
+}
 export interface GetCurationSetItemResponse {
   rule: CurationRule;
   /** List of document `id`s that should be included in the search results with their corresponding `position`s. */
@@ -1307,6 +1495,8 @@ export interface GetCurationSetItemResponse {
   stop_processing?: boolean | undefined;
   /** ID of the curation item */
   id: string;
+  /** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+  diversity?: GetCurationSetItemResponseDiversity | undefined;
 }
 export interface GetCurationSetItemsRequest {
   /** The name of the curation set to retrieve items for */
@@ -1316,6 +1506,27 @@ export interface GetCurationSetItemsRequest {
 export type CurationItemSchemaIncludesList = Array<CurationInclude>;
 /** List of document `id`s that should be excluded from the search results. */
 export type CurationItemSchemaExcludesList = Array<CurationExclude>;
+/** How the field's values are compared (case-insensitive). */
+export type CurationItemSchemaDiversitySimilarityMetricItemMethod =
+  | "equality"
+  | "jaccard"
+  | "vector_distance";
+export interface CurationItemSchemaDiversitySimilarityMetricItem {
+  /** The field to compare. */
+  field: string;
+  /** How the field's values are compared (case-insensitive). */
+  method: CurationItemSchemaDiversitySimilarityMetricItemMethod;
+  /** Weight of this measure in the combined similarity. Default: 1. */
+  weight?: number | undefined;
+}
+/** The measures that are combined to score how similar two hits are. */
+export type CurationItemSchemaDiversitySimilarityMetricList =
+  Array<CurationItemSchemaDiversitySimilarityMetricItem>;
+/** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+export interface CurationItemSchemaDiversity {
+  /** The measures that are combined to score how similar two hits are. */
+  similarity_metric?: CurationItemSchemaDiversitySimilarityMetricList | undefined;
+}
 export interface CurationItemSchema {
   rule: CurationRule;
   /** List of document `id`s that should be included in the search results with their corresponding `position`s. */
@@ -1342,6 +1553,8 @@ export interface CurationItemSchema {
   stop_processing?: boolean | undefined;
   /** ID of the curation item */
   id: string;
+  /** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+  diversity?: CurationItemSchemaDiversity | undefined;
 }
 export type GetCurationSetItemsResponseBodyList = Array<CurationItemSchema>;
 export type GetCurationSetItemsResponse = GetCurationSetItemsResponseBodyList;
@@ -1362,6 +1575,10 @@ export interface GetDocumentRequest {
   collectionName: string;
   /** The Document ID */
   documentId: string;
+  /** Comma-separated list of fields from the document to include in the response */
+  include_fields?: string | undefined;
+  /** Comma-separated list of fields from the document to exclude from the response */
+  exclude_fields?: string | undefined;
 }
 export type GetDocumentResponse = unknown;
 export interface GetKeyRequest {
@@ -1376,6 +1593,8 @@ export interface GetKeyResponse {
   actions: GetKeyResponseActionsList;
   collections: GetKeyResponseCollectionsList;
   expires_at?: number | undefined;
+  /** Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false. */
+  autodelete?: boolean | undefined;
   id?: number | undefined;
   value_prefix?: string | undefined;
 }
@@ -1388,6 +1607,8 @@ export interface ApiKey {
   actions: ApiKeyActionsList;
   collections: ApiKeyCollectionsList;
   expires_at?: number | undefined;
+  /** Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false. */
+  autodelete?: boolean | undefined;
   id?: number | undefined;
   value_prefix?: string | undefined;
 }
@@ -1403,6 +1624,8 @@ export interface GetNLSearchModelRequest {
 }
 /** Stop sequences for the NL model (Google-specific) */
 export type GetNLSearchModelResponseStopSequencesList = Array<string>;
+/** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export type GetNLSearchModelResponseServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface GetNLSearchModelResponse {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -1410,6 +1633,8 @@ export interface GetNLSearchModelResponse {
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
   /** Maximum number of bytes to process */
   max_bytes?: number | undefined;
   /** Temperature parameter for the NL model */
@@ -1434,6 +1659,8 @@ export interface GetNLSearchModelResponse {
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -1577,6 +1804,10 @@ export interface ImportDocumentsRequestImportDocumentsParameters {
   /** Returning the id of the imported documents. If you want the import response to return the ingested document's id in the response, you can use the return_id parameter. */
   return_id?: boolean | undefined;
   remote_embedding_batch_size?: number | undefined;
+  /** Timeout (in milliseconds) for fetching remote embeddings. Default: 60000. */
+  remote_embedding_timeout_ms?: number | undefined;
+  /** Number of times to retry fetching remote embeddings. Default: 2. */
+  remote_embedding_num_tries?: number | undefined;
   return_doc?: boolean | undefined;
   action?: IndexAction | (string & {}) | undefined;
   dirty_values?: DirtyValues | (string & {}) | undefined;
@@ -1600,6 +1831,10 @@ export interface IndexDocumentRequest {
   action?: IndexAction | (string & {}) | undefined;
   /** Dealing with Dirty Data */
   dirty_values?: DirtyValues | (string & {}) | undefined;
+  /** Timeout (in milliseconds) for fetching remote embeddings. Default: 60000. */
+  remote_embedding_timeout_ms?: number | undefined;
+  /** Number of times to retry fetching remote embeddings. Default: 2. */
+  remote_embedding_num_tries?: number | undefined;
 }
 export type IndexDocumentResponse = unknown;
 export interface ListStemmingDictionariesRequest {}
@@ -1756,6 +1991,12 @@ export interface MultiSearchParameters {
   q?: string | undefined;
   /** A list of `string` fields that should be queried against. Multiple fields are separated with a comma. */
   query_by?: string | undefined;
+  /** Whether to use natural language processing to parse the query. */
+  nl_query?: boolean | undefined;
+  /** The ID of the natural language model to use. */
+  nl_model_id?: string | undefined;
+  /** How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400. */
+  nl_query_prompt_cache_ttl?: number | undefined;
   /** The relative weight to give each `query_by` field when ranking results. This can be used to boost fields in priority, when looking for matches. Multiple fields are separated with a comma. */
   query_by_weights?: string | undefined;
   /** In a multi-field matching context, this parameter determines how the representative text match score of a record is calculated. Possible values are max_score (default) or max_weight. */
@@ -1814,6 +2055,8 @@ export interface MultiSearchParameters {
   highlight_start_tag?: string | undefined;
   /** The end tag used for the highlighted snippets. Default: `</mark>` */
   highlight_end_tag?: string | undefined;
+  /** Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true */
+  enable_highlight_v1?: boolean | undefined;
   /** Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30 */
   snippet_threshold?: number | undefined;
   /** If the number of results found for a specific query is less than this number, Typesense will attempt to drop the tokens in the query until enough results are found. Tokens that have the least individual hits are dropped first. Set to 0 to disable. Default: 10 */
@@ -1827,8 +2070,12 @@ export interface MultiSearchParameters {
   filter_curated_hits?: boolean | undefined;
   /** If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true */
   enable_synonyms?: boolean | undefined;
+  /** List of synonym set names to associate with this search query */
+  synonym_sets?: string | undefined;
   /** Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script). */
   enable_analytics?: boolean | undefined;
+  /** A tag recorded with the analytics events this search query generates. */
+  analytics_tag?: string | undefined;
   /** Allow synonym resolution on word prefixes in the query. Default: false */
   synonym_prefix?: boolean | undefined;
   /** When set to true, search results that matched via synonyms will be demoted in ranking, appearing below results that have a direct match. Default: false */
@@ -1845,6 +2092,8 @@ export interface MultiSearchParameters {
   highlight_fields?: string | undefined;
   /** When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score. */
   rerank_hybrid_matches?: boolean | undefined;
+  /** Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`. */
+  split_join_tokens?: string | undefined;
   /** You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying. Set this parameter to true to do the same */
   pre_segmented_query?: boolean | undefined;
   /** Search using a bunch of search parameters by setting this parameter to the name of the existing Preset. */
@@ -1853,6 +2102,8 @@ export interface MultiSearchParameters {
   enable_curations?: boolean | undefined;
   /** Set this parameter to true to ensure that an exact match is ranked above the others */
   prioritize_exact_match?: boolean | undefined;
+  /** Control the number of words that Typesense considers for typo and prefix searching. */
+  max_candidates?: number | undefined;
   /** Make Typesense prioritize documents where the query words appear earlier in the text. */
   prioritize_token_position?: boolean | undefined;
   /** Make Typesense prioritize documents where the query words appear in more number of fields. */
@@ -1899,14 +2150,24 @@ export interface MultiSearchParameters {
   conversation_model_id?: string | undefined;
   /** The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM. */
   conversation_id?: string | undefined;
+  /** When `conversation` is true, streams the response as server-sent events. Only read from the query string. */
+  conversation_stream?: boolean | undefined;
+  /** The collection to search in. In the query string, it applies to each search that doesn't name its own. */
+  collection?: string | undefined;
+  /** Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50. */
+  limit_multi_searches?: number | undefined;
   /** Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist. */
   validate_field_names?: boolean | undefined;
+  /** Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5. */
+  diversity_lambda?: number | undefined;
 }
 export type SearchMultiRequestSearchesList = Array<MultiSearchCollectionParameters>;
 export interface SearchMultiRequest {
   multiSearchParameters: MultiSearchParameters;
   /** When true, merges the search results from each search query into a single ordered set of hits. */
   union?: boolean | undefined;
+  /** When `union` is true, keeps only the highest-ranked hit of a document that more than one search returns. Ignored when the searches use `group_by`. */
+  remove_duplicates?: boolean | undefined;
   searches: SearchMultiRequestSearchesList;
 }
 export type MultiSearchResultItemFacetCountsList = Array<FacetCounts>;
@@ -1960,6 +2221,8 @@ export interface ToggleSlowRequestLogRequest {
 export type UpdateCollectionRequestFieldsList = Array<Field>;
 /** List of synonym set names to associate with this collection */
 export type UpdateCollectionRequestSynonymSetsList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type UpdateCollectionRequestCurationSetsList = Array<string>;
 export interface UpdateCollectionRequest {
   /** The name of the collection to update */
   collectionName: string;
@@ -1967,6 +2230,8 @@ export interface UpdateCollectionRequest {
   fields?: UpdateCollectionRequestFieldsList | undefined;
   /** List of synonym set names to associate with this collection */
   synonym_sets?: UpdateCollectionRequestSynonymSetsList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: UpdateCollectionRequestCurationSetsList | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
 }
@@ -1974,11 +2239,15 @@ export interface UpdateCollectionRequest {
 export type CollectionUpdateSchemaFieldsList = Array<Field>;
 /** List of synonym set names to associate with this collection */
 export type CollectionUpdateSchemaSynonymSetsList = Array<string>;
+/** List of curation set names to associate with this collection */
+export type CollectionUpdateSchemaCurationSetsList = Array<string>;
 export interface CollectionUpdateSchema {
   /** A list of fields for querying, filtering and faceting */
   fields?: CollectionUpdateSchemaFieldsList | undefined;
   /** List of synonym set names to associate with this collection */
   synonym_sets?: CollectionUpdateSchemaSynonymSetsList | undefined;
+  /** List of curation set names to associate with this collection */
+  curation_sets?: CollectionUpdateSchemaCurationSetsList | undefined;
   /** Optional details about the collection, e.g., when it was created, who created it etc. */
   metadata?: unknown | undefined;
 }
@@ -2003,6 +2272,12 @@ export interface UpdateConversationModelRequest {
   max_bytes?: number | undefined;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export interface UpdateConversationModelResponse {
   /** An explicit id for the model, otherwise the API will return a response with an auto-generated conversation model id. */
@@ -2023,6 +2298,12 @@ export interface UpdateConversationModelResponse {
   max_bytes: number;
   /** URL of vLLM service */
   vllm_url?: string | undefined;
+  /** Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`. */
+  openai_url?: string | undefined;
+  /** Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`. */
+  openai_path?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
 }
 export interface UpdateDocumentRequest {
   /** The name of the collection to search for the document under */
@@ -2047,6 +2328,8 @@ export interface UpdateDocumentsResponse {
 }
 /** Stop sequences for the NL model (Google-specific) */
 export type UpdateNLSearchModelRequestStopSequencesList = Array<string>;
+/** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export type UpdateNLSearchModelRequestServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface UpdateNLSearchModelRequest {
   /** The ID of the NL search model to update */
   modelId: string;
@@ -2056,6 +2339,8 @@ export interface UpdateNLSearchModelRequest {
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
   /** Maximum number of bytes to process */
   max_bytes?: number | undefined;
   /** Temperature parameter for the NL model */
@@ -2080,6 +2365,8 @@ export interface UpdateNLSearchModelRequest {
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -2091,6 +2378,8 @@ export interface UpdateNLSearchModelRequest {
 }
 /** Stop sequences for the NL model (Google-specific) */
 export type UpdateNLSearchModelResponseStopSequencesList = Array<string>;
+/** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+export type UpdateNLSearchModelResponseServiceAccount = FieldEmbedModelConfigServiceAccount;
 export interface UpdateNLSearchModelResponse {
   /** Name of the NL model to use */
   model_name?: string | undefined;
@@ -2098,6 +2387,8 @@ export interface UpdateNLSearchModelResponse {
   api_key?: string | import("effect/Redacted").Redacted<string> | undefined;
   /** Custom API URL for the NL model service */
   api_url?: string | undefined;
+  /** Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models. */
+  url?: string | undefined;
   /** Maximum number of bytes to process */
   max_bytes?: number | undefined;
   /** Temperature parameter for the NL model */
@@ -2122,6 +2413,8 @@ export interface UpdateNLSearchModelResponse {
   client_id?: string | undefined;
   /** Client secret for GCP Vertex AI */
   client_secret?: string | import("effect/Redacted").Redacted<string> | undefined;
+  /** GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`. */
+  service_account?: FieldEmbedModelConfigServiceAccount | undefined;
   /** Region for GCP Vertex AI */
   region?: string | undefined;
   /** Maximum output tokens for GCP Vertex AI */
@@ -2151,6 +2444,11 @@ export interface UpsertAnalyticsRuleRequest {
   /** The name of the analytics rule to upsert */
   ruleName: string;
   name?: string | undefined;
+  type?: AnalyticsRuleType | (string & {}) | undefined;
+  /** Required when creating the rule. Can't be changed on an existing rule. */
+  collection?: string | undefined;
+  /** Required when creating the rule. Can't be changed on an existing rule. */
+  event_type?: string | undefined;
   rule_tag?: string | undefined;
   params?: UpsertAnalyticsRuleRequestParams | undefined;
 }
@@ -2195,6 +2493,27 @@ export interface UpsertCurationSetResponse {
 export type UpsertCurationSetItemRequestIncludesList = Array<CurationInclude>;
 /** List of document `id`s that should be excluded from the search results. */
 export type UpsertCurationSetItemRequestExcludesList = Array<CurationExclude>;
+/** How the field's values are compared (case-insensitive). */
+export type UpsertCurationSetItemRequestDiversitySimilarityMetricItemMethod =
+  | "equality"
+  | "jaccard"
+  | "vector_distance";
+export interface UpsertCurationSetItemRequestDiversitySimilarityMetricItem {
+  /** The field to compare. */
+  field: string;
+  /** How the field's values are compared (case-insensitive). */
+  method: UpsertCurationSetItemRequestDiversitySimilarityMetricItemMethod | (string & {});
+  /** Weight of this measure in the combined similarity. Default: 1. */
+  weight?: number | undefined;
+}
+/** The measures that are combined to score how similar two hits are. */
+export type UpsertCurationSetItemRequestDiversitySimilarityMetricList =
+  Array<UpsertCurationSetItemRequestDiversitySimilarityMetricItem>;
+/** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+export interface UpsertCurationSetItemRequestDiversity {
+  /** The measures that are combined to score how similar two hits are. */
+  similarity_metric?: UpsertCurationSetItemRequestDiversitySimilarityMetricList | undefined;
+}
 export interface UpsertCurationSetItemRequest {
   /** The name of the curation set */
   curationSetName: string;
@@ -2225,11 +2544,34 @@ export interface UpsertCurationSetItemRequest {
   stop_processing?: boolean | undefined;
   /** ID of the curation item */
   id?: string | undefined;
+  /** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+  diversity?: UpsertCurationSetItemRequestDiversity | undefined;
 }
 /** List of document `id`s that should be included in the search results with their corresponding `position`s. */
 export type UpsertCurationSetItemResponseIncludesList = Array<CurationInclude>;
 /** List of document `id`s that should be excluded from the search results. */
 export type UpsertCurationSetItemResponseExcludesList = Array<CurationExclude>;
+/** How the field's values are compared (case-insensitive). */
+export type UpsertCurationSetItemResponseDiversitySimilarityMetricItemMethod =
+  | "equality"
+  | "jaccard"
+  | "vector_distance";
+export interface UpsertCurationSetItemResponseDiversitySimilarityMetricItem {
+  /** The field to compare. */
+  field: string;
+  /** How the field's values are compared (case-insensitive). */
+  method: UpsertCurationSetItemResponseDiversitySimilarityMetricItemMethod;
+  /** Weight of this measure in the combined similarity. Default: 1. */
+  weight?: number | undefined;
+}
+/** The measures that are combined to score how similar two hits are. */
+export type UpsertCurationSetItemResponseDiversitySimilarityMetricList =
+  Array<UpsertCurationSetItemResponseDiversitySimilarityMetricItem>;
+/** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+export interface UpsertCurationSetItemResponseDiversity {
+  /** The measures that are combined to score how similar two hits are. */
+  similarity_metric?: UpsertCurationSetItemResponseDiversitySimilarityMetricList | undefined;
+}
 export interface UpsertCurationSetItemResponse {
   rule: CurationRule;
   /** List of document `id`s that should be included in the search results with their corresponding `position`s. */
@@ -2256,6 +2598,8 @@ export interface UpsertCurationSetItemResponse {
   stop_processing?: boolean | undefined;
   /** ID of the curation item */
   id: string;
+  /** Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it. */
+  diversity?: UpsertCurationSetItemResponseDiversity | undefined;
 }
 export type UpsertPresetRequestValue = SearchParameters | MultiSearchSearchesParameter;
 export interface UpsertPresetRequest {
@@ -2410,7 +2754,7 @@ export const createCollection: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<CreateCollectionRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<CreateCollectionResponse>,
+  output: __S(2721, __c85, 1) as any as S.Schema<CreateCollectionResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -2427,8 +2771,8 @@ export const createConversationModel: API.OperationMethod<
   CreateConversationModelError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<CreateConversationModelRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<CreateConversationModelResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<CreateConversationModelRequest>,
+  output: __S(3136, __c98, 0) as any as S.Schema<CreateConversationModelResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -2445,8 +2789,8 @@ export const createKey: API.OperationMethod<
   CreateKeyError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<CreateKeyRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<CreateKeyResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<CreateKeyRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<CreateKeyResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -2536,7 +2880,7 @@ export const deleteCollection: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteCollectionRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<DeleteCollectionResponse>,
+  output: __S(2721, __c85, 1) as any as S.Schema<DeleteCollectionResponse>,
   errors: [NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -2554,7 +2898,7 @@ export const deleteConversationModel: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteConversationModelRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<DeleteConversationModelResponse>,
+  output: __S(3136, __c98, 0) as any as S.Schema<DeleteConversationModelResponse>,
   errors: [NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -2968,7 +3312,7 @@ export const getCollection: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<GetCollectionRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<GetCollectionResponse>,
+  output: __S(2721, __c85, 1) as any as S.Schema<GetCollectionResponse>,
   errors: [NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -3004,7 +3348,7 @@ export const getConversationModel: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<GetConversationModelRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<GetConversationModelResponse>,
+  output: __S(3136, __c98, 0) as any as S.Schema<GetConversationModelResponse>,
   errors: [NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -3112,7 +3456,7 @@ export const getKey: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<GetKeyRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<GetKeyResponse>,
+  output: __S(3264, __c102, 0) as any as S.Schema<GetKeyResponse>,
   errors: [NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -3526,7 +3870,7 @@ export const updateConversationModel: API.OperationMethod<
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<UpdateConversationModelRequest>,
-  output: __S(3104, __c97, 0) as any as S.Schema<UpdateConversationModelResponse>,
+  output: __S(3136, __c98, 0) as any as S.Schema<UpdateConversationModelResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -3543,7 +3887,7 @@ export const updateDocument: API.OperationMethod<
   UpdateDocumentError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateDocumentRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateDocumentRequest>,
   output: __S(480, __c15, 0) as any as S.Schema<UpdateDocumentResponse>,
   errors: [NotFound],
   serviceErrors: TypesenseServiceErrors,
@@ -3561,8 +3905,8 @@ export const updateDocuments: API.OperationMethod<
   UpdateDocumentsError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2785, __c87, 1) as any as S.Schema<UpdateDocumentsRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<UpdateDocumentsResponse>,
+  input: __S(2817, __c88, 1) as any as S.Schema<UpdateDocumentsRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<UpdateDocumentsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -3579,7 +3923,7 @@ export const updateNLSearchModel: API.OperationMethod<
   UpdateNLSearchModelError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateNLSearchModelRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UpdateNLSearchModelRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UpdateNLSearchModelResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: TypesenseServiceErrors,
@@ -3597,7 +3941,7 @@ export const upsertAlias: API.OperationMethod<
   UpsertAliasError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpsertAliasRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UpsertAliasRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<CollectionAlias>,
   errors: [BadRequest, NotFound],
   serviceErrors: TypesenseServiceErrors,
@@ -3615,7 +3959,7 @@ export const upsertAnalyticsRule: API.OperationMethod<
   UpsertAnalyticsRuleError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpsertAnalyticsRuleRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpsertAnalyticsRuleRequest>,
   output: __S(225, __c7, 1) as any as S.Schema<UpsertAnalyticsRuleResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
@@ -3633,7 +3977,7 @@ export const upsertCurationSet: API.OperationMethod<
   UpsertCurationSetError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpsertCurationSetRequest>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpsertCurationSetRequest>,
   output: __S(1410, __c44, 2) as any as S.Schema<UpsertCurationSetResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
@@ -3651,7 +3995,7 @@ export const upsertCurationSetItem: API.OperationMethod<
   UpsertCurationSetItemError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpsertCurationSetItemRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<UpsertCurationSetItemRequest>,
   output: __S(1472, __c46, 0) as any as S.Schema<UpsertCurationSetItemResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
@@ -3669,8 +4013,8 @@ export const upsertPreset: API.OperationMethod<
   UpsertPresetError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2977, __c93, 1) as any as S.Schema<UpsertPresetRequest>,
-  output: __S(2979, __c93, 3) as any as S.Schema<UpsertPresetResponse>,
+  input: __S(3009, __c94, 1) as any as S.Schema<UpsertPresetRequest>,
+  output: __S(3011, __c94, 3) as any as S.Schema<UpsertPresetResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
   protocol: TypesenseProtocol,
@@ -3687,7 +4031,7 @@ export const upsertStopwordsSet: API.OperationMethod<
   UpsertStopwordsSetError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UpsertStopwordsSetRequest>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpsertStopwordsSetRequest>,
   output: __S(1952, __c61, 0) as any as S.Schema<StopwordsSetSchema>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
@@ -3705,7 +4049,7 @@ export const upsertSynonymSet: API.OperationMethod<
   UpsertSynonymSetError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<UpsertSynonymSetRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UpsertSynonymSetRequest>,
   output: __S(2112, __c66, 0) as any as S.Schema<UpsertSynonymSetResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
@@ -3723,7 +4067,7 @@ export const upsertSynonymSetItem: API.OperationMethod<
   UpsertSynonymSetItemError,
   TypesenseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UpsertSynonymSetItemRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpsertSynonymSetItemRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<UpsertSynonymSetItemResponse>,
   errors: [BadRequest],
   serviceErrors: TypesenseServiceErrors,
@@ -3737,7 +4081,7 @@ export type VoteError = TypesenseOpError;
 /** Triggers a follower node to initiate the raft voting process, which triggers leader re-election. Triggers a follower node to initiate the raft voting process, which triggers leader re-election. The follower node that you run this operation against will become the new leader, once this command succeeds. */
 export const vote: API.OperationMethod<VoteRequest, SuccessStatus, VoteError, TypesenseOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(3168, __c99, 0) as any as S.Schema<VoteRequest>,
+    input: __S(3200, __c100, 0) as any as S.Schema<VoteRequest>,
     output: __S(928, __c29, 0) as any as S.Schema<SuccessStatus>,
     errors: [],
     serviceErrors: TypesenseServiceErrors,
@@ -3766,6 +4110,7 @@ function __c1(j: number): any {
           model_name: S.optional(S.String),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           api_url: S.optional(S.String),
+          url: S.optional(S.String),
           max_bytes: S.optional(S.Number),
           temperature: S.optional(S.Number),
           system_prompt: S.optional(S.String),
@@ -3778,6 +4123,7 @@ function __c1(j: number): any {
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          service_account: S.optional(__S(2688, __c84, 0)),
           region: S.optional(S.String),
           max_output_tokens: S.optional(S.Number),
           account_id: S.optional(S.String),
@@ -3794,6 +4140,7 @@ function __c2(j: number): any {
           model_name: S.optional(S.String),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           api_url: S.optional(S.String),
+          url: S.optional(S.String),
           max_bytes: S.optional(S.Number),
           temperature: S.optional(S.Number),
           system_prompt: S.optional(S.String),
@@ -3806,6 +4153,7 @@ function __c2(j: number): any {
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          service_account: S.optional(__S(2688, __c84, 0)),
           region: S.optional(S.String),
           max_output_tokens: S.optional(S.Number),
           account_id: S.optional(S.String),
@@ -3892,6 +4240,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
+          compact_store: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/collections/{collectionName}", code: 200 })),
       ).annotate({ identifier: "DeleteCollectionRequest" });
   }
@@ -3960,6 +4309,7 @@ function __c14(j: number): any {
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
           documentId: S.String.pipe(T.Label()),
+          ignore_not_found: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4169,7 +4519,7 @@ function __c30(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/conversations/models", code: 200 })),
       ).annotate({ identifier: "GetAllConversationModelsRequest" });
     case 1:
-      return S.Array(__S(3104, __c97, 0));
+      return S.Array(__S(3136, __c98, 0));
     case 2:
       return S.suspend(() => __S(961, __c30, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAllConversationModelsResponse",
@@ -4205,6 +4555,7 @@ function __c32(j: number): any {
             "validate_field_names",
             "nl_query",
             "nl_model_id",
+            "nl_query_prompt_cache_ttl",
             "query_by_weights",
             "text_match_type",
             "prefix",
@@ -4236,6 +4587,7 @@ function __c32(j: number): any {
             "highlight_end_tag",
             "enable_highlight_v1",
             "enable_analytics",
+            "analytics_tag",
             "snippet_threshold",
             "synonym_sets",
             "drop_tokens_threshold",
@@ -4281,8 +4633,9 @@ function __c32(j: number): any {
             "conversation",
             "conversation_model_id",
             "conversation_id",
+            "diversity_lambda",
           ],
-          ["union", "searches"],
+          ["union", "remove_duplicates", "searches"],
         ]),
       );
     case 2:
@@ -4434,7 +4787,7 @@ function __c39(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/collections", code: 200 })),
       ).annotate({ identifier: "GetCollectionsRequest" });
     case 2:
-      return S.Array(__S(2689, __c84, 1));
+      return S.Array(__S(2721, __c85, 1));
     case 3:
       return S.suspend(() => __S(1250, __c39, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCollectionsResponse",
@@ -4478,6 +4831,9 @@ function __c43(j: number): any {
           query: S.optional(S.String),
           match: S.optional(S.String),
           filter_by: S.optional(S.String),
+          synonyms: S.optional(S.Boolean),
+          stem: S.optional(S.Boolean),
+          stemming_dictionary: S.optional(S.String),
         }),
       ).annotate({ identifier: "CurationRule" });
     case 1:
@@ -4491,6 +4847,22 @@ function __c43(j: number): any {
       return S.Array(__S(1377, __c43, 1));
     case 3:
       return S.Array(__S(416, __c13, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          method: S.String,
+          weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CurationItemCreateSchemaDiversitySimilarityMetricItem" });
+    case 5:
+      return S.Array(__S(1380, __c43, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          similarity_metric: S.optional(__S(1381, __c43, 5)),
+        }),
+      ).annotate({ identifier: "CurationItemCreateSchemaDiversity" });
   }
 }
 function __c44(j: number): any {
@@ -4511,6 +4883,7 @@ function __c44(j: number): any {
           effective_to_ts: S.optional(S.Number),
           stop_processing: S.optional(S.Boolean),
           id: S.optional(S.String),
+          diversity: S.optional(__S(1382, __c43, 6)),
         }),
       ).annotate({ identifier: "CurationItemCreateSchema" });
     case 1:
@@ -4560,6 +4933,7 @@ function __c46(j: number): any {
           effective_to_ts: S.optional(S.Number),
           stop_processing: S.optional(S.Boolean),
           id: S.String,
+          diversity: S.optional(__S(1382, __c43, 6)),
         }),
       ).annotate({ identifier: "GetCurationSetItemResponse" });
   }
@@ -4603,6 +4977,8 @@ function __c49(j: number): any {
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
           documentId: S.String.pipe(T.Label()),
+          include_fields: S.optional(S.String.pipe(T.Query())),
+          exclude_fields: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4637,6 +5013,7 @@ function __c51(j: number): any {
           actions: __S(1792, __c56, 0),
           collections: __S(1792, __c56, 0),
           expires_at: S.optional(S.Number),
+          autodelete: S.optional(S.Boolean),
           id: S.optional(S.Number),
           value_prefix: S.optional(S.String),
         }),
@@ -4724,6 +5101,7 @@ function __c57(j: number): any {
             "validate_field_names",
             "nl_query",
             "nl_model_id",
+            "nl_query_prompt_cache_ttl",
             "query_by_weights",
             "text_match_type",
             "prefix",
@@ -4755,6 +5133,7 @@ function __c57(j: number): any {
             "highlight_end_tag",
             "enable_highlight_v1",
             "enable_analytics",
+            "analytics_tag",
             "snippet_threshold",
             "synonym_sets",
             "drop_tokens_threshold",
@@ -4800,8 +5179,9 @@ function __c57(j: number): any {
             "conversation",
             "conversation_model_id",
             "conversation_id",
+            "diversity_lambda",
           ],
-          ["union", "searches"],
+          ["union", "remove_duplicates", "searches"],
         ]),
       );
     case 2:
@@ -5035,6 +5415,8 @@ function __c72(j: number): any {
           batch_size: S.optional(S.Number),
           return_id: S.optional(S.Boolean),
           remote_embedding_batch_size: S.optional(S.Number),
+          remote_embedding_timeout_ms: S.optional(S.Number),
+          remote_embedding_num_tries: S.optional(S.Number),
           return_doc: S.optional(S.Boolean),
           action: S.optional(S.String),
           dirty_values: S.optional(S.String),
@@ -5074,6 +5456,8 @@ function __c74(j: number): any {
           collectionName: S.String.pipe(T.Label()),
           action: S.optional(S.String.pipe(T.Query())),
           dirty_values: S.optional(S.String.pipe(T.Query())),
+          remote_embedding_timeout_ms: S.optional(S.Number.pipe(T.Query())),
+          remote_embedding_num_tries: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/collections/{collectionName}/documents", code: 200 }),
         ),
@@ -5104,6 +5488,7 @@ function __c76(j: number): any {
           validate_field_names: S.optional(S.Boolean),
           nl_query: S.optional(S.Boolean),
           nl_model_id: S.optional(S.String),
+          nl_query_prompt_cache_ttl: S.optional(S.Number),
           query_by_weights: S.optional(S.String),
           text_match_type: S.optional(S.String),
           prefix: S.optional(S.String),
@@ -5135,6 +5520,7 @@ function __c76(j: number): any {
           highlight_end_tag: S.optional(S.String),
           enable_highlight_v1: S.optional(S.Boolean),
           enable_analytics: S.optional(S.Boolean),
+          analytics_tag: S.optional(S.String),
           snippet_threshold: S.optional(S.Number),
           synonym_sets: S.optional(S.String),
           drop_tokens_threshold: S.optional(S.Number),
@@ -5180,6 +5566,7 @@ function __c76(j: number): any {
           conversation: S.optional(S.Boolean),
           conversation_model_id: S.optional(S.String),
           conversation_id: S.optional(S.String),
+          diversity_lambda: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchParameters" });
     case 1:
@@ -5351,6 +5738,9 @@ function __c78(j: number): any {
         S.Struct({
           q: S.optional(S.String),
           query_by: S.optional(S.String),
+          nl_query: S.optional(S.Boolean),
+          nl_model_id: S.optional(S.String),
+          nl_query_prompt_cache_ttl: S.optional(S.Number),
           query_by_weights: S.optional(S.String),
           text_match_type: S.optional(S.String),
           prefix: S.optional(S.String),
@@ -5380,6 +5770,7 @@ function __c78(j: number): any {
           highlight_affix_num_tokens: S.optional(S.Number),
           highlight_start_tag: S.optional(S.String),
           highlight_end_tag: S.optional(S.String),
+          enable_highlight_v1: S.optional(S.Boolean),
           snippet_threshold: S.optional(S.Number),
           drop_tokens_threshold: S.optional(S.Number),
           drop_tokens_mode: S.optional(S.String),
@@ -5387,7 +5778,9 @@ function __c78(j: number): any {
           enable_typos_for_alpha_numerical_tokens: S.optional(S.Boolean),
           filter_curated_hits: S.optional(S.Boolean),
           enable_synonyms: S.optional(S.Boolean),
+          synonym_sets: S.optional(S.String),
           enable_analytics: S.optional(S.Boolean),
+          analytics_tag: S.optional(S.String),
           synonym_prefix: S.optional(S.Boolean),
           demote_synonym_match: S.optional(S.Boolean),
           synonym_num_typos: S.optional(S.Number),
@@ -5396,10 +5789,12 @@ function __c78(j: number): any {
           curation_tags: S.optional(S.String),
           highlight_fields: S.optional(S.String),
           rerank_hybrid_matches: S.optional(S.Boolean),
+          split_join_tokens: S.optional(S.String),
           pre_segmented_query: S.optional(S.Boolean),
           preset: S.optional(S.String),
           enable_curations: S.optional(S.Boolean),
           prioritize_exact_match: S.optional(S.Boolean),
+          max_candidates: S.optional(S.Number),
           prioritize_token_position: S.optional(S.Boolean),
           prioritize_num_matching_fields: S.optional(S.Boolean),
           enable_typos_for_numerical_tokens: S.optional(S.Boolean),
@@ -5423,8 +5818,11 @@ function __c78(j: number): any {
           conversation: S.optional(S.Boolean),
           conversation_model_id: S.optional(S.String),
           conversation_id: S.optional(S.String),
-          validate_field_names: S.optional(S.Boolean),
+          conversation_stream: S.optional(S.Boolean),
           collection: S.optional(S.String),
+          limit_multi_searches: S.optional(S.Number),
+          validate_field_names: S.optional(S.Boolean),
+          diversity_lambda: S.optional(S.Number),
           x_typesense_api_key: S.optional(
             S.String.pipe(T.Body("x-typesense-api-key"), T.SensitiveValue({})),
           ),
@@ -5437,6 +5835,9 @@ function __c78(j: number): any {
         S.Struct({
           q: S.optional(S.String),
           query_by: S.optional(S.String),
+          nl_query: S.optional(S.Boolean),
+          nl_model_id: S.optional(S.String),
+          nl_query_prompt_cache_ttl: S.optional(S.Number),
           query_by_weights: S.optional(S.String),
           text_match_type: S.optional(S.String),
           prefix: S.optional(S.String),
@@ -5466,6 +5867,7 @@ function __c78(j: number): any {
           highlight_affix_num_tokens: S.optional(S.Number),
           highlight_start_tag: S.optional(S.String),
           highlight_end_tag: S.optional(S.String),
+          enable_highlight_v1: S.optional(S.Boolean),
           snippet_threshold: S.optional(S.Number),
           drop_tokens_threshold: S.optional(S.Number),
           drop_tokens_mode: S.optional(S.String),
@@ -5473,7 +5875,9 @@ function __c78(j: number): any {
           enable_typos_for_alpha_numerical_tokens: S.optional(S.Boolean),
           filter_curated_hits: S.optional(S.Boolean),
           enable_synonyms: S.optional(S.Boolean),
+          synonym_sets: S.optional(S.String),
           enable_analytics: S.optional(S.Boolean),
+          analytics_tag: S.optional(S.String),
           synonym_prefix: S.optional(S.Boolean),
           demote_synonym_match: S.optional(S.Boolean),
           synonym_num_typos: S.optional(S.Number),
@@ -5482,10 +5886,12 @@ function __c78(j: number): any {
           curation_tags: S.optional(S.String),
           highlight_fields: S.optional(S.String),
           rerank_hybrid_matches: S.optional(S.Boolean),
+          split_join_tokens: S.optional(S.String),
           pre_segmented_query: S.optional(S.Boolean),
           preset: S.optional(S.String),
           enable_curations: S.optional(S.Boolean),
           prioritize_exact_match: S.optional(S.Boolean),
+          max_candidates: S.optional(S.Number),
           prioritize_token_position: S.optional(S.Boolean),
           prioritize_num_matching_fields: S.optional(S.Boolean),
           enable_typos_for_numerical_tokens: S.optional(S.Boolean),
@@ -5509,7 +5915,11 @@ function __c78(j: number): any {
           conversation: S.optional(S.Boolean),
           conversation_model_id: S.optional(S.String),
           conversation_id: S.optional(S.String),
+          conversation_stream: S.optional(S.Boolean),
+          collection: S.optional(S.String),
+          limit_multi_searches: S.optional(S.Number),
           validate_field_names: S.optional(S.Boolean),
+          diversity_lambda: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MultiSearchParameters" });
     case 3:
@@ -5517,6 +5927,7 @@ function __c78(j: number): any {
         S.Struct({
           multiSearchParameters: __S(2498, __c78, 2).pipe(T.Query()),
           union: S.optional(S.Boolean),
+          remove_duplicates: S.optional(S.Boolean),
           searches: __S(2497, __c78, 1),
         }).pipe(T.Http({ method: "POST", uri: "/multi_search", code: 200 })),
       ).annotate({ identifier: "SearchMultiRequest" });
@@ -5577,16 +5988,18 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          fields: S.optional(__S(2723, __c85, 3)),
+          fields: S.optional(__S(2756, __c86, 4)),
           synonym_sets: S.optional(__S(1792, __c56, 0)),
+          curation_sets: S.optional(__S(1792, __c56, 0)),
           metadata: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "PATCH", uri: "/collections/{collectionName}", code: 200 })),
       ).annotate({ identifier: "UpdateCollectionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(2723, __c85, 3)),
+          fields: S.optional(__S(2756, __c86, 4)),
           synonym_sets: S.optional(__S(1792, __c56, 0)),
+          curation_sets: S.optional(__S(1792, __c56, 0)),
           metadata: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CollectionUpdateSchema" });
@@ -5607,6 +6020,9 @@ function __c82(j: number): any {
           ttl: S.optional(S.Number),
           max_bytes: S.optional(S.Number),
           vllm_url: S.optional(S.String),
+          openai_url: S.optional(S.String),
+          openai_path: S.optional(S.String),
+          url: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/conversations/models/{modelId}", code: 200 })),
       ).annotate({ identifier: "UpdateConversationModelRequest" });
   }
@@ -5616,20 +6032,35 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          src_name: S.optional(S.String.pipe(T.Query())),
+          copy_documents: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String,
-          fields: __S(2723, __c85, 3),
+          fields: __S(2756, __c86, 4),
           default_sorting_field: S.optional(S.String),
           token_separators: S.optional(__S(1792, __c56, 0)),
           synonym_sets: S.optional(__S(1792, __c56, 0)),
           enable_nested_fields: S.optional(S.Boolean),
           symbols_to_index: S.optional(__S(1792, __c56, 0)),
-          voice_query_model: S.optional(__S(2688, __c84, 0)),
+          curation_sets: S.optional(__S(1792, __c56, 0)),
+          voice_query_model: S.optional(__S(2720, __c85, 0)),
           metadata: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/collections", code: 200 })),
       ).annotate({ identifier: "CreateCollectionRequest" });
   }
 }
 function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_email: S.String,
+          private_key: S.String.pipe(T.SensitiveValue({})),
+          token_uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldEmbedModelConfigServiceAccount" });
+  }
+}
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5641,13 +6072,14 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          fields: __S(2723, __c85, 3),
+          fields: __S(2756, __c86, 4),
           default_sorting_field: S.optional(S.String),
           token_separators: S.optional(__S(1792, __c56, 0)),
           synonym_sets: S.optional(__S(1792, __c56, 0)),
           enable_nested_fields: S.optional(S.Boolean),
           symbols_to_index: S.optional(__S(1792, __c56, 0)),
-          voice_query_model: S.optional(__S(2688, __c84, 0)),
+          curation_sets: S.optional(__S(1792, __c56, 0)),
+          voice_query_model: S.optional(__S(2720, __c85, 0)),
           metadata: S.optional(S.Unknown),
           num_documents: S.Number,
           created_at: S.Number,
@@ -5655,9 +6087,16 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateCollectionResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ef_construction: S.optional(S.Number),
+          M: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FieldHnswParams" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           model_name: S.String,
@@ -5668,18 +6107,22 @@ function __c85(j: number): any {
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           project_id: S.optional(S.String),
+          region: S.optional(S.String),
+          service_account: S.optional(__S(2688, __c84, 0)),
+          document_task: S.optional(S.String),
+          query_task: S.optional(S.String),
           indexing_prefix: S.optional(S.String),
           query_prefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldEmbedModelConfig" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           from: __S(1792, __c56, 0),
-          model_config: __S(2720, __c85, 0),
+          model_config: __S(2753, __c86, 1),
         }),
       ).annotate({ identifier: "FieldEmbed" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -5692,23 +6135,26 @@ function __c85(j: number): any {
           infix: S.optional(S.Boolean),
           reference: S.optional(S.String),
           async_reference: S.optional(S.Boolean),
+          cascade_delete: S.optional(S.Boolean),
           num_dim: S.optional(S.Number),
+          hnsw_params: S.optional(__S(2752, __c86, 0)),
           drop: S.optional(S.Boolean),
           store: S.optional(S.Boolean),
           vec_dist: S.optional(S.String),
           range_index: S.optional(S.Boolean),
           stem: S.optional(S.Boolean),
           stem_dictionary: S.optional(S.String),
+          truncate_len: S.optional(S.Number),
           token_separators: S.optional(__S(1792, __c56, 0)),
           symbols_to_index: S.optional(__S(1792, __c56, 0)),
-          embed: S.optional(__S(2721, __c85, 1)),
+          embed: S.optional(__S(2754, __c86, 2)),
         }),
       ).annotate({ identifier: "Field" });
-    case 3:
-      return S.Array(__S(2722, __c85, 2));
+    case 4:
+      return S.Array(__S(2755, __c86, 3));
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5726,7 +6172,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateDocumentRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5738,7 +6184,7 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           collectionName: S.String.pipe(T.Label()),
-          updateDocumentsParameters: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
+          updateDocumentsParameters: S.optional(__S(2816, __c88, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/collections/{collectionName}/documents", code: 200 }),
         ),
@@ -5751,7 +6197,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateDocumentsResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5760,6 +6206,7 @@ function __c88(j: number): any {
           model_name: S.optional(S.String),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           api_url: S.optional(S.String),
+          url: S.optional(S.String),
           max_bytes: S.optional(S.Number),
           temperature: S.optional(S.Number),
           system_prompt: S.optional(S.String),
@@ -5772,6 +6219,7 @@ function __c88(j: number): any {
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          service_account: S.optional(__S(2688, __c84, 0)),
           region: S.optional(S.String),
           max_output_tokens: S.optional(S.Number),
           account_id: S.optional(S.String),
@@ -5780,7 +6228,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateNLSearchModelRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5791,20 +6239,23 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpsertAliasRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ruleName: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          type: S.optional(S.String),
+          collection: S.optional(S.String),
+          event_type: S.optional(S.String),
           rule_tag: S.optional(S.String),
           params: S.optional(__S(224, __c7, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/analytics/rules/{ruleName}", code: 200 })),
       ).annotate({ identifier: "UpsertAnalyticsRuleRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5816,7 +6267,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpsertCurationSetRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5836,6 +6287,7 @@ function __c92(j: number): any {
           effective_to_ts: S.optional(S.Number),
           stop_processing: S.optional(S.Boolean),
           id: S.optional(S.String),
+          diversity: S.optional(__S(1382, __c43, 6)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5846,7 +6298,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpsertCurationSetItemRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -5857,6 +6309,7 @@ function __c93(j: number): any {
             "validate_field_names",
             "nl_query",
             "nl_model_id",
+            "nl_query_prompt_cache_ttl",
             "query_by_weights",
             "text_match_type",
             "prefix",
@@ -5888,6 +6341,7 @@ function __c93(j: number): any {
             "highlight_end_tag",
             "enable_highlight_v1",
             "enable_analytics",
+            "analytics_tag",
             "snippet_threshold",
             "synonym_sets",
             "drop_tokens_threshold",
@@ -5933,15 +6387,16 @@ function __c93(j: number): any {
             "conversation",
             "conversation_model_id",
             "conversation_id",
+            "diversity_lambda",
           ],
-          ["union", "searches"],
+          ["union", "remove_duplicates", "searches"],
         ]),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           presetId: S.String.pipe(T.Label()),
-          value: __S(2976, __c93, 0),
+          value: __S(3008, __c94, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/presets/{presetId}", code: 200 })),
       ).annotate({ identifier: "UpsertPresetRequest" });
     case 2:
@@ -5953,6 +6408,7 @@ function __c93(j: number): any {
             "validate_field_names",
             "nl_query",
             "nl_model_id",
+            "nl_query_prompt_cache_ttl",
             "query_by_weights",
             "text_match_type",
             "prefix",
@@ -5984,6 +6440,7 @@ function __c93(j: number): any {
             "highlight_end_tag",
             "enable_highlight_v1",
             "enable_analytics",
+            "analytics_tag",
             "snippet_threshold",
             "synonym_sets",
             "drop_tokens_threshold",
@@ -6029,20 +6486,21 @@ function __c93(j: number): any {
             "conversation",
             "conversation_model_id",
             "conversation_id",
+            "diversity_lambda",
           ],
-          ["union", "searches"],
+          ["union", "remove_duplicates", "searches"],
         ]),
       );
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: __S(2978, __c93, 2),
+          value: __S(3010, __c94, 2),
           name: S.String,
         }),
       ).annotate({ identifier: "UpsertPresetResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6054,7 +6512,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpsertStopwordsSetRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6065,7 +6523,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpsertSynonymSetRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6079,11 +6537,14 @@ function __c96(j: number): any {
           ttl: S.optional(S.Number),
           max_bytes: S.Number,
           vllm_url: S.optional(S.String),
+          openai_url: S.optional(S.String),
+          openai_path: S.optional(S.String),
+          url: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/conversations/models", code: 200 })),
       ).annotate({ identifier: "CreateConversationModelRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6097,11 +6558,14 @@ function __c97(j: number): any {
           ttl: S.optional(S.Number),
           max_bytes: S.Number,
           vllm_url: S.optional(S.String),
+          openai_url: S.optional(S.String),
+          openai_path: S.optional(S.String),
+          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateConversationModelResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6122,26 +6586,12 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpsertSynonymSetItemRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/operations/vote", code: 200 })),
       ).annotate({ identifier: "VoteRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          description: S.String,
-          actions: __S(1792, __c56, 0),
-          collections: __S(1792, __c56, 0),
-          expires_at: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/keys", code: 200 })),
-      ).annotate({ identifier: "CreateKeyRequest" });
   }
 }
 function __c101(j: number): any {
@@ -6154,6 +6604,22 @@ function __c101(j: number): any {
           actions: __S(1792, __c56, 0),
           collections: __S(1792, __c56, 0),
           expires_at: S.optional(S.Number),
+          autodelete: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/keys", code: 200 })),
+      ).annotate({ identifier: "CreateKeyRequest" });
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          description: S.String,
+          actions: __S(1792, __c56, 0),
+          collections: __S(1792, __c56, 0),
+          expires_at: S.optional(S.Number),
+          autodelete: S.optional(S.Boolean),
           id: S.optional(S.Number),
           value_prefix: S.optional(S.String),
         }),

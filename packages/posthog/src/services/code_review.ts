@@ -133,9 +133,9 @@ export interface CodeReviewApprovalRepository {
   routing_fork_labels: CodeReviewApprovalRepositoryRoutingForkLabelsMap;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review: boolean;
-  /** Whether `stamp --allow-broadcast` and review requests with allow_broadcast set to true may ask people to review. When auto-approval does not approve the pull request, it posts the pull request to broadcast_slack_channel_id. Turning it on needs a channel. Defaults to false. */
-  broadcast_enabled: boolean;
-  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
+  /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
+  broadcast_enabled: boolean | null;
+  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
   broadcast_slack_channel_id: string;
   /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
   broadcast_slack_channel_name: string;
@@ -259,9 +259,9 @@ export interface CreateCodeReviewApprovalsRepositoryRequest {
   routing_fork_labels?: CreateCodeReviewApprovalsRepositoryRequestRoutingForkLabelsMap | undefined;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review?: boolean | undefined;
-  /** Whether `stamp --allow-broadcast` and review requests with allow_broadcast set to true may ask people to review. When auto-approval does not approve the pull request, it posts the pull request to broadcast_slack_channel_id. Turning it on needs a channel. Defaults to false. */
-  broadcast_enabled?: boolean | undefined;
-  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
+  /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
+  broadcast_enabled?: boolean | null | undefined;
+  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
   broadcast_slack_channel_id?: string | undefined;
   /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
   broadcast_slack_channel_name?: string | undefined;
@@ -323,7 +323,7 @@ export interface ReviewReasoning {
   /** A plain-language summary of what the change does. */
   change_summary: string | null;
 }
-/** * `pending` - Waiting for Stamphog * `open` - Waiting for a person * `approved` - Approved by a person * `stamphog_approved` - Approved by Stamphog * `merged` - Merged * `closed` - Closed */
+/** * `pending` - Waiting for auto-approval * `open` - Waiting for a person * `approved` - Approved by a person * `stamphog_approved` - Auto-approved * `merged` - Merged * `closed` - Closed */
 export type BroadcastRequestStatusEnum =
   | "pending"
   | "open"
@@ -349,7 +349,7 @@ export type CodeReviewApprovalBroadcastRequestDeliveriesList =
 export interface CodeReviewApprovalBroadcastRequest {
   /** ID of the Broadcast request. */
   id: string;
-  /** 'pending' while auto-approval reviews the head, so nothing is posted yet. 'open' when auto-approval did not approve and the request waits for a person. 'approved' when a person approved the current head; a new push sets 'open' again. 'stamphog_approved' when auto-approval approved, so no person needs to look. 'merged' or 'closed' when the pull request merged or closed. Only 'pending', 'open' and 'approved' are active, and a pull request has at most one active request. * `pending` - Waiting for Stamphog * `open` - Waiting for a person * `approved` - Approved by a person * `stamphog_approved` - Approved by Stamphog * `merged` - Merged * `closed` - Closed */
+  /** 'pending' while auto-approval reviews the head, so nothing is posted yet. 'open' when auto-approval did not approve and the request waits for a person. 'approved' when a person approved the current head; a new push sets 'open' again. 'stamphog_approved' when auto-approval approved, so no person needs to look. 'merged' or 'closed' when the pull request merged or closed. Only 'pending', 'open' and 'approved' are active, and a pull request has at most one active request. * `pending` - Waiting for auto-approval * `open` - Waiting for a person * `approved` - Approved by a person * `stamphog_approved` - Auto-approved * `merged` - Merged * `closed` - Closed */
   status: BroadcastRequestStatusEnum;
   /** The pull request head the request follows. A push moves it. */
   head_sha: string;
@@ -438,6 +438,8 @@ export interface CreateCodeReviewInstallationClaimRequest {
   /** 'all' reviews every repository of the installation that no other project selected. At most one project per installation can choose it. 'selected' reviews only selected repositories. * `all` - All repositories * `selected` - Only selected repositories */
   scope: ReviewInstallationClaimScopeEnum | (string & {});
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -456,6 +458,8 @@ export interface UserBasic {
   id: number;
   uuid: string;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email: string;
@@ -722,6 +726,20 @@ export interface DigestRun {
   /** When the digest was posted to Slack, if it was. */
   posted_at: string | null;
 }
+export interface GetCodeReviewApprovalsProjectSettingsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface CodeReviewApprovalProjectSettings {
+  /** Whether every repository of the project may send pull requests to broadcast_slack_channel_id for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. A repository with broadcast_enabled set to false stays out, and one set to true uses its own channel. Turning it on needs a channel. Defaults to false. */
+  broadcast_enabled?: boolean | undefined;
+  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests of the project's repositories that need a person to review. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
+  broadcast_slack_channel_id?: string | undefined;
+  /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
+  broadcast_slack_channel_name?: string | undefined;
+  /** When a manager last saved the settings. Null while the defaults apply. */
+  updated_at?: string | null | undefined;
+}
 export interface GetCodeReviewApprovalsPullRequestRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -850,7 +868,7 @@ export interface CodeReviewApprovalRoutingPullRequest {
   changed_files?: number | null | undefined;
   /** The auto-approval reviewer's one sentence about the whole change, from the newest completed review of the pull request that wrote one, at any head. Null when no review wrote one. */
   summary?: string | null | undefined;
-  /** Whether a standing stamphog approval (posted at the head, or kept there because the diff did not change) covers the head this routing run decided on. That is the head routing last decided on with latest_per_pr, which is usually but not always the merged head. */
+  /** Whether a standing auto-approval (posted at the head, or kept there because the diff did not change) covers the head this routing run decided on. That is the head routing last decided on with latest_per_pr, which is usually but not always the merged head. */
   auto_approved?: boolean | undefined;
 }
 /** * `single_candidate` - Single candidate * `fork` - Fork * `nothing_cuttable` - Nothing cuttable * `no_answer` - No answer * `stamphog_approved` - Auto-approved * `files_truncated` - Files truncated * `attested` - Every file attested */
@@ -1948,6 +1966,16 @@ export interface ReviewCodeRepositoryChoicesDestroyRequest {
   id: string;
 }
 export interface ReviewCodeRepositoryChoicesDestroyResponse {}
+export interface UpdateCodeReviewApprovalsProjectSettingsPartialRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Whether every repository of the project may send pull requests to broadcast_slack_channel_id for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. A repository with broadcast_enabled set to false stays out, and one set to true uses its own channel. Turning it on needs a channel. Defaults to false. */
+  broadcast_enabled?: boolean | undefined;
+  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests of the project's repositories that need a person to review. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
+  broadcast_slack_channel_id?: string | undefined;
+  /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
+  broadcast_slack_channel_name?: string | undefined;
+}
 /** On fork pull requests, routing adds the mapped label instead of requesting a review from the team, so an outside author cannot notify it. Keys are owners.yaml team slugs such as 'team-devex', values are GitHub label names. A team with no entry gets a review request as usual. Sending the field replaces the whole map, and an empty object removes every label. */
 export type UpdateCodeReviewApprovalsRepositoryRequestRoutingForkLabelsMap = {
   [key: string]: string | undefined;
@@ -1974,9 +2002,9 @@ export interface UpdateCodeReviewApprovalsRepositoryRequest {
   routing_fork_labels?: UpdateCodeReviewApprovalsRepositoryRequestRoutingForkLabelsMap | undefined;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review?: boolean | undefined;
-  /** Whether `stamp --allow-broadcast` and review requests with allow_broadcast set to true may ask people to review. When auto-approval does not approve the pull request, it posts the pull request to broadcast_slack_channel_id. Turning it on needs a channel. Defaults to false. */
-  broadcast_enabled?: boolean | undefined;
-  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
+  /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
+  broadcast_enabled?: boolean | null | undefined;
+  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
   broadcast_slack_channel_id?: string | undefined;
   /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
   broadcast_slack_channel_name?: string | undefined;
@@ -2009,9 +2037,9 @@ export interface UpdateCodeReviewApprovalsRepositoryPartialRequest {
     | undefined;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review?: boolean | undefined;
-  /** Whether `stamp --allow-broadcast` and review requests with allow_broadcast set to true may ask people to review. When auto-approval does not approve the pull request, it posts the pull request to broadcast_slack_channel_id. Turning it on needs a channel. Defaults to false. */
-  broadcast_enabled?: boolean | undefined;
-  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
+  /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
+  broadcast_enabled?: boolean | null | undefined;
+  /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
   broadcast_slack_channel_id?: string | undefined;
   /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
   broadcast_slack_channel_name?: string | undefined;
@@ -2087,11 +2115,11 @@ export const codeReviewApprovalsRepositoriesAddRepositoryCreate: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    784,
-    __c49,
+    800,
+    __c50,
     0,
   ) as any as S.Schema<CodeReviewApprovalsRepositoriesAddRepositoryCreateRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<CodeReviewApprovalRepository>,
+  output: __S(817, __c51, 1) as any as S.Schema<CodeReviewApprovalRepository>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2109,11 +2137,11 @@ export const codeReviewApprovalsRepositoriesInstallInfoRetrieve: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    992,
-    __c62,
+    1008,
+    __c63,
     0,
   ) as any as S.Schema<CodeReviewApprovalsRepositoriesInstallInfoRetrieveRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<CodeReviewApprovalInstallInfo>,
+  output: __S(1009, __c63, 1) as any as S.Schema<CodeReviewApprovalInstallInfo>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2134,8 +2162,8 @@ export const codeReviewReviewsTriggerCreate: API.OperationMethod<
   CodeReviewReviewsTriggerCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<CodeReviewReviewsTriggerCreateRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<ReviewTriggerResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<CodeReviewReviewsTriggerCreateRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<ReviewTriggerResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2153,11 +2181,11 @@ export const createCodeReviewApprovalsRepositoriesSyncInstallation: API.Operatio
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1120,
-    __c70,
+    1168,
+    __c73,
     0,
   ) as any as S.Schema<CreateCodeReviewApprovalsRepositoriesSyncInstallationRequest>,
-  output: __S(1123, __c70, 3) as any as S.Schema<CodeReviewApprovalSyncInstallationResponse>,
+  output: __S(1171, __c73, 3) as any as S.Schema<CodeReviewApprovalSyncInstallationResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2174,8 +2202,8 @@ export const createCodeReviewApprovalsRepository: API.OperationMethod<
   CreateCodeReviewApprovalsRepositoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<CreateCodeReviewApprovalsRepositoryRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<CodeReviewApprovalRepository>,
+  input: __S(1216, __c76, 0) as any as S.Schema<CreateCodeReviewApprovalsRepositoryRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<CodeReviewApprovalRepository>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2192,8 +2220,8 @@ export const createCodeReviewApprovalsRun: API.OperationMethod<
   CreateCodeReviewApprovalsRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<CreateCodeReviewApprovalsRunRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<ReviewRequestResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<CreateCodeReviewApprovalsRunRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<ReviewRequestResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2310,6 +2338,24 @@ export const getCodeReviewApprovalsDigest: API.OperationMethod<
   span: "GetCodeReviewApprovalsDigest",
 }));
 
+export type GetCodeReviewApprovalsProjectSettingsError = PosthogOpError;
+/** The auto-approval settings that apply to every repository of the project. */
+export const getCodeReviewApprovalsProjectSettings: API.OperationMethod<
+  GetCodeReviewApprovalsProjectSettingsRequest,
+  CodeReviewApprovalProjectSettings,
+  GetCodeReviewApprovalsProjectSettingsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c17, 0) as any as S.Schema<GetCodeReviewApprovalsProjectSettingsRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<CodeReviewApprovalProjectSettings>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCodeReviewApprovalsProjectSettings",
+}));
+
 export type GetCodeReviewApprovalsPullRequestError = PosthogOpError;
 /** Read-only pull requests auto-approval knows about, filterable by PR number and merge state. */
 export const getCodeReviewApprovalsPullRequest: API.OperationMethod<
@@ -2318,8 +2364,8 @@ export const getCodeReviewApprovalsPullRequest: API.OperationMethod<
   GetCodeReviewApprovalsPullRequestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetCodeReviewApprovalsPullRequestRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<CodeReviewApprovalPullRequest>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetCodeReviewApprovalsPullRequestRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<CodeReviewApprovalPullRequest>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2337,11 +2383,11 @@ export const getCodeReviewApprovalsRepositoriesAvailableRepository: API.Operatio
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    304,
-    __c19,
+    336,
+    __c21,
     0,
   ) as any as S.Schema<GetCodeReviewApprovalsRepositoriesAvailableRepositoryRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<CodeReviewApprovalAvailableRepositories>,
+  output: __S(337, __c21, 1) as any as S.Schema<CodeReviewApprovalAvailableRepositories>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2358,8 +2404,8 @@ export const getCodeReviewApprovalsRepositoriesOwnersFile: API.OperationMethod<
   GetCodeReviewApprovalsRepositoriesOwnersFileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetCodeReviewApprovalsRepositoriesOwnersFileRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<CodeReviewApprovalOwnersFile>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetCodeReviewApprovalsRepositoriesOwnersFileRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<CodeReviewApprovalOwnersFile>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2376,8 +2422,8 @@ export const getCodeReviewApprovalsRepository: API.OperationMethod<
   GetCodeReviewApprovalsRepositoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetCodeReviewApprovalsRepositoryRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<CodeReviewApprovalRepository>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetCodeReviewApprovalsRepositoryRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<CodeReviewApprovalRepository>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2394,8 +2440,8 @@ export const getCodeReviewApprovalsReviewerRouting: API.OperationMethod<
   GetCodeReviewApprovalsReviewerRoutingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetCodeReviewApprovalsReviewerRoutingRequest>,
-  output: __S(357, __c22, 5) as any as S.Schema<CodeReviewApprovalRoutingRunDetail>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetCodeReviewApprovalsReviewerRoutingRequest>,
+  output: __S(389, __c24, 5) as any as S.Schema<CodeReviewApprovalRoutingRunDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2412,8 +2458,8 @@ export const getCodeReviewApprovalsRun: API.OperationMethod<
   GetCodeReviewApprovalsRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetCodeReviewApprovalsRunRequest>,
-  output: __S(1219, __c76, 3) as any as S.Schema<ReviewRun>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetCodeReviewApprovalsRunRequest>,
+  output: __S(1267, __c79, 3) as any as S.Schema<ReviewRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2430,7 +2476,7 @@ export const getCodeReviewProjectSettings: API.OperationMethod<
   GetCodeReviewProjectSettingsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetCodeReviewProjectSettingsRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetCodeReviewProjectSettingsRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<ReviewProjectSettings>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2448,8 +2494,8 @@ export const getCodeReviewRepositoryOverview: API.OperationMethod<
   GetCodeReviewRepositoryOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetCodeReviewRepositoryOverviewRequest>,
-  output: __S(420, __c26, 4) as any as S.Schema<ReviewRepositoryOverview>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetCodeReviewRepositoryOverviewRequest>,
+  output: __S(452, __c28, 4) as any as S.Schema<ReviewRepositoryOverview>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2466,8 +2512,8 @@ export const getCodeReviewReview: API.OperationMethod<
   GetCodeReviewReviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetCodeReviewReviewRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<ReviewDetail>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetCodeReviewReviewRequest>,
+  output: __S(475, __c29, 11) as any as S.Schema<ReviewDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2484,8 +2530,8 @@ export const getCodeReviewReviewsPerspectiveStat: API.OperationMethod<
   GetCodeReviewReviewsPerspectiveStatError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetCodeReviewReviewsPerspectiveStatRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<ReviewPerspectiveStats>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetCodeReviewReviewsPerspectiveStatRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<ReviewPerspectiveStats>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2502,8 +2548,8 @@ export const getCodeReviewReviewsPrStatus: API.OperationMethod<
   GetCodeReviewReviewsPrStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetCodeReviewReviewsPrStatusRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<ReviewPRStatus>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetCodeReviewReviewsPrStatusRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<ReviewPRStatus>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2520,8 +2566,8 @@ export const getCodeReviewReviewsTable: API.OperationMethod<
   GetCodeReviewReviewsTableError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetCodeReviewReviewsTableRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<ReviewReviewsTablePage>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetCodeReviewReviewsTableRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<ReviewReviewsTablePage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2538,8 +2584,8 @@ export const listCodeReviewApprovalsDigests: API.OperationMethod<
   ListCodeReviewApprovalsDigestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ListCodeReviewApprovalsDigestsRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<PaginatedDigestRunList>,
+  input: __S(576, __c36, 0) as any as S.Schema<ListCodeReviewApprovalsDigestsRequest>,
+  output: __S(578, __c36, 2) as any as S.Schema<PaginatedDigestRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2556,8 +2602,8 @@ export const listCodeReviewApprovalsPullRequests: API.OperationMethod<
   ListCodeReviewApprovalsPullRequestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ListCodeReviewApprovalsPullRequestsRequest>,
-  output: __S(562, __c35, 2) as any as S.Schema<PaginatedCodeReviewApprovalPullRequestList>,
+  input: __S(592, __c37, 0) as any as S.Schema<ListCodeReviewApprovalsPullRequestsRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<PaginatedCodeReviewApprovalPullRequestList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2574,8 +2620,8 @@ export const listCodeReviewApprovalsRepositories: API.OperationMethod<
   ListCodeReviewApprovalsRepositoriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListCodeReviewApprovalsRepositoriesRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<PaginatedCodeReviewApprovalRepositoryList>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListCodeReviewApprovalsRepositoriesRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<PaginatedCodeReviewApprovalRepositoryList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2592,8 +2638,8 @@ export const listCodeReviewApprovalsReviewerRouting: API.OperationMethod<
   ListCodeReviewApprovalsReviewerRoutingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListCodeReviewApprovalsReviewerRoutingRequest>,
-  output: __S(597, __c37, 5) as any as S.Schema<PaginatedCodeReviewApprovalRoutingRunList>,
+  input: __S(624, __c39, 0) as any as S.Schema<ListCodeReviewApprovalsReviewerRoutingRequest>,
+  output: __S(629, __c39, 5) as any as S.Schema<PaginatedCodeReviewApprovalRoutingRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2610,10 +2656,10 @@ export const listCodeReviewApprovalsReviewerRoutingOwners: API.OperationMethod<
   ListCodeReviewApprovalsReviewerRoutingOwnersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListCodeReviewApprovalsReviewerRoutingOwnersRequest>,
+  input: __S(640, __c40, 0) as any as S.Schema<ListCodeReviewApprovalsReviewerRoutingOwnersRequest>,
   output: __S(
-    611,
-    __c38,
+    643,
+    __c40,
     3,
   ) as any as S.Schema<ListCodeReviewApprovalsReviewerRoutingOwnersResponse>,
   errors: [],
@@ -2632,8 +2678,8 @@ export const listCodeReviewApprovalsRuns: API.OperationMethod<
   ListCodeReviewApprovalsRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ListCodeReviewApprovalsRunsRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<PaginatedReviewRunList>,
+  input: __S(656, __c41, 0) as any as S.Schema<ListCodeReviewApprovalsRunsRequest>,
+  output: __S(658, __c41, 2) as any as S.Schema<PaginatedReviewRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2650,8 +2696,8 @@ export const listCodeReviewBlindSpots: API.OperationMethod<
   ListCodeReviewBlindSpotsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ListCodeReviewBlindSpotsRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<ListCodeReviewBlindSpotsResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ListCodeReviewBlindSpotsRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<ListCodeReviewBlindSpotsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2668,8 +2714,8 @@ export const listCodeReviewInstallationClaims: API.OperationMethod<
   ListCodeReviewInstallationClaimsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ListCodeReviewInstallationClaimsRequest>,
-  output: __S(690, __c43, 2) as any as S.Schema<ListCodeReviewInstallationClaimsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ListCodeReviewInstallationClaimsRequest>,
+  output: __S(722, __c45, 2) as any as S.Schema<ListCodeReviewInstallationClaimsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2686,8 +2732,8 @@ export const listCodeReviewPerspectives: API.OperationMethod<
   ListCodeReviewPerspectivesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ListCodeReviewPerspectivesRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<ListCodeReviewPerspectivesResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ListCodeReviewPerspectivesRequest>,
+  output: __S(738, __c46, 2) as any as S.Schema<ListCodeReviewPerspectivesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2704,8 +2750,8 @@ export const listCodeReviewRepositories: API.OperationMethod<
   ListCodeReviewRepositoriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ListCodeReviewRepositoriesRequest>,
-  output: __S(738, __c46, 2) as any as S.Schema<ListCodeReviewRepositoriesResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ListCodeReviewRepositoriesRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListCodeReviewRepositoriesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2722,8 +2768,8 @@ export const listCodeReviewRepositoryChoices: API.OperationMethod<
   ListCodeReviewRepositoryChoicesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ListCodeReviewRepositoryChoicesRequest>,
-  output: __S(754, __c47, 2) as any as S.Schema<ListCodeReviewRepositoryChoicesResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListCodeReviewRepositoryChoicesRequest>,
+  output: __S(786, __c49, 2) as any as S.Schema<ListCodeReviewRepositoryChoicesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2740,8 +2786,8 @@ export const listCodeReviewResolution: API.OperationMethod<
   ListCodeReviewResolutionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListCodeReviewResolutionRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<ListCodeReviewResolutionResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListCodeReviewResolutionRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<ListCodeReviewResolutionResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2758,8 +2804,8 @@ export const listCodeReviewReviews: API.OperationMethod<
   ListCodeReviewReviewsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ListCodeReviewReviewsRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<ReviewRecentReviewsPage>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListCodeReviewReviewsRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<ReviewRecentReviewsPage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2776,8 +2822,8 @@ export const listCodeReviewValidators: API.OperationMethod<
   ListCodeReviewValidatorsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListCodeReviewValidatorsRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<ListCodeReviewValidatorsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ListCodeReviewValidatorsRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<ListCodeReviewValidatorsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2794,8 +2840,8 @@ export const reviewCodeApprovalsRepositoriesDestroy: API.OperationMethod<
   ReviewCodeApprovalsRepositoriesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ReviewCodeApprovalsRepositoriesDestroyRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<ReviewCodeApprovalsRepositoriesDestroyResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ReviewCodeApprovalsRepositoriesDestroyRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<ReviewCodeApprovalsRepositoriesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2812,8 +2858,8 @@ export const reviewCodeInstallationClaimsDestroy: API.OperationMethod<
   ReviewCodeInstallationClaimsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ReviewCodeInstallationClaimsDestroyRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<ReviewCodeInstallationClaimsDestroyResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<ReviewCodeInstallationClaimsDestroyRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<ReviewCodeInstallationClaimsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2830,7 +2876,7 @@ export const reviewCodeProjectSettingsPeopleDestroy: API.OperationMethod<
   ReviewCodeProjectSettingsPeopleDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ReviewCodeProjectSettingsPeopleDestroyRequest>,
+  input: __S(928, __c58, 0) as any as S.Schema<ReviewCodeProjectSettingsPeopleDestroyRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<ReviewProjectSettings>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -2848,8 +2894,8 @@ export const reviewCodeRepositoriesDestroy: API.OperationMethod<
   ReviewCodeRepositoriesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ReviewCodeRepositoriesDestroyRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<ReviewCodeRepositoriesDestroyResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ReviewCodeRepositoriesDestroyRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<ReviewCodeRepositoriesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2866,7 +2912,7 @@ export const reviewCodeRepositoriesPeopleDestroy: API.OperationMethod<
   ReviewCodeRepositoriesPeopleDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ReviewCodeRepositoriesPeopleDestroyRequest>,
+  input: __S(960, __c60, 0) as any as S.Schema<ReviewCodeRepositoriesPeopleDestroyRequest>,
   output: __S(160, __c10, 0) as any as S.Schema<ReviewRepository>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -2884,14 +2930,36 @@ export const reviewCodeRepositoryChoicesDestroy: API.OperationMethod<
   ReviewCodeRepositoryChoicesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ReviewCodeRepositoryChoicesDestroyRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<ReviewCodeRepositoryChoicesDestroyResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ReviewCodeRepositoryChoicesDestroyRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<ReviewCodeRepositoryChoicesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReviewCodeRepositoryChoicesDestroy",
+}));
+
+export type UpdateCodeReviewApprovalsProjectSettingsPartialError = PosthogOpError;
+/** Change the project's auto-approval settings. Only the fields sent change. Needs the manager level, because Broadcast decides who gets asked to review. */
+export const updateCodeReviewApprovalsProjectSettingsPartial: API.OperationMethod<
+  UpdateCodeReviewApprovalsProjectSettingsPartialRequest,
+  CodeReviewApprovalProjectSettings,
+  UpdateCodeReviewApprovalsProjectSettingsPartialError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    992,
+    __c62,
+    0,
+  ) as any as S.Schema<UpdateCodeReviewApprovalsProjectSettingsPartialRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<CodeReviewApprovalProjectSettings>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateCodeReviewApprovalsProjectSettingsPartial",
 }));
 
 export type UpdateCodeReviewApprovalsRepositoryError = PosthogOpError;
@@ -2902,8 +2970,8 @@ export const updateCodeReviewApprovalsRepository: API.OperationMethod<
   UpdateCodeReviewApprovalsRepositoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<UpdateCodeReviewApprovalsRepositoryRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<CodeReviewApprovalRepository>,
+  input: __S(1024, __c64, 0) as any as S.Schema<UpdateCodeReviewApprovalsRepositoryRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<CodeReviewApprovalRepository>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2920,8 +2988,8 @@ export const updateCodeReviewApprovalsRepositoryPartial: API.OperationMethod<
   UpdateCodeReviewApprovalsRepositoryPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<UpdateCodeReviewApprovalsRepositoryPartialRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<CodeReviewApprovalRepository>,
+  input: __S(1040, __c65, 0) as any as S.Schema<UpdateCodeReviewApprovalsRepositoryPartialRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<CodeReviewApprovalRepository>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2938,8 +3006,8 @@ export const updateCodeReviewBlindSpotPartial: API.OperationMethod<
   UpdateCodeReviewBlindSpotPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<UpdateCodeReviewBlindSpotPartialRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<ReviewBlindSpotsConfig>,
+  input: __S(1056, __c66, 0) as any as S.Schema<UpdateCodeReviewBlindSpotPartialRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<ReviewBlindSpotsConfig>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2956,7 +3024,7 @@ export const updateCodeReviewInstallationClaimPartial: API.OperationMethod<
   UpdateCodeReviewInstallationClaimPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<UpdateCodeReviewInstallationClaimPartialRequest>,
+  input: __S(1072, __c67, 0) as any as S.Schema<UpdateCodeReviewInstallationClaimPartialRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<ReviewInstallationClaim>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -2974,8 +3042,8 @@ export const updateCodeReviewPerspectivePartial: API.OperationMethod<
   UpdateCodeReviewPerspectivePartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<UpdateCodeReviewPerspectivePartialRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ReviewPerspectiveConfig>,
+  input: __S(1088, __c68, 0) as any as S.Schema<UpdateCodeReviewPerspectivePartialRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<ReviewPerspectiveConfig>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2992,7 +3060,7 @@ export const updateCodeReviewProjectSettingsPartial: API.OperationMethod<
   UpdateCodeReviewProjectSettingsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<UpdateCodeReviewProjectSettingsPartialRequest>,
+  input: __S(1104, __c69, 0) as any as S.Schema<UpdateCodeReviewProjectSettingsPartialRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<ReviewProjectSettings>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
@@ -3010,8 +3078,8 @@ export const updateCodeReviewResolutionPartial: API.OperationMethod<
   UpdateCodeReviewResolutionPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<UpdateCodeReviewResolutionPartialRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<ReviewResolutionConfig>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UpdateCodeReviewResolutionPartialRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<ReviewResolutionConfig>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3028,8 +3096,8 @@ export const updateCodeReviewValidatorPartial: API.OperationMethod<
   UpdateCodeReviewValidatorPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<UpdateCodeReviewValidatorPartialRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<ReviewValidatorConfig>,
+  input: __S(1136, __c71, 0) as any as S.Schema<UpdateCodeReviewValidatorPartialRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<ReviewValidatorConfig>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3100,6 +3168,7 @@ function __c4(j: number): any {
           id: S.Number,
           uuid: S.String,
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.String,
@@ -3373,6 +3442,35 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/code_review/approvals/project_settings/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetCodeReviewApprovalsProjectSettingsRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          broadcast_enabled: S.optional(S.Boolean),
+          broadcast_slack_channel_id: S.optional(S.String),
+          broadcast_slack_channel_name: S.optional(S.String),
+          updated_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CodeReviewApprovalProjectSettings" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3384,7 +3482,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetCodeReviewApprovalsPullRequestRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3419,15 +3517,15 @@ function __c18(j: number): any {
           deletions: S.Number,
           changed_files: S.Number,
           routing_mode: S.String,
-          routing: S.NullOr(__S(288, __c18, 0)),
-          broadcast_request: S.NullOr(__S(1202, __c75, 2)),
+          routing: S.NullOr(__S(320, __c20, 0)),
+          broadcast_request: S.NullOr(__S(1250, __c78, 2)),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "CodeReviewApprovalPullRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3446,14 +3544,14 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repositories: __S(1152, __c72, 0),
+          repositories: __S(1200, __c75, 0),
           total_count: S.Number,
           has_installation: S.Boolean,
         }),
       ).annotate({ identifier: "CodeReviewApprovalAvailableRepositories" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3476,7 +3574,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CodeReviewApprovalOwnersFile" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,7 +3591,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetCodeReviewApprovalsRepositoryRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3520,15 +3618,15 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingFile" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           outcome: S.String,
           reason: S.String,
-          pins: __S(370, __c23, 2),
+          pins: __S(402, __c25, 2),
           kind: S.String,
-          files: __S(354, __c22, 2),
+          files: __S(386, __c24, 2),
           owner: S.String,
           model_reason: S.optional(S.String),
           lines: S.optional(S.Number),
@@ -3537,14 +3635,14 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingRunOwnerDetail" });
     case 4:
-      return S.Array(__S(355, __c22, 3));
+      return S.Array(__S(387, __c24, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           repository: S.String,
           pr_number: S.Number,
-          pull_request: __S(368, __c23, 0),
+          pull_request: __S(400, __c25, 0),
           head_sha: S.String,
           mode: S.String,
           trigger: S.String,
@@ -3555,13 +3653,13 @@ function __c22(j: number): any {
           files_truncated: S.optional(S.Boolean),
           additions_resolved: S.optional(S.Boolean),
           owners_sha: S.optional(S.String),
-          owners: __S(356, __c22, 4),
+          owners: __S(388, __c24, 4),
           created_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingRunDetail" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3585,10 +3683,10 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingPin" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(401, __c25, 1));
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3605,7 +3703,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetCodeReviewApprovalsRunRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3621,7 +3719,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetCodeReviewProjectSettingsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3657,7 +3755,7 @@ function __c26(j: number): any {
           in_project: S.Boolean,
           selected: S.Boolean,
           repository_id: S.NullOr(S.String),
-          exception: S.NullOr(__S(417, __c26, 1)),
+          exception: S.NullOr(__S(449, __c28, 1)),
           review_drafts: S.Boolean,
           review_pushes: S.Boolean,
           deep_review_gated_prs: S.Boolean,
@@ -3670,25 +3768,25 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ReviewRepositoryOverviewEntry" });
     case 3:
-      return S.Array(__S(418, __c26, 2));
+      return S.Array(__S(450, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           installation_id: S.String,
           claim_scope: S.NullOr(S.String),
-          results: __S(419, __c26, 3),
+          results: __S(451, __c28, 3),
           total: S.Number,
           has_more: S.Boolean,
           next_offset: S.NullOr(S.Number),
           folded: S.Number,
-          folded_preview: __S(1152, __c72, 0),
+          folded_preview: __S(1200, __c75, 0),
           folded_result: S.NullOr(__S(208, __c13, 0)),
           my_choices_unlike_default: S.Number,
         }),
       ).annotate({ identifier: "ReviewRepositoryOverview" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3709,19 +3807,19 @@ function __c27(j: number): any {
         S.Struct({
           chunk_id: S.Number,
           chunk_type: S.NullOr(S.String),
-          files: __S(1152, __c72, 0),
-          perspectives: __S(1152, __c72, 0),
-          skipped: __S(1152, __c72, 0),
+          files: __S(1200, __c75, 0),
+          perspectives: __S(1200, __c75, 0),
+          skipped: __S(1200, __c75, 0),
           reason: S.String,
         }),
       ).annotate({ identifier: "ReviewSelectionChunk" });
     case 2:
-      return S.Array(__S(433, __c27, 1));
+      return S.Array(__S(465, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          roster: __S(1152, __c72, 0),
-          chunks: __S(434, __c27, 2),
+          roster: __S(1200, __c75, 0),
+          chunks: __S(466, __c29, 2),
         }),
       ).annotate({ identifier: "ReviewPerspectiveSelection" });
     case 4:
@@ -3732,7 +3830,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "ReviewFindingLineRange" });
     case 5:
-      return S.Array(__S(436, __c27, 4));
+      return S.Array(__S(468, __c29, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3751,7 +3849,7 @@ function __c27(j: number): any {
           issue_key: S.String,
           title: S.String,
           file: S.String,
-          lines: __S(437, __c27, 5),
+          lines: __S(469, __c29, 5),
           body: S.String,
           suggestion: S.String,
           effective_priority: S.String,
@@ -3759,17 +3857,17 @@ function __c27(j: number): any {
           source_perspective: S.NullOr(S.String),
           validator_category: S.NullOr(S.String),
           validator_note: S.String,
-          outcome: S.NullOr(__S(438, __c27, 6)),
+          outcome: S.NullOr(__S(470, __c29, 6)),
         }),
       ).annotate({ identifier: "ReviewFinding" });
     case 8:
-      return S.Array(__S(439, __c27, 7));
+      return S.Array(__S(471, __c29, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
           file: S.String,
-          lines: __S(437, __c27, 5),
+          lines: __S(469, __c29, 5),
           body: S.String,
           suggestion: S.String,
           priority: S.String,
@@ -3781,7 +3879,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "ReviewDroppedFinding" });
     case 10:
-      return S.Array(__S(441, __c27, 9));
+      return S.Array(__S(473, __c29, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -3804,9 +3902,9 @@ function __c27(j: number): any {
           status_comment_url: S.NullOr(S.String),
           full_review_published: S.Boolean,
           in_progress: S.Boolean,
-          progress: S.NullOr(__S(464, __c29, 0)),
-          resolution: S.NullOr(__S(465, __c29, 1)),
-          latest_resolution: S.NullOr(__S(448, __c28, 0)),
+          progress: S.NullOr(__S(496, __c31, 0)),
+          resolution: S.NullOr(__S(497, __c31, 1)),
+          latest_resolution: S.NullOr(__S(480, __c30, 0)),
           must_fix_count: S.Number,
           should_fix_count: S.Number,
           consider_count: S.Number,
@@ -3819,17 +3917,17 @@ function __c27(j: number): any {
           blind_spot_issue_count: S.NullOr(S.Number),
           run_index: S.Number,
           head_sha: S.NullOr(S.String),
-          perspective_selection: S.NullOr(__S(435, __c27, 3)),
+          perspective_selection: S.NullOr(__S(467, __c29, 3)),
           report_markdown: S.NullOr(S.String),
           run_urgency_threshold: S.NullOr(S.String),
-          findings: __S(440, __c27, 8),
-          dismissed_findings: __S(440, __c27, 8),
-          dropped_findings: __S(442, __c27, 10),
+          findings: __S(472, __c29, 8),
+          dismissed_findings: __S(472, __c29, 8),
+          dropped_findings: __S(474, __c29, 10),
         }),
       ).annotate({ identifier: "ReviewDetail" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3840,12 +3938,12 @@ function __c28(j: number): any {
           total: S.Number,
           fixed: S.Number,
           needs_attention: S.Number,
-          commits: __S(1152, __c72, 0),
+          commits: __S(1200, __c75, 0),
         }),
       ).annotate({ identifier: "ReviewLatestResolution" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3868,7 +3966,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ReviewResolutionStatus" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3893,17 +3991,17 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ReviewPerspectiveStatItem" });
     case 2:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           report_count: S.Number,
-          perspectives: __S(482, __c30, 2),
+          perspectives: __S(514, __c32, 2),
         }),
       ).annotate({ identifier: "ReviewPerspectiveStats" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3952,14 +4050,14 @@ function __c31(j: number): any {
           pr_number: S.Number,
           report_id: S.NullOr(S.String),
           state: S.String,
-          latest_review: S.NullOr(__S(497, __c31, 1)),
-          latest_resolution: S.NullOr(__S(448, __c28, 0)),
-          request_outcome: S.NullOr(__S(498, __c31, 2)),
+          latest_review: S.NullOr(__S(529, __c33, 1)),
+          latest_resolution: S.NullOr(__S(480, __c30, 0)),
+          request_outcome: S.NullOr(__S(530, __c33, 2)),
         }),
       ).annotate({ identifier: "ReviewPRStatus" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3987,12 +4085,12 @@ function __c32(j: number): any {
           previous: S.NullOr(S.String),
           count: S.Number,
           running_count: S.Number,
-          results: __S(529, __c33, 1),
+          results: __S(561, __c35, 1),
         }),
       ).annotate({ identifier: "ReviewReviewsTablePage" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4016,9 +4114,9 @@ function __c33(j: number): any {
           status_comment_url: S.NullOr(S.String),
           full_review_published: S.Boolean,
           in_progress: S.Boolean,
-          progress: S.NullOr(__S(464, __c29, 0)),
-          resolution: S.NullOr(__S(465, __c29, 1)),
-          latest_resolution: S.NullOr(__S(448, __c28, 0)),
+          progress: S.NullOr(__S(496, __c31, 0)),
+          resolution: S.NullOr(__S(497, __c31, 1)),
+          latest_resolution: S.NullOr(__S(480, __c30, 0)),
           must_fix_count: S.Number,
           should_fix_count: S.Number,
           consider_count: S.Number,
@@ -4032,10 +4130,10 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ReviewRecentReview" });
     case 1:
-      return S.Array(__S(528, __c33, 0));
+      return S.Array(__S(560, __c35, 0));
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4060,12 +4158,12 @@ function __c34(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(545, __c34, 1),
+          results: __S(577, __c36, 1),
         }),
       ).annotate({ identifier: "PaginatedDigestRunList" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4084,19 +4182,19 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListCodeReviewApprovalsPullRequestsRequest" });
     case 1:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(321, __c20, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(561, __c35, 1),
+          results: __S(593, __c37, 1),
         }),
       ).annotate({ identifier: "PaginatedCodeReviewApprovalPullRequestList" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4118,12 +4216,12 @@ function __c36(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(1136, __c71, 0),
+          results: __S(1184, __c74, 0),
         }),
       ).annotate({ identifier: "PaginatedCodeReviewApprovalRepositoryList" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4157,7 +4255,7 @@ function __c37(j: number): any {
         S.Struct({
           outcome: S.String,
           reason: S.String,
-          pins: __S(370, __c23, 2),
+          pins: __S(402, __c25, 2),
           kind: S.String,
           owner: S.String,
           model_reason: S.optional(S.String),
@@ -4167,14 +4265,14 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingRunOwner" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(625, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           repository: S.String,
           pr_number: S.Number,
-          pull_request: __S(368, __c23, 0),
+          pull_request: __S(400, __c25, 0),
           head_sha: S.String,
           mode: S.String,
           trigger: S.String,
@@ -4185,24 +4283,24 @@ function __c37(j: number): any {
           files_truncated: S.optional(S.Boolean),
           additions_resolved: S.optional(S.Boolean),
           owners_sha: S.optional(S.String),
-          owners: __S(594, __c37, 2),
+          owners: __S(626, __c39, 2),
           created_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingRun" });
     case 4:
-      return S.Array(__S(595, __c37, 3));
+      return S.Array(__S(627, __c39, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(596, __c37, 4),
+          results: __S(628, __c39, 4),
         }),
       ).annotate({ identifier: "PaginatedCodeReviewApprovalRoutingRunList" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4226,14 +4324,14 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalRoutingOwnerCount" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
-      return S.suspend(() => __S(610, __c38, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(642, __c40, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeReviewApprovalsReviewerRoutingOwnersResponse",
       });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4254,19 +4352,19 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListCodeReviewApprovalsRunsRequest" });
     case 1:
-      return S.Array(__S(1219, __c76, 3));
+      return S.Array(__S(1267, __c79, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(625, __c39, 1),
+          results: __S(657, __c41, 1),
         }),
       ).annotate({ identifier: "PaginatedReviewRunList" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4282,17 +4380,17 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListCodeReviewBlindSpotsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(672, __c42, 0));
+      return S.Array(__S(704, __c44, 0));
     case 1:
-      return S.suspend(() => __S(656, __c41, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(688, __c43, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeReviewBlindSpotsResponse",
       });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4305,7 +4403,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ReviewBlindSpotsConfig" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4322,12 +4420,12 @@ function __c43(j: number): any {
     case 1:
       return S.Array(__S(80, __c5, 0));
     case 2:
-      return S.suspend(() => __S(689, __c43, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(721, __c45, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeReviewInstallationClaimsResponse",
       });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4342,14 +4440,14 @@ function __c44(j: number): any {
         ),
       ).annotate({ identifier: "ListCodeReviewPerspectivesRequest" });
     case 1:
-      return S.Array(__S(720, __c45, 0));
+      return S.Array(__S(752, __c47, 0));
     case 2:
-      return S.suspend(() => __S(705, __c44, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(737, __c46, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeReviewPerspectivesResponse",
       });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4362,7 +4460,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ReviewPerspectiveConfig" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4379,12 +4477,12 @@ function __c46(j: number): any {
     case 1:
       return S.Array(__S(160, __c10, 0));
     case 2:
-      return S.suspend(() => __S(737, __c46, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(769, __c48, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeReviewRepositoriesResponse",
       });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4401,28 +4499,12 @@ function __c47(j: number): any {
     case 1:
       return S.Array(__S(224, __c14, 0));
     case 2:
-      return S.suspend(() => __S(753, __c47, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(785, __c49, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeReviewRepositoryChoicesResponse",
       });
   }
 }
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/code_review/resolution/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCodeReviewResolutionRequest" });
-  }
-}
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4439,7 +4521,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CodeReviewApprovalsRepositoriesAddRepositoryCreateRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -4455,9 +4537,9 @@ function __c50(j: number): any {
           review_mode: S.String,
           trigger_label: S.optional(S.String),
           routing_mode: S.String,
-          routing_fork_labels: __S(800, __c50, 0),
+          routing_fork_labels: __S(816, __c51, 0),
           review_on_clean_external_review: S.Boolean,
-          broadcast_enabled: S.Boolean,
+          broadcast_enabled: S.NullOr(S.Boolean),
           broadcast_slack_channel_id: S.String,
           broadcast_slack_channel_name: S.String,
           user_access_level: S.NullOr(S.String),
@@ -4467,7 +4549,23 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CodeReviewApprovalRepository" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/code_review/resolution/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCodeReviewResolutionRequest" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,13 +4584,13 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          results: __S(529, __c33, 1),
+          results: __S(561, __c35, 1),
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "ReviewRecentReviewsPage" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4508,7 +4606,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ListCodeReviewValidatorsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4525,7 +4623,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ReviewCodeApprovalsRepositoriesDestroyRequest" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4533,7 +4631,7 @@ function __c54(j: number): any {
       });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4550,7 +4648,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ReviewCodeInstallationClaimsDestroyRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4567,7 +4665,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ReviewCodeProjectSettingsPeopleDestroyRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4584,7 +4682,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ReviewCodeRepositoriesDestroyRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4602,7 +4700,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ReviewCodeRepositoriesPeopleDestroyRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4619,65 +4717,26 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ReviewCodeRepositoryChoicesDestroyRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          provider: S.optional(S.String),
-          repository: S.String,
-          enabled: S.optional(S.Boolean),
-          digest_enabled: S.optional(S.Boolean),
-          review_mode: S.optional(S.String),
-          trigger_label: S.optional(S.String),
-          routing_mode: S.optional(S.String),
-          routing_fork_labels: S.optional(__S(800, __c50, 0)),
-          review_on_clean_external_review: S.optional(S.Boolean),
-          broadcast_enabled: S.optional(S.Boolean),
-          broadcast_slack_channel_id: S.optional(S.String),
-          broadcast_slack_channel_name: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/code_review/approvals/repositories/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateCodeReviewApprovalsRepositoryRequest" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          provider: S.optional(S.String),
-          repository: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          digest_enabled: S.optional(S.Boolean),
-          review_mode: S.optional(S.String),
-          trigger_label: S.optional(S.String),
-          routing_mode: S.optional(S.String),
-          routing_fork_labels: S.optional(__S(800, __c50, 0)),
-          review_on_clean_external_review: S.optional(S.Boolean),
           broadcast_enabled: S.optional(S.Boolean),
           broadcast_slack_channel_id: S.optional(S.String),
           broadcast_slack_channel_name: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
-            uri: "/api/projects/{project_id}/code_review/approvals/repositories/{id}/",
+            uri: "/api/projects/{project_id}/code_review/approvals/project_settings/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "UpdateCodeReviewApprovalsRepositoryPartialRequest" });
+      ).annotate({ identifier: "UpdateCodeReviewApprovalsProjectSettingsPartialRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4701,7 +4760,65 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CodeReviewApprovalInstallInfo" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          provider: S.optional(S.String),
+          repository: S.String,
+          enabled: S.optional(S.Boolean),
+          digest_enabled: S.optional(S.Boolean),
+          review_mode: S.optional(S.String),
+          trigger_label: S.optional(S.String),
+          routing_mode: S.optional(S.String),
+          routing_fork_labels: S.optional(__S(816, __c51, 0)),
+          review_on_clean_external_review: S.optional(S.Boolean),
+          broadcast_enabled: S.optional(S.NullOr(S.Boolean)),
+          broadcast_slack_channel_id: S.optional(S.String),
+          broadcast_slack_channel_name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/code_review/approvals/repositories/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCodeReviewApprovalsRepositoryRequest" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          provider: S.optional(S.String),
+          repository: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          digest_enabled: S.optional(S.Boolean),
+          review_mode: S.optional(S.String),
+          trigger_label: S.optional(S.String),
+          routing_mode: S.optional(S.String),
+          routing_fork_labels: S.optional(__S(816, __c51, 0)),
+          review_on_clean_external_review: S.optional(S.Boolean),
+          broadcast_enabled: S.optional(S.NullOr(S.Boolean)),
+          broadcast_slack_channel_id: S.optional(S.String),
+          broadcast_slack_channel_name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/code_review/approvals/repositories/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCodeReviewApprovalsRepositoryPartialRequest" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4719,7 +4836,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateCodeReviewBlindSpotPartialRequest" });
   }
 }
-function __c64(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4737,7 +4854,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateCodeReviewInstallationClaimPartialRequest" });
   }
 }
-function __c65(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4755,7 +4872,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateCodeReviewPerspectivePartialRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4775,7 +4892,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateCodeReviewProjectSettingsPartialRequest" });
   }
 }
-function __c67(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4793,7 +4910,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "UpdateCodeReviewResolutionPartialRequest" });
   }
 }
-function __c68(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4811,7 +4928,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "UpdateCodeReviewValidatorPartialRequest" });
   }
 }
-function __c69(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4844,7 +4961,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ReviewTriggerResponse" });
   }
 }
-function __c70(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4869,32 +4986,32 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalDiscoveredInstallation" });
     case 2:
-      return S.Array(__S(1121, __c70, 1));
+      return S.Array(__S(1169, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          synced: __S(1136, __c71, 0),
-          skipped: __S(1152, __c72, 0),
+          synced: __S(1184, __c74, 0),
+          skipped: __S(1200, __c75, 0),
           available_count: S.Number,
           app_not_installed: S.Boolean,
-          installations: __S(1122, __c70, 2),
+          installations: __S(1170, __c73, 2),
         }),
       ).annotate({ identifier: "CodeReviewApprovalSyncInstallationResponse" });
   }
 }
-function __c71(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(817, __c51, 1));
   }
 }
-function __c72(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c73(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4907,9 +5024,9 @@ function __c73(j: number): any {
           review_mode: S.optional(S.String),
           trigger_label: S.optional(S.String),
           routing_mode: S.optional(S.String),
-          routing_fork_labels: S.optional(__S(800, __c50, 0)),
+          routing_fork_labels: S.optional(__S(816, __c51, 0)),
           review_on_clean_external_review: S.optional(S.Boolean),
-          broadcast_enabled: S.optional(S.Boolean),
+          broadcast_enabled: S.optional(S.NullOr(S.Boolean)),
           broadcast_slack_channel_id: S.optional(S.String),
           broadcast_slack_channel_name: S.optional(S.String),
         }).pipe(
@@ -4922,7 +5039,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreateCodeReviewApprovalsRepositoryRequest" });
   }
 }
-function __c74(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4943,14 +5060,14 @@ function __c74(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          run: __S(1219, __c76, 3),
+          run: __S(1267, __c79, 3),
           created: S.Boolean,
-          broadcast_request: S.NullOr(__S(1202, __c75, 2)),
+          broadcast_request: S.NullOr(__S(1250, __c78, 2)),
         }),
       ).annotate({ identifier: "ReviewRequestResponse" });
   }
 }
-function __c75(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4960,7 +5077,7 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "CodeReviewApprovalBroadcastRequestDelivery" });
     case 1:
-      return S.Array(__S(1200, __c75, 0));
+      return S.Array(__S(1248, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4969,9 +5086,9 @@ function __c75(j: number): any {
           head_sha: S.String,
           requested_via: S.String,
           note: S.String,
-          looking: __S(1152, __c72, 0),
+          looking: __S(1200, __c75, 0),
           approved_by_login: S.String,
-          deliveries: __S(1201, __c75, 1),
+          deliveries: __S(1249, __c78, 1),
           requester_card_count: S.NullOr(S.Number),
           created_at: S.String,
           updated_at: S.String,
@@ -4979,7 +5096,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CodeReviewApprovalBroadcastRequest" });
   }
 }
-function __c76(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4999,7 +5116,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reasoning: S.NullOr(S.String),
-          showstoppers: S.NullOr(__S(1152, __c72, 0)),
+          showstoppers: S.NullOr(__S(1200, __c75, 0)),
           review_body: S.NullOr(S.String),
           change_summary: S.NullOr(S.String),
         }),
@@ -5020,14 +5137,14 @@ function __c76(j: number): any {
           trigger: S.String,
           status: S.String,
           verdict: S.String,
-          gate_result: __S(1216, __c76, 0),
-          output: __S(1217, __c76, 1),
-          reasoning: S.NullOr(__S(1218, __c76, 2)),
+          gate_result: __S(1264, __c79, 0),
+          output: __S(1265, __c79, 1),
+          reasoning: S.NullOr(__S(1266, __c79, 2)),
           error: S.String,
           posted_review_id: S.NullOr(S.Number),
           verdict_posted_at: S.NullOr(S.String),
           approval_dismissed_at: S.NullOr(S.String),
-          broadcast_request: S.NullOr(__S(1202, __c75, 2)),
+          broadcast_request: S.NullOr(__S(1250, __c78, 2)),
           created_at: S.String,
           updated_at: S.String,
           completed_at: S.NullOr(S.String),

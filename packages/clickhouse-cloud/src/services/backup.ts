@@ -72,7 +72,8 @@ export interface AzureBackupBucketProperties {
   /** Container Name */
   containerName?: string | undefined;
 }
-export type BackupBucketProperties =
+/** Backup bucket where the backup is stored. */
+export type BackupBucket =
   | AwsBackupBucketProperties
   | GcpBackupBucketProperties
   | AzureBackupBucketProperties;
@@ -96,7 +97,7 @@ export interface Backup {
   /** Backup name on the external backup bucket. */
   backupName?: string | undefined;
   /** Backup bucket where the backup is stored. */
-  bucket?: BackupBucketProperties | undefined;
+  bucket?: BackupBucket | undefined;
 }
 export interface GetBackupConfigurationRequest {
   /** ID of the organization that owns the service. */
@@ -118,6 +119,7 @@ export interface ListBackupsRequest {
   /** ID of the service the backup was created from. */
   serviceId: string;
 }
+/** List of results. */
 export type ListBackupsResponseBodyList = Array<Backup>;
 export type ListBackupsResponse = ListBackupsResponseBodyList;
 export interface UpdateBackupConfigurationRequest {
